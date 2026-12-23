@@ -7,9 +7,12 @@ import { hoverProbe, drawCrosshair } from '../../../lib/chart.js';
 // Solar declination δ = 23.44° · sin(2π · (day - 81) / 365)
 // Hour angle h = 15° · (hour - 12)
 // Sun elevation: sin(α) = sin(lat)·sin(δ) + cos(lat)·cos(δ)·cos(h)
-// Sun azimuth (south-facing approx, fine for tilt analysis).
-// Panel facing south, tilt β. Angle of incidence θ:
-// cos(θ) = sin(α)·cos(β) + cos(α)·sin(β)·cos(γs - γp), assume γs = γp (south-facing & sun-tracking south).
+// Panel tilt β, facing the equator: south at latitudes ≥ 0, north at latitudes < 0.
+// Angle of incidence θ, with γ the compass angle between the sun and the way the panel faces:
+// cos(θ) = sin(α)·cos(β) + cos(α)·cos(γ)·sin(β)
+// The part of the sunlight that points along the panel's direction is, for a south-facing panel,
+// cos(α)·cos(γ) = sin(lat)·cos(δ)·cos(h) - cos(lat)·sin(δ); it changes sign for a north-facing one.
+// It is negative when the sun is on the pole side of the sky, behind the panel.
 // Power = max(0, cos(θ)) · 1000 W/m² · (1 - cloudCover) · airMassFactor.
 
 function deg2rad(d) { return d * Math.PI / 180; }
@@ -24,6 +27,12 @@ function sunElevation(lat, decl, hour) {
   );
 }
 
+function sunTowardEquator(lat, decl, hour) {
+  const h = deg2rad(15 * (hour - 12));
+  const south = Math.sin(deg2rad(lat)) * Math.cos(decl) * Math.cos(h) - Math.cos(deg2rad(lat)) * Math.sin(decl);
+  return lat < 0 ? -south : south;
+}
+
 function airMassFactor(elev) {
   // Simple Kasten approximation, at low elevations more atmosphere = less power.
   if (elev <= 0) return 0;
@@ -35,10 +44,8 @@ function panelOutput(lat, day, hour, tilt, cloud) {
   const decl = declination(day);
   const elev = sunElevation(lat, decl, hour);
   if (elev <= 0) return 0;
-  // Angle of incidence (south-facing panel):
-  //  cos θ = sin α cos β + cos α sin β
   const beta = deg2rad(tilt);
-  const cosTheta = Math.sin(elev) * Math.cos(beta) + Math.cos(elev) * Math.sin(beta);
+  const cosTheta = Math.sin(elev) * Math.cos(beta) + sunTowardEquator(lat, decl, hour) * Math.sin(beta);
   const incidence = Math.max(0, cosTheta);
   return 1000 * incidence * airMassFactor(elev) * (1 - cloud);
 }
@@ -85,15 +92,22 @@ export function mount(rootEl) {
       drawCrosshair(ctx, probe, { bounds: c, color: '#fbbf24', label: probe.label });
     }
 
+    // Hint: which way the panel faces decides which side of the sky counts
+    ctx.fillStyle = 'rgba(120,130,150,0.85)';
+    ctx.font = '11px system-ui, -apple-system, Roboto, sans-serif';
+    ctx.fillText(`Panel faces ${params.lat < 0 ? 'north' : 'south'} · dashed curve: flat panel`, 16, H - 12);
+
     // Top header
     ctx.fillStyle = 'rgba(0,0,0,0.55)';
     ctx.fillRect(8, 8, W - 16, 38);
     ctx.fillStyle = '#fff';
     ctx.font = 'bold 13px ui-monospace, Menlo, Consolas, monospace';
     const dailyEnergy = computeDailyEnergy(params.day);
-    ctx.fillText(`Latitude ${params.lat}° · Tilt ${params.tilt}° · Day ${params.day} · Cloud ${(params.cloud*100).toFixed(0)}%`, 16, 30);
+    // On a narrow canvas only the yield fits; the sliders already show the settings.
+    const wide = W >= 640;
+    if (wide) ctx.fillText(`Latitude ${params.lat}° · Tilt ${params.tilt}° · Day ${params.day} · Cloud ${(params.cloud*100).toFixed(0)}%`, 16, 30);
     ctx.fillStyle = '#fbbf24';
-    ctx.fillText(`Daily yield: ${(dailyEnergy / 1000).toFixed(2)} kWh/m²`, W - 280, 30);
+    ctx.fillText(`Daily yield: ${(dailyEnergy / 1000).toFixed(2)} kWh/m²`, wide ? W - 220 : 16, 30);
   }
 
   function computeDailyEnergy(day) {
@@ -247,7 +261,7 @@ export function mount(rootEl) {
       'Repeat for tilt 15, 30, 45, 60, 75, 90°. Plot daily yield vs tilt — which tilt is best in summer?',
       'Change day to 355 (Dec 21) and repeat the tilt sweep. Does the best tilt move up or down?',
       'Click "Tilt = latitude" and record for days 80, 172, 266, 355. Is one fixed tilt a good year-round compromise?',
-      'Set latitude 0° and then 60° (tilt = latitude each time, day 172). How does daily yield compare?',
+      'Set latitude 0° and then 60° (tilt = latitude each time). Record days 172 and 355 at both. Where does the daily yield change more between June and December?',
     ],
     predict: 'At latitude 35° on June 21, will the best panel tilt be greater than, equal to, or less than 35°?',
     source: () => ({

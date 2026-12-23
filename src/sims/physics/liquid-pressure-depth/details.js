@@ -102,7 +102,7 @@ export default {
     vocabulary: {
       en: [
         ['Hydrostatic pressure', 'The pressure produced by the weight of a liquid at rest, P = ρgh, measured above atmospheric pressure.'],
-        ['Density (ρ)', 'Mass per unit volume, in kg/m³. Water 1000, cooking oil about 800, sea water about 1030.'],
+        ['Density (ρ)', 'Mass per unit volume, in kg/m³. Water 1000, kerosene (lamp oil) about 800, sea water about 1030.'],
         ['Depth (h)', 'The vertical distance below the free surface of the liquid, in metres.'],
         ['Gauge pressure', 'Pressure measured relative to the surrounding air pressure; a gauge reads zero at the surface.'],
         ['Absolute pressure', 'Gauge pressure plus atmospheric pressure (about 101 kPa at sea level).'],
@@ -110,7 +110,7 @@ export default {
       ],
       id: [
         ['Tekanan hidrostatis', 'Tekanan yang dihasilkan berat zat cair diam, P = ρgh, diukur di atas tekanan udara.'],
-        ['Massa jenis (ρ)', 'Massa per satuan volume, dalam kg/m³. Air 1000, minyak goreng sekitar 800, air laut sekitar 1030.'],
+        ['Massa jenis (ρ)', 'Massa per satuan volume, dalam kg/m³. Air 1000, minyak tanah sekitar 800, air laut sekitar 1030.'],
         ['Kedalaman (h)', 'Jarak vertikal di bawah permukaan bebas zat cair, dalam meter.'],
         ['Tekanan terukur (gauge)', 'Tekanan relatif terhadap tekanan udara sekitar; alat ukur menunjukkan nol di permukaan.'],
         ['Tekanan mutlak', 'Tekanan terukur ditambah tekanan atmosfer (sekitar 101 kPa di permukaan laut).'],
@@ -134,14 +134,14 @@ export default {
     realWorld: {
       en: [
         'Dam walls are much thicker at the base, where the water pressure is greatest.',
-        'Scuba divers must ascend slowly: at 30 m the pressure is 4 atm and gases dissolved in the blood expand as it falls.',
+        'Scuba divers must ascend slowly: at 30 m the pressure is 4 atm and gases dissolved in the blood come out as bubbles if it falls too fast.',
         'Water towers are built tall so the depth of water above the taps gives enough pressure for the whole town.',
         'Submarines and deep-sea vehicles need very thick hulls; at 1000 m the pressure is about 100 atmospheres.',
         'A doctor measures blood pressure in millimetres of mercury, a unit based on the height of a liquid column.',
       ],
       id: [
         'Dinding bendungan jauh lebih tebal di dasarnya, tempat tekanan air paling besar.',
-        'Penyelam scuba harus naik perlahan: pada 30 m tekanannya 4 atm dan gas yang terlarut dalam darah memuai saat tekanan turun.',
+        'Penyelam scuba harus naik perlahan: pada 30 m tekanannya 4 atm dan gas yang terlarut dalam darah keluar menjadi gelembung bila tekanan turun terlalu cepat.',
         'Menara air dibangun tinggi agar kedalaman air di atas keran memberi tekanan yang cukup untuk seluruh kota.',
         'Kapal selam dan kendaraan laut dalam memerlukan lambung yang sangat tebal; pada 1000 m tekanannya sekitar 100 atmosfer.',
         'Dokter mengukur tekanan darah dalam milimeter raksa, satuan yang didasarkan pada tinggi kolom zat cair.',

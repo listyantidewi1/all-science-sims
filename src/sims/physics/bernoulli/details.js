@@ -12,16 +12,17 @@ export default {
       'Menerapkan Bernoulli: P + ½ρv² + ρgh = konstan.',
       'Melihat hubungan terbalik antara kecepatan fluida dan tekanan.',
     ],
-  },  tryThis: {
+  },
+  tryThis: {
     en: [
-      'Squeeze pipe to half — speed doubles, pressure drops by ~3× the kinetic energy density.',
-      'Make pipe wider in the middle — speed drops, pressure rises.',
-      'Tilt the pipe — gravity term changes the picture.',
+      'Halve the narrow section A₂. What happens to the speed there, and what happens to the pressure on gauge B?',
+      'Make A₂ as wide as the rest of the pipe (1.0 m²). What do the three gauges show now?',
+      'Keep A₂ small and raise the inlet speed v₁ step by step. When does the sim warn that real water would boil, and which slider can prevent it?',
     ],
     id: [
-      'Sempitkan pipa setengah — kecepatan dua kali, tekanan turun ~3× kerapatan energi kinetik.',
-      'Lebarkan pipa di tengah — kecepatan turun, tekanan naik.',
-      'Miringkan pipa — gravitasi mengubah gambaran.',
+      'Kecilkan bagian sempit A₂ menjadi setengahnya. Apa yang terjadi pada kecepatan air di sana, dan pada tekanan di manometer B?',
+      'Buat A₂ selebar bagian pipa yang lain (1,0 m²). Apa yang ditunjukkan ketiga manometer sekarang?',
+      'Biarkan A₂ kecil, lalu naikkan kecepatan masuk v₁ sedikit demi sedikit. Kapan simulasi memperingatkan bahwa air sungguhan akan mendidih, dan slider mana yang bisa mencegahnya?',
     ],
   },
 

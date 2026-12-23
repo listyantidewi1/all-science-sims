@@ -14,14 +14,14 @@ export default {
     ],
   },  tryThis: {
     en: [
-      'Drag the temperature ball — release at T<255K → snowball Earth.',
-      'Drag the ball above ~270K → it slides up to a warm equilibrium.',
-      'Lower solar input — the warm equilibrium disappears and only ice remains.',
+      'Drag the ball to 270 K and let go. Which way does it roll? Try 280 K as well.',
+      'Hunt for the tipping point: the temperature where the ball changes its mind.',
+      'Press Warm start, then lower the solar input bit by bit. When does the warm balance disappear? Put the sunlight back: does the warmth return?',
     ],
     id: [
-      'Geser bola suhu — lepas di T<255K → Bumi bola salju.',
-      'Geser bola di atas ~270K → menggelinding ke keseimbangan hangat.',
-      'Kurangi input matahari — keseimbangan hangat menghilang, hanya tinggal es.',
+      'Geser bola ke 270 K lalu lepaskan. Ke arah mana bola menggelinding? Coba juga 280 K.',
+      'Cari titik kritisnya: suhu ketika bola berubah arah.',
+      'Tekan Warm start, lalu kurangi input matahari sedikit demi sedikit. Kapan keseimbangan hangat menghilang? Kembalikan cahayanya: apakah planet menghangat lagi?',
     ],
   },
 
@@ -32,13 +32,13 @@ export default {
         'A planet\'s temperature is set by an energy budget. Sunlight arrives at the top of the atmosphere at S = 1361 W/m², but averaged over the whole spinning sphere that is S/4 ≈ 340 W/m². A fraction α, the albedo, is reflected straight back to space; the rest is absorbed. The planet gets rid of energy by radiating infrared at a rate εσT⁴, where σ = 5.67×10⁻⁸ W/m²K⁴ is the Stefan–Boltzmann constant and ε is an effective emissivity that stands in for the greenhouse effect: a thicker greenhouse blanket means a smaller ε. With α = 0.30 and ε = 0.61 the balance (1 − α)·S/4 = εσT⁴ gives T ≈ 288 K, Earth\'s observed mean temperature.',
         'The twist is that albedo is not fixed. Snow and sea ice reflect 60–90% of sunlight, open ocean and forest reflect less than 10%, so a colder planet is a brighter planet. The simulation captures this with a simple rule: α = 0.62 below 263 K, α = 0.30 above 283 K, and a straight-line transition in between. This makes a loop: cooling grows the ice, more ice reflects more sunlight, less absorbed energy cools the planet further. It is a positive (amplifying) feedback, and it runs equally well in reverse, with melting ice darkening the surface and speeding up warming.',
         'The green curve in the sim is the net flux, absorbed minus emitted, as a function of temperature. Wherever it crosses zero the planet is in balance. Where the curve slopes downward through zero, a small push is undone: slightly warmer means more emission than absorption, so the planet cools back. That is a stable equilibrium. Where it slopes upward through zero, the feedback wins and a small push grows, so that crossing is unstable, a tipping point. At the default settings there are three crossings: a snowball state near 247 K, a warm state near 288 K, and an unstable point near 276 K that separates them. Drag the red ball to a starting temperature and the solver integrates dT/dt = (net flux)/C, so the ball rolls to whichever stable state is on its side of the tipping point.',
-        'The solar slider scales S and the emissivity slider stands in for greenhouse gases. Lower the solar input to about 0.93 of today\'s and the warm crossing vanishes, leaving only the snowball; raise it to about 1.28 and the snowball vanishes. In between, both exist, and which one you get depends on history: this is hysteresis, and it means a frozen planet does not thaw just by restoring the sunlight that froze it. The model is zero-dimensional: one temperature for the whole globe, no latitudes, no seasons, no clouds, no water-vapour feedback (ε is fixed unless you move it), and a heat capacity C = 4×10⁸ J/m²K that makes equilibration look almost instantaneous on screen.',
+        'The solar slider scales S and the emissivity slider stands in for greenhouse gases. Lower the solar input to about 0.93 of today\'s and the warm crossing vanishes, leaving only the snowball; raise it to about 1.28 and the snowball vanishes. In between, both exist, and which one you get depends on history: this is hysteresis, and it means a frozen planet does not thaw just by restoring the sunlight that froze it. The model is zero-dimensional: one temperature for the whole globe, no latitudes, no seasons, no clouds, no water-vapour feedback (ε is fixed unless you move it), and a heat capacity C = 4×10⁸ J/m²K, with which the planet settles within some years. The sim runs five of those years every second.',
       ],
       id: [
         'Suhu sebuah planet ditentukan oleh neraca energinya. Cahaya matahari tiba di puncak atmosfer sebesar S = 1361 W/m², tetapi jika dirata-ratakan ke seluruh bola yang berputar nilainya menjadi S/4 ≈ 340 W/m². Sebagian, yaitu albedo α, dipantulkan langsung kembali ke angkasa; sisanya diserap. Planet membuang energi dengan memancarkan inframerah dengan laju εσT⁴, dengan σ = 5,67×10⁻⁸ W/m²K⁴ adalah tetapan Stefan–Boltzmann dan ε adalah emisivitas efektif yang mewakili efek rumah kaca: selimut rumah kaca yang lebih tebal berarti ε lebih kecil. Dengan α = 0,30 dan ε = 0,61, keseimbangan (1 − α)·S/4 = εσT⁴ menghasilkan T ≈ 288 K, suhu rata-rata Bumi yang teramati.',
         'Kuncinya, albedo tidak tetap. Salju dan es laut memantulkan 60–90% cahaya matahari, laut terbuka dan hutan memantulkan kurang dari 10%, sehingga planet yang lebih dingin adalah planet yang lebih terang. Simulasi menangkap ini dengan aturan sederhana: α = 0,62 di bawah 263 K, α = 0,30 di atas 283 K, dan peralihan garis lurus di antaranya. Terbentuklah putaran: pendinginan memperluas es, es yang lebih banyak memantulkan lebih banyak cahaya, energi yang diserap berkurang dan planet makin dingin. Ini umpan balik positif (memperkuat), dan berjalan sama baiknya ke arah sebaliknya: es yang mencair menggelapkan permukaan dan mempercepat pemanasan.',
         'Kurva hijau dalam simulasi adalah fluks neto, yang diserap dikurangi yang dipancarkan, sebagai fungsi suhu. Di mana pun kurva memotong nol, planet berada dalam keseimbangan. Di tempat kurva menurun melewati nol, dorongan kecil akan dibatalkan: sedikit lebih hangat berarti pancaran melebihi serapan, sehingga planet mendingin kembali. Itu keseimbangan stabil. Di tempat kurva menaik melewati nol, umpan balik menang dan dorongan kecil membesar, sehingga perpotongan itu tak stabil, sebuah titik kritis. Pada pengaturan bawaan ada tiga perpotongan: keadaan bola salju dekat 247 K, keadaan hangat dekat 288 K, dan titik tak stabil dekat 276 K yang memisahkan keduanya. Seret bola merah ke suhu awal dan penyelesai mengintegrasikan dT/dt = (fluks neto)/C, sehingga bola menggelinding ke keadaan stabil mana pun yang berada di sisi titik kritisnya.',
-        'Slider matahari menskalakan S dan slider emisivitas mewakili gas rumah kaca. Turunkan input matahari ke sekitar 0,93 kali nilai sekarang dan perpotongan hangat menghilang, menyisakan bola salju saja; naikkan ke sekitar 1,28 dan bola salju yang menghilang. Di antaranya, keduanya ada, dan yang kamu dapat bergantung pada sejarahnya: inilah histeresis, yang berarti planet beku tidak mencair hanya dengan mengembalikan cahaya matahari yang membekukannya. Model ini berdimensi nol: satu suhu untuk seluruh bola dunia, tanpa lintang, tanpa musim, tanpa awan, tanpa umpan balik uap air (ε tetap kecuali kamu menggesernya), dan kapasitas panas C = 4×10⁸ J/m²K yang membuat penyeimbangan tampak hampir seketika di layar.',
+        'Slider matahari menskalakan S dan slider emisivitas mewakili gas rumah kaca. Turunkan input matahari ke sekitar 0,93 kali nilai sekarang dan perpotongan hangat menghilang, menyisakan bola salju saja; naikkan ke sekitar 1,28 dan bola salju yang menghilang. Di antaranya, keduanya ada, dan yang kamu dapat bergantung pada sejarahnya: inilah histeresis, yang berarti planet beku tidak mencair hanya dengan mengembalikan cahaya matahari yang membekukannya. Model ini berdimensi nol: satu suhu untuk seluruh bola dunia, tanpa lintang, tanpa musim, tanpa awan, tanpa umpan balik uap air (ε tetap kecuali kamu menggesernya), dan kapasitas panas C = 4×10⁸ J/m²K, sehingga planet mencapai keseimbangan dalam beberapa tahun. Simulasi menjalankan lima tahun model setiap detik.',
       ],
     },
     figure: {
@@ -64,9 +64,10 @@ export default {
   <path d="M168 136 Q168 170 140 192" class="f" marker-end="url(#i)"/>
   <path d="M60 192 Q32 170 32 136" class="f" marker-end="url(#i)"/>
   <path d="M32 100 Q32 70 64 44" class="f" marker-end="url(#i)"/>
-  <text x="100" y="114" text-anchor="middle" class="b">+</text>
-  <text x="100" y="128" text-anchor="middle" class="s">${L('amplifying loop', 'putaran memperkuat')}</text>
-  <text x="100" y="140" text-anchor="middle" class="s">${L('(also runs in reverse)', '(berjalan juga terbalik)')}</text>
+  <text x="95" y="102" text-anchor="middle" class="b">+</text>
+  <text x="95" y="115" text-anchor="middle" class="s">${L('amplifying', 'putaran yang')}</text>
+  <text x="95" y="126" text-anchor="middle" class="s">${L('loop (also', 'memperkuat')}</text>
+  <text x="95" y="137" text-anchor="middle" class="s">${L('in reverse)', '(dua arah)')}</text>
   <line x1="222" y1="118" x2="350" y2="118" class="ax" stroke-dasharray="3 3"/>
   <line x1="222" y1="40" x2="222" y2="200" class="ax"/>
   <line x1="222" y1="200" x2="350" y2="200" class="ax"/>
@@ -74,12 +75,13 @@ export default {
   <circle cx="251" cy="118" r="4" fill="#3b82f6"/>
   <circle cx="294" cy="118" r="4" fill="none" stroke="#f59e0b" stroke-width="2"/>
   <circle cx="327" cy="118" r="4" fill="#ef4444"/>
-  <text x="251" y="134" text-anchor="middle" class="s" fill="#3b82f6">247 K</text>
-  <text x="294" y="106" text-anchor="middle" class="s" fill="#f59e0b">276 K</text>
-  <text x="327" y="134" text-anchor="middle" class="s" fill="#ef4444">288 K</text>
-  <text x="286" y="34" text-anchor="middle" class="s">${L('net flux = absorbed − emitted', 'fluks neto = diserap − dipancarkan')}</text>
+  <text x="246" y="134" text-anchor="end" class="s" fill="#3b82f6">247 K</text>
+  <text x="290" y="110" text-anchor="end" class="s" fill="#f59e0b">276 K</text>
+  <text x="332" y="112" class="s" fill="#ef4444">288 K</text>
+  <text x="278" y="34" text-anchor="middle" class="s">${L('net flux = absorbed − emitted', 'fluks neto = diserap − dipancarkan')}</text>
   <text x="286" y="214" text-anchor="middle" class="s">${L('temperature T', 'suhu T')}</text>
-  <text x="286" y="230" text-anchor="middle" class="s">${L('filled dots stable, hollow dot unstable', 'titik penuh stabil, titik kosong tak stabil')}</text>
+  <text x="286" y="226" text-anchor="middle" class="s">${L('filled dots: stable', 'titik penuh: stabil')}</text>
+  <text x="286" y="237" text-anchor="middle" class="s">${L('hollow dot: unstable', 'titik kosong: tak stabil')}</text>
 </svg>`;
       },
     },

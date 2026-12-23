@@ -144,9 +144,9 @@ export function mount(rootEl) {
     hoverCursor: 'ew-resize',
   });
 
-  const fS = slider({ label: 'Frequency (Hz)', min: 20, max: 20000, step: 1, value: params.f,
+  const fS = slider({ label: 'Frequency (Hz)', min: 20, max: 20000, step: 1, value: params.f, format: (v) => v.toFixed(0),
     onInput: (v) => { params.f = v; } });
-  const melS = slider({ label: 'Perceived pitch (mel)', min: 0, max: 4000, step: 1, value: hzToMel(params.f),
+  const melS = slider({ label: 'Perceived pitch (mel)', min: 32, max: 3816, step: 1, value: hzToMel(params.f), format: (v) => v.toFixed(0), // 20 to 20 000 Hz
     onInput: (v) => { params.f = melToHz(v); fS.value = params.f; } });
   const playB = button({ label: '▶ Beep', primary: true, onClick: play });
   const upB = button({ label: '+1 oct', onClick: () => octave(+1) });

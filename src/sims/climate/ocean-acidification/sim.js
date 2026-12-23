@@ -5,11 +5,12 @@ import { dragHandle } from '../../../lib/handle.js';
 import { labPanel } from '../../../lib/lab.js';
 
 // Surface-ocean pH and aragonite saturation Ω as a function of atmospheric CO2 (ppm).
-// Empirical fit anchored on three points:
-//   pre-industrial (280 ppm, pH 8.18, Ω 4.5)
-//   today          (420 ppm, pH 8.07, Ω 3.4)
-//   RCP 8.5 2100   (900 ppm, pH 7.75, Ω 1.5)
-// Use simple log fits.
+// Two simple curves, anchored at the pre-industrial value. What they give:
+//   pre-industrial (280 ppm)  pH 8.20, Ω 4.70
+//   today          (420 ppm)  pH 8.09, Ω 3.76
+//   RCP 8.5 2100   (900 ppm)  pH 7.90, Ω 2.47
+// Full carbonate chemistry at constant alkalinity falls faster: about pH 7.75
+// and Ω 1.5 to 2 at 900 ppm. The Learn text says so; lab texts must quote the curves.
 
 function pHFromCO2(ppm) {
   return 8.20 - 0.18 * Math.log2(Math.max(ppm, 50) / 280);
@@ -210,11 +211,11 @@ export function mount(rootEl) {
       { key: 'note', label: 'note' },
     ],
     procedure: [
-      'Pre-industrial (280 ppm): pH = 8.20, Ω ≈ 4.7. Healthy reef baseline.',
-      'Today (~420 ppm): pH ~8.07, Ω ≈ 3.5. ~25% drop in saturation.',
-      'RCP 4.5 by 2100 (~540 ppm): record pH and Ω.',
-      'RCP 8.5 by 2100 (~900 ppm): pH ~7.75, Ω ~1.5 — corals dissolve faster than they build.',
-      'When Ω < 1, dissolution outpaces calcification. Critical for shellfish and reefs.',
+      'Press "Pre-industrial" (280 ppm) and Record. This is the baseline for a healthy reef.',
+      'Press "Today" (420 ppm) and Record. By what percentage has Ω fallen since step 1?',
+      'Press "RCP 4.5 2100" (540 ppm) and Record. Then set 560 ppm, twice the pre-industrial value, Record, and check your prediction.',
+      'Press "RCP 8.5 2100" (900 ppm) and Record. How far have pH and Ω fallen since step 1? Is Ω still above 1?',
+      'Below Ω = 1 bare shell dissolves faster than it forms. Slide CO₂ up to 1500 ppm and Record. Does this global-average curve cross the red line?',
     ],
     predict: 'CO₂ doubles from 280 to 560 ppm. By how much does pH drop? Is Ω still above 1?',
     source: () => {

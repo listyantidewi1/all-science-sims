@@ -15,13 +15,13 @@ export default {
   },
   tryThis: {
     en: [
-      'Keep 1 cell and an air core. Slide the turns from 5 to 50 — how many clips can you lift?',
-      'Now swap the core to iron without changing anything else. What happens to the clips?',
+      'Turn the switch on. Keep 2 cells and the iron core, and slide the turns from 5 to 50 — how many clips can you lift?',
+      'Now swap the core to steel, then to air, without changing anything else. What happens to the clips?',
       'Flip the switch off. Where do the clips go, and what does the compass needle do?',
     ],
     id: [
-      'Pakai 1 sel dan inti udara. Geser lilitan dari 5 ke 50 — berapa klip yang terangkat?',
-      'Sekarang ganti inti menjadi besi tanpa mengubah yang lain. Apa yang terjadi pada klip?',
+      'Nyalakan sakelar. Tetap pakai 2 sel dan inti besi, lalu geser lilitan dari 5 ke 50 — berapa klip yang terangkat?',
+      'Sekarang ganti inti menjadi baja, lalu udara, tanpa mengubah yang lain. Apa yang terjadi pada klip?',
       'Matikan sakelar. Ke mana klip jatuh, dan apa yang dilakukan jarum kompas?',
     ],
   },
@@ -122,13 +122,13 @@ export default {
       en: [
         ['The battery itself is magnetic and attracts the clips.', 'The battery only drives the current. The field comes from the current in the coil, which is why the clips fall the moment the switch opens even though the battery is still there.'],
         ['The iron core is a magnet that the coil just holds in place.', 'Unmagnetized iron does not attract clips on its own. The coil\'s field magnetizes it, and that induced magnetism is what multiplies the strength; remove the current and the soft iron loses almost all of it.'],
-        ['A thicker or longer wire makes a stronger electromagnet by itself.', 'What matters is turns and current. Extra length that is not wound into turns adds resistance and actually lowers the current from a given battery.'],
+        ['A thicker or longer wire makes a stronger electromagnet by itself.', 'What matters is turns and current. A thicker wire helps only if it lets the battery push more current through the same turns. Extra length that is not wound into turns adds resistance and actually lowers the current from a given battery.'],
         ['Electromagnets are weaker than "real" magnets.', 'Large electromagnets lift scrap cars and run MRI scanners; they are among the strongest magnets made. Their advantage is that they can be switched off.'],
       ],
       id: [
         ['Baterainya sendiri bersifat magnet dan menarik klip.', 'Baterai hanya menggerakkan arus. Medan berasal dari arus dalam kumparan; itulah sebabnya klip jatuh begitu sakelar terbuka meskipun baterainya masih ada.'],
         ['Inti besi adalah magnet yang hanya ditahan oleh kumparan.', 'Besi yang belum termagnetkan tidak menarik klip sendiri. Medan kumparan memagnetkannya, dan kemagnetan imbas itulah yang melipatgandakan kekuatan; hilangkan arus dan besi lunak kehilangan hampir semuanya.'],
-        ['Kawat yang lebih tebal atau lebih panjang dengan sendirinya membuat elektromagnet lebih kuat.', 'Yang penting adalah lilitan dan arus. Panjang tambahan yang tidak digulung menjadi lilitan menambah hambatan dan justru menurunkan arus dari baterai yang sama.'],
+        ['Kawat yang lebih tebal atau lebih panjang dengan sendirinya membuat elektromagnet lebih kuat.', 'Yang penting adalah lilitan dan arus. Kawat yang lebih tebal hanya membantu bila membuat baterai mengalirkan arus lebih besar melalui lilitan yang sama. Panjang tambahan yang tidak digulung menjadi lilitan menambah hambatan dan justru menurunkan arus dari baterai yang sama.'],
         ['Elektromagnet lebih lemah daripada magnet "sungguhan".', 'Elektromagnet besar mengangkat mobil rongsokan dan menjalankan pemindai MRI; mereka termasuk magnet terkuat yang pernah dibuat. Keunggulannya adalah bisa dimatikan.'],
       ],
     },
@@ -150,12 +150,12 @@ export default {
       en: [
         { q: 'With 1 cell and an air core, the sim lifts no clips even at 50 turns. Change one thing so that it lifts at least 5 clips, and explain your choice.', a: 'Switch the core to iron: the strength becomes 50 × 1 × 10 = 500, which lifts 5 clips. The iron core is magnetized by the coil and adds a much larger field of its own; turns and cells alone cannot get there with an air core (the most is 50 × 4 × 1 = 200, or 2 clips).' },
         { q: 'You double the number of turns from 20 to 40 with everything else fixed. What happens to the clip count, and would a real electromagnet behave exactly like this?', a: 'In the sim the strength doubles, so the clip count doubles (for example from 4 to 8 with 2 cells and iron). A real electromagnet gets stronger too, but not exactly double: the iron core can saturate, and the extra wire adds resistance, which lowers the current.' },
-        { q: 'Why does the compass needle swing toward the coil only while the switch is on, and why does it point toward the coil\'s S end rather than its N end?', a: 'The field exists only while current flows, so the needle returns to geographic north when the switch opens. A compass needle\'s north-seeking end is attracted to a south pole, and the compass in the sim sits beside the coil\'s S end, so the red end turns toward it.' },
+        { q: 'Why does the compass needle swing toward the coil only while the switch is on, and why does it point toward the coil\'s S end rather than its N end?', a: 'The field exists only while current flows, so the needle returns to magnetic north when the switch opens. A compass needle\'s north-seeking end is attracted to a south pole, and the compass in the sim sits beside the coil\'s S end, so the red end turns toward it.' },
       ],
       id: [
         { q: 'Dengan 1 sel dan inti udara, sim tidak mengangkat klip walaupun lilitannya 50. Ubah satu hal agar terangkat sedikitnya 5 klip, dan jelaskan pilihanmu.', a: 'Ganti inti menjadi besi: kekuatannya menjadi 50 × 1 × 10 = 500, yang mengangkat 5 klip. Inti besi termagnetkan oleh kumparan dan menambahkan medannya sendiri yang jauh lebih besar; lilitan dan sel saja tidak bisa mencapainya dengan inti udara (paling banyak 50 × 4 × 1 = 200, atau 2 klip).' },
         { q: 'Kamu menggandakan lilitan dari 20 ke 40 dengan yang lain tetap. Apa yang terjadi pada jumlah klip, dan apakah elektromagnet sungguhan berperilaku persis seperti ini?', a: 'Dalam sim kekuatannya menjadi dua kali lipat, sehingga jumlah klip juga dua kali lipat (misalnya dari 4 ke 8 dengan 2 sel dan inti besi). Elektromagnet sungguhan juga menjadi lebih kuat, tetapi tidak persis dua kali: inti besi bisa jenuh, dan kawat tambahan menambah hambatan yang menurunkan arus.' },
-        { q: 'Mengapa jarum kompas berayun ke arah kumparan hanya saat sakelar menyala, dan mengapa ia menunjuk ke ujung S kumparan, bukan ujung N-nya?', a: 'Medan hanya ada saat arus mengalir, sehingga jarum kembali ke utara geografis ketika sakelar terbuka. Ujung jarum kompas yang mencari utara tertarik ke kutub selatan, dan kompas dalam sim berada di samping ujung S kumparan, sehingga ujung merahnya berputar ke arah itu.' },
+        { q: 'Mengapa jarum kompas berayun ke arah kumparan hanya saat sakelar menyala, dan mengapa ia menunjuk ke ujung S kumparan, bukan ujung N-nya?', a: 'Medan hanya ada saat arus mengalir, sehingga jarum kembali ke utara magnetis ketika sakelar terbuka. Ujung jarum kompas yang mencari utara tertarik ke kutub selatan, dan kompas dalam sim berada di samping ujung S kumparan, sehingga ujung merahnya berputar ke arah itu.' },
       ],
     },
   },

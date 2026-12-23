@@ -5,12 +5,12 @@ export default {
     en: [
       'Identify the four main atmospheric layers from temperature.',
       'See pressure drop exponentially with altitude.',
-      'Locate the ozone layer, jet stream, and ISS.',
+      'Locate the ozone layer, the auroras, and the ISS, and name the layer each one is in.',
     ],
     id: [
       'Mengenali empat lapisan utama atmosfer dari suhu.',
       'Melihat tekanan turun eksponensial terhadap ketinggian.',
-      'Menemukan lapisan ozon, jet stream, dan ISS.',
+      'Menemukan lapisan ozon, aurora, dan ISS, serta menyebutkan lapisan tempat masing-masing berada.',
     ],
   },  tryThis: {
     en: [

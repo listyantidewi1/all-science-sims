@@ -219,7 +219,7 @@ export function mount(rootEl) {
       { key: 'm1',     label: 'medium 1' },
       { key: 'm2',     label: 'medium 2' },
       { key: 'theta1', label: 'θ₁ (°)',  format: (v) => v.toFixed(1) },
-      { key: 'theta2', label: 'θ₂ (°)',  format: (v) => v == null ? 'TIR' : v.toFixed(2) },
+      { key: 'theta2', label: 'θ₂ (°)',  format: (v) => (typeof v === 'number' ? v.toFixed(2) : v) },
       { key: 'check',  label: 'n₁ sinθ₁ / n₂ sinθ₂', format: (v) => v == null ? '–' : v.toFixed(4) },
       { key: 'crit',   label: 'critical θ_c (°)', format: (v) => v == null ? '–' : v.toFixed(2) },
     ],
@@ -239,8 +239,8 @@ export function mount(rootEl) {
         m1: MATERIALS[params.medium1].name,
         m2: MATERIALS[params.medium2].name,
         theta1: params.angle,
-        theta2: r,
-        check: r == null ? null : ratio,
+        theta2: r ?? 'TIR', // total internal reflection: no refracted ray
+        check: r ? ratio : null, // no refracted ray, or 0/0 straight along the normal
         crit,
       };
     },

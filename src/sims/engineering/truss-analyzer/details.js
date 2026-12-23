@@ -5,24 +5,24 @@ export default {
     en: [
       'Identify zero-force members under specific loads.',
       'Connect tension/compression patterns to truss geometry.',
-      'See where the most stressed member is — that is what limits the bridge.',
+      'Find the member with the largest force for a given load position.',
     ],
     id: [
       'Mengidentifikasi batang gaya-nol di beban tertentu.',
       'Menghubungkan pola tarik/tekan ke geometri rangka.',
-      'Melihat batang paling tertekan — itu yang membatasi jembatan.',
+      'Menemukan batang dengan gaya terbesar untuk suatu posisi beban.',
     ],
   },
   tryThis: {
     en: [
-      'Drag the load to mid-span — verticals carry the load, diagonals route it to the supports.',
-      'Drag the load near a support — the far half of the bridge is barely stressed.',
-      'Increase the load — colors deepen, the worst member is your weakest link.',
+      'This truss has only chords (top and bottom) and diagonals. With the load at mid-span, which members are pulled, which are pushed, and which carry no force? Hover over each one (on a phone, tap it) to check.',
+      'Before you move the load from mid-span to 0.50 m, predict: which support will take most of it, and will the largest force in the truss get larger or smaller? Then try it.',
+      'Double the load from 10 to 20 kN. What happens to the force in each member? And to the colors? Explain the difference.',
     ],
     id: [
-      'Geser beban ke tengah bentang — batang vertikal menanggung beban, diagonal menyalurkannya ke tumpuan.',
-      'Geser beban dekat tumpuan — separuh jembatan jauh dari beban hampir tidak tertekan.',
-      'Naikkan beban — warna semakin pekat, batang terburuk adalah titik terlemah Anda.',
+      'Rangka ini hanya memiliki batang tepi (atas dan bawah) dan diagonal. Dengan beban di tengah bentang, batang mana yang tertarik, mana yang tertekan, dan mana yang tidak memikul gaya? Arahkan kursor ke tiap batang (di ponsel, ketuk batangnya) untuk memeriksanya.',
+      'Sebelum memindahkan beban dari tengah bentang ke 0,50 m, perkirakan: tumpuan mana yang akan menahan sebagian besar beban, dan apakah gaya terbesar di rangka akan menjadi lebih besar atau lebih kecil? Lalu cobalah.',
+      'Lipatduakan beban dari 10 menjadi 20 kN. Apa yang terjadi pada gaya di setiap batang? Bagaimana dengan warnanya? Jelaskan perbedaannya.',
     ],
   },
 
@@ -31,13 +31,13 @@ export default {
     background: {
       en: [
         'A truss is a framework of straight members connected at their ends, arranged in triangles. Because the connections are treated as frictionless pins and loads are applied only at the joints, no member can be bent: each one is either pulled along its length (tension) or squeezed along its length (compression). That is what makes trusses light and efficient, and also what makes them easy to analyse. At every joint the forces from the members meeting there, plus any support reaction or external load, must add up to zero both horizontally and vertically. Writing those two equations at every joint is the method of joints.',
-        'The simulation shows a three-panel Warren truss: four joints along the deck, three along the top, and eleven members forming six triangles. The left support is a pin, which can push horizontally and vertically, and the right support is a roller, which can only push vertically. That gives 11 member forces plus 3 reaction components, 14 unknowns, and 7 joints times 2 equations gives exactly 14 equations, so the structure is statically determinate: equilibrium alone fixes every force. The sim solves this 14-by-14 system every frame. Red members are in tension, blue in compression, and the colour depth and thickness scale with the force relative to the largest force present.',
+        'The simulation shows a three-panel Warren truss: four joints along the deck, three along the top, and eleven members forming five triangles. The left support is a pin, which can push horizontally and vertically, and the right support is a roller, which can only push vertically. That gives 11 member forces plus 3 reaction components, 14 unknowns, and 7 joints times 2 equations gives exactly 14 equations, so the structure is statically determinate: equilibrium alone fixes every force. The sim solves this 14-by-14 system every frame. Red members are in tension, blue in compression, and the colour depth and thickness scale with the force relative to the largest force present.',
         'Drag the load along the deck or set its position and size with the sliders. A load between two deck joints is shared between them in proportion to its distance from each, just as a deck beam resting on those joints would share it. Doubling P doubles every force, because the equations are linear. As the load moves, the force pattern follows it: the top chord is compressed and the bottom chord stretched, like the flanges of a beam, with chord force roughly equal to the bending moment divided by the truss height; the diagonals near the load carry it up to the top chord and down to the supports, and the support nearer the load takes the larger reaction. With the load exactly at mid-span the two middle diagonals carry nothing at all.',
         'This is a statics model, so several real effects are left out. Members have no weight and do not stretch or shorten, so the truss does not deflect. Nothing is said about how strong the members are: a long, slender member in compression can buckle at a force far below what it could carry in tension, and in real bridges that usually decides the design. Connections are ideal pins, the load is static rather than a moving vehicle with inertia, and the whole structure is two-dimensional. Because the colours are scaled to the current maximum, the same shade can mean different forces at different loads; hover over a member to read the actual value in kilonewtons.',
       ],
       id: [
         'Rangka batang adalah kerangka dari batang-batang lurus yang disambung di ujung-ujungnya dan disusun membentuk segitiga. Karena sambungannya dianggap sendi tanpa gesekan dan beban hanya bekerja di titik simpul, tidak ada batang yang melentur: setiap batang hanya ditarik sepanjang sumbunya (tarik) atau ditekan sepanjang sumbunya (tekan). Itulah yang membuat rangka batang ringan dan efisien, sekaligus mudah dianalisis. Di setiap titik simpul, gaya dari batang-batang yang bertemu di sana, ditambah reaksi tumpuan atau beban luar jika ada, harus berjumlah nol baik mendatar maupun tegak. Menuliskan dua persamaan itu di setiap simpul disebut metode titik simpul (metode buhul).',
-        'Simulasi menampilkan rangka Warren tiga panel: empat simpul di sepanjang dek, tiga di atas, dan sebelas batang yang membentuk enam segitiga. Tumpuan kiri berupa sendi, yang dapat mendorong mendatar dan tegak, dan tumpuan kanan berupa rol, yang hanya dapat mendorong tegak. Dengan demikian ada 11 gaya batang ditambah 3 komponen reaksi, yaitu 14 besaran yang belum diketahui, dan 7 simpul kali 2 persamaan memberi tepat 14 persamaan, sehingga strukturnya statis tertentu: kesetimbangan saja sudah menentukan semua gaya. Simulasi menyelesaikan sistem 14 × 14 ini di setiap frame. Batang merah mengalami tarik, biru mengalami tekan, dan kepekatan warna serta ketebalan garis mengikuti besar gaya relatif terhadap gaya terbesar yang sedang bekerja.',
+        'Simulasi menampilkan rangka Warren tiga panel: empat simpul di sepanjang dek, tiga di atas, dan sebelas batang yang membentuk lima segitiga. Tumpuan kiri berupa sendi, yang dapat mendorong mendatar dan tegak, dan tumpuan kanan berupa rol, yang hanya dapat mendorong tegak. Dengan demikian ada 11 gaya batang ditambah 3 komponen reaksi, yaitu 14 besaran yang belum diketahui, dan 7 simpul kali 2 persamaan memberi tepat 14 persamaan, sehingga strukturnya statis tertentu: kesetimbangan saja sudah menentukan semua gaya. Simulasi menyelesaikan sistem 14 × 14 ini di setiap frame. Batang merah mengalami tarik, biru mengalami tekan, dan kepekatan warna serta ketebalan garis mengikuti besar gaya relatif terhadap gaya terbesar yang sedang bekerja.',
         'Seret beban di sepanjang dek atau atur posisi dan besarnya dengan slider. Beban yang berada di antara dua simpul dek dibagi ke keduanya sebanding dengan jaraknya, persis seperti balok dek yang bertumpu pada kedua simpul itu membagi bebannya. Menggandakan P menggandakan semua gaya, karena persamaannya linear. Saat beban bergeser, pola gaya mengikutinya: batang tepi atas tertekan dan batang tepi bawah tertarik, seperti sayap sebuah balok, dengan gaya batang tepi kira-kira sama dengan momen lentur dibagi tinggi rangka; diagonal di dekat beban menyalurkannya ke batang atas lalu turun ke tumpuan, dan tumpuan yang lebih dekat ke beban menerima reaksi lebih besar. Dengan beban tepat di tengah bentang, kedua diagonal tengah tidak memikul gaya sama sekali.',
         'Ini model statika, sehingga beberapa efek nyata diabaikan. Batang tidak berbobot dan tidak memanjang atau memendek, sehingga rangka tidak melendut. Tidak ada informasi tentang kekuatan batang: batang panjang dan langsing yang tertekan dapat tertekuk (buckling) pada gaya yang jauh lebih kecil daripada yang dapat dipikulnya saat tertarik, dan pada jembatan sungguhan hal itu biasanya menentukan desain. Sambungan dianggap sendi ideal, beban bersifat statis dan bukan kendaraan bergerak yang punya inersia, dan seluruh struktur dua dimensi. Karena warna diskalakan terhadap gaya maksimum saat itu, warna yang sama bisa berarti gaya yang berbeda pada beban yang berbeda; arahkan kursor ke sebuah batang untuk membaca nilai sebenarnya dalam kilonewton.',
       ],

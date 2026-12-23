@@ -9,6 +9,28 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.23.0] — Repairs from the teaching review
+
+An independent teaching review of the whole collection found sims with impossible numbers, pictures or tasks that contradicted the model, and a search that missed textbook words. This release repairs them.
+
+### Fixed
+
+- **Impossible numbers and crashes.** Ice-Albedo ran to −Infinity K and never settled; PID Controller, Lotka–Volterra, Black–Scholes, Logistic Growth, Doppler, Snell's Law, Heat Transfer, Electrolysis, Outliers, RC Filter and Orbital Mechanics could show `NaN` or `Infinity`; Bernoulli stopped with an error at high speed and now says when real water would boil instead; Stock Walk froze the page when prices reached billions. Heat Transfer's rod was unstable on slow devices.
+- **Models and pictures.** Solar Panel follows the sun across the sky, so the best tilt now changes with the season, and equals the latitude at the equinoxes; the gears in Gear Ratios stay inside the picture and mesh; the table in Signal Detection and the figures in Optical Illusions are right; the line in Polyrhythms passes each dot when it sounds; the peg you tap in Tower of Hanoi is the peg you get on a phone; Microscope blurs in every browser and no longer stutters; Bernoulli shows the gauges of the wide sections.
+- **Tasks and texts that did not match the sim**, in both languages where they exist: Ocean Acidification, Electromagnet, Pressure and Depth, Logic Gates, Truss Analyzer, Voting Methods, Central Limit Theorem, Carbon Cycle, SIR Epidemic, Monte Carlo π, Beer–Lambert, Mel Scale, Aufbau, Star Life Cycle, FM Synthesis, Linear Transformations, Preferential Attachment, Atmosphere, Carbon Footprint, Fractions, Doppler, Dissolving, PID Controller, Logistic Growth, Bernoulli, Population Dynamics and Ice-Albedo.
+- **Clear data** in a lab panel now also clears the prediction and the ticked steps.
+- Buttons keep readable text when the pointer is on them.
+- The styles of a Learn diagram no longer change the labels of the sim above it.
+- Tapping a chart on a phone shows its values, as pointing with a mouse does.
+- The header shows the atom logo, and page text no longer shines through it.
+- The README no longer claims more than is true about translation, dragging, reduced motion and browser testing.
+
+### Added
+
+- **Learn diagrams can be enlarged**: tap one to open it large, then zoom with the wheel, two fingers, the buttons or the keyboard.
+- **Search by textbook word, in both languages** — *rantai makanan*, *hukum Newton*, *pesawat sederhana*, *food chain* — in any word order, best match first, with near matches when no sim has every word (`src/lib/search.js`, `src/catalog/keywords.js`).
+- **`tests/numbers.spec.js`** moves every slider of all 375 sims to both ends and fails on `NaN`, `Infinity`, `undefined` or an error. `tests/search.spec.js` and `tests/zoom.spec.js` cover the two additions.
+
 ## [1.22.0] — A page for every sim, sitemap, and visitor counts
 
 ### Added

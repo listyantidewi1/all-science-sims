@@ -198,7 +198,7 @@ export function mount(rootEl) {
       'Pick a non-normal parent (Bimodal). Set n = 1. Draw 200 means. Record.',
       'Set n = 5. Click "Draw 100 means". Record. Distribution narrows.',
       'Set n = 30. Distribution becomes nearly normal — that\'s the CLT.',
-      'Verify: SD(sample means) = SD(parent) / √n. Doubling n quarters the variance.',
+      'Verify: SD(sample means) = SD(parent) / √n (your n = 1 row gives SD(parent)). Then double n: by what factor does the variance, SD², change?',
       'Try Skewed and Spike+uniform parents — same convergence to normal at large n.',
     ],
     predict: 'For a sample size n = 100 from a parent with σ = 1, what is the SD of the sample mean?',

@@ -55,14 +55,19 @@ export function mount(rootEl) {
 
     // Top-left readout
     ctx.fillStyle = 'rgba(0,0,0,0.55)';
-    ctx.fillRect(8, 8, 280, 56);
+    const offChart = fc() < fMin || fc() > fMax;
+    ctx.fillRect(8, 8, 280, offChart ? 72 : 56);
     ctx.fillStyle = '#fff';
     ctx.font = 'bold 13px ui-monospace, Menlo, Consolas, monospace';
-    ctx.fillText(`f_c = 1/(2πRC) = ${fc().toFixed(1)} Hz`, 16, 28);
+    ctx.fillText(`f_c = 1/(2πRC) = ${fc().toFixed(fc() < 1 ? 3 : 1)} Hz`, 16, 28);
     ctx.font = '11px ui-monospace, Menlo, Consolas, monospace';
     ctx.fillStyle = 'rgba(120,130,150,0.85)';
     ctx.fillText(`R = ${params.R} Ω   C = ${(params.C * 1e6).toFixed(2)} µF`, 16, 46);
     ctx.fillText(`drive: ${params.drive} Hz   gain ${gainDB(params.drive).toFixed(1)} dB   phase ${phaseDeg(params.drive).toFixed(1)}°`, 16, 60);
+    if (offChart) {
+      ctx.fillStyle = '#fbbf24';
+      ctx.fillText('f_c is outside 1 Hz – 100 kHz: change R or C', 16, 74);
+    }
   }
 
   function drawBode(ctx, x, y, w, h) {
@@ -87,7 +92,9 @@ export function mount(rootEl) {
       ctx.fillText(`10^${dec}`, f2x(f) + 2, y + h - 4);
     }
 
-    // f_c marker
+    // f_c marker and curves stay inside the chart, also when f_c lies outside it
+    ctx.save();
+    ctx.beginPath(); ctx.rect(x, y, w, h); ctx.clip();
     ctx.strokeStyle = 'rgba(251,191,36,0.6)';
     ctx.setLineDash([4, 4]);
     ctx.beginPath();
@@ -121,13 +128,13 @@ export function mount(rootEl) {
       if (i === 0) ctx.moveTo(sx, sy); else ctx.lineTo(sx, sy);
     }
     ctx.stroke();
-    ctx.setLineDash([]);
+    ctx.restore(); // also ends the dashes
 
-    // current drive marker
-    driveMarker = { x: f2x(params.drive), y: dB2y(gainDB(params.drive)) };
+    // current drive marker, at the edge when the gain is below the chart
+    driveMarker = { x: f2x(params.drive), y: Math.min(y + h, dB2y(gainDB(params.drive))) };
     ctx.fillStyle = '#ef4444';
     ctx.beginPath();
-    ctx.arc(f2x(params.drive), dB2y(gainDB(params.drive)), 6, 0, Math.PI * 2);
+    ctx.arc(driveMarker.x, driveMarker.y, 6, 0, Math.PI * 2);
     ctx.fill();
 
     ctx.fillStyle = 'rgba(120,130,150,0.85)';
@@ -229,7 +236,7 @@ export function mount(rootEl) {
     onInput: (v) => { params.C = v / 1e6; } });
   const driveS = slider({ label: 'Drive frequency (Hz)', min: 1, max: 100000, step: 1, value: params.drive,
     onInput: (v) => { params.drive = v; } });
-  const tuneB = button({ label: 'Drive at f_c', primary: true, onClick: () => { params.drive = Math.round(fc()); driveS.value = params.drive; } });
+  const tuneB = button({ label: 'Drive at f_c', primary: true, onClick: () => { params.drive = Math.max(fMin, Math.min(fMax, Math.round(fc()))); driveS.value = params.drive; } });
 
   ctrlPanel.append(RS.el, CS.el, driveS.el, row(tuneB));
 

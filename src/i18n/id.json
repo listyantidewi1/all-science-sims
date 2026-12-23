@@ -74,5 +74,13 @@
   "learn.misconceptions": "Miskonsepsi umum",
   "learn.realWorld": "Di dunia nyata",
   "learn.questions": "Uji pemahaman",
-  "learn.showAnswer": "Lihat jawaban"
+  "learn.showAnswer": "Lihat jawaban",
+  "zoom.open": "Perbesar",
+  "zoom.title": "Gambar diperbesar",
+  "zoom.in": "Perbesar",
+  "zoom.out": "Perkecil",
+  "zoom.fit": "Paskan",
+  "zoom.close": "Tutup",
+  "zoom.hint": "Gulir atau cubit untuk memperbesar, seret untuk menggeser.",
+  "search.near": "Tidak ada simulasi dalam daftar ini yang cocok dengan semua kata. Berikut yang cocok sebagian."
 }

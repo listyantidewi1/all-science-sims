@@ -16,12 +16,12 @@ export default {
   tryThis: {
     en: [
       'Small N₀ — early growth looks exponential, then bends.',
-      'Large r — population shoots up, overshoots K (in continuous logistic, no overshoot).',
+      'Set r to its maximum. Does the population overshoot K, or stop exactly there?',
       'Small K — population levels off quickly.',
     ],
     id: [
       'N₀ kecil — pertumbuhan awal tampak eksponensial, lalu membengkok.',
-      'r besar — populasi meroket, melampaui K (di logistik kontinu, tak ada overshoot).',
+      'Atur r ke nilai tertinggi. Apakah populasi melampaui K, atau berhenti tepat di sana?',
       'K kecil — populasi cepat mendatar.',
     ],
   },

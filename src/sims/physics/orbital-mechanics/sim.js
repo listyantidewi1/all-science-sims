@@ -39,13 +39,12 @@ export function mount(rootEl) {
       const dx = c.cx - body.x, dy = c.cy - body.y;
       const r2 = dx * dx + dy * dy;
       const r = Math.sqrt(r2) + 1;
+      if (r < 18) { mode = 'idle'; trail = []; return; } // fell into the sun
       const a = params.GM / (r2 * r);  // includes 1/r normalization for direction
       body.vx += dx * a * h;
       body.vy += dy * a * h;
       body.x += body.vx * h;
       body.y += body.vy * h;
-      // collision with sun
-      if (r < 18) { mode = 'idle'; trail = []; return; }
     }
     trail.push({ x: body.x, y: body.y });
     if (trail.length > 800) trail.shift();

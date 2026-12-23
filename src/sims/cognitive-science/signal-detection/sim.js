@@ -46,23 +46,29 @@ export function mount(rootEl) {
     ctx.fillStyle = '#0b1220';
     ctx.fillRect(0, 0, W, H);
 
+    // On a phone the charts give up some height so the table stays readable.
+    const narrow = W < 560;
+    const top = narrow ? 18 : 30;
+    const chartH = narrow ? H * 0.45 : H * 0.6;
+
     // Top: distributions
-    chartTop = { x: 30, y: 30, w: W * 0.6 - 30, h: H * 0.6 };
+    chartTop = { x: narrow ? 10 : 30, y: top, w: W * 0.6 - 30, h: chartH };
     drawDistributions(ctx, chartTop.x, chartTop.y, chartTop.w, chartTop.h);
 
     // Right: ROC curve
-    chartROC = { x: W * 0.62, y: 30, w: W * 0.38 - 50, h: H * 0.6 };
+    const rocX = chartTop.x + chartTop.w + 26;
+    chartROC = { x: rocX, y: top, w: W - (narrow ? 10 : 50) - rocX, h: chartH };
     drawROC(ctx, chartROC.x, chartROC.y, chartROC.w, chartROC.h);
 
     // Bottom: confusion matrix
-    const m = metrics();
-    drawConfusion(ctx, 30, H * 0.65, W - 60, H * 0.3, m);
+    if (narrow) drawConfusion(ctx, 10, top + chartH + 32, W - 20, H - top - chartH - 38, true);
+    else drawConfusion(ctx, 30, H * 0.65 + 30, W - 60, H * 0.3 - 30, false);
   }
 
   function drawDistributions(ctx, x, y, w, h) {
     ctx.strokeStyle = 'rgba(120,130,150,0.3)';
     ctx.strokeRect(x, y, w, h);
-    const xMin = -3, xMax = 3 + params.dPrime;
+    const xMin = -3, xMax = Math.max(5.2, 3 + params.dPrime); // the criterion goes up to 5
     const x2 = (v) => x + ((v - xMin) / (xMax - xMin)) * w;
     const yMax = 0.6;
     const y2 = (p) => y + h - (p / yMax) * (h - 16) - 8;
@@ -116,13 +122,20 @@ export function mount(rootEl) {
     ctx.stroke();
     ctx.fillStyle = '#fbbf24';
     ctx.font = 'bold 11px ui-monospace, Menlo, Consolas, monospace';
-    ctx.fillText(`β = ${params.criterion.toFixed(2)}`, x2(params.criterion) + 4, y + 14);
+    const beside = x2(params.criterion) + 4;
+    const atEdge = beside + 60 > x + w; // no room on the right: write on the left of the line
+    ctx.textAlign = atEdge ? 'right' : 'left';
+    ctx.fillText(`β = ${params.criterion.toFixed(2)}`, atEdge ? beside - 8 : beside, y + 14);
+    ctx.textAlign = 'left';
 
-    ctx.fillStyle = 'rgba(120,130,150,0.85)';
+    // Labels in the colours of their curves
+    ctx.fillStyle = '#0ea5e9';
     ctx.font = 'bold 11px system-ui, -apple-system, Roboto, sans-serif';
-    ctx.fillText('Noise (no signal)', x + 8, y - 6);
+    ctx.fillText(w > 220 ? 'Noise (no signal)' : 'Noise', x + 8, y - 6);
     ctx.fillStyle = '#ef4444';
-    ctx.fillText('Noise + Signal', x + w - 110, y - 6);
+    ctx.textAlign = 'right';
+    ctx.fillText('Noise + Signal', x + w - 8, y - 6);
+    ctx.textAlign = 'left';
   }
 
   function drawROC(ctx, x, y, w, h) {
@@ -164,38 +177,56 @@ export function mount(rootEl) {
     ctx.fill();
   }
 
-  function drawConfusion(ctx, x, y, w, h) {
-    const cellH = (h - 30) / 2;
-    const cellW = (w - 80) / 2;
-    const startX = x + 80, startY = y + 30;
-    const labels = [['Hit', '#10b981'], ['Miss', '#fbbf24'], ['False alarm', '#ef4444'], ['Correct rej.', '#0ea5e9']];
+  // Columns run in the same direction as the evidence axis above: left of the
+  // criterion the observer says no, right of it yes. So the YES column holds
+  // hits and false alarms, and each row (signal / no signal) adds up to 100%.
+  function drawConfusion(ctx, x, y, w, h, narrow) {
+    const cellH = h / 2;
+    const gutter = narrow ? 56 : 80;
+    const cellW = (w - gutter) / 2;
+    const startX = x + gutter;
     const m = metrics();
-    const vals = [m.hit, m.miss, m.fa, m.cr];
+    const rows = [
+      ['signal',    [['Miss', '#fbbf24', m.miss], ['Hit', '#10b981', m.hit]]],
+      ['no signal', [['Correct rej.', '#0ea5e9', m.cr], ['False alarm', '#ef4444', m.fa]]],
+    ];
     ctx.fillStyle = 'rgba(120,130,150,0.85)';
     ctx.font = 'bold 11px system-ui, -apple-system, Roboto, sans-serif';
-    ctx.fillText('Confusion matrix (probabilities)', x, y);
-    ctx.fillText('respond YES', startX + cellW * 0.3, y + 24);
-    ctx.fillText('respond NO',  startX + cellW + cellW * 0.3, y + 24);
-    ctx.save(); ctx.translate(x + 4, startY + cellH); ctx.rotate(-Math.PI / 2);
-    ctx.fillText('signal     none   ', 0, 0);
-    ctx.restore();
+    if (w > 640) ctx.fillText('Confusion matrix (probabilities)', x, y - 6);
+    ctx.textAlign = 'center';
+    ctx.fillText('respond NO', startX + cellW * 0.5, y - 6);
+    ctx.fillText('respond YES', startX + cellW * 1.5, y - 6);
+    ctx.textAlign = 'left';
 
-    for (let r = 0; r < 2; r++) {
-      for (let c = 0; c < 2; c++) {
-        const idx = r * 2 + (1 - c);
-        const cx = startX + c * cellW, cy = startY + r * cellH;
-        ctx.fillStyle = labels[idx][1] + '33';
+    rows.forEach(([rowLabel, cells], r) => {
+      const cy = y + r * cellH;
+      ctx.fillStyle = 'rgba(120,130,150,0.85)';
+      ctx.font = 'bold 11px system-ui, -apple-system, Roboto, sans-serif';
+      ctx.fillText(rowLabel, x, cy + cellH / 2 + 4);
+      cells.forEach(([name, color, p], c) => {
+        const cx = startX + c * cellW;
+        ctx.fillStyle = color + '33';
         ctx.fillRect(cx, cy, cellW, cellH);
-        ctx.strokeStyle = labels[idx][1];
+        ctx.strokeStyle = color;
         ctx.strokeRect(cx, cy, cellW, cellH);
-        ctx.fillStyle = labels[idx][1];
-        ctx.font = 'bold 13px ui-monospace, Menlo, Consolas, monospace';
-        ctx.fillText(labels[idx][0], cx + 8, cy + 18);
-        ctx.fillStyle = '#fff';
-        ctx.font = 'bold 22px ui-monospace, Menlo, Consolas, monospace';
-        ctx.fillText(`${(vals[idx] * 100).toFixed(1)}%`, cx + 8, cy + cellH - 12);
-      }
-    }
+        ctx.fillStyle = color;
+        if (cellH < 50) {   // too low for two lines: name left, number right
+          ctx.font = `bold ${narrow ? 10 : 13}px system-ui, -apple-system, Roboto, sans-serif`;
+          ctx.fillText(name, cx + 6, cy + cellH / 2 + 4);
+          ctx.fillStyle = '#fff';
+          ctx.font = `bold ${narrow ? 13 : 18}px ui-monospace, Menlo, Consolas, monospace`;
+          ctx.textAlign = 'right';
+          ctx.fillText(`${(p * 100).toFixed(1)}%`, cx + cellW - 6, cy + cellH / 2 + 5);
+          ctx.textAlign = 'left';
+        } else {
+          ctx.font = 'bold 13px ui-monospace, Menlo, Consolas, monospace';
+          ctx.fillText(name, cx + 8, cy + 18);
+          ctx.fillStyle = '#fff';
+          ctx.font = 'bold 22px ui-monospace, Menlo, Consolas, monospace';
+          ctx.fillText(`${(p * 100).toFixed(1)}%`, cx + 8, cy + cellH - 12);
+        }
+      });
+    });
   }
 
   // Drag the criterion line
@@ -207,12 +238,12 @@ export function mount(rootEl) {
     },
     handles: () => {
       if (!chartTop) return [];
-      const xMin = -3, xMax = 3 + params.dPrime;
+      const xMin = -3, xMax = Math.max(5.2, 3 + params.dPrime); // the criterion goes up to 5
       const x = chartTop.x + ((params.criterion - xMin) / (xMax - xMin)) * chartTop.w;
       return [{ id: 'beta', x: Math.max(chartTop.x, Math.min(chartTop.x + chartTop.w, x)), y: chartTop.y + chartTop.h / 2, label: 'Criterion line (beta)' }];
     },
     onDrag(_id, sx) {
-      const xMin = -3, xMax = 3 + params.dPrime;
+      const xMin = -3, xMax = Math.max(5.2, 3 + params.dPrime); // the criterion goes up to 5
       const u = (sx - chartTop.x) / chartTop.w;
       params.criterion = xMin + u * (xMax - xMin);
       cS.value = params.criterion;

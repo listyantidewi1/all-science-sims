@@ -17,12 +17,12 @@ export default {
     en: [
       'Build neon (Z=10) — what is the electron configuration?',
       'Add three electrons to a 2p set — do they pair up or spread out?',
-      'Build iron (Z=26) — what subshell ends up half-filled?',
+      'Build manganese (Z=25) — which subshell ends up half-filled? Is it still half-filled in iron (Z=26)?',
     ],
     id: [
       'Bangun neon (Z=10) — apa konfigurasi elektronnya?',
       'Tambahkan tiga elektron ke 2p — apakah mereka berpasangan atau menyebar?',
-      'Bangun besi (Z=26) — subkulit mana yang setengah penuh?',
+      'Bangun mangan (Z=25) — subkulit mana yang setengah penuh? Apakah masih setengah penuh pada besi (Z=26)?',
     ],
   },
 

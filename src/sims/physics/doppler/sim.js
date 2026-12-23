@@ -111,7 +111,7 @@ export function mount(rootEl) {
       const nx = dx / r, ny = dy / r;
       const vAlong = source.vx * nx + source.vy * ny; // positive: source moving toward observer
       const denom = params.speedSound - vAlong;
-      fObs = denom > 1 ? params.freqSrc * params.speedSound / denom : null;
+      fObs = denom > 0 ? params.freqSrc * params.speedSound / denom : null;
     }
 
     // Mach cone if supersonic
@@ -208,9 +208,9 @@ export function mount(rootEl) {
       { key: 'v',    label: 'v_source (px/s)', format: (v) => v.toFixed(1) },
       { key: 'c',    label: 'c (px/s)',        format: (v) => v.toFixed(0) },
       { key: 'f',    label: 'f source (Hz)',   format: (v) => v.toFixed(2) },
-      { key: 'fApp', label: "f' approaching",  format: (v) => v.toFixed(3) },
+      { key: 'fApp', label: "f' approaching",  format: (v) => v == null ? '–' : v.toFixed(3) },
       { key: 'fRec', label: "f' receding",     format: (v) => v.toFixed(3) },
-      { key: 'rApp', label: 'shift % approach', format: (v) => v.toFixed(1) + '%' },
+      { key: 'rApp', label: 'shift % approach', format: (v) => v == null ? '–' : v.toFixed(1) + '%' },
     ],
     procedure: [
       'Set source speed = 30 px/s, c = 120, f = 1.5 Hz. Predict approaching f.',
@@ -222,13 +222,13 @@ export function mount(rootEl) {
     predict: 'A 1000 Hz siren moves at 50 m/s through still air (c = 343 m/s). What frequency do you hear approaching? Receding?',
     source: () => {
       const v = params.speedSrc, c = params.speedSound, f = params.freqSrc;
-      const fApp = f * c / (c - v);
+      const fApp = v < c ? f * c / (c - v) : null; // at or above the speed of sound no wave runs ahead of the source
       const fRec = f * c / (c + v);
       return {
         v, c, f,
         fApp,
         fRec,
-        rApp: (fApp - f) / f * 100,
+        rApp: fApp == null ? null : (fApp - f) / f * 100,
       };
     },
   });

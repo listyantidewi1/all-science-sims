@@ -1,11 +1,12 @@
 import { t, tr, getLocale } from '../i18n/index.js';
-import { SUBJECTS, SUBJECT_BY_ID } from '../catalog/subjects.js';
+import { SUBJECTS } from '../catalog/subjects.js';
 import { SIMS, simsBySubject, findSim } from '../catalog/index.js';
 import { simCard } from '../components/sim-card.js';
 import { getFavorites, onFavoritesChange } from '../lib/store.js';
 import { levelFilter } from '../components/level-filter.js';
 import { LEVELS, getLevelFilter, onLevelFilterChange, simMatchesLevel } from '../lib/levels.js';
 import { href, onRouteChange } from '../lib/routes.js';
+import { searchSims } from '../lib/search.js';
 
 // One pick per subject — the order matches SUBJECTS so the featured grid
 // reads top-to-bottom in the same sequence as the subject tiles above.
@@ -25,17 +26,6 @@ const FEATURED_IDS = [
   'psychology/stroop-test',
   'cognitive-science/optical-illusions',
 ];
-
-function matchSim(sim, q) {
-  const hay = [
-    tr(sim.title), tr(sim.description),
-    sim.title.en, sim.title.id,
-    sim.id,
-    tr(SUBJECT_BY_ID[sim.subject].name),
-    ...(sim.topics || []),
-  ].join(' ').toLowerCase();
-  return hay.includes(q);
-}
 
 export function renderHome(main) {
   const hero = document.createElement('section');
@@ -161,7 +151,7 @@ export function renderHome(main) {
 
   // Search wiring
   function applySearch() {
-    const q = searchInput.value.trim().toLowerCase();
+    const q = searchInput.value.trim();
     const browseSections = [subjTitle, grid, favTitle, favGrid, fTitle, fGrid];
     if (!q) {
       resultsTitle.style.display = 'none';
@@ -171,12 +161,12 @@ export function renderHome(main) {
       renderFavorites();
       return;
     }
-    const hits = byLevel(SIMS).filter((s) => matchSim(s, q));
+    const { hits, near } = searchSims(byLevel(SIMS), q);
     resultsGrid.innerHTML = '';
     for (const sim of hits) resultsGrid.appendChild(simCard(sim));
     resultsTitle.style.display = '';
     resultsGrid.style.display = '';
-    searchCount.textContent = t('search.matches', { n: hits.length });
+    searchCount.textContent = near ? t('search.near') : t('search.matches', { n: hits.length });
     browseSections.forEach((el) => { el.style.display = 'none'; });
   }
   searchInput.addEventListener('input', applySearch);

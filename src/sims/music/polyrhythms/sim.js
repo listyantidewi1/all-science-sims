@@ -58,18 +58,18 @@ export function mount(rootEl) {
     ctx.fillStyle = '#0b1220';
     ctx.fillRect(0, 0, W, H);
 
-    const padX = 50;
-    // Two horizontal "rails" — top for N, bottom for M.
-    const railH = 80;
+    // Two horizontal "rails" — top for N, bottom for M — and the combined strip.
+    // On a phone they are squeezed so that all three stay inside the picture.
+    const small = H < 400;
+    const padX = small ? 24 : 50;
+    const gapY = small ? 14 : 50;
+    const railH = small ? (H - 28) / 3 - gapY : 80;
     const railW = W - padX * 2;
-    const topY = 80, botY = topY + railH + 50;
-
-    drawRail(ctx, padX, topY, railW, railH, params.N, '#fbbf24', `${params.N}-pulse`);
-    drawRail(ctx, padX, botY, railW, railH, params.M, '#0ea5e9', `${params.M}-pulse`);
+    const topY = small ? 34 : 80, botY = topY + railH + gapY;
 
     // Combined rhythm strip — show beats from both as ticks on a shared timeline
-    const combY = botY + railH + 50;
-    const combH = 60;
+    const combY = botY + railH + gapY;
+    const combH = small ? railH : 60;
     ctx.strokeStyle = 'rgba(120,130,150,0.3)';
     ctx.strokeRect(padX, combY, railW, combH);
     ctx.fillStyle = 'rgba(120,130,150,0.85)';
@@ -96,14 +96,25 @@ export function mount(rootEl) {
     ctx.moveTo(px, topY); ctx.lineTo(px, combY + combH);
     ctx.stroke();
 
+    // Dots go over the line, so the number of a sounding beat stays readable.
+    drawRail(ctx, padX, topY, railW, railH, params.N, '#fbbf24', `${params.N}-pulse`);
+    drawRail(ctx, padX, botY, railW, railH, params.M, '#0ea5e9', `${params.M}-pulse`);
+
     // Readouts
+    const grid = lcm(params.N, params.M);
+    if (small) {
+      ctx.fillStyle = '#fff';
+      ctx.font = 'bold 11px system-ui, -apple-system, Roboto, sans-serif';
+      ctx.fillText(`${params.N} : ${params.M}   ·   ${params.bpm} bpm   ·   shared grid: ${grid} steps`, padX, 14);
+      return;
+    }
     ctx.fillStyle = 'rgba(0,0,0,0.55)';
     ctx.fillRect(8, 8, 320, 50);
     ctx.fillStyle = '#fff';
     ctx.font = 'bold 16px system-ui, -apple-system, Roboto, sans-serif';
     ctx.fillText(`Polyrhythm  ${params.N} : ${params.M}`, 16, 30);
     ctx.font = '11px ui-monospace, Menlo, Consolas, monospace';
-    ctx.fillText(`Tempo: ${params.bpm} bpm   ·   alignment every ${lcm(params.N, params.M)} pulses`, 16, 48);
+    ctx.fillText(`Tempo: ${params.bpm} bpm   ·   shared grid: ${grid} steps`, 16, 48);
   }
 
   function drawRail(ctx, x, y, w, h, n, color, label) {
@@ -112,17 +123,22 @@ export function mount(rootEl) {
     ctx.fillStyle = 'rgba(120,130,150,0.85)';
     ctx.font = 'bold 11px system-ui, -apple-system, Roboto, sans-serif';
     ctx.fillText(label, x, y - 4);
+    // Each dot sits where its click falls, at the start of its share of the
+    // cycle: the red line reaches the dot at the moment it sounds, and beats
+    // that sound together stand above each other.
+    const step = w / n;
+    const rIdle = Math.min(12, step * 0.42), rOn = Math.min(18, h / 2 - 2, step * 0.6);
     for (let i = 0; i < n; i++) {
-      const px = x + (i / n) * w;
+      const px = x + i * step;
       const beatActive = Math.floor(phase * n) === i;
       ctx.fillStyle = beatActive ? color : color + '55';
       ctx.beginPath();
-      ctx.arc(px + (w / n) / 2, y + h / 2, beatActive ? 18 : 12, 0, Math.PI * 2);
+      ctx.arc(px, y + h / 2, beatActive ? rOn : rIdle, 0, Math.PI * 2);
       ctx.fill();
       ctx.fillStyle = '#fff';
       ctx.font = 'bold 11px ui-monospace, Menlo, Consolas, monospace';
       ctx.textAlign = 'center';
-      ctx.fillText(String(i + 1), px + (w / n) / 2, y + h / 2 + 4);
+      ctx.fillText(String(i + 1), px, y + h / 2 + 4);
       ctx.textAlign = 'left';
     }
   }
@@ -130,11 +146,17 @@ export function mount(rootEl) {
   function gcd(a, b) { return b === 0 ? a : gcd(b, a % b); }
   function lcm(a, b) { return a * b / gcd(a, b); }
 
+  // After a change of N or M in mid-cycle, wait for the next dot instead of
+  // clicking at once between two dots.
+  function syncBeats() {
+    lastBeats = { N: Math.floor(phase * params.N), M: Math.floor(phase * params.M) };
+  }
+
   // controls
   const NS = slider({ label: 'Top rhythm N', min: 2, max: 11, step: 1, value: params.N,
-    onInput: (v) => { params.N = v; lastBeats.N = -1; } });
+    onInput: (v) => { params.N = v; syncBeats(); } });
   const MS = slider({ label: 'Bottom rhythm M', min: 2, max: 11, step: 1, value: params.M,
-    onInput: (v) => { params.M = v; lastBeats.M = -1; } });
+    onInput: (v) => { params.M = v; syncBeats(); } });
   const tS = slider({ label: 'Tempo (bpm)', min: 30, max: 240, step: 1, value: params.bpm,
     onInput: (v) => { params.bpm = v; } });
   const presetRow = document.createElement('div');
@@ -142,7 +164,7 @@ export function mount(rootEl) {
   for (const [n, m] of [[3, 2], [3, 4], [4, 5], [5, 7], [7, 11]]) {
     const b = button({ label: `${n}:${m}`, onClick: () => {
       params.N = n; params.M = m; NS.value = n; MS.value = m;
-      lastBeats = { N: -1, M: -1 };
+      syncBeats();
     } });
     presetRow.appendChild(b.el);
   }

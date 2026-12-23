@@ -60,7 +60,7 @@ export function mount(rootEl) {
       ctx.strokeStyle = 'rgba(236,72,153,0.5)';
       ctx.lineWidth = 1;
       ctx.setLineDash([4, 4]);
-      ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx + tanPx / Math.tan(t), cy - tanPx); ctx.stroke(); // extended radius
+      ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx + (tanPx ? tanPx / Math.tan(t) : R), cy - tanPx); ctx.stroke(); // extended radius
       ctx.setLineDash([]);
       ctx.strokeStyle = '#ec4899';
       ctx.lineWidth = 3;

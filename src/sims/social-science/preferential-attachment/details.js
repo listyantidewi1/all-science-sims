@@ -17,12 +17,12 @@ export default {
     en: [
       'Run preferential attachment to 200 nodes — find the biggest hub.',
       'Switch to uniform — does any node become a giant hub?',
-      'Increase m (links per new node) — does diameter shrink?',
+      'Increase m (links per new node) and press Reset — what happens to the max degree at 200 nodes?',
     ],
     id: [
       'Jalankan preferential attachment hingga 200 simpul — cari hub terbesar.',
       'Beralih ke uniform — apakah ada simpul yang jadi hub raksasa?',
-      'Naikkan m (jumlah link per simpul baru) — apakah diameter mengecil?',
+      'Naikkan m (jumlah link per simpul baru) dan tekan Reset — apa yang terjadi pada derajat terbesar (max degree) saat mencapai 200 simpul?',
     ],
   },
 

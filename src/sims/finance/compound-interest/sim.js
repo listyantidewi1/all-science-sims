@@ -58,7 +58,7 @@ export function mount(rootEl) {
     ctx.strokeStyle = 'rgba(120,130,150,0.4)';
     ctx.strokeRect(padX, padY, gW, gH);
 
-    const maxY = Math.max(r.finalCompound, r.finalSimple, r.finalPrincipal) * 1.05;
+    const maxY = Math.max(r.finalCompound, r.finalSimple, r.finalPrincipal) * 1.05 || 1; // nothing saved: keep an empty chart
     const x2 = (yr) => padX + (yr / params.years) * gW;
     const y2 = (v) => padY + gH - (v / maxY) * gH;
     chartRect.maxY = maxY;

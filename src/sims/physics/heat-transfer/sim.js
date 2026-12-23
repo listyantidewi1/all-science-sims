@@ -51,8 +51,10 @@ export function mount(rootEl) {
   // ---- physics -----------------------------------------------------------
   function stepRod(dt) {
     const a = MATERIALS[st.mat].alpha * 60;
-    for (let s = 0; s < 4; s++) {
-      const h = dt / 4;
+    // Explicit steps stay stable only while a·h < 0.5, so a long frame on a slow device needs more of them.
+    const steps = Math.max(4, Math.ceil(a * dt / 0.25));
+    for (let s = 0; s < steps; s++) {
+      const h = dt / steps;
       const next = rod.slice();
       next[0] += (FLAME - rod[0]) * 3 * h;
       for (let i = 1; i < CELLS - 1; i++) {

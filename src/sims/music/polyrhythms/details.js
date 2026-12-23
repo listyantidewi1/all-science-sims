@@ -3,24 +3,24 @@
 export default {
   objectives: {
     en: [
-      'Hear how N:M rhythms align every LCM(N, M) pulses.',
+      'Hear how N:M rhythms fit on one shared grid of LCM(N, M) steps.',
       'See visually that 3:4 differs from 5:4 and 5:7.',
       'Build intuition for compound time signatures.',
     ],
     id: [
-      'Dengar bagaimana ritme N:M sejajar setiap LCM(N, M) pulsa.',
+      'Dengar bagaimana ritme N:M pas pada satu kisi bersama sebanyak KPK(N, M) langkah.',
       'Lihat bahwa 3:4 berbeda dari 5:4 dan 5:7 secara visual.',
       'Membangun intuisi tanda birama majemuk.',
     ],
   },  tryThis: {
     en: [
       '3:2 — the simplest polyrhythm; very common in jazz and Latin music.',
-      '3:4 — the "hemiola" of classical music; you cannot tap both at once until you slow it down.',
+      '3:4 — a cross-rhythm much used by classical composers; most people cannot tap both at once until they slow it down.',
       '5:7 or 7:11 — what dense polyrhythms feel like.',
     ],
     id: [
       '3:2 — poliritme paling sederhana; sangat umum dalam jazz dan musik Latin.',
-      '3:4 — "hemiola" musik klasik; Anda tidak bisa mengetuk keduanya sekaligus sampai melambat.',
+      '3:4 — ritme silang yang sering dipakai komponis klasik; kebanyakan orang tidak bisa mengetuk keduanya sekaligus sebelum temponya diperlambat.',
       '5:7 atau 7:11 — rasanya poliritme rapat.',
     ],
   },
@@ -100,7 +100,7 @@ export default {
         ['Cycle', 'The stretch of time after which the whole pattern repeats; both rails start together at the beginning of each cycle.'],
         ['Tempo', 'How fast the music goes, counted in beats per minute (bpm).'],
         ['Least common multiple (LCM)', 'The smallest number that both N and M divide into; it is the number of grid steps needed to place every pulse of both rails.'],
-        ['Hemiola', 'The musical name for three beats against two (or three against four), common in Western classical, Latin and African music.'],
+        ['Hemiola', 'The musical name for three beats against two (3:2), common in Western classical, Latin and African music.'],
         ['Downbeat', 'The first beat of a cycle, where all the pulses line up.'],
       ],
       id: [
@@ -109,7 +109,7 @@ export default {
         ['Siklus', 'Rentang waktu setelah seluruh pola berulang; kedua rel mulai bersamaan di awal tiap siklus.'],
         ['Tempo', 'Seberapa cepat musik berjalan, dihitung dalam ketukan per menit (bpm).'],
         ['Kelipatan persekutuan terkecil (KPK)', 'Bilangan terkecil yang habis dibagi N maupun M; itulah banyaknya langkah kisi yang diperlukan untuk menempatkan semua pulsa kedua rel.'],
-        ['Hemiola', 'Nama musik untuk tiga ketukan lawan dua (atau tiga lawan empat), umum dalam musik klasik Barat, Latin, dan Afrika.'],
+        ['Hemiola', 'Nama musik untuk tiga ketukan lawan dua (3:2), umum dalam musik klasik Barat, Latin, dan Afrika.'],
         ['Ketukan pertama (downbeat)', 'Ketukan pertama suatu siklus, tempat semua pulsa bertemu.'],
       ],
     },

@@ -15,12 +15,12 @@ export default {
   },
   tryThis: {
     en: [
-      'Set predation rate to zero — what happens to prey?',
+      'Set the predation rate β and the predator gain δ to zero and press Reset — what happens to the prey, and what happens to the predators?',
       'Crank predation up — does the system still oscillate?',
       'Find a parameter set where both populations stabilize.',
     ],
     id: [
-      'Atur laju pemangsaan ke nol — apa yang terjadi pada mangsa?',
+      'Atur laju pemangsaan β dan pertumbuhan pemangsa δ ke nol, lalu tekan Reset — apa yang terjadi pada mangsa, dan apa yang terjadi pada pemangsa?',
       'Naikkan laju pemangsaan tinggi — apakah sistem masih berosilasi?',
       'Cari kombinasi parameter di mana kedua populasi stabil.',
     ],

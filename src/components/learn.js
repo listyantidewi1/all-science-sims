@@ -3,6 +3,19 @@ import { t, tr, getLocale } from '../i18n/index.js';
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 /**
+ * A <style> inside an inline SVG applies to the whole page, so a figure's rule for
+ * `text` also restyled the labels of sims that draw with SVG. Limit every rule to
+ * the figure and its enlarged copy. The figures use plain selectors only.
+ */
+function scopeStyles(svg) {
+  return svg.replace(/<style>([\s\S]*?)<\/style>/g, (_, css) => {
+    const scoped = css.replace(/([^{}]+)(\{[^{}]*\})/g, (__, selectors, body) =>
+      selectors.split(',').map((s) => `:is(.learn__figure, .zoom__sheet) ${s.trim()}`).join(',') + body);
+    return `<style>${scoped}</style>`;
+  });
+}
+
+/**
  * "Learn" section built from details.js `learn` block:
  *   background (paragraphs), figure { svg(lang), caption }, keyIdeas,
  *   vocabulary [[term, def]], misconceptions [[myth, fix]], realWorld,
@@ -23,7 +36,7 @@ export function buildLearn(learn) {
     if (fig && typeof fig.svg === 'function') {
       let svg = '';
       try { svg = fig.svg(lang); } catch (e) { console.warn('learn figure failed', e); }
-      if (svg) figHtml = `<figure class="learn__figure">${svg}${fig.caption ? `<figcaption>${esc(tr(fig.caption))}</figcaption>` : ''}</figure>`;
+      if (svg) figHtml = `<figure class="learn__figure">${scopeStyles(svg)}<button type="button" class="btn learn__zoom"><span aria-hidden="true">🔍</span> ${t('zoom.open')}</button>${fig.caption ? `<figcaption>${esc(tr(fig.caption))}</figcaption>` : ''}</figure>`;
     }
     const paras = (background || []).map((p) => `<p>${esc(p)}</p>`).join('');
     parts.push(section('learn.background', `<div class="learn__science">${figHtml}<div class="learn__prose">${paras}</div></div>`, true));

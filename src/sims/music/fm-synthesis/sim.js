@@ -116,7 +116,8 @@ export function mount(rootEl) {
     onInput: (v) => { params.I = v; syncAudio(); } });
   const presetRow = document.createElement('div');
   presetRow.className = 'ctrl-row';
-  for (const [n, p] of [['Vibrato', { ratio: 1, I: 0.3 }], ['Bell', { ratio: 1, I: 5 }], ['Bass', { ratio: 0.5, I: 3 }], ['Wood', { ratio: 3, I: 2 }]]) {
+  // Bell needs a ratio that is not a simple fraction, so its overtones are inharmonic.
+  for (const [n, p] of [['Vibrato', { ratio: 1, I: 0.3 }], ['Bell', { ratio: 1.4, I: 5 }], ['Bass', { ratio: 0.5, I: 3 }], ['Wood', { ratio: 3, I: 2 }]]) {
     const b = button({ label: n, onClick: () => { Object.assign(params, p); rS.value = params.ratio; iS.value = params.I; syncAudio(); } });
     presetRow.appendChild(b.el);
   }

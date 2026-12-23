@@ -2,8 +2,11 @@ import { createCanvas, loop } from '../../../lib/canvas.js';
 import { slider, button, row } from '../../../lib/controls.js';
 import { dragHandle } from '../../../lib/handle.js';
 import { labPanel } from '../../../lib/lab.js';
+import { getLocale } from '../../../i18n/index.js';
 
+const T = (en, id) => (getLocale() === 'id' ? id : en);
 const rho = 1000; // kg/m³
+const P_VAPOUR = 2300; // Pa: water at 20 °C boils below this pressure
 
 export function mount(rootEl) {
   const canvasWrap = document.createElement('div');
@@ -49,8 +52,9 @@ export function mount(rootEl) {
     ctx.fillStyle = '#0b1220';
     ctx.fillRect(0, 0, W, H);
 
-    const pipeY = H * 0.4;
-    const pipeMaxH = H * 0.5;
+    // Room above the pipe for the readout and the three pressure gauges.
+    const pipeY = H * 0.66;
+    const pipeMaxH = H * 0.42;
     const x0 = 50, x1 = W - 50;
     const pipeW = x1 - x0;
 
@@ -91,22 +95,23 @@ export function mount(rootEl) {
       const px = x0 + u * pipeW;
       const A = pipeProfile(u);
       const top = pipeY - pipeMaxH * A / 2;
+      const stalk = H * 0.07;
       ctx.strokeStyle = '#fbbf24';
       ctx.beginPath();
-      ctx.moveTo(px, top); ctx.lineTo(px, top - 60);
+      ctx.moveTo(px, top); ctx.lineTo(px, top - stalk);
       ctx.stroke();
       const Pval = P(u);
-      const Pnorm = (Pval - 50000) / 100000;
+      const Pnorm = Math.max(-0.4, Math.min(1.2, (Pval - 50000) / 100000));
       const radius = 8 + Pnorm * 14;
       ctx.fillStyle = `rgba(251,191,36,${0.4 + Pnorm * 0.5})`;
       ctx.beginPath();
-      ctx.arc(px, top - 70, radius, 0, Math.PI * 2);
+      ctx.arc(px, top - stalk - radius, radius, 0, Math.PI * 2);
       ctx.fill();
       ctx.fillStyle = '#fff';
       ctx.font = 'bold 10px ui-monospace, Menlo, Consolas, monospace';
       ctx.textAlign = 'center';
-      ctx.fillText(`${(Pval / 1000).toFixed(1)} kPa`, px, top - 88);
-      ctx.fillText(`v = ${v(u).toFixed(2)} m/s`, px, top - 100);
+      ctx.fillText(`${(Pval / 1000).toFixed(1)} kPa`, px, top - stalk - radius * 2 - 6);
+      ctx.fillText(`v = ${v(u).toFixed(2)} m/s`, px, top - stalk - radius * 2 - 18);
       ctx.fillText(label, px, top + 22);
       ctx.textAlign = 'left';
     }
@@ -117,16 +122,28 @@ export function mount(rootEl) {
     // Header
     const v_mid = v(0.5);
     const P_mid = P(0.5);
-    ctx.fillStyle = 'rgba(0,0,0,0.55)';
-    ctx.fillRect(8, 8, 320, 70);
-    ctx.fillStyle = '#fff';
-    ctx.font = 'bold 13px ui-monospace, Menlo, Consolas, monospace';
-    ctx.fillText(`Continuity:  A₁ v₁ = A₂ v₂`, 16, 28);
-    ctx.fillStyle = '#10b981';
-    ctx.font = '11px ui-monospace, Menlo, Consolas, monospace';
-    ctx.fillText(`v_middle = v₁ · (A₁/A₂) = ${v_mid.toFixed(2)} m/s`, 16, 46);
-    ctx.fillStyle = '#fbbf24';
-    ctx.fillText(`P_middle = P₁ + ½ρ(v₁² − v_middle²) = ${(P_mid / 1000).toFixed(2)} kPa`, 16, 62);
+    // On a small canvas the box would cover the gauges, which show the same numbers.
+    if (H >= 410) {
+      ctx.fillStyle = 'rgba(0,0,0,0.55)';
+      ctx.fillRect(8, 8, 320, 70);
+      ctx.fillStyle = '#fff';
+      ctx.font = 'bold 13px ui-monospace, Menlo, Consolas, monospace';
+      ctx.fillText(`Continuity:  A₁ v₁ = A₂ v₂`, 16, 28);
+      ctx.fillStyle = '#10b981';
+      ctx.font = '11px ui-monospace, Menlo, Consolas, monospace';
+      ctx.fillText(`v_middle = v₁ · (A₁/A₂) = ${v_mid.toFixed(2)} m/s`, 16, 46);
+      ctx.fillStyle = '#fbbf24';
+      ctx.fillText(`P_middle = P₁ + ½ρ(v₁² − v_middle²) = ${(P_mid / 1000).toFixed(2)} kPa`, 16, 62);
+    }
+    if (P_mid < P_VAPOUR) {
+      ctx.fillStyle = 'rgba(127,29,29,0.92)';
+      ctx.fillRect(8, H - 46, W - 16, 38);
+      ctx.fillStyle = '#fff';
+      ctx.font = '12px system-ui, -apple-system, Roboto, sans-serif';
+      ctx.fillText(T('Not possible for real water: below 2.3 kPa it boils in the narrow part (cavitation).',
+        'Tidak mungkin untuk air sungguhan: di bawah 2,3 kPa air mendidih di bagian sempit (kavitasi).'), 16, H - 30, W - 32);
+      ctx.fillText(T('Open the pipe, slow the flow or raise P₁.', 'Lebarkan pipa, perlambat aliran, atau naikkan P₁.'), 16, H - 14, W - 32);
+    }
   }
 
   // controls

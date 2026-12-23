@@ -10,19 +10,19 @@ export default {
     id: [
       'Melihat persamaan FM: y(t) = sin(ωc·t + I·sin(ωm·t)).',
       'Menghubungkan indeks modulasi I dengan penyebaran spektral.',
-      'Mendengar nada bel, kuningan, bass, dan perkusi dari satu algoritma.',
+      'Mendengar nada bel, alat musik tiup logam, bass, dan perkusi dari satu algoritma.',
     ],
   },
   tryThis: {
     en: [
-      'Ratio 1:1, low I — slight vibrato.',
-      'Ratio 1:1, high I — bell-like clang.',
-      'Ratio 1:3 — woody timbre.',
+      'Ratio 1, I = 0.3: compare it with I = 0. Do you hear a wobble, or a slightly different tone colour?',
+      'Keep I = 5 and switch the ratio between 1 and 1.4. Which one sounds like a bell?',
+      'Press Wood (ratio 3, I = 2). What changes in the waveform and in the sound?',
     ],
     id: [
-      'Rasio 1:1, I rendah — vibrato sedikit.',
-      'Rasio 1:1, I tinggi — bel berdentang.',
-      'Rasio 1:3 — timbre kayu.',
+      'Rasio 1, I = 0,3: bandingkan dengan I = 0. Apakah terdengar getaran nada, atau warna suara yang sedikit berbeda?',
+      'Pertahankan I = 5 dan ganti rasionya antara 1 dan 1,4. Mana yang terdengar seperti bel?',
+      'Tekan Wood (rasio 3, I = 2). Apa yang berubah pada gelombang dan pada bunyinya?',
     ],
   },
 
@@ -32,20 +32,20 @@ export default {
       en: [
         'A sine oscillator produces the plainest possible tone: one frequency, no overtones. Frequency modulation (FM) takes that oscillator, called the carrier, and makes its frequency rise and fall under the control of a second oscillator, the modulator. If the modulator is slow (a few hertz) and the swing is small, you hear a wobble in pitch, which musicians call vibrato. If the modulator runs at an audio frequency (tens to thousands of hertz), the ear can no longer follow the wobble. Instead it hears a new, steady timbre, because the modulation creates extra frequencies, called sidebands, that were not present in either oscillator.',
         'The simulation computes y(t) = sin(2π·fc·t + I·sin(2π·fm·t)), and the audio graph does the same thing by adding the modulator\'s output, scaled by fm·I, to the carrier\'s frequency. I is the modulation index: the peak frequency swing Δf divided by the modulator frequency, I = Δf / fm. Fourier analysis shows that the sidebands sit at fc ± fm, fc ± 2fm, fc ± 3fm and so on, with amplitudes given by Bessel functions of I. As a rule of thumb about I + 1 pairs of sidebands carry noticeable energy, so turning I up spreads the sound across a wider band of frequencies and makes it brighter and harsher, without making it louder.',
-        'The three sliders map directly onto the equation. The carrier frequency fc sets the pitch for whole-number ratios. The ratio fm / fc decides where the sidebands land: with a whole-number ratio (1, 2, 3) every sideband is a multiple of fc, so the spectrum is harmonic and the sound is clearly pitched; with ratio 0.5 the sidebands are spaced fc/2 apart, so the lowest component, and the perceived pitch, drops an octave (the Bass preset). A ratio that is not a simple fraction, such as 1.41, scatters the sidebands into an inharmonic spectrum, which is what gives bells and gongs their metallic clang. The waveform panel shows 50 ms of the output; you can see the cycles bunch up and stretch out as the frequency swings.',
+        'The three sliders map directly onto the equation. The carrier frequency fc sets the pitch for whole-number ratios. The ratio fm / fc decides where the sidebands land: with a whole-number ratio (1, 2, 3) every sideband is a multiple of fc, so the spectrum is harmonic and the sound is clearly pitched; with ratio 0.5 the sidebands are spaced fc/2 apart, so the lowest component, and the perceived pitch, drops an octave (the Bass preset). A ratio that is not a simple fraction, such as 1.4 (the Bell preset), scatters the sidebands into an inharmonic spectrum, which is what gives bells and gongs their metallic clang. The waveform panel shows 50 ms of the output; you can see the cycles bunch up and stretch out as the frequency swings.',
         'The simulation is deliberately minimal. It uses one sine carrier and one sine modulator, and the index I stays constant while a note sounds. Real FM instruments such as the six-operator Yamaha DX7 stack several carriers and modulators and, crucially, move I with an envelope over time: a bright, high-I attack decaying to a mellow, low-I sustain is what makes an FM electric piano or brass sound alive. The ratio slider stops at 0.25, so with fc = 220 Hz the modulator cannot go below 55 Hz; a true singer-style vibrato of 5 to 7 Hz is below its range, and the Vibrato preset is heard as a slight change of timbre rather than a wobble. The sim also shows no spectrum display, so the sidebands have to be inferred from the waveform and from listening.',
       ],
       id: [
         'Osilator sinus menghasilkan nada paling sederhana: satu frekuensi tanpa nada tambahan. Modulasi frekuensi (FM) mengambil osilator itu, yang disebut pembawa (carrier), lalu membuat frekuensinya naik-turun di bawah kendali osilator kedua, yaitu modulator. Jika modulatornya lambat (beberapa hertz) dan ayunannya kecil, kamu mendengar nada yang bergetar, yang oleh musisi disebut vibrato. Jika modulator berjalan pada frekuensi audio (puluhan sampai ribuan hertz), telinga tidak lagi bisa mengikuti getarannya. Yang terdengar justru warna suara (timbre) baru yang stabil, karena modulasi menciptakan frekuensi-frekuensi tambahan, disebut pita sisi (sideband), yang tidak ada pada kedua osilator aslinya.',
         'Simulasi menghitung y(t) = sin(2π·fc·t + I·sin(2π·fm·t)), dan rangkaian audionya melakukan hal yang sama dengan menambahkan keluaran modulator, dikalikan fm·I, ke frekuensi pembawa. I adalah indeks modulasi: simpangan frekuensi maksimum Δf dibagi frekuensi modulator, I = Δf / fm. Analisis Fourier menunjukkan bahwa pita sisi berada pada fc ± fm, fc ± 2fm, fc ± 3fm, dan seterusnya, dengan amplitudo yang mengikuti fungsi Bessel dari I. Sebagai patokan, sekitar I + 1 pasang pita sisi membawa energi yang berarti, sehingga menaikkan I menyebarkan suara ke rentang frekuensi yang lebih lebar dan membuatnya lebih terang dan kasar, tanpa membuatnya lebih keras.',
-        'Ketiga slider terhubung langsung ke persamaan itu. Frekuensi pembawa fc menentukan tinggi nada untuk rasio bilangan bulat. Rasio fm / fc menentukan letak pita sisi: dengan rasio bulat (1, 2, 3) semua pita sisi adalah kelipatan fc, sehingga spektrumnya harmonik dan nadanya jelas; dengan rasio 0,5 pita sisi berjarak fc/2, sehingga komponen terendah, dan nada yang terdengar, turun satu oktaf (preset Bass). Rasio yang bukan pecahan sederhana, misalnya 1,41, menyebarkan pita sisi menjadi spektrum inharmonik, dan inilah yang memberi bel dan gong dentang logamnya. Panel gelombang menampilkan 50 ms keluaran; kamu bisa melihat siklusnya merapat dan merenggang saat frekuensinya berayun.',
+        'Ketiga slider terhubung langsung ke persamaan itu. Frekuensi pembawa fc menentukan tinggi nada untuk rasio bilangan bulat. Rasio fm / fc menentukan letak pita sisi: dengan rasio bulat (1, 2, 3) semua pita sisi adalah kelipatan fc, sehingga spektrumnya harmonik dan nadanya jelas; dengan rasio 0,5 pita sisi berjarak fc/2, sehingga komponen terendah, dan nada yang terdengar, turun satu oktaf (preset Bass). Rasio yang bukan pecahan sederhana, misalnya 1,4 (preset Bell), menyebarkan pita sisi menjadi spektrum inharmonik, dan inilah yang memberi bel dan gong dentang logamnya. Panel gelombang menampilkan 50 ms keluaran; kamu bisa melihat siklusnya merapat dan merenggang saat frekuensinya berayun.',
         'Simulasi ini sengaja dibuat minimal. Ia memakai satu pembawa sinus dan satu modulator sinus, dan indeks I tetap konstan selama nada berbunyi. Instrumen FM sungguhan seperti Yamaha DX7 dengan enam operator menumpuk beberapa pembawa dan modulator dan, yang terpenting, menggerakkan I dengan envelope dari waktu ke waktu: serangan yang terang dengan I tinggi lalu meluruh ke sustain yang lembut dengan I rendah inilah yang membuat piano elektrik atau brass FM terasa hidup. Slider rasio berhenti di 0,25, jadi dengan fc = 220 Hz modulator tidak bisa di bawah 55 Hz; vibrato penyanyi yang sekitar 5 sampai 7 Hz berada di luar jangkauannya, dan preset Vibrato terdengar sebagai perubahan timbre tipis, bukan getaran nada. Simulasi juga tidak menampilkan spektrum, sehingga pita sisi harus disimpulkan dari bentuk gelombang dan dari pendengaran.',
       ],
     },
     figure: {
       caption: {
-        en: 'The modulator (amber) pushes the carrier\'s frequency up and down. Where the modulator is high, the output (green) cycles faster; where it is low, the cycles stretch out. The result contains frequencies that neither oscillator produced on its own.',
-        id: 'Modulator (oranye) mendorong frekuensi pembawa naik dan turun. Saat modulator tinggi, keluaran (hijau) bersiklus lebih cepat; saat rendah, siklusnya merenggang. Hasilnya mengandung frekuensi yang tidak dihasilkan oleh kedua osilator sendiri-sendiri.',
+        en: 'The modulator (amber) pushes the carrier\'s frequency up and down. Where the modulator is rising, the output (green) cycles faster; where it is falling, the cycles stretch out. The result contains frequencies that neither oscillator produced on its own.',
+        id: 'Modulator (oranye) mendorong frekuensi pembawa naik dan turun. Saat modulator naik, keluaran (hijau) bersiklus lebih cepat; saat turun, siklusnya merenggang. Hasilnya mengandung frekuensi yang tidak dihasilkan oleh kedua osilator sendiri-sendiri.',
       },
       svg: (lang) => {
         const L = (en, id) => (lang === 'id' ? id : en);
@@ -75,14 +75,10 @@ export default {
   <text x="6" y="120" fill="#f59e0b">fm, I</text>
   <text x="6" y="186" fill="#10b981">${L('FM output', 'keluaran FM')}</text>
   <text x="6" y="200" fill="#10b981">y(t)</text>
-  <line x1="113" y1="132" x2="113" y2="160" class="m" stroke-dasharray="3 3"/>
-  <line x1="181" y1="132" x2="181" y2="160" class="m" stroke-dasharray="3 3"/>
-  <text x="90" y="232">${L('frequency high here', 'frekuensi tinggi di sini')}</text>
-  <text x="232" y="232">${L('frequency low here', 'frekuensi rendah di sini')}</text>
-  <line x1="113" y1="222" x2="113" y2="214" class="m"/>
-  <line x1="181" y1="222" x2="181" y2="214" class="m"/>
-  <text x="140" y="140">+</text>
-  <text x="208" y="140">−</text>
+  <line x1="215" y1="88" x2="215" y2="220" class="m" stroke-dasharray="3 3"/>
+  <line x1="282.5" y1="88" x2="282.5" y2="220" class="m" stroke-dasharray="3 3"/>
+  <text x="244" y="234" text-anchor="end">${L('frequency high', 'frekuensi tinggi')}</text>
+  <text x="256" y="234">${L('frequency low', 'frekuensi rendah')}</text>
 </svg>`;
       },
     },
@@ -90,14 +86,14 @@ export default {
       en: [
         'FM makes one oscillator (the modulator) steer the frequency of another (the carrier): y(t) = sin(2π·fc·t + I·sin(2π·fm·t)).',
         'Modulation creates sidebands at fc ± k·fm; roughly I + 1 pairs matter, so a larger index I means a brighter, wider spectrum.',
-        'Whole-number fm/fc ratios give harmonic, clearly pitched tones; irrational ratios give inharmonic, bell-like tones.',
+        'Whole-number fm/fc ratios give harmonic, clearly pitched tones; ratios that are not simple fractions, such as 1.4, give inharmonic, bell-like tones.',
         'The index I = Δf / fm controls timbre, not loudness: raising it redistributes energy from the carrier into the sidebands.',
         'Slow modulation (a few Hz, small I) is heard as vibrato; audio-rate modulation is heard as a new timbre.',
       ],
       id: [
         'FM membuat satu osilator (modulator) mengendalikan frekuensi osilator lain (pembawa): y(t) = sin(2π·fc·t + I·sin(2π·fm·t)).',
         'Modulasi menciptakan pita sisi pada fc ± k·fm; sekitar I + 1 pasang yang berarti, sehingga indeks I yang lebih besar berarti spektrum lebih terang dan lebar.',
-        'Rasio fm/fc bilangan bulat memberi nada harmonik yang jelas; rasio irasional memberi nada inharmonik seperti bel.',
+        'Rasio fm/fc bilangan bulat memberi nada harmonik yang jelas; rasio yang bukan pecahan sederhana, misalnya 1,4, memberi nada inharmonik seperti bel.',
         'Indeks I = Δf / fm mengatur timbre, bukan kekerasan: menaikkannya memindahkan energi dari pembawa ke pita sisi.',
         'Modulasi lambat (beberapa Hz, I kecil) terdengar sebagai vibrato; modulasi pada laju audio terdengar sebagai timbre baru.',
       ],
@@ -108,7 +104,7 @@ export default {
         ['Modulator', 'The oscillator that varies the carrier\'s frequency, at frequency fm.'],
         ['Modulation index (I)', 'Peak frequency deviation divided by the modulator frequency, I = Δf / fm; it sets how many sidebands are audible.'],
         ['Sideband', 'A frequency component at fc ± k·fm created by the modulation; it exists in neither oscillator alone.'],
-        ['Ratio', 'fm divided by fc. Whole-number ratios give harmonic spectra; other ratios give inharmonic ones.'],
+        ['Ratio', 'fm divided by fc. Simple ratios such as 1, 2 or 0.5 give harmonic spectra; ratios that are not simple fractions, such as 1.4, give inharmonic ones.'],
         ['Harmonic spectrum', 'A set of partials that are all whole-number multiples of one fundamental frequency, heard as a single clear pitch.'],
         ['Timbre', 'The quality that distinguishes two sounds of the same pitch and loudness, set by the spectrum and how it changes over time.'],
         ['Bessel functions', 'The mathematical functions J_k(I) that give the amplitude of the k-th sideband pair for a given index I.'],
@@ -118,7 +114,7 @@ export default {
         ['Modulator', 'Osilator yang mengubah-ubah frekuensi pembawa, pada frekuensi fm.'],
         ['Indeks modulasi (I)', 'Simpangan frekuensi maksimum dibagi frekuensi modulator, I = Δf / fm; menentukan berapa banyak pita sisi yang terdengar.'],
         ['Pita sisi (sideband)', 'Komponen frekuensi pada fc ± k·fm yang tercipta oleh modulasi; tidak ada pada kedua osilator secara terpisah.'],
-        ['Rasio', 'fm dibagi fc. Rasio bilangan bulat memberi spektrum harmonik; rasio lain memberi spektrum inharmonik.'],
+        ['Rasio', 'fm dibagi fc. Rasio sederhana seperti 1, 2, atau 0,5 memberi spektrum harmonik; rasio yang bukan pecahan sederhana, seperti 1,4, memberi spektrum inharmonik.'],
         ['Spektrum harmonik', 'Kumpulan parsial yang semuanya kelipatan bulat dari satu frekuensi dasar, terdengar sebagai satu nada yang jelas.'],
         ['Timbre (warna suara)', 'Sifat yang membedakan dua bunyi dengan tinggi nada dan kekerasan sama, ditentukan oleh spektrum dan perubahannya terhadap waktu.'],
         ['Fungsi Bessel', 'Fungsi matematika J_k(I) yang memberi amplitudo pasangan pita sisi ke-k untuk indeks I tertentu.'],

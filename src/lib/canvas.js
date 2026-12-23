@@ -1,8 +1,9 @@
 /**
  * createCanvas — DPR-aware canvas with auto-resize.
- * Returns { canvas, ctx, width, height, destroy }.
+ * Returns { canvas, ctx, width, height, resizes, destroy }.
  * width/height are CSS pixels; the underlying buffer is scaled by devicePixelRatio.
  * Pass `aspect` (e.g. 16/9) to maintain a ratio inside the parent.
+ * `resizes` goes up with every resize, which empties the canvas: a sim that does not draw every frame has to draw then.
  */
 export function createCanvas(parent, { aspect = null } = {}) {
   const canvas = document.createElement('canvas');
@@ -10,7 +11,7 @@ export function createCanvas(parent, { aspect = null } = {}) {
   canvas.style.display = 'block';
   parent.appendChild(canvas);
   const ctx = canvas.getContext('2d');
-  const state = { canvas, ctx, width: 0, height: 0, destroy: null };
+  const state = { canvas, ctx, width: 0, height: 0, resizes: 0, destroy: null };
 
   const resize = () => {
     const cssW = parent.clientWidth || 600;
@@ -22,6 +23,7 @@ export function createCanvas(parent, { aspect = null } = {}) {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     state.width = cssW;
     state.height = cssH;
+    state.resizes++;
   };
 
   resize();

@@ -2,6 +2,9 @@ import { createCanvas, loop } from '../../../lib/canvas.js';
 import { slider, button, row, toggle } from '../../../lib/controls.js';
 import { hoverProbe, drawCrosshair } from '../../../lib/chart.js';
 import { labPanel } from '../../../lib/lab.js';
+import { getLocale } from '../../../i18n/index.js';
+
+const T = (en, id) => (getLocale() === 'id' ? id : en);
 
 export function mount(rootEl) {
   const canvasWrap = document.createElement('div');
@@ -27,6 +30,11 @@ export function mount(rootEl) {
     return params.K / (1 + A * Math.exp(-params.r * t));
   }
   function exponential(t) { return params.N0 * Math.exp(params.r * t); }
+  // Time of fastest growth, N = K/2. A population that starts above K/2 has passed it already.
+  function inflectionTime() {
+    return params.N0 <= params.K / 2 ? Math.log((params.K - params.N0) / params.N0) / params.r : null;
+  }
+  const topOfChart = () => Math.max(params.K, params.N0) * 1.3;
 
   function draw() {
     const ctx = cv.ctx;
@@ -40,7 +48,7 @@ export function mount(rootEl) {
     ctx.strokeStyle = 'rgba(120,130,150,0.3)';
     ctx.strokeRect(padX, padY, w, h);
 
-    const Nmax = params.K * 1.3;
+    const Nmax = topOfChart();
     const x2 = (t) => padX + (t / params.Tmax) * w;
     const y2 = (N) => padY + h - (N / Nmax) * h;
 
@@ -85,8 +93,8 @@ export function mount(rootEl) {
     ctx.stroke();
 
     // Inflection point at N = K/2
-    const tInfl = Math.log((params.K - params.N0) / params.N0) / params.r;
-    if (tInfl < params.Tmax) {
+    const tInfl = inflectionTime();
+    if (tInfl != null && tInfl < params.Tmax) {
       ctx.fillStyle = '#ec4899';
       ctx.beginPath(); ctx.arc(x2(tInfl), y2(params.K / 2), 7, 0, Math.PI * 2); ctx.fill();
       ctx.fillStyle = '#ec4899';
@@ -115,7 +123,10 @@ export function mount(rootEl) {
     ctx.fillStyle = '#10b981';
     ctx.fillText(`r = ${params.r.toFixed(2)}    K = ${params.K}    N₀ = ${params.N0}`, 16, 46);
     ctx.fillStyle = 'rgba(120,130,150,0.85)';
-    ctx.fillText(`inflection at t = ${tInfl.toFixed(2)}`, 16, 62);
+    ctx.fillText(tInfl != null ? `inflection at t = ${tInfl.toFixed(2)}`
+      : params.N0 > params.K ? T('N₀ > K: the population shrinks to K', 'N₀ > K: populasi menyusut ke K')
+        : params.N0 === params.K ? T('N₀ = K: births balance deaths', 'N₀ = K: kelahiran mengimbangi kematian')
+          : T('N₀ > K/2: growth is already slowing', 'N₀ > K/2: pertumbuhan sudah melambat'), 16, 62, 304);
 
     const probe = hover.get();
     if (probe) drawCrosshair(ctx, probe, { bounds: chart, color: '#fbbf24', label: probe.label });
@@ -130,7 +141,7 @@ export function mount(rootEl) {
     const Ne = exponential(t);
     return {
       x: sx,
-      y: y + h - (Nl / (params.K * 1.3)) * h,
+      y: y + h - (Nl / topOfChart()) * h,
       label: [`t = ${t.toFixed(2)}`, `logistic N = ${Nl.toFixed(1)}`, `exp N = ${Ne.toFixed(1)}`],
     };
   });
@@ -161,7 +172,7 @@ export function mount(rootEl) {
       { key: 'tInfl',  label: 't_inflect', format: (v) => v.toFixed(2) },
     ],
     procedure: [
-      'r = 0.4, K = 1000, N₀ = 10. Sweep t = 0, 5, 10, 15, 20, 30. Record N at each.',
+      'r = 0.4, K = 1000, N₀ = 10. Set the time horizon to 5, 10, 15, 20, 30 and record each: the table takes N at the end of the time axis.',
       'Find when N = K/2 = 500 — that\'s the inflection point.',
       'Predicted: t_infl = ln((K-N₀)/N₀) / r ≈ 11.5 with these parameters.',
       'Plot N vs t — classic S-curve. dN/dt vs N is a downward parabola with peak at K/2.',
@@ -169,9 +180,8 @@ export function mount(rootEl) {
     ],
     predict: 'A bacteria culture with r = 1 hour⁻¹, K = 1 million, N₀ = 100. When does it reach 500k?',
     source: () => {
-      const tInfl = Math.log((params.K - params.N0) / params.N0) / params.r;
-      // Use t = horizon as "current" sample
-      const t = params.Tmax / 2;
+      const tInfl = inflectionTime();
+      const t = params.Tmax; // the end of the time axis is the "current" sample
       const N = logistic(t);
       return {
         r: params.r,

@@ -1,5 +1,7 @@
 import { get as storeGet, set as storeSet } from './store.js';
 
+const SAVED_HINT = '<span aria-hidden="true">💾</span> Auto-saved on this device.';
+
 /**
  * labPanel — a "virtual lab" panel for any sim.
  *
@@ -28,7 +30,8 @@ import { get as storeGet, set as storeSet } from './store.js';
  * calls source() when "Record" is clicked and adds a row.
  *
  * Persistence: rows, prediction text, and procedure checkbox states are
- * auto-saved to localStorage under `lab.<filename>`. Clear data wipes it.
+ * auto-saved to localStorage under `lab.<filename>`. The Clear data button
+ * wipes all three, so the next student on a shared device starts fresh.
  */
 export function labPanel(opts) {
   const storageKey = opts.filename ? `lab.${opts.filename}` : null;
@@ -50,6 +53,7 @@ export function labPanel(opts) {
 
   const wrap = document.createElement('div');
   wrap.className = 'lab-panel';
+  let hint = null;
 
   const title = document.createElement('h4');
   title.className = 'lab-panel__title';
@@ -209,7 +213,20 @@ export function labPanel(opts) {
   clearBtn.type = 'button';
   clearBtn.className = 'btn';
   clearBtn.textContent = 'Clear data';
-  clearBtn.addEventListener('click', () => { rows = []; renderRows(); savePersisted(); });
+  clearBtn.addEventListener('click', () => {
+    rows = [];
+    predictText = '';
+    checks.fill(false);
+    renderRows();
+    const answer = wrap.querySelector('.lab-predict-input');
+    if (answer) answer.value = '';
+    for (const li of wrap.querySelectorAll('.lab-procedure li')) {
+      li.classList.remove('done');
+      li.querySelector('input').checked = false;
+    }
+    if (hint) hint.innerHTML = SAVED_HINT;
+    savePersisted();
+  });
 
   const exportBtn = document.createElement('button');
   exportBtn.type = 'button';
@@ -221,12 +238,12 @@ export function labPanel(opts) {
   wrap.appendChild(btnRow);
 
   if (storageKey) {
-    const hint = document.createElement('div');
+    hint = document.createElement('div');
     hint.className = 'lab-saved-hint';
     hint.title = 'Measurements, prediction, and procedure progress are saved on this device. Click "Clear data" to wipe.';
     hint.innerHTML = hadRestoredData
       ? '<span aria-hidden="true">💾</span> Restored from your previous session — auto-saved on this device.'
-      : '<span aria-hidden="true">💾</span> Auto-saved on this device.';
+      : SAVED_HINT;
     wrap.appendChild(hint);
   }
 

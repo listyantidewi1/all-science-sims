@@ -5,23 +5,23 @@ export default {
     en: [
       'See where the biggest contributions come from for typical lifestyles.',
       'Compare your number to the global average (~4.7 t/yr) and the 2°C target (~2 t/yr).',
-      'Identify high-leverage changes (one trans-Atlantic flight ≈ a year of beef).',
+      'Identify high-leverage changes, for example by comparing one long flight with a year of beef.',
     ],
     id: [
       'Melihat dari mana kontribusi terbesar untuk gaya hidup tipikal.',
       'Membandingkan angka Anda dengan rata-rata global (~4,7 t/thn) dan target 2°C (~2 t/thn).',
-      'Mengidentifikasi perubahan berdampak besar (satu penerbangan trans-Atlantik ≈ setahun daging sapi).',
+      'Mengidentifikasi perubahan berdampak besar, misalnya dengan membandingkan satu penerbangan jauh dan daging sapi selama setahun.',
     ],
   },
   tryThis: {
     en: [
-      '"Average American" preset: the largest per-capita footprint in the world.',
-      '"Vegan, no flights" preset: how low can a developed-country lifestyle go.',
+      '"Average American" preset: which three bars are longest, and how many times the global average is the total?',
+      '"Vegan, no flights" preset: is the total below the global average now? Which bars are still long?',
       'Adjust your own values: what is your number?',
     ],
     id: [
-      'Preset "rata-rata Amerika": jejak per kapita terbesar di dunia.',
-      'Preset "vegan, tanpa terbang": seberapa rendah gaya hidup negara maju bisa.',
+      'Preset "Average American" (rata-rata Amerika): tiga batang mana yang paling panjang, dan berapa kali rata-rata global totalnya?',
+      'Preset "Vegan, no flights" (vegan, tanpa terbang): apakah totalnya sekarang di bawah rata-rata global? Batang mana yang masih panjang?',
       'Atur nilai Anda sendiri: berapa angka Anda?',
     ],
   },
@@ -63,10 +63,10 @@ export default {
   <text x="190" y="83" class="v">7</text>
   <text x="10" y="104">${L('dairy', 'susu dan olahannya')}</text>
   <rect x="150" y="94" width="16" height="14" fill="#f59e0b"/>
-  <text x="171" y="105" class="v">3,2</text>
+  <text x="171" y="105" class="v">${L('3.2', '3,2')}</text>
   <text x="10" y="126">${L('vegetables / grains', 'sayur / biji-bijian')}</text>
   <rect x="150" y="116" width="4" height="14" fill="#10b981"/>
-  <text x="159" y="127" class="v">0,8</text>
+  <text x="159" y="127" class="v">${L('0.8', '0,8')}</text>
   <text x="10" y="154" class="h">${L('Travel and energy', 'Perjalanan dan energi')}</text>
   <text x="10" y="174">${L('car, 100 km', 'mobil, 100 km')}</text>
   <rect x="150" y="164" width="90" height="14" fill="#3b82f6"/>
@@ -119,13 +119,13 @@ export default {
     },
     misconceptions: {
       en: [
-        ['Small everyday habits like unplugging chargers make the biggest difference.', 'They help a little, but the sim shows that flights, driving, heating and beef are each worth tonnes, while a phone charger is worth grams. Focus on the tall bars first.'],
+        ['Small everyday habits like unplugging chargers make the biggest difference.', 'They help a little, but the sim shows that flights, driving, heating and beef are each worth hundreds of kilograms to tonnes a year, while a phone charger is worth grams. Focus on the tall bars first.'],
         ['Food has a small footprint compared with transport.', 'It depends what you eat. A typical meat-heavy diet can rival a car in annual emissions, mostly because of beef and dairy; a plant-based diet is several times smaller.'],
         ['Electricity is clean because nothing burns in my house.', 'The burning happens at the power station. On a coal-heavy grid each kilowatt-hour carries roughly 0.7 to 0.9 kg of CO₂, more than the sim\'s average factor of 0.40 kg.'],
         ['If my own footprint reaches 2 tonnes, the climate problem is solved for my share.', 'The 2-tonne figure is a rough per-person budget, and shared emissions from roads, hospitals and industry are not in the sliders. Personal choices matter, but so do the systems around us.'],
       ],
       id: [
-        ['Kebiasaan kecil sehari-hari seperti mencabut pengisi daya memberi perbedaan terbesar.', 'Itu sedikit membantu, tetapi sim menunjukkan penerbangan, berkendara, pemanas, dan daging sapi masing-masing bernilai berton-ton, sedangkan pengisi daya ponsel bernilai gram. Perhatikan batang yang paling panjang dulu.'],
+        ['Kebiasaan kecil sehari-hari seperti mencabut pengisi daya memberi perbedaan terbesar.', 'Itu sedikit membantu, tetapi sim menunjukkan penerbangan, berkendara, pemanas, dan daging sapi masing-masing bernilai ratusan kilogram sampai beberapa ton per tahun, sedangkan pengisi daya ponsel bernilai gram. Perhatikan batang yang paling panjang dulu.'],
         ['Makanan punya jejak kecil dibandingkan transportasi.', 'Tergantung apa yang dimakan. Pola makan yang banyak dagingnya bisa menyaingi mobil dalam emisi tahunan, terutama karena daging sapi dan susu; pola makan nabati beberapa kali lebih kecil.'],
         ['Listrik itu bersih karena tidak ada yang terbakar di rumahku.', 'Pembakarannya terjadi di pembangkit listrik. Pada jaringan yang didominasi batubara, tiap kilowatt-jam membawa kira-kira 0,7 sampai 0,9 kg CO₂, lebih besar daripada faktor rata-rata 0,40 kg di sim.'],
         ['Jika jejakku sendiri mencapai 2 ton, masalah iklim untuk bagianku sudah selesai.', 'Angka 2 ton adalah anggaran kasar per orang, dan emisi bersama dari jalan, rumah sakit, dan industri tidak ada di slider. Pilihan pribadi penting, tetapi sistem di sekitar kita juga penting.'],
@@ -133,13 +133,13 @@ export default {
     },
     realWorld: {
       en: [
-        'A single long-haul return flight, for example Jakarta to Europe and back at about 22 000 km, adds roughly 4 tonnes by the sim\'s factor, more than the world average person emits in a whole year.',
+        'A single long-haul return flight, for example Jakarta to Europe and back at about 22 000 km, adds about 4.4 tonnes by the sim\'s factor, almost as much as the world average person emits in a whole year.',
         'Indonesia\'s electricity comes mostly from coal, so the same air conditioner has a larger footprint in Jakarta than in a country with lots of hydro power.',
         'Cities with good public transport, like Tokyo or Singapore, let residents keep a far smaller travel footprint than car-dependent suburbs.',
         'Food labels and restaurant menus in some countries now show CO₂-eq per dish, using emission factors just like the ones in this sim.',
       ],
       id: [
-        'Satu penerbangan jarak jauh pulang-pergi, misalnya Jakarta ke Eropa dan kembali sekitar 22.000 km, menambah kira-kira 4 ton menurut faktor sim, lebih besar daripada emisi rata-rata orang di dunia selama setahun penuh.',
+        'Satu penerbangan jarak jauh pulang-pergi, misalnya Jakarta ke Eropa dan kembali sekitar 22.000 km, menambah sekitar 4,4 ton menurut faktor sim, hampir sebanyak emisi rata-rata orang di dunia selama setahun penuh.',
         'Listrik Indonesia sebagian besar berasal dari batubara, sehingga pendingin udara yang sama punya jejak lebih besar di Jakarta daripada di negara yang banyak PLTA-nya.',
         'Kota dengan transportasi umum yang baik, seperti Tokyo atau Singapura, memungkinkan penduduknya punya jejak perjalanan jauh lebih kecil daripada pinggiran kota yang bergantung pada mobil.',
         'Label makanan dan menu restoran di beberapa negara kini mencantumkan CO₂-ek per hidangan, memakai faktor emisi seperti yang ada di sim ini.',

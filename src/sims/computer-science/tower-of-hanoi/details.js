@@ -16,12 +16,12 @@ export default {
   tryThis: {
     en: [
       'Try 3 disks by hand — see if you can do it in 7 moves.',
-      'Crank to 6 disks — auto-solve takes 63 moves.',
+      'Set 5 disks and read the optimum at the top. Before you move the slider to 6, predict the optimum for 6 disks. Then let Auto-solve count the moves.',
       'Compare your move count to the optimum 2^N − 1.',
     ],
     id: [
-      'Coba 3 cakram sendiri — bisa Anda 7 langkah?',
-      'Naikkan ke 6 cakram — auto-solve 63 langkah.',
+      'Coba pindahkan 3 cakram sendiri. Bisakah Anda menyelesaikannya dalam 7 langkah?',
+      'Atur 5 cakram dan baca nilai optimum di bagian atas. Sebelum menggeser slider ke 6, perkirakan nilai optimum untuk 6 cakram. Lalu biarkan Auto-solve menghitung langkahnya.',
       'Bandingkan jumlah langkah Anda dengan optimum 2^N − 1.',
     ],
   },
@@ -32,12 +32,12 @@ export default {
       en: [
         'The Tower of Hanoi is a puzzle invented by the French mathematician Édouard Lucas in 1883. Three pegs stand in a row, and a stack of disks of different sizes sits on the first peg, largest at the bottom. The goal is to move the whole stack to the last peg following two rules: move only one disk at a time, taking the top disk from a peg, and never place a larger disk on top of a smaller one. With two disks it is easy. With three it takes some thought, and with eight most people get lost, yet the puzzle has a beautiful solution that works for any number of disks.',
         'The trick is to think about the biggest disk. It can only move to the last peg when the last peg is empty and every other disk is parked on the middle peg. So to move N disks from A to C, you must first move the N − 1 smaller disks from A to B, then move the big disk from A to C, and finally move the N − 1 smaller disks from B to C. Each of those smaller jobs is the same puzzle again with one disk fewer, which is why computer scientists call the solution recursive: the method calls on itself. Counting the moves gives a simple rule: the moves for N disks equal twice the moves for N − 1 disks, plus one. Starting from 1 move for one disk, this produces 1, 3, 7, 15, 31, 63, 127 and 255, each number one less than the next power of two. No shortcut exists, because the big disk has to move at least once, and all the other disks must be cleared off before and stacked back on after.',
-        'In the sim, click a peg to pick up its top disk, then click another peg to drop it; a move that would put a larger disk on a smaller one is simply refused and not counted. The header compares your move count with the optimum, and the disk slider goes from 2 to 8. Auto-solve plays the recursive plan at one move every 0.38 seconds, so you can watch the smaller towers being built and rebuilt. It plans from the starting position with every disk on peg A, so press Reset before using it if you have already moved disks. The sim uses only three pegs, which is the classic version; with four pegs far fewer moves are needed, and finding the exact minimum there is a much harder question.',
+        'In the sim, click a peg to pick up its top disk, then click another peg to drop it; a move that would put a larger disk on a smaller one is simply refused and not counted. The header compares your move count with the optimum, and the disk slider goes from 2 to 8. Auto-solve plays the recursive plan at one move every 0.38 seconds, so you can watch the smaller towers being built and rebuilt. It starts from wherever the disks stand, so you can also let it finish a puzzle that you began; it reaches the optimum in the header only from the start. The sim uses only three pegs, which is the classic version; with four pegs far fewer moves are needed, and finding the exact minimum there is a much harder question.',
       ],
       id: [
         'Menara Hanoi adalah teka-teki yang diciptakan matematikawan Prancis Édouard Lucas pada tahun 1883. Tiga pasak berdiri berjajar, dan setumpuk cakram dengan ukuran berbeda berada di pasak pertama, yang terbesar di bawah. Tujuannya memindahkan seluruh tumpukan ke pasak terakhir dengan dua aturan: pindahkan hanya satu cakram pada satu waktu, dengan mengambil cakram teratas dari sebuah pasak, dan jangan pernah meletakkan cakram yang lebih besar di atas yang lebih kecil. Dengan dua cakram ini mudah. Dengan tiga cakram perlu sedikit berpikir, dan dengan delapan kebanyakan orang tersesat, tetapi teka-teki ini memiliki penyelesaian indah yang berlaku untuk berapa pun jumlah cakram.',
         'Kuncinya adalah memikirkan cakram terbesar. Cakram itu hanya bisa pindah ke pasak terakhir ketika pasak terakhir kosong dan semua cakram lain diparkir di pasak tengah. Jadi untuk memindahkan N cakram dari A ke C, Anda harus terlebih dahulu memindahkan N − 1 cakram yang lebih kecil dari A ke B, lalu memindahkan cakram besar dari A ke C, dan akhirnya memindahkan N − 1 cakram kecil itu dari B ke C. Tiap pekerjaan kecil itu adalah teka-teki yang sama dengan satu cakram lebih sedikit, dan karena itulah ilmuwan komputer menyebut penyelesaiannya rekursif: metodenya memanggil dirinya sendiri. Menghitung langkahnya memberi aturan sederhana: jumlah langkah untuk N cakram sama dengan dua kali langkah untuk N − 1 cakram, ditambah satu. Mulai dari 1 langkah untuk satu cakram, ini menghasilkan 1, 3, 7, 15, 31, 63, 127, dan 255, masing-masing satu kurang dari pangkat dua berikutnya. Tidak ada jalan pintas, karena cakram besar harus pindah paling sedikit sekali, dan semua cakram lain harus disingkirkan sebelumnya dan ditumpuk kembali sesudahnya.',
-        'Dalam simulasi, klik sebuah pasak untuk mengangkat cakram teratasnya, lalu klik pasak lain untuk meletakkannya; langkah yang akan menaruh cakram besar di atas cakram kecil ditolak begitu saja dan tidak dihitung. Bagian atas membandingkan jumlah langkah Anda dengan nilai optimum, dan slider cakram berkisar dari 2 sampai 8. Auto-solve memainkan rencana rekursif dengan satu langkah tiap 0,38 detik, sehingga Anda bisa menyaksikan menara-menara kecil dibangun dan dibangun ulang. Ia merencanakan dari posisi awal dengan semua cakram di pasak A, jadi tekan Reset sebelum memakainya jika Anda sudah memindahkan cakram. Simulasi ini hanya memakai tiga pasak, yaitu versi klasiknya; dengan empat pasak dibutuhkan jauh lebih sedikit langkah, dan menemukan jumlah minimum pastinya adalah pertanyaan yang jauh lebih sulit.',
+        'Dalam simulasi, klik sebuah pasak untuk mengangkat cakram teratasnya, lalu klik pasak lain untuk meletakkannya; langkah yang akan menaruh cakram besar di atas cakram kecil ditolak begitu saja dan tidak dihitung. Bagian atas membandingkan jumlah langkah Anda dengan nilai optimum, dan slider cakram berkisar dari 2 sampai 8. Auto-solve memainkan rencana rekursif dengan satu langkah tiap 0,38 detik, sehingga Anda bisa menyaksikan menara-menara kecil dibangun dan dibangun ulang. Ia mulai dari posisi cakram saat itu, sehingga Anda juga bisa memintanya menyelesaikan teka-teki yang sudah Anda mulai; nilai optimum di bagian atas hanya tercapai bila dimulai dari awal. Simulasi ini hanya memakai tiga pasak, yaitu versi klasiknya; dengan empat pasak dibutuhkan jauh lebih sedikit langkah, dan menemukan jumlah minimum pastinya adalah pertanyaan yang jauh lebih sulit.',
       ],
     },
     figure: {
@@ -87,14 +87,14 @@ export default {
         'To move N disks, move the N − 1 smaller disks aside, move the biggest disk, then move the N − 1 disks back on top.',
         'Because the method uses itself on a smaller tower, it is called recursive, and it works for any number of disks.',
         'The fewest moves for N disks is twice the fewest for N − 1 plus one: 1, 3, 7, 15, 31, 63..., always one less than a power of two.',
-        'Adding one disk doubles the work, so the puzzle quickly becomes enormous: 8 disks take 255 moves, 20 disks over a million.',
+        'Adding one disk doubles the work, so the puzzle quickly becomes enormous: 8 disks need at least 255 moves, 20 disks over a million.',
         'Breaking a big problem into smaller copies of itself is called divide and conquer and is one of the main tools of computer science.',
       ],
       id: [
         'Untuk memindahkan N cakram, singkirkan N − 1 cakram yang lebih kecil, pindahkan cakram terbesar, lalu kembalikan N − 1 cakram ke atasnya.',
         'Karena metodenya memakai dirinya sendiri pada menara yang lebih kecil, ia disebut rekursif, dan berlaku untuk berapa pun jumlah cakram.',
         'Langkah tersedikit untuk N cakram adalah dua kali langkah tersedikit untuk N − 1 ditambah satu: 1, 3, 7, 15, 31, 63..., selalu satu kurang dari pangkat dua.',
-        'Menambah satu cakram menggandakan pekerjaan, sehingga teka-teki ini cepat menjadi raksasa: 8 cakram butuh 255 langkah, 20 cakram lebih dari sejuta.',
+        'Menambah satu cakram menggandakan pekerjaan, sehingga teka-teki ini cepat menjadi raksasa: 8 cakram butuh paling sedikit 255 langkah, 20 cakram lebih dari sejuta.',
         'Memecah masalah besar menjadi salinan-salinan kecil dari dirinya disebut bagi-dan-taklukkan dan merupakan salah satu alat utama ilmu komputer.',
       ],
     },
@@ -146,12 +146,12 @@ export default {
     },
     questions: {
       en: [
-        { q: 'Moving 5 disks takes 31 moves. Without using a power, work out how many moves 6 disks and 7 disks take.', a: 'Each extra disk doubles the count and adds one. 6 disks: 2 × 31 + 1 = 63. 7 disks: 2 × 63 + 1 = 127. Check against the pattern: 63 = 64 − 1 and 127 = 128 − 1.' },
+        { q: 'Moving 5 disks takes at least 31 moves. Without using a power, work out the fewest moves for 6 disks and for 7 disks.', a: 'Each extra disk doubles the count and adds one. 6 disks: 2 × 31 + 1 = 63. 7 disks: 2 × 63 + 1 = 127. Check against the pattern: 63 = 64 − 1 and 127 = 128 − 1.' },
         { q: 'To move 4 disks from A to C, where must the 3 smaller disks be just before the biggest disk moves, and how many moves did it take to get them there?', a: 'All three must be stacked on peg B, leaving C empty for the big disk. Getting them there is the 3-disk puzzle, so it takes 7 moves. Then 1 move for the big disk and 7 more to bring the three disks onto C: 7 + 1 + 7 = 15.' },
         { q: 'You solved 3 disks by hand in 11 moves. Is that optimal? What probably went wrong?', a: 'No, the optimum is 7. Eleven moves means four wasted moves; most likely a small disk was moved back and forth, or the two small disks were parked on C instead of B, so the big disk could not move and they had to be moved again.' },
       ],
       id: [
-        { q: 'Memindahkan 5 cakram butuh 31 langkah. Tanpa memakai pangkat, hitung berapa langkah untuk 6 cakram dan 7 cakram.', a: 'Tiap cakram tambahan menggandakan jumlahnya dan menambah satu. 6 cakram: 2 × 31 + 1 = 63. 7 cakram: 2 × 63 + 1 = 127. Periksa dengan polanya: 63 = 64 − 1 dan 127 = 128 − 1.' },
+        { q: 'Memindahkan 5 cakram butuh paling sedikit 31 langkah. Tanpa memakai pangkat, hitung jumlah langkah tersedikit untuk 6 cakram dan untuk 7 cakram.', a: 'Tiap cakram tambahan menggandakan jumlahnya dan menambah satu. 6 cakram: 2 × 31 + 1 = 63. 7 cakram: 2 × 63 + 1 = 127. Periksa dengan polanya: 63 = 64 − 1 dan 127 = 128 − 1.' },
         { q: 'Untuk memindahkan 4 cakram dari A ke C, di mana 3 cakram kecil harus berada tepat sebelum cakram terbesar pindah, dan berapa langkah untuk membawanya ke sana?', a: 'Ketiganya harus tertumpuk di pasak B, sehingga C kosong untuk cakram besar. Membawanya ke sana adalah teka-teki 3 cakram, jadi butuh 7 langkah. Lalu 1 langkah untuk cakram besar dan 7 langkah lagi untuk membawa ketiga cakram ke C: 7 + 1 + 7 = 15.' },
         { q: 'Anda menyelesaikan 3 cakram sendiri dalam 11 langkah. Apakah itu optimal? Apa yang mungkin keliru?', a: 'Tidak, optimumnya 7. Sebelas langkah berarti ada empat langkah terbuang; kemungkinan besar sebuah cakram kecil dipindah bolak-balik, atau kedua cakram kecil diparkir di C alih-alih B, sehingga cakram besar tidak bisa pindah dan keduanya harus dipindahkan lagi.' },
       ],

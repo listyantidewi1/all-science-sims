@@ -33,7 +33,7 @@ const PRESETS = {
   'Average American': { car: 18000, flights: 5000, elec: 11000, gas: 700, beef: 26, pork: 75, dairy: 250, veg: 280, shop: 15000, elx: 1500 },
   'Average European': { car: 11000, flights: 2500, elec: 4000, gas: 350, beef: 14, pork: 60, dairy: 200, veg: 280, shop: 9000, elx: 800 },
   'Vegan, no flights': { car: 6000, flights: 0, elec: 2500, gas: 150, beef: 0, pork: 0, dairy: 0, veg: 350, shop: 4000, elx: 300 },
-  '2°C target (~2t)': { car: 2000, flights: 500, elec: 1500, gas: 80, beef: 2, pork: 15, dairy: 30, veg: 300, shop: 3000, elx: 200 },
+  '2°C target (~2t)': { car: 1500, flights: 500, elec: 1200, gas: 40, beef: 2, pork: 15, dairy: 30, veg: 300, shop: 900, elx: 100 },
 };
 
 export function mount(rootEl) {

@@ -23,6 +23,7 @@ export function mount(rootEl) {
   let S = 0.999, I = 0.001, R = 0;
   let t = 0;
   let history = [];
+  let peak = 0;       // highest I so far; the graph forgets its oldest points
 
   function reset() {
     S = (1 - params.vaccineFrac) - 0.001;
@@ -30,6 +31,7 @@ export function mount(rootEl) {
     R = params.vaccineFrac;
     t = 0;
     history = [];
+    peak = I;
   }
   reset();
 
@@ -47,6 +49,7 @@ export function mount(rootEl) {
       R = Math.max(0, R + dR * h);
       t += h;
     }
+    peak = Math.max(peak, I);
     history.push({ t, S, I, R });
     if (history.length > 1500) history.shift();
   }
@@ -105,7 +108,6 @@ export function mount(rootEl) {
     ctx.fillStyle = '#fff';
     ctx.font = 'bold 13px system-ui, -apple-system, Roboto, sans-serif';
     ctx.fillText(`R₀ = ${params.R0.toFixed(2)}    recovery = ${params.recoveryDays} d`, 16, H - 36);
-    const peak = Math.max(...history.map((p) => p.I), 0);
     ctx.fillText(`Peak infected: ${(peak * 100).toFixed(1)}%    Final R: ${(R*100).toFixed(1)}%`, 16, H - 18);
   }
 
@@ -144,6 +146,7 @@ export function mount(rootEl) {
       { key: 'R0',     label: 'R₀',         format: (v) => v.toFixed(2) },
       { key: 'rec',    label: 'recovery (days)' },
       { key: 'vacc',   label: 'vaccine %',   format: (v) => (v * 100).toFixed(0) + '%' },
+      { key: 'peak',   label: 'peak I (%)',  format: (v) => (v * 100).toFixed(2) + '%' },
       { key: 'I',      label: 'I now (%)',   format: (v) => (v * 100).toFixed(2) + '%' },
       { key: 'R',      label: 'R now (%)',   format: (v) => (v * 100).toFixed(2) + '%' },
       { key: 'herd',   label: 'herd thresh',  format: (v) => (v * 100).toFixed(0) + '%' },
@@ -153,15 +156,16 @@ export function mount(rootEl) {
       'Set vaccine = 0.4 (40%). Reset. Peak I drops; total R drops.',
       'Vaccine = herd-immunity threshold = 1 − 1/R₀. For R₀ = 2.5 that\'s 60%.',
       'At herd threshold or above, the epidemic doesn\'t take off.',
-      'R₀ = 5 (measles-like): herd threshold = 80%. R₀ = 1.5: only 33%.',
+      'Record the herd threshold for R₀ = 1.5, for R₀ = 5 and for the Measles button (R₀ = 15). How does it change as R₀ grows?',
     ],
     predict: 'For a disease with R₀ = 4, what fraction of population must be vaccinated to prevent an epidemic?',
     source: () => ({
       R0: params.R0,
       rec: params.recoveryDays,
       vacc: params.vaccineFrac,
+      peak,
       I, R,
-      herd: 1 - 1 / params.R0,
+      herd: Math.max(0, 1 - 1 / params.R0), // below R₀ = 1 nobody needs a vaccine
     }),
   });
   ctrlPanel.appendChild(lab.el);

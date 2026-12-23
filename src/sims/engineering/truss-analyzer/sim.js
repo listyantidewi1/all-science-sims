@@ -38,6 +38,10 @@ function memberDir(i, j) {
   return { ux: dx / L, uy: dy / L, L };
 }
 
+// A member that carries nothing is neither in tension nor in compression;
+// rounding in the solver leaves a tiny number of either sign there.
+const noForce = (F) => Math.abs(F) < 0.005;
+
 // Solve A x = b via Gaussian elimination with partial pivoting.
 function solve(A, b) {
   const n = b.length;
@@ -130,14 +134,16 @@ export function mount(rootEl) {
     const W = cv.width, H = cv.height;
     ctx.clearRect(0, 0, W, H);
 
-    // Fit truss inside the canvas with margin.
-    const margin = 60;
+    // Fit truss inside the canvas with margin (a phone has no room for wide ones).
+    const small = W < 560;
+    const margin = small ? 24 : 60;
+    const above = small ? 54 : 60, below = small ? 58 : 140;
     const truss_w = 6, truss_h = 1.5;
     const sx = (W - margin * 2) / truss_w;
-    const sy = (H - margin * 2 - 80) / truss_h;
+    const sy = (H - above - below) / truss_h;
     const scale = Math.min(sx, sy);
     const x0 = (W - truss_w * scale) / 2;
-    const y0 = H - margin - 80;
+    const y0 = H - below;
     const w2s = (wx, wy) => ({ x: x0 + wx * scale, y: y0 - wy * scale });
     layout = { x0, y0, scale, w2s, s2w: (sxv) => Math.max(0, Math.min(truss_w, (sxv - x0) / scale)) };
 
@@ -151,7 +157,7 @@ export function mount(rootEl) {
       const c = w2s(NODES[j].x, NODES[j].y);
       const F = result.memberForces[m];
       const t = Math.min(1, Math.abs(F) / maxAbsF);
-      const color = F > 0
+      const color = noForce(F) ? 'rgba(148, 163, 184, 0.6)' : F > 0
         ? `rgba(239, 68, 68, ${0.30 + 0.65 * t})`
         : `rgba(59, 130, 246, ${0.30 + 0.65 * t})`;
       ctx.strokeStyle = color;
@@ -181,33 +187,36 @@ export function mount(rootEl) {
 
     // Load arrow at loadX on the deck
     const lp = w2s(params.loadX, 0);
+    const arrow = small ? 34 : 60;
     ctx.strokeStyle = '#fbbf24';
     ctx.fillStyle = '#fbbf24';
     ctx.lineWidth = 3;
     ctx.beginPath();
-    ctx.moveTo(lp.x, lp.y - 60);
+    ctx.moveTo(lp.x, lp.y - arrow);
     ctx.lineTo(lp.x, lp.y - 4);
     ctx.stroke();
     ctx.beginPath();
     ctx.moveTo(lp.x - 7, lp.y - 14); ctx.lineTo(lp.x, lp.y - 2); ctx.lineTo(lp.x + 7, lp.y - 14);
     ctx.closePath();
     ctx.fill();
-    ctx.fillStyle = '#fff';
+    ctx.fillStyle = '#d97706';   // readable on the light and the dark page
     ctx.font = 'bold 12px ui-monospace, Menlo, Consolas, monospace';
     ctx.textAlign = 'center';
-    ctx.fillText(`P = ${params.loadP} kN`, lp.x, lp.y - 66);
+    ctx.fillText(`P = ${params.loadP} kN`, Math.max(36, Math.min(W - 36, lp.x)), lp.y - arrow - 6);
     ctx.textAlign = 'left';
 
     // Legend / readouts
+    const lx = small ? 6 : 16, ly = small ? [13, 27, 41] : [26, 44, 60];
     ctx.fillStyle = 'rgba(0,0,0,0.55)';
-    ctx.fillRect(8, 8, 280, 56);
+    if (small) ctx.fillRect(0, 0, W, 47);
+    else ctx.fillRect(8, 8, 280, 60);
     ctx.fillStyle = '#fff';
     ctx.font = 'bold 12px system-ui, -apple-system, Roboto, sans-serif';
-    ctx.fillText('Tension (red)   /   Compression (blue)', 16, 26);
+    ctx.fillText('Tension (red)   /   Compression (blue)', lx, ly[0]);
     ctx.font = '11px ui-monospace, Menlo, Consolas, monospace';
-    ctx.fillText(`Ra = ${result.reactions.Ry0.toFixed(2)} kN     Rb = ${result.reactions.Ry3.toFixed(2)} kN`, 16, 44);
+    ctx.fillText(`Ra = ${result.reactions.Ry0.toFixed(2)} kN     Rb = ${result.reactions.Ry3.toFixed(2)} kN`, lx, ly[1]);
     const worst = result.memberForces.reduce((acc, f, i) => Math.abs(f) > Math.abs(acc.F) ? { F: f, idx: i } : acc, { F: 0, idx: -1 });
-    ctx.fillText(`worst member: F = ${worst.F.toFixed(2)} kN`, 16, 60);
+    ctx.fillText(`worst member: F = ${worst.F.toFixed(2)} kN`, lx, ly[2]);
 
     // Hover tooltip
     const probe = hover.get();
@@ -218,13 +227,18 @@ export function mount(rootEl) {
       const a = w2s(NODES[MEMBERS[probe.idx][0]].x, NODES[MEMBERS[probe.idx][0]].y);
       const c = w2s(NODES[MEMBERS[probe.idx][1]].x, NODES[MEMBERS[probe.idx][1]].y);
       ctx.moveTo(a.x, a.y); ctx.lineTo(c.x, c.y); ctx.stroke();
-      drawTooltip(ctx, probe.label, probe.x + 12, probe.y - 12);
+      // Label made here, not when the pointer moved, so it follows the sliders.
+      const F = result.memberForces[probe.idx];
+      drawTooltip(ctx, [
+        `member #${probe.idx + 1}`,
+        noForce(F) ? 'no force: 0.00 kN' : F > 0 ? `tension: ${F.toFixed(2)} kN` : `compression: ${(-F).toFixed(2)} kN`,
+      ], probe.x + 12, probe.y - 12, { x: 0, y: 0, w: W, h: H });
     }
 
     // Hint
     ctx.fillStyle = 'rgba(120,130,150,0.7)';
     ctx.font = '11px system-ui, -apple-system, Roboto, sans-serif';
-    ctx.fillText('Drag the load arrow along the deck · hover any member for its force', 16, H - 12);
+    ctx.fillText(small ? 'Drag the load · tap a member for its force' : 'Drag the load arrow along the deck · hover any member for its force', lx, H - 12);
   }
 
   function drawPin(ctx, p) {
@@ -259,10 +273,9 @@ export function mount(rootEl) {
   }
 
   // Hover any member to read its force.
-  const hover = hoverProbe(cv.canvas, (sx, sy) => {
+  function memberAt(sx, sy) {
     if (!layout) return null;
     const { w2s } = layout;
-    const result = analyze(params.loadX, params.loadP);
     let best = -1, bestD = 14;
     for (let m = 0; m < MEMBERS.length; m++) {
       const [i, j] = MEMBERS[m];
@@ -271,16 +284,9 @@ export function mount(rootEl) {
       const d = pointSegDist(sx, sy, a.x, a.y, c.x, c.y);
       if (d < bestD) { bestD = d; best = m; }
     }
-    if (best < 0) return null;
-    const F = result.memberForces[best];
-    return {
-      x: sx, y: sy, idx: best,
-      label: [
-        `member #${best + 1}`,
-        F > 0 ? `tension: ${F.toFixed(2)} kN` : `compression: ${(-F).toFixed(2)} kN`,
-      ],
-    };
-  });
+    return best < 0 ? null : { x: sx, y: sy, idx: best };
+  }
+  const hover = hoverProbe(cv.canvas, memberAt);
 
   function pointSegDist(px, py, ax, ay, bx, by) {
     const dx = bx - ax, dy = by - ay;

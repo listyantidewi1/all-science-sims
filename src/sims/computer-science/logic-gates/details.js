@@ -4,24 +4,26 @@ export default {
   objectives: {
     en: [
       'Read AND, OR, XOR, NAND, NOR, NOT truth tables.',
-      'Compose gates to build half-adders and full-adders.',
+      'Explain how XOR, AND and OR gates work together in a half-adder and a full-adder.',
       'Predict an output from inputs without running the simulator.',
     ],
     id: [
       'Membaca tabel kebenaran AND, OR, XOR, NAND, NOR, NOT.',
-      'Menyusun gerbang menjadi half-adder dan full-adder.',
+      'Menjelaskan bagaimana gerbang XOR, AND, dan OR bekerja sama dalam half-adder dan full-adder.',
       'Memprediksi output dari input tanpa menjalankan simulasi.',
     ],
   },
   tryThis: {
     en: [
-      'Build XOR using only AND, OR, and NOT.',
-      'Toggle inputs in a half-adder — verify the truth table.',
+      'Start with the single gate set to AND. Before you change it to NAND, write down the four outputs you expect. Then change it and compare with the truth table.',
+      'Before you choose the half-adder, work out its Sum (XOR) and Carry (AND) for A = 1 and B = 1. Then choose it, set both inputs to 1 and check. Which binary number do Carry and Sum make together?',
+      'In the half-adder, change G1 to OR and G2 to NAND. For which inputs are both outputs 1? Which single gate gives 1 for exactly those inputs?',
       'Find an input combo that gives the same output for AND and XOR.',
     ],
     id: [
-      'Buat XOR hanya dengan AND, OR, dan NOT.',
-      'Gerakkan input pada half-adder — verifikasi tabel kebenarannya.',
+      'Mulailah dengan gerbang tunggal AND. Sebelum menggantinya menjadi NAND, tuliskan keempat output yang kamu perkirakan. Lalu ganti gerbangnya dan bandingkan dengan tabel kebenaran.',
+      'Sebelum memilih half-adder, tentukan dahulu Sum (XOR) dan Carry (AND) untuk A = 1 dan B = 1. Lalu pilih half-adder, atur kedua input ke 1, dan periksa. Bilangan biner apa yang dibentuk Carry dan Sum bersama-sama?',
+      'Pada half-adder, ganti G1 menjadi OR dan G2 menjadi NAND. Untuk input mana saja kedua output bernilai 1? Gerbang tunggal apa yang menghasilkan 1 tepat untuk input-input itu?',
       'Cari kombinasi input yang menghasilkan output sama untuk AND dan XOR.',
     ],
   },
@@ -33,13 +35,13 @@ export default {
         'Inside every computer, information is carried as bits: a wire is either at a high voltage, which we call 1 or true, or a low voltage, which we call 0 or false. A logic gate is a tiny circuit that reads one or two of these bits and produces a new bit according to a fixed rule. AND outputs 1 only when both inputs are 1. OR outputs 1 when at least one input is 1. XOR (exclusive or) outputs 1 when the inputs are different. NOT flips a single bit. NAND, NOR and XNOR are simply AND, OR and XOR followed by a NOT, which is why their symbols carry a small circle at the output.',
         'A truth table lists every possible combination of inputs together with the output for each. With two inputs there are four rows, with three inputs there are eight, because each new input doubles the number of combinations. In the simulation the switches on the left set the inputs, every wire turns green when it carries a 1 and gray when it carries a 0, and the row of the truth table that matches the current inputs is highlighted. The Cycle button steps through all the rows automatically so you can watch the table come alive.',
         'Gates become useful when you connect them. The half-adder adds two one-bit numbers: an XOR gate produces the Sum bit and an AND gate produces the Carry bit, so 1 + 1 gives Sum 0 and Carry 1, which is the binary number 10, that is, two. The full-adder adds a third input, the carry coming in from a previous column, using two XORs, two ANDs and an OR. Chaining full-adders side by side is exactly how a processor adds long binary numbers. In the half-adder you can swap the gate types, which lets you see how quickly the circuit stops adding correctly when the wrong gate is used.',
-        'This is an idealised model. Real gates take a few billionths of a second to respond and can glitch while signals settle; here every output updates instantly. Real voltages are never perfectly 0 or 1, but the digital design treats anything below one threshold as 0 and anything above another as 1, which is what makes computers so reliable. The sim also fixes the wiring of each circuit, so you can choose gate types but not draw your own connections, and the NOT gate is not among the choices for the two-input gates.',
+        'This is an idealised model. Real gates need a moment to respond (billionths of a second on a separate logic chip, far less inside a modern processor) and can glitch while signals settle; here every output updates instantly. Real voltages are never perfectly 0 or 1, but the digital design treats anything below one threshold as 0 and anything above another as 1, which is what makes computers so reliable. The sim also fixes the wiring of each circuit, so you can choose gate types but not draw your own connections, and the NOT gate is not among the choices for the two-input gates.',
       ],
       id: [
         'Di dalam setiap komputer, informasi dibawa sebagai bit: sebuah kabel bertegangan tinggi, yang kita sebut 1 atau benar, atau bertegangan rendah, yang kita sebut 0 atau salah. Gerbang logika adalah rangkaian kecil yang membaca satu atau dua bit ini dan menghasilkan bit baru menurut aturan tetap. AND menghasilkan 1 hanya jika kedua input bernilai 1. OR menghasilkan 1 jika paling sedikit satu input bernilai 1. XOR (exclusive or) menghasilkan 1 jika kedua input berbeda. NOT membalik satu bit. NAND, NOR, dan XNOR hanyalah AND, OR, dan XOR yang diikuti NOT, itulah sebabnya simbolnya membawa lingkaran kecil di keluaran.',
         'Tabel kebenaran mendaftar semua kemungkinan kombinasi input beserta output untuk masing-masing. Dengan dua input ada empat baris, dengan tiga input ada delapan, karena setiap input baru melipatgandakan jumlah kombinasi. Dalam simulasi, sakelar di kiri mengatur input, setiap kabel menjadi hijau saat membawa 1 dan abu-abu saat membawa 0, dan baris tabel kebenaran yang cocok dengan input saat ini disorot. Tombol Cycle menelusuri semua baris secara otomatis sehingga kamu bisa melihat tabel itu hidup.',
         'Gerbang menjadi berguna ketika dihubungkan. Half-adder menjumlahkan dua bilangan satu bit: gerbang XOR menghasilkan bit Sum dan gerbang AND menghasilkan bit Carry, sehingga 1 + 1 memberi Sum 0 dan Carry 1, yaitu bilangan biner 10, atau dua. Full-adder menambahkan input ketiga, yaitu carry yang masuk dari kolom sebelumnya, dengan dua XOR, dua AND, dan satu OR. Merangkai full-adder berjajar adalah cara prosesor menjumlahkan bilangan biner yang panjang. Pada half-adder kamu bisa menukar jenis gerbangnya, sehingga terlihat betapa cepat rangkaian berhenti menjumlahkan dengan benar jika gerbang yang salah dipakai.',
-        'Ini adalah model yang diidealkan. Gerbang sungguhan butuh beberapa miliar sepersekian detik untuk merespons dan bisa berkedip sesaat sementara sinyal menetap; di sini setiap output berubah seketika. Tegangan sungguhan tidak pernah tepat 0 atau 1, tetapi rancangan digital memperlakukan apa pun di bawah satu ambang sebagai 0 dan di atas ambang lain sebagai 1, dan itulah yang membuat komputer begitu andal. Simulasi juga mengunci pengkabelan setiap rangkaian, sehingga kamu bisa memilih jenis gerbang tetapi tidak menggambar sambungan sendiri, dan gerbang NOT tidak termasuk pilihan untuk gerbang dua input.',
+        'Ini adalah model yang diidealkan. Gerbang sungguhan butuh waktu sejenak untuk merespons (sepersemiliar detik pada chip logika terpisah, jauh lebih singkat di dalam prosesor modern) dan bisa berkedip sesaat sementara sinyal menetap; di sini setiap output berubah seketika. Tegangan sungguhan tidak pernah tepat 0 atau 1, tetapi rancangan digital memperlakukan apa pun di bawah satu ambang sebagai 0 dan di atas ambang lain sebagai 1, dan itulah yang membuat komputer begitu andal. Simulasi juga mengunci pengkabelan setiap rangkaian, sehingga kamu bisa memilih jenis gerbang tetapi tidak menggambar sambungan sendiri, dan gerbang NOT tidak termasuk pilihan untuk gerbang dua input.',
       ],
     },
     figure: {

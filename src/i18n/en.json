@@ -74,5 +74,13 @@
   "learn.misconceptions": "Common misconceptions",
   "learn.realWorld": "In the real world",
   "learn.questions": "Check yourself",
-  "learn.showAnswer": "Show answer"
+  "learn.showAnswer": "Show answer",
+  "zoom.open": "Enlarge",
+  "zoom.title": "Enlarged picture",
+  "zoom.in": "Zoom in",
+  "zoom.out": "Zoom out",
+  "zoom.fit": "Fit",
+  "zoom.close": "Close",
+  "zoom.hint": "Scroll or pinch to zoom, drag to move.",
+  "search.near": "No sim in this list matches every word. These match part of your search."
 }

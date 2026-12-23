@@ -52,6 +52,11 @@ export function mount(rootEl) {
       ctx.fillText(String(v), x - 6, cy + 16);
     }
 
+    ctx.fillStyle = 'rgba(120,130,150,0.7)';
+    ctx.font = '11px system-ui, -apple-system, Roboto, sans-serif';
+    ctx.fillText('Drag any point. Right-click to remove. Click empty space to add.', 12, H - 12);
+    if (!points.length) return; // no data: no mean, median or spread to show
+
     // mean / median lines
     const mn = mean(points);
     const md = median(points);
@@ -94,10 +99,6 @@ export function mount(rootEl) {
       ctx.lineWidth = 1.5;
       ctx.stroke();
     }
-
-    ctx.fillStyle = 'rgba(120,130,150,0.7)';
-    ctx.font = '11px system-ui, -apple-system, Roboto, sans-serif';
-    ctx.fillText('Drag any point. Right-click to remove. Click empty space to add.', 12, H - 12);
   }
 
   // mouse

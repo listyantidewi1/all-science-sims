@@ -1,10 +1,16 @@
 import { createCanvas, loop } from '../../../lib/canvas.js';
 import { slider, button, row } from '../../../lib/controls.js';
 import { labPanel } from '../../../lib/lab.js';
+import { getLocale } from '../../../i18n/index.js';
+
+const T = (en, id) => (getLocale() === 'id' ? id : en);
 
 // Lotka-Volterra:
 //   dx/dt = α x − β x y     (prey)
 //   dy/dt = δ x y − γ y     (predator)
+
+const SPEED = 2;    // model time units per second: one default cycle takes about 5 s
+const LIMIT = 1e5;  // nothing in the model stops prey without predators, so the sim does
 
 export function mount(rootEl) {
   const canvasWrap = document.createElement('div');
@@ -15,11 +21,17 @@ export function mount(rootEl) {
 
   const cv = createCanvas(canvasWrap, { aspect: 16 / 9 });
 
-  const params = { alpha: 1.0, beta: 0.4, delta: 0.2, gamma: 0.6, dt: 0.01 };
+  const params = { alpha: 1.0, beta: 0.4, delta: 0.2, gamma: 0.6 };
   let prey = 10, pred = 5, t = 0;
   let history = [];
+  let paused = false;
+  let limitHit = false;
 
-  function reset() { prey = 10; pred = 5; t = 0; history = []; }
+  function reset() { prey = 10; pred = 5; t = 0; history = []; limitHit = false; setPaused(false); }
+  function setPaused(on) {
+    paused = on;
+    pauseB.label = on ? T('Resume', 'Lanjutkan') : T('Pause', 'Jeda');
+  }
 
   // Right-hand side of the Lotka-Volterra system.
   function deriv(x, y) {
@@ -30,9 +42,13 @@ export function mount(rootEl) {
   }
 
   function step(realDt) {
-    const sub = 30; // sub-steps per frame
-    const h = params.dt;
-    for (let s = 0; s < sub; s++) {
+    if (paused || limitHit) return;
+    const span = Math.min(realDt, 0.05) * SPEED;
+    let left = span;
+    while (left > 1e-12) {
+      // Large populations change faster, so they need shorter steps to stay accurate.
+      const rate = Math.max(params.alpha, params.beta * pred, params.delta * prey, params.gamma, 1);
+      const h = Math.min(left, 0.01, 0.2 / rate);
       // Classical RK4: forward Euler makes the neutrally stable orbits spiral
       // outward; RK4 keeps the closed loops closed over many cycles.
       const k1 = deriv(prey, pred);
@@ -44,6 +60,13 @@ export function mount(rootEl) {
       if (prey < 0) prey = 0;
       if (pred < 0) pred = 0;
       t += h;
+      left -= h;
+      if (prey > LIMIT || pred > LIMIT) {
+        prey = Math.min(prey, LIMIT);
+        pred = Math.min(pred, LIMIT);
+        limitHit = true;
+        break;
+      }
     }
     history.push({ t, prey, pred });
     if (history.length > 1500) history.shift();
@@ -64,6 +87,11 @@ export function mount(rootEl) {
     ctx.fillStyle = 'rgba(120,130,150,0.95)';
     ctx.font = 'bold 13px system-ui, -apple-system, Roboto, sans-serif';
     ctx.fillText(`prey = ${prey.toFixed(2)}    predator = ${pred.toFixed(2)}    t = ${t.toFixed(1)}`, 20, 22);
+    if (limitHit) {
+      ctx.fillStyle = '#f97316';
+      ctx.fillText(T('Stopped at 100,000: nothing in this model limits the growth. Press Reset.',
+        'Berhenti di 100.000: tidak ada yang membatasi pertumbuhan dalam model ini. Tekan Reset.'), 20, H - 10, W - 40);
+    }
   }
 
   function drawSeries(ctx, x, y, w, h) {
@@ -125,9 +153,10 @@ export function mount(rootEl) {
     onInput: (v) => { params.delta = v; } });
   const gS = slider({ label: 'γ predator death', min: 0, max: 2, step: 0.02, value: params.gamma, format: (v) => v.toFixed(2),
     onInput: (v) => { params.gamma = v; } });
+  const pauseB = button({ label: T('Pause', 'Jeda'), onClick: () => setPaused(!paused) });
   const resetB = button({ label: 'Reset', primary: true, onClick: reset });
 
-  ctrlPanel.append(aS.el, bS.el, dS.el, gS.el, row(resetB));
+  ctrlPanel.append(aS.el, bS.el, dS.el, gS.el, row(pauseB, resetB));
 
   // Lab — Lotka-Volterra cycles.
   const lab = labPanel({
@@ -145,7 +174,7 @@ export function mount(rootEl) {
       { key: 'eqPred', label: 'equilibrium pred.', format: (v) => v.toFixed(2) },
     ],
     procedure: [
-      'Reset. Watch the cycles. Record at the first peak and trough.',
+      'Reset. Watch the cycles. Press Pause at the first prey peak and record, then resume and do the same at the first trough.',
       'Compute equilibrium: x* = γ/δ, y* = α/β.',
       'Verify the populations cycle around (x*, y*) but never exactly settle there.',
       'Increase α (faster prey growth) — equilibrium predator population rises.',
@@ -159,8 +188,9 @@ export function mount(rootEl) {
       gamma: params.gamma,
       t,
       prey, pred,
-      eqPrey: params.gamma / params.delta,
-      eqPred: params.alpha / params.beta,
+      // No balance point exists when a rate is zero.
+      eqPrey: params.delta > 0 ? params.gamma / params.delta : null,
+      eqPred: params.beta > 0 ? params.alpha / params.beta : null,
     }),
   });
   ctrlPanel.appendChild(lab.el);

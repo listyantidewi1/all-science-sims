@@ -232,8 +232,8 @@ export function mount(rootEl) {
       'Reset. Set emit = 0. After equilibrium, record t = 0 baseline.',
       'Set emit = 10 GtC/yr (today). Let run 50 simulated years; record.',
       'Continue 50 more years; record. Atmosphere grows; ocean lags but absorbs.',
-      'Now set emit = 0 (net zero). Atmosphere slowly falls as ocean absorbs.',
-      'Compare with emit = 5 (half) — atmosphere stabilizes faster than full zero.',
+      'Now set emit = 0 (net zero). Run 50 more years and record every 10 years. Does the atmosphere fall at a steady rate?',
+      'Reset and repeat the 100 years at emit = 10, then set emit = 5 (half) instead of 0. Run 50 more years and record every 10 years. Is the atmosphere falling or rising by the end?',
     ],
     predict: 'If we cut emissions to zero today, will CO₂ in atmosphere stop rising? Drop fast? Drop slow?',
     source: () => ({

@@ -3,25 +3,25 @@
 export default {
   objectives: {
     en: [
-      'See where emitted carbon ends up — most stays in the atmosphere on human timescales.',
+      'See where emitted carbon ends up, and how much of it is still in the atmosphere after a century.',
       'Watch the ocean uptake lag emissions; the deep ocean is slow.',
       'Compare cutting emissions to half vs zero — the difference is the climate.',
     ],
     id: [
-      'Melihat ke mana karbon yang dilepas berakhir — kebanyakan tetap di atmosfer dalam skala waktu manusia.',
+      'Melihat ke mana karbon yang dilepas berakhir, dan berapa banyak yang masih ada di atmosfer setelah satu abad.',
       'Mengamati penyerapan laut tertinggal di belakang emisi; laut dalam lambat.',
       'Membandingkan pemotongan emisi setengah vs nol — selisihnya adalah iklim.',
     ],
   },  tryThis: {
     en: [
       'Set emissions to "today" (~10 GtC/yr) — atmosphere keeps growing.',
-      'Drop emissions to zero — atmosphere starts to fall (slowly) as ocean absorbs.',
-      'Spike emissions then return to zero — atmosphere holds the bulge for decades.',
+      'Drop emissions to zero — does the atmosphere fall at a steady rate, or does the fall slow down?',
+      'Spike emissions for 10 years, then return to zero — how much of the bulge is still in the atmosphere 10 years later? And 50 years later?',
     ],
     id: [
       'Atur emisi ke "hari ini" (~10 GtC/thn) — atmosfer terus tumbuh.',
-      'Turunkan emisi ke nol — atmosfer mulai turun (perlahan) karena diserap laut.',
-      'Lonjakan emisi lalu kembalikan ke nol — atmosfer mempertahankan kelebihan selama dekade.',
+      'Turunkan emisi ke nol — apakah atmosfer turun dengan laju tetap, atau penurunannya makin lambat?',
+      'Naikkan emisi dengan tajam selama 10 tahun, lalu kembalikan ke nol — berapa banyak kelebihannya yang masih ada di atmosfer 10 tahun kemudian? Dan 50 tahun kemudian?',
     ],
   },
 
@@ -74,7 +74,7 @@ export default {
   <text x="212" y="118" fill="#3b82f6" class="s">${L('outgassing', 'lepas ke udara')}</text>
   <line x1="276" y1="178" x2="276" y2="194" class="f" stroke="#8b5cf6" marker-end="url(#c)"/>
   <line x1="304" y1="196" x2="304" y2="180" class="f" stroke="#8b5cf6" marker-end="url(#c)"/>
-  <text x="228" y="191" text-anchor="end" fill="#8b5cf6" class="s">${L('slow mixing', 'pencampuran lambat')} ~4,5/${L('yr', 'thn')}</text>
+  <text x="228" y="191" text-anchor="end" fill="#8b5cf6" class="s">${L('slow mixing', 'pencampuran lambat')} ~${L('4.5/yr', '4,5/thn')}</text>
   <line x1="30" y1="36" x2="110" y2="36" class="f" stroke="#ef4444" marker-end="url(#c)"/>
   <text x="14" y="22" fill="#ef4444" class="b">${L('Human emissions', 'Emisi manusia')}</text>
   <text x="14" y="52" fill="#ef4444" class="s">~10 GtC/${L('yr', 'thn')}, ${L('no return flow', 'tanpa aliran balik')}</text>

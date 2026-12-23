@@ -64,7 +64,7 @@ export function mount(rootEl) {
       if (v < lo) lo = v;
       if (v > hi) hi = v;
     }
-    const margin = (hi - lo) * 0.1;
+    const margin = (hi - lo) * 0.1 || hi * 0.1; // no drift and no volatility: one flat line
     lo -= margin; hi += margin;
 
     const x2 = (i, len) => padX + (i / (len - 1)) * gW;
@@ -72,11 +72,16 @@ export function mount(rootEl) {
 
     // gridlines
     ctx.strokeStyle = 'rgba(120,130,150,0.15)';
-    for (let y = Math.ceil(lo / 50) * 50; y <= hi; y += 50) {
+    // About five lines, 1, 2 or 5 × a power of ten apart: prices can grow from $100 to billions.
+    const rough = (hi - lo) / 5;
+    const power = 10 ** Math.floor(Math.log10(rough));
+    const gap = [1, 2, 5, 10].find((m) => m * power >= rough) * power;
+    const money = new Intl.NumberFormat('en', { notation: 'compact', maximumSignificantDigits: 4 });
+    for (let y = Math.ceil(lo / gap) * gap; y <= hi; y += gap) {
       ctx.beginPath(); ctx.moveTo(padX, y2(y)); ctx.lineTo(padX + gW, y2(y)); ctx.stroke();
       ctx.fillStyle = 'rgba(120,130,150,0.7)';
       ctx.font = '10px ui-monospace, Menlo, Consolas, monospace';
-      ctx.fillText(`$${y}`, 10, y2(y) + 3);
+      ctx.fillText(`$${money.format(y + 0)}`, 10, y2(y) + 3); // + 0 turns -0 into 0
     }
 
     // initial level
@@ -93,10 +98,13 @@ export function mount(rootEl) {
       const path = paths[p];
       ctx.strokeStyle = `hsla(${(p * 17) % 360}, 60%, 60%, 0.5)`;
       ctx.beginPath();
-      for (let i = 0; i < path.length; i++) {
+      // Long runs hold more days than the chart has pixels: draw at most two points per pixel, and the last day.
+      const skip = Math.max(1, Math.floor(path.length / (gW * 2)));
+      for (let i = 0; i < path.length; i += skip) {
         const sx = x2(i, path.length), sy = y2(path[i]);
         if (i === 0) ctx.moveTo(sx, sy); else ctx.lineTo(sx, sy);
       }
+      ctx.lineTo(padX + gW, y2(path[path.length - 1]));
       ctx.stroke();
     }
 

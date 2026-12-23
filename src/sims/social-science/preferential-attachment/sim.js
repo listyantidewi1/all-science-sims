@@ -161,8 +161,11 @@ export function mount(rootEl) {
         ctx.strokeStyle = 'rgba(245,158,11,0.6)';
         ctx.setLineDash([4, 4]);
         ctx.beginPath();
-        ctx.moveTo(x2(1), y2(maxC));
-        ctx.lineTo(x2(maxK), y2(maxC) + hh * 0.85);
+        // count = C k^-3 through the most common degree, down to one node
+        const k0 = ds.find((k) => counts.get(k) === maxC);
+        const kEnd = Math.min(maxK, k0 * Math.cbrt(maxC));
+        ctx.moveTo(x2(k0), y2(maxC));
+        ctx.lineTo(x2(kEnd), y2(maxC * (k0 / kEnd) ** 3));
         ctx.stroke();
         ctx.setLineDash([]);
         ctx.fillStyle = 'rgba(245,158,11,0.85)';

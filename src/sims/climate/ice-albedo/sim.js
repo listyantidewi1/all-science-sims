@@ -11,6 +11,11 @@ import { labPanel } from '../../../lib/lab.js';
 
 const sigma = 5.67e-8;
 const S = 1361;
+const YEAR = 365 * 24 * 3600;
+
+// Temperatures shown on the chart. Wide enough for the coldest and the warmest
+// balance point the sliders can produce (about 199 K and 343 K).
+const T_MIN = 190, T_MAX = 350;
 
 function alpha(T) {
   // Smooth transition: high albedo (0.62) below 263K, low (0.30) above 283K
@@ -45,9 +50,11 @@ export function mount(rootEl) {
   let ballPos = null; // screen position of the red state ball, recorded by draw
 
   function step(dt) {
-    const yearsPerSec = 5e6;
-    const t = Math.min(0.1, dt) * yearsPerSec * 365 * 24 * 3600;
-    const sub = 1e6 * 365 * 24 * 3600;
+    // The planet needs a few years to settle (C / 4εσT³ ≈ 4 years), so five model
+    // years a second lets the ball be seen rolling. The steps must stay far below
+    // those few years, or the solver overshoots and the temperature runs away.
+    const t = Math.min(0.1, dt) * 5 * YEAR;
+    const sub = 0.05 * YEAR;
     let remaining = t;
     while (remaining > 0) {
       const h = Math.min(sub, remaining);
@@ -69,9 +76,8 @@ export function mount(rootEl) {
     ctx.strokeStyle = 'rgba(120,130,150,0.3)';
     ctx.strokeRect(padX, padY, gW, gH);
 
-    const Tmin = 220, Tmax = 320;
+    const Tmin = T_MIN, Tmax = T_MAX;
     const x2 = (T) => padX + ((T - Tmin) / (Tmax - Tmin)) * gW;
-    const Fmax = 1e9;
     // Compute incoming - outgoing on a scale (W/m²)
     const fluxOf = (T) => (1 - alpha(T)) * params.Sscale * S / 4 - params.eps * sigma * Math.pow(T, 4);
     let fluxLo = +Infinity, fluxHi = -Infinity;
@@ -110,7 +116,7 @@ export function mount(rootEl) {
     // T axis labels
     ctx.fillStyle = 'rgba(120,130,150,0.85)';
     ctx.font = '11px ui-monospace, Menlo, Consolas, monospace';
-    for (let T = 220; T <= 320; T += 20) {
+    for (let T = T_MIN + 10; T < T_MAX; T += 20) {
       const sx = x2(T);
       ctx.fillText(`${T}K`, sx - 12, padY + gH + 14);
       ctx.strokeStyle = 'rgba(120,130,150,0.15)';
@@ -156,7 +162,7 @@ export function mount(rootEl) {
     if (!chartRect) return null;
     const { x, y, w, h } = chartRect;
     if (sx < x || sx > x + w || sy < y || sy > y + h) return null;
-    const T = 220 + ((sx - x) / w) * 100;
+    const T = T_MIN + ((sx - x) / w) * (T_MAX - T_MIN);
     const f = (1 - alpha(T)) * params.Sscale * S / 4 - params.eps * sigma * Math.pow(T, 4);
     return {
       x: sx, y: sy,
@@ -168,17 +174,13 @@ export function mount(rootEl) {
   const drag = dragHandle(cv.canvas, {
     hitTest(sx, sy) {
       if (!chartRect) return null;
-      const tx = chartRect.x + ((params.T - 220) / 100) * chartRect.w;
-      const fluxOf = (T) => (1 - alpha(T)) * params.Sscale * S / 4 - params.eps * sigma * Math.pow(T, 4);
-      const Fmax = 50;
-      const ty = chartRect.y + chartRect.h / 2 - (fluxOf(params.T) / Fmax) * (chartRect.h / 2 - 16);
       // accept anywhere in chart band
       if (sy >= chartRect.y && sy <= chartRect.y + chartRect.h) return 'T';
       return null;
     },
     handles: () => (ballPos ? [{ id: 'T', x: ballPos.x, y: ballPos.y, label: 'Planet temperature (drag left or right)' }] : []),
     onDrag(_id, sx) {
-      params.T = Math.max(220, Math.min(320, 220 + ((sx - chartRect.x) / chartRect.w) * 100));
+      params.T = Math.max(T_MIN, Math.min(T_MAX, T_MIN + ((sx - chartRect.x) / chartRect.w) * (T_MAX - T_MIN)));
       tS.value = params.T;
     },
     cursor: 'pointer',
@@ -186,7 +188,7 @@ export function mount(rootEl) {
   });
 
   // controls
-  const tS = slider({ label: 'Temperature T (K)', min: 220, max: 320, step: 0.5, value: params.T, format: (v) => v.toFixed(1),
+  const tS = slider({ label: 'Temperature T (K)', min: T_MIN, max: T_MAX, step: 0.5, value: params.T, format: (v) => v.toFixed(1),
     onInput: (v) => { params.T = v; } });
   const sS = slider({ label: 'Solar input (×S)', min: 0.7, max: 1.3, step: 0.005, value: params.Sscale, format: (v) => v.toFixed(3),
     onInput: (v) => { params.Sscale = v; } });
@@ -221,7 +223,7 @@ export function mount(rootEl) {
       eps: params.eps,
       T_K: params.T,
       T_C: params.T - 273.15,
-      state: params.T < 250 ? 'snowball' : params.T < 280 ? 'tipping zone' : 'warm',
+      state: params.T < 263 ? 'snowball' : params.T < 283 ? 'part ice' : 'warm',
     }),
   });
   ctrlPanel.appendChild(lab.el);

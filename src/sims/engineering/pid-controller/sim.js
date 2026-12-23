@@ -6,6 +6,9 @@ import { labPanel } from '../../../lib/lab.js';
 // First-order plant: dy/dt = (-y + Ku * u) / tau
 // PID:  e = setpoint - y
 //       u = Kp*e + Ki*∫e dt + Kd*de/dt
+// The derivative is taken from a lightly filtered error, as real controllers do.
+// Differencing the raw error step by step feeds back on itself and blows up as
+// soon as Kd > tau.
 // Disturbance: a one-shot kick on y.
 
 export function mount(rootEl) {
@@ -27,30 +30,31 @@ export function mount(rootEl) {
     running: true,
   };
 
-  let y = 0, integ = 0, lastE = 0, t = 0;
+  const T_FILTER = 0.05; // s, derivative filter
+  const H = 0.001;       // s, solver step: short against the filter and the plant
+  let y = 0, integ = 0, eFiltered = 0, t = 0, ticks = 0;
   const history = []; // {t, y, u, sp}
 
   function step(dt) {
     if (!params.running) return;
-    const sub = 0.005;
-    let remaining = Math.min(0.05, dt);
-    while (remaining > 0) {
-      const h = Math.min(sub, remaining);
+    const n = Math.round(Math.min(0.05, dt) / H);
+    for (let i = 0; i < n; i++) {
+      const h = H;
       const e = params.setpoint - y;
       integ += e * h;
-      const dE = (e - lastE) / h;
-      lastE = e;
+      const dE = (e - eFiltered) / T_FILTER;
+      eFiltered += h * dE;
       const u = params.Kp * e + params.Ki * integ + params.Kd * dE;
       // first-order plant
       y += h * (-y + params.Ku * u) / Math.max(0.05, params.tau);
       t += h;
+      if (ticks++ % 5) continue; // one stored point every 5 ms is plenty for the chart
       history.push({ t, y, u, sp: params.setpoint });
-      if (history.length > 4000) history.shift();
-      remaining -= h;
+      if (history.length > 24000) history.shift(); // two minutes: the lab needs the start of the response
     }
   }
 
-  function reset() { y = 0; integ = 0; lastE = 0; t = 0; history.length = 0; }
+  function reset() { y = 0; integ = 0; eFiltered = 0; t = 0; ticks = 0; history.length = 0; }
 
   let chartRect = null;
 
@@ -85,6 +89,12 @@ export function mount(rootEl) {
     ctx.font = '10px ui-monospace, Menlo, Consolas, monospace';
     ctx.fillText(`setpoint = ${params.setpoint.toFixed(2)}`, padX + 6, y2(params.setpoint) - 4);
 
+    // Keep the traces inside the chart: u spikes when the setpoint jumps and Kd is large.
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(padX, padY, gW, gH);
+    ctx.clip();
+
     // Plant output y
     ctx.strokeStyle = '#10b981';
     ctx.lineWidth = 2;
@@ -108,6 +118,7 @@ export function mount(rootEl) {
       if (!started) { ctx.moveTo(sx, sy); started = true; } else ctx.lineTo(sx, sy);
     }
     ctx.stroke();
+    ctx.restore();
 
     // Legend
     ctx.fillStyle = 'rgba(0,0,0,0.55)';
@@ -192,6 +203,7 @@ export function mount(rootEl) {
   function responseMetrics() {
     const sp = params.setpoint;
     if (history.length === 0) return { overshoot: null, settling: null, ssError: null };
+    if (history[0].t > 0.1) return { overshoot: null, settling: null, ssError: sp - y }; // the start is gone: Reset to measure again
     let yMax = -Infinity;
     for (const h of history) if (h.y > yMax) yMax = h.y;
     const overshoot = sp > 1e-9 ? Math.max(0, (yMax - sp) / sp) * 100 : null;
@@ -218,8 +230,8 @@ export function mount(rootEl) {
     procedure: [
       'Set Ki = 0, Kd = 0, setpoint = 1. Set Kp = 1, click Reset, wait ~10 s, record. Repeat for Kp = 2, 4, 8.',
       'Plot steady-state error vs Kp. A P-only controller never quite reaches the setpoint — why?',
-      'Fix Kp = 2, Kd = 0. Set Ki = 0.2, 0.5, 1, 2, 4 — Reset, wait ~10 s, record each. Watch overshoot.',
-      'Fix Kp = 2, Ki = 1. Set Kd = 0, 0.2, 0.5, 1, 2 — Reset, wait, record each. What does Kd do to overshoot?',
+      'Fix Kp = 0.5, Kd = 0. Set Ki = 0.5, 1, 2, 3, 5 — Reset, wait ~10 s, record each. When does overshoot appear?',
+      'Fix Kp = 0.5, Ki = 5. Set Kd = 0, 0.2, 0.5, 1, 2 — Reset, wait ~10 s, record each. What does Kd do to the overshoot, and to the settling time?',
       'Hunt for the tuning with the shortest settling time and under 5% overshoot. Record it as your best.',
     ],
     predict: 'Which gain removes the steady-state error, and what side effect do you expect it to bring?',

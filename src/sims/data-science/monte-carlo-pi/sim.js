@@ -138,7 +138,7 @@ export function mount(rootEl) {
       'Reset. Let it run to ~100 darts; click Record.',
       'Continue to ~1000 darts; record. Error roughly drops by √10 ≈ 3×.',
       '~10000 darts; record. Error drops another √10.',
-      '~100000 darts; record. Two more decimal places of accuracy.',
+      '~100000 darts; record. That is 100× the darts of step 2: about how many times smaller is the error? A single run can be lucky or unlucky, so repeat steps 1 to 4 a few times and compare the average errors.',
       'Verify: error scales as 1/√N. To gain one more decimal, you need 100× more darts.',
     ],
     predict: 'You have 1 second of compute and can do 1M darts. How many decimals of π do you expect?',

@@ -4,6 +4,11 @@ import { tr } from '../i18n/index.js';
 import { isInstallable, onInstallableChange, promptInstall } from '../lib/pwa.js';
 import { href, getRoute, onRouteChange } from '../lib/routes.js';
 
+// The atom of public/favicon.svg. The coloured square behind it is .brand__logo.
+const ATOM = `<svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round">${
+  [0, 60, -60].map((deg) => `<ellipse cx="32" cy="32" rx="23" ry="9" transform="rotate(${deg} 32 32)"/>`).join('')
+}<circle cx="32" cy="32" r="4.5" fill="#fff" stroke="none"/></svg>`;
+
 export function renderHeader() {
   const header = document.createElement('header');
   header.className = 'site-header';
@@ -15,7 +20,7 @@ export function renderHeader() {
   brand.className = 'brand';
   brand.href = href();
   brand.setAttribute('aria-label', t('site.title')); // the text is hidden on phones
-  brand.innerHTML = `<span class="brand__logo" aria-hidden="true"></span><span>${t('site.title')}</span>`;
+  brand.innerHTML = `<span class="brand__logo" aria-hidden="true">${ATOM}</span><span>${t('site.title')}</span>`;
 
   const nav = document.createElement('nav');
   nav.className = 'nav';

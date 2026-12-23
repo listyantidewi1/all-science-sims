@@ -10,19 +10,19 @@ export default {
     id: [
       'Menerapkan pluralitas dan metode peringkat pada surat suara yang sama.',
       'Melihat pembagian suara dan efek spoiler.',
-      'Mengenali ketidaksempurnaan teorema Arrow secara intuitif.',
+      'Mengenali teorema ketidakmungkinan Arrow secara intuitif.',
     ],
   },
   tryThis: {
     en: [
       'Find a ballot profile where plurality and IRV pick different winners.',
-      'Add a "spoiler" candidate similar to a frontrunner.',
-      'Make a Condorcet winner — does each method find them?',
+      'Click "Vote-splitting": A and B are similar candidates. Give the first block 65 voters and the second 0, as if B had not stood. Who wins by plurality? Now let B take voters from A: 34 and 31. Who wins by plurality this time, and do the other methods agree?',
+      'Click "Condorcet winner". Compare the candidates two at a time: who beats everyone else? Do all four methods elect that candidate? Then ask the same about "Vote-splitting".',
     ],
     id: [
       'Cari profil suara di mana pluralitas dan IRV memilih pemenang berbeda.',
-      'Tambahkan kandidat "spoiler" mirip dengan favorit.',
-      'Buat pemenang Condorcet — apakah tiap metode menemukannya?',
+      'Klik "Vote-splitting": A dan B adalah kandidat yang mirip. Isi blok pertama dengan 65 pemilih dan blok kedua dengan 0, seolah-olah B tidak mencalonkan diri. Siapa yang menang dengan pluralitas? Sekarang biarkan B mengambil pemilih dari A: 34 dan 31. Siapa yang menang dengan pluralitas kali ini, dan apakah metode lain sependapat?',
+      'Klik "Condorcet winner". Bandingkan kandidat dua demi dua: siapa yang mengalahkan semua kandidat lain? Apakah keempat metode memenangkan kandidat itu? Lalu ajukan pertanyaan yang sama untuk "Vote-splitting".',
     ],
   },
 

@@ -52,9 +52,9 @@ export function mount(rootEl) {
   function s2wX(sx) { return ((sx - cv.width / 2) / (cv.width / 2)) * RANGE; }
   function s2wY(sy) { return -((sy - cv.height / 2) / (cv.height / 2)) * RANGE; }
 
-  function draw() {
-    const ctx = cv.ctx;
-    const W = cv.width, H = cv.height;
+  // The coloured map only depends on the surface and the canvas size, so it is drawn once and kept.
+  let map = null;
+  function drawMap(ctx, W, H) {
     const surf = SURFACES[params.surface];
 
     // Sample loss surface as heatmap
@@ -105,6 +105,23 @@ export function mount(rootEl) {
         }
       }
     }
+  }
+
+  function draw() {
+    const ctx = cv.ctx;
+    const W = cv.width, H = cv.height;
+    const surf = SURFACES[params.surface];
+    const key = `${params.surface} ${cv.canvas.width}x${cv.canvas.height}`;
+    if (map?.key !== key) {
+      const canvas = document.createElement('canvas');
+      canvas.width = cv.canvas.width;
+      canvas.height = cv.canvas.height;
+      const mapCtx = canvas.getContext('2d');
+      mapCtx.scale(canvas.width / W, canvas.height / H);
+      drawMap(mapCtx, W, H);
+      map = { key, canvas };
+    }
+    ctx.drawImage(map.canvas, 0, 0, W, H);
 
     // particle path
     if (particle && particle.history.length > 1) {

@@ -143,7 +143,9 @@ export function mount(rootEl) {
     ctx.fillText(`Put:  $${cur.put.toFixed(3)}`, 36, 44);
     ctx.fillStyle = 'rgba(120,130,150,0.85)';
     ctx.font = '11px ui-monospace, Menlo, Consolas, monospace';
-    ctx.fillText(`d₁=${cur.d1.toFixed(3)}  d₂=${cur.d2.toFixed(3)}`, 16, 62);
+    // At S = 0 the formula's ln(S/K) runs to minus infinity: the call is certain to be worthless.
+    const show = (d) => (Number.isFinite(d) ? d.toFixed(3) : '−∞');
+    ctx.fillText(`d₁=${show(cur.d1)}  d₂=${show(cur.d2)}`, 16, 62);
 
     // axis labels
     ctx.fillStyle = 'rgba(120,130,150,0.85)';

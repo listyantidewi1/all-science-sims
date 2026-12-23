@@ -165,7 +165,7 @@ export function mount(rootEl) {
       const w = (s.slice / Math.max(1, totalSlice)) * gW;
       const taxPart = s.slice * s.rate;
       const totalH = gH - 16;
-      const taxH = (taxPart / s.slice) * totalH;
+      const taxH = s.rate * totalH;
       // total bar (income slice)
       ctx.fillStyle = s.color + '44';
       ctx.fillRect(xx, padY2 + 8, w, totalH);

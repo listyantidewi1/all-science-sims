@@ -8,6 +8,7 @@ import { updateHead } from './lib/head.js';
 import { initAnalytics, countPage } from './lib/analytics.js';
 import { findSim } from './catalog/index.js';
 import { keepDelivered } from './components/sim-shell.js';
+import { initZoom } from './components/zoom.js';
 
 const app = document.getElementById('app');
 let main = null;
@@ -109,11 +110,13 @@ function start() {
   initRoot();
   initInstallPrompt();
   initAnalytics();
+  initZoom();
 
   const route = parseUrl(location);
   if (route.page === 'sim' && !route.legacy) keepDelivered(findSim(...route.parts), document.documentElement.lang, app);
   const pressed = window.earlyPresses ?? []; // collected by the inline script in index.html
   window.earlyPresses = null;
+  for (const button of pressed) button.removeAttribute('aria-busy'); // the Learn section keeps its buttons
   const focused = app.contains(document.activeElement) ? document.activeElement : null;
   const typed = app.querySelector('.search__input')?.value;
   const sharing = app.querySelector('.share')?.open;

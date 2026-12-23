@@ -15,14 +15,14 @@ export default {
   },
   tryThis: {
     en: [
-      'Müller-Lyer — the two horizontal lines are the same length.',
-      'Café Wall — the rows are perfectly straight.',
-      'Checker Shadow — the two squares are the same shade of gray.',
+      'Müller-Lyer: which horizontal line looks longer to you, the top one or the bottom one? Decide first, then switch on the overlay and compare the ends.',
+      'Café Wall: do the thin lines between the rows of tiles look level or tilted? Check with the overlay, then switch it off again. Do they look any different now?',
+      'Checker Shadow: which square looks darker, A or B? Write down your answer, then switch on the overlay. What does the strip between them show?',
     ],
     id: [
-      'Müller-Lyer — kedua garis horizontal sama panjang.',
-      'Café Wall — baris-barisnya lurus sempurna.',
-      'Checker Shadow — kedua kotak sama warna abu-abu.',
+      'Müller-Lyer: garis horizontal mana yang tampak lebih panjang bagi Anda, yang atas atau yang bawah? Tentukan dahulu, lalu nyalakan overlay dan bandingkan ujung-ujungnya.',
+      'Café Wall: apakah garis tipis di antara baris-baris ubin tampak mendatar atau miring? Periksa dengan overlay, lalu matikan lagi. Apakah sekarang garisnya tampak berbeda?',
+      'Checker Shadow: kotak mana yang tampak lebih gelap, A atau B? Catat jawaban Anda, lalu nyalakan overlay. Apa yang ditunjukkan pita di antara keduanya?',
     ],
   },
 
@@ -32,12 +32,12 @@ export default {
       en: [
         'Seeing feels like looking through a window, but it is not. Light enters your eyes, and your brain then builds a picture using rules it has learned from a lifetime of looking at the world: things that are far away look small, lines that come together usually run off into the distance, and a surface in shadow sends less light to the eye than the same surface in sunlight. These rules are usually right, which is why you can catch a ball or walk through a doorway without thinking. An optical illusion is a drawing designed so that the rules give the wrong answer. The surprising part is that the illusion does not go away once you know the truth. You can measure the lines, prove they are equal, and still see one as longer, because perception is automatic and does not wait for your opinion.',
         'This gallery shows six famous examples. In the Müller-Lyer figure, two lines of equal length end in fins; the line with fins pointing outward looks longer than the line with arrowheads. In the Ponzo figure, two equal bars sit between two converging lines, like railway tracks; the bar nearer the narrow end looks longer, because the brain treats it as farther away, and a far object that still looks this big must really be large. In the Ebbinghaus figure, the same orange circle looks small when surrounded by big circles and large when surrounded by small ones. In the Hering figure, two straight parallel lines seem to bow outward where they cross a fan of radiating lines. In the Café Wall, rows of black and white tiles shifted by half a tile make the perfectly straight grey mortar lines look as if they slope. In the Checker Shadow, a square inside a shadow looks lighter than it really is, because the brain quietly adds back the light it thinks the shadow took away.',
-        'Use the dropdown to pick an illusion and switch on the overlay to check it with dashed ruler lines, matching circles, or a connecting strip. The sim keeps each illusion in its simplest form, so it has limits worth knowing. It does not let you adjust a figure until it looks equal, which is how scientists measure how strong an illusion is, and it cannot tell you how strongly you personally are fooled. The illusions also depend on details: the Café Wall effect disappears if the thin grey mortar line is removed or made black or white, and the Checker Shadow drawn here is a simplified version of the real photograph-like figure, in which the two labelled squares are printed in exactly the same grey. What the gallery can show is the main lesson: the same ink on the screen can look different depending on what surrounds it.',
+        'Use the dropdown to pick an illusion and switch on the overlay to check it with dashed ruler lines, matching circles, or a connecting strip. The sim keeps each illusion in its simplest form, so it has limits worth knowing. It does not let you adjust a figure until it looks equal, which is how scientists measure how strong an illusion is, and it cannot tell you how strongly you personally are fooled. The illusions also depend on details: the Café Wall effect disappears if the thin grey mortar line is removed or made black or white, and the Checker Shadow drawn here is a flat, simplified version of the original photograph-like figure. In both, the two labelled squares are exactly the same grey. What the gallery can show is the main lesson: the same ink on the screen can look different depending on what surrounds it.',
       ],
       id: [
         'Melihat terasa seperti memandang lewat jendela, padahal bukan. Cahaya masuk ke mata, lalu otak menyusun gambar dengan aturan yang dipelajarinya seumur hidup dari memandang dunia: benda yang jauh tampak kecil, garis-garis yang saling mendekat biasanya menjauh ke kejauhan, dan permukaan dalam bayangan mengirim lebih sedikit cahaya ke mata daripada permukaan yang sama di bawah sinar matahari. Aturan ini biasanya benar, dan karena itulah kita bisa menangkap bola atau melewati pintu tanpa berpikir. Ilusi optik adalah gambar yang sengaja dirancang agar aturan-aturan itu memberi jawaban yang salah. Yang mengejutkan, ilusinya tidak hilang setelah kita tahu kebenarannya. Kita bisa mengukur garisnya, membuktikan keduanya sama, dan tetap melihat salah satunya lebih panjang, karena persepsi berjalan otomatis dan tidak menunggu pendapat kita.',
         'Galeri ini menampilkan enam contoh terkenal. Pada gambar Müller-Lyer, dua garis yang sama panjang berujung sirip; garis dengan sirip mengarah ke luar tampak lebih panjang daripada garis dengan ujung anak panah. Pada gambar Ponzo, dua batang yang sama panjang berada di antara dua garis yang saling mendekat, seperti rel kereta; batang yang lebih dekat ke ujung sempit tampak lebih panjang, karena otak menganggapnya lebih jauh, dan benda jauh yang masih tampak sebesar ini pasti benar-benar besar. Pada gambar Ebbinghaus, lingkaran jingga yang sama tampak kecil saat dikelilingi lingkaran besar dan tampak besar saat dikelilingi lingkaran kecil. Pada gambar Hering, dua garis lurus yang sejajar tampak melengkung keluar ketika memotong kipas garis-garis yang memancar. Pada Café Wall, baris ubin hitam-putih yang digeser setengah ubin membuat garis semen abu-abu yang lurus sempurna tampak miring. Pada Bayangan Papan Catur, kotak di dalam bayangan tampak lebih terang dari warna aslinya, karena otak diam-diam menambahkan kembali cahaya yang menurutnya diambil oleh bayangan.',
-        'Gunakan menu pilihan untuk memilih ilusi dan nyalakan overlay untuk memeriksanya dengan garis penggaris putus-putus, lingkaran pembanding, atau pita penghubung. Simulasi ini menjaga tiap ilusi dalam bentuk paling sederhana, sehingga ada batasan yang perlu diketahui. Ia tidak membiarkan Anda menyetel gambar sampai tampak sama, padahal begitulah cara ilmuwan mengukur kekuatan sebuah ilusi, dan ia tidak bisa memberi tahu seberapa kuat Anda pribadi tertipu. Ilusi juga bergantung pada detail: efek Café Wall hilang jika garis semen abu-abu yang tipis dihapus atau diganti hitam atau putih, dan Bayangan Papan Catur yang digambar di sini adalah versi sederhana dari gambar aslinya yang mirip foto, yang kedua kotak berlabelnya dicetak dengan abu-abu yang persis sama. Yang bisa ditunjukkan galeri ini adalah pelajaran utamanya: tinta yang sama di layar bisa tampak berbeda tergantung apa yang mengelilinginya.',
+        'Gunakan menu pilihan untuk memilih ilusi dan nyalakan overlay untuk memeriksanya dengan garis penggaris putus-putus, lingkaran pembanding, atau pita penghubung. Simulasi ini menjaga tiap ilusi dalam bentuk paling sederhana, sehingga ada batasan yang perlu diketahui. Ia tidak membiarkan Anda menyetel gambar sampai tampak sama, padahal begitulah cara ilmuwan mengukur kekuatan sebuah ilusi, dan ia tidak bisa memberi tahu seberapa kuat Anda pribadi tertipu. Ilusi juga bergantung pada detail: efek Café Wall hilang jika garis semen abu-abu yang tipis dihapus atau diganti hitam atau putih, dan Bayangan Papan Catur yang digambar di sini adalah versi datar dan sederhana dari gambar aslinya yang mirip foto. Pada keduanya, kedua kotak berlabel memiliki abu-abu yang persis sama. Yang bisa ditunjukkan galeri ini adalah pelajaran utamanya: tinta yang sama di layar bisa tampak berbeda tergantung apa yang mengelilinginya.',
       ],
     },
     figure: {
@@ -58,11 +58,11 @@ export default {
   <path d="M100 40 L120 50 L100 60" class="l"/>
   <line x1="120" y1="50" x2="240" y2="50" class="l"/>
   <path d="M260 40 L240 50 L260 60" class="l"/>
-  <text x="270" y="54" class="s">${L('looks shorter', 'tampak lebih pendek')}</text>
+  <text x="270" y="54" class="s">${L('looks longer', 'tampak lebih panjang')}</text>
   <path d="M140 80 L120 90 L140 100" class="l"/>
   <line x1="120" y1="90" x2="240" y2="90" class="l"/>
   <path d="M220 80 L240 90 L220 100" class="l"/>
-  <text x="270" y="94" class="s">${L('looks longer', 'tampak lebih panjang')}</text>
+  <text x="270" y="94" class="s">${L('looks shorter', 'tampak lebih pendek')}</text>
   <line x1="120" y1="32" x2="120" y2="112" class="r"/>
   <line x1="240" y1="32" x2="240" y2="112" class="r"/>
   <text x="124" y="118" fill="#f59e0b" class="s">${L('ruler: the ends line up', 'penggaris: ujungnya sejajar')}</text>
@@ -74,7 +74,7 @@ export default {
   <circle cx="90" cy="195" r="13" fill="none" stroke="#10b981" stroke-width="1.2" stroke-dasharray="3 3"/>
   <circle cx="250" cy="195" r="13" fill="none" stroke="#10b981" stroke-width="1.2" stroke-dasharray="3 3"/>
   <line x1="103" y1="195" x2="237" y2="195" class="r"/>
-  <text x="170" y="236" text-anchor="middle" fill="#10b981" class="s">${L('both orange circles: radius 13', 'kedua lingkaran jingga: jari-jari 13')}</text>
+  <text x="136" y="236" fill="#10b981" class="s">${L('both orange circles: radius 13', 'kedua lingkaran jingga: jari-jari 13')}</text>
 </svg>`;
       },
     },

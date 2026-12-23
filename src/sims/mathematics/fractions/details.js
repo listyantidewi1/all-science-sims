@@ -10,7 +10,7 @@ export default {
     id: [
       'Menghubungkan a/b dengan "a bagian dari b potongan sama".',
       'Mencari penyebut sama saat menambah atau membandingkan pecahan.',
-      'Mengonversi pecahan tak biasa ke bilangan campuran (dan sebaliknya).',
+      'Mengonversi pecahan tidak murni ke bilangan campuran (dan sebaliknya).',
     ],
   },  tryThis: {
     en: [
@@ -20,7 +20,7 @@ export default {
     ],
     id: [
       '1/2 + 1/3 — penyebut sama 6 → 3/6 + 2/6 = 5/6.',
-      '7/4 — tak biasa; setara dengan 1¾.',
+      '7/4 — tidak murni; setara dengan 1¾.',
       'Bandingkan 5/8 vs 3/5 — penyebut sama 40, jadi 25/40 vs 24/40.',
     ],
   },
@@ -109,7 +109,7 @@ export default {
         ['Pecahan senilai', 'Pecahan yang tampak berbeda tetapi menunjukkan jumlah yang sama, seperti 1/2 dan 3/6.'],
         ['Penyebut sama', 'Penyebut yang cocok untuk dua pecahan sekaligus, sehingga potongannya sama besar.'],
         ['Bentuk paling sederhana', 'Pecahan yang pembilang dan penyebutnya tidak bisa lagi dibagi dengan bilangan yang sama, seperti 5/6.'],
-        ['Pecahan tak biasa', 'Pecahan yang pembilangnya lebih besar daripada penyebutnya, seperti 7/4; nilainya lebih dari satu.'],
+        ['Pecahan tidak murni', 'Pecahan yang pembilangnya lebih besar daripada penyebutnya, seperti 7/4; nilainya lebih dari satu.'],
         ['Bilangan campuran', 'Bilangan bulat dan pecahan yang ditulis bersama, seperti 1 3/4.'],
       ],
     },
@@ -132,13 +132,13 @@ export default {
         'Sharing a pizza: 8 slices among 4 friends is 2/8 each, which is the same as 1/4 of the pizza.',
         'Recipes use fractions of a cup; adding 1/2 cup and 1/4 cup of flour gives 3/4 cup, which you can check with measuring cups.',
         'Time is full of fractions: a quarter of an hour is 15 minutes, and half an hour is 30 minutes, because the hour is cut into 60 equal minutes.',
-        'Rulers mark halves, quarters and eighths of a centimetre or an inch, so reading a length means reading a fraction.',
+        'Centimetre rulers mark tenths of a centimetre (millimetres), and inch rulers mark halves, quarters and eighths of an inch, so reading a length means reading a fraction.',
       ],
       id: [
         'Berbagi pizza: 8 potong untuk 4 teman berarti 2/8 tiap orang, yang sama dengan 1/4 pizza.',
         'Resep memakai pecahan cangkir; 1/2 cangkir ditambah 1/4 cangkir tepung menjadi 3/4 cangkir, dan bisa kamu cek dengan gelas ukur.',
         'Waktu penuh dengan pecahan: seperempat jam adalah 15 menit dan setengah jam adalah 30 menit, karena satu jam dipotong menjadi 60 menit yang sama besar.',
-        'Penggaris menandai setengah, seperempat, dan seperdelapan sentimeter atau inci, jadi membaca panjang berarti membaca pecahan.',
+        'Penggaris sentimeter menandai sepersepuluh sentimeter (milimeter), dan penggaris inci menandai setengah, seperempat, dan seperdelapan inci, jadi membaca panjang berarti membaca pecahan.',
       ],
     },
     questions: {

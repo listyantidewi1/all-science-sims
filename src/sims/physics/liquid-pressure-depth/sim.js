@@ -8,7 +8,7 @@ const G = 9.8;
 const P_ATM = 101325; // Pa
 const LIQUIDS = [
   { id: 'water', label: { en: 'Water', id: 'Air' }, rho: 1000, color: '#2563eb' },
-  { id: 'oil', label: { en: 'Cooking oil', id: 'Minyak goreng' }, rho: 800, color: '#ca8a04' },
+  { id: 'oil', label: { en: 'Kerosene (lamp oil)', id: 'Minyak tanah' }, rho: 800, color: '#ca8a04' },
   { id: 'salt', label: { en: 'Salt water (sea)', id: 'Air garam (laut)' }, rho: 1030, color: '#0e7490' },
 ];
 const BOTTLE_H = 1.0;                 // m

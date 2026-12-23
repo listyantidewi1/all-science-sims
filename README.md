@@ -1,7 +1,7 @@
 # All-Science Sims
 
 > One stop for interactive science simulations and virtual labs.
-> 375 hand-built sims across 14 subjects · runs entirely in your browser · bilingual (English / Bahasa Indonesia) · free for non-commercial use.
+> 375 hand-built sims across 14 subjects · runs entirely in your browser · pages in English and Bahasa Indonesia · free for non-commercial use.
 
 A client-side hub of original interactive simulations covering **physics, chemistry, biology, earth & space, computer science, data science, social science, mathematics, finance & economics, engineering, music & acoustics, climate & sustainability, psychology, and cognitive science**. No backend, no accounts, no ads, no install — just open the page and start clicking, dragging, and learning. Useful for students, teachers, self-learners, tutors, and anyone curious about science.
 
@@ -12,8 +12,10 @@ See [CHANGELOG.md](CHANGELOG.md) for what's new in each release.
 ## Features
 
 - **375 original simulations** across 14 subjects — see [Catalog](#catalog) below.
-- **Direct manipulation everywhere** — drag charges, drag the pendulum bob, drag data points, draw walls in the maze, click switches in a logic circuit, and so on.
-- **Bilingual UI**: every sim has English and Bahasa Indonesia text. Toggle in the header; preference is saved to `localStorage`.
+- **Direct manipulation** — besides sliders, many sims let you work on the picture itself: drag charges, drag the pendulum bob, drag data points, draw walls in the maze, click switches in a logic circuit, and so on.
+- **English and Bahasa Indonesia** — every sim's title, description, objectives, tasks and Learn section are in both languages. The words inside the simulation are only partly translated so far: the labels in the picture in about 115 of the 375 sims, the controls in about 80, and the lab instructions in 12. Everything else, including the buttons and headings of every lab panel, is in English. Toggle in the header; preference is saved to `localStorage`.
+- **Search in both languages** — by title, topic or textbook term, such as *rantai makanan* or *hukum Newton* (`src/catalog/keywords.js`).
+- **Diagrams you can enlarge** — tap a Learn diagram to open it large, then zoom with the wheel, two fingers, the buttons or the keyboard.
 - **Fully client-side** — no servers, no APIs. Loads fast and works offline once cached. The public site counts page views without cookies; copies you host yourself count nothing (see [Privacy and visitor counts](#privacy-and-visitor-counts)).
 - **Every sim labelled by school level** — a suggested grade range on each card and page, and Primary / Middle / High school / University filter chips on the home and subject pages. See [By school level](#by-school-level) and the [curriculum map](docs/curriculum-map.md).
 - **Learn more on every sim** — the science behind it in plain language, an explanatory diagram, key ideas, vocabulary, common misconceptions, real-world connections, and check-yourself questions, pitched to the sim's grade range, in both languages.
@@ -21,11 +23,11 @@ See [CHANGELOG.md](CHANGELOG.md) for what's new in each release.
 - **Virtual labs** — many sims carry a lab panel: follow a procedure, make a prediction, record measurements into a table, export CSV. Data auto-saves on the device.
 - **Deep links and embedding** — every control has a URL key, so `/physics/pendulum/?length-l-m=2` opens the sim preset. `/#/embed/...` gives a stage-only view for an `<iframe>` in any LMS or blog. See [Sharing, deep links, and embedding](#sharing-deep-links-and-embedding).
 - **Touch and keyboard friendly** — pointer events everywhere, so dragging works on phones and tablets; every drag handle is reachable with Tab and nudged with the arrow keys.
-- **Lazy-loaded sims** — the home page ships the catalog and shared code (about 140 KB gzipped); each sim's code and long-form text download only when opened.
+- **Lazy-loaded sims** — the home page ships the catalog and shared code (about 150 KB gzipped); each sim's code and long-form text download only when opened.
 - **A real page for every sim, in both languages** — `/physics/pendulum/` and `/id/physics/pendulum/` are HTML files with their own title, description and full text, written at build time, plus a `sitemap.xml`. Search engines and link previews can read them, and the text shows before the JavaScript loads. Old `#/physics/pendulum` links still work.
 - **Static hosting** — `dist/` is plain files and works on GitHub Pages, Netlify, Vercel, S3 or your own server, at a domain root or in a subfolder.
 - **Responsive + dark-mode aware** — adapts to your OS theme via `prefers-color-scheme`.
-- **Reduced-motion respect** — non-essential animations slow down for `prefers-reduced-motion: reduce`.
+- **Reduced motion** — with `prefers-reduced-motion: reduce`, page transitions and the step animations of the programming sims are switched off. The simulations themselves still move; some have a Pause button.
 - **Tested** — a Playwright smoke test opens every sim on every push (see [Testing](#testing)).
 
 ---
@@ -124,7 +126,7 @@ Counts overlap because many sims span two levels. Primary sims use big controls,
 | Which Spoon Gets Hot? | Three spoons stand in a cup of hot water: one metal, one wood, one plastic. |
 | Hydraulic Lift | Push on a small piston and watch a large piston lift a heavy load. |
 | Levers: Tools and the Body | Pick a crowbar, a wheelbarrow, a pair of tweezers or your own forearm, and drag the point where the effort pushes. |
-| Pressure and Depth | Punch three holes in a tall bottle and watch the water jets: the deepest hole squirts the farthest. |
+| Pressure and Depth | Punch three holes in a tall bottle and watch the water jets: the deepest hole's jet leaves fastest. |
 | Measure It! | Read a virtual ruler, a vernier caliper and a dial balance. |
 | Mirror Game | A torch shines a beam of light across the room. |
 | Motion Graphs | Drive a car along a straight road with a velocity slider, or pick a preset: constant speed, speeding up, slowing down or stop-and-go. |
@@ -276,7 +278,7 @@ Counts overlap because many sims span two levels. Primary sims use big controls,
 | Sorting Visualizer | Race bubble, insertion, selection, merge, quicksort on the same array. |
 | Binary Search Tree | Insert / search / delete; compare sorted vs. balanced insertion shapes. |
 | Pathfinding Visualizer | Drag walls, start, and goal; race BFS against A*. |
-| Logic Gates & Circuits | Toggle inputs, swap gate types, build half-adders and full-adders; truth table fills in alongside. |
+| Logic Gates & Circuits | Toggle inputs, swap gate types, explore a half-adder and a full-adder; truth table fills in alongside. |
 | Conway's Game of Life | Click cells alive, run the B3/S23 rules, drop in glider/blinker/pulsar presets. |
 | Fractals & Recursion | Sierpinski triangle, Koch snowflake, fractal tree, Cantor set — slide the depth from 0 to 8. |
 | Caesar Cipher | Type plaintext, slide the shift, see ciphertext + a brute-force table of all 25 shifts. |
@@ -373,7 +375,7 @@ Counts overlap because many sims span two levels. Primary sims use big controls,
 | Fourier Series Builder | Build square / sawtooth / triangle waves from sums of sines; Gibbs phenomenon emerges for free. |
 | Vectors & Operations | Drag two 2D arrows; sum, difference, dot product, projection, and angle update live. |
 | Complex Plane Mappings | Drag z; z², z³, 1/z, e^z, conj(z) all appear simultaneously. |
-| Linear Transformations | Drag the columns of a 2×2 matrix; whole grid + unit square bend, rotate, shear, or flip. |
+| Linear Transformations | Drag the columns of a 2×2 matrix; whole grid + unit square stretch, rotate, shear, or flip. |
 | Newton's Method for Roots | Click anywhere; tangent-line iterations zoom in on a root. |
 | Pythagorean Theorem (visual proof) | Drag the two legs of a right triangle; the squares on a, b, c always satisfy a² + b² = c². |
 | Unit Circle Trigonometry | Drag the angle around the unit circle; sin θ, cos θ, tan θ visualized geometrically + sine/cosine curves. |
@@ -464,7 +466,7 @@ Counts overlap because many sims span two levels. Primary sims use big controls,
 | ADSR Synth Envelope | Drag four corner handles to sculpt the envelope; click Play to hear it; pluck / pad / organ / stab presets. |
 | Vowel Formants | Drag a point in F1-F2 space; closest-vowel identification; source-filter synthesis lets you actually hear the vowel. |
 | Polyrhythms | N:M dual-beat visualizer with shared playhead and per-beat clicks; 3:2, 3:4, 5:7, 7:11 presets. |
-| Pitch Perception (Mel Scale) | Mel = 2595·log₁₀(1 + f/700) curve; octave-up at low f sounds like a bigger jump than at high f — and you can hear it. |
+| Pitch Perception (Mel Scale) | Mel = 2595·log₁₀(1 + f/700) curve; compare an octave at low f with one at high f (100→200 Hz is about 133 mel, 5000→10000 Hz about 710 mel) — and hear both. |
 | Chord Builder | Clickable 2-octave piano; recognizes major / minor / dim / aug / sus / 7ths / add9; click Play. |
 | FM Synthesis | Modulate a carrier oscillator's frequency with another oscillator (the modulator). |
 | Dynamics Compressor | A dynamics compressor reduces the level of loud signals so the soft and loud parts of a recording are closer together. |
@@ -804,20 +806,21 @@ To add another language:
 - **HTML5 Canvas** for animated sims, **inline SVG** for diagram-style sims, **CSS Grid/Flex** for layout.
 - **CSS custom properties** for theming (colors, spacing, type scale, per-subject accents, dark mode).
 
-No framework, no build-time CSS preprocessor, no runtime dependencies. The home page is about 140 KB of JS and CSS gzipped (catalog with bilingual titles and descriptions for every sim, plus shared libs); each sim adds 2–50 KB on demand, and the programming sims share a ~180 KB Python interpreter chunk that is cached after the first one. Dev dependencies are Vite, Playwright, and linkedom (the small DOM used to write the HTML pages at build time).
+No framework, no build-time CSS preprocessor, no runtime dependencies. The home page is about 150 KB of JS and CSS gzipped (catalog with bilingual titles and descriptions for every sim, plus shared libs); each sim adds 2–50 KB on demand, and the programming sims share a ~180 KB Python interpreter chunk that is cached after the first one. Dev dependencies are Vite, Playwright, and linkedom (the small DOM used to write the HTML pages at build time).
 
 ---
 
 ## Browser support
 
-Tested in modern Chromium, Firefox, and Safari (desktop and mobile). Requires:
+The automated tests run in Chromium. The code uses standard features that current Firefox and Safari also support, but it is not tested there automatically; please report anything that looks wrong. Requires:
 
 - ES2020 (`??`, `?.`, optional chaining)
 - `ResizeObserver`
 - `Float32Array`, `Uint8Array`
-- CSS `aspect-ratio`, `color-mix`, `backdrop-filter`
+- CSS `aspect-ratio`, `color-mix`
+- `<dialog>` (enlarged diagrams)
 
-Roughly: anything from 2021 onward should work.
+Roughly: anything from mid-2023 onward should work.
 
 ---
 
@@ -825,7 +828,7 @@ Roughly: anything from 2021 onward should work.
 
 - Sim code is split into per-sim chunks via `import()` in each manifest's `load()`, and long-form text via `details()` — the home page only ships the catalog index and shared libs.
 - Canvas is set up once per sim and resized via `ResizeObserver`, avoiding layout thrash.
-- Animation loops respect `prefers-reduced-motion: reduce` (`reduceMotion` flag is exposed on the loop object).
+- `loop()` exposes a `reduceMotion` flag (from `prefers-reduced-motion: reduce`) that a sim can use to skip decorative motion.
 - No third-party fonts. A small service worker (production builds only) caches visited pages for offline use, and the site is installable as a PWA.
 
 ---
@@ -848,6 +851,10 @@ npm test                          # builds, serves dist/, runs every test
 - `tests/sims.spec.js` — one test per catalog entry: open the page, press Start, let the loop run, fail on any uncaught exception or `console.error`. New sims are covered automatically.
 - `tests/pages.spec.js` — home grid, search, every subject page, language toggle, lazy details, not-found path.
 - `tests/keyboard.spec.js` — a drag handle moved with the arrow keys.
+- `tests/labs.spec.js` — the Record button of every lab panel.
+- `tests/numbers.spec.js` — every slider of every sim moved to both ends, with seconds of model time after each: fails if a sim shows `NaN`, `Infinity` or `undefined`, or stops with an error.
+- `tests/search.spec.js` — textbook terms in both languages find the right sims.
+- `tests/zoom.spec.js` — enlarging a Learn diagram with mouse and keyboard.
 - `tests/routes.spec.js` — one HTML file per page and language, sitemap, reading without JavaScript, old `#/` links, back and forward, language addresses, subfolder hosting, offline, and no visitor counting in local builds.
 - `tests/embed.spec.js` — embed route, `autostart`, deep-link presets, share link, `lang`.
 - `npm run test:minipy` — the Python interpreter: 616 programs in `scripts/minipy-cases/` compared with their recorded CPython 3.13 output and tracebacks (four of them allow a different last digit in functions such as `tan` and `cbrt`), plus API checks for stepping, snapshots, input and host modules. Needs only Node; `node scripts/test-minipy.mjs --update` re-records the expected results with a local `python3` 3.13.

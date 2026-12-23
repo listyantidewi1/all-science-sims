@@ -57,20 +57,17 @@ export function mount(rootEl) {
     ctx.arc(cx, cy, radius, 0, Math.PI * 2);
     ctx.clip();
 
-    // Field illumination
-    const grad = ctx.createRadialGradient(cx, cy, radius * 0.3, cx, cy, radius);
-    grad.addColorStop(0, '#fffbeb');
-    grad.addColorStop(1, '#fbbf24');
-    ctx.fillStyle = grad;
-    ctx.fillRect(cx - radius, cy - radius, radius * 2, radius * 2);
-
-    // Apply blur via filter if supported
+    // An unfocused lens spreads each point over a small disc: average copies of the sharp picture
+    // shifted across that disc. (Unlike ctx.filter, this works in every browser.)
     const b = blur();
-    ctx.filter = b > 0.05 ? `blur(${b * 6}px)` : 'none';
-
-    drawSpecimen(ctx, cx, cy, radius);
-
-    ctx.filter = 'none';
+    const picture = sharpPicture(W, H, cx, cy, radius);
+    if (b > 0.05) {
+      const spread = Math.min(b * 12, radius * 0.6) * (picture.width / W); // in canvas pixels
+      // Two rounds of 8 copies make 64 places; 64 paints on one canvas would add up rounding errors and change the colours.
+      ctx.drawImage(averaged(averaged(picture, 0, spread * 0.42), 1, spread * 0.9), 0, 0, W, H);
+    } else {
+      ctx.drawImage(picture, 0, 0, W, H);
+    }
     ctx.restore();
 
     // Microscope barrel ring
@@ -101,6 +98,42 @@ export function mount(rootEl) {
     ctx.fillStyle = 'rgba(120,130,150,0.7)';
     ctx.font = '11px system-ui, -apple-system, Roboto, sans-serif';
     ctx.fillText('Pick a slide and an objective; turn the focus knob until sharp.', 16, H - 12);
+  }
+
+  // The average of 8 copies of a picture, shifted evenly over a disc.
+  const rounds = [document.createElement('canvas'), document.createElement('canvas')];
+  function averaged(source, round, spread) {
+    const canvas = rounds[round];
+    canvas.width = source.width; // also clears it
+    canvas.height = source.height;
+    const ctx = canvas.getContext('2d');
+    for (let i = 0; i < 8; i++) {
+      const r = spread * Math.sqrt((i + 0.5) / 8), a = i * 2.39996 + round;
+      ctx.globalAlpha = 1 / (i + 1);
+      ctx.drawImage(source, Math.cos(a) * r, Math.sin(a) * r);
+    }
+    return canvas;
+  }
+
+  // The lit specimen in perfect focus, on its own canvas. Drawn again only for another slide, objective or size.
+  let sharp = null;
+  function sharpPicture(W, H, cx, cy, radius) {
+    const key = `${params.slideKey} ${params.objIdx} ${cv.canvas.width}x${cv.canvas.height}`;
+    if (sharp?.key !== key) {
+      const canvas = document.createElement('canvas');
+      canvas.width = cv.canvas.width;
+      canvas.height = cv.canvas.height;
+      const ctx = canvas.getContext('2d');
+      ctx.scale(canvas.width / W, canvas.height / H);
+      const grad = ctx.createRadialGradient(cx, cy, radius * 0.3, cx, cy, radius);
+      grad.addColorStop(0, '#fffbeb');
+      grad.addColorStop(1, '#fbbf24');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, W, H);
+      drawSpecimen(ctx, cx, cy, radius);
+      sharp = { key, canvas };
+    }
+    return sharp.canvas;
   }
 
   function drawSpecimen(ctx, cx, cy, R) {
@@ -223,7 +256,12 @@ export function mount(rootEl) {
   } });
   ctrlPanel.append(slideSel.el, objSel.el, focusS.el, row(autoB));
 
-  const animator = loop(() => draw());
+  // The picture is still: draw it again only when a control or the canvas size changes.
+  let shown = '';
+  const animator = loop(() => {
+    const now = `${JSON.stringify(params)} ${cv.resizes}`;
+    if (now !== shown) { draw(); shown = now; }
+  });
   animator.start();
   return () => { animator.stop(); cv.destroy(); };
 }

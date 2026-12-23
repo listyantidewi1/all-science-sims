@@ -122,7 +122,7 @@ export function mount(rootEl) {
     ctx.font = '11px ui-monospace, Menlo, Consolas, monospace';
     ctx.fillText(`H₂: ${(state.qH2 * 1000).toFixed(2)} mmol = ${litersH2.toFixed(2)} mL @ STP`, 16, 46);
     ctx.fillStyle = '#fbbf24';
-    ctx.fillText(`O₂: ${(state.qO2 * 1000).toFixed(2)} mmol = ${litersO2.toFixed(2)} mL  (ratio ${(state.qH2 / Math.max(1e-9, state.qO2)).toFixed(2)} : 1)`, 16, 62);
+    ctx.fillText(`O₂: ${(state.qO2 * 1000).toFixed(2)} mmol = ${litersO2.toFixed(2)} mL  (ratio ${state.qO2 > 1e-9 ? (state.qH2 / state.qO2).toFixed(2) : '–'} : 1)`, 16, 62);
 
     ctx.fillStyle = 'rgba(120,130,150,0.7)';
     ctx.font = '11px system-ui, -apple-system, Roboto, sans-serif';
@@ -175,7 +175,7 @@ export function mount(rootEl) {
       { key: 'molO2',  label: 'mol O₂',        format: (v) => v.toExponential(2) },
       { key: 'mlH2',   label: 'V H₂ (mL STP)', format: (v) => v.toFixed(2) },
       { key: 'mlO2',   label: 'V O₂ (mL STP)', format: (v) => v.toFixed(2) },
-      { key: 'ratio',  label: 'H₂/O₂',         format: (v) => v.toFixed(2) },
+      { key: 'ratio',  label: 'H₂/O₂',         format: (v) => v == null ? '–' : v.toFixed(2) },
     ],
     procedure: [
       'Set I = 1 A. Reset. Run for 30 seconds; click Record.',
@@ -196,7 +196,7 @@ export function mount(rootEl) {
         molO2: state.qO2,
         mlH2: ml1,
         mlO2: ml2,
-        ratio: state.qO2 > 1e-9 ? state.qH2 / state.qO2 : NaN,
+        ratio: state.qO2 > 1e-9 ? state.qH2 / state.qO2 : null, // no gas yet
       };
     },
   });

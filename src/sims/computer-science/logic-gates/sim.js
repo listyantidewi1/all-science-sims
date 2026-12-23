@@ -76,7 +76,8 @@ const CIRCUITS = {
 
 export function mount(rootEl) {
   const stage = document.createElement('div');
-  stage.style.cssText = 'padding:var(--space-4);display:grid;grid-template-columns:1fr 280px;gap:var(--space-4)';
+  // Circuit and table side by side; on a phone the table moves below the circuit.
+  stage.style.cssText = 'padding:var(--space-4);display:flex;flex-wrap:wrap;gap:var(--space-4)';
   rootEl.appendChild(stage);
 
   const ctrlPanel = document.createElement('div');
@@ -84,11 +85,11 @@ export function mount(rootEl) {
   rootEl.appendChild(ctrlPanel);
 
   const svgWrap = document.createElement('div');
-  svgWrap.style.cssText = 'background:var(--color-surface-2);border:1px solid var(--color-border);border-radius:var(--radius-2);padding:var(--space-3);min-height:340px';
+  svgWrap.style.cssText = 'background:var(--color-surface-2);border:1px solid var(--color-border);border-radius:var(--radius-2);padding:var(--space-3);flex:999 1 300px;min-width:0';
   stage.appendChild(svgWrap);
 
   const tableWrap = document.createElement('div');
-  tableWrap.style.cssText = 'background:var(--color-surface-2);border:1px solid var(--color-border);border-radius:var(--radius-2);padding:var(--space-3);overflow:auto';
+  tableWrap.style.cssText = 'background:var(--color-surface-2);border:1px solid var(--color-border);border-radius:var(--radius-2);padding:var(--space-3);flex:1 1 280px;min-width:0;box-sizing:border-box;overflow:auto';
   stage.appendChild(tableWrap);
 
   const state = {
@@ -146,8 +147,7 @@ export function mount(rootEl) {
       const t = document.createElementNS(ns, 'text');
       t.setAttribute('x', p.x); t.setAttribute('y', p.y + 5);
       t.setAttribute('text-anchor', 'middle');
-      t.setAttribute('fill', '#fff'); t.setAttribute('font-weight', '700');
-      t.setAttribute('font-family', 'ui-monospace, Menlo, Consolas, monospace');
+      styleText(t, 15, '#fff');
       t.textContent = `${name}=${v}`;
       g.appendChild(t);
       svg.appendChild(g);
@@ -160,8 +160,8 @@ export function mount(rootEl) {
       const v = out[name];
       drawWireSeg(svg, p.x - 60, p.y, p.x, p.y, !!v);
       const r = document.createElementNS(ns, 'rect');
-      r.setAttribute('x', p.x - 25); r.setAttribute('y', p.y - 18);
-      r.setAttribute('width', 50); r.setAttribute('height', 36);
+      r.setAttribute('x', p.x - 36); r.setAttribute('y', p.y - 18);
+      r.setAttribute('width', 72); r.setAttribute('height', 36);
       r.setAttribute('rx', 6);
       r.setAttribute('fill', v ? '#10b981' : '#1e293b');
       r.setAttribute('stroke', v ? '#fff' : '#475569'); r.setAttribute('stroke-width', '2');
@@ -169,8 +169,7 @@ export function mount(rootEl) {
       const t = document.createElementNS(ns, 'text');
       t.setAttribute('x', p.x); t.setAttribute('y', p.y + 5);
       t.setAttribute('text-anchor', 'middle');
-      t.setAttribute('fill', '#fff'); t.setAttribute('font-weight', '700');
-      t.setAttribute('font-family', 'ui-monospace, Menlo, Consolas, monospace');
+      styleText(t, 15, '#fff');
       t.textContent = `${name}=${v}`;
       svg.appendChild(t);
     }
@@ -181,12 +180,12 @@ export function mount(rootEl) {
       drawGate(svg, g.x, g.y, state.gates.G);
       drawWire(svg, P('A').x + 25, P('A').y, g.x - 30, g.y - 12, state.inputs.A);
       drawWire(svg, P('B').x + 25, P('B').y, g.x - 30, g.y + 12, state.inputs.B);
-      drawWire(svg, g.x + 30, g.y, P('Out').x - 25, P('Out').y, out.Out);
+      drawWire(svg, g.x + 30, g.y, P('Out').x - 36, P('Out').y, out.Out);
     } else if (state.circuit === 'notGate') {
       const g = P('*INV*');
       drawGate(svg, g.x, g.y, 'NOT');
       drawWire(svg, P('A').x + 25, P('A').y, g.x - 30, g.y, state.inputs.A);
-      drawWire(svg, g.x + 30, g.y, P('Out').x - 25, P('Out').y, out.Out);
+      drawWire(svg, g.x + 30, g.y, P('Out').x - 36, P('Out').y, out.Out);
     } else if (state.circuit === 'halfAdder') {
       const g1 = P('G1'), g2 = P('G2');
       drawGate(svg, g1.x, g1.y, state.gates.G1);
@@ -195,8 +194,8 @@ export function mount(rootEl) {
       drawWire(svg, P('B').x + 25, P('B').y, g1.x - 30, g1.y + 12, state.inputs.B);
       drawWire(svg, P('A').x + 25, P('A').y, g2.x - 30, g2.y - 12, state.inputs.A);
       drawWire(svg, P('B').x + 25, P('B').y, g2.x - 30, g2.y + 12, state.inputs.B);
-      drawWire(svg, g1.x + 30, g1.y, P('Sum').x - 25, P('Sum').y, out.Sum);
-      drawWire(svg, g2.x + 30, g2.y, P('Carry').x - 25, P('Carry').y, out.Carry);
+      drawWire(svg, g1.x + 30, g1.y, P('Sum').x - 36, P('Sum').y, out.Sum);
+      drawWire(svg, g2.x + 30, g2.y, P('Carry').x - 36, P('Carry').y, out.Carry);
     } else if (state.circuit === 'fullAdder') {
       // Draw 5 gates explicitly
       const positions = {
@@ -231,9 +230,9 @@ export function mount(rootEl) {
       // A2 -> OR
       drawWire(svg, positions.A2.x + 30, positions.A2.y, positions.OR.x - 30, positions.OR.y + 12, c2);
       // X2 -> Sum
-      drawWire(svg, positions.X2.x + 30, positions.X2.y, P('Sum').x - 25, P('Sum').y, out.Sum);
+      drawWire(svg, positions.X2.x + 30, positions.X2.y, P('Sum').x - 36, P('Sum').y, out.Sum);
       // OR -> Cout
-      drawWire(svg, positions.OR.x + 30, positions.OR.y, P('Cout').x - 25, P('Cout').y, out.Cout);
+      drawWire(svg, positions.OR.x + 30, positions.OR.y, P('Cout').x - 36, P('Cout').y, out.Cout);
     }
 
     svgWrap.innerHTML = '';
@@ -273,6 +272,13 @@ export function mount(rootEl) {
     tableWrap.innerHTML = html;
   }
 
+  // Inline styles, because the style sheet of the Learn figure on the same page
+  // would override plain attributes and turn the labels dark on dark.
+  function styleText(t, size, fill) {
+    t.style.font = `700 ${size}px ui-monospace, Menlo, Consolas, monospace`;
+    t.style.fill = fill;
+  }
+
   function drawGate(svg, x, y, kind) {
     const ns = 'http://www.w3.org/2000/svg';
     const g = document.createElementNS(ns, 'g');
@@ -295,7 +301,7 @@ export function mount(rootEl) {
     shape.setAttribute('stroke-width', '2');
     g.appendChild(shape);
     // bubble for negated outputs
-    if (kind.startsWith('N') && kind !== 'NOT') {
+    if (kind === 'NAND' || kind === 'NOR' || kind === 'XNOR') {
       const bub = document.createElementNS(ns, 'circle');
       bub.setAttribute('cx', '30'); bub.setAttribute('cy', '0');
       bub.setAttribute('r', '5');
@@ -324,11 +330,9 @@ export function mount(rootEl) {
     }
     // label
     const t = document.createElementNS(ns, 'text');
-    t.setAttribute('x', '-8'); t.setAttribute('y', '5');
-    t.setAttribute('font-size', '11');
-    t.setAttribute('font-family', 'ui-monospace, Menlo, Consolas, monospace');
-    t.setAttribute('font-weight', '700');
-    t.setAttribute('fill', '#cbd5e1');
+    // The triangle of the NOT gate narrows quickly, so its label starts further left.
+    t.setAttribute('x', kind === 'NOT' ? '-27' : '-8'); t.setAttribute('y', '5');
+    styleText(t, 11, '#e2e8f0');
     t.textContent = kind;
     g.appendChild(t);
 

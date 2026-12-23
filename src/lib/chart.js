@@ -1,5 +1,5 @@
 /**
- * hoverProbe — track mouse hover over a canvas and expose a "probe" that
+ * hoverProbe — track the mouse over a canvas, or taps on it, and expose a "probe" that
  * the sim's draw loop can read each frame to render a crosshair / tooltip.
  *
  *   const probe = hoverProbe(cv.canvas, (x, y) => {
@@ -12,29 +12,27 @@
  *   // teardown: probe.destroy()
  */
 export function hoverProbe(canvas, getProbe) {
-  let current = null;
+  let at = null; // where the mouse is, or where a finger last tapped
 
-  function localPos(e) {
+  function move(e) {
     const r = canvas.getBoundingClientRect();
-    return {
+    at = {
       x: (e.clientX - r.left) * (canvas.width / r.width) / (window.devicePixelRatio || 1),
       y: (e.clientY - r.top) * (canvas.height / r.height) / (window.devicePixelRatio || 1),
     };
   }
+  // A finger always leaves after a tap: keep its place until the next tap.
+  function leave(e) { if (e.pointerType !== 'touch') at = null; }
 
-  function move(e) {
-    const p = localPos(e);
-    current = getProbe(p.x, p.y);
-  }
-  function leave() { current = null; }
-
+  canvas.addEventListener('pointerdown', move);
   canvas.addEventListener('pointermove', move);
   canvas.addEventListener('pointerleave', leave);
 
   return {
-    get: () => current,
-    set: (p) => { current = p; },
+    // Asked anew for every frame, so that the values follow the sliders and the running sim.
+    get: () => (at ? getProbe(at.x, at.y) : null),
     destroy() {
+      canvas.removeEventListener('pointerdown', move);
       canvas.removeEventListener('pointermove', move);
       canvas.removeEventListener('pointerleave', leave);
     },

@@ -5,16 +5,7 @@ import { simCard } from '../components/sim-card.js';
 import { levelFilter } from '../components/level-filter.js';
 import { LEVELS, getLevelFilter, onLevelFilterChange, simMatchesLevel } from '../lib/levels.js';
 import { href, onRouteChange } from '../lib/routes.js';
-
-function matchSim(sim, q) {
-  const hay = [
-    tr(sim.title), tr(sim.description),
-    sim.title.en, sim.title.id,
-    sim.id,
-    ...(sim.topics || []),
-  ].join(' ').toLowerCase();
-  return hay.includes(q);
-}
+import { searchSims } from '../lib/search.js';
 
 export function renderSubject(main, subjectId) {
   const subj = SUBJECT_BY_ID[subjectId];
@@ -79,16 +70,16 @@ export function renderSubject(main, subjectId) {
   render(sims);
 
   function applySearch() {
-    const q = searchInput.value.trim().toLowerCase();
+    const q = searchInput.value.trim();
     if (!q) {
       titleRow.querySelector('h2').textContent = t('subject.simsCount', { n: sims.length });
       searchCount.textContent = '';
       render(sims);
       return;
     }
-    const hits = sims.filter((s) => matchSim(s, q));
+    const { hits, near } = searchSims(sims, q);
     titleRow.querySelector('h2').textContent = t('subject.simsCount', { n: hits.length });
-    searchCount.textContent = t('search.matches', { n: hits.length });
+    searchCount.textContent = near ? t('search.near') : t('search.matches', { n: hits.length });
     render(hits);
   }
   searchInput.addEventListener('input', applySearch);

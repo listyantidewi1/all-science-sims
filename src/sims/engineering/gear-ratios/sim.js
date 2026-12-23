@@ -6,6 +6,10 @@ import { labPanel } from '../../../lib/lab.js';
 // Input drives gear 1 at ωin (rad/s).  Each pair: ω_b / ω_a = -T_a / T_b
 // (negative because meshed gears spin opposite directions).
 
+// Tooth height above and below the pitch circle, in units where the pitch radius is the tooth
+// count. It is the same for every gear, as meshing gears need teeth of one size.
+const TIP = 1.3, ROOT = 1.6;
+
 export function mount(rootEl) {
   const canvasWrap = document.createElement('div');
   rootEl.appendChild(canvasWrap);
@@ -13,7 +17,8 @@ export function mount(rootEl) {
   ctrlPanel.className = 'sim-controls';
   rootEl.appendChild(ctrlPanel);
 
-  const cv = createCanvas(canvasWrap, { aspect: 16 / 9 });
+  // On a phone a 16:9 picture is too low to hold both the readout and the gears.
+  const cv = createCanvas(canvasWrap, { aspect: (canvasWrap.clientWidth || 600) < 480 ? 1 : 16 / 9 });
 
   const params = {
     rpm: 60,
@@ -21,35 +26,34 @@ export function mount(rootEl) {
     torqueIn: 1.0, // N·m on input
   };
 
-  let angles = [0, 0, 0]; // current rotation, radians
-
-  function radii() {
-    // Pixel radius proportional to tooth count.
-    const base = 8;
-    return params.teeth.map((t) => t * base);
-  }
+  let angleIn = 0; // rotation of gear 1, radians
 
   function step(dt) {
-    const omegaIn = params.rpm * 2 * Math.PI / 60;
-    // Successive ratios — meshed gears reverse direction.
-    const w1 = omegaIn;
-    const w2 = -w1 * params.teeth[0] / params.teeth[1];
-    const w3 = -w2 * params.teeth[1] / params.teeth[2];
-    angles[0] += w1 * dt;
-    angles[1] += w2 * dt;
-    angles[2] += w3 * dt;
-    return { w1, w2, w3 };
+    angleIn += params.rpm * 2 * Math.PI / 60 * dt;
   }
 
-  function drawGear(ctx, cx, cy, r, teeth, angle, color) {
-    // Crown of teeth around inner radius.
-    const inner = r * 0.85;
+  // Rotation of a gear driven from its left: minus the driver's angle times the tooth ratio,
+  // plus the offset that puts a gap opposite each arriving tooth.
+  function meshed(angle, teeth, nextTeeth) {
+    return Math.PI - (Math.PI + angle * teeth) / nextTeeth;
+  }
+
+  // Pixels per tooth of pitch radius: as large as possible with all three gears inside w × h.
+  function gearScale(w, h) {
+    const sum = params.teeth[0] + params.teeth[1] + params.teeth[2];
+    return Math.min(w / (2 * (sum + TIP)), h / (2 * (Math.max(...params.teeth) + TIP)));
+  }
+
+  function drawGear(ctx, cx, cy, k, teeth, angle, color) {
+    // Crown of teeth between the root and tip circles.
+    const r = k * (teeth + TIP);
+    const inner = k * (teeth - ROOT);
     ctx.save();
     ctx.translate(cx, cy);
     ctx.rotate(angle);
     ctx.fillStyle = color;
     ctx.strokeStyle = '#0b1220';
-    ctx.lineWidth = 1.5;
+    ctx.lineWidth = Math.min(1.5, k * 0.4); // thin enough for the small teeth of a big train
 
     ctx.beginPath();
     for (let i = 0; i < teeth * 2; i++) {
@@ -92,16 +96,25 @@ export function mount(rootEl) {
     ctx.fillStyle = '#0b1220';
     ctx.fillRect(0, 0, W, H);
 
-    const r = radii();
-    // Position gears so adjacent ones touch (sum of radii apart).
-    const startX = 80;
-    const cy = H / 2;
-    const cx0 = startX + r[0];
-    const cx1 = cx0 + r[0] + r[1];
-    const cx2 = cx1 + r[1] + r[2];
-    drawGear(ctx, cx0, cy, r[0], params.teeth[0], angles[0], '#0ea5e9');
-    drawGear(ctx, cx1, cy, r[1], params.teeth[1], angles[1], '#94a3b8');
-    drawGear(ctx, cx2, cy, r[2], params.teeth[2], angles[2], '#10b981');
+    // The gears get the space below the readout and above the hint; on a narrow canvas the
+    // readout shrinks to fit and the hint is left out.
+    const fs = Math.min(12, (W - 32) / 29.5);
+    const boxH = fs * 7.3;
+    const showHint = W >= 400;
+    const top = 8 + boxH + 8, bottom = H - (showHint ? 48 : 26);
+
+    // Position gears so the pitch circles of neighbours touch.
+    const k = gearScale(W - 24, bottom - top);
+    const [t0, t1, t2] = params.teeth;
+    const cy = (top + bottom) / 2;
+    const cx0 = W / 2 - k * (t1 + t2);
+    const cx1 = cx0 + k * (t0 + t1);
+    const cx2 = cx1 + k * (t1 + t2);
+    const a1 = meshed(angleIn, t0, t1);
+    const a2 = meshed(a1, t1, t2);
+    drawGear(ctx, cx0, cy, k, t0, angleIn, '#0ea5e9');
+    drawGear(ctx, cx1, cy, k, t1, a1, '#94a3b8');
+    drawGear(ctx, cx2, cy, k, t2, a2, '#10b981');
 
     // Compute live values
     const omegaIn = params.rpm * 2 * Math.PI / 60;
@@ -109,26 +122,28 @@ export function mount(rootEl) {
     const ratio = (params.teeth[0] / params.teeth[1]) * (params.teeth[1] / params.teeth[2]);
     const rpmOut = params.rpm * ratio;
     const tauOut = params.torqueIn / Math.abs(ratio);
-    const powerIn = omegaIn * params.torqueIn;
+    const powerIn = Math.abs(omegaIn) * params.torqueIn;
     const powerOut = Math.abs(omega3) * tauOut;
 
     // Readouts
     ctx.fillStyle = 'rgba(0,0,0,0.55)';
-    ctx.fillRect(8, 8, 320, 88);
+    ctx.fillRect(8, 8, Math.min(320, W - 16), boxH);
     ctx.fillStyle = '#fff';
-    ctx.font = 'bold 12px ui-monospace, Menlo, Consolas, monospace';
-    ctx.fillText(`Input:  ${params.rpm.toFixed(1)} rpm    τ = ${params.torqueIn.toFixed(2)} N·m`, 16, 26);
+    ctx.font = `bold ${fs}px ui-monospace, Menlo, Consolas, monospace`;
+    ctx.fillText(`Input:  ${params.rpm.toFixed(1)} rpm    τ = ${params.torqueIn.toFixed(2)} N·m`, 16, 8 + fs * 1.5);
     ctx.fillStyle = '#10b981';
-    ctx.fillText(`Output: ${rpmOut.toFixed(2)} rpm    τ = ${tauOut.toFixed(3)} N·m`, 16, 44);
+    ctx.fillText(`Output: ${rpmOut.toFixed(2)} rpm    τ = ${tauOut.toFixed(3)} N·m`, 16, 8 + fs * 3);
     ctx.fillStyle = '#fbbf24';
-    ctx.fillText(`Ratio (ω_out / ω_in) = ${ratio.toFixed(3)}`, 16, 62);
+    ctx.fillText(`Ratio (ω_out / ω_in) = ${ratio.toFixed(3)}`, 16, 8 + fs * 4.5);
     ctx.fillStyle = 'rgba(120,130,150,0.85)';
-    ctx.fillText(`Power in ≈ ${powerIn.toFixed(2)} W   ·   Power out ≈ ${powerOut.toFixed(2)} W`, 16, 80);
+    ctx.fillText(`Power in ≈ ${powerIn.toFixed(2)} W   ·   Power out ≈ ${powerOut.toFixed(2)} W`, 16, 8 + fs * 6);
 
     // Hint
-    ctx.fillStyle = 'rgba(120,130,150,0.7)';
-    ctx.font = '11px system-ui, -apple-system, Roboto, sans-serif';
-    ctx.fillText('Adjust tooth counts and input RPM to feel the speed/torque trade-off.', 16, H - 10);
+    if (showHint) {
+      ctx.fillStyle = 'rgba(120,130,150,0.7)';
+      ctx.font = '11px system-ui, -apple-system, Roboto, sans-serif';
+      ctx.fillText('Adjust tooth counts and input RPM to feel the speed/torque trade-off.', 16, H - 10);
+    }
   }
 
   // controls
@@ -144,7 +159,7 @@ export function mount(rootEl) {
     onInput: (v) => { params.torqueIn = v; } });
   const presetRow = document.createElement('div');
   presetRow.className = 'ctrl-row';
-  for (const [n, t] of [['1:1', [12, 12, 12]], ['Speed-up 2×', [24, 12, 24]], ['Torque 2×', [12, 24, 24]], ['Reduction 4×', [12, 24, 48]]]) {
+  for (const [n, t] of [['1:1', [12, 12, 12]], ['Speed-up 2×', [24, 12, 12]], ['Torque 2×', [12, 24, 24]], ['Reduction 4×', [12, 24, 48]]]) {
     const b = button({ label: n, onClick: () => {
       params.teeth = [...t];
       t0S.value = t[0]; t1S.value = t[1]; t2S.value = t[2];
