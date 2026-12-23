@@ -10,6 +10,9 @@
 /* global __VERCEL_ANALYTICS__ */
 const CONFIG = typeof __VERCEL_ANALYTICS__ === 'undefined' ? null : __VERCEL_ANALYTICS__;
 
+// Vercel gives the addresses without the slash in front.
+const absolute = (address) => (/^(https?:\/)?\//.test(address) ? address : `/${address}`);
+
 // Not `if (window.va)`: a page with an element whose id is "va" has that too.
 let counting = false;
 
@@ -26,9 +29,9 @@ export function initAnalytics() {
   });
   const script = document.createElement('script');
   script.defer = true;
-  script.src = CONFIG.scriptSrc || '/_vercel/insights/script.js';
+  script.src = absolute(CONFIG.scriptSrc || '_vercel/insights/script.js');
   script.dataset.disableAutoTrack = '1'; // address clean-ups with replaceState are not visits; countPage() reports those
-  for (const key of ['viewEndpoint', 'eventEndpoint', 'sessionEndpoint']) if (CONFIG[key]) script.dataset[key] = CONFIG[key];
+  for (const key of ['viewEndpoint', 'eventEndpoint', 'sessionEndpoint']) if (CONFIG[key]) script.dataset[key] = absolute(CONFIG[key]);
   document.head.appendChild(script);
 }
 
