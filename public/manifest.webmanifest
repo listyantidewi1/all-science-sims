@@ -1,7 +1,7 @@
 {
   "name": "All-Science Sims",
   "short_name": "Science Sims",
-  "description": "Interactive simulations and virtual labs across 9 science subjects, EN/ID, runs entirely in your browser.",
+  "description": "Interactive simulations and virtual labs across 14 subjects, EN/ID, runs entirely in your browser.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

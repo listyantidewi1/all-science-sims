@@ -3,7 +3,7 @@
 > One stop for interactive science simulations and virtual labs.
 > 375 hand-built sims across 14 subjects · runs entirely in your browser · bilingual (English / Bahasa Indonesia) · free for non-commercial use.
 
-A client-side hub of original interactive simulations covering **physics, chemistry, biology, earth & space, computer science, data science, social science, mathematics, finance & economics, engineering, music & acoustics, climate & sustainability, psychology, and cognitive science**. No backend, no tracking, no install — just open the page and start clicking, dragging, and learning. Useful for students, teachers, self-learners, tutors, and anyone curious about science.
+A client-side hub of original interactive simulations covering **physics, chemistry, biology, earth & space, computer science, data science, social science, mathematics, finance & economics, engineering, music & acoustics, climate & sustainability, psychology, and cognitive science**. No backend, no accounts, no ads, no install — just open the page and start clicking, dragging, and learning. Useful for students, teachers, self-learners, tutors, and anyone curious about science.
 
 See [CHANGELOG.md](CHANGELOG.md) for what's new in each release.
 
@@ -14,15 +14,16 @@ See [CHANGELOG.md](CHANGELOG.md) for what's new in each release.
 - **375 original simulations** across 14 subjects — see [Catalog](#catalog) below.
 - **Direct manipulation everywhere** — drag charges, drag the pendulum bob, drag data points, draw walls in the maze, click switches in a logic circuit, and so on.
 - **Bilingual UI**: every sim has English and Bahasa Indonesia text. Toggle in the header; preference is saved to `localStorage`.
-- **Fully client-side** — no servers, no APIs, no analytics. Loads fast, works offline once cached, runs from `file://` if you want.
+- **Fully client-side** — no servers, no APIs. Loads fast and works offline once cached. The public site counts page views without cookies; copies you host yourself count nothing (see [Privacy and visitor counts](#privacy-and-visitor-counts)).
 - **Every sim labelled by school level** — a suggested grade range on each card and page, and Primary / Middle / High school / University filter chips on the home and subject pages. See [By school level](#by-school-level) and the [curriculum map](docs/curriculum-map.md).
 - **Learn more on every sim** — the science behind it in plain language, an explanatory diagram, key ideas, vocabulary, common misconceptions, real-world connections, and check-yourself questions, pitched to the sim's grade range, in both languages.
 - **Real Python in the browser** — the programming sims run the Python taught in school (variables, control flow, functions, lists, dictionaries; no classes) step by step in a built-in interpreter (`src/lib/minipy.js`), checked against CPython 3.13 for output, error messages and tracebacks, with `turtle` and `matplotlib.pyplot` drawn on the page. No install, no server, works offline.
 - **Virtual labs** — many sims carry a lab panel: follow a procedure, make a prediction, record measurements into a table, export CSV. Data auto-saves on the device.
-- **Deep links and embedding** — every control has a URL key, so `#/physics/pendulum?length-m=2` opens the sim preset. `#/embed/...` gives a stage-only view for an `<iframe>` in any LMS or blog. See [Sharing, deep links, and embedding](#sharing-deep-links-and-embedding).
+- **Deep links and embedding** — every control has a URL key, so `/physics/pendulum/?length-l-m=2` opens the sim preset. `/#/embed/...` gives a stage-only view for an `<iframe>` in any LMS or blog. See [Sharing, deep links, and embedding](#sharing-deep-links-and-embedding).
 - **Touch and keyboard friendly** — pointer events everywhere, so dragging works on phones and tablets; every drag handle is reachable with Tab and nudged with the arrow keys.
 - **Lazy-loaded sims** — the home page ships the catalog and shared code (about 140 KB gzipped); each sim's code and long-form text download only when opened.
-- **Hash-based routing** — the same `dist/` folder works on GitHub Pages, Netlify, Vercel, S3, your own server, or a USB stick.
+- **A real page for every sim, in both languages** — `/physics/pendulum/` and `/id/physics/pendulum/` are HTML files with their own title, description and full text, written at build time, plus a `sitemap.xml`. Search engines and link previews can read them, and the text shows before the JavaScript loads. Old `#/physics/pendulum` links still work.
+- **Static hosting** — `dist/` is plain files and works on GitHub Pages, Netlify, Vercel, S3 or your own server, at a domain root or in a subfolder.
 - **Responsive + dark-mode aware** — adapts to your OS theme via `prefers-color-scheme`.
 - **Reduced-motion respect** — non-essential animations slow down for `prefers-reduced-motion: reduce`.
 - **Tested** — a Playwright smoke test opens every sim on every push (see [Testing](#testing)).
@@ -84,8 +85,8 @@ Counts overlap because many sims span two levels. Primary sims use big controls,
 | Electric Field & Charges | Drop, drag, and right-click charges. Toggle field lines, vector grid, or potential heatmap. |
 | Newton's Cradle | Click and lift any of N balls, release, watch momentum cascade through the row. |
 | Lenses & Refraction | Drag the object along the axis; three principal rays trace image formation in a converging or diverging lens. |
-| Springs & SHM | Hang a mass on a spring, drag and release; side-by-side time/position graph shows perfect sine motion. |
-| Double Pendulum (chaos) | Two pendulums hinged together — drag a bob, release, watch a "ghost" pendulum perturbed by 0.001° diverge wildly. |
+| Springs & Simple Harmonic Motion | Hang a mass on a spring, drag and release; side-by-side time/position graph shows perfect sine motion. |
+| Double Pendulum (Chaos) | Two pendulums hinged together — drag a bob, release, watch a "ghost" pendulum perturbed by 0.001° diverge wildly. |
 | Doppler Effect | Drag a moving sound source past an observer; wavefronts bunch in front and stretch behind, plus a Mach cone above the speed of sound. |
 | Diffraction & Interference | 1–8 slits, slide width / spacing / wavelength; intensity profile and screen pattern update live. |
 | Buoyancy & Archimedes | Drop blocks of any density into water, oil, mercury, glycerin; the submerged fraction equals density ratio. |
@@ -96,8 +97,6 @@ Counts overlap because many sims span two levels. Primary sims use big controls,
 | Snell's Law (Refraction) | Drag the incident ray; refracted ray bends per n₁sinθ₁ = n₂sinθ₂; total internal reflection beyond critical angle. |
 | Magnetic Field around a Wire | Field circles around the wire by the right-hand rule; cursor probes B = μ₀I/(2πr). |
 | Photoelectric Effect | Below threshold frequency no electrons fly, no matter how bright. Above it, KE_max = hf − φ. |
-| Springs & Simple Harmonic Motion | Hang a mass on a spring, drag it down, and let it bob. |
-| Double Pendulum (Chaos) | Two pendulums hinged together — the simplest system that exhibits true chaos. |
 | Inclined Plane with Friction | A block on a ramp. |
 | Hooke's Law | Hang a weight on a spring; the spring stretches a distance proportional to the force. |
 | Atwood Machine | Two masses on a string over a frictionless pulley — the textbook setup for Newton's second law applied to a system. |
@@ -162,13 +161,10 @@ Counts overlap because many sims span two levels. Primary sims use big controls,
 | Collision Theory & Reaction Rates | Two species bouncing in a box; only collisions above Eₐ react. Rate responds to T, [A], [B], and a "catalyst" button. |
 | Radioactive Decay & Half-Life | A grid of unstable atoms; each frame each one has a tiny chance to decay. Watch population halve every T₁⁄₂. |
 | Aufbau Principle | Slide Z; electrons fill orbitals 1s, 2s, 2p, 3s, 3p, 4s, 3d… following Aufbau, Hund, Pauli; box diagram + configuration string. |
-| Galvanic Cell | Pick two metal electrodes; cell voltage and electron-flow direction emerge from standard reduction potentials. |
+| Galvanic Cell (Battery) | Pick two metal electrodes; cell voltage and electron-flow direction emerge from standard reduction potentials. |
 | Buffer pH (Henderson-Hasselbalch) | Slide [HA], [A⁻], pKa; pH curve vs added acid/base shows the buffer's resilience zone. |
-| Crystal Lattices | Rotatable 3D unit cells: simple cubic, BCC, FCC, HCP, with coordination # and packing fraction. |
-| Hybridization (sp / sp² / sp³) | Linear / trigonal-planar / tetrahedral geometries with bond angles and worked examples. |
-| Galvanic Cell (Battery) | Two metal half-cells joined by a salt bridge. |
-| Crystal Lattices (BCC, FCC, HCP) | A unit cell rendered in 3D — drag to rotate. |
-| Hybridization (sp, sp², sp³) | Carbon's atomic orbitals mix to form hybrid orbitals — sp (linear), sp² (trigonal planar), or sp³ (tetrahedral). |
+| Crystal Lattices (BCC, FCC, HCP) | Rotatable 3D unit cells: simple cubic, BCC, FCC, HCP, with coordination # and packing fraction. |
+| Hybridization (sp, sp², sp³) | Linear / trigonal-planar / tetrahedral geometries with bond angles and worked examples. |
 | Stoichiometry & Limiting Reagent | Pick a reaction, set how much of each reactant you have, and watch the kitchen-style block diagram show which one runs out first — the limiting reagent. |
 | Calorimetry | Drop a hot metal block into a cup of cool water and watch the temperatures equilibrate. |
 | Electrolysis of Water | Pass electric current through water and watch hydrogen bubble up at the cathode and oxygen at the anode in a 2:1 volume ratio. |
@@ -196,7 +192,7 @@ Counts overlap because many sims span two levels. Primary sims use big controls,
 | Sim | What you do |
 |---|---|
 | Punnett Square | Cross monohybrid (Aa × Aa) and dihybrid (AaBb × AaBb) parents; ratios fill in automatically. |
-| Cell Explorer | Click any organelle in an animal or plant cell to see what it does. |
+| Interactive Cell Explorer | Click any organelle in an animal or plant cell to see what it does. |
 | Natural Selection | Color-camouflaged prey reproduce on a colored background; the population shifts toward camouflaging hues. |
 | DNA Transcription & Translation | Type any DNA, watch RNA polymerase + ribosome walk it base-by-base into a polypeptide. |
 | Predator-Prey Ecosystem | 2D world of grass, rabbits, foxes — boom-and-bust population cycles emerge. |
@@ -208,12 +204,10 @@ Counts overlap because many sims span two levels. Primary sims use big controls,
 | Photosynthesis Rate | Tune light, CO₂, and temperature; bubbles of O₂ rise from a virtual leaf at the rate set by the limiting factor. |
 | ECG / Heart Rhythm | Live P-QRS-T trace with a beating schematic heart; presets for resting, sleep, sprint, bradycardia, missed beats. |
 | Mitosis Stages | Step or auto-play through interphase → prophase → metaphase → anaphase → telophase → cytokinesis. |
-| DNA Replication | Replication fork unzips template; leading strand smooth, lagging strand built in Okazaki fragments. |
+| DNA Replication (Replication Fork) | Replication fork unzips template; leading strand smooth, lagging strand built in Okazaki fragments. |
 | Cellular Respiration | Step through glycolysis → Krebs → ETC; running ATP, NADH, FADH₂, CO₂, O₂ counts. |
 | Epidemic on a Network | Force-directed network with SIR spread along edges; compares structure to well-mixed SIR. |
 | Population Pyramid | 5-year age groups, male/female; demographic-transition presets (Niger, US, Japan). |
-| Interactive Cell Explorer | Switch between an animal and plant cell and click each organelle to see what it does. |
-| DNA Replication (Replication Fork) | A replication fork unzips the DNA double helix; the leading strand copies smoothly while the lagging strand has to be assembled in Okazaki fragments. |
 | Cardiac Cycle | A schematic heart pumps in real time. |
 | Food Web Builder | A grassland ecosystem with sun, plants, herbivores, predators, and decomposers. |
 | Microscope Simulator | A virtual compound microscope. |
@@ -281,7 +275,7 @@ Counts overlap because many sims span two levels. Primary sims use big controls,
 |---|---|
 | Sorting Visualizer | Race bubble, insertion, selection, merge, quicksort on the same array. |
 | Binary Search Tree | Insert / search / delete; compare sorted vs. balanced insertion shapes. |
-| Pathfinding | Drag walls, start, and goal; race BFS against A*. |
+| Pathfinding Visualizer | Drag walls, start, and goal; race BFS against A*. |
 | Logic Gates & Circuits | Toggle inputs, swap gate types, build half-adders and full-adders; truth table fills in alongside. |
 | Conway's Game of Life | Click cells alive, run the B3/S23 rules, drop in glider/blinker/pulsar presets. |
 | Fractals & Recursion | Sierpinski triangle, Koch snowflake, fractal tree, Cantor set — slide the depth from 0 to 8. |
@@ -296,9 +290,7 @@ Counts overlap because many sims span two levels. Primary sims use big controls,
 | Big-O Comparison | O(1), log n, n, n log n, n², 2ⁿ, n! plotted side by side; live values at chosen n; toggle log scale. |
 | Stack vs Queue | Push/pop a stack (LIFO) and enqueue/dequeue a queue (FIFO) side by side. |
 | Recursive Fibonacci + Memoization | Visualize the call tree; toggle memoization to watch it collapse. |
-| RSA Public-Key (toy) | Pick small primes p, q; compute n, φ, e, d; encrypt and decrypt a number step by step. |
-| Pathfinding Visualizer | Drag to draw walls, then race breadth-first search against A*. |
-| RSA Public-Key Crypto (toy) | Pick two small primes p and q. |
+| RSA Public-Key Crypto (toy) | Pick small primes p, q; compute n, φ, e, d; encrypt and decrypt a number step by step. |
 | Binary Numbers | A row of 8 bit-toggles. |
 | Tower of Hanoi | Move the entire stack of N disks from peg A to peg C, never placing a larger disk on a smaller one. |
 | Finite-State Automata | Three pre-built automata: one accepts strings ending in "01", one accepts even-parity binary strings, one accepts strings divisible by 3 in binary. |
@@ -354,11 +346,11 @@ Counts overlap because many sims span two levels. Primary sims use big controls,
 | Supply & Demand | Shift curves, set price ceilings or floors, watch shortages and surpluses form. |
 | Prisoner's Dilemma | Pit Always Cooperate, Always Defect, Tit-for-Tat, Grim, Pavlov, Random against each other over hundreds of rounds. |
 | Population Dynamics | Lotka–Volterra predator-prey, with both time-series and phase-plot views. |
-| Schelling's Segregation | 50×50 agent grid; even mild same-neighbor preferences produce strong segregation. |
+| Schelling's Segregation Model | 50×50 agent grid; even mild same-neighbor preferences produce strong segregation. |
 | SIR Epidemic Model | Tune R₀, recovery time, pre-vaccinated fraction; see flatten-the-curve in action. |
 | Voting Methods | Edit ballot blocks; plurality, runoff, IRV, and Borda all tally and pick (sometimes different) winners. |
 | Inequality & Lorenz Curve | Pick uniform / exponential / Pareto / two-class incomes; Gini and top-10% / bottom-50% shares update. |
-| Preferential Attachment | Watch a Barabási–Albert network grow; rich-get-richer attachment produces hubs and a power-law degree histogram. |
+| Preferential Attachment Network | Watch a Barabási–Albert network grow; rich-get-richer attachment produces hubs and a power-law degree histogram. |
 | Public Goods Game | N players contribute to a shared pot; cooperation collapses without punishment, stabilizes with it. |
 | Hawks vs Doves | Maynard Smith's evolutionary game; the hawk-fraction settles at the V/C evolutionary stable strategy. |
 | Stag Hunt | Coordination game with two stable equilibria — start near 30% stag and watch it collapse, near 70% and watch it lock in. |
@@ -368,8 +360,6 @@ Counts overlap because many sims span two levels. Primary sims use big controls,
 | Yard-Sale Wealth Model | Random fair trades produce stark inequality; add a wealth tax and watch Gini stabilize. |
 | Trust Game | P1 sends → tripled → P2 returns; payoffs for any send/return strategy; total-welfare readout. |
 | Threshold Diffusion on a Network | Granovetter cascade — adoption depends on network structure and threshold, not just contagiousness. |
-| Schelling's Segregation Model | Place two groups on a grid where each only wants a small fraction of similar neighbors. |
-| Preferential Attachment Network | Watch a network grow: each new node connects to existing nodes with probability proportional to their popularity. |
 | Logistic Population Growth | A population grows exponentially when small but levels off as it approaches the carrying capacity K. |
 | Tit-for-Tat Tournament | Axelrod's famous tournament: six strategies (Always Cooperate, Always Defect, Tit-for-Tat, Tit-for-Two-Tats, Random, Grim Trigger) play 200-round iterated Prisoner's Dilemma round-robin against each other. |
 
@@ -379,23 +369,20 @@ Counts overlap because many sims span two levels. Primary sims use big controls,
 |---|---|
 | Function Plotter | Slide coefficients of polynomials, sin, cos, e^x, ln; live curve responds. |
 | Derivative as Tangent Slope | Drag a point along a curve; tangent rotates and the derivative graph traces below. |
-| Riemann Sums | Slide N rectangles for left/right/midpoint/trapezoidal; converges to the exact integral. |
+| Riemann Sums (Integration) | Slide N rectangles for left/right/midpoint/trapezoidal; converges to the exact integral. |
 | Fourier Series Builder | Build square / sawtooth / triangle waves from sums of sines; Gibbs phenomenon emerges for free. |
 | Vectors & Operations | Drag two 2D arrows; sum, difference, dot product, projection, and angle update live. |
 | Complex Plane Mappings | Drag z; z², z³, 1/z, e^z, conj(z) all appear simultaneously. |
 | Linear Transformations | Drag the columns of a 2×2 matrix; whole grid + unit square bend, rotate, shear, or flip. |
 | Newton's Method for Roots | Click anywhere; tangent-line iterations zoom in on a root. |
-| Pythagorean Theorem | Drag the two legs of a right triangle; the squares on a, b, c always satisfy a² + b² = c². |
+| Pythagorean Theorem (visual proof) | Drag the two legs of a right triangle; the squares on a, b, c always satisfy a² + b² = c². |
 | Unit Circle Trigonometry | Drag the angle around the unit circle; sin θ, cos θ, tan θ visualized geometrically + sine/cosine curves. |
 | Conic Sections | Tilt a plane through a double cone — circle, ellipse, parabola, hyperbola. |
 | Archimedes' π from Polygons | Inscribed and circumscribed n-gons bracket π; presets for Archimedes' n=6, 12, 24, 96. |
 | Triangle Centers | Drag any vertex; centroid, circumcenter, incenter, orthocenter all follow + Euler line. |
-| Galton Board | Drop balls through a peg triangle; the histogram converges on the Gaussian. |
+| Galton Board (Quincunx) | Drop balls through a peg triangle; the histogram converges on the Gaussian. |
 | Matrix Multiplication | 3×3 matrices with click-to-explain on each output cell — see "row dot column". |
 | Mandelbrot Set | Click anywhere to zoom 2× into infinite detail; tune max iterations. |
-| Riemann Sums (Integration) | Approximate the area under a curve with rectangles. |
-| Pythagorean Theorem (visual proof) | Drag the corners of a right triangle and watch the squares on its three sides resize. |
-| Galton Board (Quincunx) | Drop balls onto a triangle of pegs. |
 | Quadratic Formula Visualizer | Drag the three coefficients of f(x) = ax² + bx + c and watch the parabola morph in real time. |
 | Slope-Intercept y = mx + b | Drag two points on the line and watch the slope m and y-intercept b update in real time. |
 | Pascal's Triangle | Pascal's triangle: every entry is the sum of the two above it. |
@@ -438,15 +425,13 @@ Counts overlap because many sims span two levels. Primary sims use big controls,
 | Portfolio Efficient Frontier | Two assets with adjustable correlation; Sharpe-optimal tangent line emerges. |
 | Inflation Eraser | Real vs nominal vs purchasing-power curves over decades; presets for low / average / high / hyperinflation. |
 | Progressive Tax Brackets | US 2024 single, Indonesia 2024, and flat rate; effective vs marginal rate visualized. |
-| DCA vs Lump Sum | Hundreds of GBM paths; histogram of (lump-sum − DCA) shows which strategy wins more often. |
+| Dollar-Cost Averaging vs Lump Sum | Hundreds of GBM paths; histogram of (lump-sum − DCA) shows which strategy wins more often. |
 | Black-Scholes Option Pricing | Live call and put prices vs stock price, plus payoff diagrams at expiry. |
 | Bond Pricing & Maturity | Coupon, yield, maturity → price; the inverse price–yield relationship and a price-vs-maturity bar chart for 1–30 year bonds. |
 | NPV / Discounted Cash Flow | Bar chart of nominal vs discounted cash flows; NPV-vs-rate curve with IRR detection. |
 | Phillips Curve | Expectations-augmented Phillips curve; current operating point + natural rate of unemployment. |
 | CAPM & Beta | Scatter of stock vs market returns; regression beta + CAPM expected return. |
-| Auction Mechanics | First-price (with optimal shading) vs second-price (Vickrey) auctions over thousands of rounds. |
-| Dollar-Cost Averaging vs Lump Sum | You have $12,000 to invest. |
-| First-Price vs Second-Price Auctions | A treasure with random private values is auctioned to N bidders. |
+| First-Price vs Second-Price Auctions | First-price (with optimal shading) vs second-price (Vickrey) auctions over thousands of rounds. |
 | Yield Curve Shapes | Plot Treasury bond yields by maturity. |
 | Sharpe Ratio | Sharpe = (return − risk-free) / volatility. |
 | Tax-Advantaged Accounts | You contribute $5,000/year for 30 years. |
@@ -570,12 +555,12 @@ The build is host-agnostic — `vite.config.js` uses `base: './'` so all asset p
 ### GitHub Pages
 
 ```bash
-npm run build
+VITE_SITE_URL=https://<user>.github.io/<repo> npm run build   # the address the site will have
 # Push the dist/ folder to a gh-pages branch (e.g. with the gh-pages npm package),
 # or copy dist/ into a /docs folder on main and enable Pages → main /docs.
 ```
 
-The hash-based routing (`#/physics/projectile-motion`) means GitHub Pages needs no rewrite rules.
+Every page is its own HTML file (`physics/projectile-motion/index.html`), so GitHub Pages needs no rewrite rules. `VITE_SITE_URL` goes into the canonical links, the sitemap and the links of `404.html`.
 
 ### Netlify / Vercel
 
@@ -589,14 +574,16 @@ Done — every push to `main` redeploys.
 
 After `npm run build`, `dist/` contains a static site. Serve it with any web server (`nginx`, `caddy`, `python -m http.server`, `npx serve dist`). No special config needed.
 
+Build with `VITE_SITE_URL=https://your-host/path` so that canonical links, link previews and the sitemap point to your copy. For Docker, put that line in a file named `.env` in the project folder before building.
+
 ---
 
 ## How to use a sim
 
 Every sim page has the same layout:
 
-- **Stage** (left/top): the interactive canvas or SVG, plus its controls panel underneath.
-- **Aside** (right/bottom): a short description, learning objectives, and "try this" prompts.
+- **Stage** (top): the interactive canvas or SVG with its controls panel.
+- **Below the stage**: a short description, learning objectives, and "try this" prompts.
 - **Header**: site nav, language toggle (EN ↔ ID).
 
 Most sims accept several kinds of input:
@@ -610,22 +597,22 @@ Most sims accept several kinds of input:
 - **Share** (under the stage) — copy a link that reproduces your current settings, or copy an `<iframe>` snippet.
 - **Learn more** (further down) — collapsible panels: *The science behind it* with a diagram, *Key ideas*, *Vocabulary*, *Common misconceptions*, *In the real world*, and *Check yourself* questions whose answers are hidden until clicked. Teachers can use the misconceptions and questions directly in class.
 
-The "Try this" prompts in the sidebar are good starting points if you're not sure what to explore.
+The "Try this" prompts below the simulation are good starting points if you're not sure what to explore.
 
 ---
 
 ## Sharing, deep links, and embedding
 
-**Deep links.** Every slider, toggle, and dropdown registers a URL key — the `key` option if the sim sets one, otherwise a slug of its label (`Length (m)` → `length-m`). Append `?key=value&...` to a sim URL to open it preset:
+**Deep links.** Every slider, toggle, and dropdown registers a URL key — the `key` option if the sim sets one, otherwise a slug of its label (`Length L (m)` → `length-l-m`). Append `?key=value&...` to a sim URL to open it preset:
 
 ```
-#/mathematics/pi-polygons?polygon-sides-n=96
-#/physics/pendulum?length-m=2&lang=id
+/mathematics/pi-polygons/?polygon-sides-n=96
+/id/physics/pendulum/?length-l-m=2
 ```
 
-Reserved keys: `autostart=1` skips the Start button; `lang=en|id` sets the interface language. Unknown keys are ignored. The Share panel on each sim page builds this link for you from the current control values.
+Reserved keys: `autostart=1` skips the Start button; `lang=en|id` sets the interface language of an embed (pages have an address per language instead). Links from before 1.22.0, such as `/#/physics/pendulum?length-l-m=2&lang=id`, open the same page at its new address. Unknown keys are ignored. The Share panel on each sim page builds this link for you from the current control values.
 
-**Embedding.** `#/embed/<subject>/<sim>` renders only the stage plus a one-line credit bar linking to the full page. Drop it into an `<iframe>`:
+**Embedding.** `/#/embed/<subject>/<sim>` renders only the stage plus a one-line credit bar linking to the full page. Drop it into an `<iframe>`:
 
 ```html
 <iframe src="https://your-host/all-science-sims/#/embed/physics/pendulum?autostart=1"
@@ -641,7 +628,7 @@ Query parameters work in embed URLs too. The Share panel's "Copy embed code" but
 
 ```
 all-science-sims/
-├── index.html                     # SPA entry
+├── index.html                     # app entry and template for every page
 ├── package.json
 ├── vite.config.js                 # base: './' (host-agnostic)
 ├── playwright.config.js           # smoke tests (tests/)
@@ -652,10 +639,12 @@ all-science-sims/
 │   └── sw.js                      # offline cache (production only)
 ├── THIRD-PARTY-NOTICES.md         # licenses of code adapted into the Python interpreter (texts in licenses/)
 ├── tests/                         # Playwright: every sim starts clean, pages render, keyboard, embed
-├── scripts/                       # Learn validator, minipy tests (test-minipy*.mjs, minipy-cases/)
+├── scripts/                       # prerender.mjs (HTML pages, sitemap, robots.txt, 404), Learn validator, minipy tests (test-minipy*.mjs, minipy-cases/)
 └── src/
     ├── main.js                    # bootstrap: header, router, footer
-    ├── router.js                  # hash router → page renderers
+    ├── router.js                  # route → page renderer
+    ├── prerender.js               # build-time rendering of a page (used by scripts/prerender.mjs)
+    ├── site.js                    # public address, used in canonical links and the sitemap
     ├── i18n/                      # translations
     │   ├── index.js               # t(key), tr(field), getLocale, setLocale
     │   ├── en.json
@@ -797,14 +786,14 @@ That's it — `npm run dev` will hot-reload and the sim shows up on the Physics 
 Two locales ship: `en` (English) and `id` (Bahasa Indonesia). The user can switch any time via the header toggle; the choice persists in `localStorage`.
 
 - **UI strings** live in [src/i18n/en.json](src/i18n/en.json) and [src/i18n/id.json](src/i18n/id.json) and are looked up with `t(key)`.
-- **Per-sim strings** (titles, descriptions) are bilingual objects on the manifest, and objectives / try-this live in `details.js` — all `{ en: '…', id: '…' }`. Use `tr(field)` to resolve in the current locale. `?lang=id` on any URL selects a language.
+- **Per-sim strings** (titles, descriptions) are bilingual objects on the manifest, and objectives / try-this live in `details.js` — all `{ en: '…', id: '…' }`. Use `tr(field)` to resolve in the current locale. The address decides the language of a page: `/physics/` is English, `/id/physics/` is Indonesian. On the home page the saved choice counts, then the browser's language. Embeds take `lang=id`.
 
 To add another language:
 
 1. Create `src/i18n/<code>.json` with the same keys as `en.json`.
-2. Add the code to the `SUPPORTED` array in [src/i18n/index.js](src/i18n/index.js).
-3. Add a button to the language toggle in [src/components/header.js](src/components/header.js).
-4. Add an `<code>` field to every sim's bilingual fields (manifest.js and details.js).
+2. Add it to `dictionaries` in [src/i18n/index.js](src/i18n/index.js). The language button, the `/<code>/` addresses, the prerendered pages and the sitemap follow from that.
+3. Add a `lang.<code>` label for the button to every JSON file.
+4. Add a `<code>` field to every sim's bilingual fields (manifest.js and details.js). Until then those texts show in English.
 
 ---
 
@@ -815,7 +804,7 @@ To add another language:
 - **HTML5 Canvas** for animated sims, **inline SVG** for diagram-style sims, **CSS Grid/Flex** for layout.
 - **CSS custom properties** for theming (colors, spacing, type scale, per-subject accents, dark mode).
 
-No framework, no build-time CSS preprocessor, no runtime dependencies. The home page is about 140 KB of JS and CSS gzipped (catalog with bilingual titles and descriptions for every sim, plus shared libs); each sim adds 2–50 KB on demand, and the programming sims share a ~230 KB Python interpreter chunk that is cached after the first one. Dev dependencies are Vite and Playwright only.
+No framework, no build-time CSS preprocessor, no runtime dependencies. The home page is about 140 KB of JS and CSS gzipped (catalog with bilingual titles and descriptions for every sim, plus shared libs); each sim adds 2–50 KB on demand, and the programming sims share a ~180 KB Python interpreter chunk that is cached after the first one. Dev dependencies are Vite, Playwright, and linkedom (the small DOM used to write the HTML pages at build time).
 
 ---
 
@@ -837,7 +826,15 @@ Roughly: anything from 2021 onward should work.
 - Sim code is split into per-sim chunks via `import()` in each manifest's `load()`, and long-form text via `details()` — the home page only ships the catalog index and shared libs.
 - Canvas is set up once per sim and resized via `ResizeObserver`, avoiding layout thrash.
 - Animation loops respect `prefers-reduced-motion: reduce` (`reduceMotion` flag is exposed on the loop object).
-- No third-party fonts, no analytics. A small service worker (production builds only) caches visited pages for offline use, and the site is installable as a PWA.
+- No third-party fonts. A small service worker (production builds only) caches visited pages for offline use, and the site is installable as a PWA.
+
+---
+
+## Privacy and visitor counts
+
+No accounts, ads, or tracking cookies; lab data, favorites, and settings stay in the browser. The public site at all-science-sims.vercel.app counts page views with [Vercel Web Analytics](https://vercel.com/docs/analytics/privacy-policy): the page, the referring page, approximate location, browser, operating system, and device type. Embedded sims are counted too. Vercel tells visitors apart by a hash of the request, kept for at most 24 hours. Control values and what happens inside a sim are not sent, and browsers that send Do Not Track or Global Privacy Control are not counted.
+
+The counter ([src/lib/analytics.js](src/lib/analytics.js)) is only built into the production deployment of this repository on Vercel (see `analyticsConfig` in [vite.config.js](vite.config.js)). Local, Docker, preview, forked, and self-hosted builds contain no counter.
 
 ---
 
@@ -851,8 +848,9 @@ npm test                          # builds, serves dist/, runs every test
 - `tests/sims.spec.js` — one test per catalog entry: open the page, press Start, let the loop run, fail on any uncaught exception or `console.error`. New sims are covered automatically.
 - `tests/pages.spec.js` — home grid, search, every subject page, language toggle, lazy details, not-found path.
 - `tests/keyboard.spec.js` — a drag handle moved with the arrow keys.
+- `tests/routes.spec.js` — one HTML file per page and language, sitemap, reading without JavaScript, old `#/` links, back and forward, language addresses, subfolder hosting, offline, and no visitor counting in local builds.
 - `tests/embed.spec.js` — embed route, `autostart`, deep-link presets, share link, `lang`.
-- `npm run test:minipy` — the Python interpreter: 616 programs in `scripts/minipy-cases/` compared with their recorded CPython 3.13 output and tracebacks, plus API checks for stepping, snapshots, input and host modules. Needs only Node; `node scripts/test-minipy.mjs --update` re-records the expected results with a local `python3` 3.13.
+- `npm run test:minipy` — the Python interpreter: 616 programs in `scripts/minipy-cases/` compared with their recorded CPython 3.13 output and tracebacks (four of them allow a different last digit in functions such as `tan` and `cbrt`), plus API checks for stepping, snapshots, input and host modules. Needs only Node; `node scripts/test-minipy.mjs --update` re-records the expected results with a local `python3` 3.13.
 
 The GitHub Actions workflow in `.github/workflows/ci.yml` runs the same suite on every push and pull request. To point the tests at an existing Chromium instead of downloading one, set `PW_CHROMIUM_PATH=/path/to/chrome`.
 
@@ -863,7 +861,7 @@ The GitHub Actions workflow in `.github/workflows/ci.yml` runs the same suite on
 Open to PRs in any of these directions:
 
 - More sims — there's room for plenty more in every subject.
-- More languages — the i18n system is ready; just add a JSON.
+- More languages — see [Internationalization](#internationalization).
 - **Worksheet mode** — printable lab handouts generated from the manifest, details, and lab procedure.
 - **Audio cues** for waves, oscillations, sorting comparisons.
 - **Keyboard shortcuts** for Play/Pause/Reset inside a sim.
@@ -878,9 +876,9 @@ Open to PRs in any of these directions:
 
 **Commercial use needs a separate license.** If you want to put any of these simulations into a paid product, a subscription platform, an ad-supported service, or any other commercial offering, see [COMMERCIAL-LICENSE.md](COMMERCIAL-LICENSE.md) for what is covered and how to request a license. Commercial licenses are non-exclusive and priced per request.
 
-**Third-party code.** The Python interpreter behind the programming sims (`src/lib/minipy*`) and the Turtle Graphics and Charts from Class Data sims include code adapted from CPython, the GNU C Library's maths functions, the Mersenne Twister, Unicode data, turtle.py and matplotlib. Those parts keep their own open-source licenses (PSF, LGPL-2.1-or-later, BSD, Unicode, zlib-style, Matplotlib); see [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
+**Third-party code.** The Python interpreter behind the programming sims (`src/lib/minipy*`) and three of those sims (Turtle Graphics, Charts from Class Data, Dictionaries: Keys and Values) include code adapted from CPython, Arm's Optimized Routines, Sun's fdlibm, the Mersenne Twister, Unicode data, turtle.py and matplotlib. Those parts keep their own open-source licenses (PSF, MIT, Sun's permissive notice, BSD, Unicode, zlib-style, Matplotlib); see [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
 
-**Contributions.** By submitting a pull request you agree that your contribution is licensed to the project under the same PolyForm Noncommercial License 1.0.0, and that the project maintainer may also include it in commercial licenses of the project. This keeps the whole collection licensable as one piece. All current content is by the maintainer alone.
+**Contributions.** By submitting a pull request you agree that your contribution is licensed to the project under the same PolyForm Noncommercial License 1.0.0, and that the project maintainer may also include it in commercial licenses of the project. This keeps the collection licensable as one piece. The simulations, artwork, text, and translations are by the maintainer, apart from a few quoted public-domain texts and published data sets. The Docker and nginx setup was contributed by [yys-4](https://github.com/yys-4) in May 2026, before these terms existed, so commercial licenses leave it out unless yys-4 agrees in writing.
 
 ---
 

@@ -1,6 +1,8 @@
 // PWA glue: register the service worker (in production only) and capture
 // the beforeinstallprompt event so the header can offer an Install button.
 
+import { siteRoot } from './routes.js';
+
 let deferredPrompt = null;
 const promptListeners = new Set();
 
@@ -8,9 +10,9 @@ export function registerServiceWorker() {
   if (!('serviceWorker' in navigator)) return;
   // Skip in dev — Vite's HMR + a caching SW make a mess of each other.
   if (import.meta.env && import.meta.env.DEV) return;
-  window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js').catch(() => {});
-  });
+  const register = () => navigator.serviceWorker.register(`${siteRoot()}sw.js`).catch(() => {});
+  if (document.readyState === 'complete') register();
+  else window.addEventListener('load', register, { once: true });
 }
 
 export function initInstallPrompt() {

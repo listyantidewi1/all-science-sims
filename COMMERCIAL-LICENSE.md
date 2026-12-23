@@ -85,17 +85,37 @@ agreement is negotiated per licensee.
 ## Authorship and third-party materials
 
 All simulations, artwork, interface text, translations, and model data
-in this repository are original work by the copyright holder, and there
-are no contributor-owned portions. There is one exception. The Python
-interpreter used by the programming sims (`src/lib/minipy.js` and
-`src/lib/minipy/`) and two of those sims (Turtle Graphics, Charts from
-Class Data) contain code adapted from CPython, the GNU C Library,
-the Mersenne Twister, the Unicode Character Database, turtle.py and
-matplotlib. Those parts stay under their own open-source licenses
-(PSF, LGPL-2.1-or-later, BSD, Unicode, zlib-style, Matplotlib). All of
-these licenses allow commercial use, but their notices must be kept, and
-the LGPL-licensed maths files must stay modifiable and replaceable. A
-commercial license covers the copyright holder's own work and cannot
-change those terms. See [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md)
-for the files and texts. The only build dependency is the Vite build
-tool, which is MIT-licensed and is not shipped in the built site.
+in this repository are original work by the copyright holder, with three
+exceptions.
+
+The Docker and nginx setup (`Dockerfile`, `docker-compose.yml`,
+`nginx.conf`, `.dockerignore`, and one line in `vite.config.js`) was
+contributed by [yys-4](https://github.com/yys-4) in May 2026, before
+this project had terms for contributions. Commercial licenses do not
+cover it unless yys-4 has agreed in writing. The simulations do not
+depend on it.
+
+The Python interpreter used by the programming sims
+(`src/lib/minipy.js` and `src/lib/minipy/`) and three of those sims
+(Turtle Graphics, Charts from Class Data, Dictionaries: Keys and
+Values) contain code adapted from CPython, Arm's Optimized Routines,
+Sun's fdlibm, the Mersenne Twister, the Unicode Character Database,
+turtle.py and matplotlib. Those parts stay under their own open-source
+licenses (PSF, MIT, Sun's permissive notice, BSD, Unicode, zlib-style,
+Matplotlib). All of these licenses allow commercial use as long as
+their notices are kept. A commercial license covers the copyright
+holder's own work and cannot change those terms. See
+[THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) for the files and
+texts.
+
+Some sims quote public-domain texts or use published numbers, in which
+the copyright holder claims no rights. Markov Chain Text Generator
+includes Shakespeare's Sonnet 18, the opening of *Alice's Adventures in
+Wonderland* and traditional Indonesian proverbs. Anscombe's Quartet uses
+the data Francis Anscombe published in 1973. Many sims use physical
+constants and other published figures.
+
+The build tools are Vite (MIT) and linkedom (ISC). Their dependencies are
+under permissive licenses, except lightningcss (MPL-2.0), which Vite uses
+to process the CSS. The only part of these tools in the built site is
+Vite's small helper for loading files.

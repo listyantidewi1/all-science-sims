@@ -4,6 +4,7 @@ import { simsBySubject } from '../catalog/index.js';
 import { simCard } from '../components/sim-card.js';
 import { levelFilter } from '../components/level-filter.js';
 import { LEVELS, getLevelFilter, onLevelFilterChange, simMatchesLevel } from '../lib/levels.js';
+import { href, onRouteChange } from '../lib/routes.js';
 
 function matchSim(sim, q) {
   const hay = [
@@ -27,7 +28,7 @@ export function renderSubject(main, subjectId) {
 
   const crumbs = document.createElement('nav');
   crumbs.className = 'crumbs';
-  crumbs.innerHTML = `<a href="#/">${t('nav.home')}</a><span>›</span><span>${tr(subj.name)}</span>`;
+  crumbs.innerHTML = `<a href="${href()}">${t('nav.home')}</a><span>›</span><span>${tr(subj.name)}</span>`;
   main.appendChild(crumbs);
 
   const heading = document.createElement('section');
@@ -95,6 +96,5 @@ export function renderSubject(main, subjectId) {
     sims = allSims.filter((s) => simMatchesLevel(s, getLevelFilter()));
     applySearch();
   });
-  const cleanup = () => { offLevel(); chips.destroy(); window.removeEventListener('hashchange', cleanup); };
-  window.addEventListener('hashchange', cleanup, { once: true });
+  const offRoute = onRouteChange(() => { offLevel(); chips.destroy(); offRoute(); });
 }

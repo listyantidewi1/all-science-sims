@@ -25,7 +25,7 @@ test('home search filters the catalog', async ({ page }) => {
 for (const subject of SUBJECTS) {
   test(`subject page ${subject.id} lists all of its sims`, async ({ page }) => {
     const errors = trackErrors(page);
-    await page.goto(`/#/${subject.id}`);
+    await page.goto(`/${subject.id}/`);
     const expected = SIMS.filter((s) => s.subject === subject.id).length;
     await expect(page.locator('.sim-card')).toHaveCount(expected);
     expect(errors).toEqual([]);
@@ -42,7 +42,7 @@ test('language toggle switches the UI to Bahasa Indonesia and persists', async (
 });
 
 test('about page renders', async ({ page }) => {
-  await page.goto('/#/about');
+  await page.goto('/about/');
   await expect(page.locator('main h1')).toBeVisible();
 });
 
@@ -54,7 +54,7 @@ test('unknown sim shows a not-found message instead of crashing', async ({ page 
 });
 
 test('sim page loads objectives and try-this from the lazy details module', async ({ page }) => {
-  await page.goto('/#/biology/mitosis');
+  await page.goto('/#/biology/mitosis'); // an old address: its text is not in the HTML that arrives
   const aside = page.locator('.sim-aside');
   await expect(aside.getByRole('heading', { name: 'Learning objectives' })).toBeVisible();
   await expect(aside.getByRole('heading', { name: 'Try this' })).toBeVisible();
@@ -63,7 +63,7 @@ test('sim page loads objectives and try-this from the lazy details module', asyn
 
 test('sim page renders the Learn section from details.js', async ({ page }) => {
   const errors = trackErrors(page);
-  await page.goto('/#/physics/pendulum');
+  await page.goto('/physics/pendulum/');
   const learn = page.locator('.learn');
   await expect(learn.getByRole('heading', { name: 'The science behind it' })).toBeVisible();
   await expect(learn.locator('.learn__figure svg')).toBeVisible();

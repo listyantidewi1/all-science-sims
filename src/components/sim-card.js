@@ -2,11 +2,12 @@ import { tr, t } from '../i18n/index.js';
 import { SUBJECT_BY_ID } from '../catalog/subjects.js';
 import { isFavorite, toggleFavorite } from '../lib/store.js';
 import { gradeLabel } from '../lib/levels.js';
+import { href } from '../lib/routes.js';
 
 export function simCard(sim) {
   const a = document.createElement('a');
   a.className = 'sim-card';
-  a.href = `#/${sim.subject}/${sim.id}`;
+  a.href = href([sim.subject, sim.id]);
   a.dataset.subject = sim.subject;
   a.style.setProperty('--accent', `var(--subj-${sim.subject})`);
   const subjName = tr(SUBJECT_BY_ID[sim.subject].name);

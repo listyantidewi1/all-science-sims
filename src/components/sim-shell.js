@@ -5,6 +5,27 @@ import { simCard } from './sim-card.js';
 import { buildLearn } from './learn.js';
 import { serializeParams } from '../lib/params.js';
 import { gradeLabel } from '../lib/levels.js';
+import { href, embedHref } from '../lib/routes.js';
+
+// Long-form text by sim, once downloaded. A page whose text is already here is complete from its first frame.
+const detailsOf = new Map();
+
+// The page the visitor opened first has this text in its HTML. The app takes those elements over instead of downloading
+// the text again, so it does not blink and cannot get lost.
+let delivered = null;
+
+export function keepDelivered(sim, lang, page) {
+  const details = page.querySelector('.sim-details');
+  if (details) delivered = { sim, lang, details: [...details.childNodes], learn: page.querySelector('.learn') };
+}
+
+export async function loadDetails(sim) {
+  if (!detailsOf.has(sim)) {
+    const mod = await sim.details();
+    detailsOf.set(sim, mod.default ?? mod);
+  }
+  return detailsOf.get(sim);
+}
 
 /**
  * Wraps a sim with the surrounding chrome: breadcrumbs, stage container,
@@ -23,9 +44,9 @@ export function buildSimShell(sim, query = new URLSearchParams()) {
   const crumbs = document.createElement('nav');
   crumbs.className = 'crumbs';
   crumbs.innerHTML = `
-    <a href="#/">${t('nav.home')}</a>
+    <a href="${href()}">${t('nav.home')}</a>
     <span>›</span>
-    <a href="#/${sim.subject}">${tr(subj.name)}</a>
+    <a href="${href([sim.subject])}">${tr(subj.name)}</a>
     <span>›</span>
     <span>${tr(sim.title)}</span>
   `;
@@ -76,10 +97,14 @@ export function buildSimShell(sim, query = new URLSearchParams()) {
     detailsHost.innerHTML = parts.join('');
     detailsHost.style.display = parts.length ? '' : 'none';
   };
-  if (typeof sim.details === 'function') {
-    sim.details().then((mod) => renderDetails(mod.default ?? mod)).catch((e) => console.warn('details failed to load', e));
+  if (delivered && delivered.sim === sim && delivered.lang === getLocale()) {
+    detailsHost.append(...delivered.details);
+    if (delivered.learn) learnHost.append(delivered.learn);
+  } else if (detailsOf.has(sim)) {
+    renderDetails(detailsOf.get(sim));
   } else {
-    renderDetails(sim);
+    detailsHost.style.display = 'none';
+    loadDetails(sim).then(renderDetails).catch((e) => console.warn('details failed to load', e));
   }
 
   aside.appendChild(buildSharePanel(sim, stageEl));
@@ -110,18 +135,11 @@ function buildRelated(sim) {
   return wrap;
 }
 
-/** Absolute URL of this deployment's index page (works on GitHub Pages subpaths and file://). */
-function siteBase() {
-  return location.href.split('#')[0];
-}
-
 /** Deep link to `sim` carrying the current control values (and language). */
 export function simLink(sim, { embed = false, extra = null } = {}) {
   const q = serializeParams();
   if (extra) for (const [k, v] of Object.entries(extra)) q.set(k, v);
-  if (getLocale() !== 'en') q.set('lang', getLocale());
-  const qs = q.toString();
-  return `${siteBase()}#/${embed ? 'embed/' : ''}${sim.subject}/${sim.id}${qs ? '?' + qs : ''}`;
+  return new URL((embed ? embedHref : href)([sim.subject, sim.id], q), location.href).href;
 }
 
 function embedSnippet(sim) {
@@ -183,7 +201,7 @@ function buildSharePanel(sim, stageEl) {
 }
 
 /**
- * Minimal chrome for #/embed/<subject>/<sim>: the stage plus a one-line
+ * Minimal chrome for /#/embed/<subject>/<sim>: the stage plus a one-line
  * credit bar linking back to the full page. The header and footer are hidden
  * by the `is-embed` body class (see layout.css).
  */
@@ -198,15 +216,13 @@ export function buildEmbedShell(sim, query = new URLSearchParams()) {
 
   const q = new URLSearchParams(query);
   q.delete('autostart');
-  const qs = q.toString();
-  const fullHref = `${siteBase()}#/${sim.subject}/${sim.id}${qs ? '?' + qs : ''}`;
 
   const bar = document.createElement('div');
   bar.className = 'embed-bar';
   bar.innerHTML = `
     <span class="embed-bar__title">${tr(sim.title)}</span>
     <span class="embed-bar__credit">${t('embed.credit')}</span>
-    <a class="embed-bar__link" href="${fullHref}" target="_blank" rel="noopener">${t('embed.openFull')} ↗</a>
+    <a class="embed-bar__link" href="${href([sim.subject, sim.id], q)}" target="_blank" rel="noopener">${t('embed.openFull')} ↗</a>
   `;
 
   root.append(stageEl, bar);

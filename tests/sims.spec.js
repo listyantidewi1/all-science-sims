@@ -9,7 +9,7 @@ for (const sim of SIMS) {
   test(`${sim.subject}/${sim.id} starts and runs without errors`, async ({ page }) => {
     const errors = trackErrors(page);
 
-    await page.goto(`/#/${sim.subject}/${sim.id}`);
+    await page.goto(`/${sim.subject}/${sim.id}/`);
     await expect(page.locator('h1')).toContainText(sim.title.en);
 
     await page.locator('.sim-start__btn').click();

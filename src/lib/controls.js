@@ -4,7 +4,7 @@
  *
  * Every control registers itself for deep links (see src/lib/params.js)
  * under `key` if given, otherwise a slug of its label — so a sim with a
- * "Length (m)" slider can be opened at `#/subject/sim?length-m=2`.
+ * "Length (m)" slider can be opened at `/subject/sim/?length-m=2`.
  */
 import { registerParam } from './params.js';
 

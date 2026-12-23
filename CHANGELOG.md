@@ -9,6 +9,38 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.22.0] — A page for every sim, sitemap, and visitor counts
+
+### Added
+
+- **Every page has its own address and HTML file, in both languages** — `/physics/pendulum/` in English and `/id/physics/pendulum/` in Indonesian, 782 pages in all. Each file holds the page's title, description, full text (objectives, try-this, Learn section), language alternates, link-preview tags and schema.org data, so search engines, link previews and readers without JavaScript get the page itself. They are written at build time by the app's own components (`scripts/prerender.mjs`, `src/prerender.js`).
+- **`sitemap.xml`, `robots.txt`, a `404.html` page and a link-preview image** (`og.png`).
+- **Visitor counts on the public site** — page views, embeds included, through Vercel Web Analytics, without cookies. Control values are not sent, browsers with Do Not Track or Global Privacy Control are not counted, and copies hosted elsewhere contain no counter. Described on the About page and in the README.
+- **`tests/routes.spec.js`** — pages, sitemap, reading and pressing before the scripts have loaded, old links, back and forward, languages, subfolder hosting, offline.
+
+### Changed
+
+- Links between pages, the Share panel and the curriculum map use the new addresses. **Old `#/...` links, deep links and embeds keep working**; embed addresses are unchanged.
+- The address decides the language of a page. The language buttons switch between the two addresses and still remember the choice, which the home page follows.
+- The browser tab shows the title of the current page.
+- Offline, the home, subject and About pages open at their new addresses even if they were never visited. A simulation runs offline only after it has been opened once. Service worker cache bumped to `ass-cache-v8`; error pages are no longer cached.
+- `nginx.conf` serves the new pages and answers unknown addresses with a 404 instead of the home page.
+- The Start hint says the description is below the simulation, where it has been since the layout changed.
+
+### Licensing
+
+- **The Python interpreter no longer contains code from the GNU C Library (LGPL).** exp, log and pow are now ported from Arm's Optimized Routines (MIT), log10, the hyperbolic functions and erf from Sun's fdlibm (permissive), and sin, cos, tan, their inverses and cbrt are original code that always gives the double nearest to the exact value. `**`, exp, log and pow still give python3's result bit for bit; the other functions can differ from python3 on Linux in the last printed digit (`math.tan(math.radians(72))` ends in 527 instead of 53, `math.cbrt(27)` is 3.0 instead of 3.0000000000000004). Versions 1.21.0 and earlier keep the LGPL parts under their license.
+- `COMMERCIAL-LICENSE.md` and the README said nothing in the repository came from contributors. They now name the Docker and nginx setup contributed by yys-4 in May 2026, before the project had contribution terms, and leave it out of commercial licenses unless yys-4 agrees in writing.
+- `COMMERCIAL-LICENSE.md` and `THIRD-PARTY-NOTICES.md` also name the public-domain texts and published data that some sims quote, the third sim with adapted code (Dictionaries), and Vite's helper in the built site.
+
+### Fixed
+
+- On phones up to 480 px wide the language buttons no longer fall off the edge of the header.
+- The footer and README said "no tracking" and "no analytics"; they now describe what is counted.
+- The README said the site runs from `file://`. Browsers block that, so the claim is gone.
+- The app manifest said 9 subjects; there are 14.
+- The README catalog listed 16 sims twice, under an old and a new name.
+
 ## [1.21.0] — Python programming and algorithms: 11 new sims and an in-browser Python interpreter
 
 ### Added — 11 programming sims (Informatika Fase D–F)

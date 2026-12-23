@@ -1,7 +1,8 @@
-import { t, getLocale, setLocale } from '../i18n/index.js';
+import { t, getLocale, setLocale, LANGS } from '../i18n/index.js';
 import { SUBJECTS } from '../catalog/subjects.js';
 import { tr } from '../i18n/index.js';
 import { isInstallable, onInstallableChange, promptInstall } from '../lib/pwa.js';
+import { href, getRoute, onRouteChange } from '../lib/routes.js';
 
 export function renderHeader() {
   const header = document.createElement('header');
@@ -12,14 +13,15 @@ export function renderHeader() {
 
   const brand = document.createElement('a');
   brand.className = 'brand';
-  brand.href = '#/';
+  brand.href = href();
+  brand.setAttribute('aria-label', t('site.title')); // the text is hidden on phones
   brand.innerHTML = `<span class="brand__logo" aria-hidden="true"></span><span>${t('site.title')}</span>`;
 
   const nav = document.createElement('nav');
   nav.className = 'nav';
   nav.setAttribute('aria-label', t('home.subjects'));
   const home = document.createElement('a');
-  home.href = '#/';
+  home.href = href();
   home.textContent = t('nav.home');
   nav.appendChild(home);
 
@@ -38,7 +40,7 @@ export function renderHeader() {
   panel.setAttribute('role', 'menu');
   for (const s of SUBJECTS) {
     const a = document.createElement('a');
-    a.href = `#/${s.id}`;
+    a.href = href([s.id]);
     a.dataset.subject = s.id;
     a.setAttribute('role', 'menuitem');
     a.style.setProperty('--accent', `var(--subj-${s.id})`);
@@ -50,7 +52,7 @@ export function renderHeader() {
   nav.appendChild(dropdown);
 
   const about = document.createElement('a');
-  about.href = '#/about';
+  about.href = href(['about']);
   about.textContent = t('nav.about');
   nav.appendChild(about);
 
@@ -73,24 +75,23 @@ export function renderHeader() {
     if (e.key === 'Escape') closeDropdown();
   });
 
-  // Mark active nav item based on hash
+  // Mark the active nav item
   const markActive = () => {
-    const hash = location.hash || '#/';
-    // Top-level links (Home, About)
-    [home, about].forEach((a) => {
-      a.classList.toggle('is-active', a.getAttribute('href') === hash || (hash.startsWith(a.getAttribute('href')) && a.getAttribute('href') !== '#/'));
-    });
+    const { page, parts } = getRoute();
+    home.classList.toggle('is-active', page === 'home');
+    about.classList.toggle('is-active', page === 'about');
     // Subject items inside dropdown
     let subjectActive = false;
     panel.querySelectorAll('a').forEach((a) => {
-      const isActive = hash === a.getAttribute('href') || hash.startsWith(a.getAttribute('href') + '/');
+      const isActive = parts[0] === a.dataset.subject;
       a.classList.toggle('is-active', isActive);
       if (isActive) subjectActive = true;
     });
     toggle.classList.toggle('is-active', subjectActive);
   };
   markActive();
-  window.addEventListener('hashchange', markActive);
+  // The header is rebuilt when the language changes; the old one then stops listening.
+  const offRoute = onRouteChange(() => (header.isConnected ? markActive() : offRoute()));
 
   // Install button — visible only when the browser has fired beforeinstallprompt.
   const installBtn = document.createElement('button');
@@ -112,9 +113,10 @@ export function renderHeader() {
   langs.className = 'lang-toggle';
   langs.setAttribute('role', 'group');
   langs.setAttribute('aria-label', 'Language');
-  for (const code of ['en', 'id']) {
+  for (const code of LANGS) {
     const b = document.createElement('button');
     b.type = 'button';
+    b.dataset.lang = code;
     b.textContent = t(`lang.${code}`);
     b.setAttribute('aria-pressed', String(code === getLocale()));
     if (code === getLocale()) b.classList.add('is-active');

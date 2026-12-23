@@ -2,30 +2,41 @@ import en from './en.json';
 import id from './id.json';
 
 const dictionaries = { en, id };
-const SUPPORTED = ['en', 'id'];
+/** Language codes. English pages have no prefix in their address; the others start with their code (`/id/...`). */
+export const LANGS = Object.keys(dictionaries);
 const STORAGE_KEY = 'ass.locale';
 
-function detectInitial() {
-  try {
-    const saved = localStorage.getItem(STORAGE_KEY);
-    if (saved && SUPPORTED.includes(saved)) return saved;
-  } catch {}
+let chosen = null; // for browsers that block localStorage
+
+/** The visitor's language where the address leaves it open: the saved choice, else the browser's. */
+export function preferredLocale() {
+  let saved = chosen;
+  try { saved = localStorage.getItem(STORAGE_KEY); } catch {}
+  if (LANGS.includes(saved)) return saved;
   const nav = (navigator.language || 'en').toLowerCase();
-  if (nav.startsWith('id')) return 'id';
-  return 'en';
+  return LANGS.find((code) => nav.startsWith(code)) ?? 'en';
 }
 
-let locale = detectInitial();
+let locale = preferredLocale();
 const listeners = new Set();
 
 export function getLocale() { return locale; }
 
+/** The visitor picked a language: remember it and tell the app to re-render. */
 export function setLocale(next) {
-  if (!SUPPORTED.includes(next) || next === locale) return;
-  locale = next;
+  if (!LANGS.includes(next)) return;
+  chosen = next;
   try { localStorage.setItem(STORAGE_KEY, next); } catch {}
-  document.documentElement.lang = next;
+  if (next === locale) return;
+  useLocale(next);
   listeners.forEach(fn => fn(next));
+}
+
+/** Follow the language of the page address, without changing the visitor's saved choice. */
+export function useLocale(next) {
+  if (!LANGS.includes(next)) return;
+  locale = next;
+  document.documentElement.lang = next;
 }
 
 export function onLocaleChange(fn) {
@@ -51,5 +62,3 @@ export function tr(field) {
   if (typeof field === 'string') return field;
   return field[locale] ?? field.en ?? '';
 }
-
-document.documentElement.lang = locale;

@@ -766,6 +766,11 @@ main {
 }
 @media (max-width: 480px) {
   .brand > span:last-child { display: none; }
+  /* The logo leads home; the room goes to the language buttons, which the longer Indonesian labels pushed off screen. */
+  .nav > a:first-child { display: none; }
+  .site-header__inner { gap: 4px; padding: 0 var(--space-3); }
+  .lang-toggle { flex: none; }
+  .lang-toggle button { padding: 6px 10px; }
 }
 
 /* Subject tiles: two per row on phones instead of a long single column */

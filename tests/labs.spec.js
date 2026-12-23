@@ -8,7 +8,7 @@ import { trackErrors } from './helpers.js';
 for (const sim of SIMS.filter((s) => s.hasLab)) {
   test(`${sim.subject}/${sim.id} lab panel responds to Record`, async ({ page }) => {
     const errors = trackErrors(page);
-    await page.goto(`/#/${sim.subject}/${sim.id}`);
+    await page.goto(`/${sim.subject}/${sim.id}/`);
     await page.locator('.sim-start__btn').click();
     const lab = page.locator('.lab-panel');
     await expect(lab).toBeVisible({ timeout: 10_000 });

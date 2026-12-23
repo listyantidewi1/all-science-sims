@@ -5,6 +5,7 @@ import { simCard } from '../components/sim-card.js';
 import { getFavorites, onFavoritesChange } from '../lib/store.js';
 import { levelFilter } from '../components/level-filter.js';
 import { LEVELS, getLevelFilter, onLevelFilterChange, simMatchesLevel } from '../lib/levels.js';
+import { href, onRouteChange } from '../lib/routes.js';
 
 // One pick per subject — the order matches SUBJECTS so the featured grid
 // reads top-to-bottom in the same sequence as the subject tiles above.
@@ -90,7 +91,7 @@ export function renderHome(main) {
       if (count === 0 && getLevelFilter() !== 'all') continue;
       const a = document.createElement('a');
       a.className = 'subject-card';
-      a.href = `#/${s.id}`;
+      a.href = href([s.id]);
       a.dataset.subject = s.id;
       a.style.setProperty('--accent', `var(--subj-${s.id})`);
       a.innerHTML = `
@@ -190,9 +191,7 @@ export function renderHome(main) {
   });
 
   // Cleanup when route changes (main is re-rendered, listeners would otherwise leak across navigations).
-  // Wire to hashchange — main.js re-renders on route change.
-  const cleanup = () => { offFav(); offSearchFav(); offLevel(); chips.destroy(); window.removeEventListener('hashchange', cleanup); };
-  window.addEventListener('hashchange', cleanup, { once: true });
+  const offRoute = onRouteChange(() => { offFav(); offSearchFav(); offLevel(); chips.destroy(); offRoute(); });
 
   // Locale-aware rendering: getLocale used implicitly via tr/t — main re-renders on locale change.
   void getLocale;

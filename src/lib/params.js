@@ -6,8 +6,8 @@
  * then:
  *   1. calls resetParams() right before mounting a sim,
  *   2. mounts the sim (controls register as they are created),
- *   3. calls applyParams(urlSearchParams) so `#/physics/pendulum?length-m=2`
- *      sets the "Length (m)" slider to 2 and fires its onInput.
+ *   3. calls applyParams(urlSearchParams) so `/physics/pendulum/?length-l-m=2`
+ *      sets the "Length L (m)" slider to 2 and fires its onInput.
  *
  * serializeParams() does the reverse for the "Copy link" button: it emits
  * every registered control whose value differs from its initial value.
