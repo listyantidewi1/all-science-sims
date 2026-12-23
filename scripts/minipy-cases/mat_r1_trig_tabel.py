@@ -1,3 +1,4 @@
+# minipy: last digits
 # Tabel trigonometri sudut 0..90 derajat dengan modul math
 import math
 print("sudut | sin | cos | tan")

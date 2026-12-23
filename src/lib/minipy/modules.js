@@ -11,7 +11,7 @@ import { getIter, toArray, add, sub, mul, truediv, floatPow, getitem, setitem, m
 import { asIndex, isCallable, callType, pySort, pyFuncArgs, pyBind, strftime as strftimeFn, getAttribute, attrError } from './builtins.js';
 import { strSeedToInt, MersenneTwister } from './random_mt.js';
 import * as CR from './crmath.js';
-import { fma as libmFma, fmaBig } from './libm.js';
+import { fma as libmFma, fmaBig } from './fma.js';
 import { STDLIB_MODULE_NAMES } from './pydata.js';
 import { KEYWORDS as KW_LIST, SOFT_KEYWORDS as SOFT_KW_LIST } from './tokenizer.js';
 
@@ -298,7 +298,7 @@ function makeMath(I) {
     return (diff <= Math.abs(rel * y)) || (diff <= Math.abs(rel * x)) || (diff <= abs);
   }, 'math'));
   f1('ulp', (x) => { const v = Math.abs(realArg(x)); if (!isFinite(v)) return v; if (v === Number.MAX_VALUE) return 1.9958403095347198e292; const buf = new Float64Array([v]); const u = new BigUint64Array(buf.buffer); u[0] += 1n; return buf[0] - v; });
-  // erf/erfc: glibc's algorithms; gamma/lgamma: CPython's own Lanczos code (math_1a error handling)
+  // gamma/lgamma: CPython's own Lanczos code (math_1a error handling)
   const math1a = (fn) => (x) => {
     const { v, errno } = fn(x);
     if (errno === 'EDOM') throw domain();

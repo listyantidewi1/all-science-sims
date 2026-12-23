@@ -1,9 +1,9 @@
 # Third-party notices
 
-All-Science Sims is original work licensed under the PolyForm Noncommercial License 1.0.0 (see [LICENSE](LICENSE)),
-with one exception: the Python interpreter used by the programming sims, and two of those sims, contain code adapted
-from the open-source projects listed below. Those parts stay under their own licenses, which are reproduced or linked
-here. All of these licenses allow use, modification and redistribution, including in commercial products, as long as
+All-Science Sims is licensed under the PolyForm Noncommercial License 1.0.0 (see [LICENSE](LICENSE)). The Python
+interpreter used by the programming sims, and three of those sims, contain code adapted from the open-source projects
+listed below, and the built site contains a small helper from Vite. Those parts stay under their own licenses, which
+are reproduced or linked here. All of these licenses allow use, modification and redistribution, including in commercial products, as long as
 their notices are kept. They apply to the files named below in addition to LICENSE, and LICENSE does not restrict
 any right that they grant for those parts.
 
@@ -11,10 +11,12 @@ any right that they grant for those parts.
 |---|---|---|
 | [CPython 3.13](#1-cpython-313) | `src/lib/minipy.js`, `src/lib/minipy/`, `src/sims/computer-science/dictionary-lookup/sim.js` | Python Software Foundation License Version 2 |
 | [Mersenne Twister (MT19937)](#2-mersenne-twister-mt19937) | `src/lib/minipy/random_mt.js` | BSD 3-Clause |
-| [GNU C Library 2.39 (libm)](#3-gnu-c-library-239-libm) | `src/lib/minipy/libm.js`, `src/lib/minipy/libm-tables.js`, `src/lib/minipy/crmath.js` | LGPL-2.1-or-later |
-| [Unicode Character Database 15.1.0](#4-unicode-character-database-1510) | `src/lib/minipy/unidata.js`, `src/lib/minipy/uninames.js` | Unicode License V3 |
-| [turtle.py](#5-turtlepy) | `src/sims/computer-science/turtle-graphics/sim.js` | zlib-style license (Gregor Lingl) |
-| [matplotlib](#6-matplotlib) | `src/sims/computer-science/class-data-charts/sim.js` | Matplotlib License (PSF-based) |
+| [Arm Optimized Routines](#3-arm-optimized-routines) | `src/lib/minipy/arm-math.js`, `src/lib/minipy/arm-math-tables.js` | MIT |
+| [fdlibm 5.3](#4-fdlibm-53) | `src/lib/minipy/fdlibm.js` | Sun Microsystems' permissive notice |
+| [Unicode Character Database 15.1.0](#5-unicode-character-database-1510) | `src/lib/minipy/unidata.js`, `src/lib/minipy/uninames.js` | Unicode License V3 |
+| [turtle.py](#6-turtlepy) | `src/sims/computer-science/turtle-graphics/sim.js` | zlib-style license (Gregor Lingl) |
+| [matplotlib](#7-matplotlib) | `src/sims/computer-science/class-data-charts/sim.js` | Matplotlib License (PSF-based) |
+| [Vite](#8-vite) | the built site only | MIT |
 
 ---
 
@@ -86,45 +88,62 @@ NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
 SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 ```
 
-## 3. GNU C Library 2.39 (libm)
+## 3. Arm Optimized Routines
 
-CPython's `math` module and `**` call the C library. To match `python3` on Linux bit for bit, minipy contains
-JavaScript ports of glibc 2.39's double-precision functions and their data tables:
+`src/lib/minipy/arm-math.js` (exp, exp2, log, log2 and pow) is a JavaScript port of Arm's Optimized Routines as
+distributed in musl 1.2.5, and `src/lib/minipy/arm-math-tables.js` holds their data tables. Changes: rewritten in
+JavaScript, with fused multiply-adds computed in software.
 
-- `src/lib/minipy/libm.js` and `src/lib/minipy/libm-tables.js`: exp, exp2, log, log2, pow, sin, cos, tan, asin, acos,
-  atan, atan2, expm1 and log1p, plus the argument reduction they use.
-- `src/lib/minipy/crmath.js`: the glibc-derived functions log10, sinh, cosh, tanh, asinh, acosh, atanh, cbrt, erf
-  and erfc. The same file also holds CPython-derived code (section 1).
+```
+Copyright (c) 2018, Arm Limited.
+Copyright (c) 2005-2020 Rich Felker, et al. (musl)
 
-These three files are free software: you can redistribute them and/or modify them under the terms of the GNU Lesser
-General Public License as published by the Free Software Foundation, either version 2.1 of the License or (at your
-option) any later version. They are distributed in the hope that they will be useful, but WITHOUT ANY WARRANTY,
-without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU Lesser General
-Public License for more details. A copy is in [licenses/LGPL-2.1.txt](licenses/LGPL-2.1.txt).
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of this software and associated documentation files (the
+"Software"), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish,
+distribute, sublicense, and/or sell copies of the Software, and to
+permit persons to whom the Software is furnished to do so, subject to
+the following conditions:
 
-The rest of All-Science Sims only calls these files through their exported functions. Their complete source is in
-this repository, and you may modify or replace them, rebuild the site with `npm run build`, and debug the result.
-The rest of the project remains under LICENSE.
+The above copyright notice and this permission notice shall be
+included in all copies or substantial portions of the Software.
 
-Notices carried by the original sources:
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
+TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
+SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+```
 
-- Copyright (C) 1991-2024 Free Software Foundation, Inc. (GNU C Library).
-- sin, cos, tan, asin, acos, atan, atan2 and the argument reduction come from the IBM Accurate Mathematical Library,
-  written by International Business Machines Corp.
-- exp, exp2, log, log2 and pow come from Arm's Optimized Routines, Copyright (c) Arm Limited, contributed to glibc.
-  Upstream, that code is also available under MIT OR Apache-2.0 WITH LLVM-exception.
-- Several functions are based on fdlibm:
+## 4. fdlibm 5.3
 
-  ```
-  Copyright (C) 1993 by Sun Microsystems, Inc. All rights reserved.
+`src/lib/minipy/fdlibm.js` (log10, expm1, log1p, sinh, cosh, tanh, asinh, acosh, atanh, erf and erfc) is a JavaScript
+port of Sun Microsystems' [fdlibm](https://www.netlib.org/fdlibm/). Changes: rewritten in JavaScript; exp and log come
+from section 3. The original notice:
 
-  Developed at SunPro, a Sun Microsystems, Inc. business.
-  Permission to use, copy, modify, and distribute this
-  software is freely granted, provided that this notice
-  is preserved.
-  ```
+```
+Copyright (C) 1993 by Sun Microsystems, Inc. All rights reserved.
 
-## 4. Unicode Character Database 15.1.0
+Developed at SunSoft, a Sun Microsystems, Inc. business.
+Permission to use, copy, modify, and distribute this
+software is freely granted, provided that this notice
+is preserved.
+```
+
+The notice of expm1 (s_expm1.c):
+
+```
+Copyright (C) 2004 by Sun Microsystems, Inc. All rights reserved.
+
+Permission to use, copy, modify, and distribute this
+software is freely granted, provided that this notice
+is preserved.
+```
+
+## 5. Unicode Character Database 15.1.0
 
 `src/lib/minipy/unidata.js` (character properties and case mappings) and `src/lib/minipy/uninames.js` (character
 names for `\N{...}` escapes) are generated from the Unicode Character Database 15.1.0, as shipped in CPython 3.13's
@@ -172,7 +191,7 @@ dealings in these Data Files or Software without prior written
 authorization of the copyright holder.
 ```
 
-## 5. turtle.py
+## 6. turtle.py
 
 The `turtle` module of the Turtle Graphics sim (`src/sims/computer-science/turtle-graphics/sim.js`) is an altered
 version: a JavaScript port of CPython 3.13's Lib/turtle.py. It covers the turtle's position, heading, pen, circle,
@@ -203,7 +222,7 @@ freely, subject to the following restrictions:
 3. This notice may not be removed or altered from any source distribution.
 ```
 
-## 6. matplotlib
+## 7. matplotlib
 
 The Charts from Class Data sim (`src/sims/computer-science/class-data-charts/sim.js`) contains a small JavaScript
 version of `matplotlib.pyplot`, so that the charts match what matplotlib 3.11 draws. It follows matplotlib's
@@ -218,3 +237,32 @@ behaviour for:
 **Summary of changes (Matplotlib License, clause 3):** only that subset was reimplemented in JavaScript, and it draws
 on an HTML canvas instead of using matplotlib's backends. Copyright (c) 2012- Matplotlib Development Team; All Rights
 Reserved. The Matplotlib License Agreement is in [licenses/matplotlib-LICENSE.txt](licenses/matplotlib-LICENSE.txt).
+
+## 8. Vite
+
+The build adds a small helper from [Vite](https://vite.dev/) to the site's main script. It loads a page's files on
+demand. No source file in this repository contains it.
+
+```
+MIT License
+
+Copyright (c) 2019-present, VoidZero Inc. and Vite contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```

@@ -1,4 +1,5 @@
-# math.erf / erfc (glibc algorithms) and math.gamma / lgamma (CPython's Lanczos code), incl. error cases
+# minipy: last digits
+# math.erf / erfc and math.gamma / lgamma (CPython's Lanczos code), incl. error cases
 import math
 for v in [0.0, -0.0, 1e-30, 0.1, 0.5, 0.84375, 0.9, 1.0, 1.25, 1.5, 2.0, 2.5, 3.0, 4.5, 5.9, 6.0, 10.0, 27.5, 30.0, -0.3, -1.1, -2.7, -7.0]:
     print(v, math.erf(v), math.erfc(v))

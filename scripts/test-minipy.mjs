@@ -15,6 +15,8 @@
 // Cases: scripts/minipy-cases/<name>.py, optional <name>.in (stdin lines), generated <name>.expected.json
 //   { stdout, error: { type, message, line } | null }.
 // A first line "# minipy: skip <reason>" excludes a case (out of scope; the reason is printed).
+// A first line "# minipy: last digits" allows numbers to differ in their last digits (relative 1e-15) where minipy's
+// sin, cbrt, erf ... differ from the C library python3 was recorded with; everything else must still match exactly.
 import { readFileSync, writeFileSync, readdirSync, existsSync, mkdtempSync, rmSync, copyFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -118,6 +120,14 @@ function runMinipy(src, input) {
   return { stdout: run.stdout, error: err, traceback: ev && ev.kind === 'exception' ? ev.error.traceback : '' };
 }
 
+/** same text, except that numbers may differ by a relative 1e-15 (a few units in the 17th digit) */
+function sameButLastDigits(a, b) {
+  const number = /-?\d+(?:\.\d+)?(?:e[+-]?\d+)?/g;
+  if (a.replace(number, '#') !== b.replace(number, '#')) return false;
+  const nb = b.match(number) ?? [];
+  return (a.match(number) ?? []).every((x, i) => Math.abs(x - nb[i]) <= 1e-15 * Math.abs(x));
+}
+
 function firstDiff(a, b) {
   const la = a.split('\n'), lb = b.split('\n');
   for (let i = 0; i < Math.max(la.length, lb.length); i++) {
@@ -145,7 +155,8 @@ for (const name of names) {
   const c0 = Date.now();
   try { act = runMinipy(src, readInput(name)); } catch (e) { act = { stdout: '', error: { type: 'JSCrash', message: String(e && e.stack || e), line: null } }; }
   const ms = Date.now() - c0;
-  const okOut = act.stdout === exp.stdout;
+  const lastDigits = src.startsWith('# minipy: last digits');
+  const okOut = act.stdout === exp.stdout || (lastDigits && sameButLastDigits(exp.stdout, act.stdout));
   const okErr = JSON.stringify({ type: act.error && act.error.type, message: act.error && act.error.message, line: act.error && act.error.line }) === JSON.stringify({ type: exp.error && exp.error.type, message: exp.error && exp.error.message, line: exp.error && exp.error.line }) && !!act.error === !!exp.error;
   let okTb = true, pyTb = '', myTb = '';
   if (checkTb && exp.error) {

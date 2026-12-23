@@ -9,7 +9,7 @@ import {
 } from './values.js';
 import { percentFormat } from './numfmt.js';
 import { contains, repr } from './values.js';
-import { powPos } from './crmath.js';
+import { pow as libmPow } from './arm-math.js';
 
 export const unsupported = (op, a, b) => pyErr('TypeError', `unsupported operand type(s) for ${op}: '${typeName(a)}' and '${typeName(b)}'`);
 
@@ -172,7 +172,7 @@ export function divmod(a, b) {
   throw unsupported('divmod()', a, b);
 }
 
-/** CPython's float_pow (Objects/floatobject.c): IEEE specials first, then libm pow (glibc, libm.js) */
+/** CPython's float_pow (Objects/floatobject.c): IEEE specials first, then the C library's pow (arm-math.js) */
 export function floatPow(x, y) {
   if (y === 0) return 1.0;
   if (x !== x) return x;
@@ -192,12 +192,12 @@ export function floatPow(x, y) {
     return oddInt ? x : 0.0;
   }
   if (x < 0 && !Number.isInteger(y)) throw pyErr('ValueError', 'minipy does not support complex numbers (negative number raised to a fractional power)');
-  // a negative base with an odd integer exponent negates pow(|x|, y); glibc's pow (libm.js, bit-exact) is not
-  // always correctly rounded (7.67 ** 3 == 451.217663, x ** 0.5 != sqrt(x) for some x), exactly like CPython
+  // a negative base with an odd integer exponent negates pow(|x|, y); this pow is, like the
+  // one CPython calls on Linux, not always correctly rounded (7.67 ** 3 == 451.217663, x ** 0.5 != sqrt(x) for some x), exactly like CPython
   const neg = x < 0 && oddInt;
   const ax = Math.abs(x);
   if (ax === 1) return neg ? -1.0 : 1.0;
-  let r = powPos(ax, y);
+  let r = libmPow(ax, y);
   if (neg) r = -r;
   if (!isFinite(r)) throw pyErr('OverflowError', "(34, 'Numerical result out of range')");
   return r;

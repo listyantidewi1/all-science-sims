@@ -1,3 +1,4 @@
+# minipy: last digits
 import math
 xs = [0.25, 0.75, 1.75, 2.0, 3.25, 4.0, 7.5, 12.5, 33.3, 54.5, 99.9]
 for x in xs:

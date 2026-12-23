@@ -1,7 +1,7 @@
 /**
  * minipy — a step-by-step Python 3.13 subset interpreter for the teaching simulations (pure ESM, no DOM, no deps).
- * Parts of minipy are adapted from CPython (PSF-2.0), glibc's libm (LGPL-2.1-or-later), MT19937 (BSD) and the Unicode
- * Character Database; see THIRD-PARTY-NOTICES.md for the files and their licenses.
+ * Parts of minipy are adapted from CPython (PSF-2.0), Arm's Optimized Routines (MIT), Sun's fdlibm, MT19937 (BSD) and
+ * the Unicode Character Database; see THIRD-PARTY-NOTICES.md for the files and their licenses.
  *
  * Accuracy target: behave exactly like CPython 3.13 for the SMA teaching subset (output, error type, message and
  * line number), verified by scripts/test-minipy.mjs against /usr/bin/python3.
@@ -245,14 +245,17 @@
  *   support the 're' module yet"; unknown modules → "No module named 'numpy'" like CPython.
  *   Floating point: repr, formatting, round(x, n), int/float conversion, true division, sum() (CPython's int / float
  *   phases: Neumaier compensation for float items only), math.fsum/sumprod/hypot/dist/sqrt, float.hex/fromhex are
- *   exact/correctly rounded like CPython. The libm functions CPython calls are
- *   bit-exact ports of glibc 2.39 on x86-64 (its FMA code paths, picked on every CPU since ~2013; minipy/libm.js):
- *   ** and pow() on floats (also float ** int and int ** negative int: 7.67 ** 3 == 451.217663, and x ** 0.5 is not
- *   always math.sqrt(x)), math.pow/exp/exp2/expm1/log/log2/log1p/sin/cos/tan/asin/acos/atan/atan2, checked bit for
- *   bit against the system libm on ~20 million arguments. log10, sinh/cosh/tanh, asinh/acosh/atanh, cbrt and erf/erfc
- *   are ports of glibc's algorithms on top of them and gamma/lgamma of CPython's own Lanczos code (minipy/crmath.js);
- *   a 240,000-call sweep of all of these matched python3 exactly. Results are those of python3 on x86-64 Linux; other
- *   platforms' libms (macOS, Windows) differ from it in the last bit for some arguments.
+ *   exact/correctly rounded like CPython. The other functions come from the C library in CPython, so their last digit
+ *   depends on the platform. Compared with python3 on x86-64 Linux (glibc 2.39) on 240,000 to 2 million arguments each:
+ *     ** and pow() on floats (7.67 ** 3 == 451.217663, and x ** 0.5 is not always math.sqrt(x)), math.pow, exp,
+ *     exp2, log, log2 (minipy/arm-math.js) and log10 (minipy/fdlibm.js): always the same;
+ *     sin, cos, tan, asin, acos, atan, atan2 (minipy/trig.js) and expm1, log1p, the hyperbolic functions and their
+ *     inverses (fdlibm.js): the last digit differs for at most 1 argument in 400. trig.js always gives the double
+ *     nearest to the exact value, python3 only nearly always;
+ *     erf, erfc (fdlibm.js): the last digits differ for 1.3 % and 2.7 %;
+ *     cbrt (trig.js): the last digits differ for about half, because glibc 2.39's cbrt is inexact: python3 prints
+ *     math.cbrt(27.0) as 3.0000000000000004, minipy as 3.0.
+ *   gamma and lgamma are CPython's own code on top of these (minipy/crmath.js).
  *   Syntax errors: messages and locations follow CPython's tokenizer and PEG parser, including its invalid_* rules,
  *   PEG backtracking and the rule that a later tokenizer error replaces a parser error (a sweep of ~8,000 mutated
  *   programs matched python3 on 99.7%). Differences remain in rare cases that depend on the PEG memo cache, some
@@ -290,19 +293,17 @@ import { BUILTINS_ORDER } from './minipy/pydata.js';
 import { reduceAst } from './minipy/reduce.js';
 import { formatSyntaxError, errorLineText } from './minipy/synerr.js';
 import { importModule, hypotValues } from './minipy/modules.js';
-import * as LIBM from './minipy/libm.js';
-import { log10 as crLog10 } from './minipy/crmath.js';
+import * as LIBM from './minipy/crmath.js';
 
 export const KEYWORDS = KW.slice();
 /**
- * The float functions of Python's math module for JS numbers, with python3's exact results (minipy's ports of glibc
- * 2.39, the same code math.sin / math.cos / math.atan2 ... and ** use; JS Math differs in the last bit for some
- * arguments). For hosts that must compute what CPython would (turtle's Vec2D.rotate, heading(), distance()). Plain JS
+ * The float functions of Python's math module for JS numbers: the same code that math.sin / math.cos / math.atan2 ...
+ * and ** use in minipy, with the same results in every browser (JS Math differs in the last bit for some arguments). For hosts that must compute what CPython would (turtle's Vec2D.rotate, heading(), distance()). Plain JS
  * functions: no Python errors (NaN where math would raise ValueError).
  */
 export const pyMath = Object.freeze({
   sin: LIBM.sin, cos: LIBM.cos, tan: LIBM.tan, asin: LIBM.asin, acos: LIBM.acos, atan: LIBM.atan, atan2: LIBM.atan2,
-  exp: LIBM.exp, exp2: LIBM.exp2, expm1: LIBM.expm1, log: LIBM.log, log2: LIBM.log2, log10: crLog10, log1p: LIBM.log1p,
+  exp: LIBM.exp, exp2: LIBM.exp2, expm1: LIBM.expm1, log: LIBM.log, log2: LIBM.log2, log10: LIBM.log10, log1p: LIBM.log1p,
   pow: LIBM.pow, sqrt: Math.sqrt, hypot: (...xs) => hypotValues(xs.map(Number)),
   radians: (x) => x * (Math.PI / 180.0), degrees: (x) => x * (180.0 / Math.PI),
 });

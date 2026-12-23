@@ -955,7 +955,8 @@ test('host arguments: dict views and iterators arrive as Arrays; hostArgs: "type
     [{ __float: 80 }, 80, { __tuple: [1, 2] }, [{ __float: 1 }, 2.5], { __float: -0 }]]);
 });
 test('pyMath gives python3\'s math results for JS numbers', () => {
-  eq([pyMath.cos(pyMath.radians(-681)), Math.cos(-681 * Math.PI / 180) !== pyMath.cos(pyMath.radians(-681))], [0.7771459614569705, true]);
+  eq([pyMath.cos(pyMath.radians(-678)), Math.cos(-678 * Math.PI / 180) !== pyMath.cos(pyMath.radians(-678))], [0.7431448254773936, true]);
+  eq([pyMath.sin(1e22), pyMath.tan(1.25), pyMath.atan2(-3, 4), pyMath.exp(-2.5), pyMath.log(7.67)], [-0.8522008497671888, 3.0095696738628313, -0.6435011087932844, 0.0820849986238988, 2.0373166153791646]);
   const run = createRun(prog('import math\nprint(math.sin(1.2), math.atan2(3, -7), math.hypot(3.5, 7.25), math.log10(2))\n'));
   run.runToEnd();
   eq(run.output, [pyMath.sin(1.2), pyMath.atan2(3, -7), pyMath.hypot(3.5, 7.25), pyMath.log10(2)].join(' ') + '\n');

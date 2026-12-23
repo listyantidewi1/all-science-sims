@@ -10,8 +10,8 @@ import { button, select, slider, toggle } from '../../../lib/controls.js';
 import { createCanvas } from '../../../lib/canvas.js';
 import { labPanel } from '../../../lib/lab.js';
 import { getLocale } from '../../../i18n/index.js';
-// pyMath: minipy's exact ports of glibc's sin/cos/atan2 and CPython's math.hypot (turtle.py's Vec2D.rotate(),
-// heading() and distance() call them; JS Math.* differs from them in the last bit for ~6% of angles)
+// pyMath: minipy's sin/cos/atan2 and CPython's math.hypot (turtle.py's Vec2D.rotate(), heading() and distance() call
+// them; JS Math.* differs from python3's results in the last bit for ~6% of angles, minipy's for ~0.1%)
 import { compile, createRun, pyMath } from '../../../lib/minipy.js';
 import { codePanel, consolePanel } from '../../../lib/codepanel.js';
 
@@ -521,11 +521,12 @@ turtle.done()
 // TURTLE-CORE-START
 // A port of CPython 3.13's Lib/turtle.py (TNavigator, TPen, RawTurtle, TurtleScreen) as a minipy host module. The
 // geometry follows turtle.py operation by operation (Vec2D.rotate with math.radians/cos/sin, heading() with
-// round(math.degrees(atan2), 10) % 360, circle() as `steps` chords), so positions, headings and distances come out bit
-// for bit like python3. Instead of drawing on a Tk canvas, every call appends entries to a timeline (`tl`) and display
-// items (`items`) that the page animates. Needs exact sin/cos/atan2/hypot (minipy's pyMath) passed in `opt`.
-// The run must use hostArgs: 'typed', so the host sees int / float and list / tuple apart: an integral float arrives
-// as { __float: x } and a tuple as { __tuple: [...] } (plain Arrays are lists), as turtle.py's checks need.
+// round(math.degrees(atan2), 10) % 360, circle() as `steps` chords), so positions, headings and distances come out
+// like python3's (in rare cases with another last digit). Instead of drawing on a Tk canvas, every call appends
+// entries to a timeline (`tl`) and display items (`items`) that the page animates. Needs sin/cos/atan2/hypot
+// (minipy's pyMath) passed in `opt`. The run must use hostArgs: 'typed', so the host sees int / float and list /
+// tuple apart: an integral float arrives as { __float: x } and a tuple as { __tuple: [...] } (plain Arrays are
+// lists), as turtle.py's checks need.
 const TURTLE_COLOR_TABLE = 'alice_blue:f0f8ff,antique_white:faebd7,aqua:00ffff,aquamarine:7fffd4,azure:f0ffff,beige:f5f5dc,bisque:ffe4c4,black:000000,'
   + 'blanched_almond:ffebcd,blue:0000ff,blue_violet:8a2be2,brown:a52a2a,burlywood:deb887,cadet_blue:5f9ea0,chartreuse:7fff00,'
   + 'chocolate:d2691e,coral:ff7f50,cornflower_blue:6495ed,cornsilk:fff8dc,crimson:dc143c,cyan:00ffff,dark_blue:00008b,'

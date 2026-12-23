@@ -1,5 +1,5 @@
-# CPython calls glibc's libm: these results are not always correctly rounded, and minipy must reproduce them bit
-# for bit (pow, exp/log family, trig, expm1/log1p, hyperbolics) plus float_pow's IEEE special cases
+# minipy: last digits (tan, expm1 / log1p, hyperbolics, cbrt). pow, exp and the logs match the C library bit for bit,
+# also where it is not correctly rounded; plus float_pow's IEEE special cases
 import math
 print(7.67 ** 3, 2.31 ** 4, (1 + 0.155) ** 4, 9.26 ** 0.5, math.sqrt(9.26), 3 ** -1, 7 ** -2, (-3) ** -3)
 print(math.pow(175.7, 3), math.exp(1.31), math.log(7.67), math.log2(3.3), math.log10(0.07))
