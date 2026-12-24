@@ -1,13 +1,14 @@
 export default {
   id: 'food-web',
   subject: 'biology',
-  title: { en: 'Food Web Builder', id: 'Pembangun Jaring Makanan' },
+  title: { en: 'Food Web Builder', id: 'Jaring-Jaring Makanan' },
   description: {
-    en: 'A grassland ecosystem with sun, plants, herbivores, predators, and decomposers. Drag organisms around the canvas, click two of them to add a "X eats Y" arrow, and press "Remove species" to see the cascade effects ripple through the rest of the web. Trophic-level coloring makes the structure pop.',
-    id: 'Ekosistem padang rumput dengan matahari, tumbuhan, herbivora, pemangsa, dan pengurai. Geser organisme di kanvas, klik dua di antaranya untuk menambahkan panah "X memakan Y", dan tekan "Hilangkan spesies" untuk melihat efek kaskade beriak. Pewarnaan tingkat trofik membuat strukturnya menonjol.',
+    en: 'Who eats whom in a rice field? Draw the arrows between frogs, eagles, rice, decomposers, rats, snakes and grasshoppers. Follow the energy from the rice to the last eater. Then take one kind away, let ten years pass and see how the others change.',
+    id: 'Siapa memakan siapa di sawah? Gambarlah panah di antara katak, elang, padi, pengurai, tikus, ular, dan belalang. Ikuti energinya dari padi sampai pemakan terakhir. Lalu hilangkan satu jenis, lewatkan sepuluh tahun, dan lihat bagaimana yang lain berubah.',
   },
   details: () => import('./details.js'),
   topics: ['ecology'],
   grade: [4, 5, 6, 7, 8],
+  hasLab: true,
   load: () => import('./sim.js'),
 };

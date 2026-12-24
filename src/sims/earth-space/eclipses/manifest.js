@@ -3,11 +3,12 @@ export default {
   subject: 'earth-space',
   title: { en: 'Eclipse Geometry', id: 'Geometri Gerhana' },
   description: {
-    en: 'Drag the Moon to line it up with the Sun and Earth. Solar and lunar eclipses are just shadow geometry — see umbra and penumbra cones meet planet or moon.',
-    id: 'Seret Bulan agar segaris dengan Matahari dan Bumi. Gerhana matahari dan bulan hanyalah geometri bayangan — amati kerucut umbra dan penumbra mengenai planet atau bulan.',
+    en: 'Put the Moon in its place and see where its shadow falls. Three pictures belong together: the Sun, the Earth and the Moon from the side, the Earth from space, and what you see in the sky. Then look for the eclipses of a real year.',
+    id: 'Atur letak Bulan dan lihat ke mana bayangannya jatuh. Tiga gambar saling melengkapi: Matahari, Bumi, dan Bulan dari samping, Bumi dari luar angkasa, dan apa yang kamu lihat di langit. Lalu carilah gerhana dalam satu tahun sungguhan.',
   },
   details: () => import('./details.js'),
   topics: ['astronomy', 'shadows'],
   grade: [4, 5, 6, 7, 8],
+  hasLab: true,
   load: () => import('./sim.js'),
 };

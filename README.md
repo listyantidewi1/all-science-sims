@@ -111,7 +111,7 @@ Counts overlap because many sims span two levels. Primary sims use big controls,
 | Build an Electromagnet | Wind a coil around a core, connect a battery pack and flip the switch. |
 | Light the Bulb | One loop with batteries, a switch, bulbs, two meters and a gap: find out what conducts and what makes the light brighter. |
 | Light and Shadows | Move a lamp and a toy in a dark room and measure the shadow on the wall; try card, frosted and clear plastic. |
-| Sound is Vibration | Hit a drum, pluck a guitar string or tap a tuning fork and watch it wobble. |
+| Sound is Vibration | Pluck a guitar string or strike a drum, a tuning fork or a gong, follow the push through the air to the ear, and find out what makes a sound louder or higher. |
 | Magnets | Slide two bar magnets together, measure the force, and test which of sixteen things stick. |
 | Heat Transfer | Three ways heat moves. |
 | Speed, Distance and Time | Set the speed of a vehicle on a straight 200 m track, press Start and watch the stopwatch run while distance–time and speed–time graphs draw themselves. |
@@ -120,7 +120,7 @@ Counts overlap because many sims span two levels. Primary sims use big controls,
 | Wave Anatomy | A transverse wave on a rope and a longitudinal wave in a spring run side by side from the same source. |
 | The Bent Straw | Put a straw in a glass and pour in water. |
 | Moving Magnet, Flowing Current | Push a bar magnet through a coil of wire and watch a galvanometer needle kick one way as it enters and the other way as it leaves. |
-| Energy Chain | Energy never disappears, it just changes form. |
+| Energy Chain | Build a chain from parts such as the Sun, a plant, a child and a lamp, send 100 units of energy through it, and count what is still useful at the end. |
 | The Eye and Corrective Lenses | Look inside an eye as it tries to focus light from an object onto the retina. |
 | Push, Pull, Squash! | Press a can, a sponge, a tennis ball and clay, or pull a spring, and measure what stays changed; push a ball to start, turn and stop it. |
 | Which Spoon Gets Hot? | Three spoons stand in a cup of hot water: one metal, one wood, one plastic. |
@@ -211,11 +211,11 @@ Counts overlap because many sims span two levels. Primary sims use big controls,
 | Epidemic on a Network | Force-directed network with SIR spread along edges; compares structure to well-mixed SIR. |
 | Population Pyramid | 5-year age groups, male/female; demographic-transition presets (Niger, US, Japan). |
 | Cardiac Cycle | A schematic heart pumps in real time. |
-| Food Web Builder | A grassland ecosystem with sun, plants, herbivores, predators, and decomposers. |
+| Food Web Builder | Build the food web of a rice field, take one kind of animal away, and watch what happens to the others. |
 | Microscope Simulator | Real photographs through a virtual compound microscope: seven slides, four lenses, focus, light and a ruler. |
 | Meiosis | Step through meiosis I and II — the cell division that makes haploid gametes from a diploid parent. |
 | Antibiotic Resistance Evolution | Start with a population of bacteria. |
-| The Food Journey | Press Eat and follow one bite of food through the body: the mouth chews it, the food pipe pushes it down, the stomach churns it with acid, the small intestine takes the good parts into the blood, the large intestine takes back water, and the rest goes out. |
+| The Food Journey | Follow a bite from the mouth to the toilet, look inside each organ, and compare a usual, a quick and a slow body. |
 | How We Breathe | A bell-jar lung model with balloons for lungs and a rubber sheet for the diaphragm sits next to a real chest. |
 | Grow a Plant | A fair test with two beans: change only light, water or warmth and compare the plants from seed to pods. |
 | Life Cycles | Put the stages of a butterfly, a grasshopper, a frog, a chicken or a mung bean in order, and follow the days of each stage. |
@@ -243,12 +243,12 @@ Counts overlap because many sims span two levels. Primary sims use big controls,
 
 | Sim | What you do |
 |---|---|
-| Solar System Orrery | Watch the eight planets orbit at speeds proportional to real periods. |
+| Solar System Orrery | Time one lap of each planet, compare the sizes side by side, and fly through a picture in which sizes and distances are both true. |
 | Seasons & Axial Tilt | Move Earth around its orbit; read day length at any latitude on any date. |
 | Plate Tectonics | Pick convergent / divergent / transform; the cross-section animates with earthquakes. |
 | Moon Phases | Move the Moon round the Earth day by day and compare the Moon in the sky of Jakarta, London and Sydney. |
 | Greenhouse Effect | Tune CO₂ ppm; visible photons stream down, IR photons bounce off the GHG layer; surface temperature responds. |
-| Eclipse Geometry | Drag Moon and Earth to create solar or lunar eclipses; umbra and penumbra cones rendered live. |
+| Eclipse Geometry | Move the Moon above or below the line from the Sun to the Earth, see its shadow and the sky, and try the real new and full Moons of 2026 to 2031. |
 | Tides | Drag Moon (and Sun) around Earth; two tidal bulges form along the Moon-Earth line; spring vs neap tides labeled. |
 | Coriolis Effect | Throw a ball across a spinning disk; switch between rotating-frame view (curved path) and inertial view (straight line). |
 | Hertzsprung-Russell Diagram | Slide initial mass and life stage; star moves through main sequence → giant → white dwarf or supernova on the HR plot. |
@@ -396,11 +396,11 @@ Counts overlap because many sims span two levels. Primary sims use big controls,
 | Factors and Multiples | Pick two numbers and watch a long number strip light up: blue for the multiples of one, orange for the multiples of the other, and glowing green where they meet. |
 | Translate, Reflect, Rotate, Dilate | Drag the corners of a triangle or quadrilateral on a coordinate grid, then choose a transformation: slide it by (dx, dy), reflect it in the x-axis, y-axis or the line y = x, rotate it by 90°, 180° or 270° about the origin or a centre you pick, or enlarge it by a factor k. |
 | Angle Explorer | Drag the arm around and watch the protractor read the angle in degrees. |
-| Area and Perimeter | Drag the corners of a rectangle on a square grid and watch the unit squares get counted one by one. |
+| Area and Perimeter | Lay out a garden in metres or a mosaic in centimetres, count the squares inside, then walk along the edge. |
 | Picture Graphs and Bar Charts | Sort a crate of fruit, or ask your class, and watch tally marks, a picture graph with a key and a bar chart grow together. |
 | Circle Explorer | Change the radius with a slider and drag the point on the rim to open or close a central angle. |
 | Tell the Time | Turn the hands of a wall clock, read the time in digits and in words, and count how much time has passed. |
-| Fill the Box | Choose how long, how wide and how tall a glass box is, then watch little cubes fill it up one layer at a time. |
+| Fill the Box | Fill a glass box with wooden cubes row by row and layer by layer, and find all the boxes for the same number of cubes. |
 | Integers | Walk a little figure along a number line from −20 to 20. |
 | Equation Balance | An equation is a balanced scale: bags that each hide the same unknown number x sit on the pans with unit weights. |
 | Mean, Median, Mode | Build a data set on a dot plot by clicking, dragging and nudging dots, and watch the mean (shown as the balance point of a seesaw), median, mode and range update instantly. |

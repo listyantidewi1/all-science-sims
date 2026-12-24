@@ -62,7 +62,7 @@ export function mount(rootEl) {
     link('https://science.nasa.gov/svs/cgi-moon-kit/', "NASA's Scientific Visualization Studio, CGI Moon Kit"),
     T('; Earth by ', '; Bumi dari '),
     link('https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/', 'NASA Earth Observatory, Blue Marble'),
-    T(' (public domain, contrast changed).', ' (domain publik, kontras diubah).'),
+    T(' (free to use under NASA’s media guidelines; contrast changed).', ' (boleh dipakai sesuai pedoman media NASA; kontras diubah).'),
   );
   below.append(places, facts, note);
   main.appendChild(below);

@@ -3,10 +3,10 @@ export default {
   subject: 'physics',
   title: { en: 'Sound is Vibration', id: 'Bunyi adalah Getaran' },
   description: {
-    en: 'Hit a drum, pluck a guitar string or tap a tuning fork and watch it wobble. A hard hit makes a big wobble and a loud sound. A tight or short string wobbles faster and makes a high sound. Watch the wave and listen to the tone.',
-    id: 'Pukul drum, petik senar gitar, atau ketuk garpu tala dan lihat benda itu bergetar. Pukulan keras membuat getaran besar dan bunyi nyaring. Senar yang kencang atau pendek bergetar lebih cepat dan bunyinya tinggi. Lihat gelombangnya dan dengarkan nadanya.',
+    en: 'Pluck a guitar string, hit a drum, tap a tuning fork or strike a gong. See in slow motion how it shakes, what the air does and what arrives at the ear. What makes a sound louder, and what makes it higher? And what happens under a glass dome without air?',
+    id: 'Petik senar gitar, pukul drum, ketuk garpu tala, atau pukul gong. Lihat dalam gerak lambat bagaimana benda itu bergetar, apa yang terjadi pada udara, dan apa yang sampai ke telinga. Apa yang membuat bunyi lebih keras, dan apa yang membuatnya lebih tinggi? Lalu apa yang terjadi di bawah kubah kaca tanpa udara?',
   },
-  topics: ['sound', 'vibration', 'waves'],
+  topics: ['sound', 'vibration', 'loudness', 'pitch', 'waves'],
   grade: [3, 4, 5],
   hasLab: true,
   details: () => import('./details.js'),

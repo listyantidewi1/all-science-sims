@@ -45,7 +45,7 @@ export function mount(rootEl) {
     link('https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/', 'NASA Earth Observatory, Blue Marble'),
     T(' and ', ' dan '),
     link('https://science.nasa.gov/earth/earth-observatory/earth-at-night/maps/', 'Black Marble'),
-    T(' (public domain, colours made brighter).', ' (domain publik, warnanya dicerahkan).'),
+    T(' (free to use under NASA’s media guidelines; colours made brighter).', ' (boleh dipakai sesuai pedoman media NASA; warnanya dicerahkan).'),
   );
   below.append(facts, clocks, note); // the time comes before them, see the controls
   main.appendChild(below);

@@ -9,6 +9,29 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.27.0] — A third set of rebuilt primary sims
+
+### Changed
+
+Rebuilt in the same way as the sims of 1.25.0 and 1.26.0: pictures that look like the real things, a lab, a quiz that explains each answer, notes for the teacher, and all texts in English and Indonesian.
+
+- **Energy Chain**: students build a chain from parts such as the Sun, a plant, a child, a turbine and a lamp, send 100, 1,000 or 10,000 units through it, and record how many are useful at the end and how many spread out as heat.
+- **Sound is Vibration**: a guitar string, a drum, a tuning fork and a gong. Loudness and pitch have separate controls. Students follow the push through the air to the ear, count the waves on a screen, and pump the air out of a glass dome.
+- **Food Web Builder** (in Indonesian now "Jaring-Jaring Makanan"): the food web of a rice field. Students take one kind away, watch the others for up to 40 years, and see how little energy reaches the last eater.
+- **Solar System Orrery** (in Indonesian now "Model Tata Surya (Orrery)"): NASA pictures of the planets. Students time one lap of each planet, compare the sizes, and fly through a picture in which sizes and distances are both true.
+- **Eclipse Geometry**: the shadow on the Earth and what the sky looks like, both calculated from the real sizes and distances, with the real new and full Moons of 2026 to 2031.
+- **Area and Perimeter**: a school garden in metres or a mosaic in centimetres, with two challenges to collect shapes that have the same area or the same perimeter.
+- **The Food Journey**: a body with its organs in the right place. Students follow a bite, look inside each organ, and compare a usual, a quick and a slow body.
+- **Fill the Box**: wooden cubes in a glass box, seen from three sides, and a litre jug that shows that 1,000 cm³ is 1 litre.
+
+### Fixed
+
+- **Energy Chain** never showed that a part of the energy spreads out as heat at every step.
+- **Sound is Vibration**: a low drum and a low tuning fork were drawn with the same wave although their tones were very different.
+- **Food Web Builder**: dead remains no longer seem to feed the plants directly, because decomposers first turn them into nutrients.
+- **Eclipse Geometry**: the penumbra is drawn from real geometry, and the tilt of the Moon's path is shown, so students can see why there is not an eclipse every month.
+- The credits beside NASA's pictures in Day and Night and Moon Phases no longer say "public domain", because NASA does not call them that. They are used under NASA's media guidelines.
+
 ## [1.26.1] — Sims with saved measurements open again
 
 ### Fixed

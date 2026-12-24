@@ -1,10 +1,10 @@
 export default {
   id: 'solar-system',
   subject: 'earth-space',
-  title: { en: 'Solar System Orrery', id: 'Tata Surya Orrery' },
+  title: { en: 'Solar System Orrery', id: 'Model Tata Surya (Orrery)' },
   description: {
-    en: 'Watch the eight planets orbit the Sun at speeds proportional to their real orbital periods. Toggle orbits, adjust speed, and see how outer planets crawl while Mercury races.',
-    id: 'Amati delapan planet mengorbit Matahari dengan kecepatan sesuai periode orbit aslinya. Aktifkan jejak orbit, atur kecepatan, dan lihat planet-planet luar bergerak lambat sementara Merkurius berputar cepat.',
+    en: 'Look down on the Sun and its eight planets and time how long each one needs for one lap. Compare their sizes with Earths side by side. Then fly from planet to planet through a picture in which sizes and distances are both true.',
+    id: 'Lihat Matahari dan kedelapan planetnya dari atas, lalu ukur lama satu putaran setiap planet. Bandingkan ukurannya dengan Bumi yang dijajarkan. Setelah itu terbanglah dari planet ke planet dalam gambar yang ukuran dan jaraknya sama-sama sesuai skala.',
   },
   details: () => import('./details.js'),
   topics: ['astronomy', 'orbits'],

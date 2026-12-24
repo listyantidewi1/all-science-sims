@@ -283,10 +283,11 @@ and `paper.webp` are not photographs; they were computed for this project.
 | `spirogyra.webp`, `euglena.webp`, `amoeba.webp`, `pinnularia.webp`, `hydra.webp`, `rotifer.webp`, `keratella.webp` | "someplant", iNaturalist, observations [178227504](https://www.inaturalist.org/observations/178227504), [364765476](https://www.inaturalist.org/observations/364765476), [238126603](https://www.inaturalist.org/observations/238126603), [264052114](https://www.inaturalist.org/observations/264052114), [280260657](https://www.inaturalist.org/observations/280260657), [289130532](https://www.inaturalist.org/observations/289130532) and [349401742](https://www.inaturalist.org/observations/349401742) | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
 | `cheek.webp` | [Human epithelial cells stained with methylene blue dye](https://commons.wikimedia.org/wiki/File:Human_epithelial_cells_stained_with_methylene_blue_dye.jpg) by Daliasalloum, Wikimedia Commons; three cells were cut out of the background | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 
-## 10. NASA maps of the Earth and the Moon
+## 10. NASA pictures of the Earth, the Moon and the planets
 
 NASA images are generally not under copyright in the United States, and NASA asks to be named as the source
-([NASA media guidelines](https://www.nasa.gov/nasa-brand-center/images-and-media/)). NASA does not endorse this project.
+([NASA media guidelines](https://www.nasa.gov/nasa-brand-center/images-and-media/)). NASA does not call them public domain. It allows
+educational and factual use; commercial use must not suggest that NASA endorses a product. NASA does not endorse this project.
 
 | Files | Made from | Changes |
 | --- | --- | --- |
@@ -294,5 +295,16 @@ NASA images are generally not under copyright in the United States, and NASA ask
 | `day-and-night/night.webp` | [Black Marble 2016](https://science.nasa.gov/earth/earth-observatory/earth-at-night/maps/): NASA Earth Observatory | smaller |
 | `moon-phases/moon.webp`, the Moon in `moon-phases/above.webp` | [CGI Moon Kit](https://science.nasa.gov/svs/cgi-moon-kit/): NASA's Scientific Visualization Studio, Ernie Wright (USRA) and Noah Petro (NASA/GSFC), with data from the camera LROC of the Lunar Reconnaissance Orbiter (Arizona State University) | more contrast |
 | `moon-phases/relief.webp` | the height map of the same kit, with data from the instrument LOLA of the Lunar Reconnaissance Orbiter | slopes computed from the heights |
+| `eclipses/earth.webp` | [Blue Marble Next Generation](https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/): Reto Stöckli, NASA Earth Observatory (NASA Goddard Space Flight Center) | smaller |
+| `eclipses/moon.webp` | [CGI Moon Kit](https://science.nasa.gov/svs/cgi-moon-kit/): NASA's Scientific Visualization Studio, Ernie Wright (USRA) and Noah Petro (NASA/GSFC), with data of the Lunar Reconnaissance Orbiter | smaller |
+| `solar-system/planets.webp`, Mercury | [PIA15162](https://images.nasa.gov/details/PIA15162): NASA/Johns Hopkins University Applied Physics Laboratory/Carnegie Institution of Washington | cut out, smaller |
+| the same file, Venus | [PIA23791](https://images.nasa.gov/details/PIA23791): NASA/JPL-Caltech | right half, cut out, smaller, more contrast |
+| the same file, Earth | [DSCOVR EPIC, 18 April 2016](https://epic.gsfc.nasa.gov/?date=2016-04-18): NASA EPIC Team | cut out, smaller |
+| the same file, Mars | [PIA00407](https://images.nasa.gov/details/PIA00407): NASA/JPL/USGS | cut out, smaller |
+| the same file, Jupiter | [PIA02873](https://images.nasa.gov/details/PIA02873): NASA/JPL/University of Arizona | cut out, smaller |
+| the same file, Saturn | [PIA11141](https://images.nasa.gov/details/PIA11141): NASA/JPL/Space Science Institute | cut out, smaller |
+| the same file, Uranus | [PIA18182](https://images.nasa.gov/details/PIA18182): NASA/JPL-Caltech | cut out, smaller |
+| the same file, Neptune | [PIA01492](https://images.nasa.gov/details/PIA01492): NASA/JPL | cut out, smaller |
+| the same file, Pluto | [PIA19857](https://images.nasa.gov/details/PIA19857): NASA/Johns Hopkins University Applied Physics Laboratory/Southwest Research Institute | cut out, smaller |
 
 The other pictures in the sims (`.webp` files that are not listed in sections 9 and 10) were rendered for this project.

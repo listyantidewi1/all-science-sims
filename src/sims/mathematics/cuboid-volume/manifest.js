@@ -3,8 +3,8 @@ export default {
   subject: 'mathematics',
   title: { en: 'Fill the Box', id: 'Isi Kotak' },
   description: {
-    en: 'Choose how long, how wide and how tall a glass box is, then watch little cubes fill it up one layer at a time. Count the cubes in one layer, count the layers, and see how length × width × height tells you the volume. Switch to the front, top or side view to see the box flat, the way a builder draws it.',
-    id: 'Pilih panjang, lebar dan tinggi sebuah kotak kaca, lalu lihat kubus-kubus kecil mengisinya lapis demi lapis. Hitung kubus dalam satu lapisan, hitung banyak lapisannya, dan lihat bagaimana panjang × lebar × tinggi memberi tahu volumenya. Ganti ke tampilan depan, atas atau samping untuk melihat kotak secara datar, seperti gambar tukang bangunan.',
+    en: 'Choose the length, width and height of a glass box and fill it with wooden cubes, row by row and layer by layer. Look behind the cubes in front, see the box from every side, and compare it with a litre jug. Then take 24 cubes and find all the boxes that they fill.',
+    id: 'Pilih panjang, lebar, dan tinggi sebuah kotak kaca, lalu isi dengan kubus kayu, baris demi baris dan lapis demi lapis. Lihat kubus yang tersembunyi, amati kotak dari depan, dari samping, dan dari atas, dan bandingkan dengan gelas ukur satu liter. Lalu ambil 24 kubus dan temukan semua kotak yang terisi pas.',
   },
   topics: ['geometry', 'measurement', 'volume'],
   grade: [3, 4, 5, 6],
