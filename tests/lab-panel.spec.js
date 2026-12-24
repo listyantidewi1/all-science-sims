@@ -46,6 +46,20 @@ test('everything is kept after a reload; Clear data empties it and Undo brings i
   await expect(page.locator('.lab-answer--predict')).toHaveValue('It bends more.');
 });
 
+// The graph is drawn while the panel is still being built, so this failed when only one row was tried.
+test('a sim with saved rows and a graph opens again after a reload', async ({ page }) => {
+  const errors = trackErrors(page);
+  await start(page);
+  for (const part of [0.2, 0.5, 0.8]) { await setFirstSlider(page, part); await page.locator('.lab-record').click(); }
+  await expect(page.locator('.lab-graph__dot')).toHaveCount(3);
+  await start(page);
+  await expect(rows(page)).toHaveCount(3);
+  await expect(page.locator('.lab-graph__dot')).toHaveCount(3);
+  await page.locator('.lab-record').click();
+  await expect(rows(page)).toHaveCount(4);
+  expect(errors).toEqual([]);
+});
+
 test('prints the results, or an empty worksheet, and cleans up afterwards', async ({ page }) => {
   await page.addInitScript(() => { window.print = () => { window.printed = document.querySelector('.print-sheet')?.outerHTML; }; });
   await start(page);

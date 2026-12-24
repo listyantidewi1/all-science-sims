@@ -206,7 +206,10 @@ export function labPanel(opts) {
     }
     graph.append(plot(a), pickers);
   }
-  const plot = (a) => scatter(state.rows, columns.find((c) => c.key === a.x), columns.find((c) => c.key === a.y));
+  // A function, not a const: the first render() runs above this line, and with saved rows it already draws the graph.
+  function plot(a) {
+    return scatter(state.rows, columns.find((c) => c.key === a.x), columns.find((c) => c.key === a.y));
+  }
 
   // Screen readers hear it from here; the page shows it beside the second Record button.
   function say(text) {

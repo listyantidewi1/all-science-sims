@@ -9,6 +9,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.26.1] — Sims with saved measurements open again
+
+### Fixed
+
+- A sim whose lab draws a graph did not open again after a reload when two or more measurements were saved. The fault came with 1.24.0. The saved measurements were not lost; they are there again.
+- A new test saves several measurements, reloads the page and checks that the sim, its table and its graph are there.
+
 ## [1.26.0] — Eight more rebuilt primary sims
 
 ### Changed
