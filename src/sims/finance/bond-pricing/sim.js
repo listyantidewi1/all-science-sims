@@ -214,6 +214,7 @@ export function mount(rootEl) {
   });
   // Drag horizontally on the price-vs-yield chart to set the yield directly.
   const drag = dragHandle(cv.canvas, {
+    sideways: true,
     hitTest: (sx, sy) => inRect(priceChart, sx, sy) ? 'yield' : null,
     onDrag(_id, sx) {
       const yr = Math.max(0.001, Math.min(priceChart.yMax, ((sx - priceChart.x) / priceChart.w) * priceChart.yMax));

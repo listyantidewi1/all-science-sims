@@ -210,6 +210,7 @@ export function mount(rootEl) {
 
   // Drag the day marker on the chart (also keyboard-accessible through handles()).
   const drag = dragHandle(cv.canvas, {
+    sideways: true,
     hitTest(x, y) { return y >= chart.y - 20 && y <= chart.y + chart.h && Math.abs(x - X(state.day)) < 18 ? 'day' : (y >= chart.y && y <= chart.y + chart.h ? 'day' : null); },
     onStart(id, x) { setDay(dayAt(x)); },
     onDrag(id, x) { setDay(dayAt(x)); },

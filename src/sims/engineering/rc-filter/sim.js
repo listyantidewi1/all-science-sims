@@ -207,6 +207,7 @@ export function mount(rootEl) {
 
   let driveMarker = null; // screen position of the red drive-frequency dot, recorded by drawBode
   const drag = dragHandle(cv.canvas, {
+    sideways: true,
     hitTest(sx, sy) {
       if (!bodeChart) return null;
       const { x, y, w, h } = bodeChart;

@@ -74,18 +74,19 @@ export default {
             lit += `<ellipse cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" rx="${w.toFixed(2)}" ry="${rp}" fill="${fillc}"/>`;
           }
           phases += `<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="${rp}" fill="#1e293b" stroke="currentColor" stroke-width=".6"/>${lit}`;
-          const tx = cx + (R + 60) * Math.cos(a), ty = cy - (R + 60) * Math.sin(a);
-          phases += `<text x="${tx.toFixed(1)}" y="${(ty + 3).toFixed(1)}" text-anchor="middle" class="s">${names[k]}</text>`;
+          const tx = cx + (R + 64) * Math.cos(a), ty = cy - (R + 64) * Math.sin(a);
+          // the name of the full Moon starts beside its disc
+          phases += `<text x="${(k === 4 ? px + rp + 4 : tx).toFixed(1)}" y="${(ty + 5).toFixed(1)}" text-anchor="${k === 4 ? 'start' : 'middle'}">${names[k]}</text>`;
         }
         return `
-<svg viewBox="0 0 360 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${L('Moon phases from the positions of Sun, Earth and Moon', 'Fase Bulan dari posisi Matahari, Bumi, dan Bulan')}">
-  <style>text{font:10px system-ui,sans-serif;fill:currentColor}.s{font-size:8.5px;opacity:.9}</style>
+<svg viewBox="0 -36 374 312" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${L('Moon phases from the positions of Sun, Earth and Moon', 'Fase Bulan dari posisi Matahari, Bumi, dan Bulan')}">
+  <style>text{font:15px system-ui,sans-serif;fill:currentColor}</style>
   <defs><linearGradient id="sun" x1="0" x2="1"><stop offset="0" stop-color="#fbbf24" stop-opacity=".5"/><stop offset="1" stop-color="#fbbf24" stop-opacity="0"/></linearGradient></defs>
   <rect x="0" y="100" width="40" height="40" fill="url(#sun)"/>
-  <text x="2" y="96" class="s">${L('sunlight →', 'cahaya →')}</text>
+  <text x="2" y="92">${L('sunlight →', 'cahaya →')}</text>
   <circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="currentColor" stroke-width=".8" stroke-dasharray="3 3" opacity=".6"/>
   <circle cx="${cx}" cy="${cy}" r="13" fill="#1e293b"/><path d="M${cx} ${cy - 13} A13 13 0 0 0 ${cx} ${cy + 13} Z" fill="#60a5fa"/>
-  <text x="${cx}" y="${cy + 3}" text-anchor="middle" class="s" style="fill:#fff">${L('Earth', 'Bumi')}</text>
+  <text x="${cx}" y="${cy + 28}" text-anchor="middle">${L('Earth', 'Bumi')}</text>
   ${moons}
   ${phases}
   <path d="M${cx + 20} ${cy + 60} A64 64 0 0 1 ${cx + 62} ${cy + 20}" fill="none" stroke="#10b981" stroke-width="1.5"/>

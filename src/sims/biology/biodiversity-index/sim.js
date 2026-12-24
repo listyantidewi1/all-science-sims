@@ -36,7 +36,7 @@ export function mount(rootEl) {
   ctrlPanel.className = 'sim-controls';
   rootEl.appendChild(ctrlPanel);
   const cv = createCanvas(canvasWrap, { aspect: 16 / 9 });
-  cv.canvas.style.touchAction = 'none';
+  cv.canvas.style.touchAction = 'manipulation';
   cv.canvas.style.cursor = 'crosshair';
   const T = (en, id) => (getLocale() === 'id' ? id : en);
 
@@ -138,7 +138,7 @@ export function mount(rootEl) {
     const hit = cellAt(x, y);
     if (hit) { e.preventDefault(); toggleCell(hit.hab, hit.cell); }
   };
-  cv.canvas.addEventListener('pointerdown', onDown);
+  cv.canvas.addEventListener('click', onDown);
 
   // ---------- drawing ----------
   function mark(ctx, x, y, s, sp) {
@@ -289,5 +289,5 @@ export function mount(rootEl) {
   habs.forEach(build);
   const animator = loop((dt, t) => { now = t; draw(); });
   animator.start();
-  return () => { animator.stop(); cv.canvas.removeEventListener('pointerdown', onDown); cv.destroy(); };
+  return () => { animator.stop(); cv.canvas.removeEventListener('click', onDown); cv.destroy(); };
 }

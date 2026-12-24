@@ -289,6 +289,7 @@ export function mount(rootEl) {
 
   // Drag horizontally inside the chart to set the strain.
   const drag = dragHandle(cv.canvas, {
+    sideways: true,
     hitTest(sx, sy) {
       if (!chartRect) return null;
       const { x, y, w, h } = chartRect;

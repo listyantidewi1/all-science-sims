@@ -226,7 +226,7 @@ export function mount(rootEl) {
   // ---------- interaction ----------
   function cycleBond(k) { state.bonds[k] = (state.bonds[k] + 1) % 4; syncEditor(); }
   function cycleLP(i) { const max = state.mol.atoms[i] === 'H' ? 1 : 4; state.lp[i] = (state.lp[i] + 1) % (max + 1); syncEditor(); }
-  cv.canvas.style.touchAction = 'none';
+  cv.canvas.style.touchAction = 'manipulation';
   cv.canvas.style.cursor = 'pointer';
   const onDown = (e) => {
     const rect = cv.canvas.getBoundingClientRect();
@@ -238,7 +238,7 @@ export function mount(rootEl) {
       if (Math.hypot(x - mx, y - my) < r * 0.9) { cycleBond(k - 1); return; }
     }
   };
-  cv.canvas.addEventListener('pointerdown', onDown);
+  cv.canvas.addEventListener('click', onDown);
 
   // ---------- controls ----------
   const molSel = select({
@@ -318,5 +318,5 @@ export function mount(rootEl) {
   load(state.mol.id);
   const animator = loop((dt, t) => { state.now = t; draw(); });
   animator.start();
-  return () => { animator.stop(); cv.canvas.removeEventListener('pointerdown', onDown); cv.destroy(); };
+  return () => { animator.stop(); cv.canvas.removeEventListener('click', onDown); cv.destroy(); };
 }

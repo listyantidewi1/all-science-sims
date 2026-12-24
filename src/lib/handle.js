@@ -1,4 +1,16 @@
 /**
+ * scrollBeside — a finger that drags something in the picture moves it; a finger anywhere else on the picture scrolls the
+ * page. (A picture that fills the screen of a phone and never lets the page scroll is a trap.) `dragging()` says whether
+ * the finger holds something; it must already be true when `pointerdown` has been handled. dragHandle does this by itself.
+ */
+export function scrollBeside(canvas, dragging) {
+  canvas.style.touchAction = 'pan-y pinch-zoom';
+  const hold = (e) => { if (e.cancelable && dragging()) e.preventDefault(); };
+  canvas.addEventListener('touchmove', hold, { passive: false });
+  return () => canvas.removeEventListener('touchmove', hold);
+}
+
+/**
  * dragHandle — turn a canvas into a drag surface for one or more handles.
  *
  *   const drag = dragHandle(cv.canvas, {
@@ -14,6 +26,10 @@
  *     // handle in the same canvas CSS-pixel space hitTest uses.
  *     handles: () => [{ id: 'pointA', x, y, label: 'Point A' }],
  *     keyStep: 4,        // px per arrow press (Shift multiplies by 5)
+ *
+ *     // For a graph that can be dragged anywhere but only follows left and right:
+ *     // a finger that moves sideways drags, one that moves up or down scrolls.
+ *     sideways: true,
  *   });
  *   // ... later: drag.destroy();
  *
@@ -36,6 +52,7 @@ export function dragHandle(canvas, opts) {
     grabbingCursor = 'grabbing',
     handles = null,
     keyStep = 4,
+    sideways = false,
   } = opts;
 
   const baseCursor = canvas.style.cursor || cursor;
@@ -43,8 +60,7 @@ export function dragHandle(canvas, opts) {
   let finger = null; // the pointer that drags: a second finger, or the hand that holds the pen, must not take the handle over
   let kind = null;
 
-  // Without this, a touch drag scrolls the page instead of moving the handle.
-  canvas.style.touchAction = 'none';
+  const scroll = scrollBeside(canvas, () => active != null && !sideways);
 
   function localPos(e) {
     const r = canvas.getBoundingClientRect();
@@ -216,6 +232,7 @@ export function dragHandle(canvas, opts) {
       window.removeEventListener('pointerup', up);
       window.removeEventListener('pointercancel', up);
       canvas.removeEventListener('pointerleave', leave);
+      scroll();
       canvas.style.cursor = baseCursor;
       a11y?.destroy();
     },

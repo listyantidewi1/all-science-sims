@@ -1,4 +1,5 @@
 import { createCanvas, loop } from '../../../lib/canvas.js';
+import { scrollBeside } from '../../../lib/handle.js';
 import { slider, button, row } from '../../../lib/controls.js';
 
 export function mount(rootEl) {
@@ -143,7 +144,7 @@ export function mount(rootEl) {
     };
   }
   cv.canvas.style.cursor = 'grab';
-  cv.canvas.style.touchAction = 'none'; // let touch drags reach the canvas instead of scrolling
+  scrollBeside(cv.canvas, () => dragging >= 0); // a finger beside the handles scrolls the page
   cv.canvas.addEventListener('pointerdown', (e) => {
     const p = localPos(e);
     const idx = findBall(p.x, p.y);

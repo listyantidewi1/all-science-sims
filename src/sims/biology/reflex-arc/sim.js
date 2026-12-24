@@ -429,7 +429,7 @@ export function mount(rootEl) {
   }
 
   // Pointer: clicking anywhere on the canvas counts as a reaction when the light is green.
-  cv.canvas.style.touchAction = 'none';
+  cv.canvas.style.touchAction = 'manipulation';
   const onDown = () => { if (state.rt.phase === 'go' || state.rt.phase === 'waiting') react(); };
   cv.canvas.addEventListener('pointerdown', onDown);
 

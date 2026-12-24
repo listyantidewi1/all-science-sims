@@ -15,13 +15,13 @@ export default {
   },
   tryThis: {
     en: [
-      'Preset "all coal" — cheap and reliable, terrible CO₂.',
-      'Preset "all renewable" — zero CO₂ but reliability score collapses.',
+      'Preset "All coal": reliable, but the highest CO₂, and not cheap.',
+      'Preset "All renewable": very little CO₂, but the reliability score collapses.',
       'Try a Nordic-like 60% hydro + 30% nuclear mix — low CO₂, high reliability, moderate cost.',
     ],
     id: [
-      'Preset "semua batubara" — murah dan andal, CO₂ buruk.',
-      'Preset "semua terbarukan" — CO₂ nol tetapi skor keandalan runtuh.',
+      'Preset "All coal" (semua batubara): andal, tetapi CO₂ paling tinggi, dan tidak murah.',
+      'Preset "All renewable" (semua terbarukan): CO₂ sangat sedikit, tetapi skor keandalan runtuh.',
       'Coba bauran ala Nordik 60% hidro + 30% nuklir — CO₂ rendah, andal, biaya sedang.',
     ],
   },
@@ -67,7 +67,7 @@ export default {
   <text x="336" y="36" fill="#3b82f6">100</text>
   <text x="336" y="120" fill="#3b82f6">50</text>
   <text x="336" y="204" fill="#3b82f6">0</text>
-  <text x="300" y="18" fill="#3b82f6">${L('reliability %', 'keandalan %')}</text>
+  <text x="356" y="18" text-anchor="end" fill="#3b82f6">${L('reliability %', 'keandalan %')}</text>
   <line x1="50" y1="33" x2="330" y2="190" class="c" stroke="#ef4444"/>
   <polyline points="50,30 92,46 134,63 162,77 190,96 218,119 246,148 274,182 287,200 330,200" class="c" stroke="#3b82f6"/>
   <text x="200" y="78" fill="#ef4444">${L('CO₂ falls steadily', 'CO₂ turun teratur')}</text>

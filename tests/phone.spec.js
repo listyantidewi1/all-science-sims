@@ -54,6 +54,42 @@ test('handles lie under the finger, and a finger that lands just beside one stil
   await expect.poll(async () => { const to = await place(); return Math.hypot(to.x - from.x, to.y - from.y); }).toBeGreaterThan(8);
 });
 
+/** Swipes with a real finger, so that the browser itself decides whether the page scrolls. */
+async function finger(page) {
+  const phone = await page.context().newCDPSession(page);
+  const touch = (type, ...points) => phone.send('Input.dispatchTouchEvent', { type, touchPoints: points });
+  return async (x, y, dx, dy) => {
+    await touch('touchStart', { x, y });
+    for (let i = 1; i <= 8; i++) { await touch('touchMove', { x: x + (dx * i) / 8, y: y + (dy * i) / 8 }); await page.waitForTimeout(16); }
+    await touch('touchEnd');
+    await page.waitForTimeout(250);
+  };
+}
+const handlePlace = (page) => page.locator('.handle-a11y__btn').first().evaluate((b) => { const r = b.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2, scrolled: window.scrollY }; });
+
+test('a finger on a handle drags it, a finger beside it scrolls the page', async ({ page }) => {
+  await start(page, '/mathematics/circle-theorems/');
+  const swipe = await finger(page), from = await handlePlace(page);
+  await swipe(from.x, from.y, 30, -70);
+  const to = await handlePlace(page);
+  expect(to.scrolled).toBe(from.scrolled);
+  expect(Math.hypot(to.x - from.x, to.y - from.y)).toBeGreaterThan(8);
+  const box = await page.locator('.sim-stage canvas').first().boundingBox();
+  await swipe(box.x + 12, box.y + box.height - 12, 0, -120); // a corner without a handle
+  expect((await handlePlace(page)).scrolled).toBeGreaterThan(from.scrolled + 60);
+});
+
+test('on a graph that follows left and right, a finger that moves up scrolls the page', async ({ page }) => {
+  await start(page, '/chemistry/titration/');
+  const swipe = await finger(page), from = await handlePlace(page);
+  await swipe(from.x, from.y, 70, 3);
+  const to = await handlePlace(page);
+  expect(to.x - from.x).toBeGreaterThan(40);
+  expect(to.scrolled).toBe(from.scrolled);
+  await swipe(to.x, to.y, 2, -150);
+  expect((await handlePlace(page)).scrolled).toBeGreaterThan(from.scrolled + 60);
+});
+
 test('a phone held sideways, a tablet and an embed get the wide picture again', async ({ page }) => {
   await start(page, '/climate/solar-panel/');
   const canvas = page.locator('.sim-stage canvas').first();

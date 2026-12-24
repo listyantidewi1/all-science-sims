@@ -125,6 +125,7 @@ export function mount(rootEl) {
     return { x: sx, y: sy, label: [`f = ${f.toFixed(0)} Hz`, `mel = ${hzToMel(f).toFixed(1)}`] };
   });
   const drag = dragHandle(cv.canvas, {
+    sideways: true,
     hitTest: (sx, sy) => chart && sx >= chart.x && sx <= chart.x + chart.w && sy >= chart.y && sy <= chart.y + chart.h ? 'f' : null,
     onDrag(_id, sx) {
       const u = (sx - chart.x) / chart.w;

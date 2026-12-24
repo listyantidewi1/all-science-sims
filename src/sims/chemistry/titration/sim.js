@@ -338,6 +338,7 @@ export function mount(rootEl) {
     return { x: x2(v), y: y2(p), label: [`Vol = ${v.toFixed(1)} mL`, `pH = ${p.toFixed(2)}`] };
   });
   const drag = dragHandle(cv.canvas, {
+    sideways: true,
     hitTest(sx, sy) {
       if (!chartRect) return null;
       // Hit anywhere inside the chart rect counts as a scrub start.

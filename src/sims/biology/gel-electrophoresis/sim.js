@@ -217,7 +217,7 @@ export function mount(rootEl) {
   }
 
   // click on the gel to select the nearest band in that lane
-  cv.canvas.style.touchAction = 'none';
+  cv.canvas.style.touchAction = 'manipulation';
   const onDown = (e) => {
     if (!geo) return;
     const r = cv.canvas.getBoundingClientRect();
@@ -229,7 +229,7 @@ export function mount(rootEl) {
     for (const bp of fragments(lane)) { const d = distance(bp); const by = geo.wellY + d * geo.mmPx; const dist = Math.abs(by - py); if (dist < 14 && (!best || dist < best.dist)) best = { lane: lane.id, laneName: laneName(lane), bp, d, dist }; }
     gel.selected = best;
   };
-  cv.canvas.addEventListener('pointerdown', onDown);
+  cv.canvas.addEventListener('click', onDown);
 
   // ---------- controls ----------
   const cycS = slider({ label: 'PCR cycles', key: 'cycles', min: 0, max: 30, step: 1, value: pcr.target, onInput: (v) => { pcr.target = v; if (!pcr.running) pcr.cycle = v; } });
@@ -273,5 +273,5 @@ export function mount(rootEl) {
 
   const animator = loop((dt, t) => { now = t; step(dt); draw(); });
   animator.start();
-  return () => { animator.stop(); cv.canvas.removeEventListener('pointerdown', onDown); cv.destroy(); };
+  return () => { animator.stop(); cv.canvas.removeEventListener('click', onDown); cv.destroy(); };
 }

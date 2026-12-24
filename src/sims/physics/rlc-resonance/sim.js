@@ -255,6 +255,7 @@ export function mount(rootEl) {
   });
   // Drag along the response chart to set the drive frequency.
   const drag = dragHandle(cv.canvas, {
+    sideways: true,
     hitTest: (sx, sy) => inResp(sx, sy) ? 'freq' : null,
     onDrag(_id, sx) {
       params.freq = Math.round(Math.max(50, Math.min(50000, freqAt(sx))));

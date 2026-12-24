@@ -219,6 +219,7 @@ export function mount(rootEl) {
     };
   });
   const drag = dragHandle(cv.canvas, {
+    sideways: true,
     hitTest: (sx, sy) => chartHit(sx, sy),
     handles: () => {
       if (!charts.T || !charts.pH) return [];

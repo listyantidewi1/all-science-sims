@@ -225,7 +225,7 @@ export function mount(rootEl) {
   }
 
   // ---------- pointer ----------
-  cv.canvas.style.touchAction = 'none'; cv.canvas.style.cursor = 'pointer';
+  cv.canvas.style.touchAction = 'manipulation'; cv.canvas.style.cursor = 'pointer';
   const onDown = (e) => {
     const rect = cv.canvas.getBoundingClientRect();
     const x = (e.clientX - rect.left) * cv.width / rect.width, y = (e.clientY - rect.top) * cv.height / rect.height;
@@ -248,7 +248,7 @@ export function mount(rootEl) {
       }
     }
   };
-  cv.canvas.addEventListener('pointerdown', onDown);
+  cv.canvas.addEventListener('click', onDown);
 
   // ---------- controls ----------
   const nS = slider({ label: T('Chain length (C atoms)', 'Panjang rantai (atom C)'), key: 'n', min: 1, max: MAX_C, step: 1, value: state.n, onInput: (v) => setN(v) });
@@ -319,5 +319,5 @@ export function mount(rootEl) {
   rebuildEditor();
   const animator = loop((dt, t) => { state.now = t; draw(); });
   animator.start();
-  return () => { animator.stop(); cv.canvas.removeEventListener('pointerdown', onDown); cv.destroy(); };
+  return () => { animator.stop(); cv.canvas.removeEventListener('click', onDown); cv.destroy(); };
 }

@@ -171,6 +171,7 @@ export function mount(rootEl) {
 
   // Drag the ball horizontally to set T.
   const drag = dragHandle(cv.canvas, {
+    sideways: true,
     hitTest(sx, sy) {
       if (!chartRect) return null;
       // accept anywhere in chart band

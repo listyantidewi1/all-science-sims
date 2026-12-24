@@ -253,6 +253,7 @@ export function mount(rootEl) {
   });
   // Drag horizontally on the spectrum chart to set the working wavelength.
   const drag = dragHandle(cv.canvas, {
+    sideways: true,
     hitTest(sxh, syh) {
       if (!chartRect) return null;
       const { x, y, w, h } = chartRect;

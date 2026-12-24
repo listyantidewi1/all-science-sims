@@ -50,36 +50,34 @@ export default {
       svg: (lang) => {
         const L = (en, id) => (lang === 'id' ? id : en);
         return `
-<svg viewBox="0 0 360 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${L('Phase diagram of water', 'Diagram fasa air')}">
-  <style>text{font:11px system-ui,sans-serif;fill:currentColor}.ax{stroke:currentColor;stroke-width:1.2;fill:none}.c{fill:none;stroke:currentColor;stroke-width:2}.ttl{font-weight:bold}</style>
-  <path d="M50 205 Q100 190 130 150 L115 30 L50 30 Z" fill="#3b82f6" opacity=".13"/>
-  <path d="M130 150 L115 30 L260 30 L260 70 Q200 140 130 150 Z" fill="#10b981" opacity=".13"/>
-  <path d="M50 205 Q100 190 130 150 Q200 140 260 70 L340 70 L340 205 Z" fill="#f59e0b" opacity=".13"/>
-  <rect x="260" y="30" width="80" height="40" fill="#8b5cf6" opacity=".18"/>
-  <path d="M50 205 Q100 190 130 150" class="c"/>
-  <path d="M130 150 Q200 140 260 70" class="c"/>
-  <line x1="130" y1="150" x2="115" y2="30" class="c"/>
-  <line x1="260" y1="70" x2="260" y2="30" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3" opacity=".5"/>
-  <line x1="260" y1="70" x2="340" y2="70" stroke="currentColor" stroke-width="1" stroke-dasharray="3 3" opacity=".5"/>
-  <text x="72" y="100" fill="#3b82f6" class="ttl">${L('SOLID', 'PADAT')}</text>
-  <text x="160" y="80" fill="#10b981" class="ttl">${L('LIQUID', 'CAIR')}</text>
-  <text x="235" y="185" fill="#f59e0b" class="ttl">${L('GAS', 'GAS')}</text>
-  <text x="300" y="52" fill="#8b5cf6" text-anchor="middle">${L('supercritical', 'superkritis')}</text>
-  <circle cx="130" cy="150" r="4.5" fill="#ef4444"/>
-  <text x="136" y="166" fill="#ef4444">${L('triple point', 'titik tripel')}</text>
-  <text x="136" y="178" fill="#ef4444">0.01 °C, 0.006 atm</text>
-  <circle cx="260" cy="70" r="4.5" fill="#8b5cf6"/>
-  <text x="266" y="88" fill="#8b5cf6">${L('critical point', 'titik kritis')}</text>
-  <text x="266" y="100" fill="#8b5cf6">374 °C, 218 atm</text>
-  <line x1="60" y1="120" x2="330" y2="120" stroke="#ef4444" stroke-width="1.2" stroke-dasharray="5 3" marker-end="url(#ar)"/>
-  <text x="56" y="116" fill="#ef4444">1 atm</text>
-  <text x="104" y="134" fill="#ef4444">${L('melt 0 °C', 'leleh 0 °C')}</text>
-  <text x="194" y="116" fill="#ef4444">${L('boil 100 °C', 'didih 100 °C')}</text>
-  <text x="62" y="48" opacity=".75">${L('melting line leans left', 'garis leleh condong ke kiri')}</text>
-  <line x1="50" y1="20" x2="50" y2="205" class="ax"/>
-  <line x1="50" y1="205" x2="340" y2="205" class="ax"/>
-  <text x="18" y="112" transform="rotate(-90 18 112)" text-anchor="middle">${L('pressure (log)', 'tekanan (log)')}</text>
-  <text x="195" y="222" text-anchor="middle">${L('temperature', 'suhu')}</text>
+<svg viewBox="0 0 372 280" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${L('Phase diagram of water', 'Diagram fasa air')}">
+  <style>text{font:15px system-ui,sans-serif;fill:currentColor}.ax{stroke:currentColor;stroke-width:1.2;fill:none}.c{fill:none;stroke:currentColor;stroke-width:2.2}.ttl{font-weight:bold}</style>
+  <path d="M40 250 Q90 225 112 180 L94 10 L40 10 Z" fill="#3b82f6" opacity=".16"/>
+  <path d="M112 180 L94 10 L245 10 L245 70 Q195 165 112 180 Z" fill="#10b981" opacity=".16"/>
+  <path d="M40 250 Q90 225 112 180 Q195 165 245 70 L366 70 L366 250 Z" fill="#f59e0b" opacity=".16"/>
+  <rect x="245" y="10" width="121" height="60" fill="#8b5cf6" opacity=".2"/>
+  <path d="M40 250 Q90 225 112 180" class="c"/>
+  <path d="M112 180 Q195 165 245 70" class="c"/>
+  <line x1="112" y1="180" x2="94" y2="10" class="c"/>
+  <path d="M245 10 L245 70 L366 70" fill="none" stroke="currentColor" stroke-dasharray="3 3" opacity=".6"/>
+  <text x="68" y="80" text-anchor="middle" class="ttl">${L('SOLID', 'PADAT')}</text>
+  <text x="172" y="86" text-anchor="middle" class="ttl">${L('LIQUID', 'CAIR')}</text>
+  <text x="320" y="206" text-anchor="middle" class="ttl">GAS</text>
+  <text x="306" y="45" text-anchor="middle">${L('supercritical', 'superkritis')}</text>
+  <text x="104" y="30">${L('melting line', 'garis leleh')}</text><text x="106" y="48">${L('leans left', 'condong ke kiri')}</text>
+  <circle cx="112" cy="180" r="5.5" fill="#ef4444"/>
+  <text x="124" y="200">${L('triple point', 'titik tripel')}</text>
+  <text x="124" y="218">${L('0.01 °C, 0.006 atm', '0,01 °C, 0,006 atm')}</text>
+  <circle cx="245" cy="70" r="5.5" fill="#8b5cf6"/>
+  <text x="252" y="90">${L('critical point', 'titik kritis')}</text>
+  <text x="252" y="108">374 °C, 218 atm</text>
+  <line x1="46" y1="125" x2="354" y2="125" stroke="#ef4444" stroke-width="1.6" stroke-dasharray="5 3" marker-end="url(#ar)"/>
+  <text x="46" y="119">1 atm</text>
+  <text x="112" y="119">${L('melt 0 °C', 'leleh 0 °C')}</text>
+  <text x="214" y="144">${L('boil 100 °C', 'didih 100 °C')}</text>
+  <path d="M40 4 L40 250 L366 250" class="ax"/>
+  <text transform="translate(26 130) rotate(-90)" text-anchor="middle">${L('pressure (log)', 'tekanan (log)')}</text>
+  <text x="203" y="270" text-anchor="middle">${L('temperature', 'suhu')}</text>
   <defs><marker id="ar" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="context-stroke"/></marker></defs>
 </svg>`;
       },

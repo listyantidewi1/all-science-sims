@@ -1,4 +1,5 @@
 import { createCanvas, loop } from '../../../lib/canvas.js';
+import { scrollBeside } from '../../../lib/handle.js';
 import { slider, button, row, toggle } from '../../../lib/controls.js';
 
 const COLORS = ['#ef4444', '#3b82f6', '#10b981'];
@@ -73,7 +74,7 @@ export function mount(rootEl) {
   function s2wY(sy, H) { return ((H - 30 - sy) / (H - 60)) * 12; }
 
   cv.canvas.style.cursor = 'pointer';
-  cv.canvas.style.touchAction = 'none'; // let touch drags reach the canvas instead of scrolling
+  scrollBeside(cv.canvas, () => dragG >= 0); // a finger beside the handles scrolls the page
   cv.canvas.addEventListener('pointerdown', (e) => {
     const p = localPos(e);
     let best = -1, bestD = 30;

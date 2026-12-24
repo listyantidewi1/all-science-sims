@@ -415,6 +415,7 @@ export function mount(rootEl) {
   // ---- rotation drag ------------------------------------------------------
   let start = null;
   const drag = dragHandle(cv.canvas, {
+    sideways: true,
     hitTest(x, y) { const R = viewRect(); return state.view === '3d' && x >= R.x && x <= R.x + R.w && y >= R.y && y <= R.y + R.h ? 'rot' : null; },
     onStart(id, x, y) { start = { x, y, yaw: state.yaw, pitch: state.pitch }; },
     onDrag(id, x, y) {

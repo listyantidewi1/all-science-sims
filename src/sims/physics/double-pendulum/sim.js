@@ -1,4 +1,5 @@
 import { createCanvas, loop } from '../../../lib/canvas.js';
+import { scrollBeside } from '../../../lib/handle.js';
 import { slider, button, row, toggle } from '../../../lib/controls.js';
 
 // Equations of motion for a planar double pendulum.
@@ -146,7 +147,7 @@ export function mount(rootEl) {
     return { x: (e.clientX - rect.left) * cv.width / rect.width, y: (e.clientY - rect.top) * cv.height / rect.height };
   }
   cv.canvas.style.cursor = 'grab';
-  cv.canvas.style.touchAction = 'none'; // let touch drags reach the canvas instead of scrolling
+  scrollBeside(cv.canvas, () => dragging); // a finger beside the handles scrolls the page
   cv.canvas.addEventListener('pointerdown', (e) => {
     const p = localPos(e);
     const cx = cv.width / 2, cy = cv.height * 0.32;

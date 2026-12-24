@@ -173,6 +173,7 @@ export function mount(rootEl) {
   });
 
   const drag = dragHandle(cv.canvas, {
+    sideways: true,
     hitTest: (sx, sy) => chart && sx >= chart.x && sx <= chart.x + chart.w && sy >= chart.y && sy <= chart.y + chart.h ? 'co2' : null,
     handles: () => {
       if (!chart) return [];

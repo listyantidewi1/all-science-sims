@@ -14,15 +14,25 @@ const K_SHOOT = 5.5;     // deg per s per unit growth-rate difference
 const K_ROOT = 9;
 const DEG = Math.PI / 180;
 
+// Phone, upright: the lamp's path fills the width, the graph stands below the chamber, the sentences go under the picture.
+// The chamber can turn all the way round without touching the lamp.
+function upright(w) {
+  const R = Math.min(w, 430) / 2 - 34, half = R - 24; // half: from the middle of the chamber to its corner
+  return { cx: w / 2, cy: R + 40, R, bw: half / 0.766, bh: (half / 0.766) * 1.16, below: R + 40 + half + 8, chart: 150 };
+}
+const phoneHeight = (w) => { const u = upright(w); return u.below + 26 + u.chart + 34; };
+
 export function mount(rootEl) {
   const canvasWrap = document.createElement('div');
   rootEl.appendChild(canvasWrap);
   const ctrlPanel = document.createElement('div');
   ctrlPanel.className = 'sim-controls';
   rootEl.appendChild(ctrlPanel);
-  const cv = createCanvas(canvasWrap, { aspect: 16 / 9 });
+  // A phone on its side is low: there the picture gets the height of the screen.
+  const cv = createCanvas(canvasWrap, { aspect: (w) => (w < 600 ? w / phoneHeight(w) : Math.max(16 / 9, w / Math.max(290, window.innerHeight - 66))) });
   const T = (en, id) => (getLocale() === 'id' ? id : en);
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const num = (v) => { const t = v.toFixed(1).replace('-', '−'); return T(t, t.replace('.', ',')); }; // one decimal
 
   const params = { light: 90, lightOn: true, tip: 'intact', rot: 0, speed: 1, run: true };
   const S = { phi: 0, psi: 0, Ls: 0.28, Lr: 0.18, t: 0, trial: null, bend60: null, root60: null, fL: 0.5, fR: 0.5, rL: 0.5, rR: 0.5, gL: 0, gR: 0, grL: 0, grR: 0 };
@@ -67,8 +77,11 @@ export function mount(rootEl) {
   // ---------- geometry ----------
   function scene() {
     const W = cv.width, H = cv.height;
-    return { cx: W * 0.33, cy: H * 0.5, bw: W * 0.3, bh: H * 0.62, R: H * 0.46 };
+    if (W < 600) return upright(W);
+    if (!roomy()) { const half = (H - 60) / 2, R = half + 24; return { cx: R + 34, cy: R + 32, R, bw: half / 0.766, bh: (half / 0.766) * 1.16 }; }
+    return { cx: W * 0.33, cy: H * 0.5, bw: W * 0.265, bh: H * 0.555, R: H * 0.46 }; // a turned chamber stays above the numbers
   }
+  const roomy = () => cv.width >= 760 && cv.height >= 400; // room for the graph with its sentences beside the chamber
   function lampPos() {
     const s = scene();
     return { x: s.cx + s.R * Math.sin(params.light * DEG), y: s.cy - s.R * Math.cos(params.light * DEG) };
@@ -116,13 +129,13 @@ export function mount(rootEl) {
   }
 
   function drawScene(ctx) {
-    const W = cv.width, H = cv.height, s = scene();
-    const fs = Math.max(10, W * 0.014);
+    const W = cv.width, H = cv.height, s = scene(), big = roomy();
+    const fs = big ? Math.max(10, W * 0.014) : 11.5, lampR0 = big ? Math.max(10, W * 0.016) : 11;
     // lamp and rays (absolute frame)
     const lp = lampPos();
     const tipX = s.cx, tipY = s.cy - s.bh * 0.1;
     if (params.lightOn) {
-      const g = ctx.createRadialGradient(lp.x, lp.y, 4, lp.x, lp.y, s.R * 1.3);
+      const g = ctx.createRadialGradient(lp.x, lp.y, 4, lp.x, lp.y, s.R * (big ? 1.3 : 0.85));
       g.addColorStop(0, 'rgba(250,204,21,0.28)'); g.addColorStop(1, 'rgba(250,204,21,0)');
       ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
       ctx.strokeStyle = 'rgba(250,204,21,0.5)'; ctx.lineWidth = 1.5;
@@ -144,7 +157,7 @@ export function mount(rootEl) {
     ctx.translate(0, soilY);
     organPts(S.Ls * s.bh, -Math.PI / 2, S.phi, N, shootPts);
     organPts(S.Lr * s.bh, Math.PI / 2, S.psi, N, rootPts);
-    const w = Math.max(5, s.bw * 0.045);
+    const w = Math.max(5, s.bw * (big ? 0.045 : 0.06));
     drawOrgan(ctx, rootPts, w * 0.7, '#e7d3b1', S.rL, S.rR, 0.9, 0.35);
     // root hairs
     ctx.strokeStyle = 'rgba(231,211,177,0.6)'; ctx.lineWidth = 1;
@@ -172,33 +185,41 @@ export function mount(rootEl) {
     ctx.restore();
     // lamp
     ctx.fillStyle = params.lightOn ? '#facc15' : '#475569'; ctx.strokeStyle = '#fef08a'; ctx.lineWidth = 2;
-    ctx.beginPath(); ctx.arc(lp.x, lp.y, Math.max(10, W * 0.016), 0, Math.PI * 2); ctx.fill(); if (params.lightOn) ctx.stroke();
+    ctx.beginPath(); ctx.arc(lp.x, lp.y, lampR0, 0, Math.PI * 2); ctx.fill(); if (params.lightOn) ctx.stroke();
     ctx.fillStyle = '#e2e8f0'; ctx.font = `${Math.round(fs * 0.9)}px system-ui, sans-serif`; ctx.textAlign = 'center';
-    ctx.fillText(`${T('lamp', 'lampu')} ${params.light}°`, lp.x, lp.y - Math.max(10, W * 0.016) - 4);
+    const lampY = lp.y - lampR0 - 4, lampName = `${T('lamp', 'lampu')} ${String(params.light).replace('-', '−')}°`;
+    if (lampY > fs) ctx.fillText(lampName, lp.x, lampY); else { ctx.textAlign = 'left'; ctx.fillText(lampName, lp.x + lampR0 + 6, lp.y + fs * 0.35); } // no room above it
     // lamp track
     ctx.strokeStyle = 'rgba(148,163,184,0.25)'; ctx.setLineDash([3, 5]); ctx.lineWidth = 1;
     ctx.beginPath(); ctx.arc(s.cx, s.cy, s.R, -Math.PI, 0); ctx.stroke(); ctx.setLineDash([]);
     // gravity arrow
-    const gx = W * 0.04, gy = H * 0.12;
-    ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(gx, gy); ctx.lineTo(gx, gy + H * 0.1); ctx.lineTo(gx - 5, gy + H * 0.1 - 7); ctx.moveTo(gx, gy + H * 0.1); ctx.lineTo(gx + 5, gy + H * 0.1 - 7); ctx.stroke();
+    const gx = big ? W * 0.04 : 16, gy = big ? H * 0.12 : 12, gl = big ? H * 0.1 : 34;
+    ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(gx, gy); ctx.lineTo(gx, gy + gl); ctx.lineTo(gx - 5, gy + gl - 7); ctx.moveTo(gx, gy + gl); ctx.lineTo(gx + 5, gy + gl - 7); ctx.stroke();
     ctx.fillStyle = '#94a3b8'; ctx.textAlign = 'left'; ctx.font = `${Math.round(fs)}px system-ui, sans-serif`;
-    ctx.fillText('g', gx + 8, gy + H * 0.06);
+    ctx.fillText('g', gx + 8, gy + gl * 0.6);
+    if (!big) {
+      ctx.font = '11px system-ui, sans-serif'; ctx.textAlign = 'right';
+      ctx.fillText(T('drag the lamp', 'geser lampu'), W < 600 ? W - 10 : s.cx + s.R + 26, 20);
+      ctx.textAlign = 'left';
+      return;
+    }
     // readouts under the scene
     ctx.font = `${Math.round(fs)}px system-ui, sans-serif`;
     const lines = [
-      [`${T('shoot bend', 'bengkok batang')} φ = ${S.phi.toFixed(1)}°   ${T('root bend', 'bengkok akar')} ψ = ${S.psi.toFixed(1)}°`, '#e2e8f0'],
+      [`${T('shoot bend', 'bengkok batang')} φ = ${num(S.phi)}°   ${T('root bend', 'bengkok akar')} ψ = ${num(S.psi)}°`, '#e2e8f0'],
       [`${T('shoot auxin left/right', 'auksin batang kiri/kanan')}: ${(S.fL * 100).toFixed(0)} % / ${(S.fR * 100).toFixed(0)} %   (${(2 * S.fL * 10 ** (params.tip === 'removed' ? -9.5 : SHOOT_BASE)).toExponential(1)} / ${(2 * S.fR * 10 ** (params.tip === 'removed' ? -9.5 : SHOOT_BASE)).toExponential(1)} mol/L)`, '#ec4899'],
       [`${T('root auxin left/right', 'auksin akar kiri/kanan')}: ${(S.rL * 100).toFixed(0)} % / ${(S.rR * 100).toFixed(0)} %`, '#f9a8d4'],
-      [`t = ${S.t.toFixed(0)} s (1 s ≈ 10 min)   ${S.trial != null ? `${T('trial', 'percobaan')}: ${S.trial.toFixed(0)}/60 s` : S.bend60 != null ? `${T('bend after 60 s', 'bengkok setelah 60 s')} = ${S.bend60.toFixed(1)}°` : T('press "Start 60 s trial"', 'tekan "Start 60 s trial"')}`, '#94a3b8'],
+      [`t = ${S.t.toFixed(0)} s (1 s ≈ 10 min)   ${S.trial != null ? `${T('trial', 'percobaan')}: ${S.trial.toFixed(0)}/60 s` : S.bend60 != null ? `${T('bend after 60 s', 'bengkok setelah 60 s')} = ${num(S.bend60)}°` : T('press "Start 60 s trial"', 'tekan "Start 60 s trial"')}`, '#94a3b8'],
     ];
-    let y = H * 0.86;
-    for (const [txt, c] of lines) { ctx.fillStyle = c; ctx.fillText(txt, 8, y); y += fs * 1.3; }
+    let y = H * 0.885;
+    for (const [txt, c] of lines) { ctx.fillStyle = c; ctx.fillText(txt, 8, y); y += fs * 1.2; }
   }
 
   function drawChart(ctx) {
     const W = cv.width, H = cv.height;
-    const x0 = W * 0.69, w = W * 0.29, y0 = H * 0.1, h = H * 0.5;
-    const fs = Math.max(9, W * 0.012);
+    const big = roomy(), s = scene(), side = s.cx + s.R + 68;
+    const [x0, w, y0, h] = big ? [W * 0.69, W * 0.29, H * 0.1, H * 0.5] : W < 600 ? [30, W - 48, s.below + 26, s.chart] : [side, W - side - 18, 28, H - 62];
+    const fs = big ? Math.max(10, W * 0.012) : 10.5;
     const X = (lx) => x0 + ((lx + 12) / 9) * w;
     const Y = (g) => y0 + h - ((g + 0.35) / 1.4) * h;
     ctx.fillStyle = 'rgba(148,163,184,0.06)'; ctx.fillRect(x0, y0, w, h);
@@ -210,7 +231,7 @@ export function mount(rootEl) {
     ctx.save(); ctx.translate(x0 - fs * 0.6, y0 + h / 2); ctx.rotate(-Math.PI / 2); ctx.fillText(T('growth rate', 'laju tumbuh'), 0, 0); ctx.restore();
     ctx.textAlign = 'left';
     ctx.fillStyle = '#e2e8f0'; ctx.font = `bold ${Math.round(fs * 1.1)}px system-ui, sans-serif`;
-    ctx.fillText(T('Growth rate vs auxin', 'Laju tumbuh vs auksin'), x0, y0 - fs * 0.6);
+    ctx.fillText(T('Growth rate vs auxin', 'Laju tumbuh vs auksin'), x0, y0 - fs * (big ? 0.6 : 0.8));
     const plot = (fn, color) => {
       ctx.strokeStyle = color; ctx.lineWidth = 2; ctx.beginPath();
       for (let i = 0; i <= 90; i++) { const lx = -12 + i * 0.1; const px = X(lx), py = Y(fn(lx)); if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py); }
@@ -218,21 +239,24 @@ export function mount(rootEl) {
     };
     plot(gRoot, '#e7d3b1'); plot(gShoot, '#22c55e');
     ctx.font = `${Math.round(fs)}px system-ui, sans-serif`;
-    ctx.fillStyle = '#22c55e'; ctx.fillText(T('shoot', 'batang'), X(-5.2), Y(1) - 4);
-    ctx.fillStyle = '#e7d3b1'; ctx.fillText(T('root', 'akar'), X(-11.6), Y(0.8) - 4);
-    ctx.fillStyle = '#e7d3b1'; ctx.fillText(T('inhibition', 'penghambatan'), X(-7.6), Y(-0.3) + fs);
+    ctx.fillStyle = '#22c55e'; ctx.fillText(T('shoot', 'batang'), X(-4.4), Y(1) - 4);
+    ctx.fillStyle = '#e7d3b1'; ctx.fillText(T('root', 'akar'), X(-11.8), Y(0.8) - 4);
+    ctx.fillStyle = '#e7d3b1'; ctx.fillText(T('inhibition', 'penghambatan'), X(-6.2), Y(-0.3) - 6);
     // markers: L/R sides
     const sc = params.tip === 'removed' ? -9.5 : SHOOT_BASE;
     const marks = [
       [sc + Math.log10(2 * S.fL), S.gL, '#22c55e', 'L'], [sc + Math.log10(2 * S.fR), S.gR, '#22c55e', 'R'],
       [ROOT_BASE + Math.log10(2 * S.rL), S.grL, '#e7d3b1', 'L'], [ROOT_BASE + Math.log10(2 * S.rR), S.grR, '#e7d3b1', 'R'],
     ];
-    for (const [lx, g, c, tag] of marks) {
+    // a dot at the exact place; the letter stands beside it, on the side away from the other one
+    for (let i = 0; i < 4; i++) {
+      const [lx, g, c, tag] = marks[i], other = marks[i ^ 1], left = lx < other[0] || (lx === other[0] && tag === 'L');
       const px = X(clamp(lx, -12, -3)), py = Y(g);
-      ctx.fillStyle = c; ctx.beginPath(); ctx.arc(px, py, 5, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = '#0b1220'; ctx.font = `bold ${Math.round(fs * 0.8)}px system-ui, sans-serif`; ctx.textAlign = 'center';
-      ctx.fillText(tag, px, py + 3);
+      ctx.fillStyle = c; ctx.strokeStyle = '#0b1220'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(px, py, 4.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.font = `bold ${Math.round(fs)}px system-ui, sans-serif`; ctx.textAlign = 'center'; ctx.lineWidth = 3;
+      ctx.strokeText(tag, px + (left ? -9 : 9), py - 5); ctx.fillText(tag, px + (left ? -9 : 9), py - 5);
     }
+    if (!big) { ctx.textAlign = 'left'; return; }
     ctx.textAlign = 'left'; ctx.font = `${Math.round(fs)}px system-ui, sans-serif`;
     ctx.fillStyle = '#94a3b8';
     const ly = y0 + h + fs * 3.9;
@@ -243,10 +267,36 @@ export function mount(rootEl) {
     ctx.fillStyle = '#ec4899';
     ctx.fillText(T('magenta on the seedling = auxin (IAA) level', 'magenta pada kecambah = kadar auksin (IAA)'), x0, ly + fs * 3.7);
     ctx.fillStyle = '#94a3b8';
-    const mode = params.tip === 'removed' ? T('tip removed: no auxin source → no bending', 'ujung dibuang: tanpa sumber auksin → tidak membengkok')
-      : params.tip === 'covered' ? T('tip covered: light not sensed, gravity acts', 'ujung ditutup: cahaya tak dirasakan, gravitasi bekerja')
-        : T('tip intact: phototropism + gravitropism', 'ujung utuh: fototropisme + gravitropisme');
-    ctx.fillText(mode, x0, ly + fs * 5.0);
+    modeWords().forEach((t, k) => ctx.fillText(t, x0, ly + fs * (5.0 + 1.2 * k)));
+  }
+
+  const modeWords = () => (params.tip === 'removed' ? T(['tip removed: no auxin source,', 'so no bending'], ['ujung dibuang: tanpa sumber auksin,', 'jadi tidak membengkok'])
+    : params.tip === 'covered' ? T(['tip covered: light is not sensed,', 'only gravity acts'], ['ujung ditutup: cahaya tak dirasakan,', 'hanya gravitasi bekerja'])
+      : T(['tip intact: phototropism', 'and gravitropism'], ['ujung utuh: fototropisme', 'dan gravitropisme']));
+  /** On a phone everything that is written stands under the picture. */
+  function drawReadout(ctx) {
+    const H = cv.height, cut = params.tip === 'removed', conc = (f) => 2 * f * 10 ** (cut ? -9.5 : SHOOT_BASE);
+    const power = (v) => { const [m, e] = v.toExponential(1).split('e'); return `${T(m, m.replace('.', ','))}×10${[...e].map((k) => ({ '-': '⁻', '+': '' })[k] ?? '⁰¹²³⁴⁵⁶⁷⁸⁹'[k]).join('')}`; };
+    const box = (left, lines) => {
+      cv.readout(left, H + 20, 500, 200);
+      ctx.textAlign = 'left';
+      lines.forEach(([text, color, bold], i) => { ctx.fillStyle = color; ctx.font = `${bold ? 'bold ' : ''}12px system-ui, sans-serif`; ctx.fillText(text, left + 4, H + 40 + i * 20); });
+    };
+    box(0, [
+      [`${T('shoot bend', 'bengkok batang')} φ = ${num(S.phi)}°`, '#4ade80', true],
+      [`${T('root bend', 'bengkok akar')} ψ = ${num(S.psi)}°`, '#e7d3b1', true],
+      [`${T('shoot auxin, left / right:', 'auksin batang, kiri / kanan:')} ${(S.fL * 100).toFixed(0)} / ${(S.fR * 100).toFixed(0)} %`, '#ec4899'],
+      [`   ${power(conc(S.fL))} / ${power(conc(S.fR))} mol/L`, '#ec4899'],
+      [`${T('root auxin, left / right:', 'auksin akar, kiri / kanan:')} ${(S.rL * 100).toFixed(0)} / ${(S.rR * 100).toFixed(0)} %`, '#f9a8d4'],
+      [`t = ${S.t.toFixed(0)} s (1 s ≈ 10 ${T('min', 'menit')})`, '#94a3b8'],
+      [S.trial != null ? `${T('trial', 'percobaan')}: ${S.trial.toFixed(0)}/60 s` : S.bend60 != null ? `${T('bend after 60 s', 'bengkok setelah 60 s')} = ${num(S.bend60)}°` : T('press "Start 60 s trial"', 'tekan "Start 60 s trial"'), '#e2e8f0', true],
+    ]);
+    box(600, [
+      ...modeWords().map((t) => [t, '#e2e8f0']),
+      [T('magenta on the seedling = auxin (IAA)', 'magenta pada kecambah = auksin (IAA)'), '#ec4899'],
+      ...T(['L, R in the graph: auxin on the left', 'and right side of each organ. The side', 'that grows faster becomes the outside', 'of the bend.'],
+        ['L, R di grafik: auksin di sisi kiri (L)', 'dan kanan (R) tiap organ. Sisi yang', 'tumbuh lebih cepat menjadi sisi luar', 'lengkungan.']).map((t) => [t, '#94a3b8']),
+    ]);
   }
 
   function draw() {
@@ -255,10 +305,11 @@ export function mount(rootEl) {
     ctx.fillStyle = '#0b1220'; ctx.fillRect(0, 0, W, H);
     drawScene(ctx);
     drawChart(ctx);
+    if (roomy()) cv.readout(); else drawReadout(ctx);
   }
 
   // ---------- lamp dragging (pointer + keyboard) ----------
-  const lampR = () => Math.max(14, cv.width * 0.022);
+  const lampR = () => (roomy() ? Math.max(14, cv.width * 0.022) : 22);
   const drag = dragHandle(cv.canvas, {
     hitTest(x, y) { const lp = lampPos(); return Math.hypot(x - lp.x, y - lp.y) < lampR() ? 'lamp' : null; },
     onDrag(id, x, y) {
@@ -267,7 +318,7 @@ export function mount(rootEl) {
       params.light = Math.round(clamp(ang, -90, 90));
       lightS.value = params.light;
     },
-    handles: () => { const lp = lampPos(); return [{ id: 'lamp', x: lp.x, y: lp.y, label: `Lamp, light angle ${params.light}° (drag or use arrow keys)` }]; },
+    handles: () => { const lp = lampPos(); return [{ id: 'lamp', x: lp.x, y: lp.y, label: T(`Lamp, light angle ${params.light}° (drag or use arrow keys)`, `Lampu, sudut cahaya ${params.light}° (geser atau pakai tombol panah)`) }]; },
     cursor: 'default', hoverCursor: 'grab', keyStep: 6,
   });
 

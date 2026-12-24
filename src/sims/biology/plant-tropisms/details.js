@@ -44,14 +44,14 @@ export default {
     },
     figure: {
       caption: {
-        en: 'Left: unilateral light moves auxin (magenta) to the shaded side of the shoot tip; that side elongates more and the shoot bends towards the lamp. Centre: a seedling laid on its side; auxin collects on the lower side of both organs, so the shoot (stimulated) bends up and the root (inhibited) bends down. Right: growth rate against log auxin concentration; shoots peak near 10⁻⁶–10⁻⁵ mol/L, roots near 10⁻¹⁰ and are inhibited above 10⁻⁹.',
-        id: 'Kiri: cahaya satu sisi memindahkan auksin (magenta) ke sisi teduh ujung batang; sisi itu memanjang lebih banyak dan batang membengkok menuju lampu. Tengah: kecambah yang direbahkan; auksin terkumpul di sisi bawah kedua organ, sehingga batang (dirangsang) membengkok ke atas dan akar (dihambat) membengkok ke bawah. Kanan: laju tumbuh terhadap log konsentrasi auksin; batang puncak dekat 10⁻⁶–10⁻⁵ mol/L, akar dekat 10⁻¹⁰ dan terhambat di atas 10⁻⁹.',
+        en: 'Top left: unilateral light moves auxin (magenta) to the shaded side of the shoot tip; that side elongates more and the shoot bends towards the lamp. Top right: a seedling laid on its side; auxin collects on the lower side of both organs, so the shoot (stimulated) bends up and the root (inhibited) bends down. Below: growth rate against log auxin concentration; shoots peak near 10⁻⁶–10⁻⁵ mol/L, roots near 10⁻¹⁰ and are inhibited above 10⁻⁹.',
+        id: 'Kiri atas: cahaya satu sisi memindahkan auksin (magenta) ke sisi teduh ujung batang; sisi itu memanjang lebih banyak dan batang membengkok menuju lampu. Kanan atas: kecambah yang direbahkan; auksin terkumpul di sisi bawah kedua organ, sehingga batang (dirangsang) membengkok ke atas dan akar (dihambat) membengkok ke bawah. Bawah: laju tumbuh terhadap log konsentrasi auksin; batang puncak dekat 10⁻⁶–10⁻⁵ mol/L, akar dekat 10⁻¹⁰ dan terhambat di atas 10⁻⁹.',
       },
       svg: (lang) => {
         const L = (en, id) => (lang === 'id' ? id : en);
-        // dose-response curves, x: log10 M from -12 to -3 mapped to 220..350, y: growth -0.3..1 mapped to 190..70
-        const X = (lx) => 220 + ((lx + 12) / 9) * 130;
-        const Y = (g) => 190 - ((g + 0.3) / 1.3) * 120;
+        // dose-response curves, x: log10 M from -12 to -3 mapped to 50..390, y: growth -0.3..1 mapped to 470..320
+        const X = (lx) => 50 + ((lx + 12) / 9) * 340;
+        const Y = (g) => 470 - ((g + 0.3) / 1.3) * 150;
         const gs = (x) => Math.exp(-((x + 5.5) ** 2) / (2 * 1.6 * 1.6)) - 0.3 / (1 + Math.exp(-2 * (x + 3.5)));
         const gr = (x) => { const rise = 1 / (1 + Math.exp(-1.5 * (x + 11.5))); const inh = 1 - 1 / (1 + Math.exp(-2.5 * (x + 9.3))); return rise * inh - 0.3 / (1 + Math.exp(-2 * (x + 8))); };
         let ps = '', prr = '';
@@ -60,40 +60,38 @@ export default {
           prr += `${prr ? 'L' : 'M'}${X(x).toFixed(1)} ${Y(gr(x)).toFixed(1)} `;
         }
         return `
-<svg viewBox="0 0 360 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${L('Auxin redistribution in phototropism and gravitropism, and the growth-rate vs auxin curves for shoot and root', 'Redistribusi auksin pada fototropisme dan gravitropisme, serta kurva laju tumbuh terhadap auksin untuk batang dan akar')}">
-  <style>text{font:9px system-ui,sans-serif;fill:currentColor}.h{font:bold 10px system-ui,sans-serif;fill:currentColor}.ax{stroke:currentColor;stroke-width:1;fill:none}.st{stroke:#22c55e;stroke-width:5;fill:none;stroke-linecap:round}.rt{stroke:#d4a373;stroke-width:4;fill:none;stroke-linecap:round}.au{stroke:#ec4899;stroke-width:3;fill:none;stroke-linecap:round}</style>
-  <text x="50" y="14" text-anchor="middle" class="h">${L('phototropism', 'fototropisme')}</text>
-  <circle cx="98" cy="40" r="8" fill="#facc15"/>
-  <line x1="88" y1="44" x2="70" y2="52" stroke="#facc15" stroke-width="1.2"/><line x1="88" y1="38" x2="66" y2="40" stroke="#facc15" stroke-width="1.2"/>
-  <line x1="40" y1="130" x2="40" y2="100" class="st"/><path d="M40 100 C40 80 46 66 58 56" class="st"/>
-  <path d="M36 100 C36 82 41 70 52 60" class="au"/>
-  <rect x="20" y="130" width="60" height="20" fill="rgba(180,120,60,0.35)"/>
-  <line x1="40" y1="130" x2="40" y2="160" class="rt"/>
-  <text x="14" y="90" fill="#ec4899">${L('auxin', 'auksin')}</text><text x="14" y="100" fill="#ec4899">${L('shaded', 'teduh')}</text>
-  <text x="50" y="176" text-anchor="middle">${L('shaded side grows faster', 'sisi teduh tumbuh lebih cepat')}</text>
-  <text x="150" y="14" text-anchor="middle" class="h">${L('gravitropism', 'gravitropisme')}</text>
-  <line x1="196" y1="30" x2="196" y2="50" stroke="currentColor" stroke-width="1.2"/><path d="M192 46 L196 52 L200 46" fill="none" stroke="currentColor" stroke-width="1.2"/><text x="190" y="28">g</text>
-  <rect x="130" y="80" width="24" height="40" fill="rgba(180,120,60,0.35)"/>
-  <path d="M154 100 L120 100" class="rt" transform="translate(34 0)"/>
-  <path d="M154 100 L178 100 C190 100 196 92 200 80" class="st"/>
-  <path d="M158 104 L180 104 C190 104 195 98 198 88" class="au"/>
-  <path d="M130 100 L112 100 C104 100 100 106 98 116" class="rt"/>
-  <path d="M128 104 L112 104 C106 104 103 108 101 114" class="au"/>
-  <text x="206" y="78" fill="#22c55e">${L('shoot: up', 'batang: ke atas')}</text>
-  <text x="82" y="130" fill="#d4a373">${L('root: down', 'akar: ke bawah')}</text>
-  <text x="150" y="150" text-anchor="middle">${L('auxin collects on the lower side', 'auksin terkumpul di sisi bawah')}</text>
-  <text x="150" y="160" text-anchor="middle">${L('stimulates shoot, inhibits root', 'merangsang batang, menghambat akar')}</text>
-  <line x1="220" y1="${Y(0)}" x2="350" y2="${Y(0)}" class="ax"/>
-  <line x1="220" y1="70" x2="220" y2="190" class="ax"/>
-  <path d="${ps.trim()}" stroke="#22c55e" stroke-width="2" fill="none"/>
-  <path d="${prr.trim()}" stroke="#d4a373" stroke-width="2" fill="none"/>
-  <text x="285" y="66" text-anchor="middle" class="h">${L('growth rate vs [IAA]', 'laju tumbuh vs [IAA]')}</text>
-  <text x="222" y="200">10⁻¹²</text><text x="${X(-9)}" y="200" text-anchor="middle">10⁻⁹</text><text x="${X(-6)}" y="200" text-anchor="middle">10⁻⁶</text><text x="342" y="200" text-anchor="middle">10⁻³</text>
-  <text x="285" y="212" text-anchor="middle">${L('auxin concentration (mol/L)', 'konsentrasi auksin (mol/L)')}</text>
-  <text x="${X(-10.6)}" y="${Y(0.95)}" fill="#d4a373">${L('root', 'akar')}</text>
-  <text x="${X(-6.2)}" y="${Y(1.08)}" fill="#22c55e">${L('shoot', 'batang')}</text>
-  <text x="${X(-8.6)}" y="${Y(-0.2)}" fill="#d4a373">${L('inhibition', 'penghambatan')}</text>
-  <text x="206" y="${Y(0) + 3}" text-anchor="end">0</text><text x="206" y="${Y(1) + 3}" text-anchor="end">+</text><text x="206" y="${Y(-0.3) + 3}" text-anchor="end">−</text>
+<svg viewBox="0 0 408 516" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${L('Auxin redistribution in phototropism and gravitropism, and the growth-rate vs auxin curves for shoot and root', 'Redistribusi auksin pada fototropisme dan gravitropisme, serta kurva laju tumbuh terhadap auksin untuk batang dan akar')}">
+  <style>text{font:16.4px system-ui,sans-serif;fill:currentColor}.h{font:bold 16.6px system-ui,sans-serif;fill:currentColor}.ax{stroke:currentColor;stroke-width:1.2;fill:none}.st{stroke:#22c55e;stroke-width:8;fill:none;stroke-linecap:round}.rt{stroke:#d4a373;stroke-width:6.5;fill:none;stroke-linecap:round}.au{stroke:#ec4899;stroke-width:4;fill:none;stroke-linecap:round}</style>
+  <text x="95" y="18" text-anchor="middle" class="h">${L('phototropism', 'fototropisme')}</text>
+  <circle cx="170" cy="52" r="12" fill="#facc15"/>
+  ${[[154, 48, 124, 48], [155, 56, 126, 62], [159, 64, 132, 76]].map(([a, b, c, d]) => `<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="#eab308" stroke-width="2"/>`).join('')}
+  <path d="M75 178 L75 132 C75 104 84 86 104 70" class="st"/>
+  <path d="M68.5 134 C68.5 104 78 82 97 66" class="au"/>
+  <rect x="35" y="178" width="85" height="30" fill="rgba(180,120,60,0.35)"/>
+  <line x1="75" y1="180" x2="75" y2="220" class="rt"/>
+  <text x="2" y="106">${L('auxin', 'auksin')}</text><text x="2" y="124">${L('(shade)', '(teduh)')}</text>
+  <text x="95" y="244" text-anchor="middle">${L('the shaded side', 'sisi teduh tumbuh')}</text><text x="95" y="262" text-anchor="middle">${L('grows faster', 'lebih cepat')}</text>
+  <text x="308" y="18" text-anchor="middle" class="h">${L('gravitropism', 'gravitropisme')}</text>
+  <path d="M226 36 L226 72 M220 64 L226 73 L232 64" fill="none" stroke="currentColor" stroke-width="1.8"/><text x="236" y="58">g</text>
+  <rect x="282" y="104" width="38" height="56" fill="rgba(180,120,60,0.35)"/>
+  <path d="M284 132 L260 132 C246 132 240 142 238 160" class="rt"/>
+  <path d="M284 137.5 L262 137.5 C252 137.5 246 146 244 160" class="au"/>
+  <path d="M320 132 L352 132 C374 132 384 120 389 98" class="st"/>
+  <path d="M324 138.5 L354 138.5 C380 138.5 390 124 396 99" class="au"/>
+  <text x="404" y="84" text-anchor="end">${L('shoot: up', 'batang: ke atas')}</text>
+  <text x="216" y="184">${L('root: down', 'akar: ke bawah')}</text>
+  ${L(['auxin collects on the', 'lower side: stimulates', 'shoot, inhibits root'], ['auksin di sisi bawah', 'merangsang batang,', 'menghambat akar']).map((t, i) => `<text x="306" y="${226 + i * 18}" text-anchor="middle">${t}</text>`).join('')}
+  <text x="50" y="300" class="h">${L('growth rate vs auxin (IAA)', 'laju tumbuh vs auksin (IAA)')}</text>
+  <line x1="50" y1="${Y(0)}" x2="390" y2="${Y(0)}" class="ax"/>
+  <line x1="50" y1="316" x2="50" y2="470" class="ax"/>
+  <path d="${ps.trim()}" stroke="#22c55e" stroke-width="2.6" fill="none"/>
+  <path d="${prr.trim()}" stroke="#d4a373" stroke-width="2.6" fill="none"/>
+  ${['10⁻¹²', '10⁻⁹', '10⁻⁶', '10⁻³'].map((t, i) => `<text x="${X(-12 + 3 * i) - (i === 3 ? 6 : 0)}" y="490" text-anchor="middle">${t}</text>`).join('')}
+  <text x="220" y="510" text-anchor="middle">${L('auxin concentration (mol/L)', 'konsentrasi auksin (mol/L)')}</text>
+  <text x="${X(-11.8)}" y="${Y(0.86)}">${L('root', 'akar')}</text>
+  <text x="${X(-4.4)}" y="${Y(1)}">${L('shoot', 'batang')}</text>
+  <text x="${X(-6.3)}" y="${Y(-0.3) - 6}">${L('inhibition', 'penghambatan')}</text>
+  ${[['0', 0], ['+', 1], ['−', -0.3]].map(([t, g]) => `<text x="40" y="${Y(g) + 6}" text-anchor="end">${t}</text>`).join('')}
 </svg>`;
       },
     },

@@ -182,6 +182,7 @@ export function mount(rootEl) {
 
   // Drag the observed marker
   const drag = dragHandle(cv.canvas, {
+    sideways: true,
     hitTest(sx, sy) {
       if (!chart) return null;
       const x2 = (z) => chart.x + ((z - (-4)) / 8) * chart.w;

@@ -49,41 +49,44 @@ export default {
       },
       svg: (lang) => {
         const L = (en, id) => (lang === 'id' ? id : en);
-        const box = (x, y, w, h, fill, t1, t2) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="${fill}" stroke="currentColor" stroke-width="1"/><text x="${x + w / 2}" y="${y + (t2 ? 13 : 17)}" text-anchor="middle" class="b">${t1}</text>${t2 ? `<text x="${x + w / 2}" y="${y + 25}" text-anchor="middle" class="s">${t2}</text>` : ''}`;
+        const box = (x, y, w, h, fill, t1, t2) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="6" fill="${fill}" stroke="currentColor" stroke-width="1"/><text x="${x + w / 2}" y="${y + (t2 ? 20 : h / 2 + 6)}" text-anchor="middle" class="b">${t1}</text>${t2 ? `<text x="${x + w / 2}" y="${y + 39}" text-anchor="middle">${t2}</text>` : ''}`;
+        const arrow = (x0, y0, x1, y1, color, dash = '') => `<path d="M${x0} ${y0} L${x1} ${y1}" class="a" stroke="${color}"${dash && ` stroke-dasharray="${dash}"`} marker-end="url(#nc-m)"/>`;
+        const lines = (x, y, list, align = 'middle') => list.map((t, i) => `<text x="${x}" y="${y + i * 18}" text-anchor="${align}">${t}</text>`).join('');
         return `
-<svg viewBox="0 0 360 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${L('Nitrogen cycle reservoirs and flows', 'Cadangan dan aliran siklus nitrogen')}">
-  <style>text{font:9px system-ui,sans-serif;fill:currentColor}.b{font:bold 10px system-ui,sans-serif;fill:currentColor}.s{font:8px system-ui,sans-serif;fill:currentColor}.a{fill:none;stroke-width:1.6}</style>
+<svg viewBox="0 0 408 584" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${L('Nitrogen cycle reservoirs and flows', 'Cadangan dan aliran siklus nitrogen')}">
+  <style>text{font:16.4px system-ui,sans-serif;fill:currentColor}.b{font:bold 16.6px system-ui,sans-serif;fill:currentColor}.a{fill:none;stroke-width:2.2}</style>
   <defs><marker id="nc-m" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0 L6 3 L0 6 z" fill="currentColor"/></marker></defs>
-  ${box(90, 6, 180, 28, 'rgba(56,189,248,0.18)', L('Atmosphere N₂ (78 %)', 'Atmosfer N₂ (78 %)'), L('triple bond, 945 kJ/mol', 'ikatan rangkap tiga, 945 kJ/mol'))}
-  ${box(20, 96, 86, 34, 'rgba(16,185,129,0.2)', L('Plants', 'Tumbuhan'), L('proteins, DNA', 'protein, DNA'))}
-  ${box(236, 96, 90, 34, 'rgba(244,114,182,0.2)', L('Animals', 'Hewan'), L('eat plants', 'makan tumbuhan'))}
-  ${box(236, 150, 90, 34, 'rgba(180,83,9,0.3)', L('Decomposers', 'Pengurai'), L('dead matter, urea', 'bahan mati, urea'))}
-  ${box(20, 186, 86, 34, 'rgba(245,158,11,0.22)', 'NH₄⁺', L('soil ammonium', 'amonium tanah'))}
-  ${box(130, 186, 86, 34, 'rgba(139,92,246,0.22)', 'NO₃⁻', L('soil nitrate', 'nitrat tanah'))}
-  <path d="M110 34 C80 60 70 70 63 94" class="a" stroke="#10b981" marker-end="url(#nc-m)"/>
-  <text x="14" y="62" fill="#10b981">${L('fixation: Rhizobium', 'fiksasi: Rhizobium')}</text><text x="14" y="72" fill="#10b981">${L('in legume nodules 100–200', 'di bintil legum 100–200')}</text>
-  <path d="M200 34 C190 100 180 150 176 184" class="a" stroke="#facc15" stroke-dasharray="4 3" marker-end="url(#nc-m)"/>
-  <text x="196" y="90" fill="#facc15">${L('lightning ≈ 5', 'petir ≈ 5')}</text>
-  <path d="M240 34 C300 60 310 70 300 94" class="a" stroke="#38bdf8" marker-end="url(#nc-m)"/>
-  <text x="292" y="60" fill="#38bdf8">${L('Haber: fertiliser', 'Haber: pupuk')}</text><text x="292" y="70" fill="#38bdf8">${L('0–300 → NH₄⁺', '0–300 → NH₄⁺')}</text>
-  <path d="M300 94 C340 60 345 170 330 186 L218 200" class="a" stroke="#38bdf8" stroke-dasharray="3 3"/>
-  <path d="M106 203 L128 203" class="a" stroke="#f59e0b" marker-end="url(#nc-m)"/>
-  <text x="90" y="232" fill="#f59e0b">${L('nitrification: Nitrosomonas, Nitrobacter (needs O₂)', 'nitrifikasi: Nitrosomonas, Nitrobacter (perlu O₂)')}</text>
-  <path d="M56 186 L60 132" class="a" stroke="#22d3ee" marker-end="url(#nc-m)"/>
-  <path d="M160 186 C150 160 100 150 90 132" class="a" stroke="#22d3ee" marker-end="url(#nc-m)"/>
-  <text x="96" y="160" fill="#22d3ee">${L('assimilation', 'asimilasi')}</text>
-  <path d="M106 108 L234 108" class="a" stroke="#f472b6" marker-end="url(#nc-m)"/>
-  <text x="140" y="104" fill="#f472b6">${L('eating', 'makan')}</text>
-  <path d="M281 130 L281 148" class="a" stroke="#b45309" marker-end="url(#nc-m)"/>
-  <path d="M90 130 C150 140 200 150 234 160" class="a" stroke="#b45309" marker-end="url(#nc-m)"/>
-  <text x="150" y="130" fill="#b45309">${L('death, litter, waste', 'mati, serasah, kotoran')}</text>
-  <path d="M236 176 C170 180 120 176 108 192" class="a" stroke="#b45309" marker-end="url(#nc-m)"/>
-  <text x="120" y="172" fill="#b45309">${L('ammonification', 'amonifikasi')}</text>
-  <path d="M150 186 C140 120 130 60 150 36" class="a" stroke="#a78bfa" marker-end="url(#nc-m)"/>
-  <text x="100" y="80" fill="#a78bfa">${L('denitrification', 'denitrifikasi')}</text><text x="100" y="90" fill="#a78bfa">${L('Pseudomonas, wet soil', 'Pseudomonas, tanah basah')}</text>
-  <path d="M216 210 L250 222 L340 222" class="a" stroke="#ef4444" marker-end="url(#nc-m)"/>
-  <text x="252" y="216" fill="#ef4444">${L('leaching → river, algal bloom', 'pelindian → sungai, ledakan alga')}</text>
-  <text x="8" y="14" class="s">kg N / ha / yr</text>
+  ${box(6, 6, 396, 48, 'rgba(56,189,248,0.18)', L('Atmosphere N₂ (78 %)', 'Atmosfer N₂ (78 %)'), L('triple bond, 945 kJ/mol', 'ikatan rangkap tiga, 945 kJ/mol'))}
+  ${box(104, 164, 112, 48, 'rgba(16,185,129,0.2)', L('Plants', 'Tumbuhan'), L('proteins, DNA', 'protein, DNA'))}
+  ${box(312, 164, 90, 48, 'rgba(244,114,182,0.2)', L('Animals', 'Hewan'))}
+  ${box(264, 270, 138, 48, 'rgba(180,83,9,0.3)', L('Decomposers', 'Pengurai'), L('dead matter, urea', 'bahan mati, urea'))}
+  ${box(16, 400, 106, 48, 'rgba(139,92,246,0.22)', 'NO₃⁻', L('soil nitrate', 'nitrat tanah'))}
+  ${box(216, 400, 138, 48, 'rgba(245,158,11,0.22)', 'NH₄⁺', L('soil ammonium', 'amonium tanah'))}
+  ${box(6, 512, 182, 36, 'rgba(56,189,248,0.18)', L('River: algal bloom', 'Sungai: ledakan alga'))}
+  ${box(202, 512, 200, 48, 'rgba(148,163,184,0.2)', L('Fertiliser (Haber)', 'Pupuk (Haber)'), L('0–300, made from air N₂', '0–300, dari N₂ udara'))}
+  ${arrow(140, 54, 152, 162, '#10b981')}
+  ${lines(160, 88, L(['fixation: Rhizobium in', 'legume nodules, 100–200'], ['fiksasi: Rhizobium di', 'bintil akar legum, 100–200']), 'start')}
+  ${arrow(66, 54, 66, 398, '#eab308', '4 3')}
+  <text transform="translate(84 290) rotate(-90)" text-anchor="middle">${L('lightning ≈ 5', 'petir ≈ 5')}</text>
+  ${arrow(36, 400, 36, 56, '#a78bfa')}
+  <text transform="translate(26 227) rotate(-90)" text-anchor="middle">${L('denitrification: Pseudomonas, wet soil', 'denitrifikasi: Pseudomonas, tanah basah')}</text>
+  ${arrow(216, 188, 310, 188, '#f472b6')}
+  <text x="260" y="180" text-anchor="middle">${L('eating', 'makan')}</text>
+  ${arrow(366, 212, 366, 268, '#b45309')}
+  ${arrow(208, 212, 262, 282, '#b45309')}
+  ${lines(356, 233, L(['dead matter', 'and waste'], ['bahan mati', 'dan kotoran']), 'end')}
+  ${arrow(276, 318, 272, 398, '#b45309')}
+  <text x="284" y="364">${L('ammonification', 'amonifikasi')}</text>
+  ${arrow(100, 400, 134, 214, '#22d3ee')}
+  ${arrow(240, 400, 180, 214, '#22d3ee')}
+  <text x="167" y="336" text-anchor="middle">${L('assimilation', 'asimilasi')}</text>
+  ${arrow(216, 426, 124, 426, '#f59e0b')}
+  <text x="170" y="418" text-anchor="middle">${L('nitrification', 'nitrifikasi')}</text>
+  ${lines(184, 465, ['Nitrosomonas,', 'Nitrobacter', L('(need O₂)', '(perlu O₂)')])}
+  ${arrow(88, 448, 88, 510, '#ef4444')}
+  <text x="80" y="484" text-anchor="end">${L('leaching', 'pelindian')}</text>
+  ${arrow(302, 512, 298, 450, '#94a3b8')}
+  <text x="6" y="578">${L('numbers in kg N/ha/yr', 'angka dalam kg N/ha/tahun')}</text>
 </svg>`;
       },
     },

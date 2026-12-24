@@ -136,6 +136,7 @@ export function mount(rootEl) {
 
   // Drag the anchor
   const drag = dragHandle(cv.canvas, {
+    sideways: true,
     hitTest(sx, sy) {
       if (!chartRect) return null;
       const q = QUESTIONS[params.qIdx];

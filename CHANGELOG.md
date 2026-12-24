@@ -9,6 +9,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.24.1] — A finger on the picture scrolls the page
+
+### Fixed
+
+- **A finger on the picture scrolls the page again.** On a phone, a picture with something to drag used to hold the page still wherever it was touched. Now a finger on the thing drags it, and a finger beside it scrolls. On graphs where a value follows the finger left and right, moving up or down scrolls. This holds for all sims that use the shared drag code, and for 19 others.
+- **Seven pictures are complete on a phone.** Since 1.24.0, wide pictures are nearly square on a phone, and in Earth, Moon and Sun Positions the Earth and the Moon lay outside. All 375 sims were measured for this. That sim, Nitrogen Cycle, Plant Tropisms, Phase Diagram, Energy Mix, Greenhouse Gas Absorption and Equal Temperament have their own layout for a phone, upright and sideways, with all words of the picture in Indonesian too.
+- **Phase Diagram**: the coloured map ends at 450 °C instead of about 250 °C, so the critical point lies on it. On a line the sim names both phases, and at the triple point all three. The particles move smoothly instead of jumping.
+- **Nitrogen Cycle**: a large runoff no longer runs off the graph, and "fertiliser lost", which could show more than 100 %, is now nitrogen lost ÷ fertiliser. In the Learn diagram the fertiliser arrow points to the soil.
+- **Energy Mix**: the lab writes down the name of the mix instead of always "custom", and three sentences agree with the numbers of the sim (coal is not the cheapest mix, all renewable is not zero CO₂, the 2050 mix is not very reliable).
+- **Greenhouse Gas Absorption**: the title follows the temperature slider and names the right colour.
+
 ## [1.24.0] — Pictures you can read, labs you can do
 
 The parts that all 375 sims share are better: pictures on a phone, labs, numbers and printed sheets. The microscope shows real photographs, and the first eight primary-school sims are rebuilt to [the new standard](docs/sim-standard.md).
