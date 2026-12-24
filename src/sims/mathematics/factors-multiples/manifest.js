@@ -3,8 +3,8 @@ export default {
   subject: 'mathematics',
   title: { en: 'Factors and Multiples', id: 'Faktor dan Kelipatan (FPB & KPK)' },
   description: {
-    en: 'Pick two numbers and watch a long number strip light up: blue for the multiples of one, orange for the multiples of the other, and glowing green where they meet. The first glowing number is the lowest common multiple (LCM). Below, tiles show every factor of each number, the shared factors turn green, and the biggest shared one is the greatest common divisor (GCD). A prime factor tree breaks each number down into primes.',
-    id: 'Pilih dua bilangan dan lihat pita bilangan panjang menyala: biru untuk kelipatan bilangan pertama, jingga untuk kelipatan bilangan kedua, dan hijau menyala di tempat keduanya bertemu. Bilangan menyala yang pertama adalah kelipatan persekutuan terkecil (KPK). Di bawahnya, ubin menunjukkan semua faktor tiap bilangan, faktor yang sama berubah hijau, dan yang terbesar adalah faktor persekutuan terbesar (FPB). Pohon faktor memecah setiap bilangan menjadi bilangan prima.',
+    en: 'Lay glazed tiles on a table and find every rectangle that a number can make. Some numbers make many, some only one. Then take two numbers: which number of rows fits both, and after how many tiles do two trains of tiles end at the same place? That is what the GCF and the LCM are about.',
+    id: 'Susun ubin di atas meja dan temukan semua persegi panjang yang bisa dibentuk sebuah bilangan. Ada bilangan yang membentuk banyak persegi panjang, ada yang hanya satu. Lalu ambil dua bilangan: jumlah baris mana yang cocok untuk keduanya, dan setelah berapa ubin dua kereta ubin berakhir di tempat yang sama? Itulah arti FPB dan KPK.',
   },
   topics: ['number', 'factors', 'multiples', 'primes'],
   grade: [5, 6],

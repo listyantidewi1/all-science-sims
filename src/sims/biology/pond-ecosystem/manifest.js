@@ -3,8 +3,8 @@ export default {
   subject: 'biology',
   title: { en: 'Pond Life', id: 'Kehidupan Kolam' },
   description: {
-    en: 'A pond is a small world. Sunlight, water temperature and clean water are the non-living parts. Algae, water fleas, small fish and big fish are the living parts, and each one eats the one before it. Move the sliders and watch the populations rise and fall over the days. Try the "what happens if…" presets: a cloudy week, a hot summer, a fertiliser spill.',
-    id: 'Kolam adalah dunia kecil. Sinar matahari, suhu air, dan air bersih adalah komponen tak hidup. Alga, kutu air, ikan kecil, dan ikan besar adalah komponen hidup, dan masing-masing memakan yang sebelumnya. Geser pengaturnya dan lihat jumlah makhluk hidup naik dan turun dari hari ke hari. Coba pilihan "apa yang terjadi jika…": minggu mendung, musim panas terik, tumpahan pupuk.',
+    en: 'Look into a village pond with small fish, snakeheads, a heron, a snail and very tiny living things. Sort what is alive and what is not. Then change one thing: shade, fertiliser, heat, or one kind that disappears. Let the days pass and find out who else changes. Stay for a night as well and watch the oxygen in the water.',
+    id: 'Lihatlah ke dalam kolam desa: ada ikan wader, ikan gabus, burung blekok, keong, dan makhluk hidup yang sangat kecil. Kelompokkan mana yang hidup dan mana yang tidak hidup. Lalu ubah satu hal: naungan, pupuk, panas, atau satu jenis yang hilang. Lewatkan beberapa hari dan cari tahu siapa lagi yang ikut berubah. Amati juga oksigen di dalam air pada malam hari.',
   },
   topics: ['ecosystem', 'food chain', 'biotic and abiotic', 'pollution'],
   grade: [5, 6],

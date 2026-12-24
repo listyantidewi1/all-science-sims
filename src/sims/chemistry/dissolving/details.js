@@ -1,152 +1,281 @@
 // Long-form text for the sim page aside, kept out of manifest.js.
+
+/** Twelve sugar particles and thirty water particles in a round lens; the same ones in all three pictures. */
+function lens(cx, cy, R, stage) {
+  let seed = 11;
+  const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+  const place = [[-3, 0], [-1, 0], [1, 0], [3, 0], [-2, 1], [0, 1], [2, 1], [-3, 2], [-1, 2], [1, 2], [3, 2], [0, 3]], loose = [4, 7, 8, 9, 10, 11];
+  const list = place.map(([a, b], i) => {
+    const fixed = stage === 0 || (stage === 1 && !loose.includes(i));
+    if (fixed) return { s: true, fixed, x: a * 7.6, y: R - 13 - b * 13 };
+    const t = i * 2.4 + 0.5, d = (stage === 1 ? 0.62 : 0.86) * R * Math.sqrt((i + 0.6) / 12);
+    return { s: true, x: Math.cos(t) * d, y: Math.sin(t) * d - (stage === 1 ? 14 : 0) };
+  });
+  for (let i = 0; i < 30; i++) list.push({ x: (rnd() - 0.5) * 1.5 * R, y: (rnd() - 0.5) * 1.5 * R - (stage < 2 ? 14 : 0) });
+  const r = (p) => (p.s ? 7.6 : 5);
+  for (let n = 0; n < 220; n++) {
+    for (let i = 0; i < list.length; i++) for (let j = i + 1; j < list.length; j++) {
+      const a = list[i], b = list[j], x = b.x - a.x, y = b.y - a.y, d = Math.hypot(x, y) || 0.1, want = r(a) + r(b) + (a.fixed && b.fixed ? 0 : 3.4);
+      if (d >= want || (a.fixed && b.fixed)) continue;
+      const push = (want - d) / 2;
+      if (!a.fixed) { a.x -= (x / d) * push; a.y -= (y / d) * push; }
+      if (!b.fixed) { b.x += (x / d) * push; b.y += (y / d) * push; }
+    }
+    for (const p of list) { const d = Math.hypot(p.x, p.y), most = R - r(p) - 2; if (!p.fixed && d > most) { p.x *= most / d; p.y *= most / d; } }
+  }
+  const hex = (x, y) => Array.from({ length: 6 }, (_, i) => `${(x + 7.4 * Math.cos((i * Math.PI) / 3 + 0.52)).toFixed(1)},${(y + 7.4 * Math.sin((i * Math.PI) / 3 + 0.52)).toFixed(1)}`).join(' ');
+  return `<circle cx="${cx}" cy="${cy}" r="${R}" fill="#0d2536" stroke="#94a3b8" stroke-width="2.5"/>${list.map((p) => (p.s
+    ? `<polygon points="${hex(cx + p.x, cy + p.y)}" fill="#fff3d6" stroke="#c98a1b" stroke-width="1.6"/>`
+    : `<circle cx="${(cx + p.x).toFixed(1)}" cy="${(cy + p.y).toFixed(1)}" r="4.8" fill="#3f9fdc"/>`)).join('')}`;
+}
+
 export default {
   objectives: {
     en: [
-      'Sort substances into those that dissolve in water (sugar, salt) and those that do not (sand, flour, oil).',
-      'Show that warm water and stirring make a solid dissolve faster.',
-      'Discover that water can only hold a certain amount of a solid: after that, no more will dissolve.',
+      'Use a scale to find out whether sugar is still there when you cannot see it any more.',
+      'Tell things that dissolve in water from things that do not.',
+      'Find out what makes sugar dissolve faster, by changing one thing at a time.',
+      'Measure how much sugar or salt the water can hold.',
     ],
     id: [
-      'Mengelompokkan zat menjadi yang larut dalam air (gula, garam) dan yang tidak larut (pasir, tepung, minyak).',
-      'Menunjukkan bahwa air hangat dan pengadukan membuat zat padat larut lebih cepat.',
-      'Menemukan bahwa air hanya bisa menampung sejumlah tertentu zat padat: setelah itu, tidak ada lagi yang larut.',
+      'Memakai timbangan untuk menyelidiki apakah gula masih ada saat sudah tidak terlihat.',
+      'Membedakan bahan yang larut dalam air dan yang tidak larut.',
+      'Menyelidiki apa yang membuat gula lebih cepat larut, dengan mengubah satu hal saja setiap kali.',
+      'Mengukur berapa banyak gula atau garam yang bisa ditampung air.',
     ],
   },
   tryThis: {
     en: [
-      'Add one spoonful of sugar to cold water and do nothing. Count the seconds until it disappears.',
-      'Empty the glass, make the water hot and add sugar again. Is it faster? Now press Stir! too.',
-      'Try sand, flour and oil. Wait 10 seconds. Does anything disappear?',
-      'Keep adding salt, one spoonful at a time. When does the water say it is full?',
+      'Drop one sugar cube into the water and wait until you cannot see it. Read the scale before, during and after. Where is the sugar now? Switch on the particle lens and check your idea.',
+      'Test salt, sand, flour and oil, each in fresh water. Which of them dissolve? How can you tell?',
+      'How much salt can the water hold at 20 °C, and how much at 60 °C? Find out the same for granulated sugar. What is different?',
     ],
     id: [
-      'Tambahkan satu sendok gula ke air dingin dan jangan lakukan apa pun. Hitung detiknya sampai gula menghilang.',
-      'Kosongkan gelas, buat airnya panas dan tambahkan gula lagi. Lebih cepat? Sekarang tekan Aduk! juga.',
-      'Coba pasir, tepung dan minyak. Tunggu 10 detik. Apakah ada yang menghilang?',
-      'Terus tambahkan garam, satu sendok demi satu sendok. Kapan airnya dinyatakan penuh?',
+      'Masukkan satu kubus gula ke air dan tunggu sampai tidak terlihat lagi. Baca timbangan sebelum, selama, dan sesudahnya. Di mana gulanya sekarang? Nyalakan lensa partikel dan periksa dugaanmu.',
+      'Uji garam, pasir, tepung, dan minyak, masing-masing dalam air baru. Mana yang larut? Bagaimana kamu bisa tahu?',
+      'Berapa banyak garam yang bisa ditampung air pada 20 °C, dan berapa pada 60 °C? Cari tahu hal yang sama untuk gula pasir. Apa bedanya?',
     ],
   },
 
   learn: {
     background: {
       en: [
-        'When you put sugar in water and it seems to disappear, it has not gone away. The sugar has broken up into pieces far too small to see, and these pieces have spread out between the water particles. We say the sugar has dissolved and the mixture is called a solution. You can still taste the sugar, so you know it is still there.',
-        'Not everything dissolves. Sand sinks to the bottom and stays there, however long you wait. Flour does not dissolve either: its tiny bits float around and make the water cloudy, and slowly sink. Oil does not mix with water at all; it floats on top in a separate layer. These are mixtures, but they are not solutions.',
-        'Dissolving can be fast or slow. Warm water makes the water particles move faster, so they bump the sugar apart more quickly. Stirring also helps, because it carries dissolved sugar away and brings fresh water to the solid. In the sim, the timer shows how many seconds a spoonful takes to vanish, so you can compare cold and hot, still and stirred.',
-        'Water can only hold so much. Keep adding sugar and at some point the extra sugar stays at the bottom no matter how long you stir. The solution is full, or saturated. Warm water can hold more sugar than cold water, which is why you can stir lots of sugar into hot tea. Salt is different: warm water holds only a little more salt than cold water.',
+        'Put sugar into water and after a while you cannot see it any more. It is not gone. Sugar is made of particles, far too small to see. In a grain they sit close together. The water particles pull them loose, one after the other, and the sugar particles spread out between the water particles. We say: the sugar dissolves. The clear mixture is called a solution.',
+        'How do we know that the sugar is still there? The water tastes sweet, and the scale shows water and sugar together, just as before. When the water of a salt solution dries up, white salt is left.',
+        'Dissolving is not melting. Melting needs only heat: ice becomes water, chocolate becomes soft. Dissolving needs a liquid, such as water, and it also happens in cold water. To make dry sugar run in a pan you need around 190 °C, much hotter than boiling water, and it turns brown there.',
+        'Water works on the outside of a piece. Crush the piece, and it has much more outside. Stirring brings fresh water to the sugar. In warm water the particles move faster. All three save time. But every amount of water can only hold so much. When it is full, the rest stays at the bottom. We call such a solution saturated. Then only more water, or for sugar also warmer water, helps.',
+        'Some things do not dissolve in water. Sand sinks. Flour makes the water cloudy, because its tiny grains float about in it, and later they settle. Oil gathers on top of the water.',
       ],
       id: [
-        'Ketika kamu memasukkan gula ke dalam air dan gula tampak menghilang, gula itu tidak benar-benar hilang. Gula pecah menjadi bagian-bagian yang terlalu kecil untuk dilihat, dan bagian-bagian ini menyebar di antara partikel air. Kita katakan gula telah larut dan campurannya disebut larutan. Kamu masih bisa merasakan manisnya, jadi kamu tahu gula masih ada di sana.',
-        'Tidak semua zat larut. Pasir tenggelam ke dasar dan tetap di sana, berapa lama pun kamu menunggu. Tepung juga tidak larut: butiran kecilnya mengambang dan membuat air keruh, lalu perlahan mengendap. Minyak sama sekali tidak bercampur dengan air; minyak mengapung di atas sebagai lapisan terpisah. Semua ini adalah campuran, tetapi bukan larutan.',
-        'Melarut bisa cepat atau lambat. Air hangat membuat partikel air bergerak lebih cepat, sehingga mereka memecah gula lebih cepat. Mengaduk juga membantu, karena pengadukan membawa gula yang sudah larut menjauh dan mendatangkan air baru ke zat padat. Di simulasi ini, pencatat waktu menunjukkan berapa detik yang dibutuhkan sesendok zat untuk menghilang, sehingga kamu bisa membandingkan dingin dan panas, diam dan diaduk.',
-        'Air hanya bisa menampung sejumlah tertentu. Terus tambahkan gula, dan pada suatu saat gula tambahan tetap tinggal di dasar berapa lama pun kamu mengaduk. Larutannya sudah penuh, atau jenuh. Air hangat bisa menampung lebih banyak gula daripada air dingin, itulah sebabnya kamu bisa mengaduk banyak gula ke dalam teh panas. Garam berbeda: air hangat hanya menampung sedikit lebih banyak garam daripada air dingin.',
+        'Masukkan gula ke air, dan setelah beberapa lama gulanya tidak terlihat lagi. Gula itu tidak hilang. Gula tersusun dari partikel yang jauh terlalu kecil untuk dilihat. Di dalam sebutir gula, partikelnya tersusun rapat. Partikel air menarik partikel gula itu lepas satu demi satu, lalu partikel gula menyebar di antara partikel air. Kita katakan: gulanya larut. Campuran yang bening itu disebut larutan.',
+        'Dari mana kita tahu gulanya masih ada? Airnya terasa manis, dan timbangan menunjukkan air dan gula bersama-sama, sama seperti sebelumnya. Kalau air dari larutan garam mengering, garam putihnya tertinggal.',
+        'Larut tidak sama dengan meleleh. Untuk meleleh hanya perlu panas: es menjadi air, cokelat menjadi lembek. Untuk larut perlu zat cair, misalnya air, dan ini terjadi juga di air dingin. Supaya gula kering mencair di wajan, perlu suhu sekitar 190 °C, jauh lebih panas daripada air mendidih, dan gulanya menjadi cokelat.',
+        'Air bekerja pada bagian luar sepotong gula. Kalau potongan itu dihancurkan, bagian luarnya menjadi jauh lebih banyak. Mengaduk membawa air baru ke gula. Di air hangat, partikel bergerak lebih cepat. Ketiganya menghemat waktu. Tetapi segelas air hanya bisa menampung gula sampai batas tertentu. Kalau sudah penuh, sisanya tinggal di dasar. Larutan seperti itu disebut larutan jenuh. Setelah itu, yang bisa membantu hanya air tambahan, atau untuk gula juga air yang lebih hangat.',
+        'Ada bahan yang tidak larut dalam air. Pasir tenggelam. Tepung membuat air keruh, karena butir-butir kecilnya melayang di dalam air, lalu mengendap. Minyak berkumpul di atas air.',
       ],
     },
     figure: {
       caption: {
-        en: 'Three glasses of water. Left: sugar has dissolved, its pieces are too small to see and spread everywhere. Middle: sand does not dissolve and sits on the bottom. Right: oil does not mix and floats on top.',
-        id: 'Tiga gelas air. Kiri: gula telah larut, bagian-bagiannya terlalu kecil untuk dilihat dan menyebar ke mana-mana. Tengah: pasir tidak larut dan mengendap di dasar. Kanan: minyak tidak bercampur dan mengapung di atas.',
+        en: 'The same 12 sugar particles (six-sided) and 30 water particles (round) three times. First the sugar particles sit together in a grain. Then the water pulls them loose. At the end they are spread out: all 12 are still there. This is a model: real particles are far smaller, and there are far more of them.',
+        id: 'Dua belas partikel gula (bersegi enam) dan 30 partikel air (bulat) yang sama, digambar tiga kali. Mula-mula partikel gula tersusun rapat dalam sebutir gula. Lalu air menariknya lepas. Akhirnya partikel gula menyebar: kedua belasnya masih ada. Ini sebuah model: partikel sebenarnya jauh lebih kecil dan jauh lebih banyak.',
       },
       svg: (lang) => {
         const L = (en, id) => (lang === 'id' ? id : en);
-        const glass = (x) => `<path d="M${x} 70 L${x + 8} 200 L${x + 72} 200 L${x + 80} 70" fill="none" stroke="currentColor" stroke-width="2"/>`;
-        const water = (x, top) => `<path d="M${x + (top - 70) * 8 / 130} ${top} L${x + 8} 200 L${x + 72} 200 L${x + 80 - (top - 70) * 8 / 130} ${top} Z" fill="#38bdf8" opacity="0.3"/>`;
-        let dots = '';
-        const pts = [[30, 110], [55, 130], [42, 160], [70, 150], [36, 185], [66, 185], [52, 100], [60, 170], [28, 140], [74, 120]];
-        for (const [dx, dy] of pts) dots += `<circle cx="${20 + dx}" cy="${dy}" r="1.6" fill="currentColor" opacity="0.55"/>`;
-        let sand = '';
-        for (let i = 0; i < 18; i++) sand += `<circle cx="${150 + (i % 6) * 10}" cy="${194 - Math.floor(i / 6) * 6}" r="3" fill="#b45309"/>`;
-        return `
-<svg viewBox="0 0 360 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${L('Sugar dissolved, sand on the bottom, oil floating on top', 'Gula larut, pasir di dasar, minyak mengapung di atas')}">
-  <style>text{font:12px system-ui,sans-serif;fill:currentColor;text-anchor:middle}</style>
-  ${water(20, 90)}${glass(20)}${dots}
-  ${water(140, 90)}${glass(140)}${sand}
-  ${water(260, 100)}${glass(260)}
-  <path d="M261 90 L262 102 L338 102 L339 90 Z" fill="#facc15" opacity="0.85"/>
-  <text x="60" y="222">${L('sugar: dissolved', 'gula: larut')}</text>
-  <text x="180" y="222">${L('sand: sinks', 'pasir: tenggelam')}</text>
-  <text x="300" y="222">${L('oil: floats', 'minyak: mengapung')}</text>
-  <text x="60" y="40">${L('a solution', 'larutan')}</text>
-  <text x="240" y="40">${L('mixtures, not solutions', 'campuran, bukan larutan')}</text>
-  <text x="60" y="58" font-size="10">${L('(clear, tastes sweet)', '(bening, terasa manis)')}</text>
+        const text = (x, y, a, b) => `<text x="${x}" y="${y}">${a}</text>${b ? `<text x="${x}" y="${y + 19}">${b}</text>` : ''}`;
+        const arrow = (x) => `<path d="M${x - 5} 74 h7 m-4.5 -5 l5 5 l-5 5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>`;
+        return `<svg viewBox="0 0 400 214" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${L('Three round pictures: 12 sugar particles in a grain, half of them loose, and all 12 spread out between water particles', 'Tiga gambar bulat: 12 partikel gula dalam sebutir gula, separuhnya lepas, dan ke-12 partikel menyebar di antara partikel air')}">
+  <style>text{font:600 16.5px system-ui,sans-serif;fill:currentColor;text-anchor:middle}</style>
+  ${lens(66, 74, 60, 0)}${lens(200, 74, 60, 1)}${lens(334, 74, 60, 2)}
+  ${arrow(133)}${arrow(267)}
+  ${text(66, 157, L('in the grain', 'dalam butiran'))}${text(200, 157, L('dissolving', 'sedang larut'))}${text(334, 157, L('dissolved', 'sudah larut'))}
+  <polygon points="42,194 49,198 49,206 42,210 35,206 35,198" fill="#fff3d6" stroke="#c98a1b" stroke-width="1.6"/><circle cx="226" cy="202" r="6" fill="#3f9fdc"/>
+  <text x="58" y="207" style="text-anchor:start">${L('sugar particle', 'partikel gula')}</text><text x="240" y="207" style="text-anchor:start">${L('water particle', 'partikel air')}</text>
 </svg>`;
       },
     },
     keyIdeas: {
       en: [
-        'Dissolving means a solid breaks into pieces too small to see and spreads through the water.',
-        'A solid dissolved in water makes a solution; the solid is still there, even though you cannot see it.',
-        'Sugar and salt dissolve in water. Sand, flour and oil do not.',
-        'Warm water and stirring make a solid dissolve faster.',
-        'Water can only hold a certain amount of a solid. When it is full (saturated), extra solid stays at the bottom.',
-        'Warm water can hold much more sugar than cold water, but only a little more salt.',
+        'Dissolving means: a thing breaks up into particles too small to see, and they spread out in the water.',
+        'Nothing is lost. Water and sugar together weigh the same before and after.',
+        'Dissolving is not melting. It also happens in cold water, but it needs a liquid.',
+        'Small pieces, stirring and warm water make sugar and salt dissolve faster.',
+        'Water can only hold a certain amount. Then the solution is saturated, and the rest stays at the bottom.',
+        'Warm water can hold much more sugar than cold water, but hardly more salt.',
       ],
       id: [
-        'Melarut berarti zat padat pecah menjadi bagian yang terlalu kecil untuk dilihat dan menyebar di dalam air.',
-        'Zat padat yang larut dalam air membentuk larutan; zat padat itu masih ada, walaupun tidak terlihat.',
-        'Gula dan garam larut dalam air. Pasir, tepung dan minyak tidak larut.',
-        'Air hangat dan pengadukan membuat zat padat larut lebih cepat.',
-        'Air hanya bisa menampung sejumlah tertentu zat padat. Jika sudah penuh (jenuh), zat padat tambahan tetap di dasar.',
-        'Air hangat bisa menampung jauh lebih banyak gula daripada air dingin, tetapi hanya sedikit lebih banyak garam.',
+        'Larut berarti: suatu bahan terpisah menjadi partikel yang terlalu kecil untuk dilihat, dan partikel itu menyebar di dalam air.',
+        'Tidak ada yang hilang. Berat air dan gula bersama-sama tetap sama sebelum dan sesudahnya.',
+        'Larut tidak sama dengan meleleh. Larut terjadi juga di air dingin, tetapi perlu zat cair.',
+        'Potongan kecil, pengadukan, dan air hangat membuat gula dan garam lebih cepat larut.',
+        'Air hanya bisa menampung gula atau garam sampai batas tertentu. Setelah itu larutannya jenuh, dan sisanya tinggal di dasar.',
+        'Air hangat bisa menampung jauh lebih banyak gula daripada air dingin, tetapi garamnya hampir tidak bertambah.',
       ],
     },
     vocabulary: {
       en: [
-        ['Dissolve', 'To break up into pieces too small to see and spread out through a liquid.'],
-        ['Solution', 'A clear mixture made when something dissolves in a liquid, like sugar in water.'],
-        ['Soluble', 'Able to dissolve. Sugar and salt are soluble in water.'],
-        ['Insoluble', 'Not able to dissolve. Sand and oil are insoluble in water.'],
-        ['Saturated', 'A solution that is full: it cannot dissolve any more of the solid.'],
-        ['Mixture', 'Two or more things together that can still be separated, like sand and water.'],
+        ['To dissolve', 'To break up into particles too small to see that spread out in a liquid.'],
+        ['Solution', 'A clear mixture of a liquid and something that has dissolved in it, such as sugar water.'],
+        ['Particle', 'One of the tiny bits that everything is made of. No ordinary microscope shows it.'],
+        ['Saturated', 'Full: this solution cannot dissolve any more of that thing.'],
+        ['To melt', 'To turn from solid to liquid because of heat, without any water.'],
+        ['Fair test', 'A test in which you change only one thing and keep the rest the same.'],
       ],
       id: [
-        ['Larut', 'Pecah menjadi bagian yang terlalu kecil untuk dilihat dan menyebar di dalam zat cair.'],
-        ['Larutan', 'Campuran bening yang terbentuk ketika sesuatu larut dalam zat cair, seperti gula dalam air.'],
-        ['Dapat larut', 'Bisa melarut. Gula dan garam dapat larut dalam air.'],
-        ['Tidak larut', 'Tidak bisa melarut. Pasir dan minyak tidak larut dalam air.'],
-        ['Jenuh', 'Larutan yang sudah penuh: tidak bisa melarutkan zat padat lagi.'],
-        ['Campuran', 'Dua zat atau lebih yang bersama-sama tetapi masih bisa dipisahkan, seperti pasir dan air.'],
+        ['Larut', 'Terpisah menjadi partikel yang terlalu kecil untuk dilihat dan menyebar di dalam zat cair.'],
+        ['Larutan', 'Campuran bening dari zat cair dan bahan yang larut di dalamnya, misalnya air gula.'],
+        ['Partikel', 'Bagian sangat kecil yang menyusun semua benda. Mikroskop biasa pun tidak bisa menunjukkannya.'],
+        ['Jenuh', 'Penuh: larutan ini tidak bisa melarutkan bahan itu lagi.'],
+        ['Meleleh', 'Berubah dari padat menjadi cair karena panas, tanpa air.'],
+        ['Uji yang adil', 'Percobaan yang hanya mengubah satu hal, sedangkan yang lain tetap sama.'],
       ],
     },
     misconceptions: {
       en: [
-        ['When sugar dissolves it disappears and is gone.', 'The sugar is still in the water, just in pieces too small to see. Taste the water, or let it dry out, and the sugar comes back.'],
-        ['If something makes the water cloudy, it has dissolved.', 'Cloudy water means the bits are still big enough to block light, like flour. A real solution is clear. Flour will slowly settle to the bottom.'],
-        ['You can keep dissolving sugar for ever if you stir long enough.', 'Stirring only makes dissolving faster. Once the water is saturated, stirring will not make any more sugar dissolve. Only warming the water helps.'],
-        ['Stirring makes sugar melt.', 'Melting needs heat and happens without water, like ice turning to water. In the glass the sugar dissolves: it mixes into the water.'],
+        ['When sugar dissolves, it is gone.', 'It is still there, in particles too small to see. The water tastes sweet, and the scale still shows the sugar.'],
+        ['Sugar melts in water.', 'Melting needs only heat. In water the sugar dissolves, also when the water is cold.'],
+        ['If you stir long enough, any amount of sugar dissolves.', 'Stirring only saves time. When the water is saturated, stirring does not help any more.'],
+        ['Flour dissolves, because it spreads all through the water.', 'The water becomes cloudy: the grains of flour are still big enough to stop the light. They settle when you wait. A solution is clear.'],
       ],
       id: [
-        ['Ketika gula larut, gula menghilang dan lenyap.', 'Gula masih ada di dalam air, hanya dalam bagian yang terlalu kecil untuk dilihat. Cicipi airnya, atau biarkan airnya mengering, maka gula akan muncul kembali.'],
-        ['Jika sesuatu membuat air keruh, zat itu telah larut.', 'Air keruh berarti butirannya masih cukup besar untuk menghalangi cahaya, seperti tepung. Larutan sejati bening. Tepung perlahan akan mengendap ke dasar.'],
-        ['Kamu bisa terus melarutkan gula selamanya asal mengaduk cukup lama.', 'Mengaduk hanya membuat gula larut lebih cepat. Setelah airnya jenuh, mengaduk tidak akan melarutkan gula lagi. Hanya menghangatkan air yang membantu.'],
-        ['Mengaduk membuat gula meleleh.', 'Meleleh membutuhkan panas dan terjadi tanpa air, seperti es menjadi air. Di dalam gelas gula melarut: gula bercampur ke dalam air.'],
+        ['Kalau gula larut, gulanya hilang.', 'Gulanya masih ada, dalam bentuk partikel yang terlalu kecil untuk dilihat. Airnya terasa manis, dan timbangan masih menunjukkan gulanya.'],
+        ['Gula meleleh di dalam air.', 'Untuk meleleh hanya perlu panas. Di dalam air gula larut, juga kalau airnya dingin.'],
+        ['Kalau diaduk cukup lama, gula sebanyak apa pun akan larut.', 'Mengaduk hanya menghemat waktu. Kalau airnya sudah jenuh, mengaduk tidak membantu lagi.'],
+        ['Tepung larut, karena menyebar ke seluruh air.', 'Airnya menjadi keruh: butir tepung masih cukup besar untuk menahan cahaya. Butir itu mengendap kalau ditunggu. Larutan itu bening.'],
       ],
     },
     realWorld: {
       en: [
-        'Sugar dissolves faster in hot tea than in iced tea, and you can dissolve far more of it in the hot tea.',
-        'Sea water is a solution of salt in water. When the water dries up in salt pans, the salt is left behind.',
-        'Salad dressing separates into an oil layer and a vinegar layer because oil does not dissolve in water.',
-        'Muddy river water is cloudy because soil does not dissolve; left in a jar, the soil settles to the bottom.',
+        'Sea water is a solution of salt. In salt ponds the sun dries up the water, and the salt is left.',
+        'Syrup is water with very much sugar in it. It is cooked hot, so that the water can hold so much.',
+        'Fine sugar is used for cold drinks, because it dissolves quickly there.',
+        'River water after rain is brown and cloudy: the soil in it has not dissolved. In a jar it settles to the bottom.',
       ],
       id: [
-        'Gula larut lebih cepat dalam teh panas daripada teh es, dan kamu bisa melarutkan jauh lebih banyak gula dalam teh panas.',
-        'Air laut adalah larutan garam dalam air. Ketika airnya menguap di tambak garam, garamnya tertinggal.',
-        'Saus salad terpisah menjadi lapisan minyak dan lapisan cuka karena minyak tidak larut dalam air.',
-        'Air sungai yang berlumpur keruh karena tanah tidak larut; jika didiamkan dalam toples, tanah mengendap ke dasar.',
+        'Air laut adalah larutan garam. Di tambak garam, matahari mengeringkan airnya, dan garamnya tertinggal.',
+        'Sirop adalah air dengan sangat banyak gula. Sirop dimasak panas, supaya airnya bisa menampung gula sebanyak itu.',
+        'Untuk minuman dingin orang memakai gula yang halus, karena lebih cepat larut.',
+        'Air sungai sesudah hujan berwarna cokelat dan keruh: tanah di dalamnya tidak larut. Di dalam stoples, tanah itu mengendap ke dasar.',
       ],
     },
     questions: {
       en: [
-        { q: 'You add a spoonful of sugar to cold water and it takes 8 seconds to vanish. What two things could you do to make it vanish faster?', a: 'Warm the water and stir it. In warm water the particles move faster, so they bump the sugar apart more quickly. Stirring carries the dissolved sugar away from the grains and brings fresh water to them. It does not make the water hold more sugar.' },
-        { q: 'After three spoonfuls of salt, the fourth stays at the bottom even when you stir. What has happened?', a: 'The solution is saturated. The water is holding as much salt as it can, so the extra salt cannot dissolve.' },
-        { q: 'Flour makes the water white and cloudy. Has it dissolved? How do you know?', a: 'No. A dissolved solid makes a clear solution. The cloudiness shows the flour bits are still big, and if you wait they settle to the bottom.' },
+        { q: 'You drink tea with sugar from the top of the glass without stirring, and it is hardly sweet. The last sip is very sweet. Why?', a: 'The sugar dissolved at the bottom, where it lay. Without stirring, its particles spread very slowly, so the sweet part stays below. Stirring mixes them through the whole glass.' },
+        { q: 'Salt water stands in a flat dish in the sun for some days. What do you see at the end, and what does that show?', a: 'White salt is left in the dish. Only the water has gone into the air. So the salt was in the water all the time.' },
+        { q: 'How could you separate sand and salt that got mixed up?', a: 'Put the mixture into water and stir: the salt dissolves, the sand does not. Pour the water through a cloth, which holds the sand back. Let the water dry up, and the salt is left.' },
       ],
       id: [
-        { q: 'Kamu menambahkan sesendok gula ke air dingin dan butuh 8 detik sampai gula menghilang. Dua hal apa yang bisa kamu lakukan agar lebih cepat?', a: 'Menghangatkan air dan mengaduknya. Di air hangat, partikel air bergerak lebih cepat, sehingga lebih cepat memecah gula. Mengaduk membawa gula yang sudah larut menjauh dari butiran gula dan mendatangkan air baru ke sana. Mengaduk tidak membuat air bisa menampung lebih banyak gula.' },
-        { q: 'Setelah tiga sendok garam, sendok keempat tetap tinggal di dasar walaupun diaduk. Apa yang terjadi?', a: 'Larutannya sudah jenuh. Air sudah menampung garam sebanyak yang ia bisa, sehingga garam tambahan tidak bisa larut.' },
-        { q: 'Tepung membuat air menjadi putih dan keruh. Apakah tepung larut? Bagaimana kamu tahu?', a: 'Tidak. Zat padat yang larut membentuk larutan bening. Kekeruhan menunjukkan butiran tepung masih besar, dan jika ditunggu, tepung mengendap ke dasar.' },
+        { q: 'Kamu minum teh bergula dari bagian atas gelas tanpa mengaduknya, dan rasanya hampir tidak manis. Tegukan terakhir sangat manis. Mengapa?', a: 'Gulanya larut di dasar, tempat gula itu berada. Tanpa diaduk, partikelnya menyebar sangat lambat, sehingga bagian yang manis tetap di bawah. Mengaduk mencampurnya ke seluruh gelas.' },
+        { q: 'Air garam dibiarkan di piring datar di bawah matahari selama beberapa hari. Apa yang akhirnya terlihat, dan apa artinya?', a: 'Garam putih tertinggal di piring. Hanya airnya yang pergi ke udara. Jadi, garam itu ada di dalam air sepanjang waktu.' },
+        { q: 'Bagaimana cara memisahkan pasir dan garam yang tercampur?', a: 'Masukkan campuran itu ke air dan aduk: garamnya larut, pasirnya tidak. Tuangkan airnya melalui kain yang menahan pasir. Biarkan airnya mengering, dan garamnya tertinggal.' },
       ],
+    },
+    quiz: {
+      en: [
+        { q: 'Use the sim: put 50 g of salt into fresh water at 20 °C and stir until the clock stops. How much salt is left at the bottom?', options: [
+          { text: '0 g', why: 'Look at the bottom of the glass when the clock has stopped, and read “not dissolved” under the picture.' },
+          { text: '14 g', right: true, why: 'Yes. 36 g have dissolved, then the water is saturated. 50 g − 36 g = 14 g stay at the bottom.' },
+          { text: '36 g', why: 'That is the part that has dissolved. The question asks for the rest.' },
+          { text: '50 g', why: 'Salt does dissolve in water: 100 g of water can hold a part of it.' },
+        ] },
+        { q: 'A jug holds 500 g of water. You stir 20 g of sugar into it until you cannot see the sugar any more. What do water and sugar weigh together now?', options: [
+          { text: '500 g', why: 'Then the sugar would weigh nothing. But it is still in the water, only too fine to see.' },
+          { text: 'A little less than 500 g', why: 'Nothing has left the jug, so the mass cannot get smaller.' },
+          { text: '520 g', right: true, why: 'Yes: 500 g + 20 g. Dissolving does not take anything away.' },
+        ] },
+        { q: 'Rina stirs sugar into cold water. After a minute the water is clear and she sees no sugar. What has happened to the sugar?', options: [
+          { text: 'It has dissolved: its particles have spread out in the water.', right: true, why: 'Yes. They are too small to see, but you can taste them.' },
+          { text: 'It has melted.', why: 'Melting needs heat, and dry sugar only melts far above the temperature of boiling water. This water is cold.' },
+          { text: 'It has turned into water.', why: 'Sugar particles stay sugar particles. When the water dries up, the sugar is left.' },
+          { text: 'It has disappeared.', why: 'You cannot see it, but the water tastes sweet, and the scale would still show the sugar.' },
+        ] },
+        { q: 'Budi stirs sugar into cold tea until no more dissolves. Some sugar still lies at the bottom. What lets him dissolve this rest too?', options: [
+          { text: 'Stirring for ten more minutes', why: 'The tea is saturated. Stirring only makes dissolving faster, it does not make room for more.' },
+          { text: 'Crushing the rest into powder', why: 'Powder dissolves faster, but this tea is full. It cannot hold more, however fine the sugar is.' },
+          { text: 'Adding more sugar', why: 'Then even more lies at the bottom: the tea is already full.' },
+          { text: 'Warming the tea', right: true, why: 'Yes. Warm water can hold much more sugar than cold water. More tea would help as well.' },
+        ] },
+      ],
+      id: [
+        { q: 'Pakai simulasi: masukkan 50 g garam ke air baru bersuhu 20 °C dan aduk sampai jam berhenti. Berapa garam yang tertinggal di dasar?', options: [
+          { text: '0 g', why: 'Lihat dasar gelas saat jam sudah berhenti, dan baca “tidak larut” di bawah gambar.' },
+          { text: '14 g', right: true, why: 'Ya. Yang larut 36 g, lalu airnya jenuh. 50 g − 36 g = 14 g tinggal di dasar.' },
+          { text: '36 g', why: 'Itu bagian yang larut. Yang ditanyakan sisanya.' },
+          { text: '50 g', why: 'Garam larut dalam air: 100 g air bisa menampung sebagian garam itu.' },
+        ] },
+        { q: 'Sebuah teko berisi 500 g air. Kamu mengaduk 20 g gula ke dalamnya sampai gulanya tidak terlihat lagi. Berapa berat air dan gula bersama-sama sekarang?', options: [
+          { text: '500 g', why: 'Kalau begitu, gulanya tidak punya berat. Padahal gula itu masih ada di dalam air, hanya terlalu halus untuk dilihat.' },
+          { text: 'Sedikit kurang dari 500 g', why: 'Tidak ada yang keluar dari teko, jadi beratnya tidak mungkin berkurang.' },
+          { text: '520 g', right: true, why: 'Ya: 500 g + 20 g. Saat larut, tidak ada yang hilang.' },
+        ] },
+        { q: 'Rina mengaduk gula ke dalam air dingin. Setelah satu menit airnya bening dan gulanya tidak terlihat. Apa yang terjadi pada gulanya?', options: [
+          { text: 'Gulanya larut: partikelnya menyebar di dalam air.', right: true, why: 'Ya. Partikelnya terlalu kecil untuk dilihat, tetapi rasanya manis.' },
+          { text: 'Gulanya meleleh.', why: 'Untuk meleleh perlu panas, dan gula kering baru meleleh jauh di atas suhu air mendidih. Air ini dingin.' },
+          { text: 'Gulanya berubah menjadi air.', why: 'Partikel gula tetap partikel gula. Kalau airnya mengering, gulanya tertinggal.' },
+          { text: 'Gulanya lenyap.', why: 'Gulanya tidak terlihat, tetapi airnya terasa manis, dan timbangan masih akan menunjukkan gula itu.' },
+        ] },
+        { q: 'Budi mengaduk gula ke dalam teh dingin sampai tidak ada lagi yang larut. Masih ada gula di dasar. Apa yang bisa melarutkan sisa itu juga?', options: [
+          { text: 'Mengaduk sepuluh menit lagi', why: 'Tehnya sudah jenuh. Mengaduk hanya mempercepat, tidak membuat tempat untuk gula tambahan.' },
+          { text: 'Menghancurkan sisanya menjadi halus', why: 'Gula halus lebih cepat larut, tetapi teh ini sudah penuh. Sehalus apa pun gulanya, tehnya tidak bisa menampung lagi.' },
+          { text: 'Menambahkan gula lagi', why: 'Sisa di dasar malah bertambah: tehnya sudah penuh.' },
+          { text: 'Menghangatkan tehnya', right: true, why: 'Ya. Air hangat bisa menampung jauh lebih banyak gula daripada air dingin. Menambah teh juga membantu.' },
+        ] },
+      ],
+    },
+    teacher: {
+      en: {
+        goal: 'Students show with a scale that dissolved sugar is still there, and find out with fair tests what changes the speed of dissolving and what changes the amount that dissolves.',
+        time: 'Two lessons of 35 minutes. First lesson: the sugar cube on the scale, and lab steps 1 to 4. Second lesson: lab steps 5 and 6, the conclusion and the quiz.',
+        before: [
+          'Show a real sugar cube and a glass of water. Ask: “Where will the sugar be in ten minutes?” Collect the answers on the board and do not judge them yet.',
+          'Let every student write the prediction before the first test.',
+        ],
+        during: [
+          'Groups of two or three: one sets the sim, one reads the clock, one records. After each test they press Fresh water.',
+          'Ask before every step: “What do you change? What stays the same?”',
+          'In steps 5 and 6 the time column shows a dash, because several portions went in. The column “Dissolved” counts there.',
+        ],
+        after: [
+          'Come back to the question at the start. Which readings of the scale answer it?',
+          'Do it for real if you can: a glass of warm water, a glass of cold water, a spoon of sugar in each, no stirring. Use water that is warm to the hand, not hot. Real times differ from the sim, but the order should be the same. Powdered sugar from a shop often contains some starch, which makes the water a little cloudy.',
+        ],
+        answers: [
+          'Lab, times: sugar cube 7:55, granulated sugar 3:36, powdered sugar 1:16, sugar cube stirred 1:35, sugar cube at 80 °C 0:51 (a second more or less is possible).',
+          'Lab, amounts: 202 g of sugar at 20 °C, 289 g at 60 °C. At 20 °C it takes 5 portions of 50 g until some stays (4 portions, 200 g, just dissolve), at 60 °C it takes 6.',
+          'Prediction: smaller pieces, stirring and warmth all make it faster. Only warmth lets the water hold more.',
+          'Try this 1: the scale shows 100 g, then 105 g during and after. The sugar is spread out in the water.',
+          'Try this 2: only salt dissolves; the water is clear again and nothing lies at the bottom. Sand stays at the bottom, flour makes the water cloudy and settles, oil gathers on top.',
+          'Try this 3: salt 36 g at 20 °C and 37 g at 60 °C; sugar 202 g and 289 g. Warmth hardly helps with salt, but a lot with sugar.',
+        ],
+        listen: '“It has melted” and “it is gone”. Ask back: “Was the water hot? What does the scale say?” Also “stir longer, then it will all dissolve” when the water is saturated.',
+        oneDevice: 'Show the sim on the wall. For each test the class first votes: faster, slower or the same? One student sets it, all count the time, one writes the table on the board. Let a new student read the scale each time.',
+      },
+      id: {
+        goal: 'Murid menunjukkan dengan timbangan bahwa gula yang larut masih ada, dan menyelidiki dengan uji yang adil apa yang mengubah kecepatan larut dan apa yang mengubah banyaknya bahan yang larut.',
+        time: 'Dua jam pelajaran (2 × 35 menit). Pelajaran pertama: gula kubus di atas timbangan, dan langkah lab 1 sampai 4. Pelajaran kedua: langkah 5 dan 6, kesimpulan, dan kuis.',
+        before: [
+          'Tunjukkan gula kubus sungguhan (atau sebongkah kecil gula) dan segelas air. Tanyakan: “Di mana gulanya sepuluh menit lagi?” Tulis jawaban murid di papan dan jangan dinilai dulu.',
+          'Minta setiap murid menulis prediksi sebelum percobaan pertama.',
+        ],
+        during: [
+          'Kelompok dua atau tiga orang: satu mengatur simulasi, satu membaca jam, satu mencatat. Sesudah setiap uji mereka menekan Air baru.',
+          'Sebelum setiap langkah tanyakan: “Apa yang kamu ubah? Apa yang tetap sama?”',
+          'Pada langkah 5 dan 6 kolom waktu berisi tanda strip, karena gulanya masuk beberapa kali. Di sana yang penting kolom “Larut”.',
+        ],
+        after: [
+          'Kembali ke pertanyaan di awal. Angka timbangan mana yang menjawabnya?',
+          'Kalau bisa, lakukan sungguhan: segelas air hangat, segelas air dingin, masing-masing sesendok gula, tanpa diaduk. Pakai air suam-suam kuku, bukan air panas. Waktu sebenarnya berbeda dari simulasi, tetapi urutannya seharusnya sama. Gula halus dari toko sering mengandung sedikit pati, sehingga airnya agak keruh.',
+        ],
+        answers: [
+          'Lab, waktu: gula kubus 7:55, gula pasir 3:36, gula halus 1:16, gula kubus diaduk 1:35, gula kubus pada 80 °C 0:51 (bisa berbeda satu detik).',
+          'Lab, banyaknya: 202 g gula pada 20 °C, 289 g pada 60 °C. Pada 20 °C perlu 5 kali 50 g sampai ada yang tersisa (4 kali, yaitu 200 g, masih larut semua), pada 60 °C perlu 6 kali.',
+          'Prediksi: potongan lebih kecil, pengadukan, dan suhu yang lebih tinggi membuatnya lebih cepat. Hanya suhu yang membuat air bisa menampung lebih banyak.',
+          'Coba ini 1: timbangan menunjukkan 100 g, lalu 105 g selama dan sesudah gula larut. Gulanya menyebar di dalam air.',
+          'Coba ini 2: hanya garam yang larut; airnya bening lagi dan tidak ada yang tinggal di dasar. Pasir tetap di dasar, tepung membuat air keruh lalu mengendap, minyak berkumpul di atas.',
+          'Coba ini 3: garam 36 g pada 20 °C dan 37 g pada 60 °C; gula 202 g dan 289 g. Untuk garam, suhu hampir tidak berpengaruh, tetapi untuk gula pengaruhnya besar.',
+        ],
+        listen: '“Gulanya meleleh” dan “gulanya hilang”. Tanyakan balik: “Apakah airnya panas? Berapa angka di timbangan?” Juga “aduk saja lebih lama, nanti larut semua” padahal airnya sudah jenuh.',
+        oneDevice: 'Tampilkan simulasi di dinding. Sebelum setiap uji, kelas menebak dulu: lebih cepat, lebih lambat, atau sama? Satu murid mengatur, semua mengamati jamnya, satu murid menulis tabel di papan. Minta murid yang berbeda membaca timbangan setiap kali.',
+      },
     },
   },
 };

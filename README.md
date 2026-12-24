@@ -118,7 +118,7 @@ Counts overlap because many sims span two levels. Primary sims use big controls,
 | Energy Roller Coaster | Shape a roller-coaster track by dragging six control points, place the cart at any height and release it. |
 | Sound Travels | Ring a bell and watch the sound travel to an ear 1 km away. |
 | Wave Anatomy | A transverse wave on a rope and a longitudinal wave in a spring run side by side from the same source. |
-| The Bent Straw | Put a straw in a glass and pour in water. |
+| The Bent Straw | Pour water into a glass with a straw, see it as your eye would, and measure how deep things seem to be. |
 | Moving Magnet, Flowing Current | Push a bar magnet through a coil of wire and watch a galvanometer needle kick one way as it enters and the other way as it leaves. |
 | Energy Chain | Build a chain from parts such as the Sun, a plant, a child and a lamp, send 100 units of energy through it, and count what is still useful at the end. |
 | The Eye and Corrective Lenses | Look inside an eye as it tries to focus light from an object onto the retina. |
@@ -128,7 +128,7 @@ Counts overlap because many sims span two levels. Primary sims use big controls,
 | Levers: Tools and the Body | Pick a crowbar, a wheelbarrow, a pair of tweezers or your own forearm, and drag the point where the effort pushes. |
 | Pressure and Depth | Punch three holes in a tall bottle and watch the water jets: the deepest hole's jet leaves fastest. |
 | Measure It! | Read a virtual ruler, a vernier caliper and a dial balance. |
-| Mirror Game | A torch shines a beam of light across the room. |
+| Mirror Game | Shine a torch on a mirror, measure both angles, find where the image seems to be, and guide the light through three puzzles. |
 | Motion Graphs | Drive a car along a straight road with a velocity slider, or pick a preset: constant speed, speeding up, slowing down or stop-and-go. |
 | Force, Mass, Acceleration | Push a cart along a 12 m track with a force you choose (0–50 N), change its mass (1–10 kg) and switch friction on or off. |
 | Pressure: Pins and Snowshoes | Press the same weight into sand through a pin tip, a stiletto heel, a flat shoe or a snowshoe and watch how deep each one sinks. |
@@ -178,7 +178,7 @@ Counts overlap because many sims span two levels. Primary sims use big controls,
 | Density Lab | Drag blocks of wood, ice, plastic, aluminium, iron, gold, cork and a mystery material onto a balance to read their mass, then into a measuring cylinder to find their volume from the water that rises. |
 | Particle Model of Matter | Particles in a box with a movable piston. |
 | Food Label Detective | Pick a packaged snack or drink and read its ingredient list like a detective. |
-| Dissolve It! | Drop a spoonful of sugar, salt, sand, flour or oil into a glass of water and watch what happens. |
+| Dissolve It! | Add sugar, salt, sand, flour or oil to a glass of water on a kitchen scale, time how fast it dissolves, and find out how much the water can hold. |
 | Electrolytes and Conductivity | Lower a conductivity tester into a beaker of NaCl, HCl, NaOH, acetic acid, ammonia, sugar, ethanol or pure water and set the concentration. |
 | Hydrocarbon Builder | Click grid positions to build a carbon chain of 1–8 atoms, cycle each C–C bond through single, double and triple, and hang methyl branches above or below the chain. |
 | Ionic or Covalent? | Pick any two elements from a mini periodic table and watch what their valence electrons do: jump across to make ions and a crystal lattice, get shared in a Lewis-dot overlap, or pool into a sea of electrons between metal cations. |
@@ -222,10 +222,10 @@ Counts overlap because many sims span two levels. Primary sims use big controls,
 | Fermentation Lab | Mix yeast and sugar in a flask, stretch a balloon over the neck and watch carbon dioxide inflate it. |
 | Two Loops of Blood | Watch blood travel twice through the heart on every round trip: a short loop to the lungs to pick up oxygen and a long loop around the body to deliver it. |
 | The Kidney Filter | Follow water, glucose, salt and urea through a single nephron: filtered out of the blood in the glomerulus, reabsorbed along the tubule, and what is left leaves as urine. |
-| Blood Journey | Follow a drop of blood around the body. |
+| Blood Journey | Look into a beating heart, choose the way of a drop of blood stop by stop, and measure the pulse of a boy who sits, walks and runs. |
 | Classification Key | A mystery organism appears: is it a frog, a shark, a spider or a mango tree? |
 | My Five Senses | Ask the eyes, ears, nose, tongue and skin of a child about ten things, guess what is in the bag, and measure how well the skin feels two points. |
-| Pond Life | A pond is a small world. |
+| Pond Life | Sort the living and non-living parts of a village pond, then change one thing and follow the algae, the fish and the oxygen by day and night. |
 | River Health | A river flows past a village, a farm and a factory. |
 | Immune Response and Vaccines | Infect a body with a pathogen and watch the innate response (phagocytes) buy time while the adaptive response builds: helper T cells activate B cells, which clone into plasma cells that pour out antibodies and leave memory cells behind. |
 | Hormones of the Menstrual Cycle | Slide through a 28-day cycle and watch four hormone curves (FSH, LH, oestrogen, progesterone) drive what happens in the ovary and the uterus: a follicle grows, the LH surge triggers ovulation on day 14, the corpus luteum pumps out progesterone and the endometrium thickens to about 12 mm before it is shed. |
@@ -393,9 +393,9 @@ Counts overlap because many sims span two levels. Primary sims use big controls,
 | System of Linear Equations | Two lines on the plane. |
 | Ratio and Proportion | Mix blue and yellow paint to make green, or concentrate and water to make juice. |
 | Angles on Lines | Drag a transversal across two parallel lines and watch the eight angles update. |
-| Factors and Multiples | Pick two numbers and watch a long number strip light up: blue for the multiples of one, orange for the multiples of the other, and glowing green where they meet. |
+| Factors and Multiples | Lay tiles into every rectangle a number can make, then find the GCF and the LCM of two numbers. |
 | Translate, Reflect, Rotate, Dilate | Drag the corners of a triangle or quadrilateral on a coordinate grid, then choose a transformation: slide it by (dx, dy), reflect it in the x-axis, y-axis or the line y = x, rotate it by 90°, 180° or 270° about the origin or a centre you pick, or enlarge it by a factor k. |
-| Angle Explorer | Drag the arm around and watch the protractor read the angle in degrees. |
+| Angle Explorer | Lay a school protractor on an angle, read the right row of numbers, and find out what the corners of every triangle add up to. |
 | Area and Perimeter | Lay out a garden in metres or a mosaic in centimetres, count the squares inside, then walk along the edge. |
 | Picture Graphs and Bar Charts | Sort a crate of fruit, or ask your class, and watch tally marks, a picture graph with a key and a bar chart grow together. |
 | Circle Explorer | Change the radius with a slider and drag the point on the rim to open or close a central angle. |
@@ -490,7 +490,7 @@ Counts overlap because many sims span two levels. Primary sims use big controls,
 | Methane vs CO₂ | A pulse of methane is ~80× more warming than the same mass of CO₂ over 20 years — but methane decays from the atmosphere with a 12-year e-folding time, while CO₂ lingers for centuries. |
 | Ozone Layer & CFCs | Stratospheric ozone (O₃) is created and destroyed naturally by the Chapman cycle. |
 | Forest, Rain and Flood | Send the same storm over a slope with forest and a cleared one, follow where the rain goes, and read the river on a staff. |
-| Energy Saver House | Look inside a house and switch its appliances on and off: lights, air conditioner, fan, TV, fridge and water heater. |
+| Energy Saver House | Follow the electricity of a house for one day in watts and kilowatt-hours, and make a plan for a smaller bill. |
 
 ---
 

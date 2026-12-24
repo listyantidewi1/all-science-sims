@@ -9,6 +9,29 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.28.0] — A fourth set of rebuilt primary sims
+
+### Changed
+
+Rebuilt in the same way as the sims of 1.25.0 to 1.27.0: pictures that look like the real things, a lab, a quiz that explains each answer, notes for the teacher, and all texts in English and Indonesian.
+
+- **Dissolve It!**: a glass of water on a kitchen scale. Students time sugar cubes, granulated and powdered sugar, compare salt, sand, flour and oil, and find out how many grams the water can hold. The scale shows that dissolved sugar has not gone.
+- **Angle Explorer**: a sheet of paper and a school protractor with two rows of numbers. Students choose the right row, read and name the angle, tear off the corners of a triangle to see why they make 180°, and compare the four angles where two lines cross.
+- **Blood Journey**: a beating heart cut open. Students choose the way of a drop of blood stop by stop, and measure how the pulse and the time for one round change when a boy sits, walks and runs.
+- **Factors and Multiples**: glazed tiles in rectangles for factors and prime numbers, equal rows for the GCF (FPB), and two trains of tiles whose ends must meet for the LCM (KPK).
+- **Pond Life**: a village pond with snakeheads, small fish, a heron, a snail and very tiny living things. Students sort living and non-living parts, follow who eats whom, and measure algae, fish and oxygen over days and nights.
+- **The Bent Straw**: the glass as the eye sees it, calculated with Snell's law, beside a view from the side with the way of the light. A hidden coin in a bowl appears when water is poured in.
+- **Energy Saver House**: a house cut open, with a dial for watts and a meter for kilowatt-hours. The bill uses the PLN price of class R-1 (1,300 and 2,200 VA) for October to December 2026.
+- **Mirror Game**: a torch, a mirror and a protractor, a toy duck and its image, a robot that shows what a mirror really swaps, and three puzzles.
+
+### Fixed
+
+- **Dissolve It!** said that sugar and salt "disappear", and counted the limit in spoonfuls. It is now measured in grams.
+- **Blood Journey**: left and right are correct as seen from the front, blood with less oxygen is dark red and not blue, and arteries and veins are told apart by their direction.
+- **Pond Life**: fertiliser no longer lowers the oxygen at once. First the algae grow; the oxygen falls at night and when they die and rot.
+- **Energy Saver House** keeps power and energy apart, and warns when the fridge is switched off for too long.
+- **Mirror Game** shows that a mirror swaps front and back, not left and right.
+
 ## [1.27.0] — A third set of rebuilt primary sims
 
 ### Changed
