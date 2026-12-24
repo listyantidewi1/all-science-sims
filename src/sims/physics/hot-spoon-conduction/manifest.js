@@ -3,10 +3,10 @@ export default {
   subject: 'physics',
   title: { en: 'Which Spoon Gets Hot?', id: 'Sendok Mana yang Panas?' },
   description: {
-    en: 'Three spoons stand in a cup of hot water: one metal, one wood, one plastic. A pat of butter sits on each handle. Watch the heat creep up the spoons as colour, and see which pat of butter melts and slides off first. Change the water temperature and time it with the stopwatch.',
-    id: 'Tiga sendok berdiri dalam secangkir air panas: satu logam, satu kayu, satu plastik. Sepotong mentega menempel di tiap gagang. Lihat panas merambat naik di sendok sebagai warna, dan amati mentega mana yang meleleh dan jatuh lebih dulu. Ubah suhu air dan ukur waktunya dengan stopwatch.',
+    en: 'Five spoons of wood, steel, plastic, aluminium and ceramic stand in the same hot water. A bead sticks to each handle with butter: when the handle gets warm, the butter melts and the bead falls. Time the beads, look at the particles inside a spoon, and find out why some things feel colder than others in the same room.',
+    id: 'Lima sendok dari kayu, baja, plastik, aluminium, dan keramik berdiri di air panas yang sama. Di tiap gagang menempel satu manik dengan mentega: kalau gagangnya menghangat, mentega meleleh dan maniknya jatuh. Ukur waktunya, lihat partikel di dalam sendok, dan cari tahu mengapa di ruangan yang sama ada benda yang terasa lebih dingin daripada benda lain.',
   },
-  topics: ['heat', 'conduction', 'materials', 'conductors and insulators'],
+  topics: ['heat', 'conduction', 'materials', 'conductors and insulators', 'temperature'],
   grade: [5, 6],
   hasLab: true,
   details: () => import('./details.js'),

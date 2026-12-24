@@ -23,7 +23,7 @@ const LIMIT = 2000;   // cm: a longer shadow cannot be measured in a yard
 const TAU = Math.PI * 2;
 const STARS = Array.from({ length: 90 }, (_, i) => [((i * 97 + 13) % 211) / 211, ((i * 53 + 7) % 157) / 157, 0.45 + (i % 4) * 0.25]);
 const wrap = (v, n) => ((v % n) + n) % n;
-const clock = (h) => { const m = Math.round(h * 60); return `${String(Math.floor(m / 60) % 24).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`; };
+const clock = (h, dot = T(':', '.')) => { const m = Math.round(h * 60); return `${String(Math.floor(m / 60) % 24).padStart(2, '0')}${dot}${String(m % 60).padStart(2, '0')}`; };
 
 export function mount(rootEl) {
   const main = document.createElement('div');
@@ -369,7 +369,7 @@ export function mount(rootEl) {
     set: (v) => { const i = CITIES.findIndex((c) => c.id === v), h = timeS.value; if (i >= 0) { state.city = i; setClock(h); timeS.value = h; dirty = true; } },
   });
   const setClock = (h) => { state.now = wrap(h - city().utc, 24); };
-  const timeS = slider({ label: { en: 'Time in the chosen city', id: 'Waktu di kota yang dipilih' }, key: 'time', min: 0, max: 24, step: 0.25, value: 15, format: clock,
+  const timeS = slider({ label: { en: 'Time in the chosen city', id: 'Waktu di kota yang dipilih' }, key: 'time', min: 0, max: 24, step: 0.25, value: 15, format: (h) => clock(h),
     onInput: (v) => { pause(); setClock(v); } });
   const viewS = select({ label: { en: 'Look at the Earth', id: 'Lihat Bumi' }, key: 'view', value: 'side',
     options: [
@@ -383,7 +383,7 @@ export function mount(rootEl) {
   const playBtn = big(button({ label: label(), primary: true, onClick: () => { state.playing = !state.playing; playBtn.label = label(); } }));
   function pause() { if (state.playing) { state.playing = false; playBtn.label = label(); } }
   const presets = [[7, 'Morning', 'Pagi'], [12, 'Midday', 'Tengah hari'], [17, 'Late afternoon', 'Sore'], [21, 'Evening', 'Malam']]
-    .map(([h, en, id]) => big(button({ label: { en: `${en} ${clock(h)}`, id: `${id} ${clock(h)}` }, onClick: () => { pause(); setClock(h); timeS.value = h; } })));
+    .map(([h, en, id]) => big(button({ label: { en: `${en} ${clock(h, ':')}`, id: `${id} ${clock(h, '.')}` }, onClick: () => { pause(); setClock(h); timeS.value = h; } })));
   const time = document.createElement('div'); // right under the picture, so that a phone shows both at once
   time.style.cssText = 'display:grid;gap:var(--space-2)';
   time.append(timeS.el, row(playBtn));
@@ -398,9 +398,9 @@ export function mount(rootEl) {
       id: 'Panjang tongkat 1 meter. Kapan bayangannya paling pendek: pukul 9 pagi, pukul 12 siang, atau pukul 3 sore? Mengapa menurutmu begitu?',
     },
     procedure: [
-      { en: 'Choose Jakarta. Set the time to 07:00 and press Record.', id: 'Pilih Jakarta. Atur waktu ke 07:00, lalu tekan Catat.' },
-      { en: 'Stay in Jakarta. Do the same at 09:00, 12:00, 15:00 and 17:00.', id: 'Tetap di Jakarta. Lakukan hal yang sama pada 09:00, 12:00, 15:00, dan 17:00.' },
-      { en: 'Now set 21:00 and record.', id: 'Sekarang atur ke 21:00, lalu catat.' },
+      { en: 'Choose Jakarta. Set the time to 07:00 and press Record.', id: 'Pilih Jakarta. Atur waktu ke 07.00, lalu tekan Catat.' },
+      { en: 'Stay in Jakarta. Do the same at 09:00, 12:00, 15:00 and 17:00.', id: 'Tetap di Jakarta. Lakukan hal yang sama pada 09.00, 12.00, 15.00, dan 17.00.' },
+      { en: 'Now set 21:00 and record.', id: 'Sekarang atur ke 21.00, lalu catat.' },
       { en: 'Do not touch the time. Choose New York and record.', id: 'Jangan ubah waktunya. Pilih New York, lalu catat.' },
     ],
     columns: [

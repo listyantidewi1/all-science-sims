@@ -20,7 +20,7 @@ export default {
     ],
     id: [
       'Putar Bumi, lalu hentikan saat Jakarta berada di garis batas terang dan gelap. Pukul berapa di sana? Di mana anak itu melihat Matahari?',
-      'Atur Jakarta ke 12:00. Di kota mana saat itu tengah malam? Temukan kota itu di Bumi.',
+      'Atur Jakarta ke 12.00. Di kota mana saat itu tengah malam? Temukan kota itu di Bumi.',
       'Tetap di Jakarta. Pukul berapa Matahari terbit di sana? Pukul berapa jam di Jakarta saat Matahari terbit di Jayapura? Berapa lama Jakarta menunggu?',
     ],
   },
@@ -67,12 +67,12 @@ export default {
   ${child(0)}${child(90)}${child(180)}${child(270)}
   <path d="M302 103 A92 92 0 0 0 267 49" fill="none" stroke="#0d9488" stroke-width="2.5"/>
   <path d="M261 43l12 2.5l-7.5 9z" fill="#0d9488"/>
-  <text x="212" y="14" text-anchor="middle">${L('sunrise, 06:00', 'terbit, 06:00')}</text>
-  <text x="212" y="240" text-anchor="middle">${L('sunset, 18:00', 'terbenam, 18:00')}</text>
+  <text x="212" y="14" text-anchor="middle">${L('sunrise, 06:00', 'terbit, 06.00')}</text>
+  <text x="212" y="240" text-anchor="middle">${L('sunset, 18:00', 'terbenam, 18.00')}</text>
   <text x="122" y="143" text-anchor="middle">${L('noon,', 'tengah hari,')}</text>
-  <text x="122" y="157" text-anchor="middle">12:00</text>
+  <text x="122" y="157" text-anchor="middle">${L('12:00', '12.00')}</text>
   <text x="318" y="143" text-anchor="middle">${L('midnight,', 'tengah malam,')}</text>
-  <text x="318" y="157" text-anchor="middle">00:00</text>
+  <text x="318" y="157" text-anchor="middle">${L('00:00', '00.00')}</text>
   <text x="358" y="40" text-anchor="end">${L('the Earth turns', 'Bumi berputar')}</text>
 </svg>`;
       },
@@ -133,10 +133,10 @@ export default {
         'In winter, many football matches in England start at 20:00 there. In Jakarta it is then 03:00 at night, already the next day.',
       ],
       id: [
-        'Pada bulan Januari, panggilan video dari Jakarta pukul 19:00 diterima sepupu di New York pukul 07:00 pagi, pada tanggal yang sama.',
-        'Di Jayapura Matahari terbit sekitar dua seperempat jam lebih awal daripada di Jakarta. Saat sekolah di sana mulai pukul 07:00, di Jakarta baru pukul 05:00.',
+        'Pada bulan Januari, panggilan video dari Jakarta pukul 19.00 diterima sepupu di New York pukul 07.00 pagi, pada tanggal yang sama.',
+        'Di Jayapura Matahari terbit sekitar dua seperempat jam lebih awal daripada di Jakarta. Saat sekolah di sana mulai pukul 07.00, di Jakarta baru pukul 05.00.',
         'Jam matahari menunjukkan waktu dengan bayangan sebuah batang. Di beberapa masjid tua, tongkat di halaman (tongkat istiwa) dipakai untuk menentukan waktu salat Zuhur dan Asar.',
-        'Pada musim dingin, pertandingan sepak bola di Inggris sering dimulai pukul 20:00 waktu setempat. Di Jakarta saat itu pukul 03:00 dini hari, dan sudah hari berikutnya.',
+        'Pada musim dingin, pertandingan sepak bola di Inggris sering dimulai pukul 20.00 waktu setempat. Di Jakarta saat itu pukul 03.00 dini hari, dan sudah hari berikutnya.',
       ],
     },
     questions: {
@@ -146,9 +146,9 @@ export default {
         { q: 'It is Monday 07:00 in Jakarta. What time and what day is it in New York?', a: 'It is 19:00 on Sunday. New York is 12 hours behind Jakarta, so its clock still shows the evening of the day before.' },
       ],
       id: [
-        { q: 'Atur Jakarta ke 17:00. Seberapa tinggi Matahari, dan ke arah mana bayangannya? Mengapa?', a: 'Matahari rendah di barat, 13° di atas cakrawala. Bayangan mengarah ke timur, menjauhi Matahari, dan panjangnya 429 cm.' },
-        { q: 'Bandingkan Jakarta pukul 12:00 dengan London pukul 12:00. Di kota mana bayangannya lebih panjang? Apa yang berbeda pada Matahari?', a: 'Di London: 126 cm, sedangkan di Jakarta 11 cm. Jakarta dekat khatulistiwa, jadi pada tengah hari Matahari hampir tepat di atas kepala (84°). London jauh di utara, dan di sana Matahari lebih rendah (38°).' },
-        { q: 'Di Jakarta hari Senin pukul 07:00. Pukul berapa dan hari apa di New York?', a: 'Pukul 19:00 hari Minggu. Waktu di New York 12 jam lebih lambat daripada di Jakarta, jadi jam di sana masih menunjukkan malam hari sebelumnya.' },
+        { q: 'Atur Jakarta ke 17.00. Seberapa tinggi Matahari, dan ke arah mana bayangannya? Mengapa?', a: 'Matahari rendah di barat, 13° di atas cakrawala. Bayangan mengarah ke timur, menjauhi Matahari, dan panjangnya 429 cm.' },
+        { q: 'Bandingkan Jakarta pukul 12.00 dengan London pukul 12.00. Di kota mana bayangannya lebih panjang? Apa yang berbeda pada Matahari?', a: 'Di London: 126 cm, sedangkan di Jakarta 11 cm. Jakarta dekat khatulistiwa, jadi pada tengah hari Matahari hampir tepat di atas kepala (84°). London jauh di utara, dan di sana Matahari lebih rendah (38°).' },
+        { q: 'Di Jakarta hari Senin pukul 07.00. Pukul berapa dan hari apa di New York?', a: 'Pukul 19.00 hari Minggu. Waktu di New York 12 jam lebih lambat daripada di Jakarta, jadi jam di sana masih menunjukkan malam hari sebelumnya.' },
       ],
     },
     quiz: {
@@ -181,10 +181,10 @@ export default {
           { text: 'Bumi berputar ke arah timur dan membawa kita ke bagian yang terang.', why: 'Benar. Kita bergerak ke timur, jadi Matahari lebih dulu terlihat di sisi itu.', right: true },
           { text: 'Bulan menarik Matahari ke atas pada pagi hari.', why: 'Bulan tidak ada hubungannya dengan matahari terbit. Perhatikan apa yang bergerak di simulasi: hanya Bumi.' },
         ] },
-        { q: 'Atur Jakarta ke 15:00 di simulasi. Kota mana yang sedang gelap pada saat itu?', options: [
-          { text: 'London', why: 'Di sana pukul 08:00, dan Matahari sudah terbit.' },
-          { text: 'Jayapura', why: 'Di sana pukul 17:00. Matahari sudah rendah, tetapi belum terbenam.' },
-          { text: 'New York', why: 'Benar. Di sana pukul 03:00 dini hari. New York berada di sisi yang membelakangi Matahari.', right: true },
+        { q: 'Atur Jakarta ke 15.00 di simulasi. Kota mana yang sedang gelap pada saat itu?', options: [
+          { text: 'London', why: 'Di sana pukul 08.00, dan Matahari sudah terbit.' },
+          { text: 'Jayapura', why: 'Di sana pukul 17.00. Matahari sudah rendah, tetapi belum terbenam.' },
+          { text: 'New York', why: 'Benar. Di sana pukul 03.00 dini hari. New York berada di sisi yang membelakangi Matahari.', right: true },
           { text: 'Tidak ada: kalau di Jakarta siang, semua kota siang.', why: 'Matahari hanya menerangi separuh Bumi, jadi selalu ada tempat yang sedang malam.' },
         ] },
         { q: 'Sekarang pukul 4 sore. Kamu berdiri di halaman dan melihat bayanganmu. Seperti apa bayangan itu satu jam lagi?', options: [
@@ -192,10 +192,10 @@ export default {
           { text: 'Lebih pendek', why: 'Itu terjadi pada pagi hari, saat Matahari naik. Pada sore hari Matahari turun.' },
           { text: 'Sama panjang, karena kamu tidak bertambah tinggi', why: 'Tinggimu tetap sama, tetapi tinggi Matahari sudah berubah.' },
         ] },
-        { q: 'Di Jakarta pukul 17:45 dan Matahari masih terlihat sedikit. Temanmu di Jayapura menelepon. Apa yang ia lihat di luar?', options: [
-          { text: 'Sama seperti kamu: di seluruh Indonesia pukul 17:45.', why: 'Indonesia punya tiga zona waktu, karena sangat lebar dari barat ke timur.' },
-          { text: 'Sore yang terang: di Jayapura pukul 15:45.', why: 'Terbalik. Jayapura berada di timur dan waktunya dua jam lebih cepat daripada Jakarta.' },
-          { text: 'Langit gelap: di Jayapura pukul 19:45.', why: 'Benar. Jayapura lebih ke timur, jadi sudah lebih dulu berputar ke bagian yang gelap.', right: true },
+        { q: 'Di Jakarta pukul 17.45 dan Matahari masih terlihat sedikit. Temanmu di Jayapura menelepon. Apa yang ia lihat di luar?', options: [
+          { text: 'Sama seperti kamu: di seluruh Indonesia pukul 17.45.', why: 'Indonesia punya tiga zona waktu, karena sangat lebar dari barat ke timur.' },
+          { text: 'Sore yang terang: di Jayapura pukul 15.45.', why: 'Terbalik. Jayapura berada di timur dan waktunya dua jam lebih cepat daripada Jakarta.' },
+          { text: 'Langit gelap: di Jayapura pukul 19.45.', why: 'Benar. Jayapura lebih ke timur, jadi sudah lebih dulu berputar ke bagian yang gelap.', right: true },
         ] },
       ],
     },
@@ -246,12 +246,12 @@ export default {
           'Bandingkan grafik dengan bayangan yang diukur di halaman sekolah sendiri.',
         ],
         answers: [
-          'Prediksi: pukul 12:00. Bayangan di Jakarta: 333 cm pada 07:00, 95 cm pada 09:00, 11 cm pada 12:00, 108 cm pada 15:00, 429 cm pada 17:00, dan tidak ada pada 21:00.',
-          'Langkah terakhir: saat di Jakarta pukul 21:00, di New York pukul 09:00. Di sana siang dan bayangannya 154 cm. Pada pita ukur tampak lebih pendek, karena bayangan itu juga sedikit mengarah ke depan.',
-          'Mengapa 09:00 dan 15:00 sedikit berbeda: jam di Jakarta mengikuti waktu pada bujur 105° timur, sedangkan kotanya berada di 107°. Matahari paling tinggi di sana sekitar pukul 11:53.',
-          'Coba ini 1: sekitar 17:53 (dengan penggeser waktu: siang pada 17:45, malam pada 18:00). Matahari berada di cakrawala barat. Saat yang lain adalah matahari terbit, sekitar pukul 05:53, dengan Matahari di timur; untuk melihat Jakarta saat itu, lihatlah dari atas Kutub Utara.',
-          'Coba ini 2: New York, 00:00.',
-          'Coba ini 3: dengan langkah 15 menit, Matahari terlihat di Jakarta mulai 06:00 dan di Jayapura mulai 03:45 menurut jam Jakarta (05:45 di sana). Jakarta menunggu sekitar dua seperempat jam.',
+          'Prediksi: pukul 12.00. Bayangan di Jakarta: 333 cm pada 07.00, 95 cm pada 09.00, 11 cm pada 12.00, 108 cm pada 15.00, 429 cm pada 17.00, dan tidak ada pada 21.00.',
+          'Langkah terakhir: saat di Jakarta pukul 21.00, di New York pukul 09.00. Di sana siang dan bayangannya 154 cm. Pada pita ukur tampak lebih pendek, karena bayangan itu juga sedikit mengarah ke depan.',
+          'Mengapa 09.00 dan 15.00 sedikit berbeda: jam di Jakarta mengikuti waktu pada bujur 105° timur, sedangkan kotanya berada di 107°. Matahari paling tinggi di sana sekitar pukul 11.53.',
+          'Coba ini 1: sekitar 17.53 (dengan penggeser waktu: siang pada 17.45, malam pada 18.00). Matahari berada di cakrawala barat. Saat yang lain adalah matahari terbit, sekitar pukul 05.53, dengan Matahari di timur; untuk melihat Jakarta saat itu, lihatlah dari atas Kutub Utara.',
+          'Coba ini 2: New York, 00.00.',
+          'Coba ini 3: dengan langkah 15 menit, Matahari terlihat di Jakarta mulai 06.00 dan di Jayapura mulai 03.45 menurut jam Jakarta (05.45 di sana). Jakarta menunggu sekitar dua seperempat jam.',
         ],
         listen: '"Matahari sudah turun, jadi Matahari bergerak." Minta siswa meletakkan jari di Jakarta, memutar Bumi, lalu menyebutkan apa yang bergerak.',
         oneDevice: 'Tampilkan simulasi di satu layar. Seorang siswa mengatur waktu, kelas membaca panjang bayangan dengan lantang, dan semua mengisi lembar kerja cetak. Siswa lain berdiri di dekat lampu dan berputar di tempat ke arah kiri untuk memerankan Bumi.',

@@ -144,7 +144,7 @@ export default {
       ],
       id: [
         { q: 'Atur hari ke-2, ke-4, dan ke-6, lalu baca bagian yang terang. Apakah bertambah sama banyak setiap kali?', a: 'Tidak. Nilainya 4%, 17%, dan 36%. Kenaikannya makin besar: 13 lalu 19 poin. Di dekat bulan baru dan purnama, bagian terang berubah lambat; di dekat perbani, berubah cepat.' },
-        { q: 'Pada hari ke-15 sekitar pukul 19:00, Bulan rendah di timur. Di mana Matahari, dan mengapa itu cocok dengan purnama?', a: 'Matahari baru saja terbenam di barat, di sisi langit yang berlawanan. Bumi berada di antara keduanya, jadi kita melihat separuh yang terang tepat dari depan.' },
+        { q: 'Pada hari ke-15 sekitar pukul 19.00, Bulan rendah di timur. Di mana Matahari, dan mengapa itu cocok dengan purnama?', a: 'Matahari baru saja terbenam di barat, di sisi langit yang berlawanan. Bumi berada di antara keduanya, jadi kita melihat separuh yang terang tepat dari depan.' },
         { q: 'Di London, bagian terang Bulan pada hari ke-4 ada di kanan bawah, di Sydney di kiri bawah. Apakah fasenya berbeda?', a: 'Tidak. Di kedua kota, 17% piringan terang. Arah berdiri anak di Sydney terbalik dibandingkan anak di London, jadi gambarnya terputar.' },
       ],
     },
@@ -235,7 +235,7 @@ export default {
         during: [
           'Minta siswa mengikuti garis kuning dan garis biru di Bulan dengan jari. Di mana kedua garis itu berada bersama?',
           'Lab: mula-mula hanya harinya yang berubah, lalu hanya tempatnya. Tanyakan mengapa penting mengubah satu hal saja.',
-          'Pada hari ke-22, Bulan rendah di barat sekitar pukul 11:00 siang. Tanyakan siapa yang pernah melihat Bulan pada siang hari.',
+          'Pada hari ke-22, Bulan rendah di barat sekitar pukul 11.00 siang. Tanyakan siapa yang pernah melihat Bulan pada siang hari.',
         ],
         after: [
           'Peragakan: satu lampu, dan satu bola pada tongkat untuk setiap siswa. Kepala siswa menjadi Bumi. Berputarlah pelan ke kiri.',
@@ -247,7 +247,7 @@ export default {
           'Hari ke-4 di London: 17%, kanan bawah. Di Sydney: 17%, kiri bawah. Bagian terangnya tetap, arahnya yang berubah.',
           'Coba ini 1: hari ke-15 (tepatnya 14,8). Ketiganya segaris dengan Bumi di tengah.',
           'Coba ini 2: hari ke-7,5 (51%) dan hari ke-22 (52%), berjarak sekitar 15 hari. Separuh piringan yang terang berganti: di Jakarta, rendah di barat, mula-mula bawah lalu atas.',
-          'Coba ini 3: rendah di timur sekitar pukul 16:00, bagian terang ada di atas; Matahari masih terlihat di barat. Rendah di barat sekitar pukul 02:00, bagian terang ada di bawah; Matahari berada di bawah cakrawala.',
+          'Coba ini 3: rendah di timur sekitar pukul 16.00, bagian terang ada di atas; Matahari masih terlihat di barat. Rendah di barat sekitar pukul 02.00, bagian terang ada di bawah; Matahari berada di bawah cakrawala.',
           'Jika Bulan di titik tertinggi di Jakarta, gambarnya bergantung pada arah kamu berdiri, karena Bulan hampir tepat di atas kepala. Simulasi menunjukkannya untuk orang yang menghadap ke utara.',
         ],
         listen: '"Bagian yang gelap adalah bayangan Bumi." Minta siswa meletakkan jari di Bumi, mengikuti bayangannya menjauhi Matahari, lalu menyebutkan pada hari ke berapa Bulan berada di sana.',

@@ -3,26 +3,28 @@
 export default {
   objectives: {
     en: [
-      'Write a mixture as a ratio and simplify it.',
-      'Explain why 2 : 3 and 4 : 6 give exactly the same shade.',
-      'Use a double number line to scale a recipe to a new total.',
+      'Describe a mixture with a ratio such as 1 : 3.',
+      'Find out which changes of the two parts keep the mixture and which change it.',
+      'Make a mixture for a given total number of cups.',
+      'Compare two mixtures, also when their totals are different.',
     ],
     id: [
-      'Menuliskan campuran sebagai rasio dan menyederhanakannya.',
-      'Menjelaskan mengapa 2 : 3 dan 4 : 6 menghasilkan warna yang sama persis.',
-      'Menggunakan garis bilangan ganda untuk mengubah skala resep ke jumlah total baru.',
+      'Menyatakan campuran dengan rasio, misalnya 1 : 3.',
+      'Menyelidiki perubahan mana pada kedua bagian yang menjaga campuran dan mana yang mengubahnya.',
+      'Membuat campuran untuk jumlah gelas tertentu.',
+      'Membandingkan dua campuran, juga kalau jumlah gelasnya berbeda.',
     ],
   },
   tryThis: {
     en: [
-      'Set 1 blue : 1 yellow, then press ×2 twice. Does the colour change? Does the total?',
-      'Make 2 : 3. Now add one cup of each. Is the shade still the same? Check the simplified ratio.',
-      'Press New challenge and find the answer using only the double number line.',
+      'Take the recipe 1 : 3 and 2 cups of blue. How many cups of yellow do you need so that both halves of the board look the same?',
+      'Press “Start again”. Press “+1” for both parts and mix. Do this again and again, up to 10 : 12. What happens to the colour, and why?',
+      'Press “New order”. Can you fill three orders, each at the first try?',
     ],
     id: [
-      'Atur 1 biru : 1 kuning, lalu tekan ×2 dua kali. Apakah warnanya berubah? Apakah totalnya berubah?',
-      'Buat 2 : 3. Sekarang tambahkan satu cangkir masing-masing. Apakah warnanya masih sama? Periksa rasio sederhananya.',
-      'Tekan Tantangan baru dan temukan jawabannya hanya dengan garis bilangan ganda.',
+      'Pakai resep 1 : 3 dan 2 gelas biru. Berapa gelas kuning yang kamu perlukan supaya kedua bagian papan tampak sama?',
+      'Tekan “Mulai lagi”. Tekan “+1” untuk kedua bagian, lalu campur. Ulangi terus sampai 10 : 12. Apa yang terjadi pada warnanya, dan mengapa?',
+      'Tekan “Pesanan baru”. Bisakah kamu memenuhi tiga pesanan, masing-masing pada percobaan pertama?',
     ],
   },
 
@@ -30,148 +32,227 @@ export default {
   learn: {
     background: {
       en: [
-        'A ratio compares two amounts by multiplication rather than by difference. A paint recipe of 2 cups blue to 3 cups yellow is written 2 : 3, and it says there is one and a half times as much yellow as blue. The shade of green that comes out depends only on this comparison, not on how much paint you make. In the sim you set the two parts with the + and − counters, the cup on the left shows the mixed colour, and the bar model draws one square per cup so you can see the two parts side by side.',
-        'Multiplying or dividing both parts by the same number keeps the ratio the same. The ×2, ×3, ÷2 and ÷3 buttons do exactly this, and the colour in the cup does not change: 2 : 3, 4 : 6 and 6 : 9 are equivalent ratios. Dividing by the largest number that goes into both parts gives the simplest form, which the sim prints next to your ratio. The double number line lines up all the equivalent recipes: the top line counts cups of blue, the bottom counts cups of yellow, and every vertical pair of numbers is the same shade. The row of swatches underneath proves it.',
-        'Adding the same number to both parts is not the same thing. Going from 2 : 3 to 3 : 4 by adding one cup of each makes the mix bluer, because 3 out of 7 cups is a larger share than 2 out of 5. The sim also shows these part-to-whole fractions under the cup, so you can compare the part-to-part ratio 2 : 3 with the fraction 2/5 of the mix that is blue. The challenge asks you to make a given shade with a new total number of cups: divide the total by the sum of the simplest parts to get the multiplier, then multiply each part by it.',
-        'The sim keeps to whole cups between 1 and 24 for each part, so a scale button only works when both parts stay whole numbers; otherwise it tells you so. The colour blending is a simple visual mix made for the screen, not a physical model of pigments, so treat the shade as a picture of the ratio rather than a prediction of real paint. The juice mode uses exactly the same mathematics with concentrate and water.',
+        'A recipe for green says: 1 cup of blue and 3 cups of yellow. We write this as the ratio 1 : 3 and say “one to three”. It means: for every cup of blue there are 3 cups of yellow. The ratio does not say how much paint there is. It only says how the two parts compare.',
+        'If you make the recipe three times, you have 3 cups of blue and 9 cups of yellow. For every cup of blue there are still 3 cups of yellow, so the colour is the same. This works with every number: multiply or divide both parts by the same number and the mixture stays. 1 : 3, 2 : 6 and 3 : 9 are called equivalent ratios. Dividing as far as possible gives the simplest form, here 1 : 3.',
+        'Adding is different. Start with 1 : 3 and add 2 cups to each part. What you add is a mixture of its own, 2 : 2, and that is much bluer than the recipe. So the result, 3 : 5, is bluer too. The difference between the parts is still 2 cups, but the comparison “3 yellow for every blue” is gone.',
+        'To make a certain number of cups, look at the whole recipe. The recipe 2 : 3 makes 5 cups. For 20 cups you need it 4 times, because 20 ÷ 5 = 4. So take 4 × 2 = 8 cups of blue and 4 × 3 = 12 cups of yellow.',
+        'You can also compare a part with the whole. In 2 : 3, blue is 2 of 5 cups, or 2/5 of the mixture. This is a quick way to compare two mixtures: 2/5 is more than 3/8, so 2 : 3 is bluer than 3 : 5. The colours in the simulation are made simple for the screen. They depend only on the ratio, as in real life, but real paints often give a darker or duller green.',
       ],
       id: [
-        'Rasio membandingkan dua jumlah dengan perkalian, bukan dengan selisih. Resep cat 2 cangkir biru untuk 3 cangkir kuning ditulis 2 : 3, dan artinya kuningnya satu setengah kali biru. Warna hijau yang dihasilkan hanya bergantung pada perbandingan ini, bukan pada banyaknya cat yang dibuat. Di simulasi kamu mengatur kedua bagian dengan penghitung + dan −, cangkir di kiri menampilkan warna campuran, dan model batang menggambar satu kotak per cangkir supaya kedua bagian terlihat berdampingan.',
-        'Mengalikan atau membagi kedua bagian dengan bilangan yang sama menjaga rasionya tetap. Tombol ×2, ×3, ÷2, dan ÷3 melakukan persis itu, dan warna di cangkir tidak berubah: 2 : 3, 4 : 6, dan 6 : 9 adalah rasio senilai. Membagi dengan bilangan terbesar yang membagi habis kedua bagian menghasilkan bentuk paling sederhana, yang dicetak simulasi di samping rasiomu. Garis bilangan ganda menjajarkan semua resep yang senilai: garis atas menghitung cangkir biru, garis bawah menghitung cangkir kuning, dan setiap pasangan angka yang segaris tegak menghasilkan warna yang sama. Deretan contoh warna di bawahnya membuktikannya.',
-        'Menambahkan bilangan yang sama ke kedua bagian bukanlah hal yang sama. Beralih dari 2 : 3 ke 3 : 4 dengan menambah satu cangkir masing-masing membuat campuran lebih biru, karena 3 dari 7 cangkir adalah bagian yang lebih besar daripada 2 dari 5. Simulasi juga menampilkan pecahan bagian-terhadap-keseluruhan ini di bawah cangkir, sehingga kamu bisa membandingkan rasio bagian-ke-bagian 2 : 3 dengan pecahan 2/5 dari campuran yang berwarna biru. Tantangan memintamu membuat warna tertentu dengan jumlah total cangkir yang baru: bagi totalnya dengan jumlah bagian-bagian sederhana untuk mendapat pengalinya, lalu kalikan tiap bagian dengan pengali itu.',
-        'Simulasi membatasi diri pada cangkir utuh antara 1 dan 24 untuk tiap bagian, sehingga tombol skala hanya bekerja jika kedua bagian tetap bilangan bulat; jika tidak, simulasi memberitahumu. Pencampuran warnanya adalah perpaduan visual sederhana untuk layar, bukan model fisika pigmen, jadi anggap warnanya sebagai gambaran rasio, bukan ramalan cat sungguhan. Mode jus memakai matematika yang persis sama dengan sari buah dan air.',
+        'Sebuah resep warna hijau berbunyi: 1 gelas biru dan 3 gelas kuning. Ini ditulis sebagai rasio 1 : 3 dan dibaca “satu banding tiga”. Artinya: untuk setiap gelas biru ada 3 gelas kuning. Rasio tidak menyebutkan berapa banyak catnya. Rasio hanya menyatakan perbandingan kedua bagian.',
+        'Kalau resep itu dibuat tiga kali, ada 3 gelas biru dan 9 gelas kuning. Untuk setiap gelas biru tetap ada 3 gelas kuning, jadi warnanya sama. Ini berlaku untuk semua bilangan: kalikan atau bagi kedua bagian dengan bilangan yang sama, dan campurannya tetap. 1 : 3, 2 : 6, dan 3 : 9 disebut rasio senilai. Kalau dibagi sampai tidak bisa dibagi lagi, hasilnya bentuk paling sederhana, di sini 1 : 3.',
+        'Menambah itu lain. Mulailah dari 1 : 3 dan tambahkan 2 gelas pada tiap bagian. Yang kamu tambahkan adalah campuran tersendiri, 2 : 2, dan campuran itu jauh lebih biru daripada resep. Jadi hasilnya, 3 : 5, juga lebih biru. Selisih kedua bagian tetap 2 gelas, tetapi perbandingan “3 kuning untuk setiap biru” sudah hilang.',
+        'Untuk membuat jumlah gelas tertentu, lihat resepnya secara utuh. Resep 2 : 3 menghasilkan 5 gelas. Untuk 20 gelas resep itu dibuat 4 kali, karena 20 ÷ 5 = 4. Jadi ambil 4 × 2 = 8 gelas biru dan 4 × 3 = 12 gelas kuning.',
+        'Kamu juga bisa membandingkan satu bagian dengan keseluruhan. Pada 2 : 3, biru adalah 2 dari 5 gelas, atau 2/5 campuran. Ini cara cepat membandingkan dua campuran: 2/5 lebih besar daripada 3/8, jadi 2 : 3 lebih biru daripada 3 : 5. Warna di simulasi disederhanakan untuk layar. Seperti di dunia nyata, warnanya hanya bergantung pada rasio, tetapi cat sungguhan sering menghasilkan hijau yang lebih gelap atau lebih kusam.',
       ],
     },
     figure: {
       caption: {
-        en: 'A double number line for 2 : 3. Each step adds 2 cups of blue and 3 cups of yellow, so every vertical pair (2 and 3, 4 and 6, 6 and 9, ...) is the same shade. To make 15 cups, read down from the total 15: 6 blue and 9 yellow.',
-        id: 'Garis bilangan ganda untuk 2 : 3. Tiap langkah menambah 2 cangkir biru dan 3 cangkir kuning, sehingga setiap pasangan segaris (2 dan 3, 4 dan 6, 6 dan 9, ...) warnanya sama. Untuk membuat 15 cangkir, baca dari total 15: 6 biru dan 9 kuning.',
+        en: 'Three times the recipe is made of three equal pieces, so the colour stays. Two cups more of each is the recipe and an extra piece 2 : 2. This piece is bluer than the recipe, so the whole mixture gets bluer.',
+        id: 'Resep tiga kali tersusun dari tiga bagian yang sama, jadi warnanya tetap. Ditambah dua gelas tiap jenis berarti resep dan bagian tambahan 2 : 2. Bagian ini lebih biru daripada resep, jadi seluruh campuran menjadi lebih biru.',
       },
       svg: (lang) => {
         const L = (en, id) => (lang === 'id' ? id : en);
+        const S = 21, box = (x, y, blue) => `<rect x="${x}" y="${y}" width="${S}" height="${S}" fill="${blue ? '#2f5fc4' : '#f7cf2e'}" stroke="#1e293b"/>`;
+        const piece = (x, y, a, b) => `${Array.from({ length: a + b }, (_, i) => box(x + i * S, y, i < a)).join('')}<rect x="${x - 3}" y="${y - 3}" width="${(a + b) * S + 6}" height="${S + 6}" rx="4" class="o"/>`;
+        // the colours are the ones that the simulation gives for 1 : 3 and 3 : 5
+        const same = '#8ebc34', bluer = '#63a53e', chip = (y, c) => `<rect x="306" y="${y - 6}" width="42" height="33" rx="5" fill="${c}" stroke="currentColor" stroke-width="1.5"/>`;
         return `
-<svg viewBox="0 0 360 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${L('Double number line for the ratio 2 to 3', 'Garis bilangan ganda untuk rasio 2 banding 3')}">
-  <style>text{font:12px system-ui,sans-serif;fill:currentColor}.s{font-size:10px}.t{stroke-width:2}.m{stroke:currentColor;stroke-width:1;opacity:.4;stroke-dasharray:3 3}</style>
-  <rect x="40" y="26" width="24" height="24" fill="#3b82f6"/>
-  <rect x="66" y="26" width="24" height="24" fill="#3b82f6"/>
-  <rect x="92" y="26" width="24" height="24" fill="#f59e0b"/>
-  <rect x="118" y="26" width="24" height="24" fill="#f59e0b"/>
-  <rect x="144" y="26" width="24" height="24" fill="#f59e0b"/>
-  <text x="180" y="44" font-weight="bold">2 : 3</text>
-  <text x="222" y="44" class="s">${L('2 blue for every 3 yellow', '2 biru untuk setiap 3 kuning')}</text>
-  <text x="44" y="114" text-anchor="end" fill="#3b82f6" class="s" font-weight="bold">${L('blue', 'biru')}</text>
-  <text x="44" y="164" text-anchor="end" fill="#f59e0b" class="s" font-weight="bold">${L('yellow', 'kuning')}</text>
-  <line x1="50" y1="110" x2="335" y2="110" stroke="#3b82f6" class="t"/>
-  <line x1="50" y1="160" x2="335" y2="160" stroke="#f59e0b" class="t"/>
-  <path d="M50 104 V116 M106 104 V116 M162 104 V116 M218 104 V116 M274 104 V116 M330 104 V116" stroke="#3b82f6" class="t"/>
-  <path d="M50 154 V166 M106 154 V166 M162 154 V166 M218 154 V166 M274 154 V166 M330 154 V166" stroke="#f59e0b" class="t"/>
-  <path d="M50 116 V154 M106 116 V154 M162 116 V154 M274 116 V154 M330 116 V154" class="m"/>
-  <line x1="218" y1="116" x2="218" y2="154" stroke="#10b981" stroke-width="2"/>
-  <text x="50" y="98" text-anchor="middle" class="s">0</text>
-  <text x="106" y="98" text-anchor="middle" class="s">2</text>
-  <text x="162" y="98" text-anchor="middle" class="s">4</text>
-  <text x="218" y="98" text-anchor="middle" fill="#10b981" font-weight="bold">6</text>
-  <text x="274" y="98" text-anchor="middle" class="s">8</text>
-  <text x="330" y="98" text-anchor="middle" class="s">10</text>
-  <text x="50" y="180" text-anchor="middle" class="s">0</text>
-  <text x="106" y="180" text-anchor="middle" class="s">3</text>
-  <text x="162" y="180" text-anchor="middle" class="s">6</text>
-  <text x="218" y="180" text-anchor="middle" fill="#10b981" font-weight="bold">9</text>
-  <text x="274" y="180" text-anchor="middle" class="s">12</text>
-  <text x="330" y="180" text-anchor="middle" class="s">15</text>
-  <text x="106" y="139" text-anchor="middle" class="s" opacity=".7">×1</text>
-  <text x="162" y="139" text-anchor="middle" class="s" opacity=".7">×2</text>
-  <text x="218" y="139" text-anchor="middle" fill="#10b981" class="s" font-weight="bold">×3</text>
-  <text x="274" y="139" text-anchor="middle" class="s" opacity=".7">×4</text>
-  <text x="330" y="139" text-anchor="middle" class="s" opacity=".7">×5</text>
-  <text x="44" y="202" text-anchor="end" class="s">total</text>
-  <text x="50" y="202" text-anchor="middle" class="s">0</text>
-  <text x="106" y="202" text-anchor="middle" class="s">5</text>
-  <text x="162" y="202" text-anchor="middle" class="s">10</text>
-  <text x="218" y="202" text-anchor="middle" fill="#10b981" class="s" font-weight="bold">15</text>
-  <text x="274" y="202" text-anchor="middle" class="s">20</text>
-  <text x="330" y="202" text-anchor="middle" class="s">25</text>
-  <text x="190" y="228" text-anchor="middle" class="s">${L('15 cups → 15 ÷ 5 = 3, so 2×3 = 6 blue and 3×3 = 9 yellow: still 2 : 3', '15 cangkir → 15 ÷ 5 = 3, jadi 2×3 = 6 biru dan 3×3 = 9 kuning: tetap 2 : 3')}</text>
+<svg viewBox="0 0 360 216" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${L('The recipe 1 to 3, three times the recipe with the same colour, and the recipe with 2 cups more of each with a bluer colour', 'Resep 1 banding 3, resep tiga kali dengan warna yang sama, dan resep ditambah 2 gelas tiap jenis dengan warna lebih biru')}">
+  <style>text{font:600 15.5px system-ui,sans-serif;fill:currentColor}.o{fill:none;stroke:currentColor;stroke-width:2.5}</style>
+  <text x="12" y="20">${L('Recipe 1 : 3', 'Resep 1 : 3')}</text>${piece(15, 32, 1, 3)}${chip(32, same)}
+  <text x="12" y="88">${L('Three times: 3 : 9', 'Tiga kali: 3 : 9')}</text>${piece(15, 100, 1, 3)}${piece(110, 100, 1, 3)}${piece(205, 100, 1, 3)}${chip(100, same)}
+  <text x="12" y="156">${L('2 more of each: 3 : 5', 'Tiap jenis ditambah 2: 3 : 5')}</text>${piece(15, 168, 1, 3)}<text x="110" y="184" style="font-size:17px">+</text>${piece(134, 168, 2, 2)}${chip(168, bluer)}
 </svg>`;
       },
     },
     keyIdeas: {
       en: [
-        'A ratio compares two parts by multiplication: 2 : 3 means there is 1.5 times as much of the second as the first.',
-        'Multiplying or dividing both parts by the same number gives an equivalent ratio and the same shade.',
-        'Adding the same amount to both parts changes the ratio, because it changes each part\'s share of the whole.',
-        'A double number line shows every equivalent ratio as a vertical pair; the totals go up in steps of the sum of the parts.',
-        'To scale a recipe to a new total, divide the total by the sum of the simplest parts and multiply each part by that number.',
+        'A ratio compares two amounts: 1 : 3 means 3 of the second for every 1 of the first.',
+        'Multiplying or dividing both parts by the same number keeps the mixture.',
+        'Adding the same number to both parts changes the mixture, unless both parts are equal.',
+        'For a given total, divide the total by the number of cups in the recipe. Multiply both parts by the answer.',
+        'In 2 : 3 the first part is 2/5 of the whole, not 2/3.',
       ],
       id: [
-        'Rasio membandingkan dua bagian dengan perkalian: 2 : 3 berarti bagian kedua 1,5 kali bagian pertama.',
-        'Mengalikan atau membagi kedua bagian dengan bilangan yang sama menghasilkan rasio senilai dan warna yang sama.',
-        'Menambahkan jumlah yang sama ke kedua bagian mengubah rasio, karena mengubah porsi tiap bagian terhadap keseluruhan.',
-        'Garis bilangan ganda menampilkan setiap rasio senilai sebagai pasangan segaris; totalnya naik dengan langkah sebesar jumlah kedua bagian.',
-        'Untuk mengubah skala resep ke total baru, bagi total dengan jumlah bagian-bagian sederhana lalu kalikan tiap bagian dengan bilangan itu.',
+        'Rasio membandingkan dua jumlah: 1 : 3 berarti ada 3 dari yang kedua untuk setiap 1 dari yang pertama.',
+        'Mengalikan atau membagi kedua bagian dengan bilangan yang sama menjaga campuran.',
+        'Menambahkan bilangan yang sama pada kedua bagian mengubah campuran, kecuali kalau kedua bagian sama banyak.',
+        'Untuk jumlah tertentu, bagi jumlah itu dengan banyaknya gelas dalam resep. Kalikan kedua bagian dengan hasilnya.',
+        'Pada 2 : 3 bagian pertama adalah 2/5 dari keseluruhan, bukan 2/3.',
       ],
     },
     vocabulary: {
       en: [
-        ['Ratio', 'A comparison of two quantities by multiplication, written a : b.'],
-        ['Equivalent ratios', 'Ratios that describe the same mixture, such as 2 : 3, 4 : 6 and 6 : 9.'],
-        ['Simplest form', 'The equivalent ratio with the smallest whole numbers, found by dividing both parts by their greatest common factor.'],
-        ['Proportion', 'A statement that two ratios are equal, such as 2 : 3 = 6 : 9.'],
-        ['Part-to-part ratio', 'Comparing one ingredient with another, like blue to yellow.'],
-        ['Part-to-whole fraction', 'Comparing one ingredient with the total mixture, like 2/5 of the mix being blue.'],
-        ['Double number line', 'Two number lines placed one above the other so that aligned numbers always have the same ratio.'],
-        ['Scale factor', 'The number both parts are multiplied by to make a larger or smaller batch.'],
+        ['Ratio', 'A comparison of two amounts, written with a colon: 1 : 3.'],
+        ['Part', 'One of the numbers in a ratio, here the cups of one kind.'],
+        ['Equivalent ratios', 'Ratios that describe the same mixture, for example 1 : 3 and 3 : 9.'],
+        ['Simplest form', 'The equivalent ratio with the smallest whole numbers.'],
+        ['Proportion', 'A statement that two ratios are equal: 1 : 3 = 3 : 9.'],
+        ['Double number line', 'Two lines with numbers. Numbers that stand one above the other always have the same ratio.'],
       ],
       id: [
-        ['Rasio', 'Perbandingan dua besaran dengan perkalian, ditulis a : b.'],
-        ['Rasio senilai', 'Rasio-rasio yang menggambarkan campuran yang sama, seperti 2 : 3, 4 : 6, dan 6 : 9.'],
-        ['Bentuk paling sederhana', 'Rasio senilai dengan bilangan bulat terkecil, didapat dengan membagi kedua bagian dengan faktor persekutuan terbesarnya.'],
-        ['Proporsi (perbandingan senilai)', 'Pernyataan bahwa dua rasio sama, seperti 2 : 3 = 6 : 9.'],
-        ['Rasio bagian-ke-bagian', 'Membandingkan satu bahan dengan bahan lain, seperti biru terhadap kuning.'],
-        ['Pecahan bagian-terhadap-keseluruhan', 'Membandingkan satu bahan dengan seluruh campuran, seperti 2/5 campuran yang berwarna biru.'],
-        ['Garis bilangan ganda', 'Dua garis bilangan yang diletakkan bertumpuk sehingga angka yang segaris selalu punya rasio yang sama.'],
-        ['Faktor skala', 'Bilangan pengali kedua bagian untuk membuat takaran yang lebih besar atau lebih kecil.'],
+        ['Rasio', 'Perbandingan dua jumlah, ditulis dengan titik dua: 1 : 3.'],
+        ['Bagian', 'Salah satu bilangan dalam rasio, di sini banyaknya gelas satu jenis.'],
+        ['Rasio senilai', 'Rasio yang menyatakan campuran yang sama, misalnya 1 : 3 dan 3 : 9.'],
+        ['Bentuk paling sederhana', 'Rasio senilai dengan bilangan bulat terkecil.'],
+        ['Proporsi', 'Pernyataan bahwa dua rasio sama: 1 : 3 = 3 : 9.'],
+        ['Garis bilangan ganda', 'Dua garis dengan bilangan. Bilangan yang berdiri tepat atas dan bawah selalu mempunyai rasio yang sama.'],
       ],
     },
     misconceptions: {
       en: [
-        ['Adding one cup of each keeps the shade the same, because the difference stays the same.', 'Ratios are about multiplication, not difference. 2 : 3 has 1.5 times as much yellow; 3 : 4 has only 1.33 times as much, so the mix turns bluer. Try it and watch the cup.'],
-        ['2 : 3 means 2/3 of the mix is blue.', '2 : 3 compares blue with yellow. The share of the whole is 2 out of 2 + 3 = 5 cups, so 2/5 of the mix is blue and 3/5 is yellow.'],
-        ['Doubling the recipe makes the green twice as strong.', 'Doubling both parts gives twice as much paint of exactly the same shade. The ratio, and therefore the colour, is unchanged.'],
-        ['4 : 6 is a different recipe from 2 : 3.', 'They are equivalent: divide both parts of 4 : 6 by 2 and you get 2 : 3. The sim shows the same simplified ratio and the same swatch for both.'],
+        ['1 : 3 and 3 : 5 are the same, because the difference is 2 both times.', 'In 1 : 3 there are 3 cups of yellow for every blue one. In 3 : 5 there are fewer than 2. Mix both and look at the board.'],
+        ['2 : 3 means that 2/3 of the mixture is blue.', 'The whole mixture has 2 + 3 = 5 cups. Blue is 2 of them, so 2/5.'],
+        ['Three times as much paint is three times as green.', 'There is more paint in the jar, but its colour is the same.'],
+        ['3 : 9 must be bluer than 1 : 3, because it has more blue.', 'It has more blue and also more yellow. For every cup of blue there are still 3 cups of yellow.'],
       ],
       id: [
-        ['Menambah satu cangkir masing-masing menjaga warnanya sama, karena selisihnya tetap.', 'Rasio soal perkalian, bukan selisih. 2 : 3 punya kuning 1,5 kali biru; 3 : 4 hanya 1,33 kali, sehingga campuran menjadi lebih biru. Coba dan perhatikan cangkirnya.'],
-        ['2 : 3 berarti 2/3 campuran berwarna biru.', '2 : 3 membandingkan biru dengan kuning. Porsinya terhadap keseluruhan adalah 2 dari 2 + 3 = 5 cangkir, jadi 2/5 campuran biru dan 3/5 kuning.'],
-        ['Menggandakan resep membuat hijaunya dua kali lebih pekat.', 'Menggandakan kedua bagian menghasilkan cat dua kali lebih banyak dengan warna yang persis sama. Rasionya, dan karena itu warnanya, tidak berubah.'],
-        ['4 : 6 adalah resep yang berbeda dari 2 : 3.', 'Keduanya senilai: bagi kedua bagian 4 : 6 dengan 2 dan kamu mendapat 2 : 3. Simulasi menampilkan rasio sederhana dan contoh warna yang sama untuk keduanya.'],
+        ['1 : 3 dan 3 : 5 sama, karena selisihnya sama-sama 2.', 'Pada 1 : 3 ada 3 gelas kuning untuk setiap gelas biru. Pada 3 : 5 kurang dari 2. Campur keduanya dan lihat papannya.'],
+        ['2 : 3 berarti 2/3 campuran berwarna biru.', 'Seluruh campuran berisi 2 + 3 = 5 gelas. Biru 2 gelas dari itu, jadi 2/5.'],
+        ['Cat tiga kali lebih banyak berarti tiga kali lebih hijau.', 'Cat di wadah memang lebih banyak, tetapi warnanya sama.'],
+        ['3 : 9 pasti lebih biru daripada 1 : 3, karena birunya lebih banyak.', 'Birunya lebih banyak, tetapi kuningnya juga. Untuk setiap gelas biru tetap ada 3 gelas kuning.'],
       ],
     },
     realWorld: {
       en: [
-        'Cooking: a rice recipe of 1 cup rice to 2 cups water can be scaled to any number of guests by keeping the 1 : 2 ratio.',
-        'Mixing concrete: builders use ratios such as 1 : 2 : 3 for cement, sand and gravel so that every batch has the same strength.',
-        'Maps and models: a scale of 1 : 50 000 means 1 cm on the map is 50 000 cm, or 500 m, on the ground.',
-        'Medicine doses and fuel mixtures for two-stroke engines (for example 1 : 25 oil to petrol) must keep an exact ratio to be safe.',
+        'Make a drink at home with 1 spoon of syrup and 4 spoons of water. Then make it for the whole family so that it tastes the same.',
+        'Cooks change a recipe for 4 people into one for 10 people. All the ingredients are multiplied by the same number, 2.5.',
+        'Builders mix concrete by the bucket, for example 1 of cement, 2 of sand and 3 of gravel. A wrong ratio makes it weak.',
+        'A map with the scale 1 : 50,000 uses a ratio: 1 cm on the map is 50,000 cm on the ground, which is 500 m.',
+        'Paint shops use machines that measure the colours, so that a second tin looks like the first.',
       ],
       id: [
-        'Memasak: resep nasi 1 cangkir beras untuk 2 cangkir air bisa diubah skalanya untuk berapa pun tamu dengan menjaga rasio 1 : 2.',
-        'Mengaduk beton: tukang memakai rasio seperti 1 : 2 : 3 untuk semen, pasir, dan kerikil agar setiap adukan sama kuatnya.',
-        'Peta dan maket: skala 1 : 50.000 berarti 1 cm di peta sama dengan 50.000 cm, atau 500 m, di lapangan.',
-        'Dosis obat dan campuran bahan bakar mesin dua tak (misalnya 1 : 25 oli terhadap bensin) harus menjaga rasio yang tepat agar aman.',
+        'Buat minuman di rumah dengan 1 sendok sirup dan 4 sendok air. Lalu buat untuk seluruh keluarga dengan rasa yang sama.',
+        'Juru masak mengubah resep untuk 4 orang menjadi resep untuk 10 orang. Semua bahan dikalikan dengan bilangan yang sama, yaitu 2,5.',
+        'Tukang bangunan mencampur beton dengan ember, misalnya 1 semen, 2 pasir, dan 3 kerikil. Rasio yang salah membuat beton lemah.',
+        'Peta dengan skala 1 : 50.000 memakai rasio: 1 cm di peta sama dengan 50.000 cm di lapangan, yaitu 500 m.',
+        'Toko cat memakai mesin yang menakar warna, supaya kaleng kedua tampak seperti kaleng pertama.',
       ],
     },
     questions: {
       en: [
-        { q: 'You want 15 cups of the 2 : 3 green. How many cups of blue and yellow do you need?', a: 'One batch of 2 : 3 is 5 cups, and 15 ÷ 5 = 3 batches. So 2 × 3 = 6 cups blue and 3 × 3 = 9 cups yellow. Check: 6 + 9 = 15 and 6 : 9 simplifies to 2 : 3.' },
-        { q: 'Is 4 : 6 the same shade as 2 : 3? Is 3 : 4 the same shade as 2 : 3?', a: '4 : 6 is the same: divide both by 2 to get 2 : 3. 3 : 4 is not: 3/7 of that mix is blue, while 2/5 of the 2 : 3 mix is blue, and 3/7 is larger, so 3 : 4 is bluer.' },
-        { q: 'In juice mode the recipe is 1 concentrate : 4 water. With 2 cups of concentrate, how much water, and how much juice in total?', a: 'Scale factor 2, so 4 × 2 = 8 cups of water. The total is 2 + 8 = 10 cups, and the concentrate makes up 1/5 of the drink, the same as in the 1 : 4 recipe.' },
+        { q: 'You need 15 cups of the green 2 : 3. How many cups of blue and of yellow?', a: 'The recipe makes 5 cups, and 15 ÷ 5 = 3. So 3 × 2 = 6 cups of blue and 3 × 3 = 9 cups of yellow.' },
+        { q: 'Which juice is stronger: 2 cups of syrup with 3 cups of water, or 3 cups of syrup with 5 cups of water?', a: '2 : 3 is stronger. Syrup is 2 of 5 cups there, which is 40 %. In 3 : 5 it is 3 of 8 cups, which is 37.5 %.' },
+        { q: 'Is there a mixture that stays the same when you add 1 cup to both parts?', a: 'Yes, when both parts are equal. 2 : 2 becomes 3 : 3, and both are 1 : 1.' },
       ],
       id: [
-        { q: 'Kamu ingin 15 cangkir hijau 2 : 3. Berapa cangkir biru dan kuning yang dibutuhkan?', a: 'Satu takaran 2 : 3 adalah 5 cangkir, dan 15 ÷ 5 = 3 takaran. Jadi 2 × 3 = 6 cangkir biru dan 3 × 3 = 9 cangkir kuning. Periksa: 6 + 9 = 15 dan 6 : 9 disederhanakan menjadi 2 : 3.' },
-        { q: 'Apakah 4 : 6 warnanya sama dengan 2 : 3? Apakah 3 : 4 warnanya sama dengan 2 : 3?', a: '4 : 6 sama: bagi keduanya dengan 2 dan dapat 2 : 3. 3 : 4 tidak: 3/7 campuran itu biru, sedangkan 2/5 campuran 2 : 3 biru, dan 3/7 lebih besar, jadi 3 : 4 lebih biru.' },
-        { q: 'Pada mode jus resepnya 1 sari buah : 4 air. Dengan 2 cangkir sari buah, berapa air, dan berapa total jusnya?', a: 'Faktor skalanya 2, jadi 4 × 2 = 8 cangkir air. Totalnya 2 + 8 = 10 cangkir, dan sari buah membentuk 1/5 minuman, sama seperti pada resep 1 : 4.' },
+        { q: 'Kamu perlu 15 gelas hijau 2 : 3. Berapa gelas biru dan berapa gelas kuning?', a: 'Resepnya menghasilkan 5 gelas, dan 15 ÷ 5 = 3. Jadi 3 × 2 = 6 gelas biru dan 3 × 3 = 9 gelas kuning.' },
+        { q: 'Minuman mana yang lebih pekat: 2 gelas sirup dengan 3 gelas air, atau 3 gelas sirup dengan 5 gelas air?', a: '2 : 3 lebih pekat. Di situ sirup 2 dari 5 gelas, yaitu 40 %. Pada 3 : 5 sirup 3 dari 8 gelas, yaitu 37,5 %.' },
+        { q: 'Adakah campuran yang tetap sama kalau kedua bagian ditambah 1 gelas?', a: 'Ada, yaitu kalau kedua bagian sama banyak. 2 : 2 menjadi 3 : 3, dan keduanya 1 : 1.' },
       ],
+    },
+    quiz: {
+      en: [
+        { q: 'In the simulation, choose the recipe 2 : 3. Take 5 cups of blue and 8 cups of yellow. Mix and compare. What do you find?', options: [
+          { text: 'The same colour as the recipe', why: 'Both parts got more, but not by the same factor: 2 × 2.5 = 5, and 3 × 2.5 = 7.5, not 8.' },
+          { text: 'Bluer than the recipe', why: 'Look at the sentence under the picture. Blue is 5 of 13 cups, a bit less than 2 of 5.' },
+          { text: 'Yellower than the recipe', why: 'Right. For 5 cups of blue the recipe needs only 7.5 cups of yellow. You took 8.', right: true },
+        ] },
+        { q: 'For 2 cups of rice a cook takes 3 cups of water. How much water does he need for 6 cups of rice?', options: [
+          { text: '7 cups', why: 'This adds 4 to both parts. But the rice is 3 times as much, so the water must be, too.' },
+          { text: '9 cups', why: 'Right. 6 is 3 times 2, so take 3 times 3 cups of water.', right: true },
+          { text: '12 cups', why: 'That would be 2 cups of water for every cup of rice. The recipe has one and a half.' },
+          { text: '18 cups', why: 'Here the 6 cups of rice were multiplied by 3. Multiply the 3 cups of water by 3 instead.' },
+        ] },
+        { q: 'A paint is mixed 2 : 3 from blue and yellow. Which part of the paint is blue?', options: [
+          { text: '2/5', why: 'Right. 2 of 2 + 3 = 5 cups are blue.', right: true },
+          { text: '2/3', why: 'This compares blue with yellow. The question asks about the whole paint.' },
+          { text: '3/5', why: 'This is the yellow part.' },
+          { text: '1/2', why: 'Then there would be as much blue as yellow.' },
+        ] },
+        { q: 'In a choir there are 12 boys and 18 girls. In which choir is the ratio of boys to girls the same?', options: [
+          { text: '6 boys and 12 girls', why: 'Here 6 were taken away from both. The ratio is now 1 : 2.' },
+          { text: '18 boys and 12 girls', why: 'The order matters. This is 3 : 2, not 2 : 3.' },
+          { text: '13 boys and 19 girls', why: 'One more of each changes the ratio a little.' },
+          { text: '8 boys and 12 girls', why: 'Right. 12 : 18 and 8 : 12 both have the simplest form 2 : 3.', right: true },
+        ] },
+      ],
+      id: [
+        { q: 'Di simulasi, pilih resep 2 : 3. Ambil 5 gelas biru dan 8 gelas kuning. Campur dan bandingkan. Apa hasilnya?', options: [
+          { text: 'Warnanya sama dengan resep', why: 'Kedua bagian bertambah, tetapi tidak dengan pengali yang sama: 2 × 2,5 = 5, dan 3 × 2,5 = 7,5, bukan 8.' },
+          { text: 'Lebih biru daripada resep', why: 'Lihat kalimat di bawah gambar. Biru 5 dari 13 gelas, sedikit kurang dari 2 dari 5.' },
+          { text: 'Lebih kuning daripada resep', why: 'Benar. Untuk 5 gelas biru, resep hanya memerlukan 7,5 gelas kuning. Kamu mengambil 8.', right: true },
+        ] },
+        { q: 'Untuk 2 gelas beras, juru masak memakai 3 gelas air. Berapa air yang diperlukan untuk 6 gelas beras?', options: [
+          { text: '7 gelas', why: 'Ini menambah 4 pada kedua bagian. Padahal berasnya 3 kali lipat, jadi airnya juga harus 3 kali lipat.' },
+          { text: '9 gelas', why: 'Benar. 6 adalah 3 kali 2, jadi ambil 3 kali 3 gelas air.', right: true },
+          { text: '12 gelas', why: 'Itu berarti 2 gelas air untuk setiap gelas beras. Resepnya satu setengah.' },
+          { text: '18 gelas', why: 'Di sini 6 gelas beras yang dikalikan 3. Seharusnya 3 gelas air yang dikalikan 3.' },
+        ] },
+        { q: 'Sebuah cat dicampur 2 : 3 dari biru dan kuning. Berapa bagian dari cat itu yang biru?', options: [
+          { text: '2/5', why: 'Benar. 2 dari 2 + 3 = 5 gelas adalah biru.', right: true },
+          { text: '2/3', why: 'Ini membandingkan biru dengan kuning. Yang ditanyakan adalah seluruh cat.' },
+          { text: '3/5', why: 'Ini bagian yang kuning.' },
+          { text: '1/2', why: 'Itu berarti birunya sama banyak dengan kuningnya.' },
+        ] },
+        { q: 'Dalam sebuah paduan suara ada 12 anak laki-laki dan 18 anak perempuan. Paduan suara mana yang rasio anak laki-laki terhadap anak perempuannya sama?', options: [
+          { text: '6 laki-laki dan 12 perempuan', why: 'Di sini keduanya dikurangi 6. Rasionya menjadi 1 : 2.' },
+          { text: '18 laki-laki dan 12 perempuan', why: 'Urutannya penting. Ini 3 : 2, bukan 2 : 3.' },
+          { text: '13 laki-laki dan 19 perempuan', why: 'Ditambah satu tiap kelompok, rasionya sedikit berubah.' },
+          { text: '8 laki-laki dan 12 perempuan', why: 'Benar. Bentuk paling sederhana 12 : 18 dan 8 : 12 sama-sama 2 : 3.', right: true },
+        ] },
+      ],
+    },
+    teacher: {
+      en: {
+        goal: 'Students find by mixing that multiplying both parts keeps a ratio and that adding the same number to both parts does not, and use this to make a mixture for a given total.',
+        time: 'One lesson of 35 minutes: 5 before, 20 with the simulation, 10 after.',
+        before: [
+          'Show two glasses of syrup and water, 1 : 4 and 2 : 8, and ask which one tastes stronger. Let the class vote. Do not taste yet.',
+          'Everybody writes the prediction about Rani and Budi with a reason.',
+        ],
+        during: [
+          'Pairs: one sets the cups, the other says first what the board will show. They change places after each mixture.',
+          'Ask: for every cup of blue, how many cups of yellow do you have now?',
+          'Who is ready early fills orders with “New order”, or switches the drawing to the double number line. A slanted red line means that the ratio is different.',
+        ],
+        after: [
+          'Collect all mixtures that look like 1 : 3 on the board. What has been done with 1 and with 3?',
+          'Switch on “Draw both bars equally long” for 3 : 5 and for 3 : 9. Where is the border between the colours?',
+          'Grades 7 and 8: look at the graph of the lab. The mixtures that look like 1 : 3 lie on one straight line that goes through 0. The mixture 8 : 12 lies on another one.',
+          'Taste the two glasses.',
+        ],
+        answers: [
+          'Prediction: only Budi’s green looks like the recipe. Rani’s 3 : 5 is bluer: blue is 3 of 8 cups, in the recipe 1 of 4.',
+          'Step 3: 2 : 6 or 4 : 12 looks like the recipe. There are no others with at most 12 cups of each kind, apart from 1 : 3 and 3 : 9. Yellower are for example 1 : 4, 2 : 7 and 3 : 10.',
+          'Step 4: 8 cups of blue and 12 cups of yellow.',
+          'Try this 1: 6 cups of yellow.',
+          'Try this 2: the colour gets bluer each time, but the steps get smaller. Blue is 1 of 4 cups at first (25 %), then 2 of 6 (33 %), 3 of 8 (38 %) and at last 10 of 22 (45 %). Each time a mixture 1 : 1 is added, so the colour comes closer to that of 1 : 1.',
+          'Try this 3: divide the order by the number of cups in the recipe. For example 21 cups of 3 : 4: 21 ÷ 7 = 3, so 9 and 12.',
+        ],
+        listen: '“I added 2 to both, so it is still the same.” Ask how many yellow cups there are for every blue one, before and after. Also: “2 : 3 is two thirds.” Ask how many cups there are in all.',
+        oneDevice: 'Show the board on the wall. For each mixture the class shows with a thumb: up for bluer, down for yellower, level for the same. Then one student presses “Mix and compare”. All fill in the printed worksheet.',
+      },
+      id: {
+        goal: 'Dengan mencampur, siswa menemukan bahwa mengalikan kedua bagian menjaga rasio, sedangkan menambahkan bilangan yang sama tidak, lalu memakainya untuk membuat campuran dengan jumlah tertentu.',
+        time: 'Satu jam pelajaran 35 menit: 5 menit pembuka, 20 menit dengan simulasi, 10 menit penutup.',
+        before: [
+          'Tunjukkan dua gelas sirup dan air, 1 : 4 dan 2 : 8, lalu tanyakan mana yang rasanya lebih pekat. Minta siswa memilih. Jangan dicicipi dulu.',
+          'Semua siswa menulis dugaan tentang Rani dan Budi beserta alasannya.',
+        ],
+        during: [
+          'Berpasangan: satu siswa mengatur gelas, satu siswa menyebutkan dulu apa yang akan terlihat di papan. Bertukar peran setelah setiap campuran.',
+          'Tanyakan: untuk setiap gelas biru, sekarang ada berapa gelas kuning?',
+          'Yang selesai lebih dulu memenuhi pesanan dengan “Pesanan baru”, atau mengganti gambar menjadi garis bilangan ganda. Garis merah yang miring berarti rasionya berbeda.',
+        ],
+        after: [
+          'Kumpulkan di papan tulis semua campuran yang tampak seperti 1 : 3. Apa yang dilakukan pada 1 dan pada 3?',
+          'Nyalakan “Gambar kedua batang sama panjang” untuk 3 : 5 dan untuk 3 : 9. Di mana batas antara kedua warna?',
+          'Kelas 7 dan 8: lihat grafik di lab. Campuran yang seperti 1 : 3 terletak pada satu garis lurus yang melalui 0. Campuran 8 : 12 terletak pada garis yang lain.',
+          'Cicipi kedua gelas tadi.',
+        ],
+        answers: [
+          'Dugaan: hanya hijau Budi yang seperti resep. Milik Rani, 3 : 5, lebih biru: biru 3 dari 8 gelas, di resep 1 dari 4.',
+          'Langkah 3: 2 : 6 atau 4 : 12 seperti resep. Tidak ada yang lain dengan paling banyak 12 gelas tiap jenis, selain 1 : 3 dan 3 : 9. Yang lebih kuning misalnya 1 : 4, 2 : 7, dan 3 : 10.',
+          'Langkah 4: 8 gelas biru dan 12 gelas kuning.',
+          'Coba ini 1: 6 gelas kuning.',
+          'Coba ini 2: warnanya makin biru, tetapi perubahannya makin kecil. Mula-mula biru 1 dari 4 gelas (25 %), lalu 2 dari 6 (33 %), 3 dari 8 (38 %), dan akhirnya 10 dari 22 (45 %). Setiap kali yang ditambahkan adalah campuran 1 : 1, jadi warnanya makin dekat dengan warna 1 : 1.',
+          'Coba ini 3: bagi pesanan dengan banyaknya gelas dalam resep. Misalnya 21 gelas dari 3 : 4: 21 ÷ 7 = 3, jadi 9 dan 12.',
+        ],
+        listen: '“Keduanya saya tambah 2, jadi tetap sama.” Tanyakan ada berapa gelas kuning untuk setiap gelas biru, sebelum dan sesudahnya. Juga: “2 : 3 itu dua pertiga.” Tanyakan ada berapa gelas seluruhnya.',
+        oneDevice: 'Tampilkan papannya di dinding. Untuk setiap campuran, siswa menunjukkan dengan ibu jari: ke atas untuk lebih biru, ke bawah untuk lebih kuning, mendatar untuk sama. Lalu satu siswa menekan “Campur dan bandingkan”. Semua mengisi lembar kerja yang dicetak.',
+      },
     },
   },
 };

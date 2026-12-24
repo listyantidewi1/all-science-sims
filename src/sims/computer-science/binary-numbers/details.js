@@ -3,26 +3,30 @@
 export default {
   objectives: {
     en: [
-      'Convert binary ↔ decimal by summing place values.',
-      'See how doubling the bit-width quadruples (etc.) the maximum representable number.',
-      'Connect binary to hexadecimal: 4 bits = one hex digit.',
+      'Read a number from lamps that are on or off by adding what the lamps are worth.',
+      'Show a given number with the switches.',
+      'Explain what happens to the lamps when you add 1.',
+      'Find out how many numbers a few lamps can show, and look for a rule.',
     ],
     id: [
-      'Mengonversi biner ↔ desimal dengan menjumlahkan nilai tempat.',
-      'Melihat bagaimana menggandakan lebar bit melipatempatkan (dst.) angka maksimum.',
-      'Menghubungkan biner dengan heksadesimal: 4 bit = satu digit heksa.',
+      'Membaca bilangan dari lampu yang menyala atau mati dengan menjumlahkan nilai lampu.',
+      'Menunjukkan sebuah bilangan dengan sakelar.',
+      'Menjelaskan apa yang terjadi pada lampu saat ditambah 1.',
+      'Mencari tahu berapa banyak bilangan yang dapat ditunjukkan beberapa lampu, lalu mencari polanya.',
     ],
   },
   tryThis: {
     en: [
-      'Set 8 bits to 11111111 — value 255 = 2⁸ − 1.',
-      'Toggle just bit 7 — value 128. Toggle bit 0 — adds 1.',
-      'Switch to 16-bit and represent 1024 (one bit on at position 10).',
+      'Press All off. Now show the number 13 with the switches only. Which lamps are on? Can you find a second way to make 13?',
+      'Press All off, then press + 1 again and again and watch the right-hand lamps. When does only one lamp change? When do several change?',
+      'Choose 4 lamps and press All on. What happens at + 1? Then choose 8 lamps, make the same number again and press + 1. What is different now?',
+      'Choose “Puzzle: read the lamps” and solve three puzzles. How do you find the answer fastest?',
     ],
     id: [
-      'Atur 8 bit ke 11111111 — nilai 255 = 2⁸ − 1.',
-      'Aktifkan bit 7 saja — nilai 128. Aktifkan bit 0 — tambah 1.',
-      'Beralih ke 16-bit dan representasikan 1024 (satu bit aktif di posisi 10).',
+      'Tekan Matikan semua. Sekarang tunjukkan bilangan 13 hanya dengan sakelar. Lampu mana yang menyala? Adakah cara kedua untuk membuat 13?',
+      'Tekan Matikan semua, lalu tekan + 1 berulang kali dan amati lampu di sebelah kanan. Kapan hanya satu lampu yang berubah? Kapan beberapa lampu berubah?',
+      'Pilih 4 lampu dan tekan Nyalakan semua. Apa yang terjadi saat + 1 ditekan? Lalu pilih 8 lampu, buat lagi bilangan yang sama, dan tekan + 1. Apa bedanya sekarang?',
+      'Pilih “Teka-teki: baca lampu” dan selesaikan tiga teka-teki. Bagaimana cara tercepat menemukan jawabannya?',
     ],
   },
 
@@ -30,123 +34,252 @@ export default {
   learn: {
     background: {
       en: [
-        'The numbers we use every day are written in base ten. Each place is worth ten times the place to its right: ones, tens, hundreds, thousands. The number 347 means 3 hundreds, 4 tens and 7 ones. Computers do not use ten symbols, because their circuits work with switches that are either off or on. They write numbers in base two, called binary, with only the digits 0 and 1. Each place is worth twice the place to its right: 1, 2, 4, 8, 16, 32, 64, 128 and so on. A single binary digit is called a bit, and eight bits together make a byte.',
-        'Reading a binary number is the same idea as reading a decimal one. Write the place values above the digits, then add up the place values that have a 1 under them. For example 0100 1101 has 1s under 64, 8, 4 and 1, so it is 64 + 8 + 4 + 1 = 77. Going the other way, to write 77 in binary, start from the biggest place value that fits: 64 fits (13 left), 32 and 16 do not, 8 fits (5 left), 4 fits (1 left), 2 does not, 1 fits. In the sim, every bit is a switch you can click; the place value is printed above it, and the decimal, hexadecimal and binary readings update at once, so you can check each step of the sum.',
-        'The bit-width menu chooses how many switches you have: 4, 8, 16 or 32. With all switches on, every place value is added, and the total is always one less than the next place value: four bits give at most 15, eight bits give 255, sixteen bits give 65 535. Adding one more bit doubles the number of different values you can represent, so adding eight bits multiplies it by 256. The +1 button counts upward and shows the carry: 0111 + 1 becomes 1000, just as 0999 + 1 becomes 1000 in decimal. Press +1 at the maximum and the value wraps around to zero, because there is no ninth bit for the carry to go into. This is called overflow, and real programs must guard against it.',
-        'Hexadecimal, or hex, is base sixteen, with digits 0 to 9 and then A to F for ten to fifteen. It is popular because one hex digit stands for exactly four bits: 0100 is 4 and 1101 is D, so 0100 1101 is written 4D. Hex is just a shorter way of writing the same bits, not a different number. The sim keeps things simple: it shows only whole numbers from zero upward and never negative numbers or fractions, which computers store using other schemes, and the decimal box simply clamps anything outside the range to the nearest limit.',
+        'We write numbers with ten digits, 0 to 9. The place of a digit tells what it is worth. In 347 the 3 stands for 3 hundreds, the 4 for 4 tens and the 7 for 7 ones. Each place is worth ten times as much as the place on its right.',
+        'A lamp has no ten digits. It is on or it is off. We write 1 for on and 0 for off. So that a row of lamps can still show large numbers, each place is worth two times as much as the place on its right: 1, 2, 4, 8, 16, 32, 64, 128. To read the number, add what the lamps that are on are worth. If the lamps 64, 8, 4 and 1 are on, the number is 64 + 8 + 4 + 1 = 77. We write it as 0100 1101. A number written like this is called a binary number. “Bi” means two. To show a number yourself, begin on the left with the largest lamp that fits, and go on with what is left over.',
+        'Adding 1 works as on paper. In 999 + 1 every 9 becomes 0, and a 1 is carried to the next place: 1000. With lamps the place is already full at 1. In 0111 + 1 every 1 becomes 0, and the 1 is carried to the next lamp: 1000. If all lamps are on, there is no lamp left for the carried 1. The board then starts again at 0.',
+        'Why do computers use only 0 and 1? A tiny electric switch that is on or off is easy to build and hard to misread. Eight places together are called a byte. Computers keep letters, colours and sounds as such numbers. This board shows only whole numbers from 0 up. Computers have further rules for numbers below zero and for numbers with a decimal point.',
+        'For grade 7 and up: long rows of 0 and 1 are hard to read. People who write programs often put four places together into one sign. This is hexadecimal, with sixteen signs: 0 to 9, then A for 10 up to F for 15. 0100 is 4 and 1101 is 13, which is D. So 0100 1101 is written 4D. It is the same number, only written in a shorter way.',
       ],
       id: [
-        'Bilangan yang kita pakai sehari-hari ditulis dalam basis sepuluh. Tiap tempat bernilai sepuluh kali tempat di kanannya: satuan, puluhan, ratusan, ribuan. Bilangan 347 berarti 3 ratusan, 4 puluhan, dan 7 satuan. Komputer tidak memakai sepuluh lambang, karena rangkaiannya bekerja dengan sakelar yang hanya bisa mati atau hidup. Komputer menulis bilangan dalam basis dua, yang disebut biner, hanya dengan angka 0 dan 1. Tiap tempat bernilai dua kali tempat di kanannya: 1, 2, 4, 8, 16, 32, 64, 128, dan seterusnya. Satu angka biner disebut bit, dan delapan bit bersama membentuk satu byte.',
-        'Membaca bilangan biner memakai gagasan yang sama dengan membaca bilangan desimal. Tulis nilai tempat di atas tiap angka, lalu jumlahkan nilai tempat yang di bawahnya ada angka 1. Misalnya 0100 1101 memiliki angka 1 di bawah 64, 8, 4, dan 1, sehingga nilainya 64 + 8 + 4 + 1 = 77. Sebaliknya, untuk menulis 77 dalam biner, mulailah dari nilai tempat terbesar yang muat: 64 muat (sisa 13), 32 dan 16 tidak, 8 muat (sisa 5), 4 muat (sisa 1), 2 tidak, 1 muat. Dalam simulasi, tiap bit adalah sakelar yang bisa diklik; nilai tempatnya tercetak di atasnya, dan pembacaan desimal, heksadesimal, dan biner langsung terbarui, sehingga Anda bisa memeriksa tiap langkah penjumlahan.',
-        'Menu lebar bit memilih berapa banyak sakelar yang Anda punya: 4, 8, 16, atau 32. Dengan semua sakelar hidup, semua nilai tempat dijumlahkan, dan totalnya selalu satu kurang dari nilai tempat berikutnya: empat bit paling besar 15, delapan bit 255, enam belas bit 65.535. Menambah satu bit menggandakan banyaknya nilai berbeda yang bisa diwakili, sehingga menambah delapan bit mengalikannya dengan 256. Tombol +1 menghitung naik dan memperlihatkan proses menyimpan: 0111 + 1 menjadi 1000, sama seperti 0999 + 1 menjadi 1000 dalam desimal. Tekan +1 pada nilai maksimum dan nilainya berputar kembali ke nol, karena tidak ada bit kesembilan untuk menampung simpanan. Ini disebut overflow, dan program sungguhan harus berjaga-jaga terhadapnya.',
-        'Heksadesimal, atau heksa, adalah basis enam belas, dengan angka 0 sampai 9 lalu A sampai F untuk sepuluh sampai lima belas. Heksa populer karena satu digit heksa mewakili tepat empat bit: 0100 adalah 4 dan 1101 adalah D, sehingga 0100 1101 ditulis 4D. Heksa hanyalah cara lebih ringkas menulis bit yang sama, bukan bilangan yang berbeda. Simulasi ini dibuat sederhana: ia hanya menampilkan bilangan bulat dari nol ke atas dan tidak pernah bilangan negatif atau pecahan, yang disimpan komputer dengan cara lain, dan kotak desimal hanya membatasi angka di luar jangkauan ke batas terdekat.',
+        'Kita menulis bilangan dengan sepuluh angka, yaitu 0 sampai 9. Tempat sebuah angka menentukan nilainya. Pada 347, angka 3 berarti 3 ratusan, angka 4 berarti 4 puluhan, dan angka 7 berarti 7 satuan. Setiap tempat bernilai sepuluh kali tempat di kanannya.',
+        'Lampu tidak punya sepuluh angka. Lampu hanya menyala atau mati. Kita menulis 1 untuk menyala dan 0 untuk mati. Supaya sebaris lampu tetap dapat menunjukkan bilangan besar, setiap tempat bernilai dua kali tempat di kanannya: 1, 2, 4, 8, 16, 32, 64, 128. Untuk membaca bilangannya, jumlahkan nilai lampu yang menyala. Jika lampu 64, 8, 4, dan 1 menyala, bilangannya 64 + 8 + 4 + 1 = 77. Kita menulisnya 0100 1101. Bilangan yang ditulis seperti ini disebut bilangan biner. “Bi” berarti dua. Untuk menunjukkan sebuah bilangan, mulailah dari kiri dengan lampu terbesar yang masih muat, lalu lanjutkan dengan sisanya.',
+        'Menambah 1 sama seperti penjumlahan bersusun. Pada 999 + 1, setiap angka 9 menjadi 0, lalu 1 disimpan ke tempat berikutnya: 1000. Pada lampu, satu tempat sudah penuh saat berisi 1. Pada 0111 + 1, setiap angka 1 menjadi 0, lalu 1 disimpan ke lampu berikutnya: 1000. Jika semua lampu menyala, tidak ada lampu lagi untuk simpanan itu. Papan lalu mulai lagi dari 0.',
+        'Mengapa komputer hanya memakai 0 dan 1? Sakelar listrik yang sangat kecil, yang hanya hidup atau mati, mudah dibuat dan jarang salah dibaca. Delapan tempat bersama-sama disebut satu byte. Komputer menyimpan huruf, warna, dan suara sebagai bilangan seperti itu. Papan ini hanya menunjukkan bilangan bulat mulai dari 0. Untuk bilangan di bawah nol dan bilangan dengan koma, komputer punya aturan lain.',
+        'Untuk kelas 7 ke atas: deretan panjang 0 dan 1 sulit dibaca. Orang yang menulis program sering menggabungkan empat tempat menjadi satu tanda. Cara ini disebut heksadesimal, dengan enam belas tanda: 0 sampai 9, lalu A untuk 10 sampai F untuk 15. 0100 adalah 4 dan 1101 adalah 13, yaitu D. Jadi, 0100 1101 ditulis 4D. Bilangannya sama, hanya ditulis lebih pendek.',
       ],
     },
     figure: {
       caption: {
-        en: 'Eight bits with their place values. Add the place values under each 1: 64 + 8 + 4 + 1 = 77. Grouping the bits in fours gives the hex digits 4 and D.',
-        id: 'Delapan bit dengan nilai tempatnya. Jumlahkan nilai tempat di bawah tiap angka 1: 64 + 8 + 4 + 1 = 77. Mengelompokkan bit empat-empat memberi digit heksa 4 dan D.',
+        en: 'Above: four lamps with what they are worth. The lamps that are on are added. Below: adding 1 to 7. Three lamps go off, and the 1 is carried to lamp 8.',
+        id: 'Atas: empat lampu dengan nilainya. Nilai lampu yang menyala dijumlahkan. Bawah: 7 ditambah 1. Tiga lampu mati, lalu 1 disimpan ke lampu 8.',
       },
       svg: (lang) => {
         const L = (en, id) => (lang === 'id' ? id : en);
-        const bits = [0, 1, 0, 0, 1, 1, 0, 1];
-        const cells = bits.map((b, i) => {
-          const x = 20 + i * 40;
-          const pv = 2 ** (7 - i);
-          return `<text x="${x + 16}" y="52" text-anchor="middle" class="s">2^${7 - i}</text><text x="${x + 16}" y="68" text-anchor="middle" fill="#f59e0b" font-weight="700">${pv}</text><rect x="${x}" y="78" width="32" height="32" rx="4" fill="${b ? '#10b981' : 'none'}" stroke="currentColor" stroke-width="1.2" opacity="${b ? 1 : 0.6}"/><text x="${x + 16}" y="101" text-anchor="middle" font-size="18" font-weight="700" fill="${b ? '#fff' : 'currentColor'}">${b}</text><text x="${x + 16}" y="130" text-anchor="middle" class="s" fill="${b ? '#10b981' : 'currentColor'}" opacity="${b ? 1 : 0.35}">${b ? pv : '·'}</text>`;
-        }).join('');
+        const xs = [271, 204, 137, 70]; // lamp 1 on the right
+        const on = (v, i) => (v >> i) & 1;
+        const dots = (i) => {
+          const cols = 2 ** Math.floor(i / 2), rows = 2 ** Math.ceil(i / 2);
+          return Array.from({ length: cols * rows }, (_, k) => `<circle cx="${xs[i] + ((k % cols) - (cols - 1) / 2) * 12}" cy="${56 - Math.floor(k / cols) * 12}" r="4.6" fill="${on(11, i) ? '#f59e0b' : 'none'}" stroke="${on(11, i) ? '#b45309' : 'currentColor'}"/>`).join('');
+        };
+        const lamp = (x, y, r, lit) => `<rect x="${x - r * 0.55}" y="${y + r * 0.7}" width="${r * 1.1}" height="${r * 0.75}" rx="1.5" fill="#a16207"/><circle cx="${x}" cy="${y}" r="${r}" fill="${lit ? '#fcd34d' : '#64748b'}" fill-opacity="${lit ? 1 : 0.25}" stroke="${lit ? '#b45309' : 'currentColor'}" stroke-width="1.4"/>`;
+        const top = xs.map((x, i) => `${dots(i)}<text x="${x}" y="82" class="b">${2 ** i}</text>${lamp(x, 107, 15, on(11, i))}<text x="${x}" y="148" class="b">${on(11, i)}</text>`).join('');
+        const line = (v, y) => `<text x="22" y="${y + 6}" class="b">${v}</text>${xs.map((x, i) => `${lamp(x, y, 10, on(v, i))}<text x="${x + 21}" y="${y + 6}">${on(v, i)}</text>`).join('')}`;
+        const hops = [0, 1, 2].map((i) => `<path d="M${xs[i] - 2} 244 Q${(xs[i] + xs[i + 1]) / 2} 262 ${xs[i + 1] + 6} 248" class="go" marker-end="url(#bnGo)"/>`).join('');
         return `
-<svg viewBox="0 0 360 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${L('Binary place values for the byte 01001101', 'Nilai tempat biner untuk byte 01001101')}">
-  <style>text{font:12px system-ui,sans-serif;fill:currentColor}.s{font-size:10px;opacity:.7}.m{fill:none;stroke:currentColor;stroke-width:1;opacity:.35}</style>
-  <text x="20" y="22" font-weight="700">${L('Each place is worth twice the one to its right', 'Tiap tempat bernilai dua kali tempat di kanannya')}</text>
-  <text x="20" y="38" class="s">${L('place value', 'nilai tempat')}</text>
-  ${cells}
-  <text x="20" y="156" class="s">${L('add the values under each 1:', 'jumlahkan nilai di bawah tiap angka 1:')}</text>
-  <text x="20" y="176" font-weight="700" fill="#10b981">64 + 8 + 4 + 1 = 77</text>
-  <path d="M20 190 h152 v10 h-152 z" fill="#3b82f6" opacity=".18"/>
-  <path d="M180 190 h152 v10 h-152 z" fill="#8b5cf6" opacity=".18"/>
-  <text x="96" y="216" text-anchor="middle" class="s">0100 = 4</text>
-  <text x="256" y="216" text-anchor="middle" class="s">1101 = 13 = D</text>
-  <text x="20" y="236" class="s">${L('hex groups of 4 bits: 0x4D', 'kelompok heksa 4 bit: 0x4D')}</text>
-  <text x="340" y="236" text-anchor="end" fill="#f59e0b" class="s">${L('max for 8 bits: 255', 'maks 8 bit: 255')}</text>
+<svg viewBox="0 0 340 304" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${L('Four lamps worth 8, 4, 2 and 1. The lamps 8, 2 and 1 are on: 11. Below: 0111 plus 1 is 1000', 'Empat lampu bernilai 8, 4, 2, dan 1. Lampu 8, 2, dan 1 menyala: 11. Di bawahnya: 0111 ditambah 1 sama dengan 1000')}">
+  <defs><marker id="bnGo" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#0ea5e9"/></marker></defs>
+  <style>text{font:15px system-ui,sans-serif;fill:currentColor;text-anchor:middle}.b{font-weight:700}.go{fill:none;stroke:#0ea5e9;stroke-width:2.4}</style>
+  ${top}
+  <text x="170" y="174" class="b">8 + 2 + 1 = 11</text>
+  <path d="M14 188 H326" stroke="currentColor" stroke-opacity=".25"/>
+  <text x="170" y="209" class="b">7 + 1 = 8</text>
+  ${line(7, 229)}${hops}${line(8, 281)}
 </svg>`;
       },
     },
     keyIdeas: {
       en: [
-        'Binary uses only the digits 0 and 1, and each place is worth twice the place to its right.',
-        'To read a binary number, add the place values that have a 1 under them.',
-        'With all bits on, the value is one less than the next place value: 8 bits reach 255, 16 bits reach 65 535.',
-        'Adding one bit doubles the number of values that can be represented.',
-        'One hexadecimal digit stands for exactly four bits, so hex is a shorthand for binary, not a different number.',
+        'A lamp or switch has two states. We write 1 for on and 0 for off.',
+        'Every place is worth two times as much as the place on its right: 1, 2, 4, 8, and so on.',
+        'The number is the sum of the places that hold a 1.',
+        'Adding 1: from the right, every 1 becomes 0 until the first 0 is found. That 0 becomes 1.',
+        'One place more gives twice as many different numbers. The largest number is one less than how many there are, because 0 counts too.',
       ],
       id: [
-        'Biner hanya memakai angka 0 dan 1, dan tiap tempat bernilai dua kali tempat di kanannya.',
-        'Untuk membaca bilangan biner, jumlahkan nilai tempat yang di bawahnya ada angka 1.',
-        'Dengan semua bit hidup, nilainya satu kurang dari nilai tempat berikutnya: 8 bit mencapai 255, 16 bit mencapai 65.535.',
-        'Menambah satu bit menggandakan banyaknya nilai yang dapat diwakili.',
-        'Satu digit heksadesimal mewakili tepat empat bit, sehingga heksa adalah singkatan untuk biner, bukan bilangan yang berbeda.',
+        'Lampu atau sakelar punya dua keadaan. Kita menulis 1 untuk menyala dan 0 untuk mati.',
+        'Setiap tempat bernilai dua kali tempat di kanannya: 1, 2, 4, 8, dan seterusnya.',
+        'Bilangannya adalah jumlah nilai semua tempat yang berisi 1.',
+        'Menambah 1: dari kanan, setiap 1 menjadi 0 sampai bertemu 0 yang pertama. Angka 0 itu menjadi 1.',
+        'Satu tempat lagi memberi dua kali lebih banyak bilangan berbeda. Bilangan terbesar satu kurang dari banyaknya bilangan, karena 0 juga dihitung.',
       ],
     },
     vocabulary: {
       en: [
-        ['Bit', 'A single binary digit, either 0 or 1; the smallest unit of information in a computer.'],
-        ['Byte', 'A group of eight bits, able to hold any whole number from 0 to 255.'],
-        ['Place value', 'What a digit is worth because of its position: 1, 2, 4, 8, 16... in binary.'],
-        ['Base (radix)', 'The number of different digits a number system uses: ten for decimal, two for binary, sixteen for hexadecimal.'],
-        ['Most significant bit', 'The leftmost bit, with the largest place value; the rightmost is the least significant bit.'],
-        ['Hexadecimal', 'Base sixteen, with digits 0–9 and A–F; each digit represents four bits.'],
-        ['Overflow', 'What happens when a result needs more bits than are available; in the sim, +1 at the maximum wraps to 0.'],
+        ['Binary number', 'A number written only with the digits 0 and 1.'],
+        ['Place value', 'What a digit is worth because of its place. In binary numbers: 1, 2, 4, 8, 16 and so on, from the right.'],
+        ['Carry', 'To take a 1 to the next place on the left when a place is full.'],
+        ['Bit', 'One place of a binary number. It holds 0 or 1, like one lamp.'],
+        ['Byte', 'Eight bits together, like the board with 8 lamps.'],
+        ['Hexadecimal', 'A short way to write binary numbers, with sixteen signs: 0 to 9 and A to F (from grade 7).'],
       ],
       id: [
-        ['Bit', 'Satu angka biner, 0 atau 1; satuan informasi terkecil dalam komputer.'],
-        ['Byte', 'Kelompok delapan bit, yang dapat menyimpan bilangan bulat dari 0 sampai 255.'],
-        ['Nilai tempat', 'Nilai sebuah angka karena posisinya: 1, 2, 4, 8, 16... dalam biner.'],
-        ['Basis', 'Banyaknya angka berbeda yang dipakai suatu sistem bilangan: sepuluh untuk desimal, dua untuk biner, enam belas untuk heksadesimal.'],
-        ['Bit paling berarti', 'Bit paling kiri, dengan nilai tempat terbesar; yang paling kanan adalah bit paling tidak berarti.'],
-        ['Heksadesimal', 'Basis enam belas, dengan angka 0–9 dan A–F; tiap digit mewakili empat bit.'],
-        ['Overflow', 'Yang terjadi ketika hasil membutuhkan lebih banyak bit daripada yang tersedia; dalam simulasi, +1 pada nilai maksimum berputar ke 0.'],
+        ['Bilangan biner', 'Bilangan yang ditulis hanya dengan angka 0 dan 1.'],
+        ['Nilai tempat', 'Nilai sebuah angka karena tempatnya. Pada bilangan biner: 1, 2, 4, 8, 16, dan seterusnya, dari kanan.'],
+        ['Menyimpan', 'Memindahkan 1 ke tempat berikutnya di kiri jika satu tempat sudah penuh.'],
+        ['Bit', 'Satu tempat pada bilangan biner. Isinya 0 atau 1, seperti satu lampu.'],
+        ['Byte', 'Delapan bit bersama-sama, seperti papan dengan 8 lampu.'],
+        ['Heksadesimal', 'Cara singkat menulis bilangan biner dengan enam belas tanda: 0 sampai 9 dan A sampai F (mulai kelas 7).'],
       ],
     },
     misconceptions: {
       en: [
-        ['Binary 10 means ten.', 'Binary 10 has a 1 in the twos place and a 0 in the ones place, so it is two. The same digits mean different amounts in different bases, which is why people write 0b10 or say "one-zero in binary".'],
-        ['Eight bits can hold 256 as the largest value.', 'Eight bits give 256 different patterns, but one of them is zero, so the largest value is 255. In general the maximum is one less than the next place value.'],
-        ['A number with more digits is always bigger.', 'Only within the same base. Binary 1000 (eight) is smaller than decimal 9. Compare values, not digit counts, when the bases differ.'],
-        ['Hexadecimal is a different kind of number that computers use instead of binary.', 'Hex is a compact way of writing the same bits for humans. 0x4D and 01001101 are the same pattern of switches; the computer only ever stores the bits.'],
+        ['The binary number 10 is ten.', 'It has a 1 in the place worth 2 and a 0 in the place worth 1. So it is two. Say “one zero”, not “ten”.'],
+        ['The number is how many lamps are on.', 'One lamp can be worth more than three others. Lamp 8 alone is more than the lamps 4, 2 and 1 together.'],
+        ['8 lamps can show 256, because there are 256 numbers.', 'There are 256 different numbers, but the first one is 0. So the largest is 255.'],
+        ['More digits always mean a larger number.', 'Only if both numbers are written in the same way. The binary number 1000 is eight. That is less than our ordinary 9.'],
       ],
       id: [
-        ['Biner 10 berarti sepuluh.', 'Biner 10 memiliki angka 1 di tempat duaan dan 0 di tempat satuan, sehingga nilainya dua. Angka yang sama berarti jumlah yang berbeda dalam basis yang berbeda, karena itulah orang menulis 0b10 atau menyebut "satu-nol dalam biner".'],
-        ['Delapan bit dapat menampung 256 sebagai nilai terbesar.', 'Delapan bit memberi 256 pola berbeda, tetapi salah satunya adalah nol, sehingga nilai terbesarnya 255. Secara umum nilai maksimum adalah satu kurang dari nilai tempat berikutnya.'],
-        ['Bilangan dengan lebih banyak angka selalu lebih besar.', 'Hanya dalam basis yang sama. Biner 1000 (delapan) lebih kecil daripada desimal 9. Bandingkan nilainya, bukan banyaknya angka, bila basisnya berbeda.'],
-        ['Heksadesimal adalah jenis bilangan lain yang dipakai komputer sebagai ganti biner.', 'Heksa adalah cara ringkas menulis bit yang sama untuk manusia. 0x4D dan 01001101 adalah pola sakelar yang sama; komputer hanya menyimpan bit-nya.'],
+        ['Bilangan biner 10 adalah sepuluh.', 'Ada 1 di tempat yang bernilai 2 dan 0 di tempat yang bernilai 1. Jadi, nilainya dua. Bacalah “satu nol”, bukan “sepuluh”.'],
+        ['Bilangannya sama dengan banyaknya lampu yang menyala.', 'Satu lampu bisa bernilai lebih dari tiga lampu lain. Lampu 8 saja sudah lebih besar daripada lampu 4, 2, dan 1 bersama-sama.'],
+        ['8 lampu dapat menunjukkan 256, karena ada 256 bilangan.', 'Memang ada 256 bilangan berbeda, tetapi yang pertama adalah 0. Jadi, yang terbesar 255.'],
+        ['Makin banyak angkanya, makin besar bilangannya.', 'Itu benar hanya jika kedua bilangan ditulis dengan cara yang sama. Bilangan biner 1000 adalah delapan. Itu lebih kecil daripada 9 yang biasa kita tulis.'],
       ],
     },
     realWorld: {
       en: [
-        'Screen colours are stored as three bytes, one each for red, green and blue, which is why web colours look like #3B82F6: each pair of hex digits is one byte from 0 to 255.',
-        'Text is stored as numbers too: in the ASCII code the capital letter M is 77, or 01001101 in binary.',
-        'An IPv4 internet address such as 192.168.1.1 is four bytes written in decimal, each between 0 and 255.',
-        'Early video games stored scores or item counts in one byte, so counting past 255 wrapped back to 0, a real example of overflow.',
+        'Fingers: a raised finger is 1, a bent finger is 0. In this way you can count on one hand to 31, and on two hands to 1,023.',
+        'Letters: in a computer every letter has a number. The capital A is 65, or 0100 0001.',
+        'Colours: many screens mix each colour from red, green and blue. Each of the three gets a number from 0 to 255, which is one byte.',
+        'An old video game: Pac-Man counts its levels with one byte. At level 256 the counting no longer fits, and half of the picture is spoilt.',
       ],
       id: [
-        'Warna layar disimpan sebagai tiga byte, masing-masing untuk merah, hijau, dan biru, karena itulah warna web tampak seperti #3B82F6: tiap pasangan digit heksa adalah satu byte dari 0 sampai 255.',
-        'Teks juga disimpan sebagai bilangan: dalam kode ASCII huruf kapital M adalah 77, atau 01001101 dalam biner.',
-        'Alamat internet IPv4 seperti 192.168.1.1 adalah empat byte yang ditulis dalam desimal, masing-masing antara 0 dan 255.',
-        'Permainan video lama menyimpan skor atau jumlah barang dalam satu byte, sehingga menghitung melewati 255 berputar kembali ke 0, contoh nyata overflow.',
+        'Jari: jari yang tegak berarti 1, jari yang ditekuk berarti 0. Dengan cara ini kamu dapat menghitung sampai 31 dengan satu tangan, dan sampai 1.023 dengan dua tangan.',
+        'Huruf: di dalam komputer setiap huruf punya nomor. Huruf besar A bernomor 65, yaitu 0100 0001.',
+        'Warna: banyak layar mencampur setiap warna dari merah, hijau, dan biru. Masing-masing mendapat bilangan dari 0 sampai 255, yaitu satu byte.',
+        'Permainan video lama: Pac-Man menghitung levelnya dengan satu byte. Pada level 256 hitungannya tidak muat lagi, dan setengah gambarnya menjadi rusak.',
       ],
     },
     questions: {
       en: [
-        { q: 'What decimal value is the byte 1010 0110?', a: 'The 1s sit under 128, 32, 4 and 2, so the value is 128 + 32 + 4 + 2 = 166. In hex, 1010 is A and 0110 is 6, so it is 0xA6.' },
-        { q: 'Write 45 in 8-bit binary. Which bits do you switch on?', a: '45 = 32 + 8 + 4 + 1, so switch on the bits with place values 32, 8, 4 and 1: 0010 1101. Check: 32 + 8 + 4 + 1 = 45.' },
-        { q: 'In 8-bit mode the value shows 255 and you press +1. What happens and why? What would happen with 16 bits?', a: 'The value wraps to 0. Adding 1 to 1111 1111 should give 1 0000 0000, which needs nine bits; the ninth bit has nowhere to go, so only the eight zeros remain. This is overflow. With 16 bits, 255 + 1 is simply 256, or 0000 0001 0000 0000, because there is room for the carry.' },
+        { q: 'The lamps show 1010 0110. Which number is it?', a: 'The lamps 128, 32, 4 and 2 are on. 128 + 32 + 4 + 2 = 166.' },
+        { q: 'Which lamps do you need for 45?', a: '32 fits, 13 are left. 8 fits, 5 are left. 4 fits, 1 is left. 1 fits. So you need 32, 8, 4 and 1: 0010 1101.' },
+        { q: 'A binary number ends in 0 on the right. What do you know about the number?', a: 'It is even. The lamp worth 1 is off, and all other lamps are worth an even number.' },
       ],
       id: [
-        { q: 'Berapa nilai desimal byte 1010 0110?', a: 'Angka 1 berada di bawah 128, 32, 4, dan 2, sehingga nilainya 128 + 32 + 4 + 2 = 166. Dalam heksa, 1010 adalah A dan 0110 adalah 6, sehingga ditulis 0xA6.' },
-        { q: 'Tulis 45 dalam biner 8 bit. Bit mana yang Anda nyalakan?', a: '45 = 32 + 8 + 4 + 1, sehingga nyalakan bit dengan nilai tempat 32, 8, 4, dan 1: 0010 1101. Periksa: 32 + 8 + 4 + 1 = 45.' },
-        { q: 'Pada mode 8 bit nilainya menunjukkan 255 dan Anda menekan +1. Apa yang terjadi dan mengapa? Apa yang terjadi pada 16 bit?', a: 'Nilainya berputar ke 0. Menambah 1 pada 1111 1111 seharusnya memberi 1 0000 0000, yang membutuhkan sembilan bit; bit kesembilan tidak punya tempat, sehingga hanya delapan angka nol yang tersisa. Inilah overflow. Dengan 16 bit, 255 + 1 cukup menjadi 256, atau 0000 0001 0000 0000, karena ada ruang untuk simpanannya.' },
+        { q: 'Lampu menunjukkan 1010 0110. Bilangan berapa itu?', a: 'Lampu 128, 32, 4, dan 2 menyala. 128 + 32 + 4 + 2 = 166.' },
+        { q: 'Lampu mana yang kamu perlukan untuk 45?', a: '32 muat, sisanya 13. 8 muat, sisanya 5. 4 muat, sisanya 1. 1 muat. Jadi, kamu perlu lampu 32, 8, 4, dan 1: 0010 1101.' },
+        { q: 'Sebuah bilangan biner berakhir dengan 0 di sebelah kanan. Apa yang kamu ketahui tentang bilangan itu?', a: 'Bilangan itu genap. Lampu yang bernilai 1 mati, dan semua lampu lain bernilai genap.' },
       ],
+    },
+    quiz: {
+      en: [
+        {
+          q: 'The lamps worth 16, 4 and 1 are on. Which number do they show?',
+          options: [
+            { text: '3', why: 'Three lamps are on, but each lamp is worth a different amount.' },
+            { text: '20', why: 'The lamp on the far right counts too. It is worth 1.' },
+            { text: '21', right: true, why: '16 + 4 + 1 = 21.' },
+          ],
+        },
+        {
+          q: 'Choose 8 lamps and show the number 39. Which lamps are on?',
+          options: [
+            { text: '32, 4, 2 and 1', right: true, why: '32 + 4 + 2 + 1 = 39.' },
+            { text: '32, 8 and 1', why: '32 + 8 + 1 = 41. That is 2 too many.' },
+            { text: '16, 8, 4, 2 and 1', why: 'Together that is only 31. You need the lamp worth 32.' },
+          ],
+        },
+        {
+          q: 'A board with 6 lamps can show 64 different numbers. You add one lamp on the left. How many numbers are there now?',
+          options: [
+            { text: '65', why: 'The new lamp can be off or on. With each of the 64 old patterns there are now two possibilities.' },
+            { text: '128', right: true, why: 'All 64 patterns with the new lamp off, and all 64 with the new lamp on: 64 + 64 = 128.' },
+            { text: '66', why: 'The new lamp has two states, but it can be joined with every one of the 64 old patterns.' },
+            { text: '70', why: 'Numbers of lamps and numbers of patterns are not simply added.' },
+          ],
+        },
+        {
+          q: 'A ship has 4 flags. Each flag can be up or down. The captain wants to send 20 different messages with them. Is that possible?',
+          options: [
+            { text: 'Yes. Each flag gives 5 messages, and 4 × 5 = 20.', why: 'One flag has only two states: up or down.' },
+            { text: 'No. 4 flags with 2 states give only 8 messages.', why: 'The flags are seen together. Each further flag makes twice as many patterns: 2, 4, 8, 16.' },
+            { text: 'No. 4 flags give only 16 messages.', right: true, why: 'A flag is like a lamp: 2 × 2 × 2 × 2 = 16 patterns. For 20 messages the ship needs a fifth flag.' },
+          ],
+        },
+      ],
+      id: [
+        {
+          q: 'Lampu yang bernilai 16, 4, dan 1 menyala. Bilangan berapa yang ditunjukkan?',
+          options: [
+            { text: '3', why: 'Memang ada tiga lampu yang menyala, tetapi nilai setiap lampu berbeda.' },
+            { text: '20', why: 'Lampu paling kanan juga dihitung. Nilainya 1.' },
+            { text: '21', right: true, why: '16 + 4 + 1 = 21.' },
+          ],
+        },
+        {
+          q: 'Pilih 8 lampu dan tunjukkan bilangan 39. Lampu mana yang menyala?',
+          options: [
+            { text: '32, 4, 2, dan 1', right: true, why: '32 + 4 + 2 + 1 = 39.' },
+            { text: '32, 8, dan 1', why: '32 + 8 + 1 = 41. Itu kelebihan 2.' },
+            { text: '16, 8, 4, 2, dan 1', why: 'Jumlahnya hanya 31. Kamu memerlukan lampu yang bernilai 32.' },
+          ],
+        },
+        {
+          q: 'Papan dengan 6 lampu dapat menunjukkan 64 bilangan berbeda. Kamu menambah satu lampu di kiri. Sekarang ada berapa bilangan?',
+          options: [
+            { text: '65', why: 'Lampu baru dapat mati atau menyala. Setiap pola dari 64 pola lama sekarang punya dua kemungkinan.' },
+            { text: '128', right: true, why: 'Semua 64 pola dengan lampu baru mati, dan semua 64 pola dengan lampu baru menyala: 64 + 64 = 128.' },
+            { text: '66', why: 'Lampu baru punya dua keadaan, tetapi dapat digabung dengan setiap pola dari 64 pola lama.' },
+            { text: '70', why: 'Banyak lampu dan banyak pola tidak bisa dijumlahkan begitu saja.' },
+          ],
+        },
+        {
+          q: 'Sebuah kapal punya 4 bendera. Setiap bendera dapat dinaikkan atau diturunkan. Kapten ingin mengirim 20 pesan berbeda dengan bendera itu. Apakah bisa?',
+          options: [
+            { text: 'Bisa. Setiap bendera memberi 5 pesan, dan 4 × 5 = 20.', why: 'Satu bendera hanya punya dua keadaan: naik atau turun.' },
+            { text: 'Tidak. 4 bendera dengan 2 keadaan hanya memberi 8 pesan.', why: 'Semua bendera dilihat bersama-sama. Setiap bendera tambahan membuat polanya dua kali lebih banyak: 2, 4, 8, 16.' },
+            { text: 'Tidak. 4 bendera hanya memberi 16 pesan.', right: true, why: 'Bendera itu seperti lampu: 2 × 2 × 2 × 2 = 16 pola. Untuk 20 pesan, kapal memerlukan bendera kelima.' },
+          ],
+        },
+      ],
+    },
+    teacher: {
+      en: {
+        goal: 'Pupils read and make numbers with places worth 1, 2, 4, 8 and so on, and find out that one place more gives twice as many numbers.',
+        time: 'One lesson of 35 minutes: 5 minutes to start, 10 minutes for the first two tasks, 15 minutes for the lab, 5 minutes to talk about it. The puzzles and the 8 lamps can wait for a second lesson.',
+        before: [
+          'Write 347 on the board. Ask what the 3, the 4 and the 7 are worth, and why. Then ask: how could we show numbers if we had only lamps?',
+          'Let everybody write the prediction before the first measurement.',
+        ],
+        during: [
+          'Ask pupils to say the number before they look at it. Cover the line under the picture with a sheet of paper.',
+          'When several lamps change at + 1, ask: where did you see the same thing in 99 + 1?',
+          'The counting stops by itself when all lamps are on. “Record” refuses as long as not all numbers have been shown.',
+        ],
+        after: [
+          'Let five pupils stand in a row as the places 16, 8, 4, 2 and 1. Standing is 1, sitting is 0. The class calls out numbers up to 31.',
+          'Ask for the reason for the rule: every old pattern can be joined with the new lamp off and with the new lamp on.',
+        ],
+        answers: [
+          'Prediction: from 3 to 4 lamps there are 8 more numbers: 16 in place of 8.',
+          'Lab, lamps: largest number, how many. 1: 1, 2. 2: 3, 4. 3: 7, 8. 4: 15, 16. 5: 31, 32. 8: 255, 256.',
+          'Conclusion: one lamp more gives twice as many numbers. The largest number is one less than how many there are, because 0 is one of them.',
+          'Task 1: 13 = 8 + 4 + 1, that is 0000 1101. There is no second way.',
+          'Task 2: only lamp 1 changes when it was off, that is after every even number. From 1 to 2 two lamps change, from 3 to 4 three lamps, from 7 to 8 four lamps.',
+          'Task 3: 4 lamps show 15 at most. At + 1 they all go off and show 0. With 8 lamps 15 + 1 = 16, because lamp 16 can take the carried 1.',
+          'Task 4: add from the left, beginning with the largest lamp. When only a few lamps are off, it is faster to begin with the largest number, 255, and take away what those lamps are worth.',
+        ],
+        listen: '“The number is how many lamps are on.” “One lamp more is one number more.” Ask such pupils to show 8 and then 7, or to list all patterns of two lamps.',
+        oneDevice: 'Show the board on the wall and hide the line with the number. Pupils write the number on paper and hold it up. For the lab, one pupil counts aloud with the lamps and the others fill in the printed worksheet.',
+      },
+      id: {
+        goal: 'Siswa membaca dan membuat bilangan dengan nilai tempat 1, 2, 4, 8, dan seterusnya, lalu menemukan bahwa satu tempat lagi memberi dua kali lebih banyak bilangan.',
+        time: 'Satu jam pelajaran 35 menit: 5 menit pembukaan, 10 menit untuk dua kegiatan pertama, 15 menit untuk lab, 5 menit untuk diskusi. Teka-teki dan papan 8 lampu dapat dikerjakan pada pertemuan kedua.',
+        before: [
+          'Tulis 347 di papan tulis. Tanyakan nilai angka 3, 4, dan 7, serta alasannya. Lalu tanyakan: bagaimana menunjukkan bilangan jika kita hanya punya lampu?',
+          'Mintalah semua siswa menulis prediksi sebelum pengukuran pertama.',
+        ],
+        during: [
+          'Mintalah siswa menyebutkan bilangannya sebelum melihat jawabannya. Tutuplah baris di bawah gambar dengan selembar kertas.',
+          'Saat beberapa lampu berubah ketika + 1 ditekan, tanyakan: di mana kalian melihat hal yang sama pada 99 + 1?',
+          'Hitungan berhenti sendiri saat semua lampu menyala. Tombol “Catat” menolak selama belum semua bilangan ditunjukkan.',
+        ],
+        after: [
+          'Mintalah lima siswa berdiri berjajar sebagai tempat 16, 8, 4, 2, dan 1. Berdiri berarti 1, jongkok berarti 0. Siswa lain menyebutkan bilangan sampai 31.',
+          'Tanyakan alasan pola itu: setiap pola lama dapat digabung dengan lampu baru yang mati dan dengan lampu baru yang menyala.',
+        ],
+        answers: [
+          'Prediksi: dari 3 ke 4 lampu ada 8 bilangan lagi, yaitu dari 8 menjadi 16.',
+          'Lab, lampu: bilangan terbesar, banyaknya. 1: 1, 2. 2: 3, 4. 3: 7, 8. 4: 15, 16. 5: 31, 32. 8: 255, 256.',
+          'Simpulan: satu lampu lagi memberi dua kali lebih banyak bilangan. Bilangan terbesar satu kurang dari banyaknya, karena 0 termasuk di dalamnya.',
+          'Kegiatan 1: 13 = 8 + 4 + 1, yaitu 0000 1101. Tidak ada cara kedua.',
+          'Kegiatan 2: hanya lampu 1 yang berubah jika tadinya mati, yaitu setelah setiap bilangan genap. Dari 1 ke 2 dua lampu berubah, dari 3 ke 4 tiga lampu, dari 7 ke 8 empat lampu.',
+          'Kegiatan 3: 4 lampu paling besar menunjukkan 15. Saat + 1 ditekan, semuanya mati dan menunjukkan 0. Dengan 8 lampu, 15 + 1 = 16, karena lampu 16 dapat menerima simpanan 1.',
+          'Kegiatan 4: jumlahkan dari kiri, mulai dari lampu terbesar. Jika hanya sedikit lampu yang mati, lebih cepat mulai dari bilangan terbesar, yaitu 255, lalu kurangi dengan nilai lampu yang mati.',
+        ],
+        listen: '“Bilangannya sama dengan banyaknya lampu yang menyala.” “Satu lampu lagi berarti satu bilangan lagi.” Mintalah siswa itu menunjukkan 8 lalu 7, atau menuliskan semua pola dari dua lampu.',
+        oneDevice: 'Tampilkan papan dengan proyektor dan tutup baris yang memuat bilangannya. Siswa menulis bilangannya di kertas lalu mengangkatnya. Untuk lab, satu siswa menghitung dengan lampu sambil bersuara, siswa lain mengisi lembar kerja cetak.',
+      },
     },
   },
 };

@@ -1,5 +1,5 @@
 // Bumping CACHE invalidates the previous cache on activation.
-const CACHE = 'ass-cache-v15';
+const CACHE = 'ass-cache-v16';
 const ROOT = new URL('./', self.location).href;
 const ICONS = [`${ROOT}favicon.svg`, `${ROOT}manifest.webmanifest`];
 

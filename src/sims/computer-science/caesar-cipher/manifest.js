@@ -3,11 +3,12 @@ export default {
   subject: 'computer-science',
   title: { en: 'Caesar Cipher', id: 'Sandi Caesar' },
   description: {
-    en: 'Type a message and shift the alphabet to encrypt or decrypt. Two visual wheels show how each letter maps to its substitute. Try every shift to see brute-force decryption.',
-    id: 'Ketik pesan dan geser alfabet untuk mengenkripsi atau mendekripsi. Dua roda alfabet memperlihatkan pemetaan tiap huruf. Coba semua pergeseran untuk melihat dekripsi brute-force.',
+    en: 'Turn a cipher wheel to lock a message with a secret key, and unlock it again. Then be the spy: crack secret texts without the key, with the wheel, a list or a bar chart of the letters.',
+    id: 'Putar roda sandi untuk mengunci pesan dengan kunci rahasia, lalu buka kembali. Setelah itu jadilah mata-mata: pecahkan teks rahasia tanpa kunci, dengan roda, daftar, atau diagram batang huruf.',
   },
   details: () => import('./details.js'),
   topics: ['cryptography', 'security'],
+  hasLab: true,
   grade: [5, 6, 7, 8, 9],
   load: () => import('./sim.js'),
 };

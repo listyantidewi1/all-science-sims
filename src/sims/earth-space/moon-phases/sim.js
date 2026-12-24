@@ -79,7 +79,7 @@ export function mount(rootEl) {
   const turn = () => (state.day / MONTH) * 360;
   const place = () => PLACES[state.place];
   const hour = () => SKY[state.sky];
-  const clock = () => `${String(Math.round(wrap(12 + (turn() + hour()) / 15, 24)) % 24).padStart(2, '0')}:00`;
+  const clock = () => `${String(Math.round(wrap(12 + (turn() + hour()) / 15, 24)) % 24).padStart(2, '0')}${T(':', '.')}00`;
   /** Where the lit edge points on the screen: degrees clockwise from the right. */
   const litSide = (p) => wrap(leanOf(p, hour()) + (turn() % 360 < 180 ? 0 : 180), 360);
   const sideName = (p) => {

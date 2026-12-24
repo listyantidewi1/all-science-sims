@@ -9,6 +9,27 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.29.0] — A fifth set of rebuilt primary sims
+
+### Changed
+
+Rebuilt in the same way as the sims of 1.25.0 to 1.28.0: pictures that look like the real things, a lab, a quiz that explains each answer, notes for the teacher, and all texts in English and Indonesian.
+
+- **Spinning and Orbiting Earth**: the Earth from NASA pictures, once on its way around the Sun and once from close by. Students choose a date and an hour, run one day or one lap on a stopwatch, see where it is light in London, Jakarta and Sydney, and test whether the distance to the Sun can explain summer and winter.
+- **Binary Numbers**: a wooden board with lamps and switches. Students add up the lamps, watch the 1 being carried, solve two kinds of puzzle, and find out how many numbers 1 to 8 lamps can show. Hexadecimal is an extra from grade 7.
+- **Which Spoon Gets Hot?**: five spoons of wood, steel, plastic, aluminium and ceramic in hot water, with beads that fall when the butter melts, and a second experiment on why some things feel colder than others.
+- **Caesar Cipher**: a brass and wood cipher wheel to lock, unlock and crack messages in English and Indonesian, with a list of all 25 keys and a bar chart of the letters.
+- **Sound Travels**: an alarm clock and an ear with 20 to 100 m of air, water, string, wood, steel or empty space between them, a stopwatch and a loudness scale.
+- **Ratio and Proportion**: blue and yellow paint, or syrup and water, cup by cup beside a recipe. Multiplying both parts keeps the mixture, adding the same number to both changes it. New are orders for an exact number of cups.
+- **Tower of Hanoi**: a wooden tower with numbered disks, moved by dragging, tapping, three buttons or the keyboard, with a hint for one move at a time and a lab on what one more disk does.
+
+### Fixed
+
+- **Which Spoon Gets Hot?** used squeezed values for the materials. It now uses the real ones and real minutes.
+- **Sound Travels**: a ring reached the ear equally loud through air, water and steel, even after 1 km. Loudness now depends on what is in between and on the distance.
+- **Tower of Hanoi** said that moving the tower always takes exactly 2^N − 1 moves. That is the smallest number of moves.
+- Clock times in Day and Night, Moon Phases and Spinning and Orbiting Earth are written the Indonesian way (15.00) on Indonesian pages.
+
 ## [1.28.0] — A fourth set of rebuilt primary sims
 
 ### Changed

@@ -3,8 +3,8 @@ export default {
   subject: 'physics',
   title: { en: 'Sound Travels', id: 'Bunyi Merambat' },
   description: {
-    en: 'Ring a bell and watch the sound travel to an ear 1 km away. Choose what is in between: air, water, a steel rod or an empty vacuum jar. A stopwatch shows how long the sound takes and a bar shows how loud it arrives. In a vacuum nothing arrives at all! Sliders for pitch and loudness change the shape of the drawn wave.',
-    id: 'Bunyikan bel dan lihat bunyinya merambat ke telinga yang berjarak 1 km. Pilih apa yang ada di antaranya: udara, air, batang baja, atau tabung hampa udara. Stopwatch menunjukkan berapa lama bunyi sampai dan sebuah batang menunjukkan seberapa keras bunyi tiba. Dalam ruang hampa, tidak ada bunyi yang sampai! Penggeser nada dan kekerasan mengubah bentuk gelombang yang digambar.',
+    en: 'An alarm clock rings, and up to 100 m away somebody listens. Put air, water, a wooden beam, a steel pipe, a string with two cups or empty space in between. Watch in slow motion how the sound gets to the ear, or whether it gets there at all. Measure how long it takes and how loud it arrives.',
+    id: 'Sebuah jam beker berbunyi, dan seseorang mendengarkannya dari jarak sampai 100 m. Letakkan udara, air, balok kayu, pipa baja, benang dengan dua gelas, atau ruang hampa di antaranya. Lihat dalam gerak lambat bagaimana bunyi sampai ke telinga, atau apakah bunyinya bisa sampai. Ukur berapa lama waktunya dan seberapa keras bunyinya ketika tiba.',
   },
   topics: ['sound', 'waves', 'materials', 'vibration'],
   grade: [5, 6],

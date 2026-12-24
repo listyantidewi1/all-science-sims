@@ -3,11 +3,12 @@ export default {
   subject: 'computer-science',
   title: { en: 'Binary Numbers', id: 'Bilangan Biner' },
   description: {
-    en: 'A row of 8 bit-toggles. Click any bit to flip it; the decimal value updates live, and each "place value" (128, 64, 32, 16, 8, 4, 2, 1) is shown above its bit. Switch to 16- or 32-bit mode and watch how the place values double leftward forever. Bonus: hex view alongside.',
-    id: 'Sebaris 8 sakelar bit. Klik bit mana pun untuk membaliknya; nilai desimal terbarui langsung, dan tiap "nilai tempat" (128, 64, 32, 16, 8, 4, 2, 1) ditampilkan di atas bitnya. Beralih ke mode 16- atau 32-bit dan amati nilai tempat berlipat ganda ke kiri tanpa henti. Bonus: tampilan heksa di sebelahnya.',
+    en: 'A wooden board with lamps and switches. Every lamp is worth a number, and the lamps that are on are added up. Switch lamps on and off, let the board count, make a number in a puzzle, and find out how many numbers a few lamps can show. This is how a computer writes numbers with only 0 and 1.',
+    id: 'Papan kayu dengan lampu dan sakelar. Setiap lampu punya nilai, dan nilai lampu yang menyala dijumlahkan. Nyalakan dan matikan lampu, biarkan papan menghitung, buat bilangan dalam teka-teki, dan cari tahu berapa banyak bilangan yang dapat ditunjukkan beberapa lampu. Begitulah cara komputer menulis bilangan hanya dengan 0 dan 1.',
   },
   details: () => import('./details.js'),
   topics: ['number-systems'],
   grade: [5, 6, 7, 8, 9],
+  hasLab: true,
   load: () => import('./sim.js'),
 };

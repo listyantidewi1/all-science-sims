@@ -291,8 +291,8 @@ educational and factual use; commercial use must not suggest that NASA endorses 
 
 | Files | Made from | Changes |
 | --- | --- | --- |
-| `day-and-night/earth.webp`, the Earth in `moon-phases/above.webp` | [Blue Marble Next Generation](https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/base-topography-bathymetry/), September 2004: Reto Stöckli, NASA Earth Observatory (NASA Goddard Space Flight Center) | smaller and brighter |
-| `day-and-night/night.webp` | [Black Marble 2016](https://science.nasa.gov/earth/earth-observatory/earth-at-night/maps/): NASA Earth Observatory | smaller |
+| `day-and-night/earth.webp`, `earth-rotation-revolution/earth.webp`, the Earth in `moon-phases/above.webp` | [Blue Marble Next Generation](https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/base-topography-bathymetry/), September 2004: Reto Stöckli, NASA Earth Observatory (NASA Goddard Space Flight Center) | smaller and brighter |
+| `day-and-night/night.webp`, `earth-rotation-revolution/night.webp` | [Black Marble 2016](https://science.nasa.gov/earth/earth-observatory/earth-at-night/maps/): NASA Earth Observatory | smaller |
 | `moon-phases/moon.webp`, the Moon in `moon-phases/above.webp` | [CGI Moon Kit](https://science.nasa.gov/svs/cgi-moon-kit/): NASA's Scientific Visualization Studio, Ernie Wright (USRA) and Noah Petro (NASA/GSFC), with data from the camera LROC of the Lunar Reconnaissance Orbiter (Arizona State University) | more contrast |
 | `moon-phases/relief.webp` | the height map of the same kit, with data from the instrument LOLA of the Lunar Reconnaissance Orbiter | slopes computed from the heights |
 | `eclipses/earth.webp` | [Blue Marble Next Generation](https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/): Reto Stöckli, NASA Earth Observatory (NASA Goddard Space Flight Center) | smaller |

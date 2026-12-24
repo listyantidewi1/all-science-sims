@@ -116,14 +116,14 @@ Counts overlap because many sims span two levels. Primary sims use big controls,
 | Heat Transfer | Three ways heat moves. |
 | Speed, Distance and Time | Set the speed of a vehicle on a straight 200 m track, press Start and watch the stopwatch run while distance–time and speed–time graphs draw themselves. |
 | Energy Roller Coaster | Shape a roller-coaster track by dragging six control points, place the cart at any height and release it. |
-| Sound Travels | Ring a bell and watch the sound travel to an ear 1 km away. |
+| Sound Travels | Ring a clock up to 100 m away through air, water, string, wood, steel or empty space, and measure when and how loud it arrives. |
 | Wave Anatomy | A transverse wave on a rope and a longitudinal wave in a spring run side by side from the same source. |
 | The Bent Straw | Pour water into a glass with a straw, see it as your eye would, and measure how deep things seem to be. |
 | Moving Magnet, Flowing Current | Push a bar magnet through a coil of wire and watch a galvanometer needle kick one way as it enters and the other way as it leaves. |
 | Energy Chain | Build a chain from parts such as the Sun, a plant, a child and a lamp, send 100 units of energy through it, and count what is still useful at the end. |
 | The Eye and Corrective Lenses | Look inside an eye as it tries to focus light from an object onto the retina. |
 | Push, Pull, Squash! | Press a can, a sponge, a tennis ball and clay, or pull a spring, and measure what stays changed; push a ball to start, turn and stop it. |
-| Which Spoon Gets Hot? | Three spoons stand in a cup of hot water: one metal, one wood, one plastic. |
+| Which Spoon Gets Hot? | Five spoons stand in hot water, each with a bead stuck on with butter. Time which bead falls first, and look at the particles inside a spoon. |
 | Hydraulic Lift | Push on a small piston and watch a large piston lift a heavy load. |
 | Levers: Tools and the Body | Pick a crowbar, a wheelbarrow, a pair of tweezers or your own forearm, and drag the point where the effort pushes. |
 | Pressure and Depth | Punch three holes in a tall bottle and watch the water jets: the deepest hole's jet leaves fastest. |
@@ -269,7 +269,7 @@ Counts overlap because many sims span two levels. Primary sims use big controls,
 | Day and Night | Turn the Earth in the sunlight, read the clocks of five cities and measure the shadow of a one-metre stick. |
 | Earth, Moon and Sun | Look down on the Sun, Earth and Moon from above the North Pole. |
 | Compass and Map | Lay a map and a compass on a village seen from above, turn the map until it fits the land, and measure direction, angle and distance. |
-| Spinning and Orbiting Earth | The Earth does two things at once: it spins like a top and it travels around the Sun. |
+| Spinning and Orbiting Earth | Choose a date and an hour, run one day or one lap around the Sun, and find out what makes summer and winter. |
 
 ### Computer Science
 
@@ -281,7 +281,7 @@ Counts overlap because many sims span two levels. Primary sims use big controls,
 | Logic Gates & Circuits | Toggle inputs, swap gate types, explore a half-adder and a full-adder; truth table fills in alongside. |
 | Conway's Game of Life | Click cells alive, run the B3/S23 rules, drop in glider/blinker/pulsar presets. |
 | Fractals & Recursion | Sierpinski triangle, Koch snowflake, fractal tree, Cantor set — slide the depth from 0 to 8. |
-| Caesar Cipher | Type plaintext, slide the shift, see ciphertext + a brute-force table of all 25 shifts. |
+| Caesar Cipher | Turn a cipher wheel to lock and unlock messages, then crack secret texts with the list of 25 keys or a bar chart of the letters. |
 | Turing Machine | Pick busy beaver / binary inc / unary doubler; tape, head, state, and rule table all step in lockstep. |
 | Boids — Flocking | Reynolds 1986 — three local rules (separate, align, cohese) produce emergent flocking; click to scatter. |
 | Elementary Cellular Automata | Wolfram's 1D rules 0–255 (try 30, 90, 110, 184); rule lookup table rendered as 8 mini-patterns. |
@@ -293,8 +293,8 @@ Counts overlap because many sims span two levels. Primary sims use big controls,
 | Stack vs Queue | Push/pop a stack (LIFO) and enqueue/dequeue a queue (FIFO) side by side. |
 | Recursive Fibonacci + Memoization | Visualize the call tree; toggle memoization to watch it collapse. |
 | RSA Public-Key Crypto (toy) | Pick small primes p, q; compute n, φ, e, d; encrypt and decrypt a number step by step. |
-| Binary Numbers | A row of 8 bit-toggles. |
-| Tower of Hanoi | Move the entire stack of N disks from peg A to peg C, never placing a larger disk on a smaller one. |
+| Binary Numbers | Switch lamps worth 1, 2, 4, 8 and so on, watch the board carry the 1, and find out how many numbers a few lamps can show. |
+| Tower of Hanoi | Move a wooden tower one disk at a time, look for the shortest way, and find out what one more disk does to the number of moves. |
 | Finite-State Automata | Three pre-built automata: one accepts strings ending in "01", one accepts even-parity binary strings, one accepts strings divisible by 3 in binary. |
 | Flowchart Runner | Pick a classic algorithm (largest of three numbers, sum 1..n, even or odd, FizzBuzz, GCD by subtraction), type in your own inputs and run the flowchart one block at a time. |
 | How the Internet Routes | Send a message from a home or school PC to a web or video server across a small network of routers with link costs. |
@@ -391,7 +391,7 @@ Counts overlap because many sims span two levels. Primary sims use big controls,
 | Fractions Visualizer | Cut a pizza, a bar of chocolate or a paper strip into equal parts, compare two fractions, find equal ones, add and take away. |
 | Venn Diagrams | Three overlapping sets create seven regions plus the universal background. |
 | System of Linear Equations | Two lines on the plane. |
-| Ratio and Proportion | Mix blue and yellow paint to make green, or concentrate and water to make juice. |
+| Ratio and Proportion | Mix paint or syrup cup by cup, compare with a recipe, and find out which changes keep the mixture and which do not. |
 | Angles on Lines | Drag a transversal across two parallel lines and watch the eight angles update. |
 | Factors and Multiples | Lay tiles into every rectangle a number can make, then find the GCF and the LCM of two numbers. |
 | Translate, Reflect, Rotate, Dilate | Drag the corners of a triangle or quadrilateral on a coordinate grid, then choose a transformation: slide it by (dx, dy), reflect it in the x-axis, y-axis or the line y = x, rotate it by 90°, 180° or 270° about the origin or a centre you pick, or enlarge it by a factor k. |
