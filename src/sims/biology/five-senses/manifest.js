@@ -1,14 +1,14 @@
 export default {
   id: 'five-senses',
   subject: 'biology',
-  title: { en: 'My Five Senses', id: 'Panca Inderaku' },
+  title: { en: 'My Five Senses', id: 'Pancaindraku' },
   description: {
-    en: 'Something happens in the picture: a light flashes, a bell rings, a flower smells sweet, a lemon tastes sour, a feather tickles. Which part of your body notices it? Tap the eye, ear, nose, tongue or skin and see if you are right. Then switch to Explore mode and look inside each sense organ to see its parts.',
-    id: 'Sesuatu terjadi di gambar: lampu menyala, bel berbunyi, bunga harum, lemon terasa asam, bulu menggelitik. Bagian tubuh mana yang merasakannya? Ketuk mata, telinga, hidung, lidah, atau kulit dan lihat apakah jawabanmu benar. Lalu pindah ke mode Jelajah dan lihat bagian-bagian di dalam setiap alat indra.',
+    en: 'A mango, a bell, a feather, a cup of coffee: ask the eyes, ears, nose, tongue and skin about them and follow the messages to the brain. Hold the nose closed and taste again. Then find out how close two points can be on your skin before they feel like one.',
+    id: 'Mangga, lonceng, bulu ayam, secangkir kopi: tanyakan pada mata, telinga, hidung, lidah, dan kulit, lalu ikuti pesannya ke otak. Tutup hidungnya dan cicipi lagi. Lalu cari tahu seberapa dekat dua titik di kulitmu sampai rasanya seperti satu.',
   },
   topics: ['senses', 'human body', 'sense organs'],
   grade: [3, 4],
-  hasLab: false,
+  hasLab: true,
   details: () => import('./details.js'),
   load: () => import('./sim.js'),
 };

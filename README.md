@@ -122,7 +122,7 @@ Counts overlap because many sims span two levels. Primary sims use big controls,
 | Moving Magnet, Flowing Current | Push a bar magnet through a coil of wire and watch a galvanometer needle kick one way as it enters and the other way as it leaves. |
 | Energy Chain | Energy never disappears, it just changes form. |
 | The Eye and Corrective Lenses | Look inside an eye as it tries to focus light from an object onto the retina. |
-| Push, Pull, Squash! | A ball, a toy car and a lump of clay sit on a table. |
+| Push, Pull, Squash! | Press a can, a sponge, a tennis ball and clay, or pull a spring, and measure what stays changed; push a ball to start, turn and stop it. |
 | Which Spoon Gets Hot? | Three spoons stand in a cup of hot water: one metal, one wood, one plastic. |
 | Hydraulic Lift | Push on a small piston and watch a large piston lift a heavy load. |
 | Levers: Tools and the Body | Pick a crowbar, a wheelbarrow, a pair of tweezers or your own forearm, and drag the point where the effort pushes. |
@@ -132,7 +132,7 @@ Counts overlap because many sims span two levels. Primary sims use big controls,
 | Motion Graphs | Drive a car along a straight road with a velocity slider, or pick a preset: constant speed, speeding up, slowing down or stop-and-go. |
 | Force, Mass, Acceleration | Push a cart along a 12 m track with a force you choose (0–50 N), change its mass (1–10 kg) and switch friction on or off. |
 | Pressure: Pins and Snowshoes | Press the same weight into sand through a pin tip, a stiletto heel, a flat shoe or a snowshoe and watch how deep each one sinks. |
-| Seesaw Balance | A seesaw with a weight on each side. |
+| Seesaw Balance | Put children of different weight on a seesaw and find out when it stays level. |
 | Static Electricity | Rub a balloon on wool or a glass rod on silk and watch electrons jump from one to the other. |
 | Thermal Expansion | Heat a steel rail, a metal ball next to a ring, or a steel-brass bimetal strip from 0 to 300 °C and watch them grow. |
 | Fission and Fusion | Explore the binding energy per nucleon curve built from real atomic masses of about 40 nuclides, click any point to see its Z, N and BE/A, and discover why iron-56 and nickel-62 sit at the top. |
@@ -224,7 +224,7 @@ Counts overlap because many sims span two levels. Primary sims use big controls,
 | The Kidney Filter | Follow water, glucose, salt and urea through a single nephron: filtered out of the blood in the glomerulus, reabsorbed along the tubule, and what is left leaves as urine. |
 | Blood Journey | Follow a drop of blood around the body. |
 | Classification Key | A mystery organism appears: is it a frog, a shark, a spider or a mango tree? |
-| My Five Senses | Something happens in the picture: a light flashes, a bell rings, a flower smells sweet, a lemon tastes sour, a feather tickles. |
+| My Five Senses | Ask the eyes, ears, nose, tongue and skin of a child about ten things, guess what is in the bag, and measure how well the skin feels two points. |
 | Pond Life | A pond is a small world. |
 | River Health | A river flows past a village, a farm and a factory. |
 | Immune Response and Vaccines | Infect a body with a pathogen and watch the innate response (phagocytes) buy time while the adaptive response builds: helper T cells activate B cells, which clone into plasma cells that pour out antibodies and leave memory cells behind. |
@@ -253,7 +253,7 @@ Counts overlap because many sims span two levels. Primary sims use big controls,
 | Coriolis Effect | Throw a ball across a spinning disk; switch between rotating-frame view (curved path) and inertial view (straight line). |
 | Hertzsprung-Russell Diagram | Slide initial mass and life stage; star moves through main sequence → giant → white dwarf or supernova on the HR plot. |
 | Mantle Convection | 2D slice of Earth's mantle; click to add heat or cold, watch convection cells rearrange and surface plates drift. |
-| Hydrologic Cycle | Particle-based water cycle — evaporation, clouds, rain, runoff. Solar slider speeds up or stalls the loop. |
+| Water Cycle | Follow one drop of water between sea, air, clouds, mountain, river, plants and ground, and measure what the Sun does to the rain. |
 | Atmospheric Layers | Drag a probe from sea level to 500 km; T, P, ρ update live. Landmark presets (Everest, ozone, ISS, auroras). |
 | Black Hole Gravitational Lens | Drag a star behind a black hole; lensed images appear on either side, snap to a perfect Einstein ring when aligned. |
 | Hohmann Transfer Orbit | Two-burn fuel-optimal transfer between circular orbits; presets for Earth→Mars, Venus, Jupiter, LEO→GEO. |
@@ -268,7 +268,7 @@ Counts overlap because many sims span two levels. Primary sims use big controls,
 | Air Pressure and Weather | Drag a HIGH and a LOW pressure centre around a simple weather map. |
 | Day and Night | Turn the Earth in the sunlight, read the clocks of five cities and measure the shadow of a one-metre stick. |
 | Earth, Moon and Sun | Look down on the Sun, Earth and Moon from above the North Pole. |
-| Compass and Map | Help Adi walk across the village map! |
+| Compass and Map | Lay a map and a compass on a village seen from above, turn the map until it fits the land, and measure direction, angle and distance. |
 | Spinning and Orbiting Earth | The Earth does two things at once: it spins like a top and it travels around the Sun. |
 
 ### Computer Science
@@ -388,7 +388,7 @@ Counts overlap because many sims span two levels. Primary sims use big controls,
 | Quadratic Formula Visualizer | Drag the three coefficients of f(x) = ax² + bx + c and watch the parabola morph in real time. |
 | Slope-Intercept y = mx + b | Drag two points on the line and watch the slope m and y-intercept b update in real time. |
 | Pascal's Triangle | Pascal's triangle: every entry is the sum of the two above it. |
-| Fractions Visualizer | Three ways to see a fraction at once: a pie, a bar, and a number-line position. |
+| Fractions Visualizer | Cut a pizza, a bar of chocolate or a paper strip into equal parts, compare two fractions, find equal ones, add and take away. |
 | Venn Diagrams | Three overlapping sets create seven regions plus the universal background. |
 | System of Linear Equations | Two lines on the plane. |
 | Ratio and Proportion | Mix blue and yellow paint to make green, or concentrate and water to make juice. |
@@ -404,7 +404,7 @@ Counts overlap because many sims span two levels. Primary sims use big controls,
 | Integers | Walk a little figure along a number line from −20 to 20. |
 | Equation Balance | An equation is a balanced scale: bags that each hide the same unknown number x sit on the pans with unit weights. |
 | Mean, Median, Mode | Build a data set on a dot plot by clicking, dragging and nudging dots, and watch the mean (shown as the balance point of a seesaw), median, mode and range update instantly. |
-| Multiplication Arrays | Build a rectangle of dots with the rows and columns sliders and see the multiplication fact it shows, like 6 × 4 = 24. |
+| Multiplication Arrays | Count eggs, seedlings or cookies in rows and columns, turn the tray, cut it into two easier parts, and share things into rows. |
 | Number Line Jumps | Let a frog jump along a wooden number line up to 10, 20 or 100, guess where it lands, and find the shortest way to a flag. |
 | Place Value Blocks | Build numbers up to 9,999 with wooden blocks, trade ten for one and back, and see what the 0 is for. |
 | Similar and Congruent Triangles | Drag the corners of two triangles on a grid and watch their side lengths, side ratios and angles update live. |
@@ -437,7 +437,7 @@ Counts overlap because many sims span two levels. Primary sims use big controls,
 | Yield Curve Shapes | Plot Treasury bond yields by maturity. |
 | Sharpe Ratio | Sharpe = (return − risk-free) / volatility. |
 | Tax-Advantaged Accounts | You contribute $5,000/year for 30 years. |
-| Pocket Money Planner | You get pocket money every week. |
+| Pocket Money Planner | Share weekly rupiah notes and coins among three glass jars, pay a weekly list, and see in which week there is enough for a football. |
 
 ### Engineering
 

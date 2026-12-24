@@ -3,11 +3,12 @@ export default {
   subject: 'mathematics',
   title: { en: 'Fractions Visualizer', id: 'Visualisator Pecahan' },
   description: {
-    en: 'Three ways to see a fraction at once: a pie, a bar, and a number-line position. Drag the numerator and denominator and watch all three views update together. Add or compare two fractions with a common-denominator highlight, and convert to mixed numbers and decimals.',
-    id: 'Tiga cara melihat pecahan sekaligus: pai, batang, dan posisi pada garis bilangan. Geser pembilang dan penyebut dan amati ketiga tampilan terbarui bersama. Tambah atau bandingkan dua pecahan dengan sorotan penyebut sama, dan ubah ke bilangan campuran dan desimal.',
+    en: 'Cut a pizza, a bar of chocolate or a paper strip into equal parts and take some of them. Compare two fractions, find fractions that are the same amount, and add or take away. A number line shows where each fraction lies.',
+    id: 'Potong pizza, batang cokelat, atau pita kertas menjadi bagian yang sama besar, lalu ambil beberapa bagian. Bandingkan dua pecahan, cari pecahan yang senilai, lalu tambahkan atau kurangi. Garis bilangan menunjukkan letak setiap pecahan.',
   },
   details: () => import('./details.js'),
-  topics: ['arithmetic'],
+  topics: ['arithmetic', 'fractions', 'comparing', 'number line'],
   grade: [3, 4, 5, 6],
+  hasLab: true,
   load: () => import('./sim.js'),
 };

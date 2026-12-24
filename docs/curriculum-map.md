@@ -62,7 +62,7 @@ Generated from the manifests; regenerate after adding sims.
 | [Seasons & Axial Tilt](https://all-science-sims.vercel.app/earth-space/seasons/) | Grades 6–9 | NGSS MS-ESS1 · KS3 Physics · Merdeka Fase D |
 | [Moon Phases](https://all-science-sims.vercel.app/earth-space/moon-phases/) | Grades 3–7 | NGSS 1-ESS1 / 5-ESS1 · KS2 Science · Merdeka Fase B–C |
 | [Eclipse Geometry](https://all-science-sims.vercel.app/earth-space/eclipses/) | Grades 4–8 | NGSS 5-ESS1 / MS-ESS1 · KS2–KS3 Science · Merdeka Fase C–D |
-| [Hydrologic Cycle](https://all-science-sims.vercel.app/earth-space/water-cycle/) | Grades 3–7 | NGSS 2-ESS2 / 5-ESS2 · KS2 Geography · Merdeka Fase B–C |
+| [Water Cycle](https://all-science-sims.vercel.app/earth-space/water-cycle/) | Grades 3–7 | NGSS 2-ESS2 / 5-ESS2 · KS2 Geography · Merdeka Fase B–C |
 | [Earth's Interior](https://all-science-sims.vercel.app/earth-space/earth-interior/) | Grades 6–9 | NGSS MS-ESS2 · KS3 Geography · Merdeka Fase C–D |
 | [Rock Cycle](https://all-science-sims.vercel.app/earth-space/rock-cycle/) | Grades 5–9 | NGSS 4-ESS1 / MS-ESS2 · KS3 Chemistry · Merdeka Fase C–D |
 | [Volcano Types](https://all-science-sims.vercel.app/earth-space/volcano-types/) | Grades 6–9 | NGSS MS-ESS2 · KS3 Geography · Merdeka Fase C–D |
@@ -224,7 +224,7 @@ Generated from the manifests; regenerate after adding sims.
 | [Tides](https://all-science-sims.vercel.app/earth-space/tides/) | Grades 7–10 | NGSS MS-ESS1 · KS3 Physics · Merdeka Fase D |
 | [Coriolis Effect](https://all-science-sims.vercel.app/earth-space/coriolis/) | Grades 9–12 | NGSS HS-ESS2 · KS4/A-level Geography · Merdeka Fase E |
 | [Mantle Convection](https://all-science-sims.vercel.app/earth-space/mantle-convection/) | Grades 8–11 | NGSS MS-ESS2 · KS3–KS4 Geography · Merdeka Fase D–E |
-| [Hydrologic Cycle](https://all-science-sims.vercel.app/earth-space/water-cycle/) | Grades 3–7 | NGSS 2-ESS2 / 5-ESS2 · KS2 Geography · Merdeka Fase B–C |
+| [Water Cycle](https://all-science-sims.vercel.app/earth-space/water-cycle/) | Grades 3–7 | NGSS 2-ESS2 / 5-ESS2 · KS2 Geography · Merdeka Fase B–C |
 | [Atmospheric Layers](https://all-science-sims.vercel.app/earth-space/atmosphere/) | Grades 7–10 | NGSS MS-ESS2 · KS3 Geography · Merdeka Fase D |
 | [Earth's Interior](https://all-science-sims.vercel.app/earth-space/earth-interior/) | Grades 6–9 | NGSS MS-ESS2 · KS3 Geography · Merdeka Fase C–D |
 | [Hurricane Formation](https://all-science-sims.vercel.app/earth-space/hurricane/) | Grades 8–11 | NGSS MS-ESS2 · KS3–KS4 Geography · Merdeka Fase D–E |

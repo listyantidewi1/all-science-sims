@@ -3,10 +3,10 @@ export default {
   subject: 'physics',
   title: { en: 'Push, Pull, Squash!', id: 'Dorong, Tarik, Remas!' },
   description: {
-    en: 'A ball, a toy car and a lump of clay sit on a table. Tap one, then push it, pull it, push it sideways or squash it. Watch what the force does: the thing speeds up, turns a new way, or changes shape. A label tells you what changed each time.',
-    id: 'Sebuah bola, mobil mainan dan segumpal tanah liat ada di atas meja. Ketuk salah satu, lalu dorong, tarik, dorong dari samping, atau remas. Lihat apa yang dilakukan gaya itu: bendanya makin cepat, berbelok, atau berubah bentuk. Sebuah label memberi tahu apa yang berubah setiap kali.',
+    en: 'What can a force do? Press on a drink can, a sponge, a tennis ball and a ball of clay, or pull a spring, and read on the ruler what happens before and after you let go. Then push a ball or a toy car over a table and change the way it moves.',
+    id: 'Apa yang dapat dilakukan gaya? Tekan kaleng minuman, spons, bola tenis, dan bola tanah liat, atau tarik pegas, lalu baca di penggaris apa yang terjadi sebelum dan sesudah dilepaskan. Setelah itu dorong bola atau mobil mainan di atas meja dan ubah geraknya.',
   },
-  topics: ['forces', 'motion', 'push and pull', 'shape'],
+  topics: ['forces', 'motion', 'push and pull', 'shape', 'elastic'],
   grade: [3, 4],
   hasLab: true,
   details: () => import('./details.js'),

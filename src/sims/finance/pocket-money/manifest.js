@@ -3,8 +3,8 @@ export default {
   subject: 'finance',
   title: { en: 'Pocket Money Planner', id: 'Uang Saku' },
   description: {
-    en: 'You get pocket money every week. Some things on the list are needs, like a pencil or the bus fare, and some are wants, like a comic or ice cream. Tap each item to decide: buy it now, save it for later, or skip it. Whatever you do not spend goes into your savings jar. Watch the jar fill up towards something big, and see your change counted out in real rupiah notes and coins.',
-    id: 'Kamu mendapat uang saku setiap minggu. Beberapa barang di daftar adalah kebutuhan, seperti pensil atau ongkos bus, dan beberapa adalah keinginan, seperti komik atau es krim. Ketuk tiap barang untuk memutuskan: beli sekarang, simpan untuk nanti, atau lewati. Uang yang tidak kamu belanjakan masuk ke celengan. Lihat celengan terisi menuju sesuatu yang besar, dan lihat uang kembalianmu dihitung dengan uang kertas dan koin rupiah sungguhan.',
+    en: 'Every week Sari gets pocket money in notes and coins. Share it out among three glass jars: one to save, one to spend and one to share. Change a big note into smaller ones, make a list of what she pays for each week, and let the weeks go by. How long does it take until there is enough for a football or a school bag?',
+    id: 'Setiap minggu Sari mendapat uang saku berupa uang kertas dan koin. Bagi uang itu ke dalam tiga stoples kaca: satu untuk menabung, satu untuk belanja, dan satu untuk berbagi. Tukar uang besar dengan uang kecil, susun daftar yang ia bayar setiap minggu, lalu biarkan minggu demi minggu berjalan. Berapa lama sampai uangnya cukup untuk bola sepak atau tas sekolah?',
   },
   topics: ['money', 'saving', 'needs and wants', 'budgeting'],
   grade: [3, 4, 5],

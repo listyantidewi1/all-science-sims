@@ -9,6 +9,29 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.26.0] — Eight more rebuilt primary sims
+
+### Changed
+
+Rebuilt in the same way as the eight sims of 1.25.0: pictures that look like the real things, a lab, a quiz that explains each answer, notes for the teacher, and all texts in English and Indonesian.
+
+- **My Five Senses**: students ask the senses of a child about ten things, close the nose to find out how much of taste is smell, guess what is in a bag, look inside each organ, and measure how far apart two points must be on the skin to feel like two.
+- **Multiplication Arrays**: eggs, seedlings and cookies in rows. The tray can be turned, cut into two easier parts, and filled by sharing with a remainder. 3 × 4 is always read as 3 groups of 4, as in Indonesian schools.
+- **Compass and Map**: a paper map and a compass on a village seen from above. Students turn the map until it fits the land and measure direction, angle and distance. A magnet shows how a compass is disturbed.
+- **Pocket Money Planner**: weekly rupiah notes and coins (own drawings) go into three glass jars. Students change big notes, pay a weekly list, and see in which week there is enough for a football or a school bag.
+- **Push, Pull, Squash!**: a can, a sponge, a tennis ball, clay and a spring, measured in millimetres before, during and after the force; and a ball or toy car to start, turn, slow down and stop.
+- **Fractions Visualizer**: a pizza, a bar of chocolate or a paper strip cut into equal parts, with a reason for <, = or >, and a new lab with a 24 cm strip.
+- **Seesaw Balance**: children and an adult of different weight. The class finds the rule from its own table before the sim shows it.
+- **Water Cycle** (was Hydrologic Cycle): a coast with sea, mountain, river, plants and ground water. Students follow one drop and see that the water always adds up to 100 portions.
+
+### Fixed
+
+- **Fractions Visualizer** showed fractions above one whole as one full picture, and could take away more than there was.
+- **Multiplication Arrays**: the lab asked for five arrays with 24 dots, but only four are possible with up to 10 rows and columns.
+- **Water Cycle**: vapour is shown as invisible and clouds as tiny drops, and water also travels through the ground, the river and plants.
+- The Indonesian title of My Five Senses is now spelled "Pancaindraku".
+
+
 ## [1.25.0] — The first eight rebuilt primary sims of this round
 
 ### Changed

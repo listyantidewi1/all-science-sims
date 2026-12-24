@@ -1,27 +1,29 @@
-// Long-form text for the sim page aside. Kept out of manifest.js so the
-// home page does not download every sim's objectives up front.
+// Long-form text for the sim page aside, kept out of manifest.js.
 export default {
   objectives: {
     en: [
-      'Identify evaporation, condensation, precipitation, runoff.',
-      'Connect solar input to total cycle throughput.',
-      'See where water can be temporarily stored (clouds, snow, ground).',
+      'Name the places where water can be, and describe how it gets from one to the next.',
+      'Measure how the strength of the Sun changes the amount of rain.',
+      'Follow single drops and compare their ways.',
+      'Check whether water gets lost on the way.',
     ],
     id: [
-      'Mengenali evaporasi, kondensasi, presipitasi, aliran permukaan.',
-      'Mengaitkan input matahari dengan throughput siklus total.',
-      'Melihat di mana air dapat tersimpan sementara (awan, salju, tanah).',
+      'Menyebutkan tempat-tempat air berada, dan menjelaskan bagaimana air berpindah dari satu tempat ke tempat lain.',
+      'Mengukur bagaimana kekuatan Matahari mengubah jumlah hujan.',
+      'Mengikuti beberapa tetes dan membandingkan perjalanannya.',
+      'Memeriksa apakah ada air yang hilang di perjalanan.',
     ],
-  },  tryThis: {
+  },
+  tryThis: {
     en: [
-      'Crank up the sun — does evaporation explode?',
-      'Cool the planet — does it stop raining?',
-      'Watch the same particle make a full loop.',
+      'Untick “Show the invisible vapour” and watch for a while. Which step of the water cycle can your eyes no longer see? What tells you that it still happens?',
+      'Follow five drops. Write down the way of each one. How many went over the land? Did every drop make the same journey?',
+      'Set the Sun to 0% and keep watching. What stops first, and what goes on for a while? Where is most of the water after 30 days?',
     ],
     id: [
-      'Naikkan matahari — apakah evaporasi meledak?',
-      'Dinginkan planet — apakah hujan berhenti?',
-      'Amati partikel yang sama menyelesaikan satu loop penuh.',
+      'Hapus centang “Tampilkan uap yang tidak terlihat” dan amati sebentar. Langkah mana dari siklus air yang tidak lagi terlihat? Apa yang menunjukkan bahwa langkah itu tetap terjadi?',
+      'Ikuti lima tetes. Tulis perjalanan masing-masing. Berapa tetes yang melewati daratan? Apakah semua tetes menempuh perjalanan yang sama?',
+      'Atur Matahari ke 0% dan amati terus. Apa yang berhenti lebih dulu, dan apa yang masih berlangsung sebentar? Di mana sebagian besar air setelah 30 hari?',
     ],
   },
 
@@ -29,124 +31,226 @@ export default {
   learn: {
     background: {
       en: [
-        'Water on Earth is always on the move, going round and round in a big loop called the water cycle. The Sun warms the sea, lakes and wet ground. Some of the warm water turns into an invisible gas called water vapour and floats up into the air. This is evaporation. High up, the air is much colder, so the vapour turns back into tiny drops of liquid water. Millions of these drops together make a cloud. This is condensation.',
-        'When the drops in a cloud grow big and heavy, they fall as rain, or as snow where it is very cold. This is precipitation. Rain that lands on hills and mountains flows downhill in streams and rivers back to the sea. This is runoff. Then the Sun warms the water again, and the loop starts over. The water you drink today has been round this loop many, many times.',
-        'In the simulation every dot is a little bit of water. Blue dots are in the sea, small white dots are vapour rising, big white dots are cloud, light-blue dots are falling rain, and turquoise dots are water running off the land. The Solar intensity slider is the strength of the Sun: more Sun makes more dots evaporate every second, so the whole loop runs faster. Turn the Sun right down and nothing evaporates any more; the clouds rain out and the cycle stops. The Particles slider only changes how much water you are watching. The simulation leaves out wind, plants giving off water, water soaking into the ground, and snow and ice, which all matter in the real world.',
+        'Water never stays in one place for ever. The Sun warms the sea, the rivers and the wet ground. A little of the water turns into a gas, called water vapour, and mixes with the air. This is evaporation. The water does not have to boil for that. A puddle dries at 27 °C too. Warm water only evaporates faster than cold water.',
+        'You cannot see water vapour. It is in the air around you now. High up the air is cold, and there the vapour turns into tiny drops of water. This is condensation. Very many of these drops together are a cloud. One of them is only about 0.02 mm wide. About a million of them must join to make one raindrop. The large drops are too heavy for the air, so they fall. This is precipitation: rain, or snow where it is cold.',
+        'Most rain falls straight back into the sea. The rest falls on the land, and there it can take many ways. Some of it runs into a river. Some of it sinks into the ground and moves on very slowly between the grains of sand. Some of it is taken up by roots, and the leaves give it back to the air as vapour. This is transpiration. So the water cycle is not one circle. It has many short ways and long ways.',
+        'On all these ways no water is lost. It only changes its place and its form. On the real Earth about 97 of 100 parts of all water are in the sea. A drop stays in the air for about 9 days. In the sea it can stay for thousands of years.',
+        'The simulation makes some things simpler. It shows a small piece of coast, and the amounts and times are made up so that you can watch them. Snow, ice and changing wind are left out. More Sun gives more rain here, because the sea is close by. In a desert the Sun is strong too, but there is hardly any water that could evaporate.',
       ],
       id: [
-        'Air di Bumi selalu bergerak, berputar terus dalam sebuah lingkaran besar yang disebut siklus air. Matahari menghangatkan laut, danau, dan tanah yang basah. Sebagian air yang hangat berubah menjadi gas tak terlihat yang disebut uap air dan melayang naik ke udara. Ini disebut penguapan. Jauh di atas, udara jauh lebih dingin, sehingga uap berubah kembali menjadi tetes-tetes air yang sangat kecil. Jutaan tetes itu bersama-sama membentuk awan. Ini disebut pengembunan.',
-        'Ketika tetes-tetes di awan tumbuh besar dan berat, mereka jatuh sebagai hujan, atau sebagai salju di tempat yang sangat dingin. Ini disebut presipitasi. Hujan yang jatuh di bukit dan gunung mengalir turun lewat sungai kembali ke laut. Ini disebut aliran permukaan. Lalu Matahari menghangatkan air itu lagi, dan putarannya mulai dari awal. Air yang kamu minum hari ini sudah berkali-kali mengelilingi putaran ini.',
-        'Dalam simulasi, setiap titik adalah sedikit air. Titik biru berada di laut, titik putih kecil adalah uap yang naik, titik putih besar adalah awan, titik biru muda adalah hujan yang jatuh, dan titik biru kehijauan adalah air yang mengalir dari daratan. Slider intensitas matahari adalah kekuatan Matahari: Matahari yang lebih kuat membuat lebih banyak titik menguap tiap detik, sehingga seluruh putaran berjalan lebih cepat. Kecilkan Matahari sampai habis, maka tidak ada lagi yang menguap; awan menghabiskan hujannya dan siklus berhenti. Slider partikel hanya mengubah seberapa banyak air yang kamu amati. Simulasi ini tidak memasukkan angin, tumbuhan yang melepaskan uap air, air yang meresap ke tanah, serta salju dan es, yang semuanya penting di dunia nyata.',
+        'Air tidak pernah tinggal di satu tempat selamanya. Matahari menghangatkan laut, sungai, dan tanah yang basah. Sedikit air berubah menjadi gas yang disebut uap air dan bercampur dengan udara. Ini disebut penguapan atau evaporasi. Untuk itu air tidak perlu mendidih. Genangan air pada suhu 27 °C pun bisa mengering. Air hangat hanya menguap lebih cepat daripada air dingin.',
+        'Uap air tidak bisa dilihat. Uap air ada di udara di sekitarmu sekarang. Di tempat yang tinggi udara dingin, dan di sana uap berubah menjadi titik-titik air yang sangat kecil. Ini disebut pengembunan atau kondensasi. Kumpulan titik air yang sangat banyak itu adalah awan. Lebar satu titik air di awan hanya sekitar 0,02 mm. Sekitar satu juta titik air harus bergabung untuk menjadi satu tetes hujan. Tetes yang besar terlalu berat bagi udara, jadi tetes itu jatuh. Ini disebut presipitasi: hujan, atau salju di tempat yang dingin.',
+        'Sebagian besar hujan langsung jatuh kembali ke laut. Sisanya jatuh di daratan, dan di sana ada banyak jalan. Sebagian mengalir ke sungai. Sebagian meresap ke dalam tanah dan bergerak sangat lambat di antara butir pasir. Sebagian lagi diserap akar, lalu daun melepaskannya ke udara sebagai uap. Ini disebut transpirasi. Jadi siklus air bukan satu lingkaran saja. Ada banyak jalan pendek dan jalan panjang.',
+        'Di semua jalan itu tidak ada air yang hilang. Air hanya berpindah tempat dan berubah wujud. Di Bumi yang sebenarnya, sekitar 97 dari 100 bagian air ada di laut. Satu tetes tinggal di udara selama kira-kira 9 hari. Di laut, tetes itu bisa tinggal ribuan tahun.',
+        'Simulasi ini menyederhanakan beberapa hal. Yang ditampilkan hanya sepotong kecil pantai, dan jumlah serta waktunya dibuat supaya mudah diamati. Salju, es, dan angin yang berubah-ubah tidak dimasukkan. Di sini Matahari yang lebih kuat memberi lebih banyak hujan, karena laut ada di dekatnya. Di gurun Matahari juga kuat, tetapi hampir tidak ada air yang bisa menguap.',
       ],
     },
     figure: {
       caption: {
-        en: 'The Sun\'s heat lifts water out of the sea as vapour; cold air high up turns it into cloud; the drops fall as rain; and rivers carry the water back to the sea.',
-        id: 'Panas Matahari mengangkat air dari laut sebagai uap; udara dingin di atas mengubahnya menjadi awan; tetes-tetesnya jatuh sebagai hujan; dan sungai membawa air itu kembali ke laut.',
+        en: 'The same water in three forms, as if you looked through a very strong magnifier. The drawing is not to scale: a raindrop is about 100 times as wide as a drop in a cloud.',
+        id: 'Air yang sama dalam tiga bentuk, seolah-olah dilihat melalui kaca pembesar yang sangat kuat. Ukurannya tidak sesuai skala: lebar tetes hujan sekitar 100 kali lebar titik air di dalam awan.',
       },
       svg: (lang) => {
         const L = (en, id) => (lang === 'id' ? id : en);
+        const lens = (x) => `<circle cx="${x}" cy="94" r="47" fill="#cfe6f7"/><circle cx="${x}" cy="94" r="47" fill="none" stroke="currentColor" stroke-width="3"/>`;
+        const gas = [[-28, -14], [-6, -31], [20, -22], [31, 6], [8, -2], [-17, 12], [-3, 31], [22, 28], [-33, 22]].map(([a, b]) => `<circle cx="${55 + a}" cy="${94 + b}" r="1.9" fill="#1d4ed8"/>`).join('');
+        const fog = [[-30, -10], [-20, -26], [-8, -12], [4, -33], [14, -17], [29, -16], [34, 4], [20, 4], [3, 3], [-12, 8], [-26, 12], [-15, 26], [2, 20], [12, 33], [24, 21], [-3, 38], [-36, 3]].map(([a, b], i) => `<circle cx="${180 + a}" cy="${94 + b}" r="${4 + (i % 3) * 0.7}" fill="#3b82f6" stroke="#fff" stroke-width="1"/>`).join('');
+        const arrow = (x) => `<path d="M${x - 11} 91h11v-7l12 10-12 10v-7h-11z" fill="#ea580c"/>`;
         return `
-<svg viewBox="0 0 360 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${L('The water cycle', 'Siklus air')}">
-  <style>text{font:12px system-ui,sans-serif;fill:currentColor}.m{fill:none;stroke:currentColor;stroke-width:1.2;opacity:.45}.f{stroke-width:2.2;fill:none}.s{font-size:10px;opacity:.8}</style>
-  <circle cx="320" cy="36" r="18" fill="#f59e0b" opacity=".9"/>
-  <path d="M300 54 L250 100" class="f" stroke="#f59e0b" marker-end="url(#a)"/>
-  <text x="252" y="76" class="s" fill="#f59e0b">${L('heat', 'panas')}</text>
-  <rect x="0" y="170" width="360" height="70" fill="#3b82f6" opacity=".35"/>
-  <path d="M150 170 L220 110 L290 170 Z" fill="#10b981" opacity=".6"/>
-  <path d="M60 170 L60 176 M80 165 L80 176 M100 170 L100 176" class="m"/>
-  <path d="M60 165 C70 140 60 120 70 92" class="f" stroke="#ef4444" stroke-dasharray="5 3" marker-end="url(#a)"/>
-  <path d="M90 165 C100 140 90 120 100 92" class="f" stroke="#ef4444" stroke-dasharray="5 3" marker-end="url(#a)"/>
-  <text x="104" y="140" fill="#ef4444">${L('evaporation', 'penguapan')}</text>
-  <text x="104" y="153" class="s" fill="#ef4444">${L('liquid turns to vapour', 'cair menjadi uap')}</text>
-  <path d="M60 80 a16 16 0 0 1 30 -10 a18 18 0 0 1 36 6 a14 14 0 0 1 -6 26 L66 102 a12 12 0 0 1 -6 -22 Z" fill="currentColor" opacity=".25"/>
-  <path d="M120 70 L172 60" class="f" stroke="#8b5cf6" marker-end="url(#a)"/>
-  <text x="128" y="52" fill="#8b5cf6">${L('condensation', 'pengembunan')}</text>
-  <text x="128" y="34" class="s" fill="#8b5cf6">${L('vapour cools into drops: cloud', 'uap mendingin jadi tetes: awan')}</text>
-  <path d="M176 76 a16 16 0 0 1 30 -10 a18 18 0 0 1 36 6 a14 14 0 0 1 -6 26 L182 98 a12 12 0 0 1 -6 -22 Z" fill="currentColor" opacity=".25"/>
-  <path d="M200 104 L206 128 M216 104 L222 128 M232 104 L238 128" class="f" stroke="#3b82f6"/>
-  <text x="246" y="120" fill="#3b82f6">${L('precipitation', 'presipitasi')}</text>
-  <text x="246" y="133" class="s" fill="#3b82f6">${L('rain or snow', 'hujan atau salju')}</text>
-  <path d="M214 132 C196 146 180 156 160 168" class="f" stroke="#10b981" marker-end="url(#a)"/>
-  <text x="246" y="158" fill="#10b981">${L('runoff', 'aliran')}</text>
-  <text x="246" y="171" class="s" fill="#10b981">${L('rivers back to the sea', 'sungai kembali ke laut')}</text>
-  <text x="12" y="200">${L('sea', 'laut')}</text>
-  <text x="300" y="214" class="s">${L('land', 'darat')}</text>
-  <defs><marker id="a" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="context-stroke"/></marker></defs>
+<svg viewBox="0 0 360 262" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${L('Three magnifiers: single particles of vapour far apart, many tiny drops of a cloud, one large raindrop', 'Tiga kaca pembesar: partikel uap yang berjauhan, banyak titik air kecil di awan, satu tetes hujan besar')}">
+  <style>text{font:15.5px system-ui,sans-serif;fill:currentColor;text-anchor:middle}.b{font:bold 17px system-ui,sans-serif}</style>
+  ${lens(55)}${gas}${lens(180)}${fog}${lens(305)}
+  <circle cx="305" cy="94" r="36" fill="#3b82f6"/><path d="M284 82a25 25 0 0 1 19-14" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".8"/>
+  ${arrow(117)}${arrow(242)}
+  <text x="117" y="28">${L('it gets cold', 'mendingin')}</text><text x="243" y="28">${L('drops join', 'bergabung')}</text>
+  <text x="55" y="164" class="b">${L('Vapour', 'Uap air')}</text><text x="180" y="164" class="b">${L('Cloud', 'Awan')}</text><text x="305" y="164" class="b">${L('Rain', 'Hujan')}</text>
+  <text x="55" y="185">${L('invisible', 'tak terlihat')}</text><text x="180" y="185">${L('tiny drops', 'titik kecil')}</text><text x="305" y="185">${L('large drops', 'tetes besar')}</text>
+  <path d="M305 198v14a10 10 0 0 1-10 10H65a10 10 0 0 1-10-10v-3" fill="none" stroke="#ea580c" stroke-width="4"/><path d="M45 210l10-13 10 13z" fill="#ea580c"/>
+  <text x="180" y="248">${L('the Sun warms the water', 'Matahari menghangatkan air')}</text>
 </svg>`;
       },
     },
     keyIdeas: {
       en: [
-        'The Sun\'s energy drives the water cycle: its heat makes water evaporate.',
-        'Water changes form, from liquid to vapour to drops to rain, but it is the same water going round and round.',
-        'Evaporation, condensation, precipitation and runoff are the four main steps of the cycle.',
-        'More sunshine makes the cycle run faster; with no Sun it stops.',
-        'Water can wait for a while in a cloud, on the ground or in the sea before it moves on.',
+        'The Sun drives the water cycle. Without its warmth hardly any water would go up into the air.',
+        'Water evaporates at every temperature, not only when it boils at 100 °C.',
+        'Water vapour is invisible. A cloud is made of tiny drops, so you can see it.',
+        'Rain on the land can run into rivers, sink into the ground, or go back into the air through plants.',
+        'Water is not lost. It only changes its place and its form.',
       ],
       id: [
-        'Energi Matahari menggerakkan siklus air: panasnya membuat air menguap.',
-        'Air berubah wujud, dari cair ke uap ke tetes ke hujan, tetapi airnya tetap sama dan berputar terus.',
-        'Penguapan, pengembunan, presipitasi, dan aliran permukaan adalah empat langkah utama siklus air.',
-        'Sinar Matahari yang lebih kuat membuat siklus berjalan lebih cepat; tanpa Matahari siklus berhenti.',
-        'Air bisa menunggu sejenak di awan, di tanah, atau di laut sebelum bergerak lagi.',
+        'Matahari menggerakkan siklus air. Tanpa panas Matahari, hampir tidak ada air yang naik ke udara.',
+        'Air menguap pada setiap suhu, bukan hanya ketika mendidih pada 100 °C.',
+        'Uap air tidak terlihat. Awan terdiri dari titik-titik air, karena itu awan bisa dilihat.',
+        'Hujan di daratan bisa mengalir ke sungai, meresap ke dalam tanah, atau kembali ke udara lewat tumbuhan.',
+        'Air tidak hilang. Air hanya berpindah tempat dan berubah wujud.',
       ],
     },
     vocabulary: {
       en: [
-        ['Evaporation', 'When liquid water warms up and turns into water vapour, a gas you cannot see.'],
-        ['Water vapour', 'Water in the form of a gas. It is invisible and mixed into the air around you.'],
-        ['Condensation', 'When water vapour cools and turns back into tiny drops of liquid water.'],
-        ['Cloud', 'Millions of tiny water drops or ice crystals floating together high in the air.'],
-        ['Precipitation', 'Water falling from clouds as rain, snow or hail.'],
-        ['Runoff', 'Rain water flowing downhill over the land, in streams and rivers, back to the sea.'],
+        ['Evaporation', 'Liquid water turns into water vapour and goes into the air.'],
+        ['Water vapour', 'Water as a gas. It is mixed with the air, and you cannot see it.'],
+        ['Condensation', 'Water vapour cools down and turns into tiny drops of water.'],
+        ['Precipitation', 'Water that falls from the clouds, as rain, snow or hail.'],
+        ['Transpiration', 'Plants give off water vapour through their leaves.'],
+        ['Ground water', 'Water under the ground, in the gaps between sand, gravel and rock. Wells reach down to it.'],
+        ['Runoff', 'Rain water that flows over the land into streams and rivers.'],
       ],
       id: [
-        ['Penguapan (evaporasi)', 'Saat air cair menghangat dan berubah menjadi uap air, gas yang tidak bisa kamu lihat.'],
-        ['Uap air', 'Air dalam bentuk gas. Uap air tidak terlihat dan bercampur dengan udara di sekitarmu.'],
-        ['Pengembunan (kondensasi)', 'Saat uap air mendingin dan berubah kembali menjadi tetes-tetes air yang sangat kecil.'],
-        ['Awan', 'Jutaan tetes air atau kristal es yang sangat kecil yang melayang bersama tinggi di udara.'],
-        ['Presipitasi', 'Air yang jatuh dari awan sebagai hujan, salju, atau es.'],
-        ['Aliran permukaan', 'Air hujan yang mengalir menuruni daratan, lewat anak sungai dan sungai, kembali ke laut.'],
+        ['Penguapan (evaporasi)', 'Air cair berubah menjadi uap air dan masuk ke udara.'],
+        ['Uap air', 'Air dalam wujud gas. Uap air bercampur dengan udara dan tidak bisa dilihat.'],
+        ['Pengembunan (kondensasi)', 'Uap air mendingin dan berubah menjadi titik-titik air yang sangat kecil.'],
+        ['Presipitasi', 'Air yang jatuh dari awan, sebagai hujan, salju, atau hujan es.'],
+        ['Transpirasi', 'Tumbuhan melepaskan uap air lewat daunnya.'],
+        ['Air tanah', 'Air di bawah permukaan tanah, di celah antara pasir, kerikil, dan batu. Sumur menjangkau air ini.'],
+        ['Aliran permukaan', 'Air hujan yang mengalir di atas tanah menuju anak sungai dan sungai.'],
       ],
     },
     misconceptions: {
       en: [
-        ['Clouds are made of water vapour.', 'Water vapour is an invisible gas. A cloud is made of tiny drops of liquid water or ice crystals, which is why you can see it. The vapour has already condensed.'],
-        ['When a puddle dries up, the water is gone.', 'The water has not disappeared. It has evaporated into the air as vapour and will come back down later as rain somewhere else.'],
-        ['All rain comes straight from the sea.', 'Most of it does, but water also evaporates from lakes, rivers, wet soil and plants. Vapour can travel a long way in the wind before it falls as rain.'],
+        ['A cloud is water vapour.', 'Vapour is an invisible gas. A cloud is made of tiny drops of water or tiny pieces of ice.'],
+        ['Water only evaporates when it boils.', 'Water evaporates at every temperature. Laundry dries without boiling.'],
+        ['When a puddle dries, the water is gone.', 'It has gone into the air as vapour, or into the ground. Later it can fall as rain somewhere else.'],
+        ['Every drop goes from the sea to the mountain and back in one big circle.', 'Many drops fall straight back into the sea. Others stay in the ground for a long time or go back into the air through a leaf.'],
       ],
       id: [
-        ['Awan terbuat dari uap air.', 'Uap air adalah gas yang tidak terlihat. Awan terbuat dari tetes-tetes air atau kristal es yang sangat kecil, itulah sebabnya awan bisa kamu lihat. Uapnya sudah mengembun.'],
-        ['Saat genangan air mengering, airnya hilang.', 'Airnya tidak hilang. Air itu menguap ke udara sebagai uap dan nanti akan turun lagi sebagai hujan di tempat lain.'],
-        ['Semua hujan langsung berasal dari laut.', 'Sebagian besar memang begitu, tetapi air juga menguap dari danau, sungai, tanah basah, dan tumbuhan. Uap bisa terbawa angin sangat jauh sebelum turun sebagai hujan.'],
+        ['Awan adalah uap air.', 'Uap adalah gas yang tidak terlihat. Awan terdiri dari titik air atau butir es yang sangat kecil.'],
+        ['Air hanya menguap ketika mendidih.', 'Air menguap pada setiap suhu. Jemuran kering tanpa mendidih.'],
+        ['Kalau genangan mengering, airnya hilang.', 'Air itu masuk ke udara sebagai uap, atau meresap ke dalam tanah. Nanti air itu bisa turun sebagai hujan di tempat lain.'],
+        ['Setiap tetes pergi dari laut ke gunung dan kembali dalam satu lingkaran besar.', 'Banyak tetes langsung jatuh kembali ke laut. Tetes lain lama tinggal di dalam tanah atau kembali ke udara lewat daun.'],
       ],
     },
     realWorld: {
       en: [
-        'Wet clothes dry much faster on a hot sunny day than on a cool cloudy one, because more heat means more evaporation.',
-        'Drops of dew on grass in the early morning, or water on the outside of a cold glass, are condensation: vapour from the air turning back into liquid on a cold surface.',
-        'Indonesia\'s heavy rainy season comes from vapour that evaporates from the warm seas around the islands and condenses into huge clouds.',
-        'Big rivers like the Kapuas and the Mahakam are runoff: they collect rain from a huge area and carry it back to the sea.',
+        'Laundry dries faster in the sunshine than in the shade, but it dries in the shade too.',
+        'Drops on the outside of a glass with ice water come from the air. Vapour has condensed on the cold glass.',
+        'In the rainy season, warm seas around Indonesia send a great deal of vapour into the air, and wind brings it over the islands.',
+        'Many families get their water from a well. In a long dry season the ground water sinks, and shallow wells can run dry.',
+        'Fog on a mountain road is a cloud that touches the ground.',
       ],
       id: [
-        'Pakaian basah mengering jauh lebih cepat pada hari yang panas dan cerah daripada hari yang sejuk dan berawan, karena lebih banyak panas berarti lebih banyak penguapan.',
-        'Tetes embun di rumput pagi hari, atau air di luar gelas yang dingin, adalah pengembunan: uap dari udara berubah kembali menjadi cairan pada permukaan yang dingin.',
-        'Musim hujan yang lebat di Indonesia berasal dari uap yang menguap dari laut hangat di sekitar kepulauan dan mengembun menjadi awan-awan raksasa.',
-        'Sungai-sungai besar seperti Kapuas dan Mahakam adalah aliran permukaan: mereka mengumpulkan hujan dari wilayah yang sangat luas dan membawanya kembali ke laut.',
+        'Jemuran lebih cepat kering di bawah sinar Matahari daripada di tempat teduh, tetapi di tempat teduh pun jemuran bisa kering.',
+        'Tetes di bagian luar gelas berisi air es berasal dari udara. Uap air mengembun pada gelas yang dingin.',
+        'Pada musim hujan, laut yang hangat di sekitar Indonesia mengirim banyak sekali uap ke udara, dan angin membawanya ke atas pulau-pulau.',
+        'Banyak keluarga mengambil air dari sumur. Pada musim kemarau yang panjang, permukaan air tanah turun dan sumur dangkal bisa kering.',
+        'Kabut di jalan pegunungan adalah awan yang menyentuh tanah.',
       ],
     },
     questions: {
       en: [
-        { q: 'Why do wet clothes dry faster on a hot, sunny day?', a: 'The Sun\'s heat gives the water more energy, so more of it turns into vapour every minute. In the sim, turning up the Sun makes more blue dots turn white, which is the same idea.' },
-        { q: 'What happens in the sim if you turn the Sun all the way down to 0%? Explain each step.', a: 'Nothing evaporates any more, so no new vapour rises. The clouds that are left still rain out, the rain runs back to the sea, and in the end every dot is blue and sitting in the sea. The cycle has stopped because it lost its energy source.' },
-        { q: 'A raindrop lands on the mountain in the middle. Describe two different ways it can get back into the air.', a: 'It can run downhill to the sea and evaporate from there, or it can evaporate straight from the wet ground. In the sim, turquoise ground dots mostly flow back to the sea, but some turn white and rise directly.' },
+        { q: 'A plate of water stands in a cool, shady room. After some days it is empty. Nobody drank it. What happened?', a: 'The water evaporated. This also happens in the cool and in the shade, only more slowly than in the sunshine. The water is now in the air as vapour.' },
+        { q: 'What would change if the forest on the mountain were cut down?', a: 'Fewer leaves would give water back to the air. More rain would run off quickly into the river, and less would sink into the ground.' },
+        { q: 'The water in your glass is very old. Explain this sentence.', a: 'Hardly any new water is made. The same water has been going from the sea to the air, to the land and back for a very long time.' },
       ],
       id: [
-        { q: 'Mengapa pakaian basah lebih cepat kering pada hari yang panas dan cerah?', a: 'Panas Matahari memberi air lebih banyak energi, sehingga lebih banyak air berubah menjadi uap setiap menit. Dalam sim, menaikkan Matahari membuat lebih banyak titik biru berubah menjadi putih, idenya sama.' },
-        { q: 'Apa yang terjadi di sim jika Matahari diturunkan sampai 0%? Jelaskan setiap langkahnya.', a: 'Tidak ada lagi yang menguap, jadi tidak ada uap baru yang naik. Awan yang masih ada tetap menjatuhkan hujan, hujan mengalir kembali ke laut, dan akhirnya semua titik berwarna biru dan berada di laut. Siklus berhenti karena kehilangan sumber energinya.' },
-        { q: 'Setetes hujan jatuh di gunung yang ada di tengah. Jelaskan dua cara berbeda tetes itu bisa kembali ke udara.', a: 'Tetes itu bisa mengalir turun ke laut lalu menguap dari sana, atau bisa langsung menguap dari tanah yang basah. Dalam sim, titik biru kehijauan di daratan kebanyakan mengalir kembali ke laut, tetapi sebagian berubah putih dan langsung naik.' },
+        { q: 'Sepiring air diletakkan di ruangan yang sejuk dan teduh. Setelah beberapa hari piring itu kosong. Tidak ada yang meminumnya. Apa yang terjadi?', a: 'Airnya menguap. Hal itu juga terjadi di tempat yang sejuk dan teduh, hanya lebih lambat daripada di bawah sinar Matahari. Sekarang air itu ada di udara sebagai uap.' },
+        { q: 'Apa yang akan berubah jika hutan di gunung ditebang?', a: 'Lebih sedikit daun yang mengembalikan air ke udara. Lebih banyak air hujan cepat mengalir ke sungai, dan lebih sedikit yang meresap ke dalam tanah.' },
+        { q: 'Air di dalam gelasmu sudah sangat tua. Jelaskan kalimat ini.', a: 'Hampir tidak ada air baru yang terbentuk. Air yang sama sudah sangat lama berpindah dari laut ke udara, ke daratan, dan kembali lagi.' },
       ],
+    },
+    quiz: {
+      en: [
+        { q: 'In the sim, press Pause and add up the seven numbers yourself. Press “Go on”, wait a little, pause and add them up again. What do you find?', options: [
+          { text: 'The second sum is smaller, because water evaporated.', why: 'The water that evaporated is still there. It is counted as vapour or as cloud.' },
+          { text: 'Both sums are 100.', why: 'Every portion only changes its place. No water is lost and none is added.', right: true },
+          { text: 'The second sum is greater, because it rained.', why: 'Rain is not new water. It was in the clouds before.' },
+        ] },
+        { q: 'A wet school yard dries on a cloudy day. The air has 26 °C. What happened to the water that did not run off?', options: [
+          { text: 'It evaporated, although it was much colder than 100 °C.', why: 'Water evaporates at every temperature. At 100 °C it boils, and then it goes very fast.', right: true },
+          { text: 'Nothing can evaporate at 26 °C, so it must have been wiped away.', why: 'Think of laundry. It dries on a cloudy day too.' },
+          { text: 'It turned into nothing.', why: 'Water does not stop existing. It is in the air now, as vapour.' },
+        ] },
+        { q: 'You look up at a white cloud. What do you see?', options: [
+          { text: 'Water vapour', why: 'Vapour is a gas that nobody can see.' },
+          { text: 'Smoke that has soaked up water', why: 'A cloud can form without any smoke.' },
+          { text: 'Very many tiny drops of water or pieces of ice', why: 'The drops are so small that the air can carry them. Together they look white.', right: true },
+        ] },
+        { q: 'Rain falls on a forest. Which sentence is right?', options: [
+          { text: 'Each drop must first flow to the sea before it can evaporate again.', why: 'Water also evaporates from rivers, from wet ground and from leaves.' },
+          { text: 'A drop can go back into the air through a root and a leaf.', why: 'This is transpiration. That drop never comes to the sea on this round.', right: true },
+          { text: 'A drop that sinks into the ground stays there for ever.', why: 'Ground water moves on, only very slowly. It comes out in springs, rivers and the sea.' },
+        ] },
+      ],
+      id: [
+        { q: 'Di simulasi, tekan Jeda dan jumlahkan sendiri ketujuh angkanya. Tekan “Lanjutkan”, tunggu sebentar, tekan Jeda, lalu jumlahkan lagi. Apa yang kamu temukan?', options: [
+          { text: 'Jumlah kedua lebih kecil, karena air menguap.', why: 'Air yang menguap masih ada. Air itu dihitung sebagai uap air atau awan.' },
+          { text: 'Kedua jumlahnya 100.', why: 'Setiap bagian air hanya berpindah tempat. Tidak ada air yang hilang dan tidak ada yang bertambah.', right: true },
+          { text: 'Jumlah kedua lebih besar, karena turun hujan.', why: 'Hujan bukan air baru. Sebelumnya air itu ada di awan.' },
+        ] },
+        { q: 'Halaman sekolah yang basah mengering pada hari berawan. Suhu udara 26 °C. Apa yang terjadi dengan air yang tidak mengalir pergi?', options: [
+          { text: 'Air itu menguap, walaupun suhunya jauh di bawah 100 °C.', why: 'Air menguap pada setiap suhu. Pada 100 °C air mendidih, dan penguapannya sangat cepat.', right: true },
+          { text: 'Pada 26 °C tidak ada yang bisa menguap, jadi pasti ada yang mengelapnya.', why: 'Ingat jemuran. Pada hari berawan pun jemuran bisa kering.' },
+          { text: 'Air itu lenyap begitu saja.', why: 'Air tidak lenyap. Sekarang air itu ada di udara sebagai uap.' },
+        ] },
+        { q: 'Kamu melihat awan putih di langit. Apa yang sebenarnya kamu lihat?', options: [
+          { text: 'Uap air', why: 'Uap air adalah gas yang tidak bisa dilihat siapa pun.' },
+          { text: 'Asap yang menyerap air', why: 'Awan bisa terbentuk tanpa asap sama sekali.' },
+          { text: 'Titik air atau butir es yang sangat kecil dan sangat banyak', why: 'Titik air itu begitu kecil sehingga udara bisa membawanya. Bersama-sama semuanya tampak putih.', right: true },
+        ] },
+        { q: 'Hujan jatuh di hutan. Kalimat mana yang benar?', options: [
+          { text: 'Setiap tetes harus mengalir ke laut dulu sebelum bisa menguap lagi.', why: 'Air juga menguap dari sungai, tanah yang basah, dan daun.' },
+          { text: 'Satu tetes bisa kembali ke udara lewat akar dan daun.', why: 'Ini disebut transpirasi. Pada putaran ini, tetes itu tidak sampai ke laut.', right: true },
+          { text: 'Tetes yang meresap ke dalam tanah tinggal di sana selamanya.', why: 'Air tanah terus bergerak, hanya sangat lambat. Air itu keluar di mata air, sungai, dan laut.' },
+        ] },
+      ],
+    },
+    teacher: {
+      en: {
+        goal: 'Students can explain with their own measurements that the Sun drives the water cycle, and that the amount of water stays the same while it changes its place.',
+        time: 'One lesson of 35 minutes: 5 to look at the picture and tap the names, 5 to predict, 15 for the lab, 10 to talk. The three tasks and the quiz fit into a second lesson.',
+        before: [
+          'The day before, put two equal plates with a spoonful of water in the sunshine and in the shade. Let the class check them in the lesson. Both dry, the one in the sunshine first.',
+          'Untick “Show the names” and let the students name the parts of the picture themselves.',
+          'Let everybody write the prediction for 100% and 25%.',
+        ],
+        during: [
+          'One measurement takes about 10 seconds. The first 15 days are not counted, so that the clouds get used to the new Sun.',
+          'The numbers differ a little from group to group, as in a real experiment. Let the groups compare.',
+          'Ask while a group is waiting: “Where was the water before it was in the cloud?”',
+        ],
+        after: [
+          'Let one group read out its table. Ask: “Was any water lost? How do you know?”',
+          'Compare the ways of the drops from the second task. Draw them on the blackboard with arrows between sea, vapour, cloud, rain, river, ground water and plant.',
+          'Say that the dotted rings are only a help. Real vapour cannot be seen.',
+        ],
+        answers: [
+          'Lab, 30 days: Sun 25% about 30 portions down, 50% about 60, 75% about 85, 100% about 110. Up and down are almost the same in every row. All together it is always 100. The stronger the Sun, the more rain.',
+          'If the two numbers of a row differ by a few portions, these portions were still in the air at the end, or had been there before.',
+          'Task 1: you no longer see the evaporation and the vapour rising. The numbers still show vapour, and new drops still come to the clouds.',
+          'Task 2: on average about 2 of 3 drops fall straight back into the sea, so 1 or 2 of 5 drops go over the land. With so few drops, other results are possible. The way from the sea and back takes from about 4 days to more than 40 days.',
+          'Task 3: no more water goes up. It still rains for about a week until the clouds are gone. The river goes on longer, for two or three weeks, because ground water still flows into it. After 30 days about 90 of 100 portions are in the sea. The rest is in the ground and in the plants.',
+        ],
+        listen: '“The cloud is steam” or “the vapour is white”. The white mist above a pot is not vapour either. It is made of tiny drops, just like a cloud. The vapour is in the clear gap right above the hot water.',
+        oneDevice: 'Show the sim on the projector. Give each row of students one place, for example river or ground water. Follow a drop. The row whose place the drop reaches stands up.',
+      },
+      id: {
+        goal: 'Siswa dapat menjelaskan dengan hasil pengukurannya sendiri bahwa Matahari menggerakkan siklus air, dan bahwa jumlah air tetap sama walaupun air berpindah tempat.',
+        time: 'Satu jam pelajaran, 35 menit: 5 untuk mengamati gambar dan mengetuk nama-namanya, 5 untuk prediksi, 15 untuk lab, 10 untuk diskusi. Ketiga tugas dan kuis cocok untuk jam pelajaran berikutnya.',
+        before: [
+          'Sehari sebelumnya, letakkan dua piring yang sama berisi sesendok air, satu di bawah sinar Matahari dan satu di tempat teduh. Minta siswa memeriksanya saat pelajaran. Keduanya kering, yang di bawah sinar Matahari lebih dulu.',
+          'Hapus centang “Tampilkan nama” dan minta siswa sendiri menyebutkan bagian-bagian gambar.',
+          'Minta semua siswa menulis prediksi untuk 100% dan 25%.',
+        ],
+        during: [
+          'Satu pengukuran berlangsung sekitar 10 detik. Hari 1 sampai 15 tidak dihitung, supaya awan menyesuaikan diri dengan Matahari yang baru.',
+          'Angkanya sedikit berbeda di setiap kelompok, seperti pada percobaan sungguhan. Minta kelompok-kelompok membandingkannya.',
+          'Sambil menunggu, tanyakan: “Di mana air itu sebelum berada di awan?”',
+        ],
+        after: [
+          'Minta satu kelompok membacakan tabelnya. Tanyakan: “Apakah ada air yang hilang? Dari mana kalian tahu?”',
+          'Bandingkan perjalanan tetes dari tugas kedua. Gambarlah di papan tulis dengan panah antara laut, uap air, awan, hujan, sungai, air tanah, dan tumbuhan.',
+          'Jelaskan bahwa lingkaran putus-putus hanya alat bantu. Uap air yang sebenarnya tidak terlihat.',
+        ],
+        answers: [
+          'Lab, 30 hari: Matahari 25% sekitar 30 bagian turun, 50% sekitar 60, 75% sekitar 85, 100% sekitar 110. Air yang naik dan yang turun hampir sama di setiap baris. Jumlah semuanya selalu 100. Makin kuat Matahari, makin banyak hujan.',
+          'Jika dua angka dalam satu baris berbeda beberapa bagian, bagian itu masih ada di udara pada akhir penghitungan, atau sudah ada di sana sebelumnya.',
+          'Tugas 1: penguapan dan naiknya uap tidak lagi terlihat. Angkanya masih menunjukkan uap air, dan tetes baru tetap datang ke awan.',
+          'Tugas 2: rata-rata sekitar 2 dari 3 tetes langsung jatuh kembali ke laut, jadi 1 atau 2 dari 5 tetes melewati daratan. Dengan tetes sesedikit itu, hasil lain juga mungkin. Perjalanan dari laut sampai kembali berlangsung sekitar 4 hari sampai lebih dari 40 hari.',
+          'Tugas 3: tidak ada lagi air yang naik. Hujan masih turun sekitar satu minggu sampai awan habis. Sungai mengalir lebih lama, dua sampai tiga minggu, karena air tanah masih mengalir ke sungai. Setelah 30 hari sekitar 90 dari 100 bagian ada di laut. Sisanya ada di dalam tanah dan di tumbuhan.',
+        ],
+        listen: '“Awan itu uap” atau “uap air berwarna putih”. Kabut putih di atas panci juga bukan uap air. Kabut itu terdiri dari titik-titik air, sama seperti awan. Uap airnya ada di celah bening tepat di atas air panas.',
+        oneDevice: 'Tampilkan simulasi di proyektor. Beri setiap baris siswa satu tempat, misalnya sungai atau air tanah. Ikuti satu tetes. Siswa di baris yang tempatnya didatangi tetes itu berdiri.',
+      },
     },
   },
 };

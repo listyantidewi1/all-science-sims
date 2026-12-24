@@ -1,151 +1,271 @@
-// Long-form text for the sim page aside, kept out of manifest.js.
+// Long-form text for the sim page, written for students of grades 3 and 4 and their teachers.
 export default {
   objectives: {
     en: [
-      'Name the five senses and the body part that does each one: eyes see, ears hear, nose smells, tongue tastes, skin feels.',
-      'Match everyday things (a flash, a bell, a flower, a lemon, a feather) to the sense organ that notices them.',
-      'Point to the main parts of each sense organ, such as the pupil of the eye and the eardrum of the ear.',
+      'Name the five senses and their organs, and say which senses get a message from a thing.',
+      'Follow a message from the sense organ along the nerve to the brain.',
+      'Find out how the nose helps the tongue when you eat.',
+      'Measure on which parts of the skin the sense of touch is finest.',
     ],
     id: [
-      'Menyebutkan lima indra dan bagian tubuh yang bekerja untuk tiap indra: mata melihat, telinga mendengar, hidung mencium, lidah mengecap, kulit meraba.',
-      'Memasangkan benda sehari-hari (kilatan cahaya, bel, bunga, lemon, bulu) dengan alat indra yang merasakannya.',
-      'Menunjuk bagian utama setiap alat indra, seperti pupil pada mata dan gendang telinga pada telinga.',
+      'Menyebutkan lima indra dan alat indranya, serta menentukan indra mana yang mendapat pesan dari sebuah benda.',
+      'Mengikuti pesan dari alat indra lewat saraf sampai ke otak.',
+      'Mencari tahu bagaimana hidung membantu lidah saat kamu makan.',
+      'Mengukur di bagian kulit mana perabaan paling peka.',
     ],
   },
   tryThis: {
     en: [
-      'Play the game until you get 10 in a row. Which stimulus was the trickiest?',
-      'Switch to Explore mode and tap the ear. Find the eardrum. What do you think happens to it when a drum bangs?',
-      'In Explore mode tap the eye. Close your own eyes for ten seconds in a bright room, then open them: your pupil was big and now it shrinks!',
-      'Think of something that uses two senses at once, like eating a crispy cracker. Which two organs are working?',
+      'Put the salt on the mat and ask all five senses. Then do the same with the sugar. Which sense can tell these two apart?',
+      'Taste the mango with the nose open. Then switch on “Hold the nose closed” and taste it again. What does the brain still get to know? What is missing? Does the closed nose change the sugar too?',
+      'Play “What is in the bag?” three times. Begin with a different sense each time. Which first question helped you most? Which things can still be mixed up after it?',
     ],
     id: [
-      'Mainkan permainannya sampai kamu benar 10 kali berturut-turut. Rangsangan mana yang paling sulit?',
-      'Pindah ke mode Jelajah dan ketuk telinga. Temukan gendang telinga. Menurutmu apa yang terjadi padanya saat gendang dipukul?',
-      'Di mode Jelajah ketuk mata. Tutup matamu sendiri sepuluh detik di ruangan terang, lalu buka: pupilmu tadi besar dan sekarang mengecil!',
-      'Pikirkan sesuatu yang memakai dua indra sekaligus, seperti makan kerupuk yang renyah. Dua alat indra mana yang bekerja?',
+      'Letakkan garam di atas alas dan tanyakan pada kelima indra. Lalu lakukan hal yang sama dengan gula. Indra mana yang bisa membedakan keduanya?',
+      'Cicipi mangga dengan hidung terbuka. Lalu nyalakan “Tutup hidungnya” dan cicipi lagi. Apa yang masih diketahui otak? Apa yang hilang? Apakah hidung yang ditutup juga mengubah rasa gula?',
+      'Mainkan “Apa isi kantongnya?” tiga kali. Mulailah dengan indra yang berbeda setiap kali. Pertanyaan pertama mana yang paling membantu? Benda mana yang masih bisa tertukar setelah itu?',
     ],
   },
 
   learn: {
     background: {
       en: [
-        'Your body finds out about the world with five senses. Each sense has its own organ. Your eyes see light and colour. Your ears hear sounds. Your nose smells the tiny bits of things that float in the air. Your tongue tastes food: sweet, salty, sour, bitter and savoury. Your skin feels touch, pressure, heat and cold. Every sense organ sends messages along nerves to your brain, and your brain works out what is happening.',
-        'In the game, something happens in the picture. A light flashes, a bell rings, a flower gives off a smell, a lemon tastes sour, or a feather brushes past. You tap the organ that would notice it. Some things can be noticed by more than one sense. You can see a bell and hear it. The game asks about the main sense for each thing, and it gives you a hint if you pick a different one.',
-        'Explore mode looks inside each organ. The eye has a black hole called the pupil that lets light in, a lens that focuses the light, and a retina at the back that turns light into nerve messages. The ear has an outer ear that catches sound, a thin eardrum that shakes when sound hits it, and a snail-shaped part called the cochlea that turns the shaking into messages. The nose has smell cells high inside it. The tongue is covered in tiny bumps that hold taste buds. The skin has nerve endings for touch, heat and cold, and sweat glands and hairs too.',
+        'Your body finds out about the world with five senses. The eyes see light and colours. The ears hear sounds. The nose smells tiny bits of things that float in the air. The tongue tastes food: sweet, salty, sour, bitter and savoury. The skin feels touch, pressure, heat, cold and pain. Eyes, ears, nose, tongue and skin are called sense organs.',
+        'A sense organ does not understand anything by itself. It turns light, sound, smell, taste or touch into messages. The messages run along nerves to the brain. Nerves are like very thin cables inside your body. The brain puts all the messages together. Only then do you know: this is a mango.',
+        'When you eat, the tongue does not work alone. While you chew, the smell of the food rises from the mouth into the nose. Taste and smell together make the flavour. That is why food seems dull when a cold blocks your nose: you can still taste sweet or sour, but the smell is missing.',
+        'Every part of the tongue that tastes can notice all five tastes. Old books show a “tongue map” with one place for sweet and another for bitter. This map is wrong.',
+        'Skin does not feel equally well everywhere. In some places the nerve ends for touch lie close together, in others far apart. You can test it: touch the skin with two points at the same moment. If they are too close together, they feel like one point.',
       ],
       id: [
-        'Tubuhmu mengenali dunia dengan lima indra. Setiap indra punya alat indranya sendiri. Matamu melihat cahaya dan warna. Telingamu mendengar bunyi. Hidungmu mencium bagian-bagian kecil benda yang melayang di udara. Lidahmu mengecap rasa makanan: manis, asin, asam, pahit, dan gurih. Kulitmu merasakan sentuhan, tekanan, panas, dan dingin. Setiap alat indra mengirim pesan lewat saraf ke otak, dan otak memahami apa yang sedang terjadi.',
-        'Dalam permainan, sesuatu terjadi di gambar. Lampu menyala, bel berbunyi, bunga mengeluarkan bau harum, lemon terasa asam, atau bulu menyentuh kulit. Kamu mengetuk alat indra yang akan merasakannya. Beberapa hal bisa dirasakan lebih dari satu indra. Bel bisa dilihat dan juga didengar. Permainan ini menanyakan indra utama untuk tiap benda, dan memberi petunjuk jika kamu memilih indra lain.',
-        'Mode Jelajah melihat bagian dalam setiap alat indra. Mata punya lubang hitam bernama pupil yang memasukkan cahaya, lensa yang memfokuskan cahaya, dan retina di bagian belakang yang mengubah cahaya menjadi pesan saraf. Telinga punya daun telinga yang menangkap bunyi, gendang telinga tipis yang bergetar saat bunyi mengenainya, dan bagian berbentuk rumah siput bernama koklea yang mengubah getaran menjadi pesan. Hidung punya sel pembau jauh di dalamnya. Lidah ditutupi tonjolan kecil yang berisi kuncup pengecap. Kulit punya ujung saraf untuk sentuhan, panas, dan dingin, juga kelenjar keringat dan rambut.',
+        'Tubuhmu mengenali dunia dengan lima indra. Mata melihat cahaya dan warna. Telinga mendengar bunyi. Hidung mencium bagian benda yang sangat kecil dan melayang di udara. Lidah mengecap rasa makanan: manis, asin, asam, pahit, dan gurih. Kulit merasakan sentuhan, tekanan, panas, dingin, dan nyeri. Mata, telinga, hidung, lidah, dan kulit disebut alat indra.',
+        'Alat indra tidak memahami apa pun sendirian. Alat indra mengubah cahaya, bunyi, bau, rasa, atau sentuhan menjadi pesan. Pesan itu berjalan lewat saraf ke otak. Saraf mirip kabel yang sangat tipis di dalam tubuhmu. Otak menggabungkan semua pesan. Barulah kamu tahu: ini mangga.',
+        'Saat kamu makan, lidah tidak bekerja sendirian. Saat kamu mengunyah, bau makanan naik dari mulut ke hidung. Rasa di lidah dan bau bersama-sama membentuk cita rasa. Karena itu makanan terasa hambar saat hidungmu tersumbat karena pilek: manis atau asam masih terasa, tetapi baunya hilang.',
+        'Setiap bagian lidah yang bisa mengecap dapat mengenali kelima rasa. Buku lama menampilkan “peta lidah” dengan satu tempat untuk manis dan tempat lain untuk pahit. Peta itu salah.',
+        'Kepekaan kulit tidak sama di semua tempat. Di beberapa tempat ujung saraf peraba letaknya rapat, di tempat lain renggang. Kamu bisa mengujinya: sentuh kulit dengan dua titik pada saat yang sama. Kalau jaraknya terlalu dekat, keduanya terasa seperti satu titik.',
       ],
     },
     figure: {
       caption: {
-        en: 'The five sense organs and what each one notices. Every organ sends messages along nerves to the brain.',
-        id: 'Lima alat indra dan apa yang dirasakan oleh masing-masing. Setiap alat indra mengirim pesan lewat saraf ke otak.',
+        en: 'Each sense organ turns what reaches it into messages for the brain. When you chew, the smell of the food also gets from the mouth into the nose.',
+        id: 'Setiap alat indra mengubah apa yang diterimanya menjadi pesan untuk otak. Saat kamu mengunyah, bau makanan juga masuk dari mulut ke hidung.',
       },
       svg: (lang) => {
         const L = (en, id) => (lang === 'id' ? id : en);
+        const skin = 'fill="#d9a27e" stroke="#7a4a2c" stroke-width="1.6"';
+        const icons = [
+          `<path d="M-24 0Q0 -21 24 0Q0 21 -24 0Z" fill="#fff" stroke="#7a4a2c" stroke-width="1.8"/><circle r="9.5" fill="#7a4a24"/><circle r="4.4" fill="#111"/><circle cx="-3" cy="-4" r="2" fill="#fff"/>`,
+          `<path d="M-6 20C-16 6 -16 -18 2 -22C20 -24 22 -2 12 8C8 13 8 22 0 24C-3 24 -5 22 -6 20Z" ${skin}/><path d="M-5 -6C-3 -15 12 -15 12 -4C11 3 3 2 4 10" fill="none" stroke="#7a4a2c" stroke-width="2.4"/>`,
+          `<path d="M4 -24C2 -8 -20 6 -20 13C-20 19 -12 20 -6 17C-3 23 10 23 14 15C20 2 16 -14 16 -24" ${skin}/><path d="M-5 16Q-2 9 5 12" fill="none" stroke="#5a2f18" stroke-width="3"/>`,
+          `<path d="M-22 -14Q0 -24 22 -14Q0 -6 -22 -14Z" fill="#7a1f22"/><path d="M-15 -12Q0 -17 15 -12V6Q15 23 0 23Q-15 23 -15 6Z" fill="#ec8f8b" stroke="#98383c" stroke-width="1.8"/><path d="M0 -8V12" stroke="#98383c" stroke-width="1.6"/>`,
+          `<path d="M-12 24V6L-17 -8Q-18 -13 -14 -13L-8 -1L-10 -20Q-9 -24 -5 -22L-1 -4L1 -23Q4 -27 7 -23L6 -4L12 -18Q16 -20 17 -16L13 2L20 -3Q25 -4 24 0L14 14L11 24Z" ${skin}/>`,
+        ];
+        const rows = [
+          [L('light', 'cahaya'), L('eyes', 'mata')], [L('sound', 'bunyi'), L('ears', 'telinga')], [L('smell', 'bau'), L('nose', 'hidung')],
+          [L('taste', 'rasa'), L('tongue', 'lidah')], [L('touch, heat', 'sentuhan, panas'), L('skin', 'kulit')],
+        ];
+        const Y = (i) => 32 + i * 62;
         return `
-<svg viewBox="0 0 360 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${L('Five sense organs connected to the brain', 'Lima alat indra terhubung ke otak')}">
-  <style>text{font:11px system-ui,sans-serif;fill:currentColor}.t{font:bold 12px system-ui,sans-serif;fill:currentColor;text-anchor:middle}.s{font:10px system-ui,sans-serif;fill:currentColor;text-anchor:middle;opacity:.8}.n{fill:none;stroke:currentColor;stroke-width:1.2;opacity:.5;stroke-dasharray:3 3}</style>
-  <ellipse cx="180" cy="40" rx="46" ry="26" fill="#f9a8d4" stroke="currentColor" stroke-width="1.3"/>
-  <path d="M150 40 q10 -14 30 -4 q12 -12 28 2" fill="none" stroke="#be185d" stroke-width="1.5"/>
-  <text x="180" y="78" class="t">${L('brain', 'otak')}</text>
-  <path d="M40 150 L160 58" class="n"/><path d="M110 150 L172 66" class="n"/><path d="M180 150 L180 66" class="n"/><path d="M250 150 L188 66" class="n"/><path d="M320 150 L200 58" class="n"/>
-  <ellipse cx="40" cy="165" rx="24" ry="14" fill="#fff" stroke="currentColor" stroke-width="1.3"/>
-  <circle cx="40" cy="165" r="9" fill="#3b82f6"/><circle cx="40" cy="165" r="4" fill="#111"/>
-  <text x="40" y="200" class="t">${L('eye', 'mata')}</text><text x="40" y="214" class="s">${L('sees light', 'melihat cahaya')}</text>
-  <path d="M100 150 q-14 10 -8 26 q6 12 18 10 q10 -4 8 -12 q-4 -8 -10 -4" fill="#fcd9b6" stroke="currentColor" stroke-width="1.3"/>
-  <text x="110" y="200" class="t">${L('ear', 'telinga')}</text><text x="110" y="214" class="s">${L('hears sound', 'mendengar bunyi')}</text>
-  <path d="M174 148 L166 176 q6 8 14 8 q8 0 14 -8 L186 148 z" fill="#fcd9b6" stroke="currentColor" stroke-width="1.3"/>
-  <circle cx="173" cy="180" r="2.5" fill="#111"/><circle cx="187" cy="180" r="2.5" fill="#111"/>
-  <text x="180" y="200" class="t">${L('nose', 'hidung')}</text><text x="180" y="214" class="s">${L('smells', 'mencium bau')}</text>
-  <path d="M232 152 q18 -10 36 0 q4 20 -18 34 q-22 -14 -18 -34 z" fill="#f87171" stroke="currentColor" stroke-width="1.3"/>
-  <line x1="250" y1="158" x2="250" y2="182" stroke="#b91c1c" stroke-width="1.2"/>
-  <text x="250" y="200" class="t">${L('tongue', 'lidah')}</text><text x="250" y="214" class="s">${L('tastes', 'mengecap rasa')}</text>
-  <path d="M304 186 L304 160 q0 -8 6 -8 q6 0 6 8 L316 150 q0 -6 5 -6 q5 0 5 6 L326 158 q4 -4 8 0 L334 186 z" fill="#fcd9b6" stroke="currentColor" stroke-width="1.3"/>
-  <text x="320" y="200" class="t">${L('skin', 'kulit')}</text><text x="320" y="214" class="s">${L('feels touch', 'merasakan sentuhan')}</text>
-  <text x="180" y="232" class="s">${L('nerves carry messages to the brain', 'saraf membawa pesan ke otak')}</text>
+<svg viewBox="0 0 344 316" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${L('Light goes to the eyes, sound to the ears, smell to the nose, taste to the tongue, touch and heat to the skin. From each organ a nerve goes to the brain. An arrow leads from the tongue to the nose.', 'Cahaya menuju mata, bunyi menuju telinga, bau menuju hidung, rasa menuju lidah, sentuhan dan panas menuju kulit. Dari setiap alat indra ada saraf ke otak. Sebuah panah menuju dari lidah ke hidung.')}">
+  <defs><marker id="fsA" markerUnits="userSpaceOnUse" markerWidth="11" markerHeight="11" refX="6" refY="5.5" orient="auto"><path d="M0 0L11 5.5L0 11z" fill="#c2410c"/></marker></defs>
+  <style>text{font:600 14px system-ui,sans-serif;fill:currentColor}.o{font-weight:800}.a{fill:none;stroke:#c2410c;stroke-width:2.5}</style>
+  ${rows.map(([what, organ], i) => {
+    const y = Y(i), words = what.split(', ');
+    return `${words.map((w, k) => `<text x="0" y="${y + 5 + (words.length > 1 ? k * 17 - 8 : 0)}">${w}${k < words.length - 1 ? ',' : ''}</text>`).join('')}<path d="M74 ${y}H86" class="a" marker-end="url(#fsA)"/><path d="M138 ${y}C214 ${y} 216 ${134 + (y - 156) * 0.32} 258 ${142 + (y - 156) * 0.2}" fill="none" stroke="#7a5a00" stroke-width="6"/><path d="M138 ${y}C214 ${y} 216 ${134 + (y - 156) * 0.32} 258 ${142 + (y - 156) * 0.2}" fill="none" stroke="#f2c230" stroke-width="3.4"/><g transform="translate(118 ${y})">${icons[i]}</g><text x="147" y="${y + (i > 2 ? 21 : -11)}" class="o">${organ}</text>`;
+  }).join('')}
+  <path d="M98 ${Y(3) - 10}Q82 ${Y(2) + 32} 95 ${Y(2) + 17}" class="a" marker-end="url(#fsA)"/>
+  <g transform="translate(-60 0)"><path d="M312 150C294 128 306 98 334 100C344 84 376 88 380 106C400 112 402 142 388 152C388 170 366 178 356 168C338 180 314 172 312 150Z" fill="#eeb0a8" stroke="#8f4a44" stroke-width="2"/>
+  <path d="M322 146C326 132 340 138 340 126M334 100C338 112 350 110 350 120M362 104C358 118 374 118 368 132M388 152C378 150 374 142 362 146M356 168C352 158 342 160 340 150" fill="none" stroke="#8f4a44" stroke-width="1.8"/>
+  <text x="350" y="202" text-anchor="middle" class="o">${L('brain', 'otak')}</text></g><text x="232" y="44" text-anchor="middle">${L('nerve', 'saraf')}</text><path d="M230 50L213 65" stroke="currentColor" stroke-width="1.4"/>
 </svg>`;
       },
     },
     keyIdeas: {
       en: [
-        'We have five senses: sight, hearing, smell, taste and touch.',
-        'Each sense has its own organ: eye, ear, nose, tongue and skin.',
-        'Light goes into the eye through the pupil. Sound makes the eardrum shake.',
-        'Sense organs send messages along nerves to the brain, and the brain tells us what we sense.',
-        'Some things are noticed by more than one sense, such as food that we see, smell and taste.',
+        'We have five senses: sight, hearing, smell, taste and touch. The sense organs are the eyes, ears, nose, tongue and skin.',
+        'Sense organs turn light, sound, smell, taste and touch into messages. Nerves carry the messages to the brain.',
+        'One thing can send messages to several senses at once. The brain puts them together.',
+        'Flavour is taste and smell together.',
+        'Touch is finest where many nerve ends lie close together.',
       ],
       id: [
-        'Kita punya lima indra: penglihatan, pendengaran, penciuman, pengecapan, dan perabaan.',
-        'Setiap indra punya alat indranya sendiri: mata, telinga, hidung, lidah, dan kulit.',
-        'Cahaya masuk ke mata melalui pupil. Bunyi membuat gendang telinga bergetar.',
-        'Alat indra mengirim pesan lewat saraf ke otak, dan otak memberi tahu apa yang kita rasakan.',
-        'Beberapa hal dirasakan oleh lebih dari satu indra, misalnya makanan yang kita lihat, cium, dan kecap.',
+        'Kita punya lima indra: penglihatan, pendengaran, penciuman, pengecapan, dan perabaan. Alat indranya adalah mata, telinga, hidung, lidah, dan kulit.',
+        'Alat indra mengubah cahaya, bunyi, bau, rasa, dan sentuhan menjadi pesan. Saraf membawa pesan itu ke otak.',
+        'Satu benda bisa mengirim pesan ke beberapa indra sekaligus. Otak menggabungkannya.',
+        'Cita rasa adalah gabungan rasa di lidah dan bau.',
+        'Perabaan paling peka di tempat yang ujung sarafnya banyak dan rapat.',
       ],
     },
     vocabulary: {
       en: [
-        ['Sense', 'A way the body notices the world: seeing, hearing, smelling, tasting or touching.'],
-        ['Sense organ', 'The body part that does a sense, such as the eye or the ear.'],
-        ['Pupil', 'The black hole in the middle of the eye that lets light in. It gets bigger in the dark.'],
-        ['Eardrum', 'A thin skin inside the ear that shakes when sound reaches it.'],
-        ['Taste bud', 'A tiny part of the tongue that notices sweet, salty, sour, bitter or savoury.'],
-        ['Nerve', 'A thin thread in the body that carries messages to the brain.'],
+        ['Sense', 'A way for your body to notice something: sight, hearing, smell, taste or touch.'],
+        ['Sense organ', 'The part of the body that does it: eye, ear, nose, tongue or skin.'],
+        ['Nerve', 'A very thin thread in the body. It carries messages to the brain and back.'],
+        ['Brain', 'The organ in your head that puts all the messages together.'],
+        ['Flavour', 'What you notice when you eat: taste and smell together.'],
+        ['Taste bud', 'A tiny group of cells on the tongue that notices tastes.'],
+        ['Savoury', 'The fifth taste, for example of broth or fried prawns. It is also called umami.'],
       ],
       id: [
-        ['Indra', 'Cara tubuh mengenali dunia: melihat, mendengar, mencium, mengecap, atau meraba.'],
-        ['Alat indra', 'Bagian tubuh yang menjalankan suatu indra, seperti mata atau telinga.'],
-        ['Pupil', 'Lubang hitam di tengah mata yang memasukkan cahaya. Pupil membesar di tempat gelap.'],
-        ['Gendang telinga', 'Selaput tipis di dalam telinga yang bergetar saat bunyi mencapainya.'],
-        ['Kuncup pengecap', 'Bagian kecil pada lidah yang merasakan manis, asin, asam, pahit, atau gurih.'],
-        ['Saraf', 'Benang tipis di dalam tubuh yang membawa pesan ke otak.'],
+        ['Indra', 'Kemampuan tubuh untuk mengenali sesuatu: penglihatan, pendengaran, penciuman, pengecapan, atau perabaan.'],
+        ['Alat indra', 'Bagian tubuh yang melakukannya: mata, telinga, hidung, lidah, atau kulit.'],
+        ['Saraf', 'Benang yang sangat tipis di dalam tubuh. Saraf membawa pesan ke otak dan sebaliknya.'],
+        ['Otak', 'Organ di dalam kepala yang menggabungkan semua pesan.'],
+        ['Cita rasa', 'Apa yang kamu rasakan saat makan: gabungan rasa di lidah dan bau.'],
+        ['Kuncup pengecap', 'Kumpulan sel yang sangat kecil di lidah dan mengenali rasa.'],
+        ['Gurih', 'Rasa kelima, misalnya rasa kaldu atau udang goreng. Disebut juga umami.'],
       ],
     },
     misconceptions: {
       en: [
-        ['We taste only with the tongue.', 'Most of what we call flavour is smell. When your nose is blocked by a cold, food tastes dull because the nose cannot help.'],
-        ['The ear is just the part you can see on the side of your head.', 'The outer ear only catches sound. The eardrum and the cochlea, which do the real hearing, are hidden inside the head.'],
-        ['Skin only feels touch.', 'Skin also feels heat, cold, pressure and pain. Different nerve endings in the skin do different jobs.'],
-        ['The eye sees by itself.', 'The eye only collects light. The brain makes the picture. That is why a knock on the head can make you "see stars".'],
+        ['Sweet is tasted at the tip of the tongue and bitter at the back.', 'Every part of the tongue with taste buds notices all five tastes. Some places are only a little more sensitive than others.'],
+        ['The tongue alone tells us how food tastes.', 'The tongue tells sweet, salty, sour, bitter and savoury. Whether it is mango or orange, the nose tells mostly.'],
+        ['The eyes see and the ears hear by themselves.', 'They only send messages. You see and hear when the brain has worked on them.'],
+        ['Only the hands can feel.', 'The skin feels all over the body. But it does not feel equally well everywhere.'],
       ],
       id: [
-        ['Kita mengecap rasa hanya dengan lidah.', 'Sebagian besar yang kita sebut rasa sebenarnya adalah bau. Saat hidung tersumbat karena pilek, makanan terasa hambar karena hidung tidak bisa membantu.'],
-        ['Telinga hanyalah bagian yang terlihat di samping kepala.', 'Daun telinga hanya menangkap bunyi. Gendang telinga dan koklea, yang benar-benar mendengar, tersembunyi di dalam kepala.'],
-        ['Kulit hanya merasakan sentuhan.', 'Kulit juga merasakan panas, dingin, tekanan, dan sakit. Ujung saraf yang berbeda di kulit punya tugas yang berbeda.'],
-        ['Mata melihat dengan sendirinya.', 'Mata hanya mengumpulkan cahaya. Otaklah yang membuat gambarnya. Itulah sebabnya benturan di kepala bisa membuat kita "melihat bintang".'],
+        ['Manis dirasakan di ujung lidah dan pahit di pangkal lidah.', 'Setiap bagian lidah yang punya kuncup pengecap mengenali kelima rasa. Beberapa tempat hanya sedikit lebih peka.'],
+        ['Hanya lidah yang menentukan cita rasa makanan.', 'Lidah mengenali manis, asin, asam, pahit, dan gurih. Untuk tahu apakah itu mangga atau jeruk, yang paling membantu adalah hidung.'],
+        ['Mata melihat dan telinga mendengar sendirian.', 'Keduanya hanya mengirim pesan. Kamu melihat dan mendengar setelah otak mengolahnya.'],
+        ['Hanya tangan yang bisa meraba.', 'Kulit di seluruh tubuh bisa merasakan. Namun, kepekaannya tidak sama di semua tempat.'],
       ],
     },
     realWorld: {
       en: [
-        'A doctor shines a small light into your eye to watch your pupil get smaller. That shows the eye and brain are working well.',
-        'Loud music through earphones can damage the tiny hairs in the cochlea, so keep the volume low.',
-        'Smell warns us of danger: burning food, a gas leak or spoiled milk.',
-        'People who cannot see use touch to read braille, bumps on paper felt with the fingertips.',
-        'Fever is measured with a thermometer because skin alone cannot tell exact temperature.',
+        'People who cannot see read Braille with their fingertips. The letters are small raised dots, about 2.5 mm apart.',
+        'Cooks smell the food again and again while they cook, because the smell tells them more than the tongue alone.',
+        'The smell of cooking gas is added on purpose. The gas itself has no smell, so the nose could not warn us of a leak.',
+        'Loud sound can harm the ears for ever, and looking into the sun harms the eyes. Turn the sound down, wear ear protection near loud machines, and never look into the sun.',
       ],
       id: [
-        'Dokter menyorotkan lampu kecil ke matamu untuk melihat pupilmu mengecil. Itu menunjukkan mata dan otak bekerja dengan baik.',
-        'Musik keras lewat earphone bisa merusak rambut-rambut halus di koklea, jadi jaga volumenya rendah.',
-        'Penciuman memperingatkan bahaya: makanan gosong, kebocoran gas, atau susu basi.',
-        'Orang yang tidak bisa melihat memakai perabaan untuk membaca huruf braille, titik-titik timbul di kertas yang diraba ujung jari.',
-        'Demam diukur dengan termometer karena kulit saja tidak bisa menyebutkan suhu yang tepat.',
+        'Orang yang tidak bisa melihat membaca huruf Braille dengan ujung jari. Hurufnya berupa titik kecil yang menonjol dengan jarak sekitar 2,5 mm.',
+        'Juru masak sering mencium masakannya, karena baunya memberi tahu lebih banyak daripada lidah saja.',
+        'Bau gas elpiji sengaja ditambahkan. Gasnya sendiri tidak berbau, jadi tanpa bau tambahan hidung tidak bisa memperingatkan kita saat ada kebocoran.',
+        'Bunyi yang keras bisa merusak telinga selamanya, dan menatap matahari merusak mata. Kecilkan suaranya, pakai pelindung telinga di dekat mesin yang bising, dan jangan pernah menatap matahari.',
       ],
     },
     questions: {
       en: [
-        { q: 'A bell rings in the picture. Which organ do you tap, and why?', a: 'The ear. Sound travels through the air, goes into the ear and makes the eardrum shake. The eye can see the bell, but it cannot hear it ring.' },
-        { q: 'You bite a lemon. Which sense organ notices that it is sour?', a: 'The tongue. Taste buds on the tongue notice sour, sweet, salty, bitter and savoury.' },
-        { q: 'In Explore mode, what does the pupil do, and why does it change size?', a: 'The pupil lets light into the eye. In the dark it grows big to let in more light; in bright light it shrinks to protect the eye.' },
+        { q: 'You peel an orange in a dark room. Which senses tell you that it is an orange, and what does each one tell?', a: 'The skin feels a round thing with a soft, bumpy peel and wet juice. The nose smells orange. If you taste it, the tongue tells sweet and sour. The ears may hear the peel tear. Only the eyes have little to tell.' },
+        { q: 'Why is it useful that the fingertips feel finer than the back or the arm?', a: 'With the fingertips we find, hold and work with small things: a needle, a button, a grain of rice. The back and the arm mostly have to notice that something touches them at all.' },
+        { q: 'Which warnings do your senses give you at home and in the street? Find one for each sense.', a: 'For example: the eyes see a red light, the ears hear a horn, the nose smells smoke, the tongue notices milk that has gone sour, the skin feels a hot pan.' },
       ],
       id: [
-        { q: 'Bel berbunyi di gambar. Alat indra mana yang kamu ketuk, dan mengapa?', a: 'Telinga. Bunyi merambat lewat udara, masuk ke telinga, dan membuat gendang telinga bergetar. Mata bisa melihat bel, tetapi tidak bisa mendengar bunyinya.' },
-        { q: 'Kamu menggigit lemon. Alat indra mana yang merasakan asamnya?', a: 'Lidah. Kuncup pengecap di lidah merasakan asam, manis, asin, pahit, dan gurih.' },
-        { q: 'Di mode Jelajah, apa tugas pupil, dan mengapa ukurannya berubah?', a: 'Pupil memasukkan cahaya ke mata. Di tempat gelap pupil membesar agar lebih banyak cahaya masuk; di tempat terang pupil mengecil untuk melindungi mata.' },
+        { q: 'Kamu mengupas jeruk di ruangan gelap. Indra mana yang memberi tahu bahwa itu jeruk, dan apa pesannya masing-masing?', a: 'Kulit merasakan benda bulat dengan kulit buah yang lunak dan tidak rata, serta air jeruk yang basah. Hidung mencium bau jeruk. Kalau dicicipi, lidah merasakan manis dan asam. Telinga mungkin mendengar kulit buahnya robek. Hanya mata yang hampir tidak mendapat pesan.' },
+        { q: 'Mengapa berguna bahwa ujung jari lebih peka daripada punggung atau lengan?', a: 'Dengan ujung jari kita mencari, memegang, dan mengerjakan benda kecil: jarum, kancing, sebutir beras. Punggung dan lengan cukup merasakan bahwa ada sesuatu yang menyentuh.' },
+        { q: 'Peringatan apa yang diberikan indramu di rumah dan di jalan? Cari satu contoh untuk setiap indra.', a: 'Misalnya: mata melihat lampu merah, telinga mendengar klakson, hidung mencium asap, lidah merasakan susu yang sudah basi, kulit merasakan panci yang panas.' },
       ],
+    },
+    quiz: {
+      en: [
+        { q: 'Use the touch test in the simulation. The two points are 12 mm apart. Where does the brain feel two points?', options: [
+          { text: 'Only on the fingertip', why: 'The fingertip does feel two points. But test the other places at 12 mm too.' },
+          { text: 'On the fingertip and on the palm', why: 'Yes. The fingertip needs a gap of 3 mm and the palm 10 mm. The other two places need more than 12 mm.', right: true },
+          { text: 'On the fingertip, the palm and the forehead', why: 'On the forehead 12 mm still feels like one point. Set the forehead and touch.' },
+          { text: 'On all four places', why: 'Test the forearm at 12 mm. The brain feels only one point there.' },
+        ] },
+        { q: 'A friend says: “Only the tip of the tongue tastes sweet.” What is a fair test?', options: [
+          { text: 'Look at the tongue in a mirror and search for the sweet place.', why: 'You see bumps, but you cannot see what they taste.' },
+          { text: 'Taste sugar with the tip and salt with the side.', why: 'Here two things change at once: the place and the food. Then you cannot compare.' },
+          { text: 'Put sugar water on the tip and then on the side of the tongue, each time with a clean cotton bud.', why: 'Yes. Only the place changes. You will taste sweet in both places.', right: true },
+        ] },
+        { q: 'Rina has a cold and her nose is blocked. She drinks orange juice. It is only sweet and sour, not like orange. Why?', options: [
+          { text: 'The smell of the juice does not get to the smell cells in her nose.', why: 'Yes. The tongue still tells sweet and sour. The rest of the flavour comes from the smell.', right: true },
+          { text: 'A cold makes the tongue stop working.', why: 'Her tongue still works: she tastes sweet and sour.' },
+          { text: 'The juice has lost its smell.', why: 'Her brother can smell it well. The nose is blocked, the juice has not changed.' },
+        ] },
+        { q: 'A dentist gives an injection. The drill touches the tooth, but the child feels no pain. What has the injection stopped?', options: [
+          { text: 'The drill: it does not really touch the tooth.', why: 'The drill does touch the tooth. The child can hear it.' },
+          { text: 'The message in the nerve on its way to the brain', why: 'Yes. Without a message the brain does not know about the drill.', right: true },
+          { text: 'The brain: it is asleep.', why: 'The child is awake and can hear, see and answer. So the brain works.' },
+        ] },
+      ],
+      id: [
+        { q: 'Pakai tes peraba di simulasi. Jarak kedua titik 12 mm. Di mana otak merasakan dua titik?', options: [
+          { text: 'Hanya di ujung jari', why: 'Ujung jari memang merasakan dua titik. Tetapi, uji juga tempat lain pada 12 mm.' },
+          { text: 'Di ujung jari dan di telapak tangan', why: 'Benar. Ujung jari memerlukan jarak 3 mm dan telapak tangan 10 mm. Dua tempat yang lain memerlukan lebih dari 12 mm.', right: true },
+          { text: 'Di ujung jari, telapak tangan, dan dahi', why: 'Di dahi, 12 mm masih terasa seperti satu titik. Pilih dahi, lalu sentuh.' },
+          { text: 'Di keempat tempat', why: 'Uji lengan bawah pada 12 mm. Di sana otak hanya merasakan satu titik.' },
+        ] },
+        { q: 'Seorang teman berkata: “Hanya ujung lidah yang merasakan manis.” Bagaimana cara mengujinya dengan adil?', options: [
+          { text: 'Melihat lidah di cermin dan mencari tempat untuk rasa manis.', why: 'Kamu melihat bintil, tetapi tidak bisa melihat rasa apa yang dikenalinya.' },
+          { text: 'Mengecap gula dengan ujung lidah dan garam dengan sisi lidah.', why: 'Di sini dua hal berubah sekaligus: tempatnya dan makanannya. Hasilnya tidak bisa dibandingkan.' },
+          { text: 'Mengoleskan air gula di ujung lidah, lalu di sisi lidah, setiap kali dengan kapas lidi yang bersih.', why: 'Benar. Hanya tempatnya yang berubah. Kamu akan merasakan manis di kedua tempat.', right: true },
+        ] },
+        { q: 'Rina pilek dan hidungnya tersumbat. Ia minum jus jeruk. Rasanya hanya manis dan asam, tidak seperti jeruk. Mengapa?', options: [
+          { text: 'Bau jus tidak sampai ke sel pembau di dalam hidungnya.', why: 'Benar. Lidah masih mengenali manis dan asam. Bagian lain dari cita rasa datang dari baunya.', right: true },
+          { text: 'Pilek membuat lidah berhenti bekerja.', why: 'Lidahnya masih bekerja: ia merasakan manis dan asam.' },
+          { text: 'Jusnya kehilangan bau.', why: 'Adiknya bisa mencium baunya dengan jelas. Yang tersumbat hidungnya, jusnya tidak berubah.' },
+        ] },
+        { q: 'Dokter gigi memberi suntikan. Bor menyentuh gigi, tetapi anak itu tidak merasa sakit. Apa yang dihentikan oleh suntikan?', options: [
+          { text: 'Bornya: sebenarnya bor tidak menyentuh gigi.', why: 'Bornya menyentuh gigi. Anak itu bisa mendengarnya.' },
+          { text: 'Pesan di dalam saraf yang sedang menuju otak', why: 'Benar. Tanpa pesan, otak tidak tahu tentang bornya.', right: true },
+          { text: 'Otaknya: otaknya tidur.', why: 'Anak itu sadar, bisa mendengar, melihat, dan menjawab. Jadi, otaknya bekerja.' },
+        ] },
+      ],
+    },
+    teacher: {
+      en: {
+        goal: 'Students can say which senses get a message from a thing, follow the message to the brain, and show with their own numbers that skin does not feel equally well everywhere.',
+        time: 'Two lessons of 35 minutes. Lesson 1: 5 to guess, 10 for “Ask the five senses”, 10 for the bag game, 10 for the taste test with sweets. Lesson 2: 5 for the prediction, 10 for the lab in the simulation, 15 for the test with a partner, 5 to talk.',
+        before: [
+          'For lesson 1: fruit sweets of three flavours. They feel the same in the mouth, so only the smell tells them apart. Ask about allergies first, and let everyone wash their hands.',
+          'For lesson 2: one clean paper clip and one ruler for each pair. Bend the clip into a U and make sure that the ends are not sharp.',
+          'The picture shows an open mouth and a visible brain. Say that this is a drawing that lets us look inside.',
+        ],
+        during: [
+          'Let students say each message as a sentence: “The tongue tells the brain: sour.”',
+          'Taste test: close your eyes, hold your nose, put a sweet in your mouth. Which flavour is it? Then let go of the nose. Never let anybody taste something unknown.',
+          'In the lab students may move the slider in big steps first and in small steps near the change.',
+          'With a real partner: both points must touch at the same moment and gently. The partner keeps the eyes closed and does not see the screen. Mix one point and two points as the simulation says. Never touch near the eyes.',
+          'With 6 rounds, 3 right answers can be pure luck. Only 5 or 6 right answers show that the partner really feels the difference.',
+        ],
+        after: [
+          'Put the results of all pairs in one table. How many pairs had more right answers on the fingertip than on the forearm?',
+          'Ask where in the body a finer sense of touch would be useful, and where not.',
+          'Look inside one organ together and let students explain the way of the message with the numbers in the picture.',
+        ],
+        answers: [
+          'Prediction and lab: fingertip 3 mm, palm 10 mm, forehead 15 mm, forearm 35 mm. In the same order the window shows 241, 58, 48 and 13 dots. The more nerves in 1 cm × 1 cm, the smaller the gap that is felt.',
+          'With the partner at 10 mm: on the fingertip mostly 5 or 6 of 6 right, on the forearm about 3 of 6, which is no better than luck. Real classes vary a lot. Small fingertips feel a little finer than big ones, and older people need bigger gaps.',
+          'Task 1: only the tongue. Salt and sugar look and feel the same, make no sound and have almost no smell. Both get a message to 3 of 5 senses.',
+          'Task 2: with the closed nose the brain still gets “sweet”. The smell of ripe fruit is missing, so it could be mango or sugar. The sugar does not change, because it has almost no smell.',
+          'Task 3: the skin helps most. It tells 8 of the 10 things apart; only salt and sugar feel the same. The ears hear only the bell and the cracker. The nose finds mango, jasmine, coffee, lime and cracker. The tongue gets no message from things that are not food. But “not food” is a clue too: only the bell, the jasmine and the feather are left.',
+          'Sources: gaps are rounded averages for adults (S. Weinstein, 1968). Numbers of touch nerves: Corniani and Saal, Journal of Neurophysiology, 2020 (fingertips 241, palm 58, forehead area of the face 48, arm 13 in 1 cm × 1 cm). The brain also gives more room to the fingertips; the simulation leaves this out. The two-point test is a rough measure: people sometimes guess right from other small signs.',
+        ],
+        listen: '“The tongue has a place for sweet and a place for bitter.” Many school books and exams still show this map. Let students test it with sugar water and a clean cotton bud. Listen also for “the eye understands what it sees”: ask where the message goes.',
+        oneDevice: 'Play the bag game on the projector: the class votes which sense to ask next and gives a reason. For the lab let one student move the slider while everybody writes the numbers in the table. The partner test needs no device: the teacher calls “one” or “two” for all pairs in secret, for example with cards.',
+      },
+      id: {
+        goal: 'Siswa dapat menentukan indra mana yang mendapat pesan dari sebuah benda, mengikuti pesannya sampai ke otak, dan menunjukkan dengan angkanya sendiri bahwa kepekaan kulit tidak sama di semua tempat.',
+        time: 'Dua jam pelajaran, masing-masing 35 menit. Pelajaran 1: 5 menit menebak, 10 menit “Tanyakan pada lima indra”, 10 menit permainan kantong, 10 menit tes rasa dengan permen. Pelajaran 2: 5 menit prediksi, 10 menit lab di simulasi, 15 menit tes dengan teman, 5 menit diskusi.',
+        before: [
+          'Untuk pelajaran 1: permen buah dengan tiga cita rasa. Bentuknya terasa sama di mulut, jadi hanya baunya yang membedakan. Tanyakan dulu tentang alergi, dan minta semua mencuci tangan.',
+          'Untuk pelajaran 2: satu klip kertas bersih dan satu penggaris untuk setiap pasangan. Bengkokkan klip menjadi huruf U dan pastikan ujungnya tidak tajam.',
+          'Gambarnya menampilkan mulut terbuka dan otak yang terlihat. Jelaskan bahwa ini gambar untuk melihat ke dalam tubuh.',
+        ],
+        during: [
+          'Minta siswa mengucapkan setiap pesan sebagai kalimat: “Lidah memberi tahu otak: asam.”',
+          'Tes rasa: tutup mata, pencet hidung, masukkan permen ke mulut. Rasa buah apa itu? Lalu lepaskan hidungnya. Jangan biarkan siapa pun mencicipi sesuatu yang tidak dikenal.',
+          'Di lab, siswa boleh menggeser dengan langkah besar dulu, lalu langkah kecil di dekat perubahannya.',
+          'Dengan teman sungguhan: kedua ujung harus menyentuh pada saat yang sama dan pelan-pelan. Teman yang dites menutup mata dan tidak melihat layar. Campur satu ujung dan dua ujung sesuai petunjuk simulasi. Jangan menyentuh di dekat mata.',
+          'Dalam 6 putaran, 3 jawaban benar bisa murni kebetulan. Hanya 5 atau 6 jawaban benar yang menunjukkan bahwa teman itu sungguh merasakan bedanya.',
+        ],
+        after: [
+          'Kumpulkan hasil semua pasangan dalam satu tabel. Berapa pasangan yang jawaban benarnya lebih banyak di ujung jari daripada di lengan bawah?',
+          'Tanyakan di bagian tubuh mana perabaan yang peka berguna, dan di mana tidak.',
+          'Lihat bagian dalam satu alat indra bersama-sama. Minta siswa menjelaskan jalan pesannya dengan nomor di gambar.',
+        ],
+        answers: [
+          'Prediksi dan lab: ujung jari 3 mm, telapak tangan 10 mm, dahi 15 mm, lengan bawah 35 mm. Dengan urutan yang sama, jendela menampilkan 241, 58, 48, dan 13 titik. Makin banyak saraf dalam 1 cm × 1 cm, makin kecil jarak yang bisa dirasakan.',
+          'Dengan teman pada 10 mm: di ujung jari kebanyakan 5 atau 6 dari 6 benar, di lengan bawah sekitar 3 dari 6, sama saja dengan kebetulan. Hasil di kelas sungguhan sangat beragam. Ujung jari yang kecil sedikit lebih peka daripada yang besar, dan orang lanjut usia memerlukan jarak yang lebih besar.',
+          'Tugas 1: hanya lidah. Garam dan gula tampak dan terasa sama di kulit, tidak berbunyi, dan hampir tidak berbau. Pesan dari keduanya sampai ke 3 dari 5 indra.',
+          'Tugas 2: dengan hidung tertutup otak masih mendapat “manis”. Bau buah matang hilang, jadi bisa mangga atau gula. Rasa gula tidak berubah karena gula hampir tidak berbau.',
+          'Tugas 3: kulit paling membantu. Kulit bisa membedakan 8 dari 10 benda; hanya garam dan gula yang terasa sama. Telinga hanya mendengar lonceng dan kerupuk. Hidung menemukan mangga, melati, kopi, jeruk nipis, dan kerupuk. Lidah tidak mendapat pesan dari benda yang bukan makanan. Tetapi, “bukan makanan” juga petunjuk: tinggal lonceng, melati, dan bulu ayam.',
+          'Sumber: jaraknya adalah rata-rata yang dibulatkan untuk orang dewasa (S. Weinstein, 1968). Jumlah saraf peraba: Corniani dan Saal, Journal of Neurophysiology, 2020 (ujung jari 241, telapak tangan 58, daerah dahi pada wajah 48, lengan 13 dalam 1 cm × 1 cm). Otak juga menyediakan tempat lebih luas untuk ujung jari; simulasi tidak menampilkannya. Tes dua titik adalah ukuran kasar: kadang orang menebak benar dari tanda kecil lain.',
+        ],
+        listen: '“Lidah punya tempat untuk manis dan tempat untuk pahit.” Banyak buku pelajaran dan soal ujian masih menampilkan peta ini. Biarkan siswa mengujinya dengan air gula dan kapas lidi yang bersih. Perhatikan juga “mata memahami apa yang dilihatnya”: tanyakan ke mana pesannya pergi.',
+        oneDevice: 'Mainkan permainan kantong dengan proyektor: kelas memilih indra yang ditanya berikutnya dan memberi alasan. Untuk lab, satu siswa menggeser penggeser dan semua menulis angkanya di tabel. Tes dengan teman tidak memerlukan perangkat: guru menunjukkan “satu” atau “dua” secara rahasia untuk semua pasangan, misalnya dengan kartu.',
+      },
     },
   },
 };

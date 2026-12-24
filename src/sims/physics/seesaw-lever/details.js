@@ -2,144 +2,261 @@
 export default {
   objectives: {
     en: [
-      'Describe that a seesaw tips towards the side that pushes down harder, and that a heavier weight pushes down harder.',
-      'Discover that moving a weight further from the middle makes its side stronger, even if the weight stays the same.',
-      'Find pairs of weight and distance that balance, and notice that weight times distance is the same on both sides.',
+      'Say which two things decide which side of a seesaw goes down.',
+      'Find places for two people of different weight so that the board is level.',
+      'Discover a rule with weight and distance, and test it with your own measurements.',
     ],
     id: [
-      'Menjelaskan bahwa jungkat-jungkit miring ke sisi yang menekan lebih kuat, dan beban yang lebih berat menekan lebih kuat.',
-      'Menemukan bahwa memindahkan beban lebih jauh dari tengah membuat sisinya lebih kuat, meskipun bebannya sama.',
-      'Menemukan pasangan berat dan jarak yang seimbang, dan menyadari bahwa berat kali jarak sama di kedua sisi.',
+      'Menyebutkan dua hal yang menentukan sisi mana dari jungkat-jungkit yang turun.',
+      'Menemukan tempat duduk untuk dua orang yang beratnya berbeda supaya papan mendatar.',
+      'Menemukan aturan tentang berat dan jarak, lalu mengujinya dengan hasil pengukuranmu sendiri.',
     ],
   },
   tryThis: {
     en: [
-      'Put 2 kg on each side, both at mark 3. Is it balanced? Now slide the right weight to mark 4. What happens?',
-      'Set the left weight to 4 kg at mark 1. Can you balance it with a 1 kg weight? Where must the 1 kg go?',
-      'Put 3 kg at mark 2 on the left. Find two different ways to balance it on the right.',
-      'Turn on Show the numbers. Write down the two numbers every time the seesaw balances. What do you notice?',
+      'Press Start again and send both riders back to the bench. Then press “Let go”. What does the empty board do? What could be the reason?',
+      'Can Sari (20 kg) lift Mr Adi (60 kg)? Look for a mark for each of them.',
+      'Doni weighs 25 kg. On this board only one of the other five people can be level with him. Who is it, and at which marks must the two sit?',
     ],
     id: [
-      'Letakkan 2 kg di tiap sisi, keduanya di tanda 3. Seimbang? Sekarang geser beban kanan ke tanda 4. Apa yang terjadi?',
-      'Atur beban kiri 4 kg di tanda 1. Bisakah kamu menyeimbangkannya dengan beban 1 kg? Di mana 1 kg itu harus diletakkan?',
-      'Letakkan 3 kg di tanda 2 di kiri. Temukan dua cara berbeda untuk menyeimbangkannya di kanan.',
-      'Nyalakan Tampilkan angka. Tulis kedua angka setiap kali jungkat-jungkit seimbang. Apa yang kamu perhatikan?',
+      'Tekan Mulai lagi dan kembalikan kedua penumpang ke bangku. Lalu tekan “Lepaskan”. Apa yang terjadi pada papan yang kosong? Apa kira-kira sebabnya?',
+      'Dapatkah Sari (20 kg) mengangkat Pak Adi (60 kg)? Cari satu tanda untuk masing-masing.',
+      'Berat Doni 25 kg. Di papan ini hanya satu dari lima orang lainnya yang bisa seimbang dengannya. Siapa orangnya, dan di tanda berapa keduanya harus duduk?',
     ],
   },
 
+  // "Learn" section: the science behind the sim, for students and teachers.
   learn: {
     background: {
       en: [
-        'A seesaw is a long plank that rests on a point in the middle, called the pivot. When a child sits on one end, that end goes down. When two children of the same weight sit at the same distance from the middle, the plank stays level: it is balanced. A seesaw is a kind of lever, one of the oldest and simplest machines.',
-        'Two things decide how hard a side pushes the plank down: how heavy the weight is, and how far it is from the middle. A heavier weight pushes harder. A weight that is further from the middle also pushes harder, even though it has not got heavier. That is why a small child sitting at the very end can lift a bigger child who sits near the middle. In the sim, the bar next to each weight shows how strong that side is.',
-        'The seesaw balances when the two sides are equally strong. If you turn on Show the numbers, you will see that the strength of a side is the weight multiplied by its distance from the middle: 2 kg at mark 3 gives 6, and so does 3 kg at mark 2. Scientists call this turning effect a moment or a torque. In the sim the seesaw tips slowly, like a real one, and a little rubber bump stops the plank when an end reaches the ground.',
+        'A seesaw is a long board that can turn around a point in the middle. This point is called the pivot. A bar that turns around a pivot is a lever. A rider on the left tries to turn the board one way, and a rider on the right tries to turn it the other way. The stronger side wins and goes down.',
+        'Two things decide how strong a side is. The first is the weight: a heavier rider turns the board more strongly. The second is the distance from the pivot: the same rider turns the board more strongly from a place farther out. That is why a small child can lift a grown-up.',
+        'Both things together are called the turning effect. You get it when you multiply the weight by the distance from the middle. Somebody of 50 kg at mark 1 has the turning effect 50 × 1 = 50. Somebody of 10 kg at mark 5 has 10 × 5 = 50 too. So these two would be balanced. The board is level when the turning effects of both sides are equal.',
+        'Why does the distance help? When the board turns, a place far out moves a long way, and a place near the middle moves only a short way. The rider far out goes a long way down to lift the other one a little. You pay for the easy lifting with a longer way.',
+        'The board has a weight too. But one half of it is on the left and the other half is on the right, just as far from the middle. So the two halves balance each other. That is why you need not count the board here. The simulation makes some things simpler. A real seesaw rubs a little at the pivot, and real riders lean forward or back. So a real board can also stay still when the two sides are not exactly equal. The riders here sit still, and the board becomes level by itself.',
       ],
       id: [
-        'Jungkat-jungkit adalah papan panjang yang bertumpu pada satu titik di tengah, yang disebut titik tumpu. Saat seorang anak duduk di satu ujung, ujung itu turun. Saat dua anak dengan berat sama duduk pada jarak yang sama dari tengah, papan tetap datar: seimbang. Jungkat-jungkit adalah sejenis pengungkit, salah satu mesin paling tua dan paling sederhana.',
-        'Dua hal menentukan seberapa kuat satu sisi menekan papan ke bawah: seberapa berat bebannya, dan seberapa jauh beban itu dari tengah. Beban yang lebih berat menekan lebih kuat. Beban yang lebih jauh dari tengah juga menekan lebih kuat, meskipun beratnya tidak bertambah. Itulah sebabnya anak kecil yang duduk di ujung paling luar bisa mengangkat anak yang lebih besar yang duduk dekat tengah. Di simulasi, batang di samping tiap beban menunjukkan seberapa kuat sisi itu.',
-        'Jungkat-jungkit seimbang saat kedua sisi sama kuat. Jika kamu menyalakan Tampilkan angka, kamu akan melihat bahwa kekuatan satu sisi adalah berat dikalikan jaraknya dari tengah: 2 kg di tanda 3 menghasilkan 6, begitu juga 3 kg di tanda 2. Ilmuwan menyebut efek putar ini momen gaya atau torsi. Di simulasi, jungkat-jungkit miring perlahan seperti aslinya, dan bantalan karet kecil menahan papan saat ujungnya menyentuh tanah.',
+        'Jungkat-jungkit adalah papan panjang yang dapat berputar pada satu titik di tengah. Titik itu disebut titik tumpu. Batang yang berputar pada titik tumpu disebut tuas atau pengungkit. Penumpang di kiri memutar papan ke satu arah, dan penumpang di kanan memutarnya ke arah sebaliknya. Sisi yang lebih kuat menang dan turun.',
+        'Ada dua hal yang menentukan kuatnya satu sisi. Yang pertama adalah berat: penumpang yang lebih berat memutar papan lebih kuat. Yang kedua adalah jarak dari titik tumpu: penumpang yang sama memutar papan lebih kuat jika duduk lebih jauh dari tengah. Karena itu anak kecil bisa mengangkat orang dewasa.',
+        'Gabungan keduanya disebut efek putar. Cara menghitungnya: berat dikalikan jarak dari tengah. Orang yang beratnya 50 kg di tanda 1 mempunyai efek putar 50 × 1 = 50. Orang yang beratnya 10 kg di tanda 5 juga mempunyai 10 × 5 = 50. Jadi keduanya akan seimbang. Papan mendatar jika efek putar kedua sisi sama besar.',
+        'Mengapa jarak membantu? Ketika papan berputar, tempat yang jauh dari tengah bergerak jauh, sedangkan tempat yang dekat dengan tengah hanya bergerak sedikit. Penumpang di ujung harus turun jauh untuk mengangkat penumpang lain sedikit saja. Mengangkat menjadi ringan, tetapi jalannya lebih panjang.',
+        'Papan juga mempunyai berat. Tetapi separuhnya ada di kiri dan separuhnya lagi di kanan, sama jauh dari tengah. Jadi kedua bagian itu saling menyeimbangkan. Karena itu berat papan tidak perlu dihitung di sini. Simulasi ini menyederhanakan beberapa hal. Pada jungkat-jungkit sungguhan ada sedikit gesekan di titik tumpu, dan penumpangnya bisa condong ke depan atau ke belakang. Jadi papan sungguhan bisa juga diam walaupun kedua sisinya tidak persis sama. Penumpang di sini duduk diam, dan papannya mendatar sendiri.',
       ],
     },
     figure: {
       caption: {
-        en: 'Top: the same weight on both sides at the same distance balances. Middle: moving the right weight further out makes the right side stronger, so it goes down. Bottom: a small weight far out balances a big weight close in, because 1 × 4 = 4 × 1.',
-        id: 'Atas: beban sama di kedua sisi pada jarak sama membuat seimbang. Tengah: memindahkan beban kanan lebih jauh membuat sisi kanan lebih kuat, sehingga turun. Bawah: beban kecil yang jauh menyeimbangkan beban besar yang dekat, karena 1 × 4 = 4 × 1.',
+        en: 'The light box sits twice as far from the pivot as the heavy box. When the board turns, the light box goes twice as far down as the heavy box goes up. Always measure the distance from the pivot, not from the end of the board.',
+        id: 'Kotak ringan berada dua kali lebih jauh dari titik tumpu daripada kotak berat. Ketika papan berputar, kotak ringan turun dua kali lebih jauh daripada naiknya kotak berat. Selalu ukur jarak dari titik tumpu, bukan dari ujung papan.',
       },
       svg: (lang) => {
         const L = (en, id) => (lang === 'id' ? id : en);
-        const seesaw = (cy, angle, lm, ld, rm, rd, label) => {
-          const a = (angle * Math.PI) / 180, c = Math.cos(a), s = Math.sin(a);
-          const half = 110, cx = 180, step = 22;
-          const px = (d) => (cx + d * step * c).toFixed(1), py = (d) => (cy + d * step * s).toFixed(1);
-          const box = (m, d) => {
-            const w = 8 + m * 4, h = 8 + m * 4;
-            return `<rect x="${(Number(px(d)) - w / 2).toFixed(1)}" y="${(Number(py(d)) - h - 3).toFixed(1)}" width="${w}" height="${h}" rx="2" fill="${m > 2 ? '#ef4444' : '#3b82f6'}"/><text x="${px(d)}" y="${(Number(py(d)) - h - 6).toFixed(1)}" text-anchor="middle">${m} kg</text>`;
-          };
-          return `
-  <line x1="${(cx - half * c).toFixed(1)}" y1="${(cy - half * s).toFixed(1)}" x2="${(cx + half * c).toFixed(1)}" y2="${(cy + half * s).toFixed(1)}" stroke="#a16207" stroke-width="6" stroke-linecap="round"/>
-  <path d="M${cx - 12} ${cy + 22} L${cx} ${cy} L${cx + 12} ${cy + 22} Z" fill="currentColor" opacity=".8"/>
-  ${box(lm, -ld)}${box(rm, rd)}
-  <text x="12" y="${cy + 4}" class="l">${label}</text>`;
-        };
+        // pivot at (150, 150); heavy box 75 to the left, light box 150 to the right; the board turned by 16 degrees
+        const c = Math.cos((16 * Math.PI) / 180), s = Math.sin((16 * Math.PI) / 180), X = (d) => (150 + d * c).toFixed(1), Y = (d) => (150 + d * s).toFixed(1);
+        const box = (d, w, fill, t) => `<g transform="translate(${X(d)} ${Y(d)}) rotate(16)"><rect x="${-w / 2}" y="${-w - 4}" width="${w}" height="${w}" rx="3" fill="${fill}"/><text x="0" y="${-w / 2 + 2}" text-anchor="middle" class="w">${t}</text></g>`;
+        // an arrow from the dotted line to the height that the box has now
+        const way = (x, len) => { const k = Math.sign(len); return `<path d="M${x - 4} 150V${(150 + len - 13 * k).toFixed(1)}H${x - 10}L${x} ${(150 + len).toFixed(1)}L${x + 10} ${(150 + len - 13 * k).toFixed(1)}H${x + 4}V150z" fill="#ea580c"/>`; };
         return `
-<svg viewBox="0 0 360 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${L('Three seesaws: balanced, tipped right, and balanced with unequal weights', 'Tiga jungkat-jungkit: seimbang, miring ke kanan, dan seimbang dengan beban berbeda')}">
-  <style>text{font:10px system-ui,sans-serif;fill:currentColor}.l{font:bold 11px system-ui,sans-serif;fill:currentColor}</style>
-  ${seesaw(50, 0, 2, 3, 2, 3, L('balanced', 'seimbang'))}
-  ${seesaw(125, 10, 2, 3, 2, 4, L('right is stronger', 'kanan lebih kuat'))}
-  ${seesaw(205, 0, 4, 1, 1, 4, L('1 far = 4 near', '1 jauh = 4 dekat'))}
-  <text x="180" y="236" text-anchor="middle">${L('strength of a side = weight × distance from the middle', 'kekuatan sisi = berat × jarak dari tengah')}</text>
+<svg viewBox="0 48 360 248" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${L('A lever. The heavy box near the pivot goes up a little. The light box twice as far out goes down twice as much', 'Sebuah pengungkit. Kotak berat di dekat titik tumpu naik sedikit. Kotak ringan yang dua kali lebih jauh turun dua kali lebih banyak')}">
+  <style>text{font:17px system-ui,sans-serif;fill:currentColor}.b{font:bold 17px system-ui,sans-serif;fill:currentColor}.w{font:bold 16px system-ui,sans-serif;fill:#fff}.g{stroke:currentColor;stroke-width:1.4;stroke-dasharray:5 4;opacity:.6;fill:none}.d{stroke:currentColor;stroke-width:1.6;fill:none}</style>
+  <path d="M22 150H352" class="g"/>
+  <path d="M126 210L150 152L174 210z" fill="currentColor" opacity=".55"/>
+  <path d="M${X(-108)} ${Y(-108)}L${X(180)} ${Y(180)}" stroke="#b7793f" stroke-width="8" stroke-linecap="round"/>
+  <circle cx="150" cy="150" r="5" fill="currentColor"/>
+  ${box(-75, 56, '#2563a8', '10 kg')}${box(150, 48, '#a14a08', '6 kg')}
+  ${way(32, -75 * s)}${way(338, 150 * s)}
+  <text x="6" y="174" class="b">${L('a short way up', 'naik sedikit')}</text>
+  <text x="354" y="112" class="b" text-anchor="end">${L('a long way down', 'turun jauh')}</text>
+  <path d="M150 236H${X(-75)}M${X(-75)} 229v14M150 229v14M150 236H${X(150)}M${X(150)} 229v14" class="d"/>
+  <text x="114" y="260" text-anchor="middle">${L('near', 'dekat')}</text><text x="224" y="260" text-anchor="middle">${L('twice as far', 'dua kali jauhnya')}</text>
+  <text x="180" y="288" text-anchor="middle" class="b">${L('measured from the pivot', 'diukur dari titik tumpu')}</text>
 </svg>`;
       },
     },
     keyIdeas: {
       en: [
-        'A seesaw tips towards the side that pushes down harder.',
-        'A heavier weight pushes down harder.',
-        'A weight further from the middle pushes down harder too, even though it is not heavier.',
-        'The seesaw balances when weight × distance is the same on both sides.',
-        'A seesaw is a lever. A long lever lets a small push lift a heavy load.',
+        'Two things decide how strongly a rider turns the board: the weight and the distance from the middle.',
+        'Turning effect = weight × distance from the middle.',
+        'The side with the greater turning effect goes down.',
+        'The board is level when both sides have the same turning effect. The weights need not be the same.',
+        'The distance is counted from the pivot, not from the end of the board.',
       ],
       id: [
-        'Jungkat-jungkit miring ke sisi yang menekan ke bawah lebih kuat.',
-        'Beban yang lebih berat menekan ke bawah lebih kuat.',
-        'Beban yang lebih jauh dari tengah juga menekan lebih kuat, meskipun tidak lebih berat.',
-        'Jungkat-jungkit seimbang saat berat × jarak sama di kedua sisi.',
-        'Jungkat-jungkit adalah pengungkit. Pengungkit yang panjang membuat dorongan kecil bisa mengangkat beban berat.',
+        'Dua hal menentukan seberapa kuat penumpang memutar papan: berat dan jarak dari tengah.',
+        'Efek putar = berat × jarak dari tengah.',
+        'Sisi dengan efek putar yang lebih besar akan turun.',
+        'Papan mendatar jika efek putar kedua sisi sama besar. Beratnya tidak harus sama.',
+        'Jarak dihitung dari titik tumpu, bukan dari ujung papan.',
       ],
     },
     vocabulary: {
       en: [
-        ['Pivot', 'The point in the middle that the seesaw rests and turns on.'],
-        ['Balance', 'When the two sides are equally strong and the plank stays level.'],
-        ['Lever', 'A stiff bar that turns on a pivot and helps lift or move things.'],
-        ['Distance', 'How far the weight is from the pivot, counted in marks on the plank.'],
-        ['Turning effect', 'How strongly a weight tries to turn the plank: weight × distance. Scientists call it a moment or torque.'],
+        ['Pivot', 'The point around which the board turns. On this seesaw it is in the middle.'],
+        ['Lever', 'A stiff bar that turns around a pivot. It helps you to lift or move things.'],
+        ['Balanced', 'Both sides have the same turning effect, so the board does not turn.'],
+        ['Level', 'Not sloping: both ends are at the same height.'],
+        ['Turning effect', 'How strongly a rider turns the board: weight × distance from the middle. Older students call it moment or torque.'],
       ],
       id: [
-        ['Titik tumpu', 'Titik di tengah tempat jungkat-jungkit bertumpu dan berputar.'],
-        ['Seimbang', 'Saat kedua sisi sama kuat dan papan tetap datar.'],
-        ['Pengungkit', 'Batang kaku yang berputar pada titik tumpu dan membantu mengangkat atau memindahkan benda.'],
-        ['Jarak', 'Seberapa jauh beban dari titik tumpu, dihitung dengan tanda di papan.'],
-        ['Efek putar', 'Seberapa kuat beban mencoba memutar papan: berat × jarak. Ilmuwan menyebutnya momen gaya atau torsi.'],
+        ['Titik tumpu', 'Titik tempat papan berputar. Pada jungkat-jungkit ini letaknya di tengah.'],
+        ['Tuas (pengungkit)', 'Batang kaku yang berputar pada titik tumpu. Tuas membantu kita mengangkat atau menggerakkan benda.'],
+        ['Seimbang', 'Efek putar kedua sisi sama besar, jadi papan tidak berputar.'],
+        ['Mendatar', 'Tidak miring: kedua ujung sama tinggi.'],
+        ['Efek putar', 'Seberapa kuat penumpang memutar papan: berat × jarak dari tengah. Di kelas yang lebih tinggi disebut momen gaya atau torsi.'],
       ],
     },
     misconceptions: {
       en: [
-        ['The heavier side always goes down.', 'Not always. A 1 kg weight at mark 4 balances a 4 kg weight at mark 1, and at mark 5 it even lifts it. Distance matters as much as weight.'],
-        ['Where a weight sits on the plank does not matter, only how heavy it is.', 'It matters a lot. Slide the same weight outwards and its side gets stronger and goes down.'],
-        ['When the seesaw is balanced, the weights must be equal.', 'The turning effects must be equal, not the weights. Different weights balance at different distances.'],
+        ['The heavier side always goes down.', 'Only if both sit equally far from the middle. A light rider far out can lift a heavy rider near the middle.'],
+        ['When the board is level, both riders have the same weight.', 'The turning effects are equal, not always the weights. Different weights can be balanced from different places.'],
+        ['The distance is counted from the end of the board.', 'It is counted from the pivot. Somebody who sits right above the pivot does not turn the board at all.'],
+        ['The rider who is lifted has become lighter.', 'The weight stays the same. Only the turning effect depends on the place.'],
       ],
       id: [
-        ['Sisi yang lebih berat selalu turun.', 'Tidak selalu. Beban 1 kg di tanda 4 menyeimbangkan beban 4 kg di tanda 1, dan di tanda 5 bahkan mengangkatnya. Jarak sama pentingnya dengan berat.'],
-        ['Letak beban di papan tidak penting, hanya beratnya yang penting.', 'Sangat penting. Geser beban yang sama ke luar, maka sisinya makin kuat dan turun.'],
-        ['Saat jungkat-jungkit seimbang, bebannya pasti sama.', 'Efek putarnya yang harus sama, bukan beratnya. Beban berbeda seimbang pada jarak berbeda.'],
+        ['Sisi yang lebih berat selalu turun.', 'Itu hanya benar jika keduanya duduk sama jauh dari tengah. Penumpang ringan di ujung bisa mengangkat penumpang berat di dekat tengah.'],
+        ['Jika papan mendatar, berat kedua penumpang sama.', 'Yang sama adalah efek putarnya, bukan selalu beratnya. Berat yang berbeda bisa seimbang dari tempat yang berbeda.'],
+        ['Jarak dihitung dari ujung papan.', 'Jarak dihitung dari titik tumpu. Orang yang duduk tepat di atas titik tumpu sama sekali tidak memutar papan.'],
+        ['Penumpang yang terangkat menjadi lebih ringan.', 'Beratnya tetap sama. Hanya efek putarnya yang bergantung pada tempat duduk.'],
       ],
     },
     realWorld: {
       en: [
-        'On a playground seesaw, a small child sits at the very end to balance a bigger friend sitting nearer the middle.',
-        'A wheelbarrow is a lever: the long handles let you lift a heavy load with a small push.',
-        'Scissors, pliers and nutcrackers are pairs of levers that turn a small squeeze into a strong one.',
-        'An old-fashioned balance scale compares weights using a plank that must stay level.',
+        'Some street sellers in Indonesia carry two baskets on a pole. If one basket is heavier, the seller moves the shoulder closer to it. Then the pole is balanced.',
+        'A door handle is far from the hinges. There a small push is enough to turn the door.',
+        'A long spanner loosens a tight nut more easily than a short one.',
+        'On some old market scales a small weight slides along a long arm. The farther out it hangs when the arm is level, the heavier the goods are.',
       ],
       id: [
-        'Di jungkat-jungkit taman bermain, anak kecil duduk di ujung paling luar untuk menyeimbangkan teman yang lebih besar yang duduk lebih dekat ke tengah.',
-        'Gerobak dorong adalah pengungkit: pegangan yang panjang membuatmu bisa mengangkat beban berat dengan dorongan kecil.',
-        'Gunting, tang dan pemecah kacang adalah pasangan pengungkit yang mengubah remasan kecil menjadi kuat.',
-        'Timbangan kuno membandingkan berat dengan papan yang harus tetap datar.',
+        'Pedagang keliling memikul dua keranjang dengan pikulan. Jika satu keranjang lebih berat, ia menggeser bahunya mendekati keranjang itu. Maka pikulannya seimbang.',
+        'Gagang pintu letaknya jauh dari engsel. Di sana dorongan kecil sudah cukup untuk memutar pintu.',
+        'Kunci pas yang panjang lebih mudah membuka mur yang kencang daripada kunci yang pendek.',
+        'Pada dacin, timbangan lama di pasar, sebuah pemberat kecil digeser di sepanjang batang. Makin jauh pemberat itu ketika batangnya mendatar, makin berat barangnya.',
       ],
     },
     questions: {
       en: [
-        { q: 'There is 2 kg at mark 3 on the left. Where should 3 kg go on the right to balance?', a: 'At mark 2. Left is 2 × 3 = 6, and right is 3 × 2 = 6. Both sides are equally strong.' },
-        { q: 'You slide a weight from mark 2 to mark 5 without changing it. What happens to the seesaw, and why?', a: 'That side goes down. The weight is the same, but it is further from the middle, so its turning effect is bigger.' },
-        { q: 'Can 1 kg ever hold up 5 kg on this seesaw?', a: 'Only if 1 kg is at mark 5 and 5 kg is at mark 1: 1 × 5 = 5 × 1. Anywhere closer in, the 1 kg loses.' },
+        { q: 'A pole rests on a shoulder. In front hangs a basket of 12 kg, 50 cm from the shoulder. Behind hangs a basket of 10 kg. How far from the shoulder must it hang?', a: '60 cm. In front: 12 × 50 = 600. Behind: 10 × 60 = 600. The lighter basket hangs farther out.' },
+        { q: 'Two riders are balanced. Now both move one mark towards the middle. Is the board always level after that?', a: 'No, only if both riders have the same weight. Example: 50 kg at mark 2 and 25 kg at mark 4 are balanced. One mark further in, they are 50 × 1 = 50 and 25 × 3 = 75. The lighter side goes down.' },
+        { q: 'Why does it not matter for the balance that the board itself is heavy?', a: 'The pivot is in the middle. Each half of the board has the same weight and the same distance, so the two halves balance each other.' },
       ],
       id: [
-        { q: 'Ada 2 kg di tanda 3 di kiri. Di mana 3 kg harus diletakkan di kanan agar seimbang?', a: 'Di tanda 2. Kiri 2 × 3 = 6, dan kanan 3 × 2 = 6. Kedua sisi sama kuat.' },
-        { q: 'Kamu menggeser beban dari tanda 2 ke tanda 5 tanpa mengubahnya. Apa yang terjadi pada jungkat-jungkit, dan mengapa?', a: 'Sisi itu turun. Beratnya sama, tetapi lebih jauh dari tengah, jadi efek putarnya lebih besar.' },
-        { q: 'Bisakah 1 kg menahan 5 kg di jungkat-jungkit ini?', a: 'Hanya jika 1 kg di tanda 5 dan 5 kg di tanda 1: 1 × 5 = 5 × 1. Jika lebih dekat ke tengah, 1 kg kalah.' },
+        { q: 'Sebuah pikulan bertumpu di bahu. Di depan tergantung keranjang 12 kg, 50 cm dari bahu. Di belakang tergantung keranjang 10 kg. Berapa jauh dari bahu keranjang itu harus digantung?', a: '60 cm. Depan: 12 × 50 = 600. Belakang: 10 × 60 = 600. Keranjang yang lebih ringan digantung lebih jauh.' },
+        { q: 'Dua penumpang seimbang. Sekarang keduanya bergeser satu tanda ke arah tengah. Apakah papan pasti tetap mendatar?', a: 'Tidak, hanya jika berat keduanya sama. Contoh: 50 kg di tanda 2 dan 25 kg di tanda 4 seimbang. Setelah bergeser, hasilnya 50 × 1 = 50 dan 25 × 3 = 75. Sisi yang lebih ringan turun.' },
+        { q: 'Mengapa berat papan itu sendiri tidak memengaruhi keseimbangan?', a: 'Titik tumpunya di tengah. Setiap separuh papan sama beratnya dan sama jaraknya, jadi keduanya saling menyeimbangkan.' },
       ],
+    },
+    quiz: {
+      en: [
+        { q: 'In the sim, put Mr Adi (60 kg) on the left at mark 2 and Doni (25 kg) on the right at mark 5. Let go. What does the board do?', options: [
+          { text: 'The left side goes down, because Mr Adi is much heavier.', why: 'The weight alone does not decide it. Count the distance too, or try it.' },
+          { text: 'The board is level.', why: 'Almost, but not quite. 60 × 2 and 25 × 5 are not the same.' },
+          { text: 'The right side goes down.', why: '60 × 2 = 120 and 25 × 5 = 125. The right side has the greater turning effect.', right: true },
+        ] },
+        { q: 'Two children of the same weight sit at mark 4 on both sides. The board is level. One child moves to mark 3. What happens?', options: [
+          { text: 'The side of the child who moved goes up.', why: 'This child now turns the board less strongly, so the other side goes down.', right: true },
+          { text: 'The side of the child who moved goes down.', why: 'A place nearer to the middle makes the turning effect smaller, not greater.' },
+          { text: 'Nothing, because the two weights are still the same.', why: 'The weights are the same, but the distances are not.' },
+        ] },
+        { q: 'A ruler lies on a pencil and is balanced. You put 2 coins on it, 6 cm from the pencil. Where must a pile of 3 coins of the same kind go on the other side?', options: [
+          { text: '6 cm from the pencil', why: 'At the same distance the 3 coins are stronger: 3 × 6 is more than 2 × 6.' },
+          { text: '9 cm from the pencil', why: 'The heavier pile must be nearer to the pencil, not farther away.' },
+          { text: '4 cm from the end of the ruler', why: 'The distance is counted from the pencil. The pencil is the pivot.' },
+          { text: '4 cm from the pencil', why: '2 × 6 = 12 and 3 × 4 = 12. Both sides have the same turning effect.', right: true },
+        ] },
+        { q: 'Why is a door handle far away from the hinges?', options: [
+          { text: 'The door is lighter there.', why: 'The door has the same weight, wherever you push it.' },
+          { text: 'Far from the pivot a small push has a great turning effect.', why: 'The hinges are the pivot. Try to push a door open close to the hinges: it is much harder.', right: true },
+          { text: 'It only looks better there.', why: 'Push a door once at the handle and once close to the hinges, and feel the difference.' },
+        ] },
+      ],
+      id: [
+        { q: 'Di simulasi, taruh Pak Adi (60 kg) di kiri di tanda 2 dan Doni (25 kg) di kanan di tanda 5. Lepaskan papannya. Apa yang terjadi?', options: [
+          { text: 'Sisi kiri turun, karena Pak Adi jauh lebih berat.', why: 'Bukan hanya berat yang menentukan. Hitung juga jaraknya, atau cobalah.' },
+          { text: 'Papan mendatar.', why: 'Hampir, tetapi belum. 60 × 2 dan 25 × 5 tidak sama.' },
+          { text: 'Sisi kanan turun.', why: '60 × 2 = 120 dan 25 × 5 = 125. Efek putar sisi kanan lebih besar.', right: true },
+        ] },
+        { q: 'Dua anak yang beratnya sama duduk di tanda 4 di kedua sisi. Papan mendatar. Satu anak pindah ke tanda 3. Apa yang terjadi?', options: [
+          { text: 'Sisi anak yang pindah naik.', why: 'Sekarang anak itu memutar papan lebih lemah, jadi sisi yang lain turun.', right: true },
+          { text: 'Sisi anak yang pindah turun.', why: 'Tempat yang lebih dekat ke tengah membuat efek putar lebih kecil, bukan lebih besar.' },
+          { text: 'Tidak terjadi apa-apa, karena berat keduanya tetap sama.', why: 'Beratnya sama, tetapi jaraknya tidak.' },
+        ] },
+        { q: 'Sebuah penggaris terletak seimbang di atas pensil. Kamu menaruh 2 koin di atasnya, 6 cm dari pensil. Di mana tumpukan 3 koin yang sejenis harus ditaruh di sisi lain?', options: [
+          { text: '6 cm dari pensil', why: 'Pada jarak yang sama, 3 koin lebih kuat: 3 × 6 lebih besar daripada 2 × 6.' },
+          { text: '9 cm dari pensil', why: 'Tumpukan yang lebih berat harus lebih dekat ke pensil, bukan lebih jauh.' },
+          { text: '4 cm dari ujung penggaris', why: 'Jarak dihitung dari pensil. Pensil itulah titik tumpunya.' },
+          { text: '4 cm dari pensil', why: '2 × 6 = 12 dan 3 × 4 = 12. Efek putar kedua sisi sama besar.', right: true },
+        ] },
+        { q: 'Mengapa gagang pintu dipasang jauh dari engsel?', options: [
+          { text: 'Di sana pintunya lebih ringan.', why: 'Berat pintu tetap sama, di mana pun kamu mendorongnya.' },
+          { text: 'Jauh dari titik tumpu, dorongan kecil mempunyai efek putar yang besar.', why: 'Engsel adalah titik tumpunya. Coba dorong pintu di dekat engsel: jauh lebih berat rasanya.', right: true },
+          { text: 'Supaya kelihatan lebih bagus saja.', why: 'Dorong pintu di gagangnya, lalu di dekat engselnya, dan rasakan bedanya.' },
+        ] },
+      ],
+    },
+    teacher: {
+      en: {
+        goal: 'Students can explain with numbers from their table why a light rider can lift a heavy one, and use weight × distance to find places where the board is level.',
+        time: 'One lesson of 35 minutes: 5 to predict, 20 for the lab, 5 for the first task, 5 to talk. The other two tasks and the quiz fit into a second lesson.',
+        before: [
+          'Ask who has sat on a seesaw with somebody much heavier. What happened, and what did you do about it?',
+          'Let everybody write the prediction about Raka and Sari before the board is let go.',
+          'The posts hold the board, so that students can set it up and guess first.',
+        ],
+        during: [
+          'In step 2 only Sari moves. Ask before each move: “Which side will go down now?”',
+          'Leave “Show arrows and calculation” off until the end of step 5. The students should find out themselves that multiplying works and adding does not.',
+          'Students who find a balance by trying can be asked: “How could you have known it before?”',
+        ],
+        after: [
+          'Let one group read out a row with a level board and another group a row where one side went down. The class does the two multiplications.',
+          'In the table, “none” in the last column means that no side goes down: the board is level.',
+          'Ask where on the board somebody could sit without turning it at all. (Right above the pivot.)',
+          'If there is time: put a ruler on a pencil and test the rule with equal coins, for example 1 coin against 2 coins.',
+        ],
+        answers: [
+          'Prediction: yes. At mark 4 Sari balances Raka, and at mark 5 she lifts him.',
+          'Step 1 and 2, Raka at mark 2 (40 × 2 = 80): Sari at mark 2 (40) and mark 3 (60) left side down, at mark 4 (80) level, at mark 5 (100) right side down.',
+          'Step 3: only Raka at mark 3 and Maya at mark 4 (120 and 120).',
+          'Step 4: Raka at mark 3 (120), or Maya or Budi at mark 4 (120).',
+          'Step 5: multiplying. Example: 40 × 3 = 120 and 30 × 4 = 120, but 40 + 3 = 43 and 30 + 4 = 34. In the other rows the side with the greater product went down.',
+          'Task 1: the empty board stays level. Both halves have the same weight and lie equally far from the middle.',
+          'Task 2: yes. Mr Adi must sit at mark 1 (60). Sari balances him at mark 3 (60) and lifts him at mark 4 (80) or mark 5 (100).',
+          'Task 3: Sari. Doni at mark 4 and Sari at mark 5 (100 and 100).',
+        ],
+        listen: '“The heavier one always goes down.” Put Raka at mark 2 and Sari at mark 5 and let the student describe what happens. In class 4 and 5 you may add: kilogram is the unit of mass, and we use the everyday word weight here. The rule stays the same, because every mass is pulled down in the same way.',
+        oneDevice: 'Show the board on the projector while the posts hold it. The class votes with an arm: up or down for the left side. Then press “Let go”. One student writes the table on the blackboard.',
+      },
+      id: {
+        goal: 'Siswa dapat menjelaskan dengan angka dari tabelnya mengapa penumpang ringan bisa mengangkat penumpang berat, dan memakai berat × jarak untuk mencari tempat duduk yang membuat papan mendatar.',
+        time: 'Satu jam pelajaran, 35 menit: 5 untuk prediksi, 20 untuk lab, 5 untuk tugas pertama, 5 untuk diskusi. Dua tugas lainnya dan kuis cocok untuk jam pelajaran berikutnya.',
+        before: [
+          'Tanyakan siapa yang pernah naik jungkat-jungkit dengan orang yang jauh lebih berat. Apa yang terjadi, dan apa yang kamu lakukan waktu itu?',
+          'Minta semua siswa menulis prediksi tentang Raka dan Sari sebelum papan dilepaskan.',
+          'Tiang-tiang menahan papan, supaya siswa bisa mengatur tempat duduk dan menebak lebih dulu.',
+        ],
+        during: [
+          'Pada langkah 2 hanya Sari yang pindah. Sebelum setiap perpindahan tanyakan: “Sisi mana yang akan turun sekarang?”',
+          'Jangan centang “Tampilkan panah dan hitungan” sebelum akhir langkah 5. Siswa sebaiknya menemukan sendiri bahwa yang cocok adalah mengalikan, bukan menjumlahkan.',
+          'Siswa yang menemukan keseimbangan dengan coba-coba dapat ditanya: “Bagaimana caranya supaya kamu tahu sebelum mencoba?”',
+        ],
+        after: [
+          'Minta satu kelompok membacakan baris dengan papan mendatar, dan kelompok lain baris dengan satu sisi turun. Seluruh kelas menghitung kedua perkaliannya.',
+          'Di tabel, “tidak” di kolom terakhir berarti tidak ada sisi yang turun: papannya mendatar.',
+          'Tanyakan di mana orang bisa duduk tanpa memutar papan sama sekali. (Tepat di atas titik tumpu.)',
+          'Jika masih ada waktu: letakkan penggaris di atas pensil dan uji aturannya dengan koin yang sama, misalnya 1 koin melawan 2 koin.',
+        ],
+        answers: [
+          'Prediksi: bisa. Di tanda 4 Sari seimbang dengan Raka, dan di tanda 5 Sari mengangkatnya.',
+          'Langkah 1 dan 2, Raka di tanda 2 (40 × 2 = 80): dengan Sari di tanda 2 (40) dan tanda 3 (60) sisi kiri turun, di tanda 4 (80) papan mendatar, di tanda 5 (100) sisi kanan turun.',
+          'Langkah 3: hanya Raka di tanda 3 dan Maya di tanda 4 (120 dan 120).',
+          'Langkah 4: Raka di tanda 3 (120), atau Maya atau Budi di tanda 4 (120).',
+          'Langkah 5: mengalikan. Contoh: 40 × 3 = 120 dan 30 × 4 = 120, tetapi 40 + 3 = 43 dan 30 + 4 = 34. Pada baris yang lain, sisi dengan hasil kali yang lebih besar turun.',
+          'Tugas 1: papan yang kosong tetap mendatar. Kedua bagiannya sama berat dan sama jauh dari tengah.',
+          'Tugas 2: bisa. Pak Adi harus duduk di tanda 1 (60). Sari seimbang dengannya di tanda 3 (60) dan mengangkatnya di tanda 4 (80) atau tanda 5 (100).',
+          'Tugas 3: Sari. Doni di tanda 4 dan Sari di tanda 5 (100 dan 100).',
+        ],
+        listen: '“Yang lebih berat selalu turun.” Taruh Raka di tanda 2 dan Sari di tanda 5, lalu minta siswa menjelaskan apa yang terjadi. Di kelas 4 dan 5 Anda bisa menambahkan: kilogram adalah satuan massa, dan di sini kita memakai kata sehari-hari berat. Aturannya tetap sama, karena semua massa ditarik ke bawah dengan cara yang sama.',
+        oneDevice: 'Tampilkan papan di proyektor selagi tiang menahannya. Kelas memilih dengan tangan: naik atau turun untuk sisi kiri. Lalu tekan “Lepaskan”. Satu siswa menulis tabelnya di papan tulis.',
+      },
     },
   },
 };

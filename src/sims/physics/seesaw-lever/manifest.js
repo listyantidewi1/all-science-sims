@@ -3,8 +3,8 @@ export default {
   subject: 'physics',
   title: { en: 'Seesaw Balance', id: 'Jungkat-jungkit' },
   description: {
-    en: 'A seesaw with a weight on each side. Slide the weights along the plank to the numbered marks and change how heavy they are. The seesaw tips towards the stronger side. Can you make it balance? Hint: a small weight far from the middle can balance a big weight close to it.',
-    id: 'Jungkat-jungkit dengan satu beban di tiap sisi. Geser beban di sepanjang papan ke tanda bernomor dan ubah beratnya. Jungkat-jungkit miring ke sisi yang lebih kuat. Bisakah kamu membuatnya seimbang? Petunjuk: beban kecil yang jauh dari tengah bisa menyeimbangkan beban besar yang dekat.',
+    en: 'A seesaw on a playground and six people of different weight. Choose who sits on the left and who sits on the right, and at which mark. Then let go of the board and see what it does. Find places where the board stays level, and look for the rule behind it.',
+    id: 'Sebuah jungkat-jungkit di taman bermain dan enam orang dengan berat yang berbeda. Pilih siapa yang duduk di kiri dan siapa yang duduk di kanan, dan di tanda berapa. Lalu lepaskan papannya dan lihat apa yang terjadi. Temukan tempat duduk yang membuat papan tetap mendatar, dan cari aturannya.',
   },
   topics: ['forces', 'levers', 'balance', 'simple machines'],
   grade: [3, 4, 5],
