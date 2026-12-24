@@ -149,6 +149,8 @@ const TERMS = [
   ['biner | representasi data | konversi bilangan | heksadesimal', 'computer-science/binary-numbers computer-science/pixels-rgb physics/analog-to-digital'],
   ['kriptografi | enkripsi | sandi | keamanan data | encryption', 'computer-science/caesar-cipher computer-science/rsa'],
   ['kecerdasan artifisial | kecerdasan buatan | pembelajaran mesin | ai | machine learning | artificial intelligence', 'data-science/teachable-classifier data-science/text-classifier data-science/perceptron data-science/decision-tree data-science/knn-classifier data-science/k-means data-science/gradient-descent'],
+  ['tetangga terdekat | nearest neighbour | nearest neighbor', 'data-science/teachable-classifier data-science/knn-classifier'],
+  ['plot kotak | boxplot | diagram kotak garis', 'data-science/box-plot'],
   ['analisis data | sebaran data | histogram | simpangan baku | standard deviation', 'data-science/distributions data-science/box-plot data-science/outliers data-science/correlation'],
 
   // --- Social science, economics, psychology, music

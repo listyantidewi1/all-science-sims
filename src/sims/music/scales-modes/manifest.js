@@ -3,11 +3,12 @@ export default {
   subject: 'music',
   title: { en: 'Scales & Modes', id: 'Tangga Nada & Mode' },
   description: {
-    en: 'Pick a root note, pick a scale or mode, and the keyboard lights up with the notes that belong. Click any lit key to hear it; press "Play scale" to hear them in sequence. Compare major (Ionian), minor (Aeolian), Dorian, Mixolydian, blues, pentatonic, harmonic minor, and Hungarian minor.',
-    id: 'Pilih nada dasar, pilih tangga nada atau mode, dan keyboard menyala dengan nada-nada yang termasuk. Klik tuts menyala untuk mendengarnya; tekan "Play scale" untuk mendengar berurutan. Bandingkan mayor (Ionian), minor (Aeolian), Dorian, Mixolydian, blues, pentatonik, harmonik minor, dan Hungarian minor.',
+    en: 'A piano keyboard on which you can place scales: major, minor, the modes, pentatonic, blues or your own. See and hear every step from note to note, read the frequency of each note, and play the same tune in another scale. Then lay the measured tones of slendro and pelog from Javanese gamelan instruments beside the piano keys.',
+    id: 'Papan tuts piano untuk menempatkan tangga nada: mayor, minor, mode, pentatonik, blues, atau buatanmu sendiri. Lihat dan dengarkan setiap langkah dari nada ke nada, baca frekuensi setiap nada, dan mainkan lagu yang sama dengan tangga nada lain. Lalu bandingkan nada slendro dan pelog hasil pengukuran dari gamelan Jawa dengan tuts piano.',
   },
   details: () => import('./details.js'),
   topics: ['harmony', 'theory'],
   grade: [6, 7, 8, 9, 10],
+  hasLab: true,
   load: () => import('./sim.js'),
 };

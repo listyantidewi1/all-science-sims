@@ -13,7 +13,7 @@ See [CHANGELOG.md](CHANGELOG.md) for what's new in each release.
 
 - **375 original simulations** across 14 subjects — see [Catalog](#catalog) below.
 - **Direct manipulation** — besides sliders, many sims let you work on the picture itself: drag charges, drag the pendulum bob, drag data points, draw walls in the maze, click switches in a logic circuit, and so on.
-- **English and Bahasa Indonesia** — every sim's title, description, objectives, tasks and Learn section are in both languages. The words inside the simulation are only partly translated so far: the labels in the picture in about 115 of the 375 sims, the controls in about 80, and the lab instructions in 12. The headings and buttons of every lab panel are in both languages; everything else is in English. Toggle in the header; preference is saved to `localStorage`.
+- **English and Bahasa Indonesia** — every sim's title, description, objectives, tasks and Learn section are in both languages. In all 63 sims for primary classes the words inside the simulation are in both languages too. In the others they are only partly translated so far; over all 375 sims, the labels in the picture are in both languages in about 145 (74 more have no words there), the controls in about 110, and the lab instructions in about 70 of the 257 labs. The headings and buttons of every lab panel are in both languages; everything else is in English. Toggle in the header; preference is saved to `localStorage`.
 - **Search in both languages** — by title, topic or textbook term, such as *rantai makanan* or *hukum Newton* (`src/catalog/keywords.js`).
 - **Diagrams you can enlarge** — tap a Learn diagram to open it large, then zoom with the wheel, two fingers, the buttons or the keyboard.
 - **Fully client-side** — no servers, no APIs. Loads fast and works offline once cached. The public site counts page views without cookies; copies you host yourself count nothing (see [Privacy and visitor counts](#privacy-and-visitor-counts)).
@@ -339,7 +339,7 @@ Counts overlap because many sims span two levels. Primary sims use big controls,
 | k-Nearest Neighbours | Drag a query point across a two-class dataset and watch the k-nearest-neighbours classifier look up its k closest training points and take a vote. |
 | Perceptron Playground | Meet the simplest artificial neuron: two inputs, two weights and a bias. |
 | Spam or Not? Naive Bayes | Build a spam filter from twenty short messages. |
-| Teach the Machine | Be the teacher! |
+| Teach the Machine | Give a small machine examples of apples and mangoes, test it with new fruits, and find out when its examples lead it astray. |
 
 ### Social Science
 
@@ -446,8 +446,8 @@ Counts overlap because many sims span two levels. Primary sims use big controls,
 | Truss Analyzer | 3-panel Warren bridge; drag a load along the deck; members color-code red (tension) or blue (compression); hover a member for its force. Method-of-joints solver. |
 | Beam Bending | Simply-supported beam; drag a point load; live shear, moment, and Euler-Bernoulli deflection diagrams; hover any diagram for (x, value). |
 | PID Controller | First-order plant with tunable Kp/Ki/Kd; live response chart with disturbance-kick button; hover for (t, y, u). Demonstrates the classic gain-tuning failure modes. |
-| Gear Train Ratios | Three meshed gears with adjustable tooth counts; live RPM and torque ratios; opposite-direction animation. |
-| Pulley & Mechanical Advantage | Block-and-tackle 1× to 6× MA; drag the rope grip to lift the load; W_in vs W_out energy bookkeeping. |
+| Gear Train Ratios | A motor, three gears and a rope lift a load. Choose the teeth and find out how fast each gear turns and how much it can lift. |
+| Pulley & Mechanical Advantage | Pull a crate up over one to six wheels, read the force and the length of rope, and find out what pulleys can and cannot do for you. |
 | Op-Amp Inverting Amplifier | Schematic + live waveform; adjust R_in and R_f; output clips at the rails when over-driven. |
 | RC Low-Pass Filter | Bode magnitude + phase plot with hover; drag to set drive frequency; time-domain output shows actual phase lag. |
 | Stress-Strain Curve | Drag the strain to stretch a virtual specimen through elastic / yield / hardening / necking / fracture; 4 materials overlaid. |
@@ -465,13 +465,13 @@ Counts overlap because many sims span two levels. Primary sims use big controls,
 | Equal Temperament vs Just Intonation | Table of all 12 intervals with cents difference and visual deviation bars; click Play to hear "just" or "ET" versions. |
 | ADSR Synth Envelope | Drag four corner handles to sculpt the envelope; click Play to hear it; pluck / pad / organ / stab presets. |
 | Vowel Formants | Drag a point in F1-F2 space; closest-vowel identification; source-filter synthesis lets you actually hear the vowel. |
-| Polyrhythms | N:M dual-beat visualizer with shared playhead and per-beat clicks; 3:2, 3:4, 5:7, 7:11 presets. |
+| Polyrhythms | Two drums with their own steady beats on one ring. When do they sound together? Tap along and see your error in milliseconds. |
 | Pitch Perception (Mel Scale) | Mel = 2595·log₁₀(1 + f/700) curve; compare an octave at low f with one at high f (100→200 Hz is about 133 mel, 5000→10000 Hz about 710 mel) — and hear both. |
-| Chord Builder | Clickable 2-octave piano; recognizes major / minor / dim / aug / sus / 7ths / add9; click Play. |
+| Chord Builder | Press three keys or more on a piano, count the steps between them, and find out what makes a chord major or minor. |
 | FM Synthesis | Modulate a carrier oscillator's frequency with another oscillator (the modulator). |
 | Dynamics Compressor | A dynamics compressor reduces the level of loud signals so the soft and loud parts of a recording are closer together. |
 | Doppler Effect (Audio) | A siren moves past a stationary listener. |
-| Scales & Modes | Pick a root note, pick a scale or mode, and the keyboard lights up with the notes that belong. |
+| Scales & Modes | Place 15 scales on a piano, hear the same tune in each, and lay the measured tones of slendro and pelog beside the keys. |
 
 ### Climate & Sustainability
 
@@ -484,7 +484,7 @@ Counts overlap because many sims span two levels. Primary sims use big controls,
 | Ocean Acidification | pH and aragonite saturation Ω vs atmospheric CO₂; Ω = 1 shell-dissolving threshold marked; presets for pre-industrial / today / RCP scenarios. |
 | Solar Panel Yield | Clear-sky power model: latitude × tilt × day-of-year × cloud cover; daily curve + annual yield side by side. |
 | Daisyworld | Lovelock & Watson's parable; emergent self-regulation; planet temperature stays nearly flat as solar luminosity sweeps. |
-| Carbon Footprint Calculator | 10 lifestyle sliders → tons CO₂-eq/year with benchmarks for global avg and the 2°C target. |
+| Carbon Footprint Calculator | Add up the greenhouse gases of one year with the sum behind every bar, then try one change at a time and measure what it saves. |
 | Greenhouse-Gas Absorption Spectra | Earth radiates infrared between roughly 4 and 100 µm. |
 | El Niño / La Niña (ENSO) | The Pacific basin oscillates between three states: La Niña (warm pool piles up west, strong easterlies), Neutral, and El Niño (warm water sloshes east, easterlies fail). |
 | Methane vs CO₂ | A pulse of methane is ~80× more warming than the same mass of CO₂ over 20 years — but methane decays from the atmosphere with a 12-year e-folding time, while CO₂ lingers for centuries. |

@@ -3,11 +3,12 @@ export default {
   subject: 'music',
   title: { en: 'Polyrhythms', id: 'Poliritme' },
   description: {
-    en: 'Two pulses sounding at the same time — say 3 beats vs 4 beats — collide periodically and form a richer "compound rhythm". Pick any pair, set the tempo, and watch the two beat tracks dance against each other on the canvas while you hear them. Steve Reich, African drumming, Indonesian gamelan all live here.',
-    id: 'Dua pulsa berbunyi bersamaan — misal 3 ketukan vs 4 ketukan — bertabrakan periodik dan membentuk "ritme majemuk" yang kaya. Pilih pasangan apa saja, atur tempo, dan amati kedua jalur beat menari satu sama lain di kanvas sambil mendengarnya. Steve Reich, drum Afrika, gamelan Indonesia hidup di sini.',
+    en: 'Two drums play at the same time, each with its own steady beat. Choose how many beats each drum plays in one round, set the tempo, and listen. Every beat has its place on a wooden ring, and a pointer goes round. When do the drums sound at the same moment? You can also tap along on a drum and see your error in milliseconds.',
+    id: 'Dua gendang dimainkan bersamaan, masing-masing dengan ketukan tetapnya sendiri. Pilih berapa kali tiap gendang berbunyi dalam satu putaran, atur temponya, lalu dengarkan. Setiap ketukan punya tempat pada lingkaran kayu, dan sebuah penunjuk berputar. Kapan kedua gendang berbunyi pada saat yang sama? Kamu juga bisa ikut mengetuk gendang dan melihat selisih waktumu dalam milidetik.',
   },
   details: () => import('./details.js'),
   topics: ['rhythm'],
   grade: [5, 6, 7, 8, 9],
+  hasLab: true,
   load: () => import('./sim.js'),
 };

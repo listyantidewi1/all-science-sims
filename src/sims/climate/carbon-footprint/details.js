@@ -1,161 +1,266 @@
-// Long-form text for the sim page aside. Kept out of manifest.js so the
-// home page does not download every sim's objectives up front.
-export default {
+// Long-form text for the sim page aside, kept out of manifest.js.
+/** Keeps every number and its unit on one line. */
+const keep = (v) => (typeof v === 'string' ? v.replace(/(\d) (?=(?:W|kW|Wh|kWh|kg|g|km|t|m|%)(?![A-Za-z]))/g, '$1\u00a0')
+  : Array.isArray(v) ? v.map(keep) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, keep(x)])) : v);
+export default keep({
   objectives: {
     en: [
-      'See where the biggest contributions come from for typical lifestyles.',
-      'Compare your number to the global average (~4.7 t/yr) and the 2°C target (~2 t/yr).',
-      'Identify high-leverage changes, for example by comparing one long flight with a year of beef.',
+      'Work out the greenhouse gas of one activity: amount × gas for each unit.',
+      'Compare the parts of a year and find out which are large and which are small.',
+      'Measure how much one change saves, and explain why some changes save far more than others.',
+      'Tell apart what one person can change and what a school, a city or a country has to change.',
     ],
     id: [
-      'Melihat dari mana kontribusi terbesar untuk gaya hidup tipikal.',
-      'Membandingkan angka Anda dengan rata-rata global (~4,7 t/thn) dan target 2°C (~2 t/thn).',
-      'Mengidentifikasi perubahan berdampak besar, misalnya dengan membandingkan satu penerbangan jauh dan daging sapi selama setahun.',
+      'Menghitung gas rumah kaca dari satu kegiatan: jumlah × gas untuk setiap satuan.',
+      'Membandingkan bagian-bagian dari satu tahun dan menemukan mana yang besar dan mana yang kecil.',
+      'Mengukur berapa banyak yang dihemat oleh satu perubahan, dan menjelaskan mengapa ada yang jauh lebih banyak menghemat.',
+      'Membedakan apa yang bisa diubah satu orang dan apa yang harus diubah oleh sekolah, kota, atau negara.',
     ],
   },
   tryThis: {
     en: [
-      '"Average American" preset: which three bars are longest, and how many times the global average is the total?',
-      '"Vegan, no flights" preset: is the total below the global average now? Which bars are still long?',
-      'Adjust your own values: what is your number?',
+      'Set the motorbike to 10 km a day and read its sum. Set it to 0 and give the car 10 km a day. How many times as much gas is that? How many people must sit in the car so that each one has less than on the motorbike?',
+      'Choose example year C: on foot and by bus, and no beef. Which bar is the longest now? Press it in the picture and check its sum with a calculator. Where does this gas come from? Look for the reason in Learn.',
+      'Choose example year B and bring it down to 3,000 kg or less. The rules: the student still travels 30 km a day, and for every meal taken away there is another one. There are several ways. Which one would this family accept?',
     ],
     id: [
-      'Preset "Average American" (rata-rata Amerika): tiga batang mana yang paling panjang, dan berapa kali rata-rata global totalnya?',
-      'Preset "Vegan, no flights" (vegan, tanpa terbang): apakah totalnya sekarang di bawah rata-rata global? Batang mana yang masih panjang?',
-      'Atur nilai Anda sendiri: berapa angka Anda?',
+      'Atur sepeda motor menjadi 10 km sehari dan baca hitungannya. Atur kembali ke 0, lalu beri mobil 10 km sehari. Berapa kali lipat gasnya? Berapa orang harus naik mobil itu supaya bagian tiap orang lebih sedikit daripada naik motor?',
+      'Pilih contoh tahun C: jalan kaki dan naik bus, tanpa daging sapi. Batang mana yang sekarang paling panjang? Tekan batang itu di gambar dan periksa hitungannya dengan kalkulator. Dari mana gas ini berasal? Cari alasannya di bagian Belajar.',
+      'Pilih contoh tahun B dan turunkan sampai 3.000 kg atau kurang. Aturannya: siswa itu tetap bepergian 30 km sehari, dan setiap porsi makanan yang dikurangi diganti dengan makanan lain. Ada beberapa cara. Cara mana yang akan diterima keluarga ini?',
     ],
   },
 
-  // "Learn" section: the science behind the sim, for students and teachers.
   learn: {
     background: {
       en: [
-        'Almost everything we do releases greenhouse gases somewhere. Driving a car burns petrol, which turns into carbon dioxide. The electricity for lights and phones often comes from burning coal or gas. Cows burp methane while they grow, and factories emit gases while making the things we buy. A carbon footprint adds all of this up for one person over one year. Because methane and other gases warm the planet by different amounts, they are converted into the amount of CO₂ that would cause the same warming, and the total is given in tonnes of CO₂-equivalent.',
-        'The simulation works with a simple rule: footprint equals how much you do of something, multiplied by how much that activity emits per unit, added up across all the categories. The number of grams per unit is called an emission factor. In this sim, driving one kilometre emits about 0.18 kg, one kilometre of flying about 0.20 kg, one kilowatt-hour of electricity about 0.40 kg, and one kilogram of beef about 27 kg, compared with about 0.8 kg for a kilogram of vegetables or grain. Shopping and electronics are estimated very roughly from the money spent.',
-        'Each slider sets how much of one activity you do in a year, and the bars on the right re-sort so the biggest contributor is always at the top. The gauge compares your total with three markers: the 2 °C target of about 2 tonnes per person, the world average of about 4.7 tonnes, and the United States average of about 16 tonnes. The preset buttons give typical lifestyles to start from, but do not expect them to land exactly on the markers: the markers come from whole-country emissions divided by population, while the sliders estimate one household\'s consumption with rough factors.',
-        'The factors are averages, and real ones vary a lot. Electricity from a coal-heavy grid, like much of Indonesia\'s, emits more per kilowatt-hour than the sim\'s 0.40 kg, while a grid run on hydro or nuclear emits far less. Flying also warms the planet through contrails and other high-altitude effects that the simple factor leaves out. And the sim only counts things you choose yourself; roads, schools, hospitals and the army also emit, and in rich countries that shared part adds several tonnes to everyone\'s footprint whether they like it or not.',
+        'Burning petrol, gas or coal makes carbon dioxide (CO₂). It is a greenhouse gas: it holds back heat that would leave the Earth. Growing food makes greenhouse gases too. Cattle bring up methane while they digest grass. In flooded rice fields, tiny living things in the mud make methane. A carbon footprint adds up all these gases for one person in one year.',
+        'One kilogram of methane heats the Earth much more than one kilogram of CO₂. To add everything up, each gas is changed into the amount of CO₂ that would heat the Earth as much in 100 years. The result is written as CO₂e, “CO₂ equivalent”.',
+        'The sum is always the same: amount × factor. The factor says how many kilograms of CO₂e belong to one unit. The sim uses 2.3 kg for a litre of petrol, 3 kg for a kilogram of cooking gas, 0.8 kg for a kilowatt-hour of electricity on Java, Madura and Bali (other islands have other values, and the average for all Indonesia in 2024 was 0.68 kg), 4.5 kg for a kilogram of rice, 9.9 kg for chicken, 3.2 kg for milk, tofu and tempe, and 66 kg for beef. A motorbike goes 50 km on a litre and a car 12 km, counted for the whole vehicle. A bus is shared by 25 people.',
+        'Where the factors come from: petrol, cooking gas and electricity from the Indonesian Ministry of Energy (2019 for electricity); bus and plane from the conversion factors of the British government (2025); food from Poore and Nemecek (2018), world averages; clothes from the European Environment Agency (2022); the phone from a report by its maker (2024); video from the International Energy Agency (2020). Real values differ. Beef from herds kept for milk has about 33 kg, from herds kept only for meat about 99 kg. That is why the sim shows whole kilograms, but nobody can know a year that exactly.',
+        'Vegetables, eggs, snacks, the building of the house, hospitals and roads are left out. The average person in 2024 had about 6,700 kg, in Indonesia and in the whole world. That number is found in another way: all emissions divided by all people. In Indonesia a large part of it comes from cleared forests and drained peat land.',
       ],
       id: [
-        'Hampir semua yang kita lakukan melepaskan gas rumah kaca di suatu tempat. Mengendarai mobil membakar bensin, yang berubah menjadi karbon dioksida. Listrik untuk lampu dan ponsel sering berasal dari pembakaran batubara atau gas. Sapi bersendawa mengeluarkan metana selama tumbuh, dan pabrik mengeluarkan gas saat membuat barang yang kita beli. Jejak karbon menjumlahkan semua ini untuk satu orang selama satu tahun. Karena metana dan gas lain memanaskan Bumi dengan kekuatan berbeda, semuanya dikonversi menjadi jumlah CO₂ yang akan menyebabkan pemanasan yang sama, dan totalnya dinyatakan dalam ton CO₂-ekuivalen.',
-        'Simulasi ini bekerja dengan aturan sederhana: jejak karbon sama dengan seberapa banyak kamu melakukan sesuatu, dikalikan dengan seberapa banyak kegiatan itu mengeluarkan emisi per satuan, lalu dijumlahkan untuk semua kategori. Jumlah gram per satuan itu disebut faktor emisi. Dalam sim ini, menyetir satu kilometer mengeluarkan sekitar 0,18 kg, terbang satu kilometer sekitar 0,20 kg, satu kilowatt-jam listrik sekitar 0,40 kg, dan satu kilogram daging sapi sekitar 27 kg, dibandingkan dengan sekitar 0,8 kg untuk satu kilogram sayur atau biji-bijian. Belanja dan elektronik ditaksir sangat kasar dari uang yang dibelanjakan.',
-        'Setiap slider mengatur seberapa banyak satu kegiatan kamu lakukan dalam setahun, dan batang di sebelah kanan diurutkan ulang sehingga penyumbang terbesar selalu di atas. Pengukur membandingkan totalmu dengan tiga penanda: target 2 °C sekitar 2 ton per orang, rata-rata dunia sekitar 4,7 ton, dan rata-rata Amerika Serikat sekitar 16 ton. Tombol preset memberi gaya hidup tipikal sebagai titik awal, tetapi jangan berharap preset itu tepat jatuh di penanda: penanda berasal dari emisi seluruh negara dibagi jumlah penduduk, sedangkan slider menaksir konsumsi satu rumah tangga dengan faktor kasar.',
-        'Faktor-faktor itu adalah rata-rata, dan nilai sebenarnya sangat beragam. Listrik dari jaringan yang didominasi batubara, seperti sebagian besar jaringan Indonesia, mengeluarkan lebih banyak per kilowatt-jam daripada 0,40 kg di sim, sedangkan jaringan yang bertumpu pada hidro atau nuklir mengeluarkan jauh lebih sedikit. Terbang juga memanaskan Bumi lewat jejak kondensasi dan efek ketinggian lain yang tidak masuk faktor sederhana ini. Dan sim hanya menghitung hal yang kamu pilih sendiri; jalan, sekolah, rumah sakit, dan tentara juga mengeluarkan emisi, dan di negara kaya bagian bersama itu menambah beberapa ton pada jejak setiap orang, suka atau tidak.',
+        'Pembakaran bensin, gas, atau batu bara menghasilkan karbon dioksida (CO₂). CO₂ adalah gas rumah kaca: gas ini menahan panas yang seharusnya meninggalkan Bumi. Menghasilkan makanan juga melepaskan gas rumah kaca. Sapi mengeluarkan metana saat mencerna rumput. Di sawah yang tergenang, makhluk hidup yang sangat kecil di dalam lumpur menghasilkan metana. Jejak karbon menjumlahkan semua gas ini untuk satu orang selama satu tahun.',
+        'Satu kilogram metana memanaskan Bumi jauh lebih kuat daripada satu kilogram CO₂. Supaya semuanya bisa dijumlahkan, setiap gas diubah menjadi jumlah CO₂ yang memanaskan Bumi sama kuat dalam 100 tahun. Hasilnya ditulis CO₂e, artinya “setara CO₂”.',
+        'Hitungannya selalu sama: jumlah × faktor. Faktor menunjukkan berapa kilogram CO₂e untuk satu satuan. Simulasi ini memakai 2,3 kg untuk satu liter bensin, 3 kg untuk satu kilogram elpiji, 0,8 kg untuk satu kilowatt-jam listrik di Jawa, Madura, dan Bali (pulau lain punya nilai lain, dan rata-rata seluruh Indonesia pada tahun 2024 adalah 0,68 kg), 4,5 kg untuk satu kilogram beras, 9,9 kg untuk daging ayam, 3,2 kg untuk susu, tahu, dan tempe, dan 66 kg untuk daging sapi. Satu liter bensin cukup untuk 50 km dengan motor dan 12 km dengan mobil, dihitung untuk seluruh kendaraan. Bus dipakai bersama oleh 25 orang.',
+        'Asal faktornya: bensin, elpiji, dan listrik dari Kementerian ESDM (listrik: 2019); bus dan pesawat dari faktor konversi pemerintah Inggris (2025); makanan dari Poore dan Nemecek (2018), rata-rata dunia; baju dari Badan Lingkungan Eropa (2022); ponsel dari laporan pembuatnya (2024); video dari Badan Energi Internasional (2020). Nilai sebenarnya berbeda-beda. Daging dari peternakan sapi perah sekitar 33 kg, dari sapi yang dipelihara khusus untuk daging sekitar 99 kg. Simulasi menampilkan kilogram bulat, tetapi tidak ada orang yang dapat mengetahui satu tahun setepat itu.',
+        'Sayur, telur, jajanan, pembangunan rumah, rumah sakit, dan jalan tidak dihitung. Rata-rata per orang pada tahun 2024 sekitar 6.700 kg, di Indonesia dan di seluruh dunia. Angka itu dihitung dengan cara lain: semua emisi dibagi semua orang. Di Indonesia, bagian yang besar berasal dari pembukaan hutan dan pengeringan lahan gambut.',
       ],
     },
     figure: {
       caption: {
-        en: 'Emission factors used by the sim: how many kilograms of CO₂-equivalent one unit of each activity releases. Your footprint is each amount multiplied by its factor, added together. The same kilogram of food or the same 100 km can differ by a factor of ten or more.',
-        id: 'Faktor emisi yang dipakai sim: berapa kilogram CO₂-ekuivalen yang dilepaskan satu satuan tiap kegiatan. Jejak karbonmu adalah setiap jumlah dikalikan faktornya, lalu dijumlahkan. Satu kilogram makanan atau 100 km yang sama bisa berbeda sepuluh kali lipat atau lebih.',
+        en: 'How can one litre of petrol, which weighs less than a kilogram, give 2.3 kg of CO₂? The carbon comes from the petrol. The oxygen comes from the air that the engine takes in, and it is the heavier part. One litre is enough for 50 km on a motorbike, so 2.3 kg ÷ 50 = 0.046 kg for each km.',
+        id: 'Bagaimana satu liter bensin, yang beratnya kurang dari satu kilogram, dapat menghasilkan 2,3 kg CO₂? Karbonnya berasal dari bensin. Oksigennya berasal dari udara yang diisap mesin, dan bagian inilah yang lebih berat. Satu liter cukup untuk 50 km dengan motor, jadi 2,3 kg ÷ 50 = 0,046 kg untuk setiap km.',
       },
       svg: (lang) => {
-        const L = (en, id) => (lang === 'id' ? id : en);
+        const L = (en, id) => (lang === 'id' ? id : en), k = 118, y0 = 330;
+        const bar = (x, from, kg, c) => `<rect x="${x}" y="${y0 - (from + kg) * k}" width="86" height="${kg * k}" fill="${c}" stroke="#fff" stroke-width="1.5"/>`;
         return `
-<svg viewBox="0 0 360 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${L('Bar chart of emission factors per unit of activity', 'Diagram batang faktor emisi per satuan kegiatan')}">
-  <style>text{font:11px system-ui,sans-serif;fill:currentColor}.h{font-weight:bold}.v{font-size:10px}.ax{stroke:currentColor;stroke-width:1;opacity:.5}</style>
-  <text x="10" y="16" class="h">${L('kg CO₂-eq per unit (sim factors)', 'kg CO₂-ek per satuan (faktor sim)')}</text>
-  <text x="10" y="40" class="h">${L('Food, per 1 kg', 'Makanan, per 1 kg')}</text>
-  <line x1="150" y1="44" x2="150" y2="232" class="ax"/>
-  <text x="10" y="60">${L('beef', 'daging sapi')}</text>
-  <rect x="150" y="50" width="135" height="14" fill="#ef4444"/>
-  <text x="290" y="61" class="v">27</text>
-  <text x="10" y="82">${L('pork / poultry', 'babi / unggas')}</text>
-  <rect x="150" y="72" width="35" height="14" fill="#f59e0b"/>
-  <text x="190" y="83" class="v">7</text>
-  <text x="10" y="104">${L('dairy', 'susu dan olahannya')}</text>
-  <rect x="150" y="94" width="16" height="14" fill="#f59e0b"/>
-  <text x="171" y="105" class="v">${L('3.2', '3,2')}</text>
-  <text x="10" y="126">${L('vegetables / grains', 'sayur / biji-bijian')}</text>
-  <rect x="150" y="116" width="4" height="14" fill="#10b981"/>
-  <text x="159" y="127" class="v">${L('0.8', '0,8')}</text>
-  <text x="10" y="154" class="h">${L('Travel and energy', 'Perjalanan dan energi')}</text>
-  <text x="10" y="174">${L('car, 100 km', 'mobil, 100 km')}</text>
-  <rect x="150" y="164" width="90" height="14" fill="#3b82f6"/>
-  <text x="245" y="175" class="v">18</text>
-  <text x="10" y="196">${L('plane, 100 km', 'pesawat, 100 km')}</text>
-  <rect x="150" y="186" width="100" height="14" fill="#3b82f6"/>
-  <text x="255" y="197" class="v">20</text>
-  <text x="10" y="218">${L('electricity, 100 kWh', 'listrik, 100 kWh')}</text>
-  <rect x="150" y="208" width="200" height="14" fill="#8b5cf6"/>
-  <text x="300" y="206" class="v">40</text>
-  <text x="150" y="238" class="v">${L('footprint = amount × factor, summed over all rows', 'jejak = jumlah × faktor, dijumlahkan semua baris')}</text>
+<svg viewBox="0 0 380 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${L('Two columns on one scale. Petrol, one litre: 0.7 kg, most of it carbon and a little hydrogen. CO₂: 2.3 kg, made of 0.6 kg carbon and 1.7 kg oxygen from the air.', 'Dua kolom dengan skala yang sama. Bensin, satu liter: 0,7 kg, sebagian besar karbon dan sedikit hidrogen. CO₂: 2,3 kg, terdiri atas 0,6 kg karbon dan 1,7 kg oksigen dari udara.')}">
+  <style>text{font:15px system-ui,sans-serif;fill:currentColor}.b{font-weight:700}.w{fill:#fff;font-weight:600}</style>
+  <path d="M6 ${y0}H374" stroke="currentColor" stroke-width="1.5"/>
+  ${bar(24, 0, 0.63, '#4b5563')}${bar(24, 0.63, 0.11, '#b98a2f')}
+  ${bar(228, 0, 0.63, '#4b5563')}${bar(228, 0.63, 1.68, '#2f7fc4')}
+  <path d="M122 ${y0 - 36}H214" stroke="currentColor" stroke-width="2"/><path d="M224 ${y0 - 36}l-12 -6v12z" fill="currentColor"/>
+  <path d="M150 ${y0 - 150}H214" stroke="#2f7fc4" stroke-width="2"/><path d="M224 ${y0 - 150}l-12 -6v12z" fill="#2f7fc4"/>
+  <text x="67" y="${y0 - 32}" text-anchor="middle" class="w">${L('carbon', 'karbon')}</text>
+  <text x="271" y="${y0 - 40}" text-anchor="middle" class="w">${L('carbon', 'karbon')}</text>
+  <text x="271" y="${y0 - 20}" text-anchor="middle" class="w">${L('0.6', '0,6')} kg</text>
+  <text x="271" y="${y0 - 178}" text-anchor="middle" class="w">${L('oxygen', 'oksigen')}</text>
+  <text x="271" y="${y0 - 158}" text-anchor="middle" class="w">${L('1.7', '1,7')} kg</text>
+  <text x="118" y="${y0 - 76}">${L('hydrogen', 'hidrogen')}</text>
+  <text x="142" y="${y0 - 176}" text-anchor="end">${L('oxygen', 'oksigen')}</text>
+  <text x="142" y="${y0 - 157}" text-anchor="end">${L('from the air', 'dari udara')}</text>
+  <text x="67" y="${y0 + 22}" text-anchor="middle" class="b">${L('Petrol', 'Bensin')}</text>
+  <text x="67" y="${y0 + 42}" text-anchor="middle">${L('1 litre', '1 liter')}</text>
+  <text x="67" y="${y0 + 62}" text-anchor="middle">${L('0.7', '0,7')} kg</text>
+  <text x="271" y="${y0 + 22}" text-anchor="middle" class="b">CO₂</text>
+  <text x="271" y="${y0 + 42}" text-anchor="middle">${L('2.3', '2,3')} kg</text>
+  <text x="6" y="22" class="b">${L('Burning petrol', 'Pembakaran bensin')}</text>
 </svg>`;
       },
     },
     keyIdeas: {
       en: [
-        'A carbon footprint is the total greenhouse gas from one person\'s activities in a year, expressed in tonnes of CO₂-equivalent.',
-        'Footprint = amount of an activity × its emission factor, added up over all activities.',
-        'A few activities dominate: flights, car travel, home energy and beef usually make up most of the total.',
-        'The same kilogram of food can differ enormously: beef emits roughly thirty times more than vegetables or grain per kilogram.',
-        'The world average is about 4.7 tonnes per person and a 2 °C-compatible level is about 2 tonnes, so most rich-country lifestyles need to shrink several times over.',
+        'Footprint = amount × factor. A long bar needs a large amount, a large factor, or both.',
+        'Greenhouse gas does not come only from exhaust pipes. It also comes from power stations, cattle, rice fields and factories.',
+        'What people share is divided: a bus with many seats taken has little gas for each person.',
+        'To find out whether a change is large, work it out. How often you think of a thing says little about it.',
+        'Some changes are up to a person or a family. Others, such as how electricity is made or whether a bus runs, are up to a city or a country.',
       ],
       id: [
-        'Jejak karbon adalah total gas rumah kaca dari kegiatan satu orang dalam setahun, dinyatakan dalam ton CO₂-ekuivalen.',
-        'Jejak = jumlah suatu kegiatan × faktor emisinya, dijumlahkan untuk semua kegiatan.',
-        'Beberapa kegiatan mendominasi: penerbangan, perjalanan mobil, energi rumah, dan daging sapi biasanya menyusun sebagian besar total.',
-        'Satu kilogram makanan yang sama bisa sangat berbeda: daging sapi mengeluarkan kira-kira tiga puluh kali lebih banyak daripada sayur atau biji-bijian per kilogram.',
-        'Rata-rata dunia sekitar 4,7 ton per orang dan tingkat yang sesuai target 2 °C sekitar 2 ton, sehingga sebagian besar gaya hidup negara kaya perlu menyusut beberapa kali lipat.',
+        'Jejak karbon = jumlah × faktor. Batang menjadi panjang jika jumlahnya besar, faktornya besar, atau keduanya.',
+        'Gas rumah kaca tidak hanya keluar dari knalpot. Gas ini juga berasal dari pembangkit listrik, sapi, sawah, dan pabrik.',
+        'Yang dipakai bersama dibagi: bus yang banyak penumpangnya menghasilkan sedikit gas untuk setiap orang.',
+        'Untuk mengetahui apakah suatu perubahan itu besar, hitunglah. Seringnya sesuatu dibicarakan tidak menunjukkan besarnya.',
+        'Sebagian perubahan bisa dilakukan seseorang atau satu keluarga. Yang lain, misalnya cara membuat listrik atau ada tidaknya bus, ditentukan oleh kota atau negara.',
       ],
     },
     vocabulary: {
       en: [
-        ['Carbon footprint', 'The total amount of greenhouse gas caused by a person, product or activity, usually per year.'],
-        ['Greenhouse gas', 'A gas such as carbon dioxide or methane that traps heat in the atmosphere and warms the planet.'],
-        ['CO₂-equivalent (CO₂-eq)', 'A way of counting all greenhouse gases as the amount of CO₂ that would cause the same warming.'],
-        ['Emission factor', 'How much CO₂-eq one unit of an activity releases, for example kilograms per kilometre driven or per kilowatt-hour used.'],
-        ['Tonne (t)', 'One thousand kilograms; footprints are usually a few tonnes per person per year.'],
-        ['Kilowatt-hour (kWh)', 'The energy a 1000 W appliance uses in one hour; the unit on your electricity bill.'],
-        ['Per capita', 'Per person: a country\'s total emissions divided by its population.'],
+        ['Greenhouse gas', 'A gas in the air that holds back heat, for example carbon dioxide and methane.'],
+        ['Methane', 'A greenhouse gas from cattle, flooded rice fields, rubbish dumps and natural gas.'],
+        ['CO₂e', 'Carbon dioxide equivalent: all greenhouse gases counted as the amount of CO₂ that heats as much.'],
+        ['Carbon footprint', 'All greenhouse gases that belong to one person, one thing or one country, usually for one year.'],
+        ['Emission factor', 'How many kilograms of CO₂e belong to one unit, such as 1 km, 1 kWh or 1 kg.'],
+        ['Kilowatt-hour (kWh)', 'The unit of energy on the electricity bill.'],
+        ['Average', 'All added up and divided by how many there are. It does not say how one single person lives.'],
       ],
       id: [
-        ['Jejak karbon', 'Jumlah total gas rumah kaca yang ditimbulkan seseorang, produk, atau kegiatan, biasanya per tahun.'],
-        ['Gas rumah kaca', 'Gas seperti karbon dioksida atau metana yang menahan panas di atmosfer dan memanaskan Bumi.'],
-        ['CO₂-ekuivalen (CO₂-ek)', 'Cara menghitung semua gas rumah kaca sebagai jumlah CO₂ yang akan menyebabkan pemanasan yang sama.'],
-        ['Faktor emisi', 'Berapa CO₂-ek yang dilepaskan satu satuan kegiatan, misalnya kilogram per kilometer berkendara atau per kilowatt-jam yang dipakai.'],
-        ['Ton (t)', 'Seribu kilogram; jejak karbon biasanya beberapa ton per orang per tahun.'],
-        ['Kilowatt-jam (kWh)', 'Energi yang dipakai alat 1000 W dalam satu jam; satuan pada tagihan listrikmu.'],
-        ['Per kapita', 'Per orang: total emisi suatu negara dibagi jumlah penduduknya.'],
+        ['Gas rumah kaca', 'Gas di udara yang menahan panas, misalnya karbon dioksida dan metana.'],
+        ['Metana', 'Gas rumah kaca dari sapi, sawah yang tergenang, tempat pembuangan sampah, dan gas alam.'],
+        ['CO₂e', 'Setara karbon dioksida: semua gas rumah kaca dihitung sebagai jumlah CO₂ yang memanaskan sama kuat.'],
+        ['Jejak karbon', 'Semua gas rumah kaca dari satu orang, satu benda, atau satu negara, biasanya untuk satu tahun.'],
+        ['Faktor emisi', 'Berapa kilogram CO₂e untuk satu satuan, misalnya 1 km, 1 kWh, atau 1 kg.'],
+        ['Kilowatt-jam (kWh)', 'Satuan energi pada tagihan listrik.'],
+        ['Rata-rata', 'Semuanya dijumlahkan lalu dibagi banyaknya. Rata-rata tidak menunjukkan bagaimana satu orang hidup.'],
       ],
     },
     misconceptions: {
       en: [
-        ['Small everyday habits like unplugging chargers make the biggest difference.', 'They help a little, but the sim shows that flights, driving, heating and beef are each worth hundreds of kilograms to tonnes a year, while a phone charger is worth grams. Focus on the tall bars first.'],
-        ['Food has a small footprint compared with transport.', 'It depends what you eat. A typical meat-heavy diet can rival a car in annual emissions, mostly because of beef and dairy; a plant-based diet is several times smaller.'],
-        ['Electricity is clean because nothing burns in my house.', 'The burning happens at the power station. On a coal-heavy grid each kilowatt-hour carries roughly 0.7 to 0.9 kg of CO₂, more than the sim\'s average factor of 0.40 kg.'],
-        ['If my own footprint reaches 2 tonnes, the climate problem is solved for my share.', 'The 2-tonne figure is a rough per-person budget, and shared emissions from roads, hospitals and industry are not in the sliders. Personal choices matter, but so do the systems around us.'],
+        ['“Gas weighs nothing, so it cannot be kilograms.”', 'Every gas has mass. A room of 4 m × 4 m × 3 m filled with CO₂ would hold about 86 kg of it.'],
+        ['“Only cars and factories make greenhouse gas.”', 'Food does too. Cattle and flooded rice fields give off methane, and land is cleared to grow food.'],
+        ['“The gas stays where it was made.”', 'It mixes with the air. In about a year it has spread around the whole Earth. The column in the picture only shows how much it is.'],
+        ['“A person with a small footprint is a good person.”', 'The number says how much gas belongs to a way of living. Where someone lives, whether there is a bus and how electricity is made are often not their choice.'],
       ],
       id: [
-        ['Kebiasaan kecil sehari-hari seperti mencabut pengisi daya memberi perbedaan terbesar.', 'Itu sedikit membantu, tetapi sim menunjukkan penerbangan, berkendara, pemanas, dan daging sapi masing-masing bernilai ratusan kilogram sampai beberapa ton per tahun, sedangkan pengisi daya ponsel bernilai gram. Perhatikan batang yang paling panjang dulu.'],
-        ['Makanan punya jejak kecil dibandingkan transportasi.', 'Tergantung apa yang dimakan. Pola makan yang banyak dagingnya bisa menyaingi mobil dalam emisi tahunan, terutama karena daging sapi dan susu; pola makan nabati beberapa kali lebih kecil.'],
-        ['Listrik itu bersih karena tidak ada yang terbakar di rumahku.', 'Pembakarannya terjadi di pembangkit listrik. Pada jaringan yang didominasi batubara, tiap kilowatt-jam membawa kira-kira 0,7 sampai 0,9 kg CO₂, lebih besar daripada faktor rata-rata 0,40 kg di sim.'],
-        ['Jika jejakku sendiri mencapai 2 ton, masalah iklim untuk bagianku sudah selesai.', 'Angka 2 ton adalah anggaran kasar per orang, dan emisi bersama dari jalan, rumah sakit, dan industri tidak ada di slider. Pilihan pribadi penting, tetapi sistem di sekitar kita juga penting.'],
+        ['“Gas tidak punya berat, jadi tidak mungkin dihitung dalam kilogram.”', 'Setiap gas punya massa. Ruangan 4 m × 4 m × 3 m yang penuh CO₂ berisi sekitar 86 kg CO₂.'],
+        ['“Hanya mobil dan pabrik yang menghasilkan gas rumah kaca.”', 'Makanan juga. Sapi dan sawah yang tergenang melepaskan metana, dan lahan dibuka untuk menanam makanan.'],
+        ['“Gasnya tetap berada di tempat asalnya.”', 'Gas itu bercampur dengan udara. Dalam sekitar satu tahun gas itu sudah menyebar ke seluruh Bumi. Tiang di gambar hanya menunjukkan banyaknya.'],
+        ['“Orang yang jejak karbonnya kecil adalah orang baik.”', 'Angka itu menunjukkan berapa banyak gas dari suatu cara hidup. Tempat tinggal, ada tidaknya bus, dan cara listrik dibuat sering bukan pilihan seseorang.'],
       ],
     },
     realWorld: {
       en: [
-        'A single long-haul return flight, for example Jakarta to Europe and back at about 22 000 km, adds about 4.4 tonnes by the sim\'s factor, almost as much as the world average person emits in a whole year.',
-        'Indonesia\'s electricity comes mostly from coal, so the same air conditioner has a larger footprint in Jakarta than in a country with lots of hydro power.',
-        'Cities with good public transport, like Tokyo or Singapore, let residents keep a far smaller travel footprint than car-dependent suburbs.',
-        'Food labels and restaurant menus in some countries now show CO₂-eq per dish, using emission factors just like the ones in this sim.',
+        'All greenhouse gases divided by all people gave these numbers in 2024: India 2.9 t, Indonesia and the world 6.7 t, Germany 7.8 t, the USA 17.5 t. One tonne (t) is 1,000 kg.',
+        'The same lamp has another footprint in another country. In 2024 a kilowatt-hour made about 30 g of CO₂e in Norway, where water drives the power stations, 470 g on average in the world and 680 g in Indonesia, where most electricity comes from coal.',
+        'Rice farmers can let a field dry for a few days now and then. In field tests this lowered the methane by about a quarter to a half, with less water and about the same harvest.',
+        'The Indonesian planning ministry (Bappenas) estimated in 2021 that 115 to 184 kg of food for each person is lost or thrown away in a year.',
       ],
       id: [
-        'Satu penerbangan jarak jauh pulang-pergi, misalnya Jakarta ke Eropa dan kembali sekitar 22.000 km, menambah sekitar 4,4 ton menurut faktor sim, hampir sebanyak emisi rata-rata orang di dunia selama setahun penuh.',
-        'Listrik Indonesia sebagian besar berasal dari batubara, sehingga pendingin udara yang sama punya jejak lebih besar di Jakarta daripada di negara yang banyak PLTA-nya.',
-        'Kota dengan transportasi umum yang baik, seperti Tokyo atau Singapura, memungkinkan penduduknya punya jejak perjalanan jauh lebih kecil daripada pinggiran kota yang bergantung pada mobil.',
-        'Label makanan dan menu restoran di beberapa negara kini mencantumkan CO₂-ek per hidangan, memakai faktor emisi seperti yang ada di sim ini.',
+        'Semua gas rumah kaca dibagi semua penduduk menghasilkan angka ini pada tahun 2024: India 2,9 t, Indonesia dan dunia 6,7 t, Jerman 7,8 t, Amerika Serikat 17,5 t. Satu ton (t) sama dengan 1.000 kg.',
+        'Lampu yang sama punya jejak karbon yang berbeda di negara lain. Pada tahun 2024 satu kilowatt-jam menghasilkan sekitar 30 g CO₂e di Norwegia, karena pembangkitnya digerakkan air, rata-rata 470 g di dunia, dan 680 g di Indonesia, karena sebagian besar listriknya berasal dari batu bara.',
+        'Petani padi dapat membiarkan sawah mengering beberapa hari, lalu mengairinya lagi. Dalam uji lapangan, cara ini mengurangi metana sekitar seperempat sampai setengah, dengan air lebih sedikit dan hasil panen hampir sama.',
+        'Kementerian PPN/Bappenas memperkirakan pada tahun 2021 bahwa 115 sampai 184 kg makanan per orang hilang atau terbuang dalam setahun.',
       ],
     },
     questions: {
       en: [
-        { q: 'A family drives 10 000 km in a year. Using the sim\'s factor of 0.18 kg per km, how many tonnes of CO₂-eq is that?', a: '10 000 km × 0.18 kg/km = 1800 kg, which is 1.8 tonnes. That alone is almost the whole 2-tonne target for one person.' },
-        { q: 'Someone eats 1 kg of beef a week, about 52 kg a year. How does its footprint compare with eating 52 kg of vegetables instead?', a: 'Beef: 52 × 27 = 1404 kg, about 1.4 tonnes. Vegetables: 52 × 0.8 ≈ 42 kg. The beef emits about 34 times more for the same weight of food, so swapping it is one of the biggest single changes on the food sliders.' },
-        { q: 'Two students each use 3000 kWh of electricity a year, one in a town powered by coal and one in a town powered by hydro. Does the sim give them the same footprint, and should it?', a: 'The sim gives both 3000 × 0.40 = 1200 kg, because it uses one average factor. In reality the coal-powered student causes roughly 0.8 kg per kWh, about 2.4 tonnes, while the hydro-powered one causes only a small fraction of that. The footprint of electricity depends on how it was made, not just how much was used.' },
+        { q: 'A bus sends out 1.3 kg for each km, a car 0.19 kg. Why is the bus counted with only 0.05 kg in the sim? When would the bus be worse than the car?', a: '1.3 kg is shared by 25 people: 1.3 ÷ 25 = 0.052 kg. With 6 people or fewer in the bus it would be about 0.22 kg or more for each, which is more than a car.' },
+        { q: 'Two students have the same footprint. One travels far to school, the other eats a lot of beef. Would the same advice help both?', a: 'No. For the first one the way to school counts, for example a school bus. For the second one the meals count. Look at the longest bars first.' },
+        { q: 'Who could make a change that saves more than all the students of your school together? Name one, and say what it would change.', a: 'Examples: the power company with cleaner power stations, the city with buses and safe cycle paths, farmers and the government with other ways of watering rice. Each of them changes a factor for very many people at once.' },
       ],
       id: [
-        { q: 'Sebuah keluarga menyetir 10.000 km dalam setahun. Dengan faktor sim 0,18 kg per km, berapa ton CO₂-ek yang dihasilkan?', a: '10.000 km × 0,18 kg/km = 1.800 kg, yaitu 1,8 ton. Itu saja sudah hampir seluruh target 2 ton untuk satu orang.' },
-        { q: 'Seseorang makan 1 kg daging sapi tiap minggu, sekitar 52 kg per tahun. Bagaimana jejaknya dibandingkan dengan makan 52 kg sayur sebagai gantinya?', a: 'Daging sapi: 52 × 27 = 1.404 kg, sekitar 1,4 ton. Sayur: 52 × 0,8 ≈ 42 kg. Daging sapi mengeluarkan sekitar 34 kali lebih banyak untuk berat makanan yang sama, sehingga menggantinya adalah salah satu perubahan tunggal terbesar pada slider makanan.' },
-        { q: 'Dua siswa masing-masing memakai 3.000 kWh listrik per tahun, satu di kota yang listriknya dari batubara dan satu di kota yang listriknya dari PLTA. Apakah sim memberi mereka jejak yang sama, dan haruskah begitu?', a: 'Sim memberi keduanya 3.000 × 0,40 = 1.200 kg, karena memakai satu faktor rata-rata. Pada kenyataannya siswa dengan listrik batubara menyebabkan kira-kira 0,8 kg per kWh, sekitar 2,4 ton, sedangkan yang dari PLTA hanya sebagian kecil dari itu. Jejak listrik bergantung pada cara listrik dibuat, bukan hanya berapa banyak yang dipakai.' },
+        { q: 'Sebuah bus mengeluarkan 1,3 kg untuk setiap km, mobil 0,19 kg. Mengapa di simulasi bus hanya dihitung 0,05 kg? Kapan bus lebih buruk daripada mobil?', a: '1,3 kg dibagi 25 orang: 1,3 ÷ 25 = 0,052 kg. Jika isi bus hanya 6 orang atau kurang, bagian tiap orang sekitar 0,22 kg atau lebih, jadi lebih banyak daripada mobil.' },
+        { q: 'Dua siswa mempunyai jejak karbon yang sama. Yang satu bersekolah jauh dari rumah, yang lain banyak makan daging sapi. Apakah saran yang sama berguna bagi keduanya?', a: 'Tidak. Bagi siswa pertama yang penting adalah perjalanan ke sekolah, misalnya dengan bus sekolah. Bagi siswa kedua yang penting adalah makanannya. Lihat dulu batang yang paling panjang.' },
+        { q: 'Siapa yang dapat membuat perubahan yang menghemat lebih banyak daripada semua siswa di sekolahmu? Sebutkan satu dan jelaskan apa yang diubah.', a: 'Contoh: perusahaan listrik dengan pembangkit yang lebih bersih, kota dengan bus dan jalur sepeda yang aman, petani dan pemerintah dengan cara lain mengairi sawah. Masing-masing mengubah faktor untuk sangat banyak orang sekaligus.' },
       ],
     },
+    quiz: {
+      en: [
+        { q: 'In the sim, press “Start again” and set the motorbike to 12 km a day. How much CO₂e does the motorbike give in a year?', options: [
+          { text: '134 kg', why: 'That is the value for 8 km a day. Move the slider to 12.' },
+          { text: '201 kg', why: '12 km × 365 days × 0.046 kg = 201 kg.', right: true },
+          { text: '552 kg', why: '12 × 46 = 552 grams is the amount for one day. Now multiply by 365 days and change grams into kilograms.' },
+          { text: '832 kg', why: 'That would be a car, with 0.19 kg for each km.' },
+        ] },
+        { q: 'Class 7A switches off a 10 W lamp in the corridor that was on day and night, all year. In class 7B, 30 students cycle 2 km a day in place of a motorbike ride, on 200 school days. Which class saves more?', options: [
+          { text: 'Class 7A, because the lamp was on all the time.', why: '0.01 kW × 8,760 h = 88 kWh, and 88 × 0.8 kg is about 70 kg. Now work out 7B.' },
+          { text: 'Both save about the same.', why: 'Work out both. 7A: about 70 kg. 7B: 30 × 2 km × 200 × 0.046 kg.' },
+          { text: 'Class 7B.', why: '30 × 2 km × 200 days = 12,000 km, and 12,000 × 0.046 kg = 552 kg. For 7A it is about 70 kg.', right: true },
+        ] },
+        { q: 'One litre of petrol weighs about 0.7 kg, but burning it gives 2.3 kg of CO₂. Why is that possible?', options: [
+          { text: 'The carbon of the petrol joins with oxygen from the air, and the oxygen counts too.', why: 'About 0.6 kg of carbon takes up 1.7 kg of oxygen.', right: true },
+          { text: 'The heat of the engine makes the gas heavier.', why: 'Heat makes a gas take up more room. It does not make more kilograms.' },
+          { text: 'It is not possible, one of the numbers must be wrong.', why: 'The petrol is not the only thing that takes part. What does the engine take in besides petrol?' },
+        ] },
+        { q: 'Sari sets the sliders to her own year and gets 1,700 kg. The average in Indonesia is 6,700 kg. What can she say?', options: [
+          { text: '“The sim is wrong.”', why: 'The two numbers are counted in different ways, so they may differ.' },
+          { text: '“I live four times as well as other people.”', why: 'The average also has gas from things that no slider shows.' },
+          { text: '“Other people should live like me, then all is solved.”', why: 'Much of the average comes from forests, factories and power stations. Many people already live with less.' },
+          { text: '“The average also counts factories, roads and cleared forests, so I cannot simply compare.”', why: 'The average is all emissions divided by all people. The sliders count only some parts of a year.', right: true },
+        ] },
+      ],
+      id: [
+        { q: 'Di simulasi, tekan “Mulai lagi” dan atur sepeda motor menjadi 12 km sehari. Berapa CO₂e dari sepeda motor dalam setahun?', options: [
+          { text: '134 kg', why: 'Itu nilai untuk 8 km sehari. Geser sampai 12.' },
+          { text: '201 kg', why: '12 km × 365 hari × 0,046 kg = 201 kg.', right: true },
+          { text: '552 kg', why: '12 × 46 = 552 gram adalah jumlah untuk satu hari. Kalikan dengan 365 hari dan ubah gram menjadi kilogram.' },
+          { text: '832 kg', why: 'Itu untuk mobil, dengan 0,19 kg untuk setiap km.' },
+        ] },
+        { q: 'Kelas 7A mematikan lampu 10 W di lorong yang tadinya menyala siang malam sepanjang tahun. Di kelas 7B, 30 siswa bersepeda 2 km sehari sebagai pengganti naik motor, selama 200 hari sekolah. Kelas mana yang lebih banyak menghemat?', options: [
+          { text: 'Kelas 7A, karena lampunya menyala terus.', why: '0,01 kW × 8.760 jam = 88 kWh, dan 88 × 0,8 kg sekitar 70 kg. Sekarang hitung 7B.' },
+          { text: 'Keduanya hampir sama.', why: 'Hitung keduanya. 7A: sekitar 70 kg. 7B: 30 × 2 km × 200 × 0,046 kg.' },
+          { text: 'Kelas 7B.', why: '30 × 2 km × 200 hari = 12.000 km, dan 12.000 × 0,046 kg = 552 kg. Untuk 7A sekitar 70 kg.', right: true },
+        ] },
+        { q: 'Satu liter bensin beratnya sekitar 0,7 kg, tetapi pembakarannya menghasilkan 2,3 kg CO₂. Mengapa bisa begitu?', options: [
+          { text: 'Karbon dari bensin bergabung dengan oksigen dari udara, dan oksigennya ikut dihitung.', why: 'Sekitar 0,6 kg karbon mengikat 1,7 kg oksigen.', right: true },
+          { text: 'Panas mesin membuat gas menjadi lebih berat.', why: 'Panas membuat gas memuai. Kilogramnya tidak bertambah.' },
+          { text: 'Tidak mungkin, salah satu angkanya pasti salah.', why: 'Bukan hanya bensin yang ikut bereaksi. Apa lagi yang diisap mesin selain bensin?' },
+        ] },
+        { q: 'Sari mengatur penggeser sesuai tahunnya sendiri dan mendapat 1.700 kg. Rata-rata di Indonesia 6.700 kg. Apa yang bisa ia katakan?', options: [
+          { text: '“Simulasinya salah.”', why: 'Kedua angka dihitung dengan cara yang berbeda, jadi hasilnya boleh berbeda.' },
+          { text: '“Hidupku empat kali lebih baik daripada orang lain.”', why: 'Dalam rata-rata itu ada juga gas dari hal-hal yang tidak punya penggeser.' },
+          { text: '“Kalau semua orang hidup seperti aku, masalahnya selesai.”', why: 'Sebagian besar rata-rata itu berasal dari hutan, pabrik, dan pembangkit listrik. Banyak orang sudah hidup dengan lebih sedikit.' },
+          { text: '“Rata-rata itu juga menghitung pabrik, jalan, dan pembukaan hutan, jadi tidak bisa langsung dibandingkan.”', why: 'Rata-rata adalah semua emisi dibagi semua orang. Penggeser hanya menghitung sebagian dari satu tahun.', right: true },
+        ] },
+      ],
+    },
+    teacher: {
+      en: {
+        goal: 'Students can work out with amount × factor how much a change saves, and can say why two changes that feel alike may differ a hundred times.',
+        time: 'One lesson of 35 to 40 minutes: 5 for the prediction, 20 for the lab, 10 to 15 to talk. The tasks under “Try this” fit into a second lesson.',
+        before: [
+          'All example years are made up. Do not ask students to tell the class their own numbers: they show how much money a family has. Nobody is blamed or praised for a total.',
+          'Let every group write down its order of the five changes, with a reason, before the sim is opened.',
+        ],
+        during: [
+          'For each change, let students read the sum under the picture aloud before they record it.',
+          'In step 5 ask first: “Which of the three will stay the same in year B?”',
+          'The sim refuses a change that is not possible, for example fewer motorbike kilometres in a year without a motorbike, and says why.',
+        ],
+        after: [
+          'Compare the predictions with the table. Which change surprised most groups?',
+          'Make two lists: what one student can decide, and what a family, the school, the city or the country has to decide.',
+        ],
+        answers: [
+          'Lab, year A (total 1,663 kg): charger 2 kg, rice 41 kg, walking 67 kg, air conditioner 117 kg, beef to tempe 327 kg, cleaner power stations 202 kg. Year B (total 6,107 kg): air conditioner 156 kg, beef 327 kg, power stations 753 kg.',
+          'Conclusion: a saving is amount × factor. The charger takes only 0.26 W. Beef has a very large factor. The air conditioner saves more for each person in year B because three people share the home there, not four. The power stations save more in year B because more electricity is used. The beef meal is the same in both years.',
+          'The order does not hang on the exact factor of beef: with the lowest value, 33 kg, the meal still saves about 155 kg.',
+          'Try this 1: motorbike 168 kg, car 694 kg, about 4.1 times as much. With 5 people in the car it is 139 kg for each; with 4 it is still 173 kg.',
+          'Try this 2: rice, 493 kg (0.3 kg × 365 × 4.5). The gas is mostly methane from flooded fields. Rice feeds most of Indonesia, and for the energy in it the footprint is far smaller than that of beef.',
+          'Try this 3: one way: bus for 30 km in place of the car, seven chicken meals in place of three beef and four chicken meals, no flight, electricity from 450 to 380 kWh: 2,954 kg. Another way keeps the flight: bus for 30 km, tempe in place of all seven meat meals, electricity down to 300 kWh: 2,975 kg.',
+        ],
+        listen: '“Every little helps, so all are equal.” Ask: “How many chargers save as much as one beef meal a week?” (about 160). Listen also for “the bus is bad because it is big”.',
+        oneDevice: 'Show the sim to the whole class. Before each change every group holds up its guess in kilograms, one student chooses the change, and all fill in the printed worksheet.',
+      },
+      id: {
+        goal: 'Siswa dapat menghitung penghematan suatu perubahan dengan jumlah × faktor, dan dapat menjelaskan mengapa dua perubahan yang tampak mirip bisa berbeda seratus kali lipat.',
+        time: 'Satu jam pelajaran 35 sampai 40 menit: 5 untuk prediksi, 20 untuk lab, 10 sampai 15 untuk diskusi. Tugas di “Coba ini” dapat dikerjakan pada jam pelajaran kedua.',
+        before: [
+          'Semua contoh tahun adalah rekaan. Jangan meminta siswa menyebutkan angkanya sendiri di depan kelas, karena angka itu menunjukkan keadaan ekonomi keluarga. Tidak ada yang disalahkan atau dipuji karena jumlahnya.',
+          'Minta setiap kelompok menulis urutan kelima perubahan beserta alasannya sebelum simulasi dibuka.',
+        ],
+        during: [
+          'Untuk setiap perubahan, minta siswa membacakan hitungan di bawah gambar sebelum mencatatnya.',
+          'Pada langkah 5, tanyakan dulu: “Mana dari ketiganya yang akan tetap sama pada tahun B?”',
+          'Simulasi menolak perubahan yang tidak mungkin, misalnya mengurangi kilometer motor pada tahun tanpa motor, dan menyebutkan alasannya.',
+        ],
+        after: [
+          'Bandingkan prediksi dengan tabel. Perubahan mana yang paling mengejutkan?',
+          'Buat dua daftar: apa yang bisa diputuskan satu siswa, dan apa yang harus diputuskan keluarga, sekolah, kota, atau negara.',
+        ],
+        answers: [
+          'Lab, tahun A (seluruhnya 1.663 kg): pengisi daya 2 kg, nasi 41 kg, berjalan kaki 67 kg, AC 117 kg, sapi diganti tempe 327 kg, pembangkit lebih bersih 202 kg. Tahun B (seluruhnya 6.107 kg): AC 156 kg, sapi 327 kg, pembangkit 753 kg.',
+          'Kesimpulan: penghematan = jumlah × faktor. Pengisi daya hanya memakai 0,26 W. Faktor daging sapi sangat besar. Pada tahun B, AC menghemat lebih banyak untuk setiap orang karena rumahnya dihuni tiga orang, bukan empat. Pembangkit yang lebih bersih menghemat lebih banyak pada tahun B karena listrik yang dipakai lebih banyak. Porsi daging sapinya sama pada kedua tahun.',
+          'Urutannya tidak bergantung pada faktor daging sapi yang tepat: dengan nilai terendah, 33 kg, porsi itu masih menghemat sekitar 155 kg.',
+          'Coba ini 1: motor 168 kg, mobil 694 kg, sekitar 4,1 kali lipat. Dengan 5 orang di dalam mobil, bagian tiap orang 139 kg; dengan 4 orang masih 173 kg.',
+          'Coba ini 2: beras, 493 kg (0,3 kg × 365 × 4,5). Gasnya terutama metana dari sawah yang tergenang. Nasi adalah makanan pokok sebagian besar orang Indonesia, dan untuk energi yang dikandungnya jejak karbonnya jauh lebih kecil daripada daging sapi.',
+          'Coba ini 3: satu cara: naik bus 30 km sebagai pengganti mobil, tujuh porsi ayam sebagai pengganti tiga porsi sapi dan empat porsi ayam, tidak terbang, listrik dari 450 menjadi 380 kWh: 2.954 kg. Cara lain dengan tetap terbang: naik bus 30 km, tempe sebagai pengganti ketujuh porsi daging, listrik turun menjadi 300 kWh: 2.975 kg.',
+        ],
+        listen: '“Sekecil apa pun pasti berguna, jadi semuanya sama.” Tanyakan, “Berapa pengisi daya yang menghemat sebanyak satu porsi sapi seminggu?” (sekitar 160). Perhatikan juga ucapan “bus itu buruk karena besar”.',
+        oneDevice: 'Tampilkan simulasi untuk seluruh kelas. Sebelum setiap perubahan, setiap kelompok menunjukkan tebakannya dalam kilogram, satu siswa memilih perubahannya, dan semua mengisi lembar kerja cetak.',
+      },
+    },
   },
-};
+});

@@ -9,6 +9,33 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.31.0] — The last set of rebuilt primary sims
+
+With this version all 54 sims that primary classes use and that were still in the old style are rebuilt.
+
+### Changed
+
+Rebuilt in the same way as the sims of 1.25.0 to 1.30.0: pictures that look like the real things, a lab, a quiz that explains each answer, notes for the teacher, and all texts in English and Indonesian.
+
+- **Gear Train Ratios**: a motor turns three metal gears with exactly calculated teeth, and the last one lifts a weight. Students find out how many turns the motor needs and which load it can still lift.
+- **Pulley & Mechanical Advantage**: a crate, a beam and eight ways to lead the rope over one to six wheels, with a scale at the rope, two rulers, friction as a choice, and the work in joules.
+- **Polyrhythms**: two drums whose beats lie on one wooden ring, each moment in exactly one place. The beats follow the audio clock, and students can tap along and see their error in milliseconds.
+- **Chord Builder**: a piano with twenty keys. Students count the steps between the notes and find the rule for major and minor. Every note is also drawn as a wave, for students who do not hear it.
+- **Scales & Modes**: 15 scales and an own one on a piano, with the right note names, and the measured tones of slendro and pelog from Javanese gamelan instruments beside the piano keys.
+- **Carbon Footprint Calculator**: one year of one person in kilograms, with the sum and the source behind every number, the gas of a year drawn to scale beside a house, and twelve changes to try.
+- **Teach the Machine**: students give a machine examples of apples and mangoes and test it with ten new fruits. The method, the nearest example, is named and shown.
+
+### Fixed
+
+- **Polyrhythms** drew beats that sound together in different places.
+- **Gear Train Ratios** defined the ratio in two opposite ways. It is now always the teeth of the driven gear divided by the teeth of the driving gear.
+- **Carbon Footprint Calculator** counted electricity at half of what the Javanese grid emits, beef at less than half of the usual middle value, and compared a footprint of all greenhouse gases with a mean that counts only carbon dioxide.
+- **Scales & Modes** wrote some notes with the wrong name, such as A♯ instead of B♭ in F major.
+- **Chord Builder** could become too loud with many keys.
+- **Pulley & Mechanical Advantage** did not show in the picture how many pieces of rope carry the load. They can now be counted, and the rope keeps its length.
+- **Teach the Machine** showed percentages of certainty from an invented formula. They are gone.
+- The search finds Teach the Machine with *tetangga terdekat* and *nearest neighbour*, and Box Plot still with its old Indonesian name, *plot kotak*.
+
 ## [1.30.0] — A sixth set of rebuilt primary sims
 
 ### Changed

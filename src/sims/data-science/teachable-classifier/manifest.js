@@ -3,10 +3,10 @@ export default {
   subject: 'data-science',
   title: { en: 'Teach the Machine', id: 'Ajari Mesinnya' },
   description: {
-    en: 'Be the teacher! A fruit appears on a chart of size and colour. Tap Apple, Orange or Lemon to tell the machine what it is. After a few examples the machine draws its own "this is apple land, this is lemon land" map and guesses new mystery fruits. Then try the biased data button and see how a bad set of examples makes the machine guess wrong.',
-    id: 'Jadilah gurunya! Sebuah buah muncul di peta ukuran dan warna. Ketuk Apel, Jeruk atau Lemon untuk memberi tahu mesin apa buah itu. Setelah beberapa contoh, mesin menggambar peta "ini wilayah apel, ini wilayah lemon" miliknya sendiri dan menebak buah misteri yang baru. Lalu coba tombol data bias dan lihat bagaimana contoh yang buruk membuat mesin salah menebak.',
+    en: 'A small machine gets only two numbers for each fruit: its length and its colour. You give it examples and tell it which is an apple and which is a mango. For a new fruit it looks for the nearest example and gives the same name. Choose the examples, test the machine with ten new fruits and find out when it goes wrong.',
+    id: 'Sebuah mesin kecil hanya mendapat dua angka untuk setiap buah: panjang dan warnanya. Kamu memberinya contoh dan menyebutkan mana apel dan mana mangga. Untuk buah baru, mesin mencari contoh terdekat dan memberikan nama yang sama. Pilih contohnya, uji mesinnya dengan sepuluh buah baru, dan cari tahu kapan jawabannya salah.',
   },
-  topics: ['machine learning', 'classification', 'pattern recognition', 'training data', 'bias'],
+  topics: ['machine learning', 'classification', 'nearest neighbour', 'pattern recognition', 'training data', 'bias'],
   grade: [5, 6, 7, 8, 9],
   hasLab: true,
   details: () => import('./details.js'),
