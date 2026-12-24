@@ -3,12 +3,12 @@ export default {
   subject: 'mathematics',
   title: { en: 'Tell the Time', id: 'Membaca Jam' },
   description: {
-    en: 'Drag the hands of a big clock and read the time on the digital display and in words. Take the challenge: can you set the clock to the time it asks for? In the elapsed-time mode, two clocks show a start and an end, and the sim counts the hours and minutes in between.',
-    id: 'Geser jarum sebuah jam besar dan baca waktunya pada tampilan digital dan dalam kata-kata. Ikuti tantangannya: bisakah kamu mengatur jam ke waktu yang diminta? Pada mode lama waktu, dua jam menunjukkan waktu mulai dan selesai, dan simulasi menghitung jam dan menit di antaranya.',
+    en: 'A wall clock with two hands, a digital clock and a window. Drag one hand and watch what the other hand, the digital clock, the words and the sky do. Then test yourself: read the clock, or set it to the time that is asked for. With two clocks you can find out how long something takes.',
+    id: 'Jam dinding dengan dua jarum, jam digital, dan jendela. Geser satu jarum dan amati apa yang terjadi pada jarum yang lain, jam digital, kata-kata, dan langit. Lalu uji dirimu: baca jamnya, atau atur jam ke waktu yang diminta. Dengan dua jam kamu bisa mencari berapa lama suatu kegiatan berlangsung.',
   },
   topics: ['time', 'measurement', 'duration'],
   grade: [1, 2, 3, 4],
-  hasLab: false,
+  hasLab: true,
   details: () => import('./details.js'),
   load: () => import('./sim.js'),
 };

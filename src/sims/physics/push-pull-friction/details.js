@@ -1,28 +1,29 @@
-// Long-form text for the sim page aside. Kept out of manifest.js so the
-// home page does not download every sim's objectives up front.
+// Long-form text for the sim page aside, kept out of manifest.js.
 export default {
   objectives: {
     en: [
-      'Recognise that a push starts the car moving and friction slows it down.',
-      'Compare surfaces: rough surfaces have more friction, so the car stops sooner.',
-      'Change one thing at a time (surface or push) and measure the distance with a ruler.',
+      'Say what a push does to a car, and what friction does to it.',
+      'Measure in centimetres how far the car goes, and compare floors in a fair test.',
+      'Tell rolling from sliding by looking at the wheels, and compare the friction.',
+      'Say what a moving thing does when nothing pushes it and nothing slows it down.',
     ],
     id: [
-      'Mengenali bahwa dorongan membuat mobil bergerak dan gesekan memperlambatnya.',
-      'Membandingkan permukaan: permukaan kasar memiliki gesekan lebih besar, sehingga mobil berhenti lebih cepat.',
-      'Mengubah satu hal saja (permukaan atau dorongan) dan mengukur jarak dengan penggaris.',
+      'Menyebutkan pengaruh dorongan pada mobil dan pengaruh gesekan pada mobil.',
+      'Mengukur jarak gerak mobil dalam sentimeter dan membandingkan lantai dengan percobaan yang adil.',
+      'Membedakan menggelinding dan bergeser dengan memperhatikan rodanya, lalu membandingkan gesekannya.',
+      'Menyebutkan apa yang terjadi pada benda bergerak yang tidak didorong dan tidak diperlambat.',
     ],
   },
   tryThis: {
     en: [
-      'Keep the push medium. Try all four surfaces. Which one lets the car go farthest? Why?',
-      'Keep the surface on carpet. Try small, medium and big pushes. Guess the distance before you press Push.',
-      'Add the ramp. Does the car go farther than with a big push alone?',
+      'Choose Tiles and a Medium push. One tile is 20 cm long. Guess first: how many tiles far will the car go? Then push and count.',
+      'Make the car stop between 50 cm and 60 cm. How many ways can you find?',
+      'Open “See more” and switch on the dots. Push the car on Wood and look at the gaps between the dots. Then choose No friction. What is different?',
     ],
     id: [
-      'Pertahankan dorongan sedang. Coba keempat permukaan. Mana yang membuat mobil paling jauh? Mengapa?',
-      'Pertahankan permukaan karpet. Coba dorongan kecil, sedang, dan besar. Tebak jaraknya sebelum menekan Dorong.',
-      'Tambahkan tanjakan. Apakah mobil melaju lebih jauh daripada dengan dorongan besar saja?',
+      'Pilih Ubin dan Dorongan sedang. Panjang satu ubin 20 cm. Tebak dulu: sejauh berapa ubin mobil akan bergerak? Lalu dorong dan hitung.',
+      'Buat mobil berhenti di antara 50 cm dan 60 cm. Berapa banyak cara yang bisa kamu temukan?',
+      'Buka “Lihat lebih banyak” dan nyalakan titik-titiknya. Dorong mobil di Kayu dan perhatikan jarak antartitiknya. Lalu pilih Tanpa gesekan. Apa bedanya?',
     ],
   },
 
@@ -30,130 +31,197 @@ export default {
   learn: {
     background: {
       en: [
-        'A toy car does not move by itself. It needs a push to get going. A push or a pull is called a force. Once the car is rolling, nothing keeps pushing it, so why does it stop? Another force is slowing it down the whole time. That force is friction. Friction happens where two things rub together, here the wheels and the ground.',
-        'Rough ground makes a lot of friction. Smooth ground makes only a little. In the sim the ice is the smoothest, then the wood, then the carpet, and the sand is the roughest. On ice a medium push sends the car about 9 metres. On carpet the same push only gets it about 1 metre. The car slows down fastest where the friction is biggest. A bigger push makes the car start faster, so it rolls farther on every surface.',
-        'The ramp gives the car extra speed before it reaches the flat track, like a running start. The big ruler lets you read how far the car went, and the grey flag remembers your last try so you can compare. The sim keeps things simple: the ground is the same all the way along, there is no wind, and the car never tips over or bumps into anything.',
+        'A toy car that stands still does not start by itself. It needs a push or a pull. Pushes and pulls are called forces. The hand pushes the car only as long as it touches the car. At the white line the hand lets go. After that nothing pushes the car, but it goes on moving.',
+        'Why does it stop? Another force pulls at it all the time: friction. Friction works where things touch each other, and it works against the movement. It takes away a bit of speed again and again until the car stands still. Without friction the car would go on and on at the same speed.',
+        'Wheels make a big difference. When the wheels turn, the car rolls. The tyre does not rub over the floor. There is only a little friction, in the axles and where the wheel presses into the floor. When tape holds the wheels, the car slides. Now the tyres rub over the floor, and that friction is much bigger. So rolling friction and sliding friction are two different things.',
+        'The floor matters too. Hard and even floors, such as tiles and wood, hardly change under a wheel. In a carpet the wheel has to press the threads down. In loose sand it digs in and has to push the sand away all the time. That slows it down quickly. Not all tiles, wood or carpets are the same. A car can roll farther on very smooth wood than on rough tiles, so test the floors at your school too.',
+        'The sim makes things simpler. A medium push brings the car to the same speed at the white line on every floor. On carpet or sand the hand has to push harder for that. A real hand cannot do it so exactly, so in class you measure three times. The floors are level and the same everywhere, and there is no wind. The arrows show which force is stronger, but their lengths are not exact. The floor without friction is made up: every real floor has some.',
       ],
       id: [
-        'Mobil mainan tidak bergerak sendiri. Mobil perlu didorong supaya jalan. Dorongan atau tarikan disebut gaya. Setelah mobil meluncur, tidak ada lagi yang mendorongnya, jadi mengapa mobil berhenti? Ada gaya lain yang terus memperlambatnya. Gaya itu adalah gesekan. Gesekan terjadi ketika dua benda bergesekan, di sini roda dan tanah.',
-        'Tanah yang kasar membuat gesekan besar. Tanah yang halus hanya membuat gesekan kecil. Di simulasi ini es paling halus, lalu kayu, lalu karpet, dan pasir paling kasar. Di atas es, dorongan sedang membuat mobil melaju sekitar 9 meter. Di atas karpet, dorongan yang sama hanya sekitar 1 meter. Mobil paling cepat melambat di tempat gesekannya paling besar. Dorongan yang lebih besar membuat mobil mulai lebih cepat, sehingga melaju lebih jauh di semua permukaan.',
-        'Tanjakan memberi mobil kecepatan tambahan sebelum sampai ke lintasan datar, seperti ancang-ancang. Penggaris besar membantumu membaca sejauh apa mobil melaju, dan bendera abu-abu mengingat percobaan terakhirmu supaya bisa dibandingkan. Simulasi ini dibuat sederhana: tanahnya sama di sepanjang lintasan, tidak ada angin, dan mobil tidak pernah terguling atau menabrak apa pun.',
+        'Mobil mainan yang diam tidak mulai bergerak sendiri. Mobil perlu didorong atau ditarik. Dorongan dan tarikan disebut gaya. Tangan mendorong mobil hanya selama tangan menyentuhnya. Di garis putih tangan melepaskan mobil. Setelah itu tidak ada yang mendorong mobil, tetapi mobil tetap bergerak.',
+        'Mengapa mobil berhenti? Ada gaya lain yang terus menahannya, yaitu gesekan. Gesekan terjadi di tempat dua benda bersentuhan dan arahnya melawan gerakan. Sedikit demi sedikit gesekan mengurangi kecepatan mobil sampai mobil diam. Tanpa gesekan, mobil akan terus bergerak dengan kecepatan yang sama.',
+        'Roda membuat perbedaan besar. Kalau rodanya berputar, mobil menggelinding. Ban tidak menggosok lantai. Gesekannya kecil, yaitu di poros roda dan di tempat roda menekan lantai. Kalau rodanya ditahan selotip, mobil bergeser. Sekarang ban menggosok lantai, dan gesekannya jauh lebih besar. Jadi, gesekan saat menggelinding dan gesekan saat bergeser itu berbeda.',
+        'Lantai juga berpengaruh. Lantai yang keras dan rata, seperti ubin dan kayu, hampir tidak berubah di bawah roda. Di karpet, roda harus menekan serat-seratnya. Di pasir, roda terbenam sedikit dan harus terus menyingkirkan pasir. Karena itu mobil cepat melambat. Ubin, kayu, dan karpet juga bermacam-macam. Di kayu yang sangat halus, mobil bisa menggelinding lebih jauh daripada di ubin yang kasar. Jadi, ujilah juga lantai di sekolahmu.',
+        'Simulasi ini dibuat lebih sederhana. Dengan dorongan sedang, mobil selalu sama cepatnya di garis putih, di semua lantai. Untuk itu tangan harus mendorong lebih kuat di karpet atau pasir. Tangan sungguhan tidak bisa setepat itu, jadi di kelas kamu mengukur tiga kali. Lantainya datar dan sama di mana-mana, dan tidak ada angin. Anak panah menunjukkan gaya mana yang lebih kuat, tetapi panjangnya tidak tepat. Lantai tanpa gesekan hanya khayalan: semua lantai nyata mempunyai gesekan.',
       ],
     },
     figure: {
       caption: {
-        en: 'The same push on two kinds of ground. On smooth ice there is only a little friction pulling back, so the car rolls a long way. On rough carpet friction is much bigger, so the car stops soon.',
-        id: 'Dorongan yang sama di dua jenis tanah. Di es yang halus hanya ada sedikit gesekan yang menahan, jadi mobil meluncur jauh. Di karpet yang kasar gesekannya jauh lebih besar, jadi mobil cepat berhenti.',
+        en: 'The same car, seen from close by. On the left the wheel turns and the car rolls. On the right tape holds the wheel, and the car slides. The red arrows show the friction.',
+        id: 'Mobil yang sama, dilihat dari dekat. Di kiri roda berputar dan mobil menggelinding. Di kanan roda ditahan selotip dan mobil bergeser. Anak panah merah menunjukkan gesekan.',
       },
       svg: (lang) => {
         const L = (en, id) => (lang === 'id' ? id : en);
+        const wheel = (cx, taped) => {
+          const spokes = [0, 72, 144, 216, 288].map((a) => { const t = ((a + (taped ? 18 : 0)) * Math.PI) / 180; return `<line x1="${cx}" y1="122" x2="${(cx + 25 * Math.cos(t)).toFixed(1)}" y2="${(122 + 25 * Math.sin(t)).toFixed(1)}" stroke="#d1d5db" stroke-width="5"/>`; }).join('');
+          return `<path d="M${cx - 76} 54 h152 v42 h-28 a50 50 0 0 0 -96 0 h-28 z" fill="#2458c4"/><circle cx="${cx}" cy="122" r="41" fill="#30343b" stroke="#8b93a1" stroke-width="2"/><circle cx="${cx}" cy="122" r="28" fill="#565c66"/>${spokes}<circle cx="${cx}" cy="122" r="7" fill="#d1d5db"/>`;
+        };
+        const arrow = (x0, x1, y, c, w) => { const s = Math.sign(x1 - x0), h = w * 2.4; return `<path d="M${x0} ${y - w / 2} H${x1 - s * h} V${y - w * 1.4} L${x1} ${y} L${x1 - s * h} ${y + w * 1.4} V${y + w / 2} H${x0} z" fill="${c}"/>`; };
         return `
-<svg viewBox="0 0 360 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${L('A toy car on smooth ice and on rough carpet', 'Mobil mainan di es halus dan di karpet kasar')}">
-  <style>text{font:11px system-ui,sans-serif;fill:currentColor}.s{font-size:10px}.m{fill:none;stroke:currentColor;stroke-width:1.3}.a{stroke-width:2.6;fill:none}</style>
-  <defs>
-    <marker id="pg" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7 z" fill="#10b981"/></marker>
-    <marker id="pr" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto"><path d="M0 0 L7 3.5 L0 7 z" fill="#ef4444"/></marker>
-  </defs>
-  <text x="16" y="22" font-weight="600">${L('Smooth ice: little friction', 'Es halus: gesekan kecil')}</text>
-  <rect x="16" y="88" width="330" height="10" fill="#3b82f6" opacity=".35"/>
-  <line x1="16" y1="88" x2="346" y2="88" class="m" opacity=".5"/>
-  <g transform="translate(30 60)">
-    <path d="M0 22 L0 12 L6 10 L12 0 L34 0 L42 10 L56 12 L56 22 Z" fill="#3b82f6"/>
-    <circle cx="14" cy="24" r="5" fill="currentColor"/><circle cx="42" cy="24" r="5" fill="currentColor"/>
-  </g>
-  <line x1="92" y1="72" x2="150" y2="72" class="a" stroke="#10b981" marker-end="url(#pg)"/>
-  <text x="96" y="64" class="s" fill="#10b981">${L('push', 'dorongan')}</text>
-  <line x1="52" y1="84" x2="42" y2="84" class="a" stroke="#ef4444" marker-end="url(#pr)"/>
-  <text x="56" y="112" class="s" fill="#ef4444">${L('friction: small', 'gesekan: kecil')}</text>
-  <line x1="318" y1="88" x2="318" y2="46" class="m" stroke="#f59e0b" stroke-width="2.5"/>
-  <path d="M318 46 L338 52 L318 58 Z" fill="#f59e0b"/>
-  <text x="246" y="42" class="s">${L('stops far away', 'berhenti jauh')}</text>
-  <text x="16" y="140" font-weight="600">${L('Rough carpet: lots of friction', 'Karpet kasar: gesekan besar')}</text>
-  <rect x="16" y="206" width="330" height="10" fill="#ef4444" opacity=".35"/>
-  <path d="M16 206 L22 200 L28 206 L34 200 L40 206 L46 200 L52 206 L58 200 L64 206 L70 200 L76 206 L82 200 L88 206 L94 200 L100 206 L106 200 L112 206 L118 200 L124 206 L130 200 L136 206 L142 200 L148 206 L154 200 L160 206 L166 200 L172 206 L178 200 L184 206 L190 200 L196 206 L202 200 L208 206 L214 200 L220 206 L226 200 L232 206 L238 200 L244 206 L250 200 L256 206 L262 200 L268 206 L274 200 L280 206 L286 200 L292 206 L298 200 L304 206 L310 200 L316 206 L322 200 L328 206 L334 200 L340 206 L346 206" class="m"/>
-  <g transform="translate(30 178)">
-    <path d="M0 22 L0 12 L6 10 L12 0 L34 0 L42 10 L56 12 L56 22 Z" fill="#3b82f6"/>
-    <circle cx="14" cy="24" r="5" fill="currentColor"/><circle cx="42" cy="24" r="5" fill="currentColor"/>
-  </g>
-  <line x1="92" y1="190" x2="150" y2="190" class="a" stroke="#10b981" marker-end="url(#pg)"/>
-  <text x="96" y="182" class="s" fill="#10b981">${L('same push', 'dorongan sama')}</text>
-  <line x1="52" y1="202" x2="24" y2="202" class="a" stroke="#ef4444" marker-end="url(#pr)"/>
-  <text x="56" y="230" class="s" fill="#ef4444">${L('friction: big', 'gesekan: besar')}</text>
-  <line x1="128" y1="206" x2="128" y2="164" class="m" stroke="#f59e0b" stroke-width="2.5"/>
-  <path d="M128 164 L148 170 L128 176 Z" fill="#f59e0b"/>
-  <text x="154" y="170" class="s">${L('stops soon', 'cepat berhenti')}</text>
+<svg viewBox="0 0 340 282" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${L('Left: a wheel that turns, with a short friction arrow. Right: a wheel held by tape, with a long friction arrow.', 'Kiri: roda yang berputar, dengan anak panah gesekan pendek. Kanan: roda yang ditahan selotip, dengan anak panah gesekan panjang.')}">
+  <style>text{font:14.5px system-ui,sans-serif;fill:currentColor;text-anchor:middle}.h{font-size:17px;font-weight:700}.r{fill:#dc2626;font-weight:700}</style>
+  <text x="85" y="20" class="h">${L('The car rolls', 'Menggelinding')}</text>
+  <text x="255" y="20" class="h">${L('The car slides', 'Bergeser')}</text>
+  ${arrow(51, 119, 44, '#64748b', 5)}${arrow(221, 289, 44, '#64748b', 5)}
+  ${wheel(85, false)}${wheel(255, true)}
+  <path d="M244 84 h22 v72 h-22 z" fill="#f3e6b4" stroke="#a08a45" stroke-width="1"/>
+  <path d="M49 107 A40 40 0 0 1 113 94" fill="none" stroke="#facc15" stroke-width="5"/><path d="M122 105 l-15 -6 l10 -11 z" fill="#facc15"/>
+  <rect x="6" y="164" width="158" height="12" fill="#a97c50"/><rect x="176" y="164" width="158" height="12" fill="#a97c50"/>
+  <path d="M178 161 h42 M186 157 h30" stroke="currentColor" stroke-width="2" opacity=".6"/>
+  ${arrow(98, 70, 190, '#dc2626', 5)}${arrow(305, 205, 190, '#dc2626', 7)}
+  <text x="85" y="215" class="r">${L('little friction', 'gesekan kecil')}</text>
+  <text x="255" y="215" class="r">${L('a lot of friction', 'gesekan besar')}</text>
+  <line x1="170" y1="10" x2="170" y2="274" stroke="currentColor" opacity=".25"/>
+  <text x="85" y="237">${L('The wheel turns.', 'Roda berputar.')}</text>
+  <text x="85" y="256">${L('The tyre does not', 'Ban tidak menggosok')}</text>
+  <text x="85" y="274">${L('rub over the floor.', 'lantai.')}</text>
+  <text x="255" y="237">${L('Tape holds the wheel.', 'Roda ditahan selotip.')}</text>
+  <text x="255" y="256">${L('The tyre rubs', 'Ban menggosok')}</text>
+  <text x="255" y="274">${L('over the floor.', 'lantai.')}</text>
 </svg>`;
       },
     },
     keyIdeas: {
       en: [
-        'A push or a pull is a force. A push starts the car moving.',
-        'Friction is a force that acts where things rub together, and it always slows moving things down.',
-        'Rough surfaces like carpet and sand make more friction than smooth surfaces like ice.',
-        'More friction means the car stops sooner; a bigger push means it goes farther.',
-        'To find out what one change does, change only that one thing and keep everything else the same.',
+        'A push or a pull is a force. It can start a thing moving.',
+        'When the hand lets go, there is no push any more. The car goes on by itself.',
+        'Friction works against the movement and slows the car down until it stops.',
+        'There is much more friction when the car slides than when it rolls.',
+        'A fair test changes one thing and keeps the rest the same.',
       ],
       id: [
-        'Dorongan atau tarikan adalah gaya. Dorongan membuat mobil mulai bergerak.',
-        'Gesekan adalah gaya yang bekerja di tempat benda saling bergesekan, dan selalu memperlambat benda yang bergerak.',
-        'Permukaan kasar seperti karpet dan pasir membuat gesekan lebih besar daripada permukaan halus seperti es.',
-        'Gesekan lebih besar berarti mobil lebih cepat berhenti; dorongan lebih besar berarti mobil melaju lebih jauh.',
-        'Untuk mengetahui pengaruh satu perubahan, ubah satu hal saja dan biarkan yang lain tetap sama.',
+        'Dorongan atau tarikan adalah gaya. Gaya dapat membuat benda mulai bergerak.',
+        'Ketika tangan melepaskan mobil, dorongannya sudah tidak ada. Mobil terus bergerak sendiri.',
+        'Gesekan melawan gerakan dan memperlambat mobil sampai berhenti.',
+        'Gesekan pada mobil yang bergeser jauh lebih besar daripada pada mobil yang menggelinding.',
+        'Percobaan yang adil mengubah satu hal saja dan menjaga yang lain tetap sama.',
       ],
     },
     vocabulary: {
       en: [
-        ['Force', 'A push or a pull. Forces can start things moving, speed them up, slow them down or change their direction.'],
-        ['Friction', 'The force that slows things down when they rub against each other.'],
-        ['Rough', 'Bumpy or scratchy, like carpet or sand. Rough surfaces make a lot of friction.'],
-        ['Smooth', 'Flat and slippery, like ice. Smooth surfaces make only a little friction.'],
-        ['Distance', 'How far something travels. In the sim you read it from the ruler in metres.'],
+        ['Force', 'A push or a pull.'],
+        ['Friction', 'A force that works against movement where two things touch.'],
+        ['Roll', 'To move on wheels that turn, or to turn over and over like a ball.'],
+        ['Slide', 'To move without turning, like a sledge or a box that you push.'],
+        ['Distance', 'How far it is from one place to another. Here you read it in centimetres (cm).'],
+        ['Ramp', 'A sloping board. The car goes down it without a push.'],
       ],
       id: [
-        ['Gaya', 'Dorongan atau tarikan. Gaya dapat membuat benda mulai bergerak, lebih cepat, lebih lambat, atau berubah arah.'],
-        ['Gesekan', 'Gaya yang memperlambat benda ketika benda saling bergesekan.'],
-        ['Kasar', 'Bergelombang atau tidak rata, seperti karpet atau pasir. Permukaan kasar membuat gesekan besar.'],
-        ['Halus', 'Rata dan licin, seperti es. Permukaan halus hanya membuat gesekan kecil.'],
-        ['Jarak', 'Sejauh apa benda berpindah. Di simulasi kamu membacanya dari penggaris dalam meter.'],
+        ['Gaya', 'Dorongan atau tarikan.'],
+        ['Gesekan (gaya gesek)', 'Gaya yang melawan gerakan di tempat dua benda bersentuhan.'],
+        ['Menggelinding', 'Bergerak dengan roda yang berputar, atau berputar terus seperti bola.'],
+        ['Bergeser', 'Bergerak tanpa berputar, seperti kotak yang kamu dorong di lantai.'],
+        ['Jarak', 'Seberapa jauh dari satu tempat ke tempat lain. Di sini kamu membacanya dalam sentimeter (cm).'],
+        ['Papan miring', 'Papan yang satu ujungnya lebih tinggi. Mobil menuruninya tanpa didorong.'],
       ],
     },
     misconceptions: {
       en: [
-        ['The car stops because the push runs out.', 'A push only lasts while the hand is touching the car. After that, the car keeps rolling by itself and only stops because friction slows it down. With no friction at all it would keep going.'],
-        ['Friction is always bad.', 'Friction is what lets you walk without slipping, lets a bike stop when you brake, and keeps the car\'s wheels gripping the ground. Without friction nothing could stop or turn.'],
-        ['A heavier push and a faster push are different things.', 'In the sim a bigger push just means the car sets off faster. Starting faster is why it rolls farther before friction brings it to a stop.'],
+        ['The car stops because the push is used up.', 'The push ends when the hand lets go. After that the car would go on for ever if there were no friction. It stops because friction slows it down.'],
+        ['The hand’s push stays in the car while it rolls.', 'Look at the arrows. After the white line the green arrow is gone. Only the red one is left.'],
+        ['Wheels take all the friction away.', 'Wheels make friction much smaller, but not zero. A little is left in the axles and under the wheels, so the car still stops.'],
+        ['Friction is always bad.', 'Without friction you could not walk, hold a pencil or stop a bicycle.'],
       ],
       id: [
-        ['Mobil berhenti karena dorongannya habis.', 'Dorongan hanya ada selama tangan menyentuh mobil. Setelah itu mobil terus meluncur sendiri dan hanya berhenti karena gesekan memperlambatnya. Tanpa gesekan sama sekali, mobil akan terus bergerak.'],
-        ['Gesekan selalu merugikan.', 'Gesekanlah yang membuatmu bisa berjalan tanpa terpeleset, membuat sepeda berhenti saat direm, dan membuat roda mobil mencengkeram tanah. Tanpa gesekan tidak ada yang bisa berhenti atau berbelok.'],
-        ['Dorongan yang lebih kuat dan dorongan yang lebih cepat adalah dua hal yang berbeda.', 'Di simulasi, dorongan yang lebih besar berarti mobil berangkat lebih cepat. Karena mulai lebih cepat, mobil meluncur lebih jauh sebelum gesekan menghentikannya.'],
+        ['Mobil berhenti karena dorongannya habis.', 'Dorongan sudah berakhir ketika tangan melepaskan mobil. Setelah itu mobil akan terus bergerak kalau tidak ada gesekan. Mobil berhenti karena gesekan memperlambatnya.'],
+        ['Dorongan tangan tersimpan di dalam mobil selama mobil menggelinding.', 'Lihat anak panahnya. Setelah garis putih anak panah hijau hilang. Yang tersisa hanya anak panah merah.'],
+        ['Roda menghilangkan semua gesekan.', 'Roda membuat gesekan jauh lebih kecil, tetapi tidak nol. Masih ada sedikit gesekan di poros dan di bawah roda, jadi mobil tetap berhenti.'],
+        ['Gesekan selalu merugikan.', 'Tanpa gesekan kamu tidak bisa berjalan, memegang pensil, atau mengerem sepeda.'],
       ],
     },
     realWorld: {
       en: [
-        'Ice skaters glide a long way with one push because ice is so smooth and has very little friction.',
-        'Bicycle brakes press rubber pads against the wheel to make lots of friction and stop the bike.',
-        'Shoes have bumpy soles to make more friction so you do not slip, and footballers wear studs for grip on wet grass.',
-        'Playground slides are made smooth and shiny so friction is small and you slide down easily.',
+        'A suitcase with wheels is easy to pull on a smooth floor. On a beach it is hard work.',
+        'People move a heavy cupboard on a board with small wheels, so that it rolls and does not slide.',
+        'The brakes of a bicycle press rubber against the rim or a pad against a disc. That friction slows the wheel down.',
+        'The soles of sports shoes are made to give a lot of friction, so that your feet do not slide away.',
       ],
       id: [
-        'Pemain seluncur es meluncur jauh dengan satu dorongan karena es sangat halus dan gesekannya sangat kecil.',
-        'Rem sepeda menekan bantalan karet ke roda untuk membuat gesekan besar dan menghentikan sepeda.',
-        'Sepatu mempunyai sol bergerigi supaya gesekannya lebih besar dan kamu tidak terpeleset, dan pemain sepak bola memakai sepatu berpul agar mencengkeram rumput basah.',
-        'Perosotan di taman bermain dibuat halus dan mengkilap supaya gesekannya kecil dan kamu mudah meluncur turun.',
+        'Koper beroda mudah ditarik di lantai yang halus. Di pantai koper itu berat ditarik.',
+        'Orang memindahkan lemari berat di atas papan beroda kecil, supaya lemari menggelinding dan tidak bergeser.',
+        'Rem sepeda menekan karet ke pelek atau bantalan ke cakram. Gesekan itu memperlambat roda.',
+        'Sol sepatu olahraga dibuat supaya gesekannya besar, sehingga kakimu tidak tergelincir.',
       ],
     },
     questions: {
       en: [
-        { q: 'You give the car a medium push on ice and then a medium push on carpet. Which time does the car go farther, and why?', a: 'On ice. The push is the same both times, so the car starts at the same speed. Ice is smooth and makes very little friction, so the car slows down slowly and rolls a long way. Carpet is rough and makes a lot of friction, so the car stops after about one metre.' },
-        { q: 'On sand, the car stops very quickly even with a big push. What does that tell you about sand?', a: 'Sand makes a lot of friction. Its grains rub against the wheels, so the car loses speed fast. A big push helps a little, but the car still stops much sooner than on wood or ice.' },
-        { q: 'Why does the car with the ramp go farther than the car without it, even though the push is the same?', a: 'Rolling down the ramp gives the car extra speed before it reaches the flat track. It arrives on the track faster than the push alone would make it, so it takes longer for friction to bring it to a stop.' },
+        { q: 'Why does the car go farther on tiles than on carpet with the same push?', a: 'At the white line the car is equally fast both times. On carpet the friction is bigger, because the wheels have to press the threads down. So the car loses its speed sooner.' },
+        { q: 'Rani tests carpet with a small push and wood with a big push. She says: “Wood is better for cars.” Is her test fair?', a: 'No. She changed two things, the floor and the push. She has to give the same push on both floors.' },
+        { q: 'You stop pedalling your bicycle on a flat road. What happens, and why?', a: 'The bicycle rolls on for a while and gets slower. Nothing pushes it any more, but friction and the air slow it down.' },
       ],
       id: [
-        { q: 'Kamu memberi mobil dorongan sedang di atas es, lalu dorongan sedang di atas karpet. Kapan mobil melaju lebih jauh, dan mengapa?', a: 'Di atas es. Dorongannya sama, jadi mobil mulai dengan kecepatan yang sama. Es halus dan gesekannya sangat kecil, jadi mobil melambat perlahan dan meluncur jauh. Karpet kasar dan gesekannya besar, jadi mobil berhenti setelah sekitar satu meter.' },
-        { q: 'Di atas pasir, mobil berhenti sangat cepat walaupun dorongannya besar. Apa artinya tentang pasir?', a: 'Pasir membuat gesekan yang besar. Butirannya bergesekan dengan roda, jadi mobil cepat kehilangan kecepatan. Dorongan besar sedikit membantu, tetapi mobil tetap berhenti jauh lebih cepat daripada di kayu atau es.' },
-        { q: 'Mengapa mobil dengan tanjakan melaju lebih jauh daripada mobil tanpa tanjakan, padahal dorongannya sama?', a: 'Meluncur menuruni tanjakan memberi mobil kecepatan tambahan sebelum sampai ke lintasan datar. Mobil tiba di lintasan lebih cepat daripada hanya dengan dorongan, jadi gesekan butuh waktu lebih lama untuk menghentikannya.' },
+        { q: 'Mengapa mobil bergerak lebih jauh di ubin daripada di karpet dengan dorongan yang sama?', a: 'Di garis putih mobil sama cepatnya. Di karpet gesekannya lebih besar karena roda harus menekan serat karpet. Jadi, kecepatan mobil lebih cepat habis.' },
+        { q: 'Rani menguji karpet dengan dorongan kecil dan kayu dengan dorongan besar. Katanya, “Kayu lebih baik untuk mobil.” Apakah percobaannya adil?', a: 'Tidak. Rani mengubah dua hal, yaitu lantai dan dorongan. Dorongannya harus sama di kedua lantai.' },
+        { q: 'Kamu berhenti mengayuh sepeda di jalan datar. Apa yang terjadi, dan mengapa?', a: 'Sepeda masih menggelinding sebentar dan makin lambat. Tidak ada lagi yang mendorongnya, tetapi gesekan dan udara memperlambatnya.' },
       ],
+    },
+    quiz: {
+      en: [
+        { q: 'The hand has let go. The car is rolling over the carpet and gets slower. Why?', options: [
+          { text: 'The push in the car is used up.', why: 'A push is not stored in the car. It ended when the hand let go.' },
+          { text: 'Things that move always want to stop.', why: 'A thing that moves goes on moving when no force slows it down. Try the floor without friction.' },
+          { text: 'Friction works against the movement.', why: 'Yes. Friction takes the speed away bit by bit.', right: true },
+        ] },
+        { q: 'Test it in the sim: Tiles, Medium push. How far does the car go with wheels that can turn, and how far with wheels held by tape?', options: [
+          { text: '100 cm and 10 cm', why: 'Yes. On the tiles of this sim, sliding gives ten times as much friction as rolling, so the car goes only a tenth of the way.', right: true },
+          { text: '100 cm and 100 cm', why: 'That would mean that the wheels do not matter. Test it with tape.' },
+          { text: '10 cm and 100 cm', why: 'You mixed them up. With tape the tyres rub over the floor, and the car stops soon.' },
+        ] },
+        { q: 'You want to move a heavy box of books across the classroom. What makes it easiest?', options: [
+          { text: 'Pull it over a carpet.', why: 'The box slides on the threads. That is a lot of friction.' },
+          { text: 'Put it on a board with wheels.', why: 'Yes. Now the box moves on wheels, and rolling has much less friction than sliding.', right: true },
+          { text: 'Put sand under it.', why: 'In loose sand the box digs in and has to push the sand away.' },
+        ] },
+        { q: 'Far out in space nothing touches a ball, not even air. An astronaut gives it a small push. What does the ball do?', options: [
+          { text: 'It goes on at the same speed.', why: 'Yes. There is no friction that could slow it down.', right: true },
+          { text: 'It stops as soon as the hand lets go.', why: 'The push ends then, but the movement does not.' },
+          { text: 'It gets slower and stops after a while.', why: 'Something would have to slow it down. Out there is no friction.' },
+        ] },
+      ],
+      id: [
+        { q: 'Tangan sudah melepaskan mobil. Mobil menggelinding di karpet dan makin lambat. Mengapa?', options: [
+          { text: 'Dorongan di dalam mobil habis.', why: 'Dorongan tidak tersimpan di dalam mobil. Dorongan berakhir ketika tangan melepaskan mobil.' },
+          { text: 'Benda yang bergerak selalu ingin berhenti.', why: 'Benda yang bergerak terus bergerak kalau tidak ada gaya yang memperlambatnya. Coba lantai tanpa gesekan.' },
+          { text: 'Gesekan melawan gerakannya.', why: 'Ya. Gesekan mengurangi kecepatannya sedikit demi sedikit.', right: true },
+        ] },
+        { q: 'Coba di simulasi: Ubin, Dorongan sedang. Sejauh apa mobil bergerak dengan roda yang bisa berputar, dan sejauh apa dengan roda yang ditahan selotip?', options: [
+          { text: '100 cm dan 10 cm', why: 'Ya. Di ubin dalam simulasi ini, gesekan saat bergeser sepuluh kali gesekan saat menggelinding, jadi jaraknya hanya sepersepuluh.', right: true },
+          { text: '100 cm dan 100 cm', why: 'Itu berarti rodanya tidak berpengaruh. Ujilah dengan selotip.' },
+          { text: '10 cm dan 100 cm', why: 'Ini terbalik. Dengan selotip, ban menggosok lantai dan mobil cepat berhenti.' },
+        ] },
+        { q: 'Kamu ingin memindahkan kotak buku yang berat ke seberang kelas. Cara mana yang paling mudah?', options: [
+          { text: 'Menariknya di atas karpet.', why: 'Kotak bergeser di atas serat karpet. Gesekannya besar.' },
+          { text: 'Menaruhnya di papan beroda.', why: 'Ya. Sekarang kotak bergerak di atas roda. Gesekan saat menggelinding jauh lebih kecil daripada saat bergeser.', right: true },
+          { text: 'Menaburkan pasir di bawahnya.', why: 'Di pasir, kotak terbenam sedikit dan harus menyingkirkan pasir.' },
+        ] },
+        { q: 'Jauh di luar angkasa tidak ada yang menyentuh sebuah bola, bahkan udara pun tidak. Seorang astronaut mendorongnya pelan. Apa yang terjadi pada bola itu?', options: [
+          { text: 'Bola terus bergerak dengan kecepatan yang sama.', why: 'Ya. Tidak ada gesekan yang memperlambatnya.', right: true },
+          { text: 'Bola berhenti begitu tangan melepaskannya.', why: 'Saat itu dorongannya berakhir, tetapi gerakannya tidak.' },
+          { text: 'Bola makin lambat dan akhirnya berhenti.', why: 'Harus ada yang memperlambatnya. Di sana tidak ada gesekan.' },
+        ] },
+      ],
+    },
+    teacher: {
+      en: {
+        goal: 'Students find out in a fair test how the floor, the push and the wheels change the distance, and explain that friction stops the car, not the end of the push.',
+        time: 'One lesson of 35 to 40 minutes. For grade 2 stop after step 2 of the lab.',
+        before: ['Let a real toy car roll over the classroom floor. Ask: who or what stopped it? Collect the answers and do not judge them yet.', 'Read the prediction aloud. Every child writes or draws the floor for the longest and for the shortest way.'],
+        during: ['Lab: 7 rows. Ask before each push: what did we change, and what stays the same?', 'Use “Slow motion” to show that the green push arrow is gone at the white line.', 'Look at the yellow dot on the wheel. When it goes round, the car rolls. When it does not, the car slides.'],
+        after: ['Go back to the first question: who or what stopped the car?', 'Do it with a real toy car: a book and a board as a ramp, a tape measure, floors at school, and three tries for each floor. The numbers will differ from the sim. The order of tiles and wood can change too, because it depends on how smooth they are.', 'Use the quiz as an oral check.'],
+        answers: ['Prediction: the longest way is on tiles and the shortest on sand.', 'Lab, medium push, wheels turn: carpet 31 cm, tiles 100 cm, sand 8 cm, wood 83 cm. Tiles: small push 51 cm, big push 165 cm. Tiles, big push, wheels taped: 17 cm.', 'Conclusion: a bigger push and a hard, even floor give a longer way. More friction (carpet, sand, taped wheels) stops the car sooner.', 'Try this 1: 5 tiles, because 5 × 20 cm = 100 cm.', 'Try this 2: there are 4 ways, all with wheels that turn: tiles with a small push (51 cm), carpet with a big push (52 cm), carpet with a ramp on 2 books (53 cm), wood with a ramp on 1 book (58 cm).', 'Try this 3: on wood the gaps get smaller and smaller. Without friction all gaps are the same (14 cm with a medium push), and the car does not stop. The picture ends at 2,000 cm.', 'If someone asks: with taped wheels the car does not go down the ramp. Friction holds it. On the made-up floor the wheels do not turn after a push, because there is nothing for them to grip.'],
+        listen: ['“The push ran out.” Ask: where is the hand now? What touches the car?', '“The wheels rub on the floor, so it stops.” Rolling wheels do not rub over the floor. The friction is in the axles and where the wheel presses into the floor. Only taped wheels rub.', 'Pairs who change the floor and the push together. Ask which of the two made the difference.'],
+        oneDevice: 'Show the sim on the big screen. Four groups each stand for one floor and hold up a card with their guess in centimetres. One child presses Push, the class reads the strip aloud, and a table on the board collects the numbers.',
+      },
+      id: {
+        goal: 'Siswa menemukan lewat percobaan yang adil bagaimana lantai, dorongan, dan roda mengubah jarak, serta menjelaskan bahwa mobil berhenti karena gesekan, bukan karena dorongannya habis.',
+        time: 'Satu jam pelajaran (35 sampai 40 menit). Untuk kelas 2, berhentilah setelah langkah 2.',
+        before: ['Gelindingkan mobil mainan sungguhan di lantai kelas. Tanyakan: siapa atau apa yang menghentikannya? Kumpulkan jawabannya dan jangan dinilai dulu.', 'Bacakan pertanyaan prediksi. Setiap anak menulis atau menggambar lantai untuk jarak terjauh dan terdekat.'],
+        during: ['Lab: 7 baris. Sebelum setiap dorongan tanyakan: apa yang kita ubah, dan apa yang tetap sama?', 'Pakai “Gerak lambat” untuk menunjukkan bahwa anak panah hijau hilang di garis putih.', 'Perhatikan titik kuning pada roda. Kalau titik itu berputar, mobil menggelinding. Kalau tidak, mobil bergeser.'],
+        after: ['Kembali ke pertanyaan pertama: siapa atau apa yang menghentikan mobil?', 'Lakukan dengan mobil mainan sungguhan: buku dan papan sebagai papan miring, meteran, lantai di sekolah, dan tiga kali percobaan untuk setiap lantai. Angkanya akan berbeda dari simulasi. Urutan ubin dan kayu juga bisa berubah, tergantung seberapa halus permukaannya.', 'Pakai soal kuis untuk tanya jawab lisan.'],
+        answers: ['Prediksi: paling jauh di ubin dan paling dekat di pasir.', 'Lab, dorongan sedang, roda berputar: karpet 31 cm, ubin 100 cm, pasir 8 cm, kayu 83 cm. Ubin: dorongan kecil 51 cm, dorongan besar 165 cm. Ubin, dorongan besar, roda diselotip: 17 cm.', 'Kesimpulan: dorongan yang lebih besar serta lantai yang keras dan rata membuat jaraknya lebih jauh. Gesekan yang lebih besar (karpet, pasir, roda diselotip) membuat mobil lebih cepat berhenti.', 'Coba ini 1: 5 ubin, karena 5 × 20 cm = 100 cm.', 'Coba ini 2: ada 4 cara, semuanya dengan roda yang berputar: ubin dengan dorongan kecil (51 cm), karpet dengan dorongan besar (52 cm), karpet dengan papan di atas 2 buku (53 cm), kayu dengan papan di atas 1 buku (58 cm).', 'Coba ini 3: di kayu jarak antartitik makin lama makin pendek. Tanpa gesekan semua jaraknya sama (14 cm dengan dorongan sedang) dan mobil tidak berhenti. Gambarnya berakhir di 2.000 cm.', 'Kalau ada yang bertanya: dengan roda diselotip, mobil tidak menuruni papan. Gesekan menahannya. Di lantai khayalan, roda tidak berputar setelah didorong karena tidak ada yang bisa dicengkeram.'],
+        listen: ['“Dorongannya habis.” Tanyakan: di mana tangannya sekarang? Apa yang menyentuh mobil?', '“Rodanya menggosok lantai, jadi berhenti.” Roda yang menggelinding tidak menggosok lantai. Gesekannya ada di poros dan di tempat roda menekan lantai. Hanya roda yang diselotip yang menggosok.', 'Kelompok yang mengubah lantai dan dorongan sekaligus. Tanyakan mana dari keduanya yang membuat perbedaan.'],
+        oneDevice: 'Tampilkan simulasinya di layar kelas. Empat kelompok masing-masing mewakili satu lantai dan mengangkat kartu berisi tebakan dalam sentimeter. Satu anak menekan Dorong, seluruh kelas membaca pita ukur dengan suara keras, dan hasilnya dikumpulkan dalam tabel di papan tulis.',
+      },
     },
   },
 };

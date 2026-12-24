@@ -3,8 +3,8 @@ export default {
   subject: 'mathematics',
   title: { en: 'Picture Graphs and Bar Charts', id: 'Diagram Gambar dan Batang' },
   description: {
-    en: 'Run a mini survey: favourite fruit, pets or how we get to school. Tap to add each vote and watch three pictures of the same data grow together: tally marks, a pictogram and a bar chart. Then answer questions like "Which is the most popular?" and "How many more chose apples than bananas?".',
-    id: 'Lakukan survei mini: buah kesukaan, hewan peliharaan atau cara ke sekolah. Ketuk untuk menambah tiap suara dan lihat tiga gambaran dari data yang sama tumbuh bersama: turus, piktogram dan diagram batang. Lalu jawab pertanyaan seperti "Mana yang paling banyak dipilih?" dan "Berapa lebih banyak yang memilih apel daripada pisang?".',
+    en: 'A crate full of mixed fruit. Sort it by tapping, and three pictures of the same data grow together: tally marks, a picture graph and a bar chart. Change the key of the picture graph and the scale of the bar chart, and find out how to read them. You can also ask your own class and show the answers in the same graphs.',
+    id: 'Sebuah peti berisi buah yang tercampur. Pilah buahnya dengan mengetuk, dan tiga gambaran dari data yang sama tumbuh bersama: turus, diagram gambar, dan diagram batang. Ubah keterangan diagram gambar dan skala diagram batang, lalu cari tahu cara membacanya. Kamu juga dapat menanyai teman sekelasmu dan menampilkan jawabannya pada diagram yang sama.',
   },
   topics: ['data', 'statistics', 'graphs'],
   grade: [1, 2, 3, 4],

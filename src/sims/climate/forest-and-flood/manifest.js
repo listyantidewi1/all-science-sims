@@ -3,8 +3,8 @@ export default {
   subject: 'climate',
   title: { en: 'Forest, Rain and Flood', id: 'Hutan, Hujan, dan Banjir' },
   description: {
-    en: 'Rain falls on a hillside above a village. When the hill is covered with trees, the roots and leaves soak up the rain and hold the soil. When the trees are cut down, the rain rushes straight down, carries the soil away and fills the river until it floods the houses. Move the sliders for forest and rain, watch the river, and press "Plant trees" to protect the village.',
-    id: 'Hujan turun di lereng bukit di atas sebuah desa. Saat bukit tertutup pohon, akar dan daun menyerap hujan dan menahan tanah. Saat pohon ditebang, hujan langsung mengalir deras ke bawah, membawa tanah, dan memenuhi sungai sampai membanjiri rumah-rumah. Geser pengatur hutan dan hujan, perhatikan sungainya, dan tekan "Tanam pohon" untuk melindungi desa.',
+    en: 'The same rain falls on two slopes above two villages. One slope has forest, the other one has been cleared. Follow the water: some stays on the leaves, some soaks into the soil, some runs down to the river. Choose how much it rains and how much forest there is, and find out what a forest can do for the village and what it cannot do.',
+    id: 'Hujan yang sama turun di dua lereng di atas dua desa. Lereng yang satu berhutan, lereng yang lain sudah gundul. Ikuti airnya: ada yang tertahan di daun, ada yang meresap ke tanah, dan ada yang mengalir ke sungai. Atur banyaknya hujan dan luas hutannya, lalu cari tahu apa yang dapat dan apa yang tidak dapat dilakukan hutan untuk desa itu.',
   },
   topics: ['forests', 'floods', 'erosion', 'water cycle', 'climate mitigation'],
   grade: [3, 4],

@@ -9,6 +9,29 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.25.0] — The first eight rebuilt primary sims of this round
+
+### Changed
+
+Eight more sims for primary classes are rebuilt: pictures that look like the real things, a lab with prediction, steps, table and conclusion, a quiz that explains each answer, notes for the teacher, and all texts in English and Indonesian.
+
+- **Number Line Jumps**: a wooden strip and a frog for sums up to 10, 20 or 100. Children jump, guess where the frog lands, or look for the shortest way to a flag. The sim names the typical mistake of counting the start as the first jump.
+- **Tell the Time**: hands, digital time, time of day and spoken words belong together, with the trap between "half past three" and "setengah empat". Elapsed time is shown as jumps, with numbers that no longer lie on each other.
+- **Place Value Blocks**: ones, tens, hundreds and thousands in true proportion. Ten blocks are traded for one and back by hand. The 0 as place holder and comparing two numbers have their own tasks.
+- **Picture Graphs and Bar Charts**: a crate of fruit to sort. Tally marks, a picture graph with a key and a bar chart grow together from the same data. A scale that does not start at 0 is shown as a trap.
+- **Push the Car: Friction**: a toy car rolls, or slides with its wheels held by tape, over tiles, wood, carpet and sand beside a strip in centimetres.
+- **Life Cycles**: picture cards of a butterfly, grasshopper, frog, chicken and mung bean to sort into a ring, and the days of each stage. The grasshopper has no chrysalis.
+- **My Weather Station**: a thermometer, rain gauge, wind vane and wind sock that students read themselves, in the dry and the rainy season.
+- **Forest, Rain and Flood**: the same storm on a slope with forest and on a cleared one, with a river to read on a staff, also when the soil is already wet.
+
+### Fixed
+
+- **Push the Car: Friction** mixed up rolling and sliding: it used friction values of sliding for a rolling car. The distances are now those of a toy car. The friction values are estimates, and the texts say that real floors differ.
+- **My Weather Station**: the wind no longer comes from a random side. In the dry season it comes mostly from the east or southeast, in the rainy season from the west or northwest, as on Java.
+- **Forest, Rain and Flood**: the rain adds up (kept by leaves + soaked in + ran off), and the idea that a forest stops every flood is gone.
+- The empty lab table no longer runs out of its box on a phone.
+
+
 ## [1.24.1] — A finger on the picture scrolls the page
 
 ### Fixed

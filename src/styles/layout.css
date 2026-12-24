@@ -506,7 +506,8 @@ main {
 .lab-table th:first-child, .lab-table td:first-child,
 .lab-table th:last-child, .lab-table td:last-child { text-align: center; }
 .lab-num { color: var(--color-muted); }
-.lab-empty {
+.lab-table .lab-empty {
+  white-space: normal; /* a whole sentence: it may take two lines on a phone */
   text-align: center !important;
   color: var(--color-muted);
   font-style: italic;

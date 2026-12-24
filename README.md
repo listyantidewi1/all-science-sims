@@ -106,7 +106,7 @@ Counts overlap because many sims span two levels. Primary sims use big controls,
 | Bernoulli's Principle | A pipe narrows in the middle — the fluid speeds up to maintain volume flow, and pressure drops. |
 | Series & Parallel Circuits | Three light bulbs, a battery, switches you can flip. |
 | Float or Sink? | Guess whether eleven real things float or sink, drop them in a tank, and find the rule from weight and size; add salt to the water. |
-| Push the Car: Friction | Give a toy car a small, medium or big push and watch how far it rolls. |
+| Push the Car: Friction | Push a toy car, or let it roll down a ramp, and measure how far it goes on tiles, wood, carpet and sand, with turning or taped wheels. |
 | Energy Transfers | Reshape a roller-coaster track by dragging its control points, then release a cart from a chosen height. |
 | Build an Electromagnet | Wind a coil around a core, connect a battery pack and flip the switch. |
 | Light the Bulb | One loop with batteries, a switch, bulbs, two meters and a gap: find out what conducts and what makes the light brighter. |
@@ -218,7 +218,7 @@ Counts overlap because many sims span two levels. Primary sims use big controls,
 | The Food Journey | Press Eat and follow one bite of food through the body: the mouth chews it, the food pipe pushes it down, the stomach churns it with acid, the small intestine takes the good parts into the blood, the large intestine takes back water, and the rest goes out. |
 | How We Breathe | A bell-jar lung model with balloons for lungs and a rubber sheet for the diaphragm sits next to a real chest. |
 | Grow a Plant | A fair test with two beans: change only light, water or warmth and compare the plants from seed to pods. |
-| Life Cycles | Pick a butterfly, a frog, or a bean plant. |
+| Life Cycles | Put the stages of a butterfly, a grasshopper, a frog, a chicken or a mung bean in order, and follow the days of each stage. |
 | Fermentation Lab | Mix yeast and sugar in a flask, stretch a balloon over the neck and watch carbon dioxide inflate it. |
 | Two Loops of Blood | Watch blood travel twice through the heart on every round trip: a short loop to the lungs to pick up oxygen and a long loop around the body to deliver it. |
 | The Kidney Filter | Follow water, glucose, salt and urea through a single nephron: filtered out of the blood in the glomerulus, reabsorbed along the tubule, and what is left leaves as urine. |
@@ -263,7 +263,7 @@ Counts overlap because many sims span two levels. Primary sims use big controls,
 | Rock Cycle | Particles representing minerals flow between three rock types — igneous, sedimentary, metamorphic — and back to magma. |
 | Star Life Cycle | Pick a star's mass and watch it walk through the H-R diagram from protostar to main sequence to giant to its final fate. |
 | Volcano Types | Magma viscosity and gas content determine what kind of volcano you get. |
-| My Weather Station | Be the weather reporter! |
+| My Weather Station | Read a thermometer, a rain gauge and a wind vane, keep a diary, and compare the dry and the rainy season on Java. |
 | Earthquake Waves | Place an earthquake on a map and watch P and S waves spread out at different speeds. |
 | Air Pressure and Weather | Drag a HIGH and a LOW pressure centre around a simple weather map. |
 | Day and Night | Turn the Earth in the sunlight, read the clocks of five cities and measure the shadow of a one-metre stick. |
@@ -397,16 +397,16 @@ Counts overlap because many sims span two levels. Primary sims use big controls,
 | Translate, Reflect, Rotate, Dilate | Drag the corners of a triangle or quadrilateral on a coordinate grid, then choose a transformation: slide it by (dx, dy), reflect it in the x-axis, y-axis or the line y = x, rotate it by 90°, 180° or 270° about the origin or a centre you pick, or enlarge it by a factor k. |
 | Angle Explorer | Drag the arm around and watch the protractor read the angle in degrees. |
 | Area and Perimeter | Drag the corners of a rectangle on a square grid and watch the unit squares get counted one by one. |
-| Picture Graphs and Bar Charts | Run a mini survey: favourite fruit, pets or how we get to school. |
+| Picture Graphs and Bar Charts | Sort a crate of fruit, or ask your class, and watch tally marks, a picture graph with a key and a bar chart grow together. |
 | Circle Explorer | Change the radius with a slider and drag the point on the rim to open or close a central angle. |
-| Tell the Time | Drag the hands of a big clock and read the time on the digital display and in words. |
+| Tell the Time | Turn the hands of a wall clock, read the time in digits and in words, and count how much time has passed. |
 | Fill the Box | Choose how long, how wide and how tall a glass box is, then watch little cubes fill it up one layer at a time. |
 | Integers | Walk a little figure along a number line from −20 to 20. |
 | Equation Balance | An equation is a balanced scale: bags that each hide the same unknown number x sit on the pans with unit weights. |
 | Mean, Median, Mode | Build a data set on a dot plot by clicking, dragging and nudging dots, and watch the mean (shown as the balance point of a seesaw), median, mode and range update instantly. |
 | Multiplication Arrays | Build a rectangle of dots with the rows and columns sliders and see the multiplication fact it shows, like 6 × 4 = 24. |
-| Number Line Jumps | Help the frog hop along a number line from 0 to 100. |
-| Place Value Blocks | Build any number up to 10,000 out of blocks: small cubes for ones, rods for tens, flats for hundreds and big cubes for thousands. |
+| Number Line Jumps | Let a frog jump along a wooden number line up to 10, 20 or 100, guess where it lands, and find the shortest way to a flag. |
+| Place Value Blocks | Build numbers up to 9,999 with wooden blocks, trade ten for one and back, and see what the 0 is for. |
 | Similar and Congruent Triangles | Drag the corners of two triangles on a grid and watch their side lengths, side ratios and angles update live. |
 | Surface Area and Volume | Pick a solid: a box, a triangular prism, a cylinder, a sphere, a square pyramid or a cone. |
 | Exponentials and Logarithms | Plot y = a·bˣ with sliders for a and b, drag a point along the curve and read off the doubling time or half-life. |
@@ -489,7 +489,7 @@ Counts overlap because many sims span two levels. Primary sims use big controls,
 | El Niño / La Niña (ENSO) | The Pacific basin oscillates between three states: La Niña (warm pool piles up west, strong easterlies), Neutral, and El Niño (warm water sloshes east, easterlies fail). |
 | Methane vs CO₂ | A pulse of methane is ~80× more warming than the same mass of CO₂ over 20 years — but methane decays from the atmosphere with a 12-year e-folding time, while CO₂ lingers for centuries. |
 | Ozone Layer & CFCs | Stratospheric ozone (O₃) is created and destroyed naturally by the Chapman cycle. |
-| Forest, Rain and Flood | Rain falls on a hillside above a village. |
+| Forest, Rain and Flood | Send the same storm over a slope with forest and a cleared one, follow where the rain goes, and read the river on a staff. |
 | Energy Saver House | Look inside a house and switch its appliances on and off: lights, air conditioner, fan, TV, fridge and water heater. |
 
 ---

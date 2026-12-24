@@ -3,8 +3,8 @@ export default {
   subject: 'earth-space',
   title: { en: 'My Weather Station', id: 'Stasiun Cuaca Saya' },
   description: {
-    en: 'Be the weather reporter! Pick a season and press New day. The sky, clouds, rain and wind change. Read the four instruments: a thermometer for heat, a rain gauge for rain, a flag for wind, and a cloud gauge. Write down the weather for each day and compare the seasons.',
-    id: 'Jadilah pelapor cuaca! Pilih musim dan tekan Hari baru. Langit, awan, hujan, dan angin berubah. Baca keempat alatnya: termometer untuk panas, penakar hujan untuk hujan, bendera untuk angin, dan pengukur awan. Catat cuaca setiap hari dan bandingkan musim-musimnya.',
+    en: 'Keep a weather diary at a small weather station. Read the thermometer, the rain gauge and the wind vane, and write your readings down. Press New day for other weather, or move the time to see how one day goes on. Compare the dry season and the rainy season of a town on Java. You can also visit a town with four seasons.',
+    id: 'Buatlah buku harian cuaca di sebuah stasiun cuaca kecil. Baca termometer, penakar hujan, dan penunjuk arah angin, lalu tulis bacaanmu. Tekan Hari baru untuk cuaca yang lain, atau geser waktunya untuk melihat jalannya satu hari. Bandingkan musim kemarau dan musim hujan di sebuah kota di Jawa. Kamu juga bisa mengunjungi kota dengan empat musim.',
   },
   details: () => import('./details.js'),
   topics: ['weather', 'seasons', 'measurement'],
