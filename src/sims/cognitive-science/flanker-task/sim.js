@@ -157,8 +157,7 @@ export function mount(rootEl) {
     ctx.textAlign = 'left';
 
     const total = CONDS.reduce((n, k) => n + state.stats[k].n, 0);
-    ctx.fillStyle = 'rgba(0,0,0,0.55)';
-    ctx.fillRect(8, 8, 300, 42);
+    cv.readout(8, 8, 300, 42);
     ctx.fillStyle = '#fff';
     ctx.font = 'bold 12px ui-monospace, Menlo, Consolas, monospace';
     ctx.fillText(`spacing ${params.spacing}   ${params.pCong}% congruent   trials ${total}`, 16, 25);

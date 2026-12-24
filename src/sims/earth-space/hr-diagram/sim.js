@@ -176,8 +176,7 @@ export function mount(rootEl) {
     ctx.restore();
 
     // Readout
-    ctx.fillStyle = 'rgba(0,0,0,0.6)';
-    ctx.fillRect(8, 8, 280, 50);
+    cv.readout(8, 8, 280, 50);
     ctx.fillStyle = '#fff';
     ctx.font = 'bold 12px system-ui, -apple-system, Roboto, sans-serif';
     const stages = ['Main sequence', 'Red giant', params.mass < 8 ? 'AGB / planetary' : 'Supergiant', params.mass < 8 ? 'White dwarf' : 'Neutron star'];

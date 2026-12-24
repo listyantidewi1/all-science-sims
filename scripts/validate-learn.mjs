@@ -18,6 +18,20 @@ for (const f of process.argv.slice(2)) {
     if (!strs(L.realWorld?.[lang], 2, 6)) fail(f, `realWorld.${lang} needs 2-6 items`);
     const qs = L.questions?.[lang];
     if (!Array.isArray(qs) || qs.length < 2 || !qs.every((q) => q && typeof q.q === 'string' && typeof q.a === 'string' && q.q.trim() && q.a.trim())) fail(f, `questions.${lang} needs >=2 {q, a}`);
+    const quiz = L.quiz?.[lang], other = L.quiz?.en;
+    if (L.quiz) {
+      if (!Array.isArray(quiz) || quiz.length < 3 || quiz.length > 4) fail(f, `quiz.${lang} needs 3-4 questions`);
+      else quiz.forEach((x, i) => {
+        const o = x.options;
+        if (!x.q?.trim() || !Array.isArray(o) || o.length < 3 || o.length > 4 || !o.every((y) => y.text?.trim() && y.why?.trim())) fail(f, `quiz.${lang}[${i}] needs q and 3-4 options { text, why }`);
+        else if (o.filter((y) => y.right).length !== 1) fail(f, `quiz.${lang}[${i}] needs exactly one right option`);
+        else if (o.findIndex((y) => y.right) !== other?.[i]?.options?.findIndex((y) => y.right)) fail(f, `quiz.${lang}[${i}] has its right option in another place than in English`);
+      });
+    }
+    if (L.teacher) for (const k of ['goal', 'time', 'before', 'during', 'after', 'answers', 'listen', 'oneDevice']) {
+      const v = L.teacher[lang]?.[k];
+      if (!(typeof v === 'string' ? v.trim() : v?.length)) fail(f, `teacher.${lang}.${k} missing`);
+    }
     if (!L.figure || typeof L.figure.svg !== 'function') { if (lang === 'en') fail(f, 'figure.svg must be a function (lang) => svg string'); }
     else {
       let svg = '';

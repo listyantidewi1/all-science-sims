@@ -40,6 +40,8 @@ export function dragHandle(canvas, opts) {
 
   const baseCursor = canvas.style.cursor || cursor;
   let active = null;
+  let finger = null; // the pointer that drags: a second finger, or the hand that holds the pen, must not take the handle over
+  let kind = null;
 
   // Without this, a touch drag scrolls the page instead of moving the handle.
   canvas.style.touchAction = 'none';
@@ -47,17 +49,36 @@ export function dragHandle(canvas, opts) {
   function localPos(e) {
     const r = canvas.getBoundingClientRect();
     return {
-      x: (e.clientX - r.left) * (canvas.width / r.width) / (window.devicePixelRatio || 1),
-      y: (e.clientY - r.top) * (canvas.height / r.height) / (window.devicePixelRatio || 1),
+      x: (e.clientX - r.left) * (canvas.width / r.width) / perUnit(),
+      y: (e.clientY - r.top) * (canvas.height / r.height) / perUnit(),
     };
+  }
+  // On a phone the sim draws on a wider sheet that is shown smaller (see canvas.js).
+  const unit = () => canvas.unit || 1;
+  const perUnit = () => (window.devicePixelRatio || 1) * unit();
+
+  /** What lies under the pointer. A finger is wide: when it lands beside a handle, look around it. */
+  function hitNear(e, p) {
+    const hit = hitTest(p.x, p.y);
+    if (hit != null || e.pointerType !== 'touch') return hit;
+    for (const far of [8, 16]) {
+      for (let a = 0; a < 8; a++) {
+        const near = hitTest(p.x + (Math.cos((a * Math.PI) / 4) * far) / unit(), p.y + (Math.sin((a * Math.PI) / 4) * far) / unit());
+        if (near != null) return near;
+      }
+    }
+    return null;
   }
 
   function down(e) {
+    if (active != null && (!e.isPrimary || (e.pointerId !== finger && e.pointerType !== kind))) return;
     const p = localPos(e);
-    const id = hitTest(p.x, p.y);
+    const id = hitNear(e, p);
     if (id == null) return;
     e.preventDefault();
     active = id;
+    finger = e.pointerId;
+    kind = e.pointerType;
     canvas.style.cursor = grabbingCursor;
     if (canvas.setPointerCapture && e.pointerId != null) {
       try { canvas.setPointerCapture(e.pointerId); } catch {}
@@ -74,12 +95,13 @@ export function dragHandle(canvas, opts) {
       }
       return;
     }
+    if (e.pointerId !== finger) return;
     const p = localPos(e);
     onDrag?.(active, p.x, p.y);
   }
 
-  function up() {
-    if (active == null) return;
+  function up(e) {
+    if (active == null || e.pointerId !== finger) return;
     const id = active;
     active = null;
     canvas.style.cursor = baseCursor;
@@ -163,7 +185,7 @@ export function dragHandle(canvas, opts) {
         }
         const label = h.label || String(h.id);
         if (b.getAttribute('aria-label') !== label) b.setAttribute('aria-label', label);
-        b.style.transform = `translate(${(offX + h.x).toFixed(1)}px, ${(offY + h.y).toFixed(1)}px)`;
+        b.style.transform = `translate(${(offX + h.x * unit()).toFixed(1)}px, ${(offY + h.y * unit()).toFixed(1)}px)`;
       }
       for (const [key, b] of buttons) {
         if (!seen.has(key)) { b.remove(); buttons.delete(key); }

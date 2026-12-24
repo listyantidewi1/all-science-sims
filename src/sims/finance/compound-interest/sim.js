@@ -2,6 +2,7 @@ import { createCanvas, loop } from '../../../lib/canvas.js';
 import { slider, select, button, row } from '../../../lib/controls.js';
 import { hoverProbe, drawCrosshair } from '../../../lib/chart.js';
 import { labPanel } from '../../../lib/lab.js';
+import { num } from '../../../i18n/index.js';
 
 export function mount(rootEl) {
   const canvasWrap = document.createElement('div');
@@ -100,9 +101,9 @@ export function mount(rootEl) {
     ctx.fillStyle = 'rgba(0,0,0,0.55)';
     ctx.fillRect(8, 8, 320, 76);
     const lines = [
-      ['rgba(120,130,150,0.85)', `Principal contributed: $${r.finalPrincipal.toLocaleString(undefined, {maximumFractionDigits:0})}`],
-      ['#ec4899',                  `Simple interest:        $${r.finalSimple.toLocaleString(undefined, {maximumFractionDigits:0})}`],
-      ['#eab308',                  `Compound interest:    $${r.finalCompound.toLocaleString(undefined, {maximumFractionDigits:0})}`],
+      ['rgba(120,130,150,0.85)', `Principal contributed: $${num(r.finalPrincipal, 0)}`],
+      ['#ec4899',                  `Simple interest:        $${num(r.finalSimple, 0)}`],
+      ['#eab308',                  `Compound interest:    $${num(r.finalCompound, 0)}`],
     ];
     let yy = 26;
     for (const [c, t] of lines) {
@@ -155,9 +156,9 @@ export function mount(rootEl) {
       y: y + h - (cv_ / maxY) * h,
       label: [
         `Year ${yr.toFixed(1)}`,
-        `Compound: $${cv_.toLocaleString(undefined, {maximumFractionDigits:0})}`,
-        `Simple:   $${sv.toLocaleString(undefined, {maximumFractionDigits:0})}`,
-        `Contributed: $${pv.toLocaleString(undefined, {maximumFractionDigits:0})}`,
+        `Compound: $${num(cv_, 0)}`,
+        `Simple:   $${num(sv, 0)}`,
+        `Contributed: $${num(pv, 0)}`,
       ],
     };
   });

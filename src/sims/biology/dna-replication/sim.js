@@ -162,8 +162,7 @@ export function mount(rootEl) {
     ctx.fillText("5' → 3' template → lagging strand (← Okazaki fragments grow 5'→3' away from the fork)", 30, cyBot + baseSize / 2 + 22);
 
     // Info
-    ctx.fillStyle = 'rgba(0,0,0,0.6)';
-    ctx.fillRect(8, 8, 280, 28);
+    cv.readout(8, 8, 280, 28);
     ctx.fillStyle = '#fff';
     ctx.font = 'bold 12px ui-monospace, Menlo, Consolas, monospace';
     ctx.fillText(`Replicated: ${Math.floor(forkPos)}/${LEN} bp    fragments: ${fragments}`, 16, 28);

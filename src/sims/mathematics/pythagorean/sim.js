@@ -107,8 +107,7 @@ export function mount(rootEl) {
     ctx.fillText(`c = ${c.toFixed(2)}`, (p.B.x + p.C.x) / 2 + 10, (p.B.y + p.C.y) / 2);
 
     // Equation
-    ctx.fillStyle = 'rgba(0,0,0,0.6)';
-    ctx.fillRect(8, 8, 320, 36);
+    cv.readout(8, 8, 320, 36);
     ctx.fillStyle = '#fff';
     ctx.font = 'bold 13px ui-monospace, Menlo, Consolas, monospace';
     ctx.fillText(`a² + b² = c²`, 16, 28);

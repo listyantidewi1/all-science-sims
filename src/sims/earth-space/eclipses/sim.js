@@ -86,8 +86,7 @@ export function mount(rootEl) {
     // Diagnose eclipse
     const text = diagnose(sunSx, cy, params.sunR, earthSx, cy, params.earthR, moonSx, moonSy, params.moonR);
     ctx.font = 'bold 14px system-ui, -apple-system, Roboto, sans-serif';
-    ctx.fillStyle = 'rgba(0,0,0,0.6)';
-    ctx.fillRect(8, 8, Math.max(280, ctx.measureText(text).width + 16), 30);
+    cv.readout(8, 8, Math.max(280, ctx.measureText(text).width + 16), 30);
     ctx.fillStyle = '#fff';
     ctx.fillText(text, 16, 28);
 

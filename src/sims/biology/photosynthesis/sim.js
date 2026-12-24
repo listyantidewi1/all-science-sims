@@ -120,8 +120,7 @@ export function mount(rootEl) {
 
     // info
     const r = rate();
-    ctx.fillStyle = 'rgba(0,0,0,0.6)';
-    ctx.fillRect(8, 8, 280, 60);
+    cv.readout(8, 8, 280, 60);
     ctx.fillStyle = '#fff';
     ctx.font = 'bold 14px system-ui, -apple-system, Roboto, sans-serif';
     ctx.fillText(`Photosynthesis rate: ${(r * 100).toFixed(0)}%`, 16, 28);

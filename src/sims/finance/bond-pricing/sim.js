@@ -45,8 +45,7 @@ export function mount(rootEl) {
 
     const price = bondPrice(params.yield, params.years, params.couponRate, params.face);
     const status = price > params.face ? 'Premium' : price < params.face ? 'Discount' : 'Par';
-    ctx.fillStyle = 'rgba(0,0,0,0.6)';
-    ctx.fillRect(8, 8, 320, 44);
+    cv.readout(8, 8, 320, 44);
     ctx.fillStyle = '#fff';
     ctx.font = 'bold 13px ui-monospace, Menlo, Consolas, monospace';
     ctx.fillText(`Price: $${price.toFixed(2)}    (${status})`, 16, 28);

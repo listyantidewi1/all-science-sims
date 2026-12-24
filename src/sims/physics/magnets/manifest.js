@@ -3,8 +3,8 @@ export default {
   subject: 'physics',
   title: { en: 'Magnets', id: 'Magnet' },
   description: {
-    en: 'Drag two bar magnets around. When a red end meets a blue end they snap together. When two red ends (or two blue ends) meet, they push each other away! Then drag a magnet over the tray of things: a nail, a paper clip, a coin, a toy and more. Which ones stick?',
-    id: 'Geser dua magnet batang. Ketika ujung merah bertemu ujung biru, keduanya menempel. Ketika dua ujung merah (atau dua ujung biru) bertemu, keduanya saling mendorong! Lalu geser magnet ke atas nampan berisi paku, penjepit kertas, koin, mainan, dan lainnya. Mana yang menempel?',
+    en: 'Slide two bar magnets together, turn them around and see what they do to each other. A ruler shows the gap, and arrows show the force. Then bring sixteen things to a magnet, from a paper clip to a gold ring. Which ones stick?',
+    id: 'Dekatkan dua magnet batang, balik magnetnya, dan lihat apa yang terjadi. Penggaris menunjukkan jaraknya, dan anak panah menunjukkan gayanya. Lalu dekatkan enam belas benda ke magnet, dari klip kertas sampai cincin emas. Mana yang menempel?',
   },
   topics: ['magnetism', 'forces', 'materials'],
   grade: [3, 4, 5],

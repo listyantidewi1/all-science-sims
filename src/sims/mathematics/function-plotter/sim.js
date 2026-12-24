@@ -74,8 +74,7 @@ export function mount(rootEl) {
     ctx.stroke();
 
     // formula
-    ctx.fillStyle = 'rgba(0,0,0,0.55)';
-    ctx.fillRect(8, 8, 320, 28);
+    cv.readout(8, 8, 320, 28);
     ctx.fillStyle = '#fff';
     ctx.font = 'bold 13px ui-monospace, Menlo, Consolas, monospace';
     ctx.fillText(formula(), 16, 28);

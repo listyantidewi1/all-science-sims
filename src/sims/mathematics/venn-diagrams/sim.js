@@ -7,8 +7,8 @@ const UNIVERSE = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12']
 
 const PRESETS = {
   custom: null,
-  even: { name: 'Sets', desc: 'A=multiples of 2, B=multiples of 3, C=>5', test: (n) => ({ A: n % 2 === 0, B: n % 3 === 0, C: n > 5 }) },
-  primes: { name: 'Sets', desc: 'A=primes, B=>5, C=odd', test: (n) => ({ A: [2,3,5,7,11].includes(n), B: n > 5, C: n % 2 === 1 }) },
+  even: { name: 'Sets', desc: 'A = multiples of 2, B = multiples of 3, C = numbers above 5', test: (n) => ({ A: n % 2 === 0, B: n % 3 === 0, C: n > 5 }) },
+  primes: { name: 'Sets', desc: 'A = primes, B = numbers above 5, C = odd numbers', test: (n) => ({ A: [2,3,5,7,11].includes(n), B: n > 5, C: n % 2 === 1 }) },
 };
 
 const OPS = {
@@ -69,7 +69,7 @@ export function mount(rootEl) {
     ctx.fillRect(0, 0, W, H);
 
     // Universe rectangle
-    const padX = 50, padY = 70;
+    const padX = Math.min(50, W * 0.05), padY = 34;
     ctx.fillStyle = 'rgba(255,255,255,0.04)';
     ctx.fillRect(padX, padY, W - padX * 2, H - padY * 2);
     ctx.strokeStyle = 'rgba(120,130,150,0.5)';
@@ -79,30 +79,30 @@ export function mount(rootEl) {
     ctx.fillText('Universe U', padX + 8, padY - 6);
 
     // Three circles
-    const cx = W / 2, cy = H / 2;
-    const r = Math.min(W, H) * 0.20;
+    const r = Math.min(W - padX * 2, H - padY * 2) * 0.28;
+    const cx = W / 2, cy = H / 2 - r * 0.125;
     const dx = r * 0.7;
     const dy = r * 0.5;
     const A = { x: cx - dx, y: cy - dy, r, label: 'A' };
     const B = { x: cx + dx, y: cy - dy, r, label: 'B' };
     const C = { x: cx, y: cy + dy * 1.5, r, label: 'C' };
 
-    // Highlight regions in op
-    for (let bits = 1; bits < 8; bits++) {
-      const inA = !!(bits & 4), inB = !!(bits & 2), inC = !!(bits & 1);
-      if (!inOp({ A: inA, B: inB, C: inC })) continue;
-      // Draw a region by clipping to the appropriate combination.
+    // The regions of the operation: cut out by the circles themselves, so their edges are exact.
+    const box = [padX, padY, W - padX * 2, H - padY * 2];
+    ctx.fillStyle = 'rgba(251,191,36,0.36)';
+    for (let bits = 0; bits < 8; bits++) {
+      const flags = [!!(bits & 4), !!(bits & 2), !!(bits & 1)];
+      if (!inOp({ A: flags[0], B: flags[1], C: flags[2] })) continue;
       ctx.save();
-      ctx.beginPath();
-      ctx.arc(A.x, A.y, A.r, 0, Math.PI * 2); ctx.arc(B.x, B.y, B.r, 0, Math.PI * 2); ctx.arc(C.x, C.y, C.r, 0, Math.PI * 2);
-      ctx.fillStyle = 'rgba(251,191,36,0.25)';
-      ctx.fill('evenodd');
+      [A, B, C].forEach((c, i) => {
+        ctx.beginPath();
+        if (!flags[i]) ctx.rect(...box); // outside the circle: the box with a hole
+        ctx.arc(c.x, c.y, c.r, 0, Math.PI * 2);
+        ctx.clip('evenodd');
+      });
+      ctx.fillRect(...box);
       ctx.restore();
     }
-    // Cleanest method: paint regions by sampling pixels — overkill. Instead,
-    // visually approximate by stroking circle outlines + showing inOp regions
-    // via re-drawing each region's text. We re-render the highlight more carefully:
-    paintRegions(ctx, A, B, C);
 
     // Circle outlines
     drawCircle(ctx, A, '#0ea5e9');
@@ -114,8 +114,8 @@ export function mount(rootEl) {
       const list = membersInRegion(inA, inB, inC);
       if (list.length === 0) return;
       const center = regionCenter(A, B, C, inA, inB, inC);
-      ctx.fillStyle = inOp({ A: inA, B: inB, C: inC }) ? '#fbbf24' : '#fff';
-      ctx.font = 'bold 11px ui-monospace, Menlo, Consolas, monospace';
+      ctx.fillStyle = inOp({ A: inA, B: inB, C: inC }) ? '#fde68a' : '#fff';
+      ctx.font = 'bold 13px ui-monospace, Menlo, Consolas, monospace';
       ctx.textAlign = 'center';
       ctx.fillText(list.join(', '), center.x, center.y);
       ctx.textAlign = 'left';
@@ -125,31 +125,13 @@ export function mount(rootEl) {
     }
 
     // Header
-    ctx.fillStyle = 'rgba(0,0,0,0.55)';
-    ctx.fillRect(8, 8, W - 16, 50);
+    cv.readout(8, 8, W - 16, 50);
     ctx.fillStyle = '#fff';
     ctx.font = 'bold 14px ui-monospace, Menlo, Consolas, monospace';
     ctx.fillText(`Operation: ${OPS[params.op]}`, 16, 30);
     ctx.fillStyle = 'rgba(120,130,150,0.85)';
     ctx.font = '11px ui-monospace, Menlo, Consolas, monospace';
     ctx.fillText(preset().desc, 16, 48);
-  }
-
-  function paintRegions(ctx, A, B, C) {
-    // Approximate fill by sampling a low-res grid and painting cells where inOp is true.
-    const W = cv.width, H = cv.height;
-    const step = 4;
-    for (let y = 60; y < H - 50; y += step) {
-      for (let x = 30; x < W - 30; x += step) {
-        const inA = (x - A.x) ** 2 + (y - A.y) ** 2 < A.r * A.r;
-        const inB = (x - B.x) ** 2 + (y - B.y) ** 2 < B.r * B.r;
-        const inC = (x - C.x) ** 2 + (y - C.y) ** 2 < C.r * C.r;
-        if (inOp({ A: inA, B: inB, C: inC })) {
-          ctx.fillStyle = 'rgba(251,191,36,0.22)';
-          ctx.fillRect(x, y, step, step);
-        }
-      }
-    }
   }
 
   function drawCircle(ctx, c, color) {
@@ -169,10 +151,10 @@ export function mount(rootEl) {
     if (inA && inB && !inC) return { x: (A.x + B.x) / 2, y: A.y - 6 };
     if (inA && !inB && inC) return { x: (A.x + C.x) / 2 - 8, y: (A.y + C.y) / 2 + 6 };
     if (!inA && inB && inC) return { x: (B.x + C.x) / 2 + 8, y: (B.y + C.y) / 2 + 6 };
-    if (inA && !inB && !inC) return { x: A.x - A.r * 0.7, y: A.y };
-    if (!inA && inB && !inC) return { x: B.x + B.r * 0.7, y: B.y };
-    if (!inA && !inB && inC) return { x: C.x, y: C.y + C.r * 0.7 };
-    return { x: 80, y: 80 };
+    if (inA && !inB && !inC) return { x: A.x - A.r * 0.45, y: A.y };
+    if (!inA && inB && !inC) return { x: B.x + B.r * 0.45, y: B.y };
+    if (!inA && !inB && inC) return { x: C.x, y: C.y + C.r * 0.6 };
+    return { x: Math.min(50, cv.width * 0.05) + 50, y: cv.height - 52 };
   }
 
   // controls

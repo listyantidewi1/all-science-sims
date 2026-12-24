@@ -1,6 +1,7 @@
 import { createCanvas, loop } from '../../../lib/canvas.js';
 import { slider, button, row, toggle } from '../../../lib/controls.js';
 import { labPanel } from '../../../lib/lab.js';
+import { num } from '../../../i18n/index.js';
 
 export function mount(rootEl) {
   const canvasWrap = document.createElement('div');
@@ -74,13 +75,12 @@ export function mount(rootEl) {
     const piEst = total > 0 ? 4 * inside / total : 0;
     const err = Math.abs(piEst - Math.PI);
 
-    ctx.fillStyle = 'rgba(0,0,0,0.6)';
-    ctx.fillRect(sqX, sqY - 38, 280, 32);
+    cv.readout(sqX, sqY - 38, 280, 32);
     ctx.fillStyle = '#fff';
     ctx.font = 'bold 14px system-ui, -apple-system, Roboto, sans-serif';
     ctx.fillText(`π ≈ ${piEst.toFixed(5)}    (true: ${Math.PI.toFixed(5)})`, sqX + 8, sqY - 18);
     ctx.font = '11px ui-monospace, Menlo, Consolas, monospace';
-    ctx.fillText(`error: ${err.toFixed(5)}    after ${total.toLocaleString()} darts`, sqX + 8, sqY - 4);
+    ctx.fillText(`error: ${err.toFixed(5)}    after ${num(total)} darts`, sqX + 8, sqY - 4);
 
     // history graph
     const gx = sqX + sqSize + 30, gy = sqY, gw = W - gx - 30, gh = sqSize;

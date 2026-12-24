@@ -181,8 +181,7 @@ export function mount(rootEl) {
     }
 
     // Big readouts
-    ctx.fillStyle = 'rgba(0,0,0,0.55)';
-    ctx.fillRect(cx + 8, cy + 8, 240, 64);
+    cv.readout(cx + 8, cy + 8, 240, 64);
     ctx.fillStyle = '#fff';
     ctx.font = 'bold 12px ui-monospace, Menlo, Consolas, monospace';
     ctx.fillText(m.name, cx + 16, cy + 26);

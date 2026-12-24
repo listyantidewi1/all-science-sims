@@ -1,4 +1,5 @@
 import { createCanvas, loop } from '../../../lib/canvas.js';
+import { raster } from '../../../lib/raster.js';
 import { slider, select, button, row, toggle } from '../../../lib/controls.js';
 
 export function mount(rootEl) {
@@ -128,29 +129,14 @@ export function mount(rootEl) {
     }
   }
 
+  const cells = raster();
   function drawPotential(ctx, W, H) {
-    const cellSize = 4;
-    const img = ctx.createImageData(W, H);
-    const data = img.data;
-    for (let y = 0; y < H; y += cellSize) {
-      for (let x = 0; x < W; x += cellSize) {
-        const v = potential(x / W, y / H);
-        const t = Math.tanh(v * 0.3);
-        let r, g, b;
-        if (t > 0) { r = 239; g = 68 + (1 - t) * 100; b = 68 + (1 - t) * 100; }
-        else { b = 239; g = 130 + (1 + t) * 80; r = 130 + (1 + t) * 80; }
-        for (let dy = 0; dy < cellSize && y + dy < H; dy++) {
-          for (let dx = 0; dx < cellSize && x + dx < W; dx++) {
-            const idx = ((y + dy) * W + (x + dx)) * 4;
-            data[idx] = r | 0;
-            data[idx + 1] = g | 0;
-            data[idx + 2] = b | 0;
-            data[idx + 3] = 130;
-          }
-        }
-      }
-    }
-    ctx.putImageData(img, 0, 0);
+    const cell = 4;
+    cells.paint(Math.ceil(W / cell), Math.ceil(H / cell), (col, row) => {
+      const t = Math.tanh(potential((col * cell) / W, (row * cell) / H) * 0.3);
+      return t > 0 ? [239, 68 + (1 - t) * 100, 68 + (1 - t) * 100, 0.51] : [130 + (1 + t) * 80, 130 + (1 + t) * 80, 239, 0.51];
+    });
+    cells.draw(ctx, 0, 0, Math.ceil(W / cell) * cell, Math.ceil(H / cell) * cell);
 
     // contour lines (rough)
     ctx.strokeStyle = 'rgba(255,255,255,0.45)';

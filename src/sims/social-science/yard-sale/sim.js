@@ -1,5 +1,6 @@
 import { createCanvas, loop } from '../../../lib/canvas.js';
 import { slider, button, row, toggle } from '../../../lib/controls.js';
+import { num } from '../../../i18n/index.js';
 
 export function mount(rootEl) {
   const canvasWrap = document.createElement('div');
@@ -95,11 +96,10 @@ export function mount(rootEl) {
     const g = gini(wealth);
     const top10 = sorted.slice(-Math.ceil(params.n * 0.1)).reduce((s, v) => s + v, 0);
     const total = sorted.reduce((s, v) => s + v, 0);
-    ctx.fillStyle = 'rgba(0,0,0,0.6)';
-    ctx.fillRect(8, 8, 320, 44);
+    cv.readout(8, 8, 320, 44);
     ctx.fillStyle = '#fff';
     ctx.font = 'bold 13px ui-monospace, Menlo, Consolas, monospace';
-    ctx.fillText(`Trades: ${trades.toLocaleString()}    Gini: ${g.toFixed(3)}`, 16, 28);
+    ctx.fillText(`Trades: ${num(trades)}    Gini: ${g.toFixed(3)}`, 16, 28);
     ctx.font = '11px ui-monospace, Menlo, Consolas, monospace';
     ctx.fillText(`Top 10% own ${(top10 / total * 100).toFixed(1)}% of wealth`, 16, 46);
   }

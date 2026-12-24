@@ -1,4 +1,5 @@
 import { createCanvas, loop } from '../../../lib/canvas.js';
+import { raster } from '../../../lib/raster.js';
 import { slider, select, button, row } from '../../../lib/controls.js';
 
 const W = 160, H = 100;
@@ -14,7 +15,7 @@ export function mount(rootEl) {
 
   const params = {
     Du: 0.16, Dv: 0.08,
-    F: 0.035, k: 0.065,
+    F: 0.035, k: 0.063,
     iterPerFrame: 12,
   };
 
@@ -60,20 +61,13 @@ export function mount(rootEl) {
     [V, Vnew] = [Vnew, V];
   }
 
+  const cells = raster();
   function draw() {
-    const ctx = cv.ctx;
-    const cw = cv.width / W, ch = cv.height / H;
-    for (let y = 0; y < H; y++) {
-      for (let x = 0; x < W; x++) {
-        const v = V[y * W + x];
-        const t = Math.max(0, Math.min(1, v * 2.5));
-        const r = Math.round(20 + 80 * t);
-        const g = Math.round(40 + 200 * t);
-        const b = Math.round(180 - 60 * t);
-        ctx.fillStyle = `rgb(${r},${g},${b})`;
-        ctx.fillRect(x * cw, y * ch, cw + 1, ch + 1);
-      }
-    }
+    cells.paint(W, H, (x, y) => {
+      const t = Math.max(0, Math.min(1, V[y * W + x] * 2.5));
+      return [20 + 80 * t, 40 + 200 * t, 180 - 60 * t];
+    });
+    cells.draw(cv.ctx, 0, 0, cv.width, cv.height);
   }
 
   function pos(e) {
@@ -94,7 +88,7 @@ export function mount(rootEl) {
     onInput: (v) => { params.iterPerFrame = v; } });
   const presetRow = document.createElement('div');
   presetRow.className = 'ctrl-row';
-  for (const [name, F, k] of [['Spots', 0.035, 0.065], ['Coral', 0.0545, 0.062], ['Maze', 0.029, 0.057], ['Mitosis', 0.0367, 0.0649], ['Worms', 0.078, 0.061]]) {
+  for (const [name, F, k] of [['Spots', 0.035, 0.063], ['Coral', 0.0545, 0.062], ['Maze', 0.029, 0.057], ['Mitosis', 0.0367, 0.0649], ['Worms', 0.078, 0.061]]) {
     const b = button({ label: name, onClick: () => { params.F = F; params.k = k; FS.value = F; kS.value = k; reset(); } });
     presetRow.appendChild(b.el);
   }

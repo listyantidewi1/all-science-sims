@@ -98,8 +98,7 @@ export function mount(rootEl) {
     ctx.fillText(`Panel faces ${params.lat < 0 ? 'north' : 'south'} · dashed curve: flat panel`, 16, H - 12);
 
     // Top header
-    ctx.fillStyle = 'rgba(0,0,0,0.55)';
-    ctx.fillRect(8, 8, W - 16, 38);
+    cv.readout(8, 8, W - 16, 38);
     ctx.fillStyle = '#fff';
     ctx.font = 'bold 13px ui-monospace, Menlo, Consolas, monospace';
     const dailyEnergy = computeDailyEnergy(params.day);

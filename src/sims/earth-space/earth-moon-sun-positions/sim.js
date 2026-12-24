@@ -258,6 +258,7 @@ export function mount(rootEl) {
       { key: 'eclipse', label: 'Eclipse' },
       { key: 'season', label: 'Season (hemisphere)' },
     ],
+    graph: false,
     procedure: [
       'Set speed to 0. Press New Moon and record. Then drag the Moon to 45°, 90°, 135° and 180° and record each row.',
       'Which Moon angles give spring tides and which give neap tides? Check your table.',

@@ -127,8 +127,7 @@ export function mount(rootEl) {
     ctx.fillText(`ΔH = ${params.deltaH.toFixed(1)} kJ/mol`, dhX + 6, (y2(yR) + y2(yP)) / 2);
 
     // Header
-    ctx.fillStyle = 'rgba(0,0,0,0.55)';
-    ctx.fillRect(8, 8, 380, 70);
+    cv.readout(8, 8, 380, 70);
     ctx.fillStyle = '#fff';
     ctx.font = 'bold 13px ui-monospace, Menlo, Consolas, monospace';
     ctx.fillText(`Reaction rate k = A·exp(−Eₐ/RT) = ${rate().toExponential(2)} s⁻¹`, 16, 28);

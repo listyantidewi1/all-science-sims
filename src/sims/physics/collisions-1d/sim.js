@@ -92,8 +92,7 @@ export function mount(rootEl) {
     const p = s1.m * s1.v / 30 + s2.m * s2.v / 30;
     const ke = 0.5 * (s1.m * (s1.v / 30) ** 2 + s2.m * (s2.v / 30) ** 2);
     const lost = initialKE - ke;
-    ctx.fillStyle = 'rgba(0,0,0,0.6)';
-    ctx.fillRect(8, 8, 320, 60);
+    cv.readout(8, 8, 320, 60);
     ctx.fillStyle = '#fff';
     ctx.font = 'bold 12px ui-monospace, Menlo, Consolas, monospace';
     ctx.fillText(`Total momentum: ${p.toFixed(2)} kg·m/s`, 16, 26);

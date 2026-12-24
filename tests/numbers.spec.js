@@ -18,7 +18,7 @@ for (const sim of SIMS) {
     // Poll by time: the default polls on animation frames, which the fast clock holds back.
     await page.waitForFunction(() => document.querySelector('.sim-stage canvas, .sim-stage svg, .sim-stage .sim-controls'), null, { polling: 50 });
 
-    const wrong = await page.evaluate(() => {
+    const wrong = await page.evaluate(async () => {
       const stage = document.querySelector('.sim-stage');
       const sliders = () => [...stage.querySelectorAll('input[type=range]')];
       const count = sliders().length;
@@ -30,33 +30,32 @@ for (const sim of SIMS) {
         el.dispatchEvent(new Event('input', { bubbles: true }));
         el.dispatchEvent(new Event('change', { bubbles: true }));
       };
-      const check = (where, seconds = 3) => {
-        window.fastClock.advance(seconds);
-        stage.querySelector('.lab-buttons .btn--primary')?.click();
+      const check = async (where, seconds = 3) => {
+        await window.fastClock.advance(seconds);
+        stage.querySelector('.lab-record')?.click();
         const texts = [...window.fastClock.drawn, ...[...stage.querySelectorAll('*')].filter((el) => !el.children.length).map((el) => el.textContent)];
         for (const text of texts) if (/\b(NaN|Infinity|undefined)\b/.test(text)) found.push(`${where}: ${text.trim()}`);
         window.fastClock.drawn.clear();
       };
 
-      check('at the start');
+      await check('at the start');
       for (let i = 0; i < count; i++) {
         const name = sliders()[i]?.getAttribute('aria-label') || `slider ${i + 1}`;
         const before = sliders()[i]?.value;
         for (const end of ['min', 'max']) {
           set(i, sliders()[i]?.[end]);
-          check(`${name} at its ${end}`);
+          await check(`${name} at its ${end}`);
         }
         set(i, before);
       }
       for (const end of ['min', 'max']) {
         for (let i = 0; i < count; i++) set(i, sliders()[i]?.[end]);
-        check(`every slider at its ${end}`);
+        await check(`every slider at its ${end}`);
       }
       return found;
     });
 
     expect(wrong).toEqual([]);
-    // The lab panel reports a source() that asks for a trial first via console.error, by design.
-    expect(errors.filter((e) => !e.includes('Lab source() threw'))).toEqual([]);
+    expect(errors).toEqual([]);
   });
 }

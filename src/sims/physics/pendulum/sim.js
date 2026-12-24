@@ -55,8 +55,9 @@ export function mount(rootEl) {
     const W = cv.width, H = cv.height;
     ctx.clearRect(0, 0, W, H);
     const cx = W / 2;
-    const pivotY = 60;
-    const scale = Math.min((H - 100) / 2.5, (W - 80) / 2.5); // px per meter
+    // Px per metre: the longest string (4 m) fits, also when it swings sideways or, from a high start, above the pivot.
+    const high = params.theta0 > 90, pivotY = high ? H / 2 : 60;
+    const scale = Math.min(high ? H / 2 - 24 : H - 100, W / 2 - 24) / 4;
     const bobX = cx + Math.sin(state.theta) * params.L * scale;
     const bobY = pivotY + Math.cos(state.theta) * params.L * scale;
 

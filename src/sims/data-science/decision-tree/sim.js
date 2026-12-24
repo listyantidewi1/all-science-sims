@@ -1,4 +1,5 @@
 import { createCanvas, loop } from '../../../lib/canvas.js';
+import { raster } from '../../../lib/raster.js';
 import { slider, select, button, row } from '../../../lib/controls.js';
 
 function gaussian() {
@@ -90,24 +91,23 @@ export function mount(rootEl) {
     return v < node.t ? classify(node.left, x, y) : classify(node.right, x, y);
   }
 
+  const cells = raster();
+  let grown = {};
+
   function draw() {
     const ctx = cv.ctx;
     const W = cv.width, H = cv.height;
     ctx.fillStyle = '#0b1220';
     ctx.fillRect(0, 0, W, H);
 
-    const tree = build(points, params.maxDepth);
-
-    // Color background by classification
-    const cell = 6;
-    for (let sy = 0; sy < H; sy += cell) {
-      for (let sx = 0; sx < W; sx += cell) {
-        const x = sx / W, y = sy / H;
-        const c = classify(tree, x, y);
-        ctx.fillStyle = c === 1 ? 'rgba(236,72,153,0.25)' : 'rgba(14,165,233,0.25)';
-        ctx.fillRect(sx, sy, cell, cell);
-      }
+    // Build the tree and colour the plane only when the points or the depth have changed.
+    const cols = Math.ceil(W / 3), rows = Math.ceil(H / 3), key = `${params.maxDepth} ${cols} ${rows}`;
+    if (points !== grown.points || key !== grown.key) {
+      grown = { points, key, tree: build(points, params.maxDepth) };
+      cells.paint(cols, rows, (col, r) => (classify(grown.tree, (col + 0.5) / cols, (r + 0.5) / rows) === 1 ? [236, 72, 153, 0.25] : [14, 165, 233, 0.25]));
     }
+    const tree = grown.tree;
+    cells.draw(ctx, 0, 0, W, H);
 
     // Draw decision boundaries (split lines)
     function drawSplits(node, x0, y0, x1, y1) {
@@ -145,8 +145,7 @@ export function mount(rootEl) {
     // accuracy
     let correct = 0;
     for (const p of points) if (classify(tree, p.x, p.y) === p.label) correct++;
-    ctx.fillStyle = 'rgba(0,0,0,0.6)';
-    ctx.fillRect(8, 8, 280, 36);
+    cv.readout(8, 8, 280, 36);
     ctx.fillStyle = '#fff';
     ctx.font = 'bold 13px ui-monospace, Menlo, Consolas, monospace';
     ctx.fillText(`Train accuracy: ${(correct / points.length * 100).toFixed(1)}%`, 16, 28);

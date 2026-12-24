@@ -152,8 +152,7 @@ export function mount(rootEl) {
     ctx.fillText('Temperature (°C)', gX + gW - 100, gY + gH + 16);
 
     // info
-    ctx.fillStyle = 'rgba(0,0,0,0.5)';
-    ctx.fillRect(bX + bW - 220, bY, 220, 70);
+    cv.readout(bX + bW - 220, bY, 220, 70);
     ctx.fillStyle = '#fff';
     ctx.font = 'bold 12px system-ui, -apple-system, Roboto, sans-serif';
     ctx.fillText(`Limit: ${(solubility() * params.waterGrams / 100).toFixed(1)} g`, bX + bW - 210, bY + 18);

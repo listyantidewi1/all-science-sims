@@ -100,8 +100,7 @@ export function mount(rootEl) {
     if (probe) drawCrosshair(ctx, probe, { bounds: chartRect, color: '#fbbf24', label: probe.label });
 
     // Top readout
-    ctx.fillStyle = 'rgba(0,0,0,0.55)';
-    ctx.fillRect(8, 8, 320, 60);
+    cv.readout(8, 8, 320, 60);
     ctx.fillStyle = '#fff';
     ctx.font = 'bold 14px ui-monospace, Menlo, Consolas, monospace';
     ctx.fillText(`L = ${params.L.toFixed(3)} S₀`, 16, 28);

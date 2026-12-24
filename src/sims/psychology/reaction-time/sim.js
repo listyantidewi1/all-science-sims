@@ -94,13 +94,13 @@ export function mount(rootEl) {
     ctx.textAlign = 'left';
 
     // Stats
-    if (state.trials.length > 0) {
+    if (state.trials.length === 0) cv.readout(); // takes the old numbers away
+    else {
       const ms = state.trials.map((t) => t.ms);
       const mean = ms.reduce((a, b) => a + b, 0) / ms.length;
       const sorted = [...ms].sort((a, b) => a - b);
       const median = sorted[Math.floor(sorted.length / 2)];
-      ctx.fillStyle = 'rgba(0,0,0,0.55)';
-      ctx.fillRect(8, 8, 320, 80);
+      cv.readout(8, 8, 320, 80);
       ctx.fillStyle = '#fff';
       ctx.font = 'bold 13px ui-monospace, Menlo, Consolas, monospace';
       ctx.fillText(`Trials: ${state.trials.length}    mode: ${params.mode}`, 16, 28);

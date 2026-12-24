@@ -127,8 +127,7 @@ export function mount(rootEl) {
     const dist = Math.hypot(dx, dy);
     const vRadial = -(state.vx * dx) / dist;
     const fObs = params.fSrc * c / (c - vRadial);
-    ctx.fillStyle = 'rgba(0,0,0,0.55)';
-    ctx.fillRect(8, 8, 320, 70);
+    cv.readout(8, 8, 320, 70);
     ctx.fillStyle = '#fff';
     ctx.font = 'bold 14px ui-monospace, Menlo, Consolas, monospace';
     ctx.fillText(`f_source = ${params.fSrc.toFixed(0)} Hz`, 16, 28);

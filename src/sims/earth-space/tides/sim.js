@@ -137,8 +137,7 @@ export function mount(rootEl) {
     }
     lastAmp = ampCombined;
     lastLabel = label;
-    ctx.fillStyle = 'rgba(0,0,0,0.6)';
-    ctx.fillRect(8, 8, 280, 28);
+    cv.readout(8, 8, 280, 28);
     ctx.fillStyle = '#fff';
     ctx.font = 'bold 13px system-ui, -apple-system, Roboto, sans-serif';
     ctx.fillText(label, 16, 27);

@@ -442,6 +442,7 @@ export function mount(rootEl) {
       { key: 'relation', label: 'Relation' },
       { key: 'check', label: 'Check' },
     ],
+    graph: false,
     procedure: [
       'Inscribed vs central: record three positions of P on the major arc, then one on the minor arc.',
       'Cyclic quadrilateral: record a "fat" and a "thin" quadrilateral. Do both pairs still sum to 180°?',

@@ -122,19 +122,15 @@ export function mount(rootEl) {
     // Header
     const v_mid = v(0.5);
     const P_mid = P(0.5);
-    // On a small canvas the box would cover the gauges, which show the same numbers.
-    if (H >= 410) {
-      ctx.fillStyle = 'rgba(0,0,0,0.55)';
-      ctx.fillRect(8, 8, 320, 70);
-      ctx.fillStyle = '#fff';
-      ctx.font = 'bold 13px ui-monospace, Menlo, Consolas, monospace';
-      ctx.fillText(`Continuity:  A₁ v₁ = A₂ v₂`, 16, 28);
-      ctx.fillStyle = '#10b981';
-      ctx.font = '11px ui-monospace, Menlo, Consolas, monospace';
-      ctx.fillText(`v_middle = v₁ · (A₁/A₂) = ${v_mid.toFixed(2)} m/s`, 16, 46);
-      ctx.fillStyle = '#fbbf24';
-      ctx.fillText(`P_middle = P₁ + ½ρ(v₁² − v_middle²) = ${(P_mid / 1000).toFixed(2)} kPa`, 16, 62);
-    }
+    cv.readout(8, 8, 320, 70);
+    ctx.fillStyle = '#fff';
+    ctx.font = 'bold 13px ui-monospace, Menlo, Consolas, monospace';
+    ctx.fillText(`Continuity:  A₁ v₁ = A₂ v₂`, 16, 28);
+    ctx.fillStyle = '#10b981';
+    ctx.font = '11px ui-monospace, Menlo, Consolas, monospace';
+    ctx.fillText(`v_middle = v₁ · (A₁/A₂) = ${v_mid.toFixed(2)} m/s`, 16, 46);
+    ctx.fillStyle = '#fbbf24';
+    ctx.fillText(`P_middle = P₁ + ½ρ(v₁² − v_middle²) = ${(P_mid / 1000).toFixed(2)} kPa`, 16, 62);
     if (P_mid < P_VAPOUR) {
       ctx.fillStyle = 'rgba(127,29,29,0.92)';
       ctx.fillRect(8, H - 46, W - 16, 38);

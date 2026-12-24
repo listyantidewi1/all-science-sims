@@ -55,8 +55,7 @@ export function mount(rootEl) {
     drawHistory(ctx, W * 0.45, 30, W * 0.55 - 60, H - 80);
 
     // Header
-    ctx.fillStyle = 'rgba(0,0,0,0.55)';
-    ctx.fillRect(8, 8, 320, 60);
+    cv.readout(8, 8, 320, 60);
     ctx.fillStyle = '#fff';
     ctx.font = 'bold 13px ui-monospace, Menlo, Consolas, monospace';
     ctx.fillText(`Susceptible: ${state.S.toFixed(0)}    Resistant: ${state.R.toFixed(0)}`, 16, 28);
@@ -148,8 +147,7 @@ export function mount(rootEl) {
     ctx.stroke();
 
     // Legend
-    ctx.fillStyle = 'rgba(0,0,0,0.55)';
-    ctx.fillRect(x + 8, y + 8, 200, 50);
+    cv.readout(x + 8, y + 8, 200, 50);
     ctx.fillStyle = '#0ea5e9';
     ctx.fillRect(x + 16, y + 22, 16, 3);
     ctx.fillStyle = '#fff';

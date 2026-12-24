@@ -118,8 +118,7 @@ export function mount(rootEl) {
     ctx.fillText(`x = ${(x_m * 100).toFixed(1)} cm`, cx + 86, (topY + massY) / 2);
 
     // Header
-    ctx.fillStyle = 'rgba(0,0,0,0.55)';
-    ctx.fillRect(8, 8, 220, 50);
+    cv.readout(8, 8, 220, 50);
     ctx.fillStyle = spring.color;
     ctx.font = 'bold 14px ui-monospace, Menlo, Consolas, monospace';
     ctx.fillText(`${spring.name} spring  k = ${spring.k} N/m`, 16, 28);
@@ -127,8 +126,7 @@ export function mount(rootEl) {
     ctx.font = '11px ui-monospace, Menlo, Consolas, monospace';
     ctx.fillText(`F = mg = ${force.toFixed(2)} N`, 16, 46);
     if (x_m > params.elasticLimit) {
-      ctx.fillStyle = 'rgba(0,0,0,0.55)';
-      ctx.fillRect(8, 60, 220, 20);
+      cv.readout(8, 60, 220, 20);
       ctx.fillStyle = '#ef4444';
       ctx.font = 'bold 11px ui-monospace, Menlo, Consolas, monospace';
       ctx.fillText('beyond elastic limit — yielding', 16, 74);

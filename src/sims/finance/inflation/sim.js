@@ -73,8 +73,7 @@ export function mount(rootEl) {
     // info
     const last = series[series.length - 1];
     const realReturn = (1 + params.nominalRate) / (1 + params.inflation) - 1;
-    ctx.fillStyle = 'rgba(0,0,0,0.6)';
-    ctx.fillRect(8, 8, 360, 92);
+    cv.readout(8, 8, 360, 92);
     ctx.fillStyle = '#0ea5e9';
     ctx.fillRect(16, 22 - 6, 12, 4);
     ctx.fillStyle = '#fff';

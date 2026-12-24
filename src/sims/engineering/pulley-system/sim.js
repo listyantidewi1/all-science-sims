@@ -144,8 +144,7 @@ export function mount(rootEl) {
     const F = effortForce();
     const Win = F * params.pulled;
     const Wout = params.weight * 9.8 * lift;
-    ctx.fillStyle = 'rgba(0,0,0,0.55)';
-    ctx.fillRect(8, 8, 320, 90);
+    cv.readout(8, 8, 320, 90);
     ctx.fillStyle = '#fff';
     ctx.font = 'bold 13px ui-monospace, Menlo, Consolas, monospace';
     ctx.fillText(`Mechanical advantage: ${N}×`, 16, 28);

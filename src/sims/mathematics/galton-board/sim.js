@@ -117,8 +117,7 @@ export function mount(rootEl) {
       ctx.stroke();
     }
 
-    ctx.fillStyle = 'rgba(0,0,0,0.6)';
-    ctx.fillRect(8, 8, 280, 28);
+    cv.readout(8, 8, 280, 28);
     ctx.fillStyle = '#fff';
     ctx.font = 'bold 13px ui-monospace, Menlo, Consolas, monospace';
     ctx.fillText(`Total dropped: ${totalDropped}    rows: ${params.rows}    p = ${params.bias.toFixed(2)}`, 16, 28);

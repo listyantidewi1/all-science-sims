@@ -1,6 +1,7 @@
 import { createCanvas, loop } from '../../../lib/canvas.js';
 import { slider, toggle, button, row } from '../../../lib/controls.js';
 import { labPanel } from '../../../lib/lab.js';
+import { num } from '../../../i18n/index.js';
 
 const FUNCS = [
   { name: 'O(1)',       f: (n) => 1,                       color: '#10b981' },
@@ -90,7 +91,7 @@ export function mount(rootEl) {
       ctx.fillStyle = '#fff';
       ctx.font = '11px ui-monospace, Menlo, Consolas, monospace';
       const v = f.f(params.n);
-      const display = v > 1e9 ? v.toExponential(2) : v >= 1 ? v.toLocaleString(undefined, { maximumFractionDigits: 0 }) : v.toFixed(2);
+      const display = v > 1e9 ? v.toExponential(2) : v >= 1 ? num(v, 0) : v.toFixed(2);
       ctx.fillText(`${f.name}  ${display}`, legX + 26, yy);
     }
 
@@ -109,7 +110,7 @@ export function mount(rootEl) {
   ctrlPanel.append(nMaxS.el, nS.el, logT.el);
 
   // Lab — n vs operation counts for the growth functions above.
-  const fmtCount = (v) => (v > 1e9 ? v.toExponential(2) : v.toLocaleString(undefined, { maximumFractionDigits: 2 }));
+  const fmtCount = (v) => (v > 1e9 ? v.toExponential(2) : num(v));
   const fnByName = (name) => FUNCS.find((f) => f.name === name).f;
   const lab = labPanel({
     title: 'Big-O lab — n vs operation counts',

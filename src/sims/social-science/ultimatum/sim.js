@@ -71,10 +71,8 @@ export function mount(rootEl) {
     ctx.fillStyle = '#fff';
     ctx.font = 'bold 13px system-ui, -apple-system, Roboto, sans-serif';
     ctx.textAlign = 'center';
-    ctx.fillText(`Proposer keeps`, cx, cy - r - 14);
-    ctx.fillText(`$${(params.pot * (1 - offer)).toFixed(2)}`, cx - r - 30, cy);
-    ctx.fillText(`Responder offered`, cx, cy + r + 14);
-    ctx.fillText(`$${(params.pot * offer).toFixed(2)}`, cx + r + 30, cy);
+    ctx.fillText(`Proposer keeps $${(params.pot * (1 - offer)).toFixed(2)}`, cx, cy - r - 14);
+    ctx.fillText(`Responder offered $${(params.pot * offer).toFixed(2)}`, cx, cy + r + 22);
     ctx.textAlign = 'left';
 
     // History bar chart on right
@@ -111,8 +109,7 @@ export function mount(rootEl) {
     ctx.fillText('Offers per round (green = accepted, red = rejected)', hx + 6, hy - 4);
 
     // header
-    ctx.fillStyle = 'rgba(0,0,0,0.55)';
-    ctx.fillRect(8, 8, 320, 32);
+    cv.readout(8, 8, 320, 32);
     ctx.fillStyle = '#fff';
     ctx.font = 'bold 12px system-ui, -apple-system, Roboto, sans-serif';
     ctx.fillText(`Rounds ${params.rounds}    Accepted ${params.accepted}    P-total $${params.proposerTotal.toFixed(2)}    R-total $${params.responderTotal.toFixed(2)}`, 14, 28);

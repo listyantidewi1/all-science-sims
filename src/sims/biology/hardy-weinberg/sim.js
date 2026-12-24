@@ -91,8 +91,7 @@ export function mount(rootEl) {
     drawHistory(ctx, halfW + 20, 30, halfW - 40, H - 60);
 
     const last = history[history.length - 1] || { p: 0.5, AA: 0.25, Aa: 0.5, aa: 0.25 };
-    ctx.fillStyle = 'rgba(0,0,0,0.55)';
-    ctx.fillRect(8, 8, 280, 28);
+    cv.readout(8, 8, 280, 28);
     ctx.fillStyle = '#fff';
     ctx.font = 'bold 13px system-ui, -apple-system, Roboto, sans-serif';
     ctx.fillText(`Gen ${history.length - 1}    p = ${last.p.toFixed(3)}    q = ${(1-last.p).toFixed(3)}`, 16, 28);

@@ -120,8 +120,7 @@ export function mount(rootEl) {
     // info
     const r = irr(cf);
     const v = npv(cf, params.rate);
-    ctx.fillStyle = 'rgba(0,0,0,0.6)';
-    ctx.fillRect(8, 8, 320, 36);
+    cv.readout(8, 8, 320, 36);
     ctx.fillStyle = v >= 0 ? '#10b981' : '#ef4444';
     ctx.font = 'bold 14px ui-monospace, Menlo, Consolas, monospace';
     ctx.fillText(`NPV = $${v.toFixed(2)}`, 16, 28);

@@ -54,9 +54,9 @@ export function mount(rootEl) {
     const small = s < 0.7;
     const name = ILLUSIONS[params.which].name;
     ctx.font = `bold ${small ? 11 : 14}px system-ui, -apple-system, Roboto, sans-serif`;
-    ctx.fillStyle = 'rgba(0,0,0,0.55)';
+
     if (small) ctx.fillRect(0, 0, ctx.measureText(name).width + 12, 18);
-    else ctx.fillRect(8, 8, ctx.measureText(name).width + 16, 38);
+    else cv.readout(8, 8, ctx.measureText(name).width + 16, 38);
     ctx.fillStyle = '#fff';
     ctx.fillText(name, small ? 6 : 16, small ? 13 : 30);
   }

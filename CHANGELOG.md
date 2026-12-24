@@ -9,6 +9,41 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.24.0] — Pictures you can read, labs you can do
+
+The parts that all 375 sims share are better: pictures on a phone, labs, numbers and printed sheets. The microscope shows real photographs, and the first eight primary-school sims are rebuilt to [the new standard](docs/sim-standard.md).
+
+### Added
+
+- **Every lab prints a sheet**: the student's results with table, graph and picture, or an empty worksheet for a class without enough devices.
+- **A graph in every lab that measures numbers**, of any two columns.
+- **A lab on paper prints enough rows** for long experiments.
+- **Short quizzes** that explain every answer, and **notes for teachers**, in the sims that have been brought up to [the new standard](docs/sim-standard.md) so far.
+- **"Found a mistake? Tell us"** on every sim page.
+- Screen readers hear what the picture of a sim shows, and slider values with their units.
+
+### Changed
+
+- **Labs follow a real experiment**: predict, follow the steps, measure, conclude. They have their own row below the picture, the Record button is also beside the controls, and *Clear data* can be undone. All headings and buttons are in English and Indonesian.
+- **Pictures can be read on a phone.** They use the full width of the screen and are nearly square instead of a small strip, letters are at least 10 pixels high (a few in five sims are still smaller), a text that stuck out is moved back into the picture, and a finger that lands beside a handle still takes it (`src/lib/canvas.js`, `src/lib/handle.js`). Before, measured at 360 pixels, 239 of the 375 pictures had words that were cut off or on top of each other. Now 102 are left; they follow as each sim is brought up to the new standard.
+- **The numbers of a picture stand under it**, in 173 sims, as text that can be selected, printed and read aloud. Before, they were in a dark box that covered a part of the picture (`cv.readout`, `src/lib/readout.js`).
+- **Eight primary-school sims are new from the ground up**, with pictures that look like the real thing, a lab, a quiz and notes for teachers, in both languages: Ice, Water, Steam; Float or Sink?; Grow a Plant; Light and Shadows; Day and Night; Moon Phases; Magnets; Light the Bulb. The Earth and the Moon are drawn from NASA maps.
+- Slider values and lab tables use the decimal comma in Indonesian.
+- **Microscope shows real photographs** instead of drawings, at their true size, so cells can be measured. Slides: letter e (new), onion skin, clover stem, human blood, *Paramecium*, cheek cells and pond water. The slide moves under the lens and the image goes the other way; the coarse and fine focus knobs, the light, the brightness and the depth of field behave as on a real microscope. New: names of the parts, a ruler, a scale bar, a lab on the width of a cell, and everything in English and Indonesian. The photo credits are in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
+
+### Fixed
+
+- **Mantle Convection**: hot rock sank and cold rock rose. It is now the right way round, the start is hot below and cold above, and nothing moves while the difference is too small.
+- **Earth's Interior**: the inner layers were hidden behind the outer ones, and the pressures were rough guesses. The layers, densities and pressures now follow the PREM reference model.
+- **Reaction–Diffusion** stayed empty with its first settings; **Elementary Cellular Automata** had stretched cells; the overlaps in **Venn Diagrams** were not cut out exactly; **Inequality** shaded the wrong side of the Lorenz curve.
+- **Black Hole** shows the images of a star as gravitational lensing makes them, up to a full Einstein ring. **Mandelbrot** is sharp on every screen. The fins of the **Heat Sink** and the windings of the **Transformer** are visible again, and the potential in **Electric Field** fills the picture on sharp screens.
+- **Buoyancy**: the block jumped out of the water instead of floating with the right part above the surface. **Atwood Machine**: the rope runs over the pulley. **Asch Conformity**: the lines no longer touch. **Beat Frequencies**: the formulas are no longer hidden by the waves.
+- The lab on Earth's rotation stored its results as text, so they could not be drawn in a graph.
+- The longest pendulum no longer swings out of the picture.
+- Decision Tree, k-Nearest Neighbours, Perceptron, Elementary Cellular Automata, Reaction–Diffusion, Sea-Level Rise, Fractals and Air Pressure painted thousands of cells or lines again in every frame, which slowed phones down. They now paint them once per change (`src/lib/raster.js`).
+- A second finger or the palm of the hand no longer pulls a handle away.
+- A sim printed in dark mode is no longer nearly invisible on paper.
+
 ## [1.23.0] — Repairs from the teaching review
 
 An independent teaching review of the whole collection found sims with impossible numbers, pictures or tasks that contradicted the model, and a search that missed textbook words. This release repairs them.

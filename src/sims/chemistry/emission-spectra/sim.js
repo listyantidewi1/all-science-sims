@@ -101,8 +101,7 @@ export function mount(rootEl) {
     ctx.fillText('UV ←  visible →  IR (wavelength nm)', padX + w / 2 - 80, padY + h + 46);
 
     // Header
-    ctx.fillStyle = 'rgba(0,0,0,0.55)';
-    ctx.fillRect(8, 8, 380, 50);
+    cv.readout(8, 8, 380, 50);
     ctx.fillStyle = '#fff';
     ctx.font = 'bold 16px system-ui, -apple-system, Roboto, sans-serif';
     ctx.fillText(spec.name, 16, 32);

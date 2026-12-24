@@ -113,8 +113,7 @@ export function mount(rootEl) {
 
     // Header
     const aliveCt = aliveSpecies().length;
-    ctx.fillStyle = 'rgba(0,0,0,0.55)';
-    ctx.fillRect(8, 8, 320, 50);
+    cv.readout(8, 8, 320, 50);
     ctx.fillStyle = '#fff';
     ctx.font = 'bold 13px ui-monospace, Menlo, Consolas, monospace';
     ctx.fillText(`Living species: ${aliveCt} / ${species.length}`, 16, 28);

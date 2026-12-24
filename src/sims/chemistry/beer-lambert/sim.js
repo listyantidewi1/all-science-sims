@@ -159,8 +159,7 @@ export function mount(rootEl) {
     ctx.fillText('λ (nm)', sx + sw - 60, sy + sh + 14);
 
     // readout
-    ctx.fillStyle = 'rgba(0,0,0,0.55)';
-    ctx.fillRect(8, 8, 280, 36);
+    cv.readout(8, 8, 280, 36);
     ctx.fillStyle = '#fff';
     ctx.font = 'bold 13px system-ui, -apple-system, Roboto, sans-serif';
     ctx.fillText(`A = ε × c × L = ${r.A.toFixed(3)}`, 16, 26);

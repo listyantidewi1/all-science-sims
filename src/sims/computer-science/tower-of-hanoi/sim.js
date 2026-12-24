@@ -119,8 +119,7 @@ export function mount(rootEl) {
     // Header
     const optimum = (1 << params.N) - 1;
     const won = pegs[2].length === params.N;
-    ctx.fillStyle = 'rgba(0,0,0,0.55)';
-    if (!small) ctx.fillRect(8, 8, 320, 50);
+    cv.readout(0, 0, W, 56);
     ctx.fillStyle = '#fff';
     ctx.font = `bold ${small ? 12 : 13}px ui-monospace, Menlo, Consolas, monospace`;
     ctx.fillText(`Moves: ${moves} / optimum 2^${params.N} − 1 = ${optimum}`, small ? 8 : 16, small ? 13 : 28);

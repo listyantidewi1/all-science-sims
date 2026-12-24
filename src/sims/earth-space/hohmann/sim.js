@@ -156,8 +156,7 @@ export function mount(rootEl) {
     // Info
     const dv1 = dvBurn1(), dv2 = dvBurn2();
     const tT = transferYears();
-    ctx.fillStyle = 'rgba(0,0,0,0.6)';
-    ctx.fillRect(8, 8, 320, 76);
+    cv.readout(8, 8, 320, 76);
     ctx.fillStyle = '#fff';
     ctx.font = 'bold 12px ui-monospace, Menlo, Consolas, monospace';
     ctx.fillText(`r₁ = ${params.r1.toFixed(2)} AU   r₂ = ${params.r2.toFixed(2)} AU`, 16, 26);

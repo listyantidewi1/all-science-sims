@@ -23,11 +23,13 @@ export function mount(rootEl) {
   let mouseHot = true;
 
   function reset() {
+    const shift = Math.random() * Math.PI * 2;
     for (let y = 0; y < H; y++) {
       for (let x = 0; x < W; x++) {
-        const f = 1 - y / H;
-        const noise = (Math.random() - 0.5) * 0.05;
-        T[y * W + x] = f + noise;
+        const f = y / (H - 1); // y = 0 is the cold surface, the last row lies on the hot core
+        // A gentle swell starts the first plumes within seconds, the noise makes every run different.
+        const swell = 0.06 * Math.cos((x / W) * Math.PI * 4 + shift) * Math.sin((y / H) * Math.PI);
+        T[y * W + x] = f + swell + (Math.random() - 0.5) * 0.05;
       }
     }
     psi.fill(0);
@@ -64,7 +66,7 @@ export function mount(rootEl) {
           const left = psi[y * W + (x - 1)];
           const up = psi[(y - 1) * W + x];
           const down = psi[(y + 1) * W + x];
-          newPsi[y * W + x] = (right + left + up + down + params.Ra * 0.0001 * dTdx) * 0.25;
+          newPsi[y * W + x] = (right + left + up + down - params.Ra * 0.0001 * dTdx) * 0.25; // minus: hot rock rises
         }
       }
       for (let x = 0; x < W; x++) { newPsi[x] = 0; newPsi[(H - 1) * W + x] = 0; }
@@ -131,8 +133,7 @@ export function mount(rootEl) {
       ctx.lineTo(x * cw + cw / 2 + u * 30, ch);
       ctx.stroke();
     }
-    ctx.fillStyle = 'rgba(0,0,0,0.55)';
-    ctx.fillRect(8, ch * 2, 280, 22);
+    cv.readout(8, ch * 2, 280, 22);
     ctx.fillStyle = '#fff';
     ctx.font = 'bold 12px system-ui, -apple-system, Roboto, sans-serif';
     ctx.fillText('Left-click: heat   ·   Right-click: cool', 16, ch * 2 + 16);

@@ -99,8 +99,7 @@ export function mount(rootEl) {
     ctx.fillText('Inflation π', 0, 0); ctx.restore();
 
     // info
-    ctx.fillStyle = 'rgba(0,0,0,0.6)';
-    ctx.fillRect(8, 8, 320, 60);
+    cv.readout(8, 8, 320, 60);
     ctx.fillStyle = '#fff';
     ctx.font = 'bold 12px ui-monospace, Menlo, Consolas, monospace';
     ctx.fillText(`u = ${(params.unemployment*100).toFixed(2)}%   π = ${(cur*100).toFixed(2)}%`, 16, 26);

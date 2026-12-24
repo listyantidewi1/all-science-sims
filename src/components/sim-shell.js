@@ -109,9 +109,22 @@ export function buildSimShell(sim, query = new URLSearchParams()) {
 
   aside.appendChild(buildSharePanel(sim, stageEl));
 
-  root.append(crumbs, heading, stageEl, aside, learnHost, buildRelated(sim));
+  root.append(crumbs, heading, stageEl, aside, learnHost, mistakeLink(sim), buildRelated(sim));
 
   return { root, stageEl };
+}
+
+/** Opens a report on GitHub that already names the page. */
+function mistakeLink(sim) {
+  const p = document.createElement('p');
+  p.className = 'sim-mistake';
+  const a = document.createElement('a');
+  a.href = `https://github.com/listyantidewi1/all-science-sims/issues/new?${new URLSearchParams({ title: `${sim.subject}/${sim.id} (${getLocale()}): ` })}`;
+  a.target = '_blank';
+  a.rel = 'noopener';
+  a.textContent = t('sim.mistake');
+  p.appendChild(a);
+  return p;
 }
 
 /** Up to four other sims: same subject sharing a topic first, then same subject. */

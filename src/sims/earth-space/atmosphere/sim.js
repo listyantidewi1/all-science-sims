@@ -134,8 +134,7 @@ export function mount(rootEl) {
     }
 
     // Readout
-    ctx.fillStyle = 'rgba(0,0,0,0.6)';
-    ctx.fillRect(8, 8, 280, 76);
+    cv.readout(8, 8, 280, 76);
     ctx.fillStyle = '#fff';
     ctx.font = 'bold 13px system-ui, -apple-system, Roboto, sans-serif';
     ctx.fillText(`${params.alt.toFixed(1)} km — ${layer(params.alt)}`, 16, 26);

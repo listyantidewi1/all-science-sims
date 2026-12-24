@@ -138,8 +138,7 @@ export function mount(rootEl) {
     const effective = tax / Math.max(1, params.income);
     const marg = marginalRate(params.income);
 
-    ctx.fillStyle = 'rgba(0,0,0,0.6)';
-    ctx.fillRect(8, 8, 380, 36);
+    cv.readout(8, 8, 380, 36);
     ctx.fillStyle = '#fff';
     ctx.font = 'bold 13px system-ui, -apple-system, Roboto, sans-serif';
     ctx.fillText(sched.name, 16, 28);
@@ -184,8 +183,7 @@ export function mount(rootEl) {
     ctx.fillText('Income broken into bracket slices; the colored portion is tax', padX, padY2 - 6);
 
     // Bottom totals
-    ctx.fillStyle = 'rgba(0,0,0,0.6)';
-    ctx.fillRect(8, H - 32, W - 16, 24);
+    cv.readout(8, H - 32, W - 16, 24);
     ctx.fillStyle = '#fff';
     ctx.font = 'bold 12px ui-monospace, Menlo, Consolas, monospace';
     ctx.fillText(`Total tax: ${money(tax)}    Effective: ${(effective*100).toFixed(2)}%    Marginal: ${(marg*100).toFixed(0)}%    Take-home: ${money(params.income - tax)}`, 16, H - 14);

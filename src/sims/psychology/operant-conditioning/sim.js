@@ -156,8 +156,7 @@ export function mount(rootEl) {
     ctx.beginPath(); ctx.moveTo(rx + 34, ry); ctx.quadraticCurveTo(rx + 60, ry - 10, rx + 70, ry + 10); ctx.stroke();
     ctx.lineWidth = 1;
     // Header
-    ctx.fillStyle = 'rgba(0,0,0,0.55)';
-    ctx.fillRect(x + 8, y + 8, 250, 66);
+    cv.readout(x + 8, y + 8, 250, 66);
     ctx.fillStyle = '#fbbf24';
     ctx.font = 'bold 13px ui-monospace, monospace';
     ctx.fillText(`${params.schedule} ${paramValue()}${isRatio() ? '' : ' s'}`, x + 16, y + 28);

@@ -54,8 +54,7 @@ export function mount(rootEl) {
     drawHistory(ctx, W * 0.45, 30, W * 0.55 - 60, H - 80);
 
     // Header
-    ctx.fillStyle = 'rgba(0,0,0,0.55)';
-    ctx.fillRect(8, 8, 320, 60);
+    cv.readout(8, 8, 320, 60);
     ctx.fillStyle = '#fff';
     ctx.font = 'bold 14px ui-monospace, Menlo, Consolas, monospace';
     ctx.fillText(`Ozone column: ${state.du.toFixed(0)} DU`, 16, 28);

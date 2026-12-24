@@ -136,8 +136,7 @@ export function mount(rootEl) {
       else elders += total;
     }
     const dep = workers > 0 ? ((kids + elders) / workers * 100).toFixed(1) : '∞';
-    ctx.fillStyle = 'rgba(0,0,0,0.55)';
-    ctx.fillRect(W - 220, 8, 210, 56);
+    cv.readout(W - 220, 8, 210, 56);
     ctx.fillStyle = '#fff';
     ctx.font = '12px ui-monospace, Menlo, Consolas, monospace';
     ctx.fillText(`Total: ${(kids + workers + elders).toFixed(0)}`, W - 210, 26);

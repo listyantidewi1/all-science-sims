@@ -13,14 +13,14 @@ See [CHANGELOG.md](CHANGELOG.md) for what's new in each release.
 
 - **375 original simulations** across 14 subjects — see [Catalog](#catalog) below.
 - **Direct manipulation** — besides sliders, many sims let you work on the picture itself: drag charges, drag the pendulum bob, drag data points, draw walls in the maze, click switches in a logic circuit, and so on.
-- **English and Bahasa Indonesia** — every sim's title, description, objectives, tasks and Learn section are in both languages. The words inside the simulation are only partly translated so far: the labels in the picture in about 115 of the 375 sims, the controls in about 80, and the lab instructions in 12. Everything else, including the buttons and headings of every lab panel, is in English. Toggle in the header; preference is saved to `localStorage`.
+- **English and Bahasa Indonesia** — every sim's title, description, objectives, tasks and Learn section are in both languages. The words inside the simulation are only partly translated so far: the labels in the picture in about 115 of the 375 sims, the controls in about 80, and the lab instructions in 12. The headings and buttons of every lab panel are in both languages; everything else is in English. Toggle in the header; preference is saved to `localStorage`.
 - **Search in both languages** — by title, topic or textbook term, such as *rantai makanan* or *hukum Newton* (`src/catalog/keywords.js`).
 - **Diagrams you can enlarge** — tap a Learn diagram to open it large, then zoom with the wheel, two fingers, the buttons or the keyboard.
 - **Fully client-side** — no servers, no APIs. Loads fast and works offline once cached. The public site counts page views without cookies; copies you host yourself count nothing (see [Privacy and visitor counts](#privacy-and-visitor-counts)).
 - **Every sim labelled by school level** — a suggested grade range on each card and page, and Primary / Middle / High school / University filter chips on the home and subject pages. See [By school level](#by-school-level) and the [curriculum map](docs/curriculum-map.md).
 - **Learn more on every sim** — the science behind it in plain language, an explanatory diagram, key ideas, vocabulary, common misconceptions, real-world connections, and check-yourself questions, pitched to the sim's grade range, in both languages.
 - **Real Python in the browser** — the programming sims run the Python taught in school (variables, control flow, functions, lists, dictionaries; no classes) step by step in a built-in interpreter (`src/lib/minipy.js`), checked against CPython 3.13 for output, error messages and tracebacks, with `turtle` and `matplotlib.pyplot` drawn on the page. No install, no server, works offline.
-- **Virtual labs** — many sims carry a lab panel: follow a procedure, make a prediction, record measurements into a table, export CSV. Data auto-saves on the device.
+- **Virtual labs** — many sims carry a lab in the order of a real experiment: predict, follow the steps, measure into a table and a graph, conclude. Print the results or an empty worksheet, or export CSV. Everything is saved on the device only.
 - **Deep links and embedding** — every control has a URL key, so `/physics/pendulum/?length-l-m=2` opens the sim preset. `/#/embed/...` gives a stage-only view for an `<iframe>` in any LMS or blog. See [Sharing, deep links, and embedding](#sharing-deep-links-and-embedding).
 - **Touch and keyboard friendly** — pointer events everywhere, so dragging works on phones and tablets; every drag handle is reachable with Tab and nudged with the arrow keys.
 - **Lazy-loaded sims** — the home page ships the catalog and shared code (about 150 KB gzipped); each sim's code and long-form text download only when opened.
@@ -105,14 +105,14 @@ Counts overlap because many sims span two levels. Primary sims use big controls,
 | Curved Mirrors | A concave or convex mirror with a candle as the object. |
 | Bernoulli's Principle | A pipe narrows in the middle — the fluid speeds up to maintain volume flow, and pressure drops. |
 | Series & Parallel Circuits | Three light bulbs, a battery, switches you can flip. |
-| Float or Sink? | Pick an object from the shelf. |
+| Float or Sink? | Guess whether eleven real things float or sink, drop them in a tank, and find the rule from weight and size; add salt to the water. |
 | Push the Car: Friction | Give a toy car a small, medium or big push and watch how far it rolls. |
 | Energy Transfers | Reshape a roller-coaster track by dragging its control points, then release a cart from a chosen height. |
 | Build an Electromagnet | Wind a coil around a core, connect a battery pack and flip the switch. |
-| Light the Bulb | A battery, a bulb, a switch and wires on a board. |
-| Light and Shadows | Drag a torch around a toy and watch its shadow on the wall. |
+| Light the Bulb | One loop with batteries, a switch, bulbs, two meters and a gap: find out what conducts and what makes the light brighter. |
+| Light and Shadows | Move a lamp and a toy in a dark room and measure the shadow on the wall; try card, frosted and clear plastic. |
 | Sound is Vibration | Hit a drum, pluck a guitar string or tap a tuning fork and watch it wobble. |
-| Magnets | Drag two bar magnets around. |
+| Magnets | Slide two bar magnets together, measure the force, and test which of sixteen things stick. |
 | Heat Transfer | Three ways heat moves. |
 | Speed, Distance and Time | Set the speed of a vehicle on a straight 200 m track, press Start and watch the stopwatch run while distance–time and speed–time graphs draw themselves. |
 | Energy Roller Coaster | Shape a roller-coaster track by dragging six control points, place the cart at any height and release it. |
@@ -174,7 +174,7 @@ Counts overlap because many sims span two levels. Primary sims use big controls,
 | Activation Energy & Catalysis | Drag the energy diagram to set the activation barrier and the heat of reaction. |
 | Separating Mixtures | Choose a mixture such as sand and water, salt and water or ink dyes, then try to separate it by filtering, evaporating, distilling, chromatography, a magnet or decanting. |
 | Physical or Chemical Change? | Sort ten everyday changes, from ice melting to paper burning, into physical or chemical. |
-| Ice, Water, Steam | Heat or cool a box of tiny particles and watch them change. |
+| Ice, Water, Steam | Heat and cool ice, chocolate, wax or coconut oil in a glass dish, with a model of the particles beside it. |
 | Density Lab | Drag blocks of wood, ice, plastic, aluminium, iron, gold, cork and a mystery material onto a balance to read their mass, then into a measuring cylinder to find their volume from the water that rises. |
 | Particle Model of Matter | Particles in a box with a movable piston. |
 | Food Label Detective | Pick a packaged snack or drink and read its ingredient list like a detective. |
@@ -212,12 +212,12 @@ Counts overlap because many sims span two levels. Primary sims use big controls,
 | Population Pyramid | 5-year age groups, male/female; demographic-transition presets (Niger, US, Japan). |
 | Cardiac Cycle | A schematic heart pumps in real time. |
 | Food Web Builder | A grassland ecosystem with sun, plants, herbivores, predators, and decomposers. |
-| Microscope Simulator | A virtual compound microscope. |
+| Microscope Simulator | Real photographs through a virtual compound microscope: seven slides, four lenses, focus, light and a ruler. |
 | Meiosis | Step through meiosis I and II — the cell division that makes haploid gametes from a diploid parent. |
 | Antibiotic Resistance Evolution | Start with a population of bacteria. |
 | The Food Journey | Press Eat and follow one bite of food through the body: the mouth chews it, the food pipe pushes it down, the stomach churns it with acid, the small intestine takes the good parts into the blood, the large intestine takes back water, and the rest goes out. |
 | How We Breathe | A bell-jar lung model with balloons for lungs and a rubber sheet for the diaphragm sits next to a real chest. |
-| Grow a Plant | Two pots, two seeds. |
+| Grow a Plant | A fair test with two beans: change only light, water or warmth and compare the plants from seed to pods. |
 | Life Cycles | Pick a butterfly, a frog, or a bean plant. |
 | Fermentation Lab | Mix yeast and sugar in a flask, stretch a balloon over the neck and watch carbon dioxide inflate it. |
 | Two Loops of Blood | Watch blood travel twice through the heart on every round trip: a short loop to the lungs to pick up oxygen and a long loop around the body to deliver it. |
@@ -246,7 +246,7 @@ Counts overlap because many sims span two levels. Primary sims use big controls,
 | Solar System Orrery | Watch the eight planets orbit at speeds proportional to real periods. |
 | Seasons & Axial Tilt | Move Earth around its orbit; read day length at any latitude on any date. |
 | Plate Tectonics | Pick convergent / divergent / transform; the cross-section animates with earthquakes. |
-| Moon Phases | Drag the Moon around Earth; top-down and from-Earth views update together. |
+| Moon Phases | Move the Moon round the Earth day by day and compare the Moon in the sky of Jakarta, London and Sydney. |
 | Greenhouse Effect | Tune CO₂ ppm; visible photons stream down, IR photons bounce off the GHG layer; surface temperature responds. |
 | Eclipse Geometry | Drag Moon and Earth to create solar or lunar eclipses; umbra and penumbra cones rendered live. |
 | Tides | Drag Moon (and Sun) around Earth; two tidal bulges form along the Moon-Earth line; spring vs neap tides labeled. |
@@ -266,7 +266,7 @@ Counts overlap because many sims span two levels. Primary sims use big controls,
 | My Weather Station | Be the weather reporter! |
 | Earthquake Waves | Place an earthquake on a map and watch P and S waves spread out at different speeds. |
 | Air Pressure and Weather | Drag a HIGH and a LOW pressure centre around a simple weather map. |
-| Day and Night | Watch the Earth spin next to the Sun. |
+| Day and Night | Turn the Earth in the sunlight, read the clocks of five cities and measure the shadow of a one-metre stick. |
 | Earth, Moon and Sun | Look down on the Sun, Earth and Moon from above the North Pole. |
 | Compass and Map | Help Adi walk across the village map! |
 | Spinning and Orbiting Earth | The Earth does two things at once: it spins like a top and it travels around the Sun. |
@@ -595,9 +595,10 @@ Most sims accept several kinds of input:
 - **Buttons** for actions (Launch, Reset, Run, Step).
 - **Direct manipulation on the canvas** — drag handles, click switches, draw walls. Look for `crosshair` / `grab` cursor changes to discover what's interactive. Right-click typically removes the nearest item. Works with touch too.
 - **Keyboard** — sliders take the arrow keys as usual. Drag handles are focusable: press Tab until the handle highlights, then nudge it with the arrow keys (hold Shift for bigger steps).
-- **Lab panel** (sims with the 🧪 badge) — a procedure checklist, a prediction box, and a data table with Record / Clear / Export CSV. Entries persist on the device until cleared.
+- **Lab panel** (sims with the 🧪 badge) — below the picture, in four parts: *Predict*, *Follow the steps*, *Measure* (a table and a graph of any two columns) and *Conclude*. The Record button is also beside the controls. *Print results* makes a sheet to hand in, *Print empty worksheet* one to fill in by hand. Entries stay on the device until *Clear data*, which can be undone.
 - **Share** (under the stage) — copy a link that reproduces your current settings, or copy an `<iframe>` snippet.
-- **Learn more** (further down) — collapsible panels: *The science behind it* with a diagram, *Key ideas*, *Vocabulary*, *Common misconceptions*, *In the real world*, and *Check yourself* questions whose answers are hidden until clicked. Teachers can use the misconceptions and questions directly in class.
+- **Learn more** (further down) — collapsible panels: *The science behind it* with a diagram, *Key ideas*, *Vocabulary*, *Common misconceptions*, *In the real world*, and *Check yourself* questions whose answers are hidden until clicked. Some sims also have a short quiz that explains every answer, and notes for teachers. Teachers can use the misconceptions and questions directly in class.
+- **Found a mistake? Tell us** (at the end of the page) — opens a report on GitHub that already names the page.
 
 The "Try this" prompts below the simulation are good starting points if you're not sure what to explore.
 
@@ -639,7 +640,7 @@ all-science-sims/
 │   ├── favicon.svg
 │   ├── manifest.webmanifest       # PWA manifest
 │   └── sw.js                      # offline cache (production only)
-├── THIRD-PARTY-NOTICES.md         # licenses of code adapted into the Python interpreter (texts in licenses/)
+├── THIRD-PARTY-NOTICES.md         # licenses of adapted code (texts in licenses/) and photo credits
 ├── tests/                         # Playwright: every sim starts clean, pages render, keyboard, embed
 ├── scripts/                       # prerender.mjs (HTML pages, sitemap, robots.txt, 404), Learn validator, minipy tests (test-minipy*.mjs, minipy-cases/)
 └── src/
@@ -656,11 +657,14 @@ all-science-sims/
     │   ├── base.css               # reset, body, typography
     │   └── layout.css             # header, grid, cards, sim shell
     ├── lib/                       # shared helpers used by every sim
-    │   ├── canvas.js              # createCanvas (DPR-aware), animation loop
+    │   ├── canvas.js              # createCanvas (sharp on every screen, readable on a phone), animation loop
+    │   ├── readout.js             # cv.readout: the numbers of a picture as text under it
+    │   ├── raster.js              # many coloured cells as one fast picture
     │   ├── controls.js            # slider, toggle, button, select (each registers a deep-link key)
     │   ├── params.js              # deep-link registry: apply ?key=value, serialize share links
     │   ├── handle.js              # dragHandle: pointer drags + keyboard-accessible handles
-    │   ├── lab.js                 # labPanel: procedure, prediction, data table, CSV export
+    │   ├── lab.js                 # labPanel: predict, steps, table and graph, conclude, CSV export
+    │   ├── scatter.js, sheet.js   # the lab's graph and its printed sheets
     │   ├── minipy.js, minipy/     # Python 3.13 subset interpreter: compile, step, snapshot (programming sims)
     │   ├── codepanel.js           # code editor + console panels with Python / pseudocode highlighting
     │   ├── chart.js, vec2.js, color.js, store.js, pwa.js
@@ -722,6 +726,10 @@ export default {
     misconceptions: { en: [['myth', 'correction']], id: [['…', '…']] },
     realWorld:      { en: ['…'], id: ['…'] },
     questions:      { en: [{ q: '…', a: '…' }], id: [{ q: '…', a: '…' }] },
+    // 3–4 questions with 3–4 options; every option says why it is right or wrong
+    quiz:           { en: [{ q: '…', options: [{ text: '…', why: '…', right: true }, { text: '…', why: '…' }, …] }, …], id: […] },
+    // each a string or a list of strings
+    teacher:        { en: { goal: '…', time: '…', before: […], during: […], after: […], answers: […], listen: '…', oneDevice: '…' }, id: {…} },
   },
 };
 ```
@@ -770,16 +778,20 @@ That's it — `npm run dev` will hot-reload and the sim shows up on the Physics 
 
 ### Conventions worth following
 
-- **DPR-aware canvas**: always use `createCanvas(parent, { aspect })` from [src/lib/canvas.js](src/lib/canvas.js). It handles devicePixelRatio and resize automatically.
+What a good sim offers its students and teachers is written down in [docs/sim-standard.md](docs/sim-standard.md).
+
+- **DPR-aware canvas**: always use `createCanvas(parent, { aspect })` from [src/lib/canvas.js](src/lib/canvas.js). It handles devicePixelRatio and resize automatically. On a phone a wide picture becomes nearly square and is drawn on a sheet 460 units wide that is shown smaller, so always use `cv.width`/`cv.height`, and `cv.at(event)` for the place of a pointer. A sim with its own phone layout passes a function: `aspect: (width) => (width < 560 ? 0.8 : 16 / 9)`.
+- **Numbers that belong to the picture**: call `cv.readout(x, y, w, h)` where you would fill a dark box and write the texts as usual. They become lines of text under the picture, so they hide nothing and can be read on a phone; short lines and small squares in the box become the coloured marks of a key. `cv.readout()` takes the lines away ([src/lib/readout.js](src/lib/readout.js)).
+- **Many cells**: paint a grid of coloured cells with [src/lib/raster.js](src/lib/raster.js) when it changes, not with thousands of `fillRect` calls in every frame.
 - **Animation loop**: use `loop((dt, t) => { ... })` from the same module. `dt` is in seconds and clamped to 0.05 to survive tab-switches.
-- **Controls**: prefer the helpers in [src/lib/controls.js](src/lib/controls.js) (`slider`, `toggle`, `button`, `select`, `row`) so styling matches. Each control gets a deep-link key from its label automatically; pass `key: 'short-name'` to choose one.
+- **Controls**: prefer the helpers in [src/lib/controls.js](src/lib/controls.js) (`slider`, `toggle`, `button`, `select`, `row`) so styling matches. Labels can be `{ en, id }`. Each control gets a deep-link key from its English label automatically; pass `key: 'short-name'` to choose one.
 - **Dragging on the canvas**: use `dragHandle` from [src/lib/handle.js](src/lib/handle.js) and give it a `handles()` callback that returns each handle's current position and a label — that is what makes the handle keyboard- and screen-reader-accessible. Never use `mousedown`/`mousemove`; if you must listen directly, use pointer events and set `canvas.style.touchAction = 'none'`.
 - **Labs**: if the sim has a measurable quantity, add a `labPanel` from [src/lib/lab.js](src/lib/lab.js) and set `hasLab: true` in the manifest.
 - **Grade range**: set `grade` honestly; the level filter and the curriculum map depend on it. Regenerate `docs/curriculum-map.md` after adding sims (see the script note in that file).
 - **Tests**: nothing to write — the smoke test in `tests/sims.spec.js` picks up every catalog entry. Run `npm test` before opening a PR.
-- **Bilingual content lives in the manifest**, not in the sim code. The shell renders `description` / `objectives` / `tryThis` automatically. If the sim itself needs translated strings, add them to [src/i18n/en.json](src/i18n/en.json) and [src/i18n/id.json](src/i18n/id.json) and read with `t('key')`.
+- **Both languages, everywhere**: controls and `labPanel` take `{ en, id }` texts, and `tr()` from [src/i18n/index.js](src/i18n/index.js) picks the right one for words in the picture. `num(value, digits)` writes a number with the decimal comma or point of the language.
 - **Cleanup**: the function you return from `mount` is called when the user navigates away. Stop animation loops, remove window-level event listeners.
-- **No external assets**: keep sims self-contained — no images, no fonts, no API calls. Everything is drawn in code.
+- **No outside requests**: a sim loads nothing from other sites. Most sims are drawn in code; where a real look helps, keep small pictures (webp, together under about 300 KB) next to `sim.js`, and credit them in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) and on the page unless you made them yourself.
 
 ---
 
@@ -852,6 +864,10 @@ npm test                          # builds, serves dist/, runs every test
 - `tests/pages.spec.js` — home grid, search, every subject page, language toggle, lazy details, not-found path.
 - `tests/keyboard.spec.js` — a drag handle moved with the arrow keys.
 - `tests/labs.spec.js` — the Record button of every lab panel.
+- `tests/phone.spec.js` — pictures on a phone: size of the letters, nothing cut off, handles under the finger.
+- `tests/readout.spec.js` — the lines of numbers under a picture.
+- `tests/lab-panel.spec.js` — the shared lab panel: saving, undo, graph, printed sheets, Indonesian, phone width.
+- `tests/microscope.spec.js` — photographs, focus, light, movement and ruler of the Microscope.
 - `tests/numbers.spec.js` — every slider of every sim moved to both ends, with seconds of model time after each: fails if a sim shows `NaN`, `Infinity` or `undefined`, or stops with an error.
 - `tests/search.spec.js` — textbook terms in both languages find the right sims.
 - `tests/zoom.spec.js` — enlarging a Learn diagram with mouse and keyboard.
@@ -869,7 +885,6 @@ Open to PRs in any of these directions:
 
 - More sims — there's room for plenty more in every subject.
 - More languages — see [Internationalization](#internationalization).
-- **Worksheet mode** — printable lab handouts generated from the manifest, details, and lab procedure.
 - **Audio cues** for waves, oscillations, sorting comparisons.
 - **Keyboard shortcuts** for Play/Pause/Reset inside a sim.
 - **Visual regression screenshots** on top of the smoke tests.
@@ -883,7 +898,7 @@ Open to PRs in any of these directions:
 
 **Commercial use needs a separate license.** If you want to put any of these simulations into a paid product, a subscription platform, an ad-supported service, or any other commercial offering, see [COMMERCIAL-LICENSE.md](COMMERCIAL-LICENSE.md) for what is covered and how to request a license. Commercial licenses are non-exclusive and priced per request.
 
-**Third-party code.** The Python interpreter behind the programming sims (`src/lib/minipy*`) and three of those sims (Turtle Graphics, Charts from Class Data, Dictionaries: Keys and Values) include code adapted from CPython, Arm's Optimized Routines, Sun's fdlibm, the Mersenne Twister, Unicode data, turtle.py and matplotlib. Those parts keep their own open-source licenses (PSF, MIT, Sun's permissive notice, BSD, Unicode, zlib-style, Matplotlib); see [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
+**Third-party code.** The Python interpreter behind the programming sims (`src/lib/minipy*`) and three of those sims (Turtle Graphics, Charts from Class Data, Dictionaries: Keys and Values) include code adapted from CPython, Arm's Optimized Routines, Sun's fdlibm, the Mersenne Twister, Unicode data, turtle.py and matplotlib. Those parts keep their own open-source licenses (PSF, MIT, Sun's permissive notice, BSD, Unicode, zlib-style, Matplotlib); see [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md). The same file credits the photographs in the Microscope sim (public domain, one picture CC BY 4.0) and the NASA maps in Day and Night and Moon Phases.
 
 **Contributions.** By submitting a pull request you agree that your contribution is licensed to the project under the same PolyForm Noncommercial License 1.0.0, and that the project maintainer may also include it in commercial licenses of the project. This keeps the collection licensable as one piece. The simulations, artwork, text, and translations are by the maintainer, apart from a few quoted public-domain texts and published data sets. The Docker and nginx setup was contributed by [yys-4](https://github.com/yys-4) in May 2026, before these terms existed, so commercial licenses leave it out unless yys-4 agrees in writing.
 

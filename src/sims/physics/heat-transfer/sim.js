@@ -203,8 +203,7 @@ export function mount(rootEl) {
     if (st.mode === 'conduction') drawConduction(ctx, W, H);
     else if (st.mode === 'convection') drawConvection(ctx, W, H);
     else drawRadiation(ctx, W, H);
-    ctx.fillStyle = 'rgba(0,0,0,0.55)';
-    ctx.fillRect(8, 8, 230, 44);
+    cv.readout(8, 8, 230, 44);
     ctx.fillStyle = '#fff'; ctx.font = `bold 13px ${MONO}`;
     ctx.fillText(tr(MODES[st.mode]) + (st.mode === 'conduction' ? ` — ${tr(MATERIALS[st.mat].name)}` : ''), 16, 26);
     ctx.fillStyle = '#fbbf24'; ctx.font = `12px ${MONO}`;

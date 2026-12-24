@@ -133,8 +133,7 @@ export function mount(rootEl) {
 
     // info
     const cat = category();
-    ctx.fillStyle = 'rgba(0,0,0,0.6)';
-    ctx.fillRect(8, 8, 280, 60);
+    cv.readout(8, 8, 280, 60);
     ctx.fillStyle = inten > 0.5 ? '#ef4444' : inten > 0 ? '#fbbf24' : '#94a3b8';
     ctx.font = 'bold 16px system-ui, -apple-system, Roboto, sans-serif';
     ctx.fillText(cat.name, 16, 30);

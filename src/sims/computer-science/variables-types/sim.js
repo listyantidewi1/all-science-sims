@@ -2964,6 +2964,7 @@ export function mount(rootEl) {
       { key: 'value', label: 'Value' },
       { key: 'type', label: 'Type' },
     ],
+    graph: false,
     procedure: [
       'Memory boxes: choose program 1 (x = x + 1 and y = x). Predict the final value of y, step to the end and record the last step.',
       'Run program 4 (swap without temp), then program 3 (swap with temp). Step to the line where the value 3 is lost and record it.',

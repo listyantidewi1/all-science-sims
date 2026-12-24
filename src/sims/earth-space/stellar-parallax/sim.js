@@ -131,8 +131,7 @@ export function mount(rootEl) {
 
     // Info
     const p = parallaxArcsec();
-    ctx.fillStyle = 'rgba(0,0,0,0.6)';
-    ctx.fillRect(8, 8, 320, 56);
+    cv.readout(8, 8, 320, 56);
     ctx.fillStyle = '#fff';
     ctx.font = 'bold 13px ui-monospace, Menlo, Consolas, monospace';
     ctx.fillText(`Distance: ${params.distancePc.toFixed(2)} pc (${(params.distancePc * 3.26).toFixed(2)} ly)`, 16, 28);
@@ -163,6 +162,7 @@ export function mount(rootEl) {
       { key: 'p',   label: 'parallax (")',  format: (v) => v.toFixed(4) },
       { key: 'inv', label: '1 / parallax (pc)', format: (v) => v.toFixed(2) },
     ],
+    graph: { x: 'd', y: 'p' },
     procedure: [
       'Set d = 1 pc (closest possible). Parallax = 1.000″. Record.',
       'Step d to 4, 10, 50, 100 pc. Record each. Verify p = 1/d.',

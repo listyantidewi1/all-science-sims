@@ -1991,10 +1991,6 @@ const CSS = `
 .lo-pill.lo-r { border-color: #0891b2; color: #0e7490; }
 .lo-pill.lo-m { border-color: #ea580c; color: #c2410c; }
 @media (prefers-color-scheme: dark) { .lo-pill.lo-r { color: #67e8f9; } .lo-pill.lo-m { color: #fdba74; } }
-.lo-ctl .lab-table th { white-space: normal; line-height: 1.25; }
-.lo-ctl .lab-table td.lab-empty { white-space: normal; }
-.lo-ctl .lab-table th, .lo-ctl .lab-table td { padding: 4px 5px; }
-.lo-ctl .lab-table td:nth-child(2) { white-space: normal; overflow-wrap: anywhere; text-align: left; min-width: 6em; font-family: var(--font-mono, ui-monospace, monospace); font-size: 11.5px; }
 .lo-tot { font-size: 12.5px; color: var(--color-muted); }
 .lo-out { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: baseline; min-width: 0; font-size: 13px; }
 .lo-out > span:first-child { color: var(--color-muted); font-size: 12.5px; white-space: nowrap; }

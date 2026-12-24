@@ -179,8 +179,7 @@ export function mount(rootEl) {
 
     // info
     const key = `${N}-${params.lones}`;
-    ctx.fillStyle = 'rgba(0,0,0,0.55)';
-    ctx.fillRect(8, 8, 280, 56);
+    cv.readout(8, 8, 280, 56);
     ctx.fillStyle = '#fff';
     ctx.font = 'bold 14px system-ui, -apple-system, Roboto, sans-serif';
     ctx.fillText(NAMES[key] || `${N} domains`, 16, 28);

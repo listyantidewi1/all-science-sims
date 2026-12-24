@@ -130,8 +130,7 @@ export function mount(rootEl) {
     }
 
     // Big readout
-    ctx.fillStyle = 'rgba(0,0,0,0.55)';
-    ctx.fillRect(8, 8, 280, 28);
+    cv.readout(8, 8, 280, 28);
     ctx.fillStyle = '#fff';
     ctx.font = 'bold 12px ui-monospace, Menlo, Consolas, monospace';
     ctx.fillText(`A ${(params.A*1000).toFixed(0)}ms · D ${(params.D*1000).toFixed(0)}ms · S ${(params.S*100).toFixed(0)}% · R ${(params.R*1000).toFixed(0)}ms`, 16, 26);

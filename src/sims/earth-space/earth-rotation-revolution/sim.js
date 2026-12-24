@@ -294,10 +294,10 @@ export function mount(rootEl) {
       { key: 'planet', label: 'Planet' },
       { key: 'hours', label: 'Hours passed', format: (v) => v.toFixed(0) },
       { key: 'spins', label: 'Spins done' },
-      { key: 'hPerSpin', label: 'Hours per spin (1 day)' },
+      { key: 'hPerSpin', label: 'Hours per spin (1 day)', format: (v) => v.toFixed(1) },
       { key: 'days', label: 'Days passed', format: (v) => v.toFixed(1) },
       { key: 'years', label: 'Years done' },
-      { key: 'dPerYear', label: 'Days per year' },
+      { key: 'dPerYear', label: 'Days per year', format: (v) => v.toFixed(0) },
     ],
     procedure: [
       'Choose Earth and press Reset, then Pause.',
@@ -312,9 +312,9 @@ export function mount(rootEl) {
       const sp = Math.floor(rotations() + 1e-6), yr = Math.floor(orbits() + 1e-6);
       return {
         planet: p.en, hours: state.hours, spins: sp,
-        hPerSpin: sp > 0 ? (state.hours / sp).toFixed(1) : '-',
+        hPerSpin: sp > 0 ? state.hours / sp : null,
         days: days(), years: yr,
-        dPerYear: yr > 0 ? (days() / yr).toFixed(0) : '-',
+        dPerYear: yr > 0 ? days() / yr : null,
       };
     },
   });

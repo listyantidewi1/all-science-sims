@@ -508,6 +508,7 @@ export function mount(rootEl) {
       { key: 'steps', label: 'Steps (or questions used)' },
       { key: 'result', label: 'Result' },
     ],
+    graph: false,
     procedure: [
       'Identify mode: press New mystery, answer the questions, and Record the organism and the number of steps.',
       'Repeat for at least five different organisms. Which took the most steps? Which the fewest?',

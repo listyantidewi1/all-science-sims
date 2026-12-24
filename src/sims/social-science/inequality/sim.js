@@ -66,8 +66,7 @@ export function mount(rootEl) {
     const top10 = incomes.slice(-Math.ceil(params.n * 0.1)).reduce((s, v) => s + v, 0);
     const bot50 = incomes.slice(0, Math.ceil(params.n * 0.5)).reduce((s, v) => s + v, 0);
 
-    ctx.fillStyle = 'rgba(0,0,0,0.6)';
-    ctx.fillRect(8, 8, 280, 56);
+    cv.readout(8, 8, 280, 56);
     ctx.fillStyle = '#fff';
     ctx.font = 'bold 16px system-ui, -apple-system, Roboto, sans-serif';
     ctx.fillText(`Gini = ${G.toFixed(3)}`, 16, 30);
@@ -111,28 +110,19 @@ export function mount(rootEl) {
     const px = (frac) => x + frac * w;
     const py = (frac) => y + h - frac * h;
     let cum = 0;
-    ctx.fillStyle = 'rgba(239,68,68,0.18)';
-    ctx.beginPath();
-    ctx.moveTo(px(0), py(0));
-    ctx.lineTo(px(1), py(0));
-    for (let i = incomes.length - 1; i >= 0; i--) {
-      cum += incomes[i];
-      ctx.lineTo(px((incomes.length - i) / incomes.length), py(cum / total));
-    }
-    ctx.closePath();
-    ctx.fill();
-
-    // recompute curve forward for stroke
-    cum = 0;
-    ctx.strokeStyle = '#ef4444';
-    ctx.lineWidth = 2.5;
     ctx.beginPath();
     ctx.moveTo(px(0), py(0));
     for (let i = 0; i < incomes.length; i++) {
       cum += incomes[i];
       ctx.lineTo(px((i + 1) / incomes.length), py(cum / total));
     }
+    ctx.strokeStyle = '#ef4444';
+    ctx.lineWidth = 2.5;
     ctx.stroke();
+    // The curve ends in the top right corner, so closing it runs back along the diagonal: the area of the Gini number.
+    ctx.closePath();
+    ctx.fillStyle = 'rgba(239,68,68,0.18)';
+    ctx.fill();
 
     // axis labels
     ctx.fillStyle = 'rgba(120,130,150,0.85)';

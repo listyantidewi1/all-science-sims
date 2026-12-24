@@ -59,8 +59,8 @@ export function mount(rootEl) {
     const beatHz = Math.abs(params.f1 - params.f2);
 
     for (let s = 0; s < 3; s++) {
-      const cy = slots[s].y + slotH / 2;
-      const amp = (slotH / 2) - 12;
+      const cy = slots[s].y + 20 + (slotH - 20) / 2; // the formula has its own line above the wave
+      const amp = (slotH - 20) / 2 - 6;
       ctx.strokeStyle = 'rgba(120,130,150,0.25)';
       ctx.lineWidth = 1;
       ctx.beginPath();
@@ -112,12 +112,11 @@ export function mount(rootEl) {
 
       ctx.fillStyle = colors[s];
       ctx.font = 'bold 12px ui-monospace, Menlo, Consolas, monospace';
-      ctx.fillText(labels[s], padX, slots[s].y + 16);
+      ctx.fillText(labels[s], padX, slots[s].y + 12);
     }
 
     // Big beat readout
-    ctx.fillStyle = 'rgba(0,0,0,0.55)';
-    ctx.fillRect(W - 240, H - 70, 230, 56);
+    cv.readout(W - 240, H - 70, 230, 56);
     ctx.fillStyle = '#fbbf24';
     ctx.font = 'bold 16px system-ui, -apple-system, Roboto, sans-serif';
     ctx.fillText(`Beat: ${beatHz.toFixed(2)} Hz`, W - 230, H - 48);

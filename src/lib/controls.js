@@ -5,43 +5,54 @@
  * Every control registers itself for deep links (see src/lib/params.js)
  * under `key` if given, otherwise a slug of its label — so a sim with a
  * "Length (m)" slider can be opened at `/subject/sim/?length-m=2`.
+ *
+ * Every label may be a plain string or { en, id }. The key always comes from the
+ * English label, so a link works in every language. Slider values get the decimal
+ * comma of the reader's language by themselves.
  */
 import { registerParam } from './params.js';
+import { tr, localNumbers } from '../i18n/index.js';
+
+const keyOf = (key, label) => key ?? label?.en ?? label;
 
 export function slider({ label, key, min, max, step = 1, value, format = (v) => v, onInput }) {
   const wrap = document.createElement('div');
   wrap.className = 'ctrl';
   const lab = document.createElement('label');
-  lab.textContent = label;
+  lab.textContent = tr(label);
   const val = document.createElement('span');
   val.className = 'value';
-  val.textContent = format(value);
   const input = document.createElement('input');
+  const show = (v) => {
+    val.textContent = localNumbers(format(v), v);
+    input.setAttribute('aria-valuetext', val.textContent); // the unit too, not only the bare number
+  };
   input.type = 'range';
   input.min = min; input.max = max; input.step = step;
   input.value = value;
-  input.setAttribute('aria-label', label);
+  input.setAttribute('aria-label', tr(label));
+  show(value);
   input.addEventListener('input', () => {
     const v = Number(input.value);
-    val.textContent = format(v);
+    show(v);
     onInput?.(v);
   });
   wrap.append(lab, val, input);
   const api = {
     el: wrap,
     get value() { return Number(input.value); },
-    set value(v) { input.value = v; val.textContent = format(Number(v)); },
+    set value(v) { input.value = v; show(Number(v)); },
     /** Set the value AND notify the sim, as if the user moved the slider. */
     apply(v) {
       const n = Number(v);
       if (!Number.isFinite(n)) return;
       input.value = n;                         // the range input clamps to [min, max]
       const clamped = Number(input.value);
-      val.textContent = format(clamped);
+      show(clamped);
       onInput?.(clamped);
     },
   };
-  registerParam(key ?? label, { get: () => api.value, set: (v) => api.apply(v), initial: Number(value) });
+  registerParam(keyOf(key, label), { get: () => api.value, set: (v) => api.apply(v), initial: Number(value) });
   return api;
 }
 
@@ -53,7 +64,7 @@ export function toggle({ label, key, value = false, onChange }) {
   input.checked = value;
   input.addEventListener('change', () => onChange?.(input.checked));
   const span = document.createElement('span');
-  span.textContent = label;
+  span.textContent = tr(label);
   wrap.append(input, span);
   const api = {
     el: wrap,
@@ -65,7 +76,7 @@ export function toggle({ label, key, value = false, onChange }) {
       onChange?.(on);
     },
   };
-  registerParam(key ?? label, { get: () => (api.value ? 1 : 0), set: (v) => api.apply(v), initial: value ? 1 : 0 });
+  registerParam(keyOf(key, label), { get: () => (api.value ? 1 : 0), set: (v) => api.apply(v), initial: value ? 1 : 0 });
   return api;
 }
 
@@ -73,11 +84,11 @@ export function button({ label, primary = false, onClick }) {
   const b = document.createElement('button');
   b.type = 'button';
   b.className = 'btn' + (primary ? ' btn--primary' : '');
-  b.textContent = label;
+  b.textContent = tr(label);
   if (onClick) b.addEventListener('click', onClick);
   return {
     el: b,
-    set label(v) { b.textContent = v; },
+    set label(v) { b.textContent = tr(v); },
     get el2() { return b; },
   };
 }
@@ -93,15 +104,15 @@ export function select({ label, key, options, value, onChange }) {
   const wrap = document.createElement('div');
   wrap.className = 'ctrl';
   const lab = document.createElement('label');
-  lab.textContent = label;
+  lab.textContent = tr(label);
   const sel = document.createElement('select');
   sel.className = 'btn';
   sel.style.gridColumn = '1 / -1';
-  sel.setAttribute('aria-label', label);
+  sel.setAttribute('aria-label', tr(label));
   for (const opt of options) {
     const o = document.createElement('option');
     o.value = opt.value;
-    o.textContent = opt.label;
+    o.textContent = tr(opt.label);
     if (opt.value === value) o.selected = true;
     sel.appendChild(o);
   }
@@ -117,6 +128,6 @@ export function select({ label, key, options, value, onChange }) {
       onChange?.(sel.value);
     },
   };
-  registerParam(key ?? label, { get: () => api.value, set: (v) => api.apply(v), initial: String(value) });
+  registerParam(keyOf(key, label), { get: () => api.value, set: (v) => api.apply(v), initial: String(value) });
   return api;
 }

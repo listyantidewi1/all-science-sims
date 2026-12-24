@@ -69,8 +69,7 @@ export function mount(rootEl) {
     drawWave(ctx, padX, 30 + slotH,   W - padX * 1.5, slotH - 6, fm,                                                                 '#10b981', `FM output  (I = ${params.I.toFixed(2)})`);
 
     // Big readout
-    ctx.fillStyle = 'rgba(0,0,0,0.55)';
-    ctx.fillRect(8, 8, 380, 56);
+    cv.readout(8, 8, 380, 56);
     ctx.fillStyle = '#fff';
     ctx.font = 'bold 13px ui-monospace, Menlo, Consolas, monospace';
     ctx.fillText(`f_c = ${params.fc.toFixed(1)} Hz   ratio = 1:${params.ratio.toFixed(2)}   I = ${params.I.toFixed(2)}`, 16, 28);

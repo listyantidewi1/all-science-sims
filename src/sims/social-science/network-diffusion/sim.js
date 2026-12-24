@@ -105,8 +105,7 @@ export function mount(rootEl) {
     }
 
     const adopted = nodes.filter((n) => n.adopted).length;
-    ctx.fillStyle = 'rgba(0,0,0,0.6)';
-    ctx.fillRect(8, 8, 280, 28);
+    cv.readout(8, 8, 280, 28);
     ctx.fillStyle = '#fff';
     ctx.font = 'bold 13px ui-monospace, Menlo, Consolas, monospace';
     ctx.fillText(`Adopted: ${adopted}/${nodes.length} (${(adopted / nodes.length * 100).toFixed(0)}%)    threshold: ${(params.threshold*100).toFixed(0)}%`, 16, 28);

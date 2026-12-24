@@ -59,8 +59,7 @@ export function mount(rootEl) {
     drawTime(ctx, half + 30, 30, half - 60, H - 80);
 
     // Header
-    ctx.fillStyle = 'rgba(0,0,0,0.55)';
-    ctx.fillRect(8, 8, 320, 50);
+    cv.readout(8, 8, 320, 50);
     ctx.fillStyle = '#fff';
     ctx.font = 'bold 13px ui-monospace, Menlo, Consolas, monospace';
     ctx.fillText(`Threshold: ${params.threshold.toFixed(1)} dB    Ratio: ${params.ratio === 999 ? '∞' : params.ratio.toFixed(1)}:1`, 16, 28);

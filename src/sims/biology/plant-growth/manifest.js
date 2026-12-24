@@ -3,8 +3,8 @@ export default {
   subject: 'biology',
   title: { en: 'Grow a Plant', id: 'Menanam Tumbuhan' },
   description: {
-    en: 'Two pots, two seeds. Pick how much water and how much light each pot gets, then press Next day and watch. Does the seed sprout? Does the plant grow tall, droop, or dry up? A ruler shows how tall each plant is.',
-    id: 'Dua pot, dua biji. Pilih berapa banyak air dan cahaya untuk tiap pot, lalu tekan Hari berikutnya dan lihat. Apakah bijinya tumbuh? Apakah tanamannya tinggi, layu, atau kering? Penggaris menunjukkan tinggi tiap tanaman.',
+    en: 'Two beans in two clear glasses of soil. Choose what you want to test: light, water or warmth. Only that one thing is different, the rest is the same for both. Then let the days go by, from the dry seed to the pods, and watch the root, the stem and the leaves. A ruler shows how tall each plant is.',
+    id: 'Dua biji kacang di dalam dua gelas bening berisi tanah. Pilih apa yang ingin kamu uji: cahaya, air, atau suhu. Hanya satu hal itu yang berbeda, yang lain sama untuk keduanya. Lalu biarkan hari berjalan, dari biji kering sampai polong, dan amati akar, batang, dan daunnya. Penggaris menunjukkan tinggi tiap tanaman.',
   },
   topics: ['plants', 'living-things', 'fair-test'],
   grade: [1, 2, 3, 4],

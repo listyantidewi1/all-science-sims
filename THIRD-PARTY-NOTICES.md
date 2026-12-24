@@ -2,7 +2,8 @@
 
 All-Science Sims is licensed under the PolyForm Noncommercial License 1.0.0 (see [LICENSE](LICENSE)). The Python
 interpreter used by the programming sims, and three of those sims, contain code adapted from the open-source projects
-listed below, and the built site contains a small helper from Vite. Those parts stay under their own licenses, which
+listed below, the built site contains a small helper from Vite, the microscope shows photographs by others, and two
+space sims show maps by NASA. Those parts stay under their own licenses, which
 are reproduced or linked here. All of these licenses allow use, modification and redistribution, including in commercial products, as long as
 their notices are kept. They apply to the files named below in addition to LICENSE, and LICENSE does not restrict
 any right that they grant for those parts.
@@ -17,6 +18,8 @@ any right that they grant for those parts.
 | [turtle.py](#6-turtlepy) | `src/sims/computer-science/turtle-graphics/sim.js` | zlib-style license (Gregor Lingl) |
 | [matplotlib](#7-matplotlib) | `src/sims/computer-science/class-data-charts/sim.js` | Matplotlib License (PSF-based) |
 | [Vite](#8-vite) | the built site only | MIT |
+| [Microscope photographs](#9-microscope-photographs) | `src/sims/biology/microscope/photos/` | CC0 1.0; one picture CC BY 4.0 |
+| [NASA maps of the Earth and the Moon](#10-nasa-maps-of-the-earth-and-the-moon) | `src/sims/earth-space/day-and-night/`, `src/sims/earth-space/moon-phases/` | NASA images, generally not under copyright in the United States |
 
 ---
 
@@ -266,3 +269,30 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
+
+## 9. Microscope photographs
+
+The pictures in `src/sims/biology/microscope/photos/` were made from these photographs. They were cropped, resized and
+colour-corrected, their backgrounds were removed or evened out, and some were joined into larger sheets. `letter-e.webp`
+and `paper.webp` are not photographs; they were computed for this project.
+
+| Files | Source | Licence |
+| --- | --- | --- |
+| `onion.webp`, `onion-1000.webp`, `stem.webp`, `stem-400.webp`, `stem-1000.webp`, `blood.webp`, `white-cells.webp` | [Berkshire Community College Bioscience Image Library](https://www.flickr.com/photos/146824358@N03/) | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| `paramecium1.webp` to `paramecium5.webp`, `big-ciliate.webp`, `debris.webp` | "someplant", iNaturalist, [observation 364732846](https://www.inaturalist.org/observations/364732846) | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| `spirogyra.webp`, `euglena.webp`, `amoeba.webp`, `pinnularia.webp`, `hydra.webp`, `rotifer.webp`, `keratella.webp` | "someplant", iNaturalist, observations [178227504](https://www.inaturalist.org/observations/178227504), [364765476](https://www.inaturalist.org/observations/364765476), [238126603](https://www.inaturalist.org/observations/238126603), [264052114](https://www.inaturalist.org/observations/264052114), [280260657](https://www.inaturalist.org/observations/280260657), [289130532](https://www.inaturalist.org/observations/289130532) and [349401742](https://www.inaturalist.org/observations/349401742) | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) |
+| `cheek.webp` | [Human epithelial cells stained with methylene blue dye](https://commons.wikimedia.org/wiki/File:Human_epithelial_cells_stained_with_methylene_blue_dye.jpg) by Daliasalloum, Wikimedia Commons; three cells were cut out of the background | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+
+## 10. NASA maps of the Earth and the Moon
+
+NASA images are generally not under copyright in the United States, and NASA asks to be named as the source
+([NASA media guidelines](https://www.nasa.gov/nasa-brand-center/images-and-media/)). NASA does not endorse this project.
+
+| Files | Made from | Changes |
+| --- | --- | --- |
+| `day-and-night/earth.webp`, the Earth in `moon-phases/above.webp` | [Blue Marble Next Generation](https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/base-topography-bathymetry/), September 2004: Reto Stöckli, NASA Earth Observatory (NASA Goddard Space Flight Center) | smaller and brighter |
+| `day-and-night/night.webp` | [Black Marble 2016](https://science.nasa.gov/earth/earth-observatory/earth-at-night/maps/): NASA Earth Observatory | smaller |
+| `moon-phases/moon.webp`, the Moon in `moon-phases/above.webp` | [CGI Moon Kit](https://science.nasa.gov/svs/cgi-moon-kit/): NASA's Scientific Visualization Studio, Ernie Wright (USRA) and Noah Petro (NASA/GSFC), with data from the camera LROC of the Lunar Reconnaissance Orbiter (Arizona State University) | more contrast |
+| `moon-phases/relief.webp` | the height map of the same kit, with data from the instrument LOLA of the Lunar Reconnaissance Orbiter | slopes computed from the heights |
+
+The other pictures in the sims (`.webp` files that are not listed in sections 9 and 10) were rendered for this project.

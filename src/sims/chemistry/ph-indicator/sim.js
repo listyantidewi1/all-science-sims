@@ -207,6 +207,7 @@ export function mount(rootEl) {
       { key: 'pH',        label: 'pH',     format: (v) => v.toFixed(1) },
       { key: 'color',     label: 'observed color' },
     ],
+    graph: false,
     procedure: [
       'Pick phenolphthalein. Sweep pH = 0, 2, 4, 6, 8, 10, 12, 14. Record each color.',
       'Find where the color changes — that\'s the transition range (~8.2–10).',

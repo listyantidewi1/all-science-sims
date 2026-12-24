@@ -19,7 +19,9 @@ function scopeStyles(svg) {
  * "Learn" section built from details.js `learn` block:
  *   background (paragraphs), figure { svg(lang), caption }, keyIdeas,
  *   vocabulary [[term, def]], misconceptions [[myth, fix]], realWorld,
- *   questions [{ q, a }]. Every field is optional and bilingual.
+ *   questions [{ q, a }], quiz [{ q, options: [{ text, why, right }] }],
+ *   teacher { goal, time, before, during, after, answers, listen, oneDevice }.
+ * Every field is optional and bilingual.
  * Returns null when the block is absent so older sims render unchanged.
  */
 export function buildLearn(learn) {
@@ -67,9 +69,36 @@ export function buildLearn(learn) {
     parts.push(section('learn.questions', `<ol class="learn__questions">${qs.map((x) => `<li><p>${esc(x.q)}</p><details><summary>${t('learn.showAnswer')}</summary><p>${esc(x.a)}</p></details></li>`).join('')}</ol>`));
   }
 
+  const quiz = tr(learn.quiz);
+  if (Array.isArray(quiz) && quiz.length) {
+    const option = (o) => `<button type="button" class="quiz__option"${o.right ? ' data-right' : ''}><span>${esc(o.text)}</span><span class="quiz__why" hidden>${esc(o.why)}</span></button>`;
+    parts.push(section('learn.quiz', `<div class="quiz">${quiz.map((x, i) => `<fieldset class="quiz__q"><legend>${i + 1}. ${esc(x.q)}</legend>${x.options.map(option).join('')}<p class="visually-hidden" role="status"></p></fieldset>`).join('')}</div>`));
+  }
+
+  const notes = tr(learn.teacher);
+  if (notes && typeof notes === 'object') {
+    const list = (v) => (Array.isArray(v) ? `<ul>${v.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : esc(v));
+    parts.push(section('learn.teacher', `<dl class="learn__vocab learn__teacher">${TEACHER.filter((k) => notes[k]).map((k) => `<div><dt>${t(`teacher.${k}`)}</dt><dd>${list(notes[k])}</dd></div>`).join('')}</dl>`));
+  }
+
   if (!parts.length) return null;
   wrap.innerHTML = `<div class="section-title"><h2>${t('learn.title')}</h2><small>${t('learn.hint')}</small></div>${parts.join('')}`;
   return wrap;
+}
+
+const TEACHER = ['goal', 'time', 'before', 'during', 'after', 'answers', 'listen', 'oneDevice'];
+
+/** One listener on the document serves every quiz, because the first page comes from its HTML (as in zoom.js). */
+export function initQuiz() {
+  document.addEventListener('click', (e) => {
+    const option = e.target instanceof Element ? e.target.closest('.quiz__option') : null;
+    if (!option) return;
+    const right = option.hasAttribute('data-right');
+    option.classList.add(right ? 'is-right' : 'is-wrong');
+    const why = option.querySelector('.quiz__why');
+    why.hidden = false;
+    option.parentElement.querySelector('[role="status"]').textContent = `${t(right ? 'quiz.right' : 'quiz.wrong')} ${why.textContent}`;
+  });
 }
 
 function section(key, bodyHtml, open = false) {

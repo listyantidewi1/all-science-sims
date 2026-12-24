@@ -144,8 +144,7 @@ export function mount(rootEl) {
     lastTrainErr = trainErr;
     lastTestErr = testErr;
 
-    ctx.fillStyle = 'rgba(0,0,0,0.55)';
-    ctx.fillRect(8, 8, 280, 56);
+    cv.readout(8, 8, 280, 56);
     ctx.fillStyle = '#fff';
     ctx.font = 'bold 13px system-ui, -apple-system, Roboto, sans-serif';
     ctx.fillText(`Polynomial degree ${params.degree}` + (degree < params.degree ? `  (fitted ${degree}: only ${points.length} points)` : ''), 16, 26);

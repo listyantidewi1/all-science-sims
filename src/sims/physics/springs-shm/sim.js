@@ -99,8 +99,7 @@ export function mount(rootEl) {
 
     // Info
     const T = 2 * Math.PI * Math.sqrt(params.m / params.k);
-    ctx.fillStyle = 'rgba(0,0,0,0.5)';
-    ctx.fillRect(8, 8, 230, 38);
+    cv.readout(8, 8, 230, 38);
     ctx.fillStyle = '#fff';
     ctx.font = 'bold 13px system-ui, -apple-system, Roboto, sans-serif';
     ctx.fillText(`T = 2π√(m/k) = ${T.toFixed(2)} s`, 16, 28);

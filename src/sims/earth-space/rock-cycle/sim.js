@@ -154,8 +154,7 @@ export function mount(rootEl) {
     }
 
     // Header
-    ctx.fillStyle = 'rgba(0,0,0,0.55)';
-    ctx.fillRect(8, 8, 320, 30);
+    cv.readout(8, 8, 320, 30);
     ctx.fillStyle = '#fff';
     ctx.font = 'bold 12px ui-monospace, Menlo, Consolas, monospace';
     ctx.fillText('The Rock Cycle — particles flowing between rock types', 16, 28);

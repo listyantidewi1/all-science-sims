@@ -42,8 +42,7 @@ export function mount(rootEl) {
     const x0 = params.x0;
     const y0 = FUNCS[params.kind].f(x0);
     const dy = FUNCS[params.kind].df(x0);
-    ctx.fillStyle = 'rgba(0,0,0,0.6)';
-    ctx.fillRect(8, 8, 280, 30);
+    cv.readout(8, 8, 280, 30);
     ctx.fillStyle = '#fff';
     ctx.font = 'bold 12px ui-monospace, Menlo, Consolas, monospace';
     ctx.fillText(`x = ${x0.toFixed(2)}    f(x) = ${y0.toFixed(2)}    f'(x) = ${dy.toFixed(2)}`, 16, 28);

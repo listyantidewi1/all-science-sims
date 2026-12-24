@@ -101,8 +101,7 @@ export function mount(rootEl) {
     }
 
     // Total welfare
-    ctx.fillStyle = 'rgba(0,0,0,0.6)';
-    ctx.fillRect(8, 8, 320, 44);
+    cv.readout(8, 8, 320, 44);
     ctx.fillStyle = '#10b981';
     ctx.font = 'bold 14px ui-monospace, Menlo, Consolas, monospace';
     ctx.fillText(`Total welfare: $${r.total.toFixed(2)}`, 16, 28);

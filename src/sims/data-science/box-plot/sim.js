@@ -147,8 +147,7 @@ export function mount(rootEl) {
     }
 
     // Stats panel
-    ctx.fillStyle = 'rgba(0,0,0,0.55)';
-    ctx.fillRect(8, 8, 380, 140);
+    cv.readout(8, 8, 380, 140);
     ctx.fillStyle = '#fff';
     ctx.font = 'bold 13px ui-monospace, Menlo, Consolas, monospace';
     ctx.fillText('5-number summary', 16, 28);

@@ -3,11 +3,12 @@ export default {
   subject: 'biology',
   title: { en: 'Microscope Simulator', id: 'Simulator Mikroskop' },
   description: {
-    en: 'A virtual compound microscope. Choose a slide, click an objective lens to switch magnification, and turn the focus knob until the image is sharp. Six slides are included — onion epidermis, plant stem, blood smear, paramecium, cheek cells, pond water — each at characteristic magnifications.',
-    id: 'Mikroskop majemuk virtual. Pilih slide, klik lensa objektif untuk mengganti perbesaran, dan putar kenop fokus hingga gambar tajam. Enam slide tersedia — epidermis bawang, batang tumbuhan, apusan darah, paramaesium, sel pipi, air kolam — masing-masing dengan perbesaran khas.',
+    en: 'Look at real photographs through a virtual compound microscope. Choose one of seven slides (letter e, onion skin, clover stem, blood, Paramecium, cheek cells or pond water), move the slide, change the objective lens, and set the coarse focus, the fine focus and the light. Everything has its true size, so you can measure cells with the ruler.',
+    id: 'Amati foto sungguhan melalui mikroskop majemuk virtual. Pilih satu dari tujuh preparat (huruf e, epidermis bawang bombai, batang semanggi, darah, Paramecium, sel pipi, atau air kolam), geser preparatnya, ganti lensa objektif, lalu atur fokus kasar, fokus halus, dan cahaya. Semuanya berukuran sebenarnya, jadi kamu bisa mengukur sel dengan penggaris.',
   },
   details: () => import('./details.js'),
   topics: ['cell-biology', 'lab-skills'],
   grade: [5, 6, 7, 8, 9],
+  hasLab: true,
   load: () => import('./sim.js'),
 };

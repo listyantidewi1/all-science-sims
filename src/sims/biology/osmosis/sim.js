@@ -137,15 +137,11 @@ export function mount(rootEl) {
     const wL = countSide(waterParticles, 'left'), wR = countSide(waterParticles, 'right');
     const concL = (params.saltLeft / Math.max(1, wL + params.saltLeft) * 100).toFixed(0);
     const concR = (params.saltRight / Math.max(1, wR + params.saltRight) * 100).toFixed(0);
-    ctx.fillStyle = 'rgba(0,0,0,0.55)';
-    ctx.fillRect(8, 8, 200, 50);
-    ctx.fillRect(W - 208, 8, 200, 50);
+    cv.readout(8, 8, W - 16, 50);
     ctx.fillStyle = '#fff';
     ctx.font = 'bold 13px system-ui, -apple-system, Roboto, sans-serif';
-    ctx.fillText(`Left: ${wL} water, ${params.saltLeft} salt`, 16, 28);
-    ctx.fillText(`${concL}% solute`, 16, 46);
-    ctx.fillText(`Right: ${wR} water, ${params.saltRight} salt`, W - 200, 28);
-    ctx.fillText(`${concR}% solute`, W - 200, 46);
+    ctx.fillText(`Left:  ${wL} water, ${params.saltLeft} salt (${concL}% solute)`, 16, 28);
+    ctx.fillText(`Right: ${wR} water, ${params.saltRight} salt (${concR}% solute)`, 16, 46);
 
     let arrow = null;
     if (concR > concL) arrow = 'right';

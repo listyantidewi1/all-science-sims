@@ -143,8 +143,7 @@ export function mount(rootEl) {
     const slideAngle = Math.atan(params.muS) * 180 / Math.PI;
     const a = state.sliding ? g * (Math.sin(theta) - params.muK * Math.cos(theta)) : 0;
 
-    ctx.fillStyle = 'rgba(0,0,0,0.55)';
-    ctx.fillRect(8, 8, 360, 116);
+    cv.readout(8, 8, 360, 116);
     ctx.fillStyle = '#fff';
     ctx.font = 'bold 12px ui-monospace, Menlo, Consolas, monospace';
     ctx.fillText(`Slide threshold: θ_s = ${slideAngle.toFixed(1)}°`, 16, 26);

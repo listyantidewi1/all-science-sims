@@ -26,6 +26,7 @@ export async function renderSim(main, subjectId, simId, { query = new URLSearchP
   const { root, stageEl } = embed ? buildEmbedShell(sim, query) : buildSimShell(sim, query);
   main.appendChild(root);
 
+  stageEl.dataset.title = tr(sim.title); // for the printed sheet
   const gate = document.createElement('div');
   gate.className = 'sim-start';
   gate.innerHTML = `
@@ -50,6 +51,8 @@ export async function renderSim(main, subjectId, simId, { query = new URLSearchP
         resetParams();
         const r = mod.mount(stageEl, { params: query, embed });
         if (typeof r === 'function') cleanup = r;
+        placeLab(stageEl);
+        describePictures(stageEl, sim);
         applyParams(query);
         stageEl.dispatchEvent(new CustomEvent('sim:started', { bubbles: true }));
       }
@@ -66,6 +69,40 @@ export async function renderSim(main, subjectId, simId, { query = new URLSearchP
   const outerCleanup = () => { try { cleanup(); } catch (e) { console.error(e); } };
   currentCleanup = outerCleanup;
   return outerCleanup;
+}
+
+/** A canvas says nothing to a screen reader. Sims that describe their own picture keep their words. */
+function describePictures(stageEl, sim) {
+  for (const canvas of stageEl.querySelectorAll('canvas:not([role]):not([aria-label]):not([aria-hidden])')) {
+    canvas.setAttribute('role', 'img');
+    canvas.setAttribute('aria-label', t('sim.picture', { title: tr(sim.title), about: tr(sim.description) }));
+  }
+}
+
+/**
+ * A sim adds its lab to its own controls, where there is no room for a table and a graph. Move it to a row of its own
+ * below the picture, and repeat the Record button beside the controls so that a measurement needs no scrolling.
+ */
+function placeLab(stageEl) {
+  const panel = stageEl.querySelector('.sim-controls .lab-panel');
+  if (!panel) return;
+  const controls = panel.closest('.sim-controls');
+  stageEl.appendChild(panel);
+  for (const place of ['column', 'phone']) {
+    const bar = document.createElement('div');
+    bar.className = `lab-quick lab-quick--${place}`;
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'btn btn--primary';
+    btn.textContent = t('lab.record');
+    btn.addEventListener('click', () => panel.querySelector('.lab-record').click());
+    const said = document.createElement('span'); // the panel itself tells screen readers
+    said.className = 'lab-quick__said';
+    said.setAttribute('aria-hidden', 'true');
+    panel.addEventListener('lab:said', (e) => { said.textContent = e.detail; });
+    bar.append(btn, said);
+    if (place === 'column') controls.appendChild(bar); else controls.before(bar);
+  }
 }
 
 export function disposeCurrentSim() {

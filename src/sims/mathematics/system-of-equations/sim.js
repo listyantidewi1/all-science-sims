@@ -83,8 +83,7 @@ export function mount(rootEl) {
     }
 
     // Header
-    ctx.fillStyle = 'rgba(0,0,0,0.55)';
-    ctx.fillRect(8, 8, 380, 80);
+    cv.readout(8, 8, 380, 80);
     ctx.fillStyle = '#0ea5e9';
     ctx.font = 'bold 14px ui-monospace, Menlo, Consolas, monospace';
     ctx.fillText(`y = ${params.m1.toFixed(2)} x ${params.b1 >= 0 ? '+' : '−'} ${Math.abs(params.b1).toFixed(2)}`, 16, 30);

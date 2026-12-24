@@ -1,7 +1,9 @@
 import { createCanvas } from '../../../lib/canvas.js';
 import { slider, button, row, select } from '../../../lib/controls.js';
+import { raster } from '../../../lib/raster.js';
 
-const W = 200;
+const W = 201; // cells in a row: odd, so that one of them is the middle
+const HEAD = 46; // px above the pattern, for the rule itself
 
 export function mount(rootEl) {
   const canvasWrap = document.createElement('div');
@@ -10,7 +12,7 @@ export function mount(rootEl) {
   ctrlPanel.className = 'sim-controls';
   rootEl.appendChild(ctrlPanel);
 
-  const cv = createCanvas(canvasWrap, { aspect: 4 / 3 });
+  const cv = createCanvas(canvasWrap, { aspect: (w) => w / (w / 2 + HEAD) });
 
   const params = {
     rule: 30,
@@ -18,6 +20,7 @@ export function mount(rootEl) {
   };
 
   let rows = [];
+  const picture = raster();
 
   function reset() {
     rows = [];
@@ -28,7 +31,8 @@ export function mount(rootEl) {
     runUntilFull();
   }
   function runUntilFull() {
-    const target = Math.floor(cv.height);
+    // Square cells, and as many rows as a pattern from the middle needs to reach the sides.
+    const target = Math.ceil(W / 2);
     while (rows.length < target) {
       const cur = rows[rows.length - 1];
       const next = new Uint8Array(W);
@@ -41,48 +45,38 @@ export function mount(rootEl) {
       }
       rows.push(next);
     }
+    picture.paint(W, rows.length, (col, r) => (rows[r][col] ? [167, 139, 250] : null));
   }
 
   function draw() {
     const ctx = cv.ctx;
-    const cw = cv.width / W;
     ctx.fillStyle = '#0b1220';
     ctx.fillRect(0, 0, cv.width, cv.height);
-    for (let r = 0; r < rows.length; r++) {
-      const row = rows[r];
-      for (let i = 0; i < W; i++) {
-        if (row[i]) {
-          ctx.fillStyle = '#a78bfa';
-          ctx.fillRect(i * cw, r, cw + 1, 1);
-        }
-      }
-    }
+    picture.draw(ctx, 0, HEAD, cv.width, (rows.length * cv.width) / W);
     // Bit-pattern visualization for current rule
     drawRuleHeader(ctx);
   }
 
   function drawRuleHeader(ctx) {
-    ctx.fillStyle = 'rgba(0,0,0,0.7)';
-    ctx.fillRect(8, 8, cv.width - 16, 26);
     ctx.fillStyle = '#fff';
     ctx.font = 'bold 12px system-ui, -apple-system, Roboto, sans-serif';
-    ctx.fillText(`Rule ${params.rule}`, 16, 26);
+    ctx.fillText(`Rule ${params.rule}`, 12, 27);
     // 8 mini patterns
-    const startX = 90;
+    const startX = 78, gap = Math.min(60, (cv.width - startX - 6) / 8);
     const cellSize = 4;
     for (let pat = 7; pat >= 0; pat--) {
       const left = (pat >> 2) & 1;
       const center = (pat >> 1) & 1;
       const right = pat & 1;
       const out = (params.rule >> pat) & 1;
-      const px = startX + (7 - pat) * 60;
+      const px = startX + (7 - pat) * gap;
       // top row of 3 cells
       ctx.fillStyle = left ? '#a78bfa' : '#1f2937';
-      ctx.fillRect(px, 12, cellSize * 2, cellSize * 2);
+      ctx.fillRect(px, 10, cellSize * 2, cellSize * 2);
       ctx.fillStyle = center ? '#a78bfa' : '#1f2937';
-      ctx.fillRect(px + cellSize * 2, 12, cellSize * 2, cellSize * 2);
+      ctx.fillRect(px + cellSize * 2, 10, cellSize * 2, cellSize * 2);
       ctx.fillStyle = right ? '#a78bfa' : '#1f2937';
-      ctx.fillRect(px + cellSize * 4, 12, cellSize * 2, cellSize * 2);
+      ctx.fillRect(px + cellSize * 4, 10, cellSize * 2, cellSize * 2);
       // output cell
       ctx.fillStyle = out ? '#10b981' : '#475569';
       ctx.fillRect(px + cellSize * 2, 22, cellSize * 2, cellSize * 2);
@@ -111,12 +105,9 @@ export function mount(rootEl) {
   reset();
   draw();
 
-  // Redraw periodically so canvas resizes are handled (cheap — just paints from cached rows).
-  let raf = 0;
-  let lastH = cv.height;
+  let raf = 0, resizes = cv.resizes;
   const tick = () => {
-    if (cv.height !== lastH) { lastH = cv.height; reset(); }
-    draw();
+    if (cv.resizes !== resizes) { resizes = cv.resizes; draw(); } // a new size empties the canvas
     raf = requestAnimationFrame(tick);
   };
   raf = requestAnimationFrame(tick);

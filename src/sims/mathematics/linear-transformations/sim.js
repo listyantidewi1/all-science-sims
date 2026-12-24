@@ -97,8 +97,7 @@ export function mount(rootEl) {
 
     // Info
     const det = params.e1.x * params.e2.y - params.e1.y * params.e2.x;
-    ctx.fillStyle = 'rgba(0,0,0,0.6)';
-    ctx.fillRect(8, 8, 300, 64);
+    cv.readout(8, 8, 300, 64);
     ctx.fillStyle = '#fff';
     ctx.font = '12px ui-monospace, Menlo, Consolas, monospace';
     ctx.fillText(`A = [ ${params.e1.x.toFixed(2)}  ${params.e2.x.toFixed(2)} ]`, 16, 26);

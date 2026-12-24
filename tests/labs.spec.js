@@ -23,7 +23,6 @@ for (const sim of SIMS.filter((s) => s.hasLab)) {
         return (rows === 1 && !/No measurements yet/.test(empty)) || flashed;
       }, { timeout: 5_000 })
       .toBe(true);
-    // The panel reports a throwing source() via console.error by design.
-    expect(errors.filter((e) => !e.includes('Lab source() threw'))).toEqual([]);
+    expect(errors).toEqual([]);
   });
 }

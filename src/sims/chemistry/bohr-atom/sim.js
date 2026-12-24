@@ -116,8 +116,7 @@ export function mount(rootEl) {
     ctx.textAlign = 'left';
 
     // info
-    ctx.fillStyle = 'rgba(0,0,0,0.55)';
-    ctx.fillRect(8, 8, 280, 70);
+    cv.readout(8, 8, 280, 70);
     ctx.fillStyle = '#fff';
     ctx.font = 'bold 13px system-ui, -apple-system, Roboto, sans-serif';
     ctx.fillText(`${ELEMENTS[params.z]}    Z = ${params.z}`, 14, 26);

@@ -74,8 +74,7 @@ export function mount(rootEl) {
     // Right two-thirds: V vs t graph
     drawGraph(ctx, W * 0.36, 30, W - W * 0.36 - 30, H - 60);
 
-    ctx.fillStyle = 'rgba(0,0,0,0.55)';
-    ctx.fillRect(8, 8, 280, 28);
+    cv.readout(8, 8, 280, 28);
     ctx.fillStyle = '#fff';
     ctx.font = 'bold 13px system-ui, -apple-system, Roboto, sans-serif';
     ctx.fillText(`V_m = ${vMv(V).toFixed(1)} mV`, 16, 28);

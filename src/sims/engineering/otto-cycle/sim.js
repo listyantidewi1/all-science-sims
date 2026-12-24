@@ -82,8 +82,7 @@ export function mount(rootEl) {
     if (probe) drawCrosshair(ctx, probe, { bounds: pvChart, color: '#fbbf24', label: probe.label });
 
     // Header
-    ctx.fillStyle = 'rgba(0,0,0,0.55)';
-    ctx.fillRect(8, 8, 320, 56);
+    cv.readout(8, 8, 320, 56);
     const stroke = phase < 0.25 ? 'Intake' : phase < 0.50 ? 'Compression' : phase < 0.75 ? 'Power' : 'Exhaust';
     const eta = efficiency();
     ctx.fillStyle = '#fff';

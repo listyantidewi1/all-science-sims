@@ -104,8 +104,7 @@ export function mount(rootEl) {
     drawNodes(tree);
 
     // info
-    ctx.fillStyle = 'rgba(0,0,0,0.6)';
-    ctx.fillRect(8, 8, 320, 36);
+    cv.readout(8, 8, 320, 36);
     ctx.fillStyle = '#fff';
     ctx.font = 'bold 13px ui-monospace, Menlo, Consolas, monospace';
     ctx.fillText(`fib(${params.n}) = ${tree.value}    calls: ${cc.count}    ${params.memoize ? '(memoized)' : '(naive)'}`, 16, 28);

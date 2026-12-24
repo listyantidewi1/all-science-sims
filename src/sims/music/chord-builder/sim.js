@@ -159,8 +159,7 @@ export function mount(rootEl) {
 
     // Recognize chord
     const r = recognizeChord([...active]);
-    ctx.fillStyle = 'rgba(0,0,0,0.55)';
-    ctx.fillRect(8, 8, W - 16, 32);
+    cv.readout(8, 8, W - 16, 32);
     ctx.fillStyle = '#fff';
     ctx.font = 'bold 16px system-ui, -apple-system, Roboto, sans-serif';
     if (r.name) ctx.fillText(`${r.rootName} ${r.name}`, 16, 30);

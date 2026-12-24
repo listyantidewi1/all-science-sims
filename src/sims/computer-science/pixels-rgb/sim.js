@@ -1,7 +1,7 @@
 import { createCanvas, loop } from '../../../lib/canvas.js';
 import { slider, toggle, button, select, row } from '../../../lib/controls.js';
 import { labPanel } from '../../../lib/lab.js';
-import { getLocale } from '../../../i18n/index.js';
+import { getLocale, num } from '../../../i18n/index.js';
 
 const DEPTHS = {
   '1': { bits: 1, name: { en: '1-bit (black & white)', id: '1-bit (hitam & putih)' }, colours: 2 },
@@ -211,10 +211,10 @@ export function mount(rootEl) {
     const bits = n * n * DEPTHS[state.depth].bits, bytes = bits / 8;
     section(T('Raw file size', 'Ukuran berkas mentah'));
     ctx.fillStyle = '#e2e8f0';
-    fit(`${n} × ${n} × ${DEPTHS[state.depth].bits} bit = ${bits.toLocaleString()} bit = ${bytes.toLocaleString()} ${T('bytes', 'byte')}${bytes >= 1024 ? ` = ${(bytes / 1024).toFixed(1)} KB` : ''}`, px, y, pw, monoMk);
+    fit(`${n} × ${n} × ${DEPTHS[state.depth].bits} bit = ${num(bits)} bit = ${num(bytes)} ${T('bytes', 'byte')}${bytes >= 1024 ? ` = ${(bytes / 1024).toFixed(1)} KB` : ''}`, px, y, pw, monoMk);
     y += lh;
     ctx.fillStyle = '#94a3b8';
-    fit(`${T('Possible colours', 'Warna yang mungkin')}: ${DEPTHS[state.depth].colours.toLocaleString()}  ·  Full HD 1920×1080 @ ${DEPTHS[state.depth].bits} bit = ${(1920 * 1080 * DEPTHS[state.depth].bits / 8 / 1e6).toFixed(1)} MB`, px, y, pw, sansMk);
+    fit(`${T('Possible colours', 'Warna yang mungkin')}: ${num(DEPTHS[state.depth].colours)}  ·  Full HD 1920×1080 @ ${DEPTHS[state.depth].bits} bit = ${(1920 * 1080 * DEPTHS[state.depth].bits / 8 / 1e6).toFixed(1)} MB`, px, y, pw, sansMk);
     y += lh * 1.3;
 
     // Resolution comparison: the same picture at 8 / 16 / 32
@@ -234,7 +234,7 @@ export function mount(rootEl) {
         ctx.strokeStyle = s === n ? '#fbbf24' : '#475569'; ctx.lineWidth = s === n ? 2 : 1;
         ctx.strokeRect(tx, y, thumb, thumb);
         ctx.fillStyle = '#cbd5e1'; ctx.font = `${fs * 0.85}px ui-monospace, monospace`; ctx.textAlign = 'center';
-        ctx.fillText(`${s}×${s} · ${(s * s * DEPTHS[state.depth].bits / 8).toLocaleString()} B`, tx + thumb / 2, y + thumb + fs * 0.8);
+        ctx.fillText(`${s}×${s} · ${num(s * s * DEPTHS[state.depth].bits / 8)} B`, tx + thumb / 2, y + thumb + fs * 0.8);
       });
     }
     ctx.textAlign = 'left';

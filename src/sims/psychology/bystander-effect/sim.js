@@ -121,8 +121,7 @@ export function mount(rootEl) {
     });
     // Header
     ctx.textAlign = 'left';
-    ctx.fillStyle = 'rgba(0,0,0,0.55)';
-    ctx.fillRect(x + 24, y + 24, 250, 66);
+    cv.readout(x + 24, y + 24, 250, 66);
     ctx.fillStyle = '#fff';
     ctx.font = 'bold 13px ui-monospace, monospace';
     ctx.fillText(`group of ${params.N}   t = ${live.t.toFixed(0)} s / ${T_MAX}`, x + 32, y + 44);

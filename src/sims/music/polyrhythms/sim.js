@@ -108,8 +108,7 @@ export function mount(rootEl) {
       ctx.fillText(`${params.N} : ${params.M}   ·   ${params.bpm} bpm   ·   shared grid: ${grid} steps`, padX, 14);
       return;
     }
-    ctx.fillStyle = 'rgba(0,0,0,0.55)';
-    ctx.fillRect(8, 8, 320, 50);
+    cv.readout(8, 8, 320, 50);
     ctx.fillStyle = '#fff';
     ctx.font = 'bold 16px system-ui, -apple-system, Roboto, sans-serif';
     ctx.fillText(`Polyrhythm  ${params.N} : ${params.M}`, 16, 30);

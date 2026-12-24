@@ -271,6 +271,7 @@ export function mount(rootEl) {
       { key: 'worked', label: L('worked?', 'berhasil?') },
       { key: 'got', label: L('what was separated', 'apa yang terpisah') },
     ],
+    graph: false,
     procedure: [
       L('Choose sand + water. Try filtration, press Run, wait for the result, record.', 'Pilih pasir + air. Coba penyaringan, tekan Jalankan, tunggu hasilnya, catat.'),
       L('Keep sand + water. Try all the other methods. Record each one.', 'Tetap pasir + air. Coba semua metode lain. Catat masing-masing.'),

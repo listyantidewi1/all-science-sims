@@ -152,8 +152,7 @@ export function mount(rootEl) {
       `PV / nT = ${PV_nT.toFixed(4)}  (should be roughly constant)`,
     ];
     let y0 = 18;
-    ctx.fillStyle = 'rgba(0,0,0,0.5)';
-    ctx.fillRect(b.x + 4, b.y + 4, 360, lines.length * 16 + 6);
+    cv.readout(b.x + 4, b.y + 4, 360, lines.length * 16 + 6);
     ctx.fillStyle = '#fff';
     for (const line of lines) { ctx.fillText(line, b.x + 10, y0 + b.y); y0 += 16; }
   }

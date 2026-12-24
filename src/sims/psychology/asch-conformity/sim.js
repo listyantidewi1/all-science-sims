@@ -43,8 +43,9 @@ export function mount(rootEl) {
 
   function lineLengths() {
     // A, B, C — only one matches the target
-    const target = 200;
-    const lengths = { A: 130, B: target, C: 240 };
+    const k = Math.min(1, cv.width * 0.21 / 240); // side by side without touching, also on a phone
+    const target = 200 * k;
+    const lengths = { A: 130 * k, B: target, C: 240 * k };
     return { target, lengths };
   }
 
@@ -142,8 +143,7 @@ export function mount(rootEl) {
     // Header / stats
     const total = state.trials.length;
     const conformed = state.trials.filter((t) => t.conformed).length;
-    ctx.fillStyle = 'rgba(0,0,0,0.55)';
-    ctx.fillRect(8, 8, 320, 60);
+    cv.readout(8, 8, 320, 60);
     ctx.fillStyle = '#fff';
     ctx.font = 'bold 13px ui-monospace, Menlo, Consolas, monospace';
     ctx.fillText(`Trial ${state.seq}    Confederates: ${params.confederates}${params.ally ? ' + 1 ally' : ''}`, 16, 28);

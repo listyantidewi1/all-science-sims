@@ -10,30 +10,23 @@ const LAYERS = [
   { name: 'Inner core',    start: 5150, end: 6371,  color: '#fef9c3', state: 'solid Fe/Ni' },
 ];
 
-// Temperature in kelvin (the readout converts to °C). Approximate straight-line
-// geotherm: 288 K (15 °C) at the surface, ~25 K/km through the crust to ~1163 K
-// at the Moho, then gently up to ~1900 K at 660 km so the curve is continuous.
-const T_SURFACE_K = 288;
-const T_MOHO_K = T_SURFACE_K + 35 * 25;
-function tempAt(depth) {
-  if (depth < 35) return T_SURFACE_K + depth * 25;
-  if (depth < 660) return T_MOHO_K + (depth - 35) * ((1900 - T_MOHO_K) / (660 - 35));
-  if (depth < 2890) return 1900 + (depth - 660) * 0.6;
-  if (depth < 5150) return 3300 + (depth - 2890) * 0.5;
-  return 4500 + (depth - 5150) * 0.8;
+// Pressure and density follow PREM, the standard model of the Earth's inside (Dziewonski & Anderson, 1981); the
+// temperature is an estimate: about 25 K per km through the crust, a jump at the core and about 5,500 K at the centre.
+// Between two depths of a table the value runs along a straight line.
+const TEMPERATURE_K = [[0, 288], [35, 1163], [660, 1900], [2700, 2700], [2890, 3900], [5150, 5200], [6371, 5500]];
+const PRESSURE_GPA = [[0, 0], [35, 1], [220, 7.1], [400, 13.4], [660, 23.4], [1000, 38.6], [1500, 62.1], [2000, 87], [2500, 113.5],
+  [2890, 135.8], [3500, 198.7], [4000, 246], [4500, 287.2], [5150, 329.1], [5700, 353.4], [6371, 364.1]];
+const DENSITY = [[0, 2700], [35, 2900], [35, 3380], [220, 3400], [400, 3540], [400, 3720], [660, 3990], [660, 4380], [1500, 4860], [2890, 5570],
+  [2890, 9900], [4000, 11320], [5150, 12170], [5150, 12760], [6371, 13090]];
+function at(table, depth) {
+  let i = table.length - 2;
+  while (i > 0 && table[i][0] > depth) i--;
+  const [[d0, v0], [d1, v1]] = [table[i], table[i + 1]];
+  return v0 + ((v1 - v0) * (depth - d0)) / (d1 - d0);
 }
-function pressureGPa(depth) {
-  if (depth < 35) return depth * 0.03;
-  if (depth < 2890) return 1 + (depth - 35) * 0.05;
-  return 135 + (depth - 2890) * 0.06;
-}
-function densityKgM3(depth) {
-  if (depth < 35) return 2700;
-  if (depth < 660) return 3500;
-  if (depth < 2890) return 5000;
-  if (depth < 5150) return 11000;
-  return 13000;
-}
+const tempAt = (depth) => at(TEMPERATURE_K, depth);
+const pressureGPa = (depth) => at(PRESSURE_GPA, depth);
+const densityKgM3 = (depth) => at(DENSITY, depth);
 function layerOf(depth) {
   for (const l of LAYERS) if (depth >= l.start && depth < l.end) return l;
   return LAYERS[LAYERS.length - 1];
@@ -51,6 +44,11 @@ export function mount(rootEl) {
   const params = { depth: 100 };
   let drag = false;
 
+  function place() {
+    const W = cv.width, H = cv.height, wide = W > H * 1.3;
+    return { wide, cx: wide ? W * 0.31 : W / 2, cy: H / 2 + 4, earthR: Math.min(W, H) * 0.44 };
+  }
+
   function draw() {
     const ctx = cv.ctx;
     const W = cv.width, H = cv.height;
@@ -58,19 +56,15 @@ export function mount(rootEl) {
     ctx.fillRect(0, 0, W, H);
 
     // Earth cross-section as concentric circles
-    const cx = W * 0.3, cy = H / 2;
-    const earthR = Math.min(W, H) * 0.42;
-    // Draw layers (outer to inner is reverse of LAYERS — we'll draw in radius space)
-    // outer radius for layer = earthR * (1 - start/6371)
-    // We need to draw from largest to smallest
-    for (const l of [...LAYERS].sort((a, b) => a.end - b.end).reverse()) {
+    const { wide, cx, cy, earthR } = place();
+    // From the crust to the inner core: each smaller disc lies on top of the bigger one.
+    for (const l of LAYERS) {
       const rOuter = earthR * (1 - l.start / 6371);
       ctx.fillStyle = l.color;
       ctx.beginPath();
       ctx.arc(cx, cy, rOuter, 0, Math.PI * 2);
       ctx.fill();
     }
-    // Draw inner core distinctly
     ctx.strokeStyle = 'rgba(255,255,255,0.5)';
     ctx.lineWidth = 0.5;
     for (const l of LAYERS) {
@@ -95,42 +89,27 @@ export function mount(rootEl) {
     ctx.arc(cx, cy - probeR, 6, 0, Math.PI * 2);
     ctx.fill();
 
-    // Right side: numbers
-    const px = W * 0.65;
-    const T = tempAt(params.depth);
-    const P = pressureGPa(params.depth);
-    const rho = densityKgM3(params.depth);
-    const layer = layerOf(params.depth);
-
-    ctx.fillStyle = 'rgba(0,0,0,0.55)';
-    ctx.fillRect(px - 10, 30, W - px - 20, 200);
-    ctx.fillStyle = layer.color;
-    ctx.font = 'bold 18px system-ui, -apple-system, Roboto, sans-serif';
-    ctx.fillText(layer.name, px, 60);
-    ctx.fillStyle = 'rgba(255,255,255,0.85)';
-    ctx.font = '12px ui-monospace, Menlo, Consolas, monospace';
-    ctx.fillText(`State: ${layer.state}`, px, 80);
-
-    ctx.fillStyle = '#fff';
-    ctx.font = 'bold 14px ui-monospace, Menlo, Consolas, monospace';
-    ctx.fillText(`Depth: ${params.depth.toFixed(0)} km`, px, 110);
-    ctx.fillStyle = '#ef4444';
-    ctx.fillText(`Temp: ${T.toFixed(0)} K (${(T - 273).toFixed(0)} °C)`, px, 134);
-    ctx.fillStyle = '#fbbf24';
-    ctx.fillText(`Pressure: ${P.toFixed(1)} GPa`, px, 158);
-    ctx.fillStyle = '#3b82f6';
-    ctx.fillText(`Density: ${rho.toFixed(0)} kg/m³`, px, 182);
-
-    // Layer legend
-    let yy = 250;
-    ctx.font = '11px system-ui, -apple-system, Roboto, sans-serif';
-    for (const l of LAYERS) {
+    // Numbers under the picture; the names of the layers beside the Earth, or under it on a phone.
+    const layer = layerOf(params.depth), T = tempAt(params.depth);
+    const line = (color, text, x, y, font = 'bold 14px ui-monospace, Menlo, Consolas, monospace') => {
+      ctx.fillStyle = color;
+      ctx.font = font;
+      ctx.fillText(text, x, y);
+    };
+    cv.readout(0, 0, W, 400);
+    line(layer.color, layer.name, 16, 20);
+    line('#fff', `State: ${layer.state}`, 150, 20);
+    line('#fff', `Depth: ${params.depth.toFixed(0)} km`, 16, 40);
+    line('#ef4444', `Temp: ${T.toFixed(0)} K (${(T - 273).toFixed(0)} °C)`, 16, 60);
+    line('#fbbf24', `Pressure: ${pressureGPa(params.depth).toFixed(1)} GPa`, 16, 80);
+    line('#3b82f6', `Density: ${(densityKgM3(params.depth) / 1000).toFixed(1)} g/cm³`, 16, 100);
+    if (wide) cv.readout(0, 0, 0, 0);
+    LAYERS.forEach((l, i) => {
+      const x = wide ? W * 0.62 : 16, y = wide ? H / 2 + (i - 2) * 30 : 130 + i * 20;
       ctx.fillStyle = l.color;
-      ctx.fillRect(px, yy - 10, 14, 10);
-      ctx.fillStyle = 'rgba(255,255,255,0.85)';
-      ctx.fillText(`${l.name} (${l.start}–${l.end} km)`, px + 22, yy);
-      yy += 18;
-    }
+      ctx.fillRect(x, y - 10, 16, 12);
+      line('#fff', `${l.name} (${l.start}–${l.end} km)`, x + 26, y, `${l === layer ? 'bold ' : ''}14px system-ui, -apple-system, Roboto, sans-serif`);
+    });
   }
 
   // drag
@@ -144,8 +123,7 @@ export function mount(rootEl) {
   window.addEventListener('pointermove', (e) => {
     if (!drag) return;
     const p = localPos(e);
-    const cx = cv.width * 0.3, cy = cv.height / 2;
-    const earthR = Math.min(cv.width, cv.height) * 0.42;
+    const { cx, cy, earthR } = place();
     const dx = p.x - cx, dy = p.y - cy;
     const r = Math.hypot(dx, dy);
     const depth = Math.max(0, Math.min(6371, 6371 * (1 - r / earthR)));

@@ -123,8 +123,7 @@ export function mount(rootEl) {
 
     // info
     const total = r.pc1.lambda + r.pc2.lambda || 1;
-    ctx.fillStyle = 'rgba(0,0,0,0.6)';
-    ctx.fillRect(8, 8, 320, 60);
+    cv.readout(8, 8, 320, 60);
     ctx.fillStyle = '#ec4899';
     ctx.font = 'bold 12px ui-monospace, Menlo, Consolas, monospace';
     ctx.fillText(`PC1 var = ${r.pc1.lambda.toFixed(3)}  (${(r.pc1.lambda / total * 100).toFixed(1)}%)`, 16, 26);

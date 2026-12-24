@@ -15,12 +15,12 @@ export default {
   },
   tryThis: {
     en: [
-      'Spots preset (F=0.035, k=0.065).',
+      'Spots preset (F=0.035, k=0.063).',
       'Coral preset (F=0.0545, k=0.062) — the F slider rounds it to 0.054.',
       'Click the canvas to inject more activator.',
     ],
     id: [
-      'Praatur Bintik (F=0,035, k=0,065).',
+      'Praatur Bintik (F=0,035, k=0,063).',
       'Praatur Karang (F=0,0545, k=0,062) — slider F membulatkannya menjadi 0,054.',
       'Klik kanvas untuk menyuntikkan aktivator lebih banyak.',
     ],
@@ -51,7 +51,7 @@ export default {
         const L = (en, id) => (lang === 'id' ? id : en);
         const px = (k) => 206 + ((k - 0.04) / 0.035) * 140;
         const py = (F) => 172 - (F / 0.08) * 125;
-        const presets = [['Spots', 0.035, 0.065, 6, 12], ['Coral', 0.0545, 0.062, -34, -6], ['Maze', 0.029, 0.057, -32, 12], ['Mitosis', 0.0367, 0.0649, 6, -4], ['Worms', 0.078, 0.061, 6, 4]];
+        const presets = [['Spots', 0.035, 0.063, -34, -4], ['Coral', 0.0545, 0.062, -34, -6], ['Maze', 0.029, 0.057, -32, 12], ['Mitosis', 0.0367, 0.0649, 6, -4], ['Worms', 0.078, 0.061, 6, 4]];
         const dots = presets.map(([n, F, k, dx, dy]) => `<circle cx="${px(k).toFixed(1)}" cy="${py(F).toFixed(1)}" r="3.5" fill="#8b5cf6"/><text x="${(px(k) + dx).toFixed(1)}" y="${(py(F) + dy).toFixed(1)}" class="s">${n}</text>`).join('');
         return `
 <svg viewBox="0 0 360 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${L('Gray-Scott reactions and parameter plane', 'Reaksi Gray-Scott dan bidang parameter')}">

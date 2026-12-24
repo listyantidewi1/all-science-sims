@@ -475,6 +475,7 @@ export function mount(rootEl) {
       { key: 'hosts', label: 'Host cells remaining', format: (v) => v.toFixed(0) },
       { key: 'virus', label: 'Free virions', format: (v) => (v >= 1e4 ? v.toExponential(2) : v.toFixed(0)) },
     ],
+    graph: { x: 't', y: 'virus' },
     procedure: [
       'Lytic cycle, burst 100, time to lysis 25 min, no drug. Press Reset, let Auto run to t ≈ 60 min and Record.',
       'Repeat with burst 200. Record at t ≈ 60 min. How much earlier did the hosts crash?',

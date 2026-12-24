@@ -9,6 +9,7 @@ import { initAnalytics, countPage } from './lib/analytics.js';
 import { findSim } from './catalog/index.js';
 import { keepDelivered } from './components/sim-shell.js';
 import { initZoom } from './components/zoom.js';
+import { initQuiz } from './components/learn.js';
 
 const app = document.getElementById('app');
 let main = null;
@@ -111,6 +112,7 @@ function start() {
   initInstallPrompt();
   initAnalytics();
   initZoom();
+  initQuiz();
 
   const route = parseUrl(location);
   if (route.page === 'sim' && !route.legacy) keepDelivered(findSim(...route.parts), document.documentElement.lang, app);
@@ -129,7 +131,7 @@ function start() {
   if (language) twinOf(language)?.click();
   if (sharing) app.querySelector('.share').open = true;
   for (const button of pressed) {
-    const twin = button.dataset.lang ? null : twinOf(button);
+    const twin = button.dataset.lang ? null : button.isConnected ? button : twinOf(button);
     // The HTML shows every star empty. Where the sim already is a favourite, the press has nothing left to do.
     if (twin && !(twin.matches('.sim-card__fav') && twin.getAttribute('aria-pressed') === 'true')) twin.click();
   }

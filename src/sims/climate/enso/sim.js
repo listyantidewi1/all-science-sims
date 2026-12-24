@@ -37,8 +37,7 @@ export function mount(rootEl) {
     drawAnomalies(ctx, padX, padY + ch + 30, cw, H - padY - ch - 60);
 
     const s = regionState();
-    ctx.fillStyle = 'rgba(0,0,0,0.55)';
-    ctx.fillRect(8, 8, 380, 60);
+    cv.readout(8, 8, 380, 60);
     ctx.fillStyle = params.idx > 0.5 ? '#ef4444' : params.idx < -0.5 ? '#0ea5e9' : '#10b981';
     ctx.font = 'bold 16px ui-monospace, Menlo, Consolas, monospace';
     ctx.fillText(s.name, 16, 30);

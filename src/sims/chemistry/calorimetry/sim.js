@@ -69,8 +69,7 @@ export function mount(rootEl) {
     const c2 = SUBSTANCES[params.sub2].c;
     const Tf = (params.m1 * c1 * params.T1 + params.m2 * c2 * params.T2) / (params.m1 * c1 + params.m2 * c2);
 
-    ctx.fillStyle = 'rgba(0,0,0,0.55)';
-    ctx.fillRect(8, 8, 320, 60);
+    cv.readout(8, 8, 320, 60);
     ctx.fillStyle = '#fff';
     ctx.font = 'bold 14px ui-monospace, Menlo, Consolas, monospace';
     ctx.fillText(`Predicted T_f = ${Tf.toFixed(2)} °C`, 16, 28);

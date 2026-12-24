@@ -154,8 +154,7 @@ export function mount(rootEl) {
     ctx.globalAlpha = 1;
 
     // Header
-    ctx.fillStyle = 'rgba(0,0,0,0.55)';
-    ctx.fillRect(8, 8, 280, 56);
+    cv.readout(8, 8, 280, 56);
     ctx.fillStyle = '#fff';
     ctx.font = 'bold 13px system-ui, -apple-system, Roboto, sans-serif';
     ctx.fillText(`${params.N} slit${params.N > 1 ? 's' : ''}    λ = ${params.wavelength} nm`, 16, 26);

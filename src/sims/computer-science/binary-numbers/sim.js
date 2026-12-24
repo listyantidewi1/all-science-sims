@@ -75,8 +75,7 @@ export function mount(rootEl) {
     const hex = params.value.toString(16).toUpperCase().padStart(Math.ceil(params.width / 4), '0');
     const bin = params.value.toString(2).padStart(params.width, '0');
 
-    ctx.fillStyle = 'rgba(0,0,0,0.55)';
-    ctx.fillRect(8, 8, 380, 60);
+    cv.readout(8, 8, 380, 60);
     ctx.fillStyle = '#fff';
     ctx.font = 'bold 14px ui-monospace, Menlo, Consolas, monospace';
     ctx.fillText(`Decimal:    ${dec}`, 16, 28);

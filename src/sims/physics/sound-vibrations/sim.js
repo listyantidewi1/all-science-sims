@@ -177,6 +177,7 @@ export function mount(rootEl) {
       { key: 'loudness', label: 'Loudness' },
       { key: 'pitch', label: 'Pitch' },
     ],
+    graph: false,
     procedure: [
       'Pick the drum. Hit softly, look at the wave, and record.',
       'Hit hard and record again. Is the wave taller or shorter?',

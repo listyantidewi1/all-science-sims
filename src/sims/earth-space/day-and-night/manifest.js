@@ -3,8 +3,8 @@ export default {
   subject: 'earth-space',
   title: { en: 'Day and Night', id: 'Siang dan Malam' },
   description: {
-    en: 'Watch the Earth spin next to the Sun. Slide the time of day and see the light move across the Earth. A child holds a stick: its shadow is long in the morning, short at noon, and long again in the evening. Pick a city and see that when it is day there, it is night on the other side of the Earth.',
-    id: 'Lihat Bumi berputar di dekat Matahari. Geser waktu dan lihat cahaya bergerak di permukaan Bumi. Seorang anak memegang tongkat: bayangannya panjang di pagi hari, pendek di siang hari, dan panjang lagi di sore hari. Pilih sebuah kota dan lihat bahwa saat di sana siang, di sisi lain Bumi sedang malam.',
+    en: 'Turn the Earth in the light of the Sun, and look at it from the side or from above the North Pole. Beside it, under the same Sun, a child holds a stick of one metre in a school yard. Choose the time and one of five cities, read their clocks, and measure the shadow of the stick.',
+    id: 'Putar Bumi dalam cahaya Matahari, lalu lihat dari samping atau dari atas Kutub Utara. Di sebelahnya, di bawah Matahari yang sama, seorang anak memegang tongkat satu meter di halaman sekolah. Pilih waktu dan salah satu dari lima kota, baca jamnya, dan ukur bayangan tongkat itu.',
   },
   topics: ['earth-rotation', 'day-night', 'shadows'],
   grade: [2, 3, 4, 5],

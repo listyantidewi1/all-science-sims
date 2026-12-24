@@ -108,8 +108,7 @@ export function mount(rootEl) {
     // Stats
     const lumpAvg = results.reduce((s, r) => s + r.lump, 0) / results.length;
     const dcaAvg = results.reduce((s, r) => s + r.dca, 0) / results.length;
-    ctx.fillStyle = 'rgba(0,0,0,0.6)';
-    ctx.fillRect(8, 8, 360, 36);
+    cv.readout(8, 8, 360, 36);
     ctx.fillStyle = '#fff';
     ctx.font = 'bold 12px ui-monospace, Menlo, Consolas, monospace';
     ctx.fillText(`Lump avg $${lumpAvg.toFixed(0)}    DCA avg $${dcaAvg.toFixed(0)}`, 16, 26);

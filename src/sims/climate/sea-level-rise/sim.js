@@ -1,3 +1,4 @@
+import { raster } from '../../../lib/raster.js';
 import { createCanvas, loop } from '../../../lib/canvas.js';
 import { slider, select, button, row } from '../../../lib/controls.js';
 import { hoverProbe, drawCrosshair } from '../../../lib/chart.js';
@@ -109,25 +110,28 @@ export function mount(rootEl) {
     if (probe) drawCrosshair(ctx, probe, { bounds: hypsRect, color: '#fbbf24', label: probe.label });
   }
 
+  const cells = raster();
+  let painted = {};
+
+  // Colours of the map: only again when the sea level or the land has changed.
+  function paintMap() {
+    if (painted.elev === elev && painted.level === params.seaLevel) return;
+    painted = { elev, level: params.seaLevel };
+    cells.paint(COLS, ROWS, (xx, yy) => {
+      const e = elev[yy * COLS + xx];
+      if (e < params.seaLevel) { // under water: blue by depth
+        const d = Math.max(-30, params.seaLevel - e) / 30;
+        return [20 + d * 30, 60 + d * 60, 140 + d * 80];
+      }
+      const a = Math.min(1, e / 100); // land: green to brown by height
+      return [34 + a * 165, 120 - a * 50, 50 - a * 30];
+    });
+  }
+
   function drawMap(ctx, x, y, w, h) {
     const cw = w / COLS, ch = h / ROWS;
-    for (let yy = 0; yy < ROWS; yy++) {
-      for (let xx = 0; xx < COLS; xx++) {
-        const e = elev[yy * COLS + xx];
-        let color;
-        if (e < params.seaLevel) {
-          // Underwater — depth-based blue
-          const d = Math.max(-30, params.seaLevel - e) / 30;
-          color = `rgb(${Math.round(20 + d * 30)},${Math.round(60 + d * 60)},${Math.round(140 + d * 80)})`;
-        } else {
-          // Land — elevation-based green→brown
-          const a = Math.min(1, e / 100);
-          color = `rgb(${Math.round(34 + a * 165)},${Math.round(120 - a * 50)},${Math.round(50 - a * 30)})`;
-        }
-        ctx.fillStyle = color;
-        ctx.fillRect(x + xx * cw, y + yy * ch, cw + 0.5, ch + 0.5);
-      }
-    }
+    paintMap();
+    cells.draw(ctx, x, y, w, h);
     // Coast line at sea level
     ctx.strokeStyle = '#fbbf24';
     ctx.lineWidth = 1;
@@ -144,8 +148,7 @@ export function mount(rootEl) {
 
     // Stats overlay
     const r = fractionFlooded(params.seaLevel);
-    ctx.fillStyle = 'rgba(0,0,0,0.6)';
-    ctx.fillRect(x + 8, y + 8, 250, 60);
+    cv.readout(x + 8, y + 8, 250, 60);
     ctx.fillStyle = '#fff';
     ctx.font = 'bold 14px ui-monospace, Menlo, Consolas, monospace';
     ctx.fillText(`Sea level: +${params.seaLevel.toFixed(2)} m`, x + 16, y + 28);

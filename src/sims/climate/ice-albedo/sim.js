@@ -138,8 +138,7 @@ export function mount(rootEl) {
     ctx.fillText(`${params.T.toFixed(1)} K`, tx + 14, ty - 8);
 
     // Big readout
-    ctx.fillStyle = 'rgba(0,0,0,0.55)';
-    ctx.fillRect(8, 8, 280, 60);
+    cv.readout(8, 8, 280, 60);
     ctx.fillStyle = '#fff';
     ctx.font = 'bold 13px ui-monospace, Menlo, Consolas, monospace';
     ctx.fillText(`T = ${params.T.toFixed(2)} K  (${(params.T - 273.15).toFixed(2)} °C)`, 16, 28);
@@ -210,6 +209,7 @@ export function mount(rootEl) {
       { key: 'T_C',    label: 'T (°C)',   format: (v) => v.toFixed(1) },
       { key: 'state',  label: 'regime' },
     ],
+    graph: { x: 'Sscale', y: 'T_C' },
     procedure: [
       'Set S = 1.0, ε = 0.61, T = 230 K (cold start). System settles to icy equilibrium. Record.',
       'Same parameters, T = 295 K (warm start). System settles to warm equilibrium. Record.',

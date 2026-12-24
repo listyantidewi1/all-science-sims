@@ -126,8 +126,7 @@ export function mount(rootEl) {
 
     // Header card
     const c = classify();
-    ctx.fillStyle = 'rgba(0,0,0,0.55)';
-    ctx.fillRect(8, 8, 380, 80);
+    cv.readout(8, 8, 380, 80);
     ctx.fillStyle = c.color;
     ctx.font = 'bold 14px ui-monospace, Menlo, Consolas, monospace';
     ctx.fillText(c.name, 16, 30);

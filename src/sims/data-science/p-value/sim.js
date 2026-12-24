@@ -154,8 +154,7 @@ export function mount(rootEl) {
 
     // Header
     const p = pValue();
-    ctx.fillStyle = 'rgba(0,0,0,0.55)';
-    ctx.fillRect(8, 8, 380, 60);
+    cv.readout(8, 8, 380, 60);
     ctx.fillStyle = '#fff';
     ctx.font = 'bold 14px ui-monospace, Menlo, Consolas, monospace';
     ctx.fillText(`Observed z = ${obs.toFixed(2)}    ${params.tail}-tailed`, 16, 28);

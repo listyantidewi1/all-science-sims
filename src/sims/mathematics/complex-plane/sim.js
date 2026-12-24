@@ -90,8 +90,7 @@ export function mount(rootEl) {
     // info
     const r = Math.hypot(params.z.x, params.z.y);
     const theta = Math.atan2(params.z.y, params.z.x) * 180 / Math.PI;
-    ctx.fillStyle = 'rgba(0,0,0,0.55)';
-    ctx.fillRect(8, 8, 280, 60);
+    cv.readout(8, 8, 280, 60);
     ctx.fillStyle = '#fff';
     ctx.font = '12px ui-monospace, Menlo, Consolas, monospace';
     ctx.fillText(`z = ${params.z.x.toFixed(2)} + ${params.z.y.toFixed(2)}i`, 16, 26);

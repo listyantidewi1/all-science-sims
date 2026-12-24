@@ -116,8 +116,7 @@ export function mount(rootEl) {
     ctx.fillText('time →', gx + gw - 50, gy + gh + 14);
 
     // header
-    ctx.fillStyle = 'rgba(0,0,0,0.6)';
-    ctx.fillRect(8, 8, 280, 28);
+    cv.readout(8, 8, 280, 28);
     ctx.fillStyle = '#fff';
     ctx.font = 'bold 13px system-ui, -apple-system, Roboto, sans-serif';
     ctx.fillText(`p_hawks = ${(p * 100).toFixed(1)}%    V=${params.V}, C=${params.C}`, 16, 26);

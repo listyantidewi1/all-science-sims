@@ -304,7 +304,7 @@ export function mount(rootEl) {
 
   // word-probability table
   const tableDet = document.createElement('details');
-  tableDet.className = 'lab-section';
+  tableDet.className = 'fold';
   const tableSum = document.createElement('summary');
   tableSum.textContent = T('Word probability table', 'Tabel peluang kata');
   tableDet.appendChild(tableSum);
@@ -313,7 +313,7 @@ export function mount(rootEl) {
   tableDet.appendChild(tableWrap);
   // corpus list
   const corpusDet = document.createElement('details');
-  corpusDet.className = 'lab-section';
+  corpusDet.className = 'fold';
   const corpusSum = document.createElement('summary');
   corpusDet.appendChild(corpusSum);
   const corpusWrap = document.createElement('div');

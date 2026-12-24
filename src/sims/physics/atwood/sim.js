@@ -48,16 +48,18 @@ export function mount(rootEl) {
     ctx.strokeStyle = '#64748b';
     for (let i = 0; i < 18; i++) {
       ctx.beginPath();
-      ctx.moveTo(W * 0.2 + i * 18, 30);
-      ctx.lineTo(W * 0.2 + i * 18 - 6, 22);
+      ctx.moveTo(W * 0.2 + i * W * 0.035, 30);
+      ctx.lineTo(W * 0.2 + i * W * 0.035 - 6, 22);
       ctx.stroke();
     }
 
     // Pulley
-    const px = W / 2, py = 70;
+    const px = W / 2, py = 38 + 14 + 44, R = 44;
+    ctx.fillStyle = '#64748b';
+    ctx.fillRect(px - 5, 38, 10, py - 38); // the pulley hangs from the ceiling
     ctx.fillStyle = '#94a3b8';
     ctx.beginPath();
-    ctx.arc(px, py, 24, 0, Math.PI * 2);
+    ctx.arc(px, py, R, 0, Math.PI * 2);
     ctx.fill();
     ctx.strokeStyle = '#0b1220';
     ctx.lineWidth = 2;
@@ -68,23 +70,24 @@ export function mount(rootEl) {
     ctx.fill();
 
     // Mass positions
-    const baseY = py + 100; // equilibrium for both
-    const pixelsPerM = 80;
+    const top = py + R + 10, bottom = H - 84; // the boxes hang below the pulley and stay in the picture
+    const baseY = (top + bottom) / 2; // the same height for both
+    const pixelsPerM = (bottom - top) / 3;
     const m1Y = baseY + state.y * pixelsPerM;
     const m2Y = baseY - state.y * pixelsPerM;
-    const m1X = px - 70;
-    const m2X = px + 70;
+    const m1X = px - R;
+    const m2X = px + R;
 
     // Ropes
     ctx.strokeStyle = '#fbbf24';
     ctx.lineWidth = 2;
     ctx.beginPath();
-    ctx.moveTo(m1X, m1Y); ctx.lineTo(m1X, py); ctx.lineTo(m2X, py); ctx.lineTo(m2X, m2Y);
+    ctx.moveTo(m1X, m1Y); ctx.lineTo(m1X, py); ctx.arc(px, py, R, Math.PI, 0); ctx.lineTo(m2X, m2Y);
     ctx.stroke();
 
     // Boxes — size scales with mass
     function box(x, y, m, color) {
-      const sz = 30 + Math.min(40, m * 4);
+      const sz = 48 + Math.min(24, m * 2.4);
       ctx.fillStyle = color;
       ctx.fillRect(x - sz / 2, y, sz, sz);
       ctx.strokeStyle = '#fff';
@@ -102,8 +105,7 @@ export function mount(rootEl) {
     // Live formulas
     const a = (params.m1 - params.m2) * g / (params.m1 + params.m2);
     const T = 2 * params.m1 * params.m2 * g / (params.m1 + params.m2);
-    ctx.fillStyle = 'rgba(0,0,0,0.55)';
-    ctx.fillRect(8, 8, 320, 90);
+    cv.readout(8, 8, 320, 90);
     ctx.fillStyle = '#fff';
     ctx.font = 'bold 13px ui-monospace, Menlo, Consolas, monospace';
     ctx.fillText(`a = (m₁ − m₂)g / (m₁ + m₂) = ${a.toFixed(3)} m/s²`, 16, 28);
@@ -145,6 +147,7 @@ export function mount(rootEl) {
       { key: 'a',    label: 'a (m/s²)',  format: (v) => v.toFixed(3) },
       { key: 'T',    label: 'T (N)',     format: (v) => v.toFixed(2) },
     ],
+    graph: { x: 'diff', y: 'a' },
     procedure: [
       'Start with equal masses (m₁ = m₂ = 5 kg). Record. a = 0; T = mg.',
       'Make m₁ = 6, m₂ = 4. Record. Predicted a = (6−4)·9.8/(6+4) = 1.96 m/s².',

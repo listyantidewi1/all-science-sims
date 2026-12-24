@@ -129,8 +129,7 @@ export function mount(rootEl) {
     // info
     const ke = KE();
     const f0 = thresholdFreq();
-    ctx.fillStyle = 'rgba(0,0,0,0.6)';
-    ctx.fillRect(8, 8, 320, 80);
+    cv.readout(8, 8, 320, 80);
     ctx.fillStyle = '#fff';
     ctx.font = 'bold 12px ui-monospace, Menlo, Consolas, monospace';
     ctx.fillText(`f = ${(params.frequency * 1e-14).toFixed(2)}×10¹⁴ Hz`, 16, 26);

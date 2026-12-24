@@ -133,8 +133,7 @@ export function mount(rootEl) {
     }
     drawList(A); drawList(B); drawList(C);
 
-    ctx.fillStyle = 'rgba(0,0,0,0.55)';
-    ctx.fillRect(8, 8, 280, 64);
+    cv.readout(8, 8, 280, 64);
     ctx.fillStyle = '#fff';
     ctx.font = 'bold 12px system-ui, -apple-system, Roboto, sans-serif';
     ctx.fillText(`A: ${A.length}    B: ${B.length}    C: ${C.length}`, 16, 26);

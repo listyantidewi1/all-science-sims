@@ -160,8 +160,7 @@ export function mount(rootEl) {
     // legend
     const counts = { ocean: 0, vapor: 0, cloud: 0, rain: 0, ground: 0 };
     for (const p of particles) counts[p.state]++;
-    ctx.fillStyle = 'rgba(0,0,0,0.55)';
-    ctx.fillRect(8, 8, 280, 28);
+    cv.readout(8, 8, 280, 28);
     ctx.fillStyle = '#fff';
     ctx.font = 'bold 12px system-ui, -apple-system, Roboto, sans-serif';
     ctx.fillText(`Ocean ${counts.ocean}  Vapor ${counts.vapor}  Cloud ${counts.cloud}  Rain ${counts.rain}  Ground ${counts.ground}`, 16, 26);

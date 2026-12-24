@@ -79,18 +79,15 @@ export function mount(rootEl) {
       ctx.font = '12px system-ui, -apple-system, Roboto, sans-serif';
       ctx.fillText('Click anywhere for next trial', W / 2, H * 0.48 + 20);
       ctx.textAlign = 'left';
-    } else {
-      ctx.fillStyle = 'rgba(0,0,0,0.55)';
-      ctx.fillRect(8, 8, 320, 36);
-      ctx.fillStyle = '#fff';
-      ctx.font = 'bold 13px ui-monospace, Menlo, Consolas, monospace';
-      ctx.fillText(`Find the RED O    N=${params.N}    mode: ${params.mode}`, 16, 30);
     }
+    cv.readout(8, 8, W - 16, 36);
+    ctx.fillStyle = '#fff';
+    ctx.font = 'bold 13px ui-monospace, Menlo, Consolas, monospace';
+    ctx.fillText(`Find the RED O    N=${params.N}    mode: ${params.mode}`, 16, 30);
 
     // Stats: average ms by N, separated by mode
     if (state.trials.length > 0) {
-      ctx.fillStyle = 'rgba(0,0,0,0.55)';
-      ctx.fillRect(8, H - 70, 380, 60);
+      cv.readout(8, H - 70, W - 16, 60);
       const featureT = state.trials.filter((t) => t.mode === 'feature').map((t) => t.ms);
       const conjT = state.trials.filter((t) => t.mode === 'conjunction').map((t) => t.ms);
       const avg = (a) => a.length ? (a.reduce((x, y) => x + y, 0) / a.length).toFixed(0) : '–';

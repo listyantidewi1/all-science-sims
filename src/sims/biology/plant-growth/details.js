@@ -1,27 +1,29 @@
-// Long-form text for the sim page aside, written for the teacher.
+// Long-form text for the sim page aside, kept out of manifest.js.
 export default {
   objectives: {
     en: [
-      'Name water and light as two things a plant needs to grow.',
-      'Predict what happens with too little or too much water, or no light, and check by observing.',
-      'Run a fair test: change one thing between the two pots and keep everything else the same.',
+      'Describe how a bean grows: root, bent stem, first two leaves, leaves in three parts, flowers, pods.',
+      'Find out what light, water and warmth do to a growing bean.',
+      'Do a fair test: change one thing and keep everything else the same.',
+      'Use more than one sign (height, green leaves, stem) to say whether a plant is healthy.',
     ],
     id: [
-      'Menyebutkan air dan cahaya sebagai dua hal yang dibutuhkan tumbuhan untuk tumbuh.',
-      'Memprediksi apa yang terjadi jika air terlalu sedikit, terlalu banyak, atau tanpa cahaya, lalu mengecek dengan mengamati.',
-      'Melakukan uji yang adil: ubah satu hal saja antara dua pot dan samakan yang lain.',
+      'Menjelaskan urutan pertumbuhan kacang: akar, batang yang melengkung, dua daun pertama, daun dengan tiga helai, bunga, polong.',
+      'Menyelidiki pengaruh cahaya, air, dan suhu pada tanaman kacang yang sedang tumbuh.',
+      'Melakukan uji yang adil: mengubah satu hal dan menyamakan yang lain.',
+      'Memakai lebih dari satu tanda (tinggi, daun hijau, batang) untuk menentukan apakah tanaman sehat.',
     ],
   },
   tryThis: {
     en: [
-      'Give both pots sun, but give Pot A no water. Guess first: which one sprouts?',
-      'Give both pots some water, but keep Pot B in the dark. Press Next day ten times. What happens?',
-      'Find the best mix of water and light. Record the height after 10 days in the lab table.',
+      'Test water: “Enough” in pot A and “None” in pot B. Go to day 5 and look into the soil. What is different?',
+      'Test warmth. Which temperature gives the tallest plant on day 21? Try at least four temperatures.',
+      'Test water: “Enough” in pot A and “Too much” in pot B. Press Next day again and again. On which day does pot B first look ill? What did you see in the glass just before that?',
     ],
     id: [
-      'Beri kedua pot sinar matahari, tapi Pot A tanpa air. Tebak dulu: mana yang tumbuh?',
-      'Beri kedua pot sedikit air, tapi Pot B di tempat gelap. Tekan Hari berikutnya sepuluh kali. Apa yang terjadi?',
-      'Cari campuran air dan cahaya terbaik. Catat tinggi setelah 10 hari di tabel lab.',
+      'Uji air: “Cukup” di pot A dan “Tanpa air” di pot B. Buka hari ke-5 dan amati isi tanahnya. Apa yang berbeda?',
+      'Uji suhu. Suhu mana yang menghasilkan tanaman paling tinggi pada hari ke-21? Coba paling sedikit empat suhu.',
+      'Uji air: “Cukup” di pot A dan “Terlalu banyak” di pot B. Tekan Hari berikutnya berkali-kali. Pada hari ke berapa pot B mulai tampak sakit? Apa yang kamu lihat di gelasnya tepat sebelum itu?',
     ],
   },
 
@@ -29,125 +31,212 @@ export default {
   learn: {
     background: {
       en: [
-        'A seed is a tiny plant packed in a box with its own lunch. It waits in the soil until it gets water. Water wakes the seed up, it swells, and a root pushes down while a shoot pushes up. The shoot does not need light to start, because the seed is still eating its packed lunch. But soon the lunch runs out. From then on the plant makes its own food in its green leaves, and to do that it needs light. A plant kept in the dark grows pale and thin and then dies.',
-        'In the sim you choose how much water and how much light each pot gets. Press Next day and the sim adds one day. With no water, the seed never sprouts. With some water and sun, it sprouts after two days and grows about 2 cm a day. The ruler shows its height and the words under the pot say if it is healthy, wilted or dead. Shade slows it down. Lots of water looks kind but after a few days the roots sit in soggy soil and cannot get air, so the plant wilts. In the dark the leaves turn pale yellow, and after a few days the plant gives up. A healthy plant that reaches 20 cm grows a flower.',
-        'The two pots let you do a fair test. Change only one thing, like the water, and keep the light the same, so you know what made the difference. The sim keeps things simple on purpose. Real plants also need warmth, air and good soil, and real seeds are not all the same; a few may not sprout even with perfect care. Real plants do not grow the same amount every day either. The rules in the sim are a tidy version of what gardeners see.',
+        'A bean is a seed. Inside its skin lies a tiny plant with two thick halves full of food. The dry seed waits. When it soaks up water it swells, the skin breaks and a root grows down. Then the stem pushes up through the soil. It is bent like a hook, so the soft tip is pulled up and not pushed. The two halves of the seed come up with it. They feed the young plant, shrink and fall off. The first two leaves are simple. Every later leaf has three parts. At last come flowers, and the flowers turn into pods with new seeds.',
+        'A bean needs water, air for its roots, warmth and light. Green leaves use light to make food from water and from a gas in the air (carbon dioxide). What does a bean do when one of these things is missing, or when there is too much of it? Test it first. What scientists have measured is in the answers under “Check yourself” below.',
+        'How true is the sim? The day on which the shoot comes up was measured at each temperature. The order of the leaves, flowers and pods, and the time between them, come from a guide for bean farmers. How strongly too little or too much of something slows the plant down is a simple model. The sim also leaves things out. Its bean always comes up when it can; in a real pot some seeds fail, and more of them when it is very cold or very hot. No insects eat the leaves. The temperature is the same day and night, and every pot gets the same amount of water every day. So grow real beans too, and compare.',
       ],
       id: [
-        'Biji adalah tumbuhan kecil yang terbungkus dalam kotak bersama bekal makanannya. Ia menunggu di dalam tanah sampai mendapat air. Air membangunkan biji, biji mengembang, lalu akar mendorong ke bawah dan tunas mendorong ke atas. Tunas belum butuh cahaya untuk mulai, karena biji masih memakan bekalnya. Tetapi bekalnya segera habis. Sejak itu tumbuhan membuat makanannya sendiri di daun yang hijau, dan untuk itu ia butuh cahaya. Tumbuhan yang ditaruh di tempat gelap tumbuh pucat dan kurus, lalu mati.',
-        'Di sim ini kamu memilih berapa banyak air dan cahaya untuk tiap pot. Tekan Hari berikutnya dan sim menambah satu hari. Tanpa air, biji tidak pernah bertunas. Dengan sedikit air dan sinar matahari, biji bertunas setelah dua hari dan tumbuh sekitar 2 cm sehari. Penggaris menunjukkan tingginya dan tulisan di bawah pot mengatakan apakah tanaman sehat, layu, atau mati. Tempat teduh membuatnya lebih lambat. Air yang banyak tampak baik, tetapi setelah beberapa hari akarnya terendam tanah yang becek dan tidak bisa mendapat udara, sehingga tanaman layu. Di tempat gelap daunnya menjadi kuning pucat, dan setelah beberapa hari tanaman menyerah. Tanaman sehat yang mencapai 20 cm akan berbunga.',
-        'Dua pot membuatmu bisa melakukan uji yang adil. Ubah satu hal saja, misalnya air, dan samakan cahayanya, supaya kamu tahu apa yang membuat perbedaan. Sim ini sengaja dibuat sederhana. Tumbuhan sungguhan juga butuh kehangatan, udara, dan tanah yang baik, dan biji sungguhan tidak semuanya sama; beberapa mungkin tidak bertunas walau dirawat dengan sempurna. Tumbuhan sungguhan juga tidak tumbuh dengan jumlah yang sama setiap hari. Aturan di sim adalah versi rapi dari yang dilihat para tukang kebun.',
+        'Kacang adalah biji. Di dalam kulitnya ada tumbuhan yang sangat kecil dan dua keping tebal yang penuh makanan. Biji kering hanya menunggu. Ketika menyerap air, biji menggembung, kulitnya pecah, dan akar tumbuh ke bawah. Kemudian batang mendorong ke atas menembus tanah. Batang itu melengkung seperti kait, sehingga ujungnya yang lembut ditarik ke atas, bukan didorong. Kedua keping biji ikut naik. Keping itu memberi makan tanaman muda, lalu mengerut dan lepas. Dua daun pertama berbentuk sederhana. Setiap daun berikutnya terdiri atas tiga helai. Akhirnya muncul bunga, dan bunga menjadi polong berisi biji baru.',
+        'Kacang membutuhkan air, udara untuk akarnya, suhu yang hangat, dan cahaya. Daun hijau memakai cahaya untuk membuat makanan dari air dan dari gas di udara (karbon dioksida). Apa yang terjadi pada kacang jika salah satunya tidak ada, atau malah terlalu banyak? Ujilah dulu. Hasil pengukuran para ilmuwan ada di jawaban pada bagian “Uji pemahaman” di bawah.',
+        'Seberapa mirip simulasi ini dengan kenyataan? Hari munculnya tunas diambil dari hasil pengukuran pada tiap suhu. Urutan daun, bunga, dan polong serta jarak waktunya diambil dari buku panduan untuk petani kacang. Seberapa kuat kekurangan atau kelebihan sesuatu memperlambat tanaman adalah model sederhana. Ada juga yang tidak ditampilkan. Biji di simulasi selalu tumbuh jika keadaannya memungkinkan; di pot sungguhan ada biji yang gagal, apalagi jika sangat dingin atau sangat panas. Tidak ada serangga yang memakan daun. Suhu siang dan malam sama, dan setiap pot mendapat air yang sama banyak setiap hari. Jadi, tanamlah juga kacang sungguhan dan bandingkan.',
       ],
     },
     figure: {
       caption: {
-        en: 'What a plant needs. Water goes in through the roots. Light is caught by the green leaves to make food. Too much water or no light makes the plant wilt.',
-        id: 'Yang dibutuhkan tumbuhan. Air masuk lewat akar. Cahaya ditangkap daun hijau untuk membuat makanan. Air terlalu banyak atau tanpa cahaya membuat tumbuhan layu.',
+        en: 'Left: a bean with one half taken off. The baby plant lies between the two halves, which are full of food. Right: when that food is used up, the green leaves have to make new food. For that they need light, water and carbon dioxide from the air.',
+        id: 'Kiri: biji kacang yang satu kepingnya dilepas. Bakal tumbuhan terletak di antara dua keping yang penuh makanan. Kanan: setelah makanan itu habis, daun hijau harus membuat makanan baru. Untuk itu daun membutuhkan cahaya, air, dan karbon dioksida dari udara.',
       },
       svg: (lang) => {
         const L = (en, id) => (lang === 'id' ? id : en);
+        // An arrow with its own head: a marker that takes the colour of its line does not work in every browser.
+        const arrow = (x1, y1, x2, y2, c) => {
+          const a = Math.atan2(y2 - y1, x2 - x1), at = (d, w) => `${(x2 - d * Math.cos(a) - w * Math.sin(a)).toFixed(1)} ${(y2 - d * Math.sin(a) + w * Math.cos(a)).toFixed(1)}`;
+          return `<path d="M${x1} ${y1} L${at(9, 0)}" stroke="${c}" stroke-width="3.5" fill="none"/><path d="M${x2} ${y2} L${at(12, 6.5)} L${at(12, -6.5)} z" fill="${c}"/>`;
+        };
+        const lines = (x, y, anchor, list) => list.map((text, i) => `<text x="${x}" y="${y + i * 16}" text-anchor="${anchor}">${text}</text>`).join('');
         return `
-<svg viewBox="0 0 360 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${L('A healthy plant and what it needs, next to a wilted one', 'Tumbuhan sehat dan kebutuhannya, di samping yang layu')}">
-  <style>text{font:11px system-ui,sans-serif;fill:currentColor}.p{fill:none;stroke:currentColor;stroke-width:1.5;opacity:.6}.st{fill:none;stroke:#10b981;stroke-width:4;stroke-linecap:round}.lf{fill:#10b981}.a{stroke-width:2.5;fill:none}</style>
-  <text x="110" y="18" text-anchor="middle" font-weight="bold">${L('Water + light = healthy', 'Air + cahaya = sehat')}</text>
-  <circle cx="40" cy="48" r="14" fill="#f59e0b"/>
-  <line x1="60" y1="56" x2="92" y2="84" class="a" stroke="#f59e0b" marker-end="url(#pa)"/>
-  <line x1="56" y1="70" x2="86" y2="104" class="a" stroke="#f59e0b" marker-end="url(#pa)"/>
-  <text x="18" y="80" fill="#f59e0b">${L('light', 'cahaya')}</text>
-  <path d="M80 170 L140 170 L132 210 L88 210 Z" class="p"/>
-  <rect x="84" y="166" width="52" height="8" fill="currentColor" opacity=".35"/>
-  <path d="M110 166 L110 70" class="st"/>
-  <ellipse cx="96" cy="130" rx="14" ry="6" class="lf" transform="rotate(-30 96 130)"/>
-  <ellipse cx="124" cy="110" rx="14" ry="6" class="lf" transform="rotate(30 124 110)"/>
-  <ellipse cx="97" cy="92" rx="12" ry="5" class="lf" transform="rotate(-30 97 92)"/>
-  <circle cx="110" cy="64" r="8" fill="#ef4444"/>
-  <path d="M110 174 L110 196 M110 180 L98 194 M110 180 L122 196" stroke="#f59e0b" stroke-width="2" fill="none" opacity=".8"/>
-  <text x="150" y="196" fill="#f59e0b" font-size="10">${L('roots', 'akar')}</text>
-  <path d="M40 150 Q44 142 48 150 Q48 158 44 158 Q40 158 40 150 Z" fill="#3b82f6"/>
-  <path d="M52 162 Q56 154 60 162 Q60 170 56 170 Q52 170 52 162 Z" fill="#3b82f6"/>
-  <line x1="62" y1="176" x2="86" y2="190" class="a" stroke="#3b82f6" marker-end="url(#pa)"/>
-  <text x="14" y="184" fill="#3b82f6">${L('water', 'air')}</text>
-  <text x="110" y="228" text-anchor="middle" font-size="10">${L('leaves use light to make food', 'daun memakai cahaya untuk membuat makanan')}</text>
-  <text x="270" y="18" text-anchor="middle" font-weight="bold">${L('No light or soggy soil = wilted', 'Tanpa cahaya atau tanah becek = layu')}</text>
-  <path d="M240 170 L300 170 L292 210 L248 210 Z" class="p"/>
-  <rect x="244" y="166" width="52" height="8" fill="#3b82f6" opacity=".5"/>
-  <path d="M270 166 Q270 110 300 100 Q318 96 322 112" fill="none" stroke="#f59e0b" stroke-width="4" stroke-linecap="round" opacity=".8"/>
-  <ellipse cx="262" cy="134" rx="12" ry="5" fill="#f59e0b" opacity=".7" transform="rotate(40 262 134)"/>
-  <ellipse cx="296" cy="106" rx="12" ry="5" fill="#f59e0b" opacity=".7" transform="rotate(60 296 106)"/>
-  <ellipse cx="322" cy="124" rx="10" ry="4" fill="#f59e0b" opacity=".7" transform="rotate(80 322 124)"/>
-  <text x="270" y="60" text-anchor="middle" font-size="10">${L('dark: leaves go pale yellow', 'gelap: daun menjadi kuning pucat')}</text>
-  <text x="270" y="228" text-anchor="middle" font-size="10">${L('too much water: roots cannot get air', 'air terlalu banyak: akar tidak dapat udara')}</text>
-  <defs><marker id="pa" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="context-stroke"/></marker></defs>
+<svg viewBox="0 0 360 276" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${L('A bean cut open, and a green leaf that makes food from light, water and carbon dioxide', 'Biji kacang yang dibelah, dan daun hijau yang membuat makanan dari cahaya, air, dan karbon dioksida')}">
+  <style>text{font:14.6px system-ui,sans-serif;fill:currentColor}.h{font-weight:700;font-size:14.8px}.l{stroke:currentColor;stroke-width:1.2;fill:none;opacity:.65}</style>
+  <text x="82" y="18" text-anchor="middle" class="h">${L('Food from the seed', 'Makanan dari biji')}</text>
+  <text x="268" y="18" text-anchor="middle" class="h">${L('Food from the leaves', 'Makanan dari daun')}</text>
+  <line x1="172" y1="32" x2="172" y2="268" class="l" stroke-dasharray="3 4"/>
+  <g transform="translate(-3 34)">
+  <path d="M20 108 C16 80 40 66 62 74 C76 79 92 79 106 74 C130 66 154 80 150 108 C146 134 118 142 86 142 C52 142 24 134 20 108 Z" fill="#9f2d20"/>
+  <path d="M26 108 C23 85 42 73 61 80 C76 85 92 85 107 80 C128 73 147 86 144 108 C140 129 116 136 86 136 C54 136 30 129 26 108 Z" fill="#f2e2b0"/>
+  <path d="M68 86 C76 94 86 95 96 98" fill="none" stroke="#7fb24d" stroke-width="7" stroke-linecap="round"/>
+  <path d="M94 97 C102 88 116 88 124 95 C114 102 102 103 94 97 Z M94 98 C104 100 112 108 113 118 C102 116 95 108 94 98 Z" fill="#5f9f3a"/>
+  <path d="M84 86 L84 40" class="l"/>${lines(84, 32, 'middle', [L('baby plant', 'bakal tumbuhan')])}
+  <path d="M54 136 L50 160" class="l"/>${lines(48, 175, 'middle', L(['food store'], ['cadangan', 'makanan']))}
+  <path d="M124 135 L130 160" class="l"/>${lines(132, 175, 'middle', [L('skin', 'kulit biji')])}
+  </g>
+  <path d="M262 262 L262 150" stroke="#5b9a3a" stroke-width="6" stroke-linecap="round" fill="none"/>
+  <path d="M262 152 C232 140 218 110 262 76 C306 110 292 140 262 152 Z" fill="#4f9a3a"/>
+  <path d="M262 150 L262 84 M262 134 L244 120 M262 134 L280 120 M262 116 L248 104 M262 116 L276 104" stroke="#bfe08f" stroke-width="1.6" fill="none"/>
+  <circle cx="200" cy="54" r="13" fill="#f59e0b"/>
+  ${arrow(214, 62, 240, 82, '#f59e0b')}${lines(203, 90, 'middle', [L('light', 'cahaya')])}
+  ${arrow(326, 76, 296, 98, '#64748b')}${lines(326, 52, 'middle', L(['carbon', 'dioxide'], ['karbon', 'dioksida']))}
+  ${arrow(248, 262, 248, 166, '#3b82f6')}${lines(240, 210, 'end', L(['water', 'from the', 'roots'], ['air', 'dari', 'akar']))}
+  ${arrow(276, 166, 276, 262, '#c2410c')}${lines(288, 196, 'start', L(['food for', 'the whole', 'plant'], ['makanan', 'untuk', 'seluruh', 'tanaman']))}
 </svg>`;
       },
     },
     keyIdeas: {
       en: [
-        'A seed needs water to sprout, and the young plant needs light to keep growing.',
-        'Green leaves use light to make the plant\'s food, so a plant in the dark goes pale and dies.',
-        'Too much water is bad too: soggy soil stops the roots from getting air.',
-        'In a fair test you change only one thing and keep everything else the same.',
+        'A seed holds a tiny plant and the food for its first days.',
+        'Water wakes the seed. The root comes first, then the stem.',
+        'Roots need air as well as water.',
+        'Green leaves make the food of the plant, and for that they need light.',
+        'In a fair test only one thing is different. Then you know what made the change.',
       ],
       id: [
-        'Biji butuh air untuk bertunas, dan tumbuhan muda butuh cahaya untuk terus tumbuh.',
-        'Daun hijau memakai cahaya untuk membuat makanan tumbuhan, jadi tumbuhan di tempat gelap menjadi pucat dan mati.',
-        'Air yang terlalu banyak juga buruk: tanah yang becek membuat akar tidak bisa mendapat udara.',
-        'Dalam uji yang adil, kamu mengubah satu hal saja dan menyamakan yang lain.',
+        'Biji berisi tumbuhan yang sangat kecil dan makanan untuk hari-hari pertamanya.',
+        'Air membuat biji mulai tumbuh. Akar muncul lebih dulu, lalu batang.',
+        'Akar membutuhkan udara, bukan hanya air.',
+        'Daun hijau membuat makanan untuk tumbuhan, dan untuk itu daun membutuhkan cahaya.',
+        'Dalam uji yang adil hanya satu hal yang berbeda. Dengan begitu kamu tahu apa penyebab perubahannya.',
       ],
     },
     vocabulary: {
       en: [
-        ['Seed', 'A tiny plant with its own food, packed in a hard coat, waiting to grow.'],
-        ['Sprout', 'When a seed opens and a small shoot and root come out.'],
-        ['Wilted', 'Drooping and floppy, because the plant is not healthy.'],
-        ['Shade', 'A place that gets some light but not full sun.'],
-        ['Fair test', 'A test where you change only one thing, so you know what caused the difference.'],
+        ['Root', 'The part that grows down. It holds the plant and takes in water.'],
+        ['Shoot', 'The young stem with its first leaves.'],
+        ['Seed halves (cotyledons)', 'The two thick halves of the bean. They hold the food for the young plant.'],
+        ['Pod', 'The long green fruit of the bean plant. The new seeds lie inside.'],
+        ['Wilt', 'To hang down and go soft.'],
+        ['Fair test', 'A test in which only one thing is different.'],
       ],
       id: [
-        ['Biji', 'Tumbuhan kecil dengan bekal makanannya sendiri, terbungkus kulit keras, menunggu untuk tumbuh.'],
-        ['Bertunas', 'Saat biji terbuka dan tunas kecil serta akar keluar.'],
-        ['Layu', 'Terkulai dan lemas, karena tumbuhan tidak sehat.'],
-        ['Teduh', 'Tempat yang mendapat sedikit cahaya tetapi bukan sinar matahari penuh.'],
-        ['Uji yang adil', 'Uji di mana kamu mengubah satu hal saja, supaya tahu apa penyebab perbedaannya.'],
+        ['Akar', 'Bagian yang tumbuh ke bawah. Akar menahan tanaman dan menyerap air.'],
+        ['Tunas', 'Batang muda dengan daun-daun pertamanya.'],
+        ['Keping biji (kotiledon)', 'Dua belahan tebal pada kacang. Di dalamnya ada makanan untuk tanaman muda.'],
+        ['Polong', 'Buah kacang yang panjang dan hijau. Biji baru ada di dalamnya.'],
+        ['Layu', 'Terkulai dan menjadi lemas.'],
+        ['Uji yang adil', 'Uji dengan hanya satu hal yang berbeda.'],
       ],
     },
     misconceptions: {
       en: [
-        ['More water is always better for a plant.', 'Plants need the right amount. In the sim, Lots of water makes the plant wilt after a few days, because roots in soggy soil cannot get the air they need.'],
-        ['A seed needs light to sprout.', 'Most seeds sprout in the dark, under the soil, using the food stored inside them. In the sim a seed in the dark still sprouts; it is the young plant that needs light to keep going.'],
-        ['Plants get their food from the soil.', 'Plants take water from the soil, but they make their food themselves in their leaves using light. That is why no light means no food.'],
+        ['The tallest plant is the healthiest plant.', 'Look at the leaves and the stem too. A bean in the dark grows a long, thin, pale stem very fast. It is using up the last food from the seed.'],
+        ['More water is always better.', 'Between the crumbs of soil there are small holes with air. Water that cannot run away fills these holes, and roots without air die.'],
+        ['A bean needs light to start growing.', 'It starts in the dark soil, with food from the seed. It needs light later, when that food is gone.'],
+        ['Plants eat soil.', 'Plants take water and a very small amount of minerals from the soil. They make their food themselves, in the green leaves.'],
       ],
       id: [
-        ['Semakin banyak air selalu lebih baik untuk tumbuhan.', 'Tumbuhan butuh jumlah yang pas. Di sim, air Banyak membuat tanaman layu setelah beberapa hari, karena akar di tanah becek tidak bisa mendapat udara yang dibutuhkannya.'],
-        ['Biji butuh cahaya untuk bertunas.', 'Kebanyakan biji bertunas di tempat gelap, di bawah tanah, memakai makanan yang tersimpan di dalamnya. Di sim, biji di tempat gelap tetap bertunas; tumbuhan mudalah yang butuh cahaya untuk terus hidup.'],
-        ['Tumbuhan mendapat makanan dari tanah.', 'Tumbuhan mengambil air dari tanah, tetapi membuat makanannya sendiri di daun dengan bantuan cahaya. Itulah sebabnya tanpa cahaya berarti tanpa makanan.'],
+        ['Tanaman yang paling tinggi pasti paling sehat.', 'Perhatikan juga daun dan batangnya. Kacang di tempat gelap menumbuhkan batang yang panjang, kurus, dan pucat dengan sangat cepat. Tanaman itu sedang menghabiskan sisa makanan dari bijinya.'],
+        ['Makin banyak air selalu makin baik.', 'Di antara butiran tanah ada rongga kecil berisi udara. Air yang tidak bisa mengalir keluar mengisi rongga itu, dan akar tanpa udara akan mati.'],
+        ['Kacang membutuhkan cahaya untuk mulai tumbuh.', 'Kacang mulai tumbuh di dalam tanah yang gelap, dengan makanan dari bijinya. Cahaya dibutuhkan kemudian, setelah makanan itu habis.'],
+        ['Tumbuhan memakan tanah.', 'Dari tanah, tumbuhan mengambil air dan sedikit sekali mineral. Makanannya dibuat sendiri di daun yang hijau.'],
       ],
     },
     realWorld: {
       en: [
-        'Farmers plant rice at the start of the rainy season so the seeds get the water they need to sprout.',
-        'House plants lean towards the window because they grow towards the light.',
-        'Bean sprouts sold in markets are grown in the dark on purpose, which is why they are pale and soft.',
-        'Grass under a tent or a toy left on the lawn turns yellow in a few days, just like the plant in the dark pot.',
+        'Bean sprouts (tauge) are grown in the dark on purpose. That is why they are long and white.',
+        'Farmers build raised beds with ditches between them, so that rain water can run away from the roots.',
+        'Flower pots have a hole in the bottom. The glasses in the sim have none.',
+        'Farmers in cold countries wait until the soil is warm before they sow beans.',
       ],
       id: [
-        'Petani menanam padi di awal musim hujan supaya bijinya mendapat air yang dibutuhkan untuk bertunas.',
-        'Tanaman di dalam rumah condong ke jendela karena tumbuh ke arah cahaya.',
-        'Tauge yang dijual di pasar sengaja ditumbuhkan di tempat gelap, itulah sebabnya warnanya pucat dan lembut.',
-        'Rumput di bawah tenda atau mainan yang ditinggal di halaman menguning dalam beberapa hari, sama seperti tanaman di pot yang gelap.',
+        'Tauge sengaja ditumbuhkan di tempat gelap. Itulah sebabnya tauge panjang dan putih.',
+        'Petani membuat bedengan dengan parit di antaranya, supaya air hujan mengalir menjauh dari akar.',
+        'Pot bunga punya lubang di dasarnya. Gelas di simulasi ini tidak berlubang.',
+        'Petani di negara dingin menunggu sampai tanah hangat sebelum menanam kacang.',
       ],
     },
     questions: {
       en: [
-        { q: 'Give Pot A no water and Pot B some water, both in the sun. Press Next day five times. What do you see, and why?', a: 'Pot A still shows a seed and Pot B has a small green plant. A seed needs water to wake up and sprout, so without water nothing happens at all.' },
-        { q: 'Give Pot B some water but keep it in the dark. What happens in the first two days, and what happens after about a week?', a: 'It sprouts after two days, just like a plant in the sun, because the seed uses the food stored inside it. But its leaves are pale, it grows slowly, and after a few days it wilts and dies, because without light it cannot make any new food.' },
-        { q: 'You want to find out if shade is worse than sun. What should you set for the two pots so it is a fair test?', a: 'Give both pots the same water, Some, and change only the light: Sun for one and Shade for the other. Then any difference in height must be because of the light.' },
+        { q: 'What is known about beans and light?', a: 'Beans come up with or without light. In the dark the stem grows very fast, up to about 5 cm a day in one study, and stays thin and pale. The plant lives on the food from the seed and dies when it is used up (Díaz-Ruiz and others, 1999). In weak light the stem gets long and thin and the leaves are thin and few. In good light the stem is short and strong and the leaves are dark green.' },
+        { q: 'What is known about beans and water?', a: 'A dry bean does not start. To start, it soaks up about as much water as it weighs. With too little water the plant stays small. When the soil is full of water, the roots get no air, because oxygen moves about 10,000 times more slowly through water than through air. In one greenhouse test almost all bush beans with flowers or pods died after standing in water for more than one day (Reed and others, 2005).' },
+        { q: 'What is known about beans and warmth?', a: 'Days until the shoot comes up, measured by J. F. Harrington: 16 days at 15 °C, 11 days at 20 °C, 8 days at 25 °C and 6 days at 30 °C and 35 °C. At 10 °C and at 40 °C few or no beans come up. When days are hotter than about 30 °C, many flowers fall off and there are fewer pods.' },
+        { q: 'You put a bean in the shade and give it less water too. It stays small. Can you say that the shade is the reason?', a: 'No. You changed two things, so either of them could be the reason. For a fair test, give both plants the same water and change only the light.' },
       ],
       id: [
-        { q: 'Beri Pot A tanpa air dan Pot B sedikit air, keduanya di bawah sinar matahari. Tekan Hari berikutnya lima kali. Apa yang kamu lihat, dan mengapa?', a: 'Pot A masih menampilkan biji dan Pot B sudah punya tanaman hijau kecil. Biji butuh air untuk bangun dan bertunas, jadi tanpa air tidak terjadi apa-apa.' },
-        { q: 'Beri Pot B sedikit air tetapi taruh di tempat gelap. Apa yang terjadi dalam dua hari pertama, dan apa yang terjadi setelah sekitar seminggu?', a: 'Biji bertunas setelah dua hari, sama seperti tanaman di bawah sinar matahari, karena biji memakai makanan yang tersimpan di dalamnya. Tetapi daunnya pucat, tumbuhnya lambat, dan setelah beberapa hari tanaman layu dan mati, karena tanpa cahaya ia tidak bisa membuat makanan baru.' },
-        { q: 'Kamu ingin tahu apakah tempat teduh lebih buruk daripada sinar matahari. Bagaimana pengaturan kedua pot supaya ujinya adil?', a: 'Beri kedua pot air yang sama, Sedikit, dan ubah cahayanya saja: Matahari untuk satu pot dan Teduh untuk pot lainnya. Dengan begitu, perbedaan tinggi pasti disebabkan oleh cahaya.' },
+        { q: 'Apa yang diketahui tentang kacang dan cahaya?', a: 'Tunas kacang muncul dengan atau tanpa cahaya. Di tempat gelap batangnya tumbuh sangat cepat, sampai sekitar 5 cm sehari dalam satu penelitian, dan tetap kurus serta pucat. Tanaman itu hidup dari makanan di bijinya dan mati setelah makanan itu habis (Díaz-Ruiz dan rekan, 1999). Pada cahaya yang lemah batangnya panjang dan kurus, daunnya tipis dan sedikit. Pada cahaya yang cukup batangnya pendek dan kuat, daunnya hijau tua.' },
+        { q: 'Apa yang diketahui tentang kacang dan air?', a: 'Kacang kering tidak mulai tumbuh. Untuk mulai tumbuh, biji menyerap air kira-kira seberat bijinya sendiri. Dengan air yang terlalu sedikit tanaman tetap kecil. Jika tanah penuh air, akar tidak mendapat udara, karena oksigen bergerak sekitar 10.000 kali lebih lambat di dalam air daripada di udara. Dalam satu percobaan di rumah kaca, hampir semua tanaman buncis tegak yang sudah berbunga atau berpolong mati setelah tergenang lebih dari satu hari (Reed dan rekan, 2005).' },
+        { q: 'Apa yang diketahui tentang kacang dan suhu?', a: 'Lama waktu sampai tunas muncul, diukur oleh J. F. Harrington: 16 hari pada 15 °C, 11 hari pada 20 °C, 8 hari pada 25 °C, dan 6 hari pada 30 °C dan 35 °C. Pada 10 °C dan 40 °C hanya sedikit atau tidak ada kacang yang tumbuh. Jika siang hari lebih panas dari sekitar 30 °C, banyak bunga rontok dan polongnya lebih sedikit.' },
+        { q: 'Kamu menaruh kacang di tempat teduh dan juga mengurangi airnya. Tanamannya tetap kecil. Bisakah kamu mengatakan bahwa tempat teduh penyebabnya?', a: 'Tidak. Kamu mengubah dua hal, jadi penyebabnya bisa salah satu dari keduanya. Untuk uji yang adil, beri kedua tanaman air yang sama dan ubah cahayanya saja.' },
       ],
+    },
+    quiz: {
+      en: [
+        { q: 'Use the sim: test warmth with 20 °C in pot A and 30 °C in pot B. On which day does the stem come out of the soil?', options: [
+          { text: 'Both on day 8', why: 'Day 8 is right for 25 °C. Set the two pots to 20 °C and 30 °C and count again.' },
+          { text: 'Pot A on day 11, pot B on day 6', why: 'Yes. Measurements with real beans gave the same days. The warmer bean comes up sooner.', right: true },
+          { text: 'Pot A on day 6, pot B on day 11', why: 'It is the other way round. Look at the name on each picture.' },
+          { text: 'Pot A on day 20, pot B on day 30', why: '20 and 30 are the temperatures. The days are on the day slider.' },
+        ] },
+        { q: 'Why can a bean start to grow in a dark place?', options: [
+          { text: 'It uses the food in the seed.', why: 'Yes. The two halves of the bean feed the young plant for the first weeks.', right: true },
+          { text: 'It eats the soil.', why: 'Plants do not eat soil. From the soil they take water and a little minerals.' },
+          { text: 'It makes food without light.', why: 'Green leaves can make food only with light.' },
+        ] },
+        { q: 'Rani puts bean A in the sun and waters it every day. She puts bean B in the shade and waters it once a week. A grows better. What can Rani say?', options: [
+          { text: 'Beans need sun.', why: 'That may be true, but this test does not show it. The water was different too.' },
+          { text: 'Beans need water every day.', why: 'That may be true, but this test does not show it. The light was different too.' },
+          { text: 'She cannot say what made the difference.', why: 'Yes. Two things were different, so it was not a fair test.', right: true },
+        ] },
+        { q: 'After heavy rain a bean field stays under water for two weeks. What will most likely happen?', options: [
+          { text: 'The beans grow faster, because they have a lot to drink.', why: 'Roots can take in only what they need. The water also keeps the air away.' },
+          { text: 'The leaves turn yellow and the plants die.', why: 'Yes. The water fills the holes in the soil, and roots without air die. You saw the same with “Too much”.', right: true },
+          { text: 'Nothing changes, because plants only stop growing without water.', why: 'Too little water is bad for a plant, and so is too much.' },
+        ] },
+      ],
+      id: [
+        { q: 'Gunakan simulasi: uji suhu dengan 20 °C di pot A dan 30 °C di pot B. Pada hari ke berapa batangnya keluar dari tanah?', options: [
+          { text: 'Keduanya pada hari ke-8', why: 'Hari ke-8 benar untuk 25 °C. Atur kedua pot ke 20 °C dan 30 °C, lalu hitung lagi.' },
+          { text: 'Pot A pada hari ke-11, pot B pada hari ke-6', why: 'Ya. Pengukuran pada kacang sungguhan memberi hari yang sama. Kacang di suhu lebih hangat muncul lebih dulu.', right: true },
+          { text: 'Pot A pada hari ke-6, pot B pada hari ke-11', why: 'Terbalik. Perhatikan nama pada tiap gambar.' },
+          { text: 'Pot A pada hari ke-20, pot B pada hari ke-30', why: '20 dan 30 adalah suhunya. Harinya terlihat di penggeser hari.' },
+        ] },
+        { q: 'Mengapa kacang bisa mulai tumbuh di tempat gelap?', options: [
+          { text: 'Kacang memakai makanan di dalam bijinya.', why: 'Ya. Kedua keping biji memberi makan tanaman muda pada minggu-minggu pertama.', right: true },
+          { text: 'Kacang memakan tanah.', why: 'Tumbuhan tidak memakan tanah. Dari tanah tumbuhan mengambil air dan sedikit mineral.' },
+          { text: 'Kacang membuat makanan tanpa cahaya.', why: 'Daun hijau hanya bisa membuat makanan jika ada cahaya.' },
+        ] },
+        { q: 'Rani menaruh kacang A di tempat terang dan menyiramnya setiap hari. Kacang B ditaruh di tempat teduh dan disiram seminggu sekali. Kacang A tumbuh lebih baik. Apa yang bisa dikatakan Rani?', options: [
+          { text: 'Kacang membutuhkan cahaya matahari.', why: 'Mungkin benar, tetapi uji ini tidak menunjukkannya. Airnya juga berbeda.' },
+          { text: 'Kacang membutuhkan air setiap hari.', why: 'Mungkin benar, tetapi uji ini tidak menunjukkannya. Cahayanya juga berbeda.' },
+          { text: 'Ia tidak bisa mengatakan apa penyebab perbedaannya.', why: 'Ya. Ada dua hal yang berbeda, jadi ujinya tidak adil.', right: true },
+        ] },
+        { q: 'Setelah hujan lebat, kebun kacang tergenang air selama dua minggu. Apa yang paling mungkin terjadi?', options: [
+          { text: 'Kacang tumbuh lebih cepat karena airnya banyak.', why: 'Akar hanya mengambil air seperlunya. Air itu juga menghalangi udara.' },
+          { text: 'Daunnya menguning dan tanamannya mati.', why: 'Ya. Air mengisi rongga di tanah, dan akar tanpa udara akan mati. Kamu melihat hal yang sama pada “Terlalu banyak”.', right: true },
+          { text: 'Tidak ada yang berubah, karena tumbuhan hanya terganggu jika kekurangan air.', why: 'Air yang terlalu sedikit buruk untuk tumbuhan, begitu juga air yang terlalu banyak.' },
+        ] },
+      ],
+    },
+    teacher: {
+      en: {
+        goal: 'Students test one condition at a time and use height and green leaves together to judge whether a bean is healthy.',
+        time: '40 minutes: 5 to predict, 20 for the light test, 10 for water or warmth, 5 to conclude. Real beans beside it need about four weeks.',
+        before: ['Show dry beans and beans that have soaked overnight. Let students open a soaked bean and look for the baby plant.', 'If you can, plant real beans in clear cups on the same day: one by the window, one in a cupboard, with the same water.', 'Let every student write the prediction before the sim starts.'],
+        during: ['One student sets the day, one reads the ruler, one counts the green leaves, one writes.', 'At day 14, stop. Ask: which bean would you rather have? How do you know?', 'Changing a condition plants new seeds, so the days start again at 0.'],
+        after: ['Let students complete the sentence: “I know that light matters, because on day … the plant in the … had …”.', 'Compare with the real beans. Talk about why they are not exactly like the sim.'],
+        answers: [
+          'Light test, day 7: 0 cm in both pots. Day 14: 10 cm with 2 green leaves in the sun, 22 cm with 0 green leaves in the dark. Day 21: 20 cm with 5 green leaves, and 17 cm with a limp stem. Day 28: 35 cm with 8 green leaves, and a dead plant of 8 cm. The bean in the dark is taller at first, but it is not healthy.',
+          'Try 1: with enough water the seed has a root of about 3 cm on day 5. Without water the seed is still dry and hard.',
+          'Try 2, height on day 21: 0 cm at 10 °C, 5 cm at 15 °C, 11 cm at 20 °C, 20 cm at 25 °C, 28 cm at 30 °C, 13 cm at 35 °C and 0 cm at 40 °C. So 30 °C gives the tallest plant.',
+          'Try 3: the water reaches the top of the soil on day 12. On day 15 the leaves turn yellow, on day 18 the plant hangs limp, and on day 23 it is dead.',
+          'Water test, height on day 21: 0 cm with none, 8 cm with a little, 20 cm with enough, 8 cm (limp) with too much.',
+        ],
+        listen: ['“It is taller, so it is better.” Ask about the colour and the leaves.', '“It grew in the dark, so it does not need light.” Go on to day 28 and ask where its food came from.', '“The plant drinks more, so it grows more.” Ask what is in the holes between the crumbs of soil.'],
+        oneDevice: 'Show the sim on the board and hand out the empty worksheet. Vote on the prediction with raised hands. Different students come forward to set the day and read the ruler, and everyone fills in the table. For the warmth test, each group is in charge of one temperature.',
+      },
+      id: {
+        goal: 'Siswa menguji satu keadaan pada satu waktu, lalu memakai tinggi dan jumlah daun hijau bersama-sama untuk menilai apakah tanaman kacang sehat.',
+        time: '40 menit: 5 untuk prediksi, 20 untuk uji cahaya, 10 untuk uji air atau suhu, 5 untuk kesimpulan. Kacang sungguhan sebagai pembanding membutuhkan sekitar empat minggu.',
+        before: ['Tunjukkan kacang kering dan kacang yang sudah direndam semalam. Minta siswa membuka kacang yang direndam dan mencari bakal tumbuhannya.', 'Jika bisa, tanam kacang sungguhan di gelas plastik bening pada hari yang sama: satu di dekat jendela, satu di lemari, dengan air yang sama banyak.', 'Minta setiap siswa menulis prediksi sebelum simulasi dimulai.'],
+        during: ['Satu siswa mengatur hari, satu membaca penggaris, satu menghitung daun hijau, satu mencatat.', 'Berhentilah pada hari ke-14. Tanyakan: kacang mana yang lebih kamu inginkan? Dari mana kamu tahu?', 'Mengubah keadaan berarti menanam biji baru, jadi harinya mulai lagi dari 0.'],
+        after: ['Minta siswa melengkapi kalimat: “Aku tahu cahaya itu penting, karena pada hari ke-… tanaman di tempat … memiliki …”.', 'Bandingkan dengan kacang sungguhan. Bahas mengapa hasilnya tidak persis sama dengan simulasi.'],
+        answers: [
+          'Uji cahaya, hari ke-7: 0 cm di kedua pot. Hari ke-14: 10 cm dengan 2 daun hijau di tempat terang, 22 cm dengan 0 daun hijau di tempat gelap. Hari ke-21: 20 cm dengan 5 daun hijau, dan 17 cm dengan batang yang lemas. Hari ke-28: 35 cm dengan 8 daun hijau, dan tanaman mati setinggi 8 cm. Kacang di tempat gelap mula-mula lebih tinggi, tetapi tidak sehat.',
+          'Coba 1: dengan air yang cukup, biji sudah punya akar sekitar 3 cm pada hari ke-5. Tanpa air, biji tetap kering dan keras.',
+          'Coba 2, tinggi pada hari ke-21: 0 cm pada 10 °C, 5 cm pada 15 °C, 11 cm pada 20 °C, 20 cm pada 25 °C, 28 cm pada 30 °C, 13 cm pada 35 °C, dan 0 cm pada 40 °C. Jadi, tanaman paling tinggi ada pada 30 °C.',
+          'Coba 3: air mencapai permukaan tanah pada hari ke-12. Pada hari ke-15 daunnya menguning, pada hari ke-18 tanaman layu, dan pada hari ke-23 tanaman mati.',
+          'Uji air, tinggi pada hari ke-21: 0 cm tanpa air, 8 cm dengan sedikit air, 20 cm dengan air cukup, 8 cm (layu) dengan air terlalu banyak.',
+        ],
+        listen: ['“Lebih tinggi, jadi lebih bagus.” Tanyakan warna dan daunnya.', '“Kacangnya tumbuh di tempat gelap, jadi tidak butuh cahaya.” Lanjutkan ke hari ke-28 dan tanyakan dari mana makanannya.', '“Makin banyak minum, makin besar tumbuhnya.” Tanyakan apa isi rongga di antara butiran tanah.'],
+        oneDevice: 'Tampilkan simulasi di papan dan bagikan lembar kerja kosong. Ambil suara untuk prediksi dengan angkat tangan. Siswa bergantian maju untuk mengatur hari dan membaca penggaris, dan semua siswa mengisi tabel. Untuk uji suhu, setiap kelompok bertanggung jawab atas satu suhu.',
+      },
     },
   },
 };

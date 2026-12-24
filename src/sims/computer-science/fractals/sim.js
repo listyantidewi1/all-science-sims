@@ -160,7 +160,14 @@ export function mount(rootEl) {
 
   ctrlPanel.append(kindSel.el, depthS.el, angleS.el, lenS.el);
 
-  const animator = loop(() => draw());
+  // Nothing moves here by itself: draw only when a setting or the size of the picture has changed.
+  let drawn = '';
+  const animator = loop(() => {
+    const now = JSON.stringify([params, cv.resizes]);
+    if (now === drawn) return;
+    drawn = now;
+    draw();
+  });
   animator.start();
   return () => { animator.stop(); cv.destroy(); };
 }

@@ -68,8 +68,7 @@ export function mount(rootEl) {
     if (probe && chart) drawCrosshair(ctx, probe, { bounds: chart, color: '#fbbf24', label: probe.label });
 
     // Big readout
-    ctx.fillStyle = 'rgba(0,0,0,0.55)';
-    ctx.fillRect(8, H - 70, W - 16, 60);
+    cv.readout(8, H - 70, W - 16, 60);
     ctx.fillStyle = '#fff';
     ctx.font = 'bold 13px ui-monospace, Menlo, Consolas, monospace';
     ctx.fillText(`Association strength: ${(state.associationStrength * 100).toFixed(0)}%    Salivation: ${(state.salivation * 100).toFixed(0)}%`, 16, H - 48);

@@ -127,8 +127,7 @@ export function mount(rootEl) {
         ctx.fillRect(x * cw, y * ch, cw - 0.5, ch - 0.5);
       }
     }
-    ctx.fillStyle = 'rgba(0,0,0,0.55)';
-    ctx.fillRect(8, 8, 250, 36);
+    cv.readout(8, 8, 250, 36);
     ctx.fillStyle = '#fff';
     ctx.font = 'bold 13px system-ui, -apple-system, Roboto, sans-serif';
     ctx.fillText(`Happy: ${(happiness * 100).toFixed(1)}%   Moves: ${stepsTaken}`, 16, 28);

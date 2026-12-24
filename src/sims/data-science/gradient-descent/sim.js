@@ -146,8 +146,7 @@ export function mount(rootEl) {
     }
 
     // Header
-    ctx.fillStyle = 'rgba(0,0,0,0.6)';
-    ctx.fillRect(8, 8, 280, 36);
+    cv.readout(8, 8, 280, 36);
     ctx.fillStyle = '#fff';
     ctx.font = 'bold 12px system-ui, -apple-system, Roboto, sans-serif';
     ctx.fillText(SURFACES[params.surface].name + (particle ? `   loss=${surf.f(particle.x, particle.y).toFixed(3)}` : ''), 16, 26);

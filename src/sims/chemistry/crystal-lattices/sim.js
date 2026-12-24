@@ -114,8 +114,7 @@ export function mount(rootEl) {
     }
 
     // info
-    ctx.fillStyle = 'rgba(0,0,0,0.6)';
-    ctx.fillRect(8, 8, 320, 56);
+    cv.readout(8, 8, 320, 56);
     ctx.fillStyle = '#fff';
     ctx.font = 'bold 13px system-ui, -apple-system, Roboto, sans-serif';
     ctx.fillText(cell.name, 16, 28);

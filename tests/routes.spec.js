@@ -174,7 +174,7 @@ test('browsers from 2021 can open pages, old links and embeds', async ({ page })
     await page.goto(address);
     await page.locator('.sim-start__btn').click();
     await expect(page.locator('.sim-start')).toHaveCount(0);
-    await expect(page.locator('.sim-stage button, .sim-stage input').first()).toBeVisible();
+    await expect(page.locator('.sim-controls button, .sim-controls input').first()).toBeVisible();
   }
   expect(errors).toEqual([]);
 });

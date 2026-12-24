@@ -185,8 +185,7 @@ export function mount(rootEl) {
     }
 
     // title
-    ctx.fillStyle = 'rgba(0,0,0,0.5)';
-    ctx.fillRect(8, 8, 200, 28);
+    cv.readout(8, 8, 200, 28);
     ctx.fillStyle = '#fff';
     ctx.font = 'bold 14px system-ui, -apple-system, Roboto, sans-serif';
     ctx.fillText(params.type[0].toUpperCase() + params.type.slice(1) + ' boundary', 14, 27);

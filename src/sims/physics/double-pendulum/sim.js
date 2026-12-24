@@ -115,8 +115,7 @@ export function mount(rootEl) {
     ctx.fillStyle = '#3b82f6';
     drawPendulum(ctx, cx, cy, a.x1, a.y1, a.x2, a.y2, params.m1 * 6, params.m2 * 6);
 
-    ctx.fillStyle = 'rgba(0,0,0,0.55)';
-    ctx.fillRect(8, 8, 250, 28);
+    cv.readout(8, 8, 250, 28);
     ctx.fillStyle = '#fff';
     ctx.font = 'bold 12px system-ui, -apple-system, Roboto, sans-serif';
     const sep = Math.hypot(a.x2 - b.x2, a.y2 - b.y2).toFixed(0);

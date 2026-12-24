@@ -81,8 +81,7 @@ export function mount(rootEl) {
     drawWave('#10b981', (t) => vout(params.Vin * Math.sin(2 * Math.PI * params.freq * (t + t0 % 10))), 2.5);
 
     // Legend
-    ctx.fillStyle = 'rgba(0,0,0,0.55)';
-    ctx.fillRect(px + 8, py + 8, 220, 56);
+    cv.readout(px + 8, py + 8, 220, 56);
     ctx.fillStyle = '#0ea5e9';
     ctx.fillRect(px + 16, py + 22, 20, 3);
     ctx.fillStyle = '#fff';
@@ -97,8 +96,7 @@ export function mount(rootEl) {
     const G = gain();
     const ampOut = Math.abs(G) * params.Vin;
     const clipped = ampOut > params.supply;
-    ctx.fillStyle = 'rgba(0,0,0,0.55)';
-    ctx.fillRect(W - 240, py + 8, 230, 60);
+    cv.readout(W - 240, py + 8, 230, 60);
     ctx.fillStyle = clipped ? '#ef4444' : '#fbbf24';
     ctx.font = 'bold 16px system-ui, -apple-system, Roboto, sans-serif';
     ctx.fillText(`Gain = ${G.toFixed(2)}`, W - 230, py + 30);

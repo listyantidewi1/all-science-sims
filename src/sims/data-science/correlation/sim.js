@@ -87,8 +87,7 @@ export function mount(rootEl) {
     }
 
     // Header
-    ctx.fillStyle = 'rgba(0,0,0,0.55)';
-    ctx.fillRect(8, 8, 320, 60);
+    cv.readout(8, 8, 320, 60);
     ctx.fillStyle = '#fff';
     ctx.font = 'bold 14px ui-monospace, Menlo, Consolas, monospace';
     ctx.fillText(`Pearson correlation r = ${c ? c.r.toFixed(3) : '--'}`, 16, 28);

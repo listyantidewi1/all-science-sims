@@ -101,8 +101,7 @@ export function mount(rootEl) {
 
     // Header
     const g = gwp(params.horizon);
-    ctx.fillStyle = 'rgba(0,0,0,0.55)';
-    ctx.fillRect(8, 8, 380, 70);
+    cv.readout(8, 8, 380, 70);
     ctx.fillStyle = '#fff';
     ctx.font = 'bold 14px ui-monospace, Menlo, Consolas, monospace';
     ctx.fillText(`Horizon: ${params.horizon} years`, 16, 28);

@@ -200,8 +200,7 @@ export function mount(rootEl) {
     return best;
   }
   function onPointerDown(e) {
-    const r = cv.canvas.getBoundingClientRect();
-    const x = (e.clientX - r.left) / S(), y = (e.clientY - r.top) / S();
+    const p = cv.at(e), x = p.x / S(), y = p.y / S();
     for (let i = 0; i < STAGES.length; i++) {
       const ly = 30 + i * 46;
       if (x >= 380 && x <= 550 && y >= ly && y <= ly + 40) { st.info = i; return; }

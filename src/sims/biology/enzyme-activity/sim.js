@@ -78,8 +78,7 @@ export function mount(rootEl) {
 
     // Big readout
     const act = activity(ENZYMES[params.enzyme], params.T, params.pH, params.inhibitor);
-    ctx.fillStyle = 'rgba(0,0,0,0.6)';
-    ctx.fillRect(8, 8, 220, 38);
+    cv.readout(8, 8, 220, 38);
     ctx.fillStyle = '#fff';
     ctx.font = 'bold 14px system-ui, -apple-system, Roboto, sans-serif';
     ctx.fillText(`${ENZYMES[params.enzyme].name}: ${(act * 100).toFixed(0)}%`, 16, 30);

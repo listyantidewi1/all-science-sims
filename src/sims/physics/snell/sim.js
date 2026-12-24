@@ -137,8 +137,7 @@ export function mount(rootEl) {
     ctx.fillText(`${MATERIALS[params.medium2].name} (n₂=${n2().toFixed(2)})`, 16, H - 14);
 
     // Info panel
-    ctx.fillStyle = 'rgba(0,0,0,0.6)';
-    ctx.fillRect(W - 280, 8, 270, 76);
+    cv.readout(W - 280, 8, 270, 76);
     ctx.fillStyle = '#fff';
     ctx.font = 'bold 13px ui-monospace, Menlo, Consolas, monospace';
     ctx.fillText(`θ₁ = ${params.angle.toFixed(1)}°`, W - 270, 28);

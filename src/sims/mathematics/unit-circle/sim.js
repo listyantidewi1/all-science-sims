@@ -148,8 +148,7 @@ export function mount(rootEl) {
 
     // Readout
     const sinV = Math.sin(t), cosV = Math.cos(t), tanV = Math.tan(t);
-    ctx.fillStyle = 'rgba(0,0,0,0.6)';
-    ctx.fillRect(8, 8, 320, 60);
+    cv.readout(8, 8, 320, 60);
     ctx.fillStyle = '#fff';
     ctx.font = 'bold 12px ui-monospace, Menlo, Consolas, monospace';
     const deg = (((t * 180 / Math.PI) % 360) + 360) % 360; // readout reduced to one turn: [0, 360) and [0, 2π)

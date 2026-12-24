@@ -14,31 +14,34 @@ export function mount(rootEl) {
     mass: 80,           // mass param (sets bend strength + horizon size)
     showStarfield: true,
   };
-  let star = { x: 0.5, y: 0.5 };
+  let star = { x: 0.62, y: 0.4 }; // beside the hole: two images; the button puts it behind the hole
   let drag = false;
 
   function bh() { return { cx: cv.width / 2, cy: cv.height / 2 }; }
   // Horizon radius r_s = 2GM/c² scales with M; the Einstein radius θE scales with √M.
   // Both are normalised so that the default mass (80) gives R_horizon = 40, R_Einstein = 120.
-  function horizonR() { return params.mass * 0.5; }
-  function einsteinR() { return 1.5 * Math.sqrt(80 * params.mass); }
+  const horizonUnits = () => params.mass * 0.5, einsteinUnits = () => 1.5 * Math.sqrt(80 * params.mass);
+  const scale = () => cv.width / 600; // the same picture on every screen
+  const horizonR = () => horizonUnits() * scale();
+  const einsteinR = () => einsteinUnits() * scale();
 
-  // Approximate lensed image position (a thin-lens model).
-  // For a point source at angle β behind the lens, image angles θ satisfy
-  //   θ - α(θ) = β, with α(θ) = θ_E² / θ.
-  // Yields two image angles θ± = (β ± √(β² + 4θ_E²)) / 2.
-  function lensedImages(srcDx, srcDy) {
-    const r = Math.hypot(srcDx, srcDy) + 0.0001;
-    const ang = Math.atan2(srcDy, srcDx);
-    const thetaE = einsteinR();
-    const beta = r;
-    const thetaP = (beta + Math.sqrt(beta * beta + 4 * thetaE * thetaE)) / 2;
-    const thetaM = (beta - Math.sqrt(beta * beta + 4 * thetaE * thetaE)) / 2;
-    // Two image positions
-    return [
-      { x: Math.cos(ang) * thetaP, y: Math.sin(ang) * thetaP, mag: Math.abs(thetaP / r) },
-      { x: Math.cos(ang) * thetaM, y: Math.sin(ang) * thetaM, mag: Math.abs(thetaM / r) },
-    ];
+  // Thin-lens model. For a point at angle β from the line of sight the image angles θ satisfy
+  //   θ - α(θ) = β, with α(θ) = θ_E² / θ,
+  // which has two solutions θ± = (β ± √(β² + 4θ_E²)) / 2: one on the side of the star, one on the other side.
+  const STAR = 7; // radius of the star's disc
+  /** The images of the star's disc: its edge, point by point through the lens. */
+  function imagePath(ctx, b, dx, dy) {
+    const R = STAR * scale(), E = einsteinR();
+    ctx.beginPath();
+    for (const sign of [1, -1]) {
+      for (let k = 0; k <= 180; k++) {
+        const a = (k / 180) * Math.PI * 2, x = dx + R * Math.cos(a), y = dy + R * Math.sin(a);
+        const beta = Math.hypot(x, y) || 1e-6, theta = (beta + sign * Math.sqrt(beta * beta + 4 * E * E)) / 2;
+        const px = b.cx + (x / beta) * theta, py = b.cy + (y / beta) * theta;
+        if (k) ctx.lineTo(px, py); else ctx.moveTo(px, py);
+      }
+      ctx.closePath();
+    }
   }
 
   function draw() {
@@ -56,7 +59,7 @@ export function mount(rootEl) {
         // deflect
         const dx = sx - b.cx, dy = sy - b.cy;
         const r = Math.hypot(dx, dy) + 1;
-        const def = (params.mass * 8) / r;
+        const def = (params.mass * 8 * scale() ** 2) / r;
         const nx = dx / r, ny = dy / r;
         sx += nx * def;
         sy += ny * def;
@@ -83,36 +86,17 @@ export function mount(rootEl) {
     const dx = sx - b.cx, dy = sy - b.cy;
     ctx.fillStyle = 'rgba(168, 162, 158, 0.4)';
     ctx.beginPath();
-    ctx.arc(sx, sy, 6, 0, Math.PI * 2);
+    ctx.arc(sx, sy, STAR * scale(), 0, Math.PI * 2);
     ctx.fill();
 
-    // Lensed images
-    const images = lensedImages(dx, dy);
-    for (const im of images) {
-      const ix = b.cx + im.x;
-      const iy = b.cy + im.y;
-      // skip if inside event horizon
-      const r = Math.hypot(ix - b.cx, iy - b.cy);
-      if (r < horizonR()) continue;
-      const size = Math.max(2, 6 * Math.sqrt(Math.abs(im.mag)));
-      ctx.fillStyle = '#fbbf24';
-      ctx.beginPath();
-      ctx.arc(ix, iy, size, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.strokeStyle = '#fff7c2';
-      ctx.lineWidth = 0.5;
-      ctx.stroke();
-    }
-
-    // Detect Einstein ring (source nearly behind)
-    const off = Math.hypot(dx, dy);
-    if (off < einsteinR() * 0.15) {
-      ctx.strokeStyle = `rgba(251,191,36,${1 - off / (einsteinR() * 0.15)})`;
-      ctx.lineWidth = 3;
-      ctx.beginPath();
-      ctx.arc(b.cx, b.cy, einsteinR(), 0, Math.PI * 2);
-      ctx.stroke();
-    }
+    // Lensed images. When the star is right behind the hole its two images join into the Einstein ring:
+    // the first solution gives the outer edge of the ring and the second its inner edge ('evenodd').
+    imagePath(ctx, b, dx, dy);
+    ctx.fillStyle = '#fbbf24';
+    ctx.fill('evenodd');
+    ctx.strokeStyle = '#fff7c2';
+    ctx.lineWidth = 0.5;
+    ctx.stroke();
 
     // Black hole event horizon (drawn last on top)
     ctx.fillStyle = '#000';
@@ -124,17 +108,16 @@ export function mount(rootEl) {
     ctx.stroke();
 
     // Info
-    ctx.fillStyle = 'rgba(0,0,0,0.6)';
-    ctx.fillRect(8, 8, 280, 44);
+    cv.readout(8, 8, 280, 44);
     ctx.fillStyle = '#fff';
     ctx.font = 'bold 12px system-ui, -apple-system, Roboto, sans-serif';
     ctx.fillText(`Mass param: ${params.mass}`, 16, 26);
     ctx.font = '11px ui-monospace, Menlo, Consolas, monospace';
-    ctx.fillText(`R_horizon=${horizonR().toFixed(0)}    R_Einstein=${einsteinR().toFixed(0)}`, 16, 44);
+    ctx.fillText(`R_horizon=${horizonUnits().toFixed(0)}    R_Einstein=${einsteinUnits().toFixed(0)}`, 16, 44);
 
     ctx.fillStyle = 'rgba(120,130,150,0.7)';
     ctx.font = '11px system-ui, -apple-system, Roboto, sans-serif';
-    ctx.fillText('Drag the dim star — yellow dots are its lensed images', 12, H - 12);
+    ctx.fillText('Drag the dim star — the yellow shapes are its lensed images', 12, H - 12);
   }
 
   // drag star

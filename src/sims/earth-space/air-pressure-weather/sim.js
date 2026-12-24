@@ -267,6 +267,7 @@ export function mount(rootEl) {
       { key: 'wind', label: T('wind (direction, strength)', 'angin (arah, kekuatan)') },
       { key: 'weather', label: T('weather', 'cuaca') },
     ],
+    graph: false,
     procedure: [
       T('Record the pressure and weather at all four towns without moving anything.', 'Rekam tekanan dan cuaca di keempat kota tanpa memindahkan apa pun.'),
       T('Drag the LOW onto Anggrek. Record Anggrek again. What changed?', 'Geser pusat RENDAH ke Anggrek. Rekam Anggrek lagi. Apa yang berubah?'),
@@ -283,7 +284,14 @@ export function mount(rootEl) {
   });
   ctrlPanel.appendChild(lab.el);
 
-  const animator = loop(() => draw());
+  // Nothing moves here by itself: draw only when a setting or the size of the picture has changed.
+  let drawn = '';
+  const animator = loop(() => {
+    const now = JSON.stringify([state, cv.resizes]);
+    if (now === drawn) return;
+    drawn = now;
+    draw();
+  });
   animator.start();
   return () => { animator.stop(); drag.destroy(); cv.destroy(); };
 }

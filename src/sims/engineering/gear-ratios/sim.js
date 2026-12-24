@@ -126,8 +126,7 @@ export function mount(rootEl) {
     const powerOut = Math.abs(omega3) * tauOut;
 
     // Readouts
-    ctx.fillStyle = 'rgba(0,0,0,0.55)';
-    ctx.fillRect(8, 8, Math.min(320, W - 16), boxH);
+    cv.readout(8, 8, Math.min(320, W - 16), boxH);
     ctx.fillStyle = '#fff';
     ctx.font = `bold ${fs}px ui-monospace, Menlo, Consolas, monospace`;
     ctx.fillText(`Input:  ${params.rpm.toFixed(1)} rpm    τ = ${params.torqueIn.toFixed(2)} N·m`, 16, 8 + fs * 1.5);

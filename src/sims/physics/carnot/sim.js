@@ -151,8 +151,7 @@ export function mount(rootEl) {
 
     // Efficiency
     const eta = 1 - params.Tc / params.Th;
-    ctx.fillStyle = 'rgba(0,0,0,0.6)';
-    ctx.fillRect(8, 8, 320, 44);
+    cv.readout(8, 8, 320, 44);
     ctx.fillStyle = '#fff';
     ctx.font = 'bold 13px ui-monospace, Menlo, Consolas, monospace';
     ctx.fillText(`η = 1 − T_c/T_h = ${(eta*100).toFixed(2)}%`, 16, 28);

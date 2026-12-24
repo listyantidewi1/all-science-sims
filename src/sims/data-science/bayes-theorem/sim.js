@@ -111,8 +111,14 @@ export function mount(rootEl) {
     ctx.fillText(`False positives ${r.FP}`, 30 + barW * tpFrac + 10, barY + 20);
 
     // Big readout
-    ctx.fillStyle = 'rgba(0,0,0,0.6)';
-    ctx.fillRect(8, H - 70, 320, 60);
+    cv.readout(8, H - 90, W - 16, 86);
+    [['#10b981', 'True positive'], ['#fbbf24', 'False negative'], ['#ef4444', 'False positive'], ['#1e293b', 'True negative']].forEach(([color, name], k) => {
+      ctx.fillStyle = color;
+      ctx.fillRect(16 + k * 100, H - 80, 12, 12);
+      ctx.fillStyle = '#fff';
+      ctx.font = '11px system-ui, -apple-system, Roboto, sans-serif';
+      ctx.fillText(name, 32 + k * 100, H - 70);
+    });
     ctx.fillStyle = '#fff';
     ctx.font = 'bold 14px system-ui, -apple-system, Roboto, sans-serif';
     ctx.fillText(`P(disease | positive) = ${(r.PPV * 100).toFixed(2)}%`, 16, H - 48);
@@ -120,20 +126,6 @@ export function mount(rootEl) {
     ctx.fillText(`prev=${(params.prevalence*100).toFixed(2)}%  sens=${(params.sensitivity*100).toFixed(1)}%  spec=${(params.specificity*100).toFixed(1)}%`, 16, H - 28);
     ctx.fillText(`Of ${r.N} people: ${r.sick} sick, ${r.TP} TP, ${r.FN} FN, ${r.FP} FP, ${r.TN} TN`, 16, H - 14);
 
-    // Legend
-    const lg = [
-      ['#10b981', 'True positive'],
-      ['#fbbf24', 'False negative'],
-      ['#ef4444', 'False positive'],
-      ['#1e293b', 'True negative'],
-    ];
-    for (let k = 0; k < lg.length; k++) {
-      ctx.fillStyle = lg[k][0];
-      ctx.fillRect(W - 170, H - 70 + k * 16, 12, 12);
-      ctx.fillStyle = '#fff';
-      ctx.font = '11px system-ui, -apple-system, Roboto, sans-serif';
-      ctx.fillText(lg[k][1], W - 154, H - 60 + k * 16);
-    }
 
     // Hint about drag
     ctx.fillStyle = 'rgba(120,130,150,0.7)';

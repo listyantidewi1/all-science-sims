@@ -66,8 +66,7 @@ export function mount(rootEl) {
     drawSeries(ctx, halfW + 30, 30, halfW - 60, H - 60, history.map((h) => ({ t: h.t, v: h.rate })),
       Math.max(...history.map((h) => h.rate), 0.01), '#ec4899', 'New adopters / unit time');
 
-    ctx.fillStyle = 'rgba(0,0,0,0.55)';
-    ctx.fillRect(8, 8, 320, 28);
+    cv.readout(8, 8, 320, 28);
     ctx.fillStyle = '#fff';
     ctx.font = 'bold 13px system-ui, -apple-system, Roboto, sans-serif';
     ctx.fillText(`p=${params.p.toFixed(3)}    q=${params.q.toFixed(2)}    M=${params.M}    N=${N.toFixed(0)}`, 14, 28);

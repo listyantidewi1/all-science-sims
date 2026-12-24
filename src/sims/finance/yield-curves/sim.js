@@ -81,8 +81,7 @@ export function mount(rootEl) {
 
     // shape diagnosis
     const s = shape();
-    ctx.fillStyle = 'rgba(0,0,0,0.6)';
-    ctx.fillRect(8, 8, 320, 44);
+    cv.readout(8, 8, 320, 44);
     ctx.fillStyle = s.color;
     ctx.font = 'bold 14px system-ui, -apple-system, Roboto, sans-serif';
     ctx.fillText(s.name, 16, 28);

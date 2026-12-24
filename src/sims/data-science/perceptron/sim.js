@@ -1,3 +1,4 @@
+import { raster } from '../../../lib/raster.js';
 import { createCanvas, loop } from '../../../lib/canvas.js';
 import { slider, toggle, button, select, row } from '../../../lib/controls.js';
 import { labPanel } from '../../../lib/lab.js';
@@ -151,12 +152,19 @@ export function mount(rootEl) {
     state.gridDirty = true;
   }
 
+  const cells = raster();
+  const RGB = COL.map((c) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16)));
+
   function recomputeGrid() {
     for (let j = 0; j < GRID; j++) for (let i = 0; i < GRID; i++) {
       const x = -1 + (i + 0.5) * 2 / GRID, y = -1 + (j + 0.5) * 2 / GRID;
       state.grid[j * GRID + i] = prob(x, y);
     }
     state.gridDirty = false;
+    cells.paint(GRID, GRID, (i, j) => {
+      const p = state.grid[(GRID - 1 - j) * GRID + i];
+      return [...RGB[p > 0.5 ? 1 : 0], 0.08 + 0.22 * Math.abs(p - 0.5) * 2];
+    });
   }
 
   // --- layout and drawing -----------------------------------------------------
@@ -186,14 +194,7 @@ export function mount(rootEl) {
     ctx.fillStyle = '#0b1220'; ctx.fillRect(0, 0, W, H);
 
     // regions
-    const cw = P.w / GRID;
-    for (let j = 0; j < GRID; j++) for (let i = 0; i < GRID; i++) {
-      const p = state.grid[j * GRID + i];
-      ctx.fillStyle = p > 0.5 ? COL[1] : COL[0];
-      ctx.globalAlpha = 0.08 + 0.22 * Math.abs(p - 0.5) * 2;
-      ctx.fillRect(P.x + i * cw, P.y + (GRID - 1 - j) * cw, cw + 0.6, cw + 0.6);
-    }
-    ctx.globalAlpha = 1;
+    cells.draw(ctx, P.x, P.y, P.w, P.h);
     // axes through the origin
     ctx.strokeStyle = 'rgba(148,163,184,0.35)'; ctx.lineWidth = 1;
     const o = toPx(P, 0, 0);

@@ -80,8 +80,7 @@ export function mount(rootEl) {
 
     const fpMean = firstPriceRev.reduce((s, v) => s + v, 0) / firstPriceRev.length;
     const spMean = secondPriceRev.reduce((s, v) => s + v, 0) / secondPriceRev.length;
-    ctx.fillStyle = 'rgba(0,0,0,0.6)';
-    ctx.fillRect(8, 8, 320, 28);
+    cv.readout(8, 8, 320, 28);
     ctx.fillStyle = '#fff';
     ctx.font = 'bold 13px ui-monospace, Menlo, Consolas, monospace';
     ctx.fillText(`n=${params.n}    Δ revenue = ${(fpMean - spMean).toFixed(3)}`, 16, 28);

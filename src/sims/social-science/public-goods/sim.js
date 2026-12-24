@@ -137,8 +137,7 @@ export function mount(rootEl) {
     ctx.fillText('round →', gx + gw - 60, gy + gh + 14);
 
     // header
-    ctx.fillStyle = 'rgba(0,0,0,0.6)';
-    ctx.fillRect(8, 8, 280, 24);
+    cv.readout(8, 8, 280, 24);
     ctx.fillStyle = '#fff';
     ctx.font = 'bold 12px system-ui, -apple-system, Roboto, sans-serif';
     ctx.fillText(`Round ${round}    multiplier ${params.multiplier.toFixed(1)}    punishment: ${params.punishment ? 'ON' : 'off'}`, 16, 24);

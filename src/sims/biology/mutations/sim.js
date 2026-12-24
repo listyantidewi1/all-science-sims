@@ -246,6 +246,7 @@ export function mount(rootEl) {
       { key: 'cls', label: 'Class' },
       { key: 'outcome', label: 'Protein outcome' },
     ],
+    graph: false,
     procedure: [
       'Substitution at position 21: try A, C, G, T in turn and record each. Which are silent?',
       'Press the Sickle-cell preset and record.',

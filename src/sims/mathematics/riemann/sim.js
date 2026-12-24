@@ -106,8 +106,7 @@ export function mount(rootEl) {
     // info
     const approx = rsum();
     const exact = FUNCS[params.kind].integral ? FUNCS[params.kind].integral(params.a, params.b) : null;
-    ctx.fillStyle = 'rgba(0,0,0,0.6)';
-    ctx.fillRect(8, 8, 320, 44);
+    cv.readout(8, 8, 320, 44);
     ctx.fillStyle = '#fff';
     ctx.font = 'bold 12px system-ui, -apple-system, Roboto, sans-serif';
     ctx.fillText(`Riemann sum (${params.rule}): ${approx.toFixed(4)}`, 16, 26);

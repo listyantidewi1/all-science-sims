@@ -134,8 +134,7 @@ export function mount(rootEl) {
     }
 
     // legend
-    ctx.fillStyle = 'rgba(0,0,0,0.55)';
-    ctx.fillRect(8, 8, 320, 76);
+    cv.readout(8, 8, 320, 76);
     ctx.fillStyle = '#fbbf24';
     ctx.fillRect(16, 22 - 6, 12, 4);
     ctx.fillStyle = '#fff';

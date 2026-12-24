@@ -171,8 +171,7 @@ export function mount(rootEl) {
     }
 
     // info panel
-    ctx.fillStyle = 'rgba(0,0,0,0.5)';
-    ctx.fillRect(8, 8, 280, 70);
+    cv.readout(8, 8, 280, 70);
     ctx.fillStyle = '#fff';
     ctx.font = 'bold 12px system-ui, -apple-system, Roboto, sans-serif';
     ctx.fillText(`f = ${f.toFixed(1)}    object dist = ${obj_d.toFixed(1)}`, 14, 26);

@@ -173,6 +173,7 @@ export function mount(rootEl) {
       { key: 'eqPrey', label: 'equilibrium prey', format: (v) => v.toFixed(2) },
       { key: 'eqPred', label: 'equilibrium pred.', format: (v) => v.toFixed(2) },
     ],
+    graph: { x: 't', y: 'prey' },
     procedure: [
       'Reset. Watch the cycles. Press Pause at the first prey peak and record, then resume and do the same at the first trough.',
       'Compute equilibrium: x* = γ/δ, y* = α/β.',

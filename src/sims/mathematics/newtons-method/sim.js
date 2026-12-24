@@ -132,8 +132,7 @@ export function mount(rootEl) {
     else if (converged) info = `${T('Converged to', 'Konvergen ke')} x ≈ ${lastX.toFixed(6)}    f = ${fn.f(lastX).toExponential(2)}`;
     else info = `${T('Did not converge', 'Tidak konvergen')} (${xs.length - 1} ${T('steps', 'langkah')}): x ≈ ${lastX.toFixed(6)}    f = ${fn.f(lastX).toExponential(2)}`;
     ctx.font = 'bold 12px ui-monospace, Menlo, Consolas, monospace';
-    ctx.fillStyle = 'rgba(0,0,0,0.55)';
-    ctx.fillRect(8, 8, Math.max(320, ctx.measureText(info).width + 16), 28);
+    cv.readout(8, 8, Math.max(320, ctx.measureText(info).width + 16), 28);
     ctx.fillStyle = '#fff';
     ctx.fillText(info, 16, 28);
   }

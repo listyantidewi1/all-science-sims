@@ -114,8 +114,7 @@ export function mount(rootEl) {
     drawChromosomes(ctx, cx, cy, cellR, stage, progress);
 
     // info banner
-    ctx.fillStyle = 'rgba(0,0,0,0.6)';
-    ctx.fillRect(8, 8, W - 16, 40);
+    cv.readout(8, 8, W - 16, 40);
     ctx.fillStyle = '#fff';
     ctx.font = 'bold 14px system-ui, -apple-system, Roboto, sans-serif';
     ctx.fillText(STAGES[params.stage].name, 16, 28);

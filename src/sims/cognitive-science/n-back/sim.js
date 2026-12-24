@@ -168,8 +168,7 @@ export function mount(rootEl) {
     ctx.textAlign = 'left';
 
     const c = state.counts;
-    ctx.fillStyle = 'rgba(0,0,0,0.55)';
-    ctx.fillRect(8, 8, 320, 42);
+    cv.readout(8, 8, 320, 42);
     ctx.fillStyle = MODE_COLORS[state.mode];
     ctx.font = 'bold 12px ui-monospace, Menlo, Consolas, monospace';
     ctx.fillText(`${state.N}-back   ${state.mode}   ${params.pace} ms / item`, 16, 25);

@@ -85,8 +85,7 @@ export function mount(rootEl) {
       ctx.textAlign = 'left';
     }
 
-    ctx.fillStyle = 'rgba(0,0,0,0.55)';
-    ctx.fillRect(8, 8, 320, 50);
+    cv.readout(8, 8, 320, 50);
     ctx.fillStyle = '#fff';
     ctx.font = 'bold 13px ui-monospace, Menlo, Consolas, monospace';
     ctx.fillText(`Find the changing shape    mode: ${params.mode}`, 16, 30);

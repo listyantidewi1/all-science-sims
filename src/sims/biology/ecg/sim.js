@@ -75,8 +75,7 @@ export function mount(rootEl) {
     // ECG trace right
     drawECG(ctx, W * 0.36, 30, W - W * 0.36 - 30, H - 60);
 
-    ctx.fillStyle = 'rgba(0,0,0,0.6)';
-    ctx.fillRect(8, 8, 200, 26);
+    cv.readout(8, 8, 200, 26);
     ctx.fillStyle = '#fff';
     ctx.font = 'bold 13px system-ui, -apple-system, Roboto, sans-serif';
     ctx.fillText(`${params.bpm} bpm`, 16, 26);

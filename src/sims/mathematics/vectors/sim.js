@@ -101,8 +101,7 @@ export function mount(rootEl) {
     const cos = (aMag * bMag) > 0 ? dot / (aMag * bMag) : 0;
     const ang = Math.acos(Math.max(-1, Math.min(1, cos))) * 180 / Math.PI;
     const cross = params.a.x * params.b.y - params.a.y * params.b.x;
-    ctx.fillStyle = 'rgba(0,0,0,0.6)';
-    ctx.fillRect(8, 8, 280, 80);
+    cv.readout(8, 8, 280, 80);
     ctx.fillStyle = '#fff';
     ctx.font = '12px ui-monospace, Menlo, Consolas, monospace';
     ctx.fillText(`a = (${params.a.x.toFixed(1)}, ${params.a.y.toFixed(1)})    |a| = ${aMag.toFixed(2)}`, 16, 26);

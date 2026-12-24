@@ -121,8 +121,7 @@ export function mount(rootEl) {
     ctx.restore();
 
     // Legend
-    ctx.fillStyle = 'rgba(0,0,0,0.55)';
-    ctx.fillRect(padX + 8, padY + 8, 240, 60);
+    cv.readout(padX + 8, padY + 8, 240, 60);
     ctx.fillStyle = '#10b981';
     ctx.fillRect(padX + 16, padY + 22, 16, 3);
     ctx.fillStyle = '#fff';
@@ -139,8 +138,7 @@ export function mount(rootEl) {
 
     // Big readout
     const e = params.setpoint - y;
-    ctx.fillStyle = 'rgba(0,0,0,0.55)';
-    ctx.fillRect(W - 230, padY + 8, 220, 56);
+    cv.readout(W - 230, padY + 8, 220, 56);
     ctx.fillStyle = '#fff';
     ctx.font = 'bold 13px ui-monospace, Menlo, Consolas, monospace';
     ctx.fillText(`y = ${y.toFixed(3)}`, W - 218, padY + 28);

@@ -221,6 +221,7 @@ export function mount(rootEl) {
       { key: 'small', label: 'Small fish' },
       { key: 'big', label: 'Big fish' },
     ],
+    graph: { x: 'sun', y: 'algae' },
     procedure: [
       'Start with the clean sunny pond. Wait 60 seconds, then Record.',
       'Set pollution to 30%. Wait 60 seconds and Record. Then try 60% and 100%.',

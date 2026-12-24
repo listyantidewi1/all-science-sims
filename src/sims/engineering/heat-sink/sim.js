@@ -64,18 +64,19 @@ export function mount(rootEl) {
   }
 
   function drawDiagram(ctx, x, y, w, h) {
-    const cx = x + w / 2;
-    // Heatsink with fins
-    const sinkY = y + 50, sinkW = w - 80, sinkH = h - 200;
+    // Heatsink with fins, standing on the chip; the chart's temperature labels begin right of x + w - 20.
+    const sinkW = Math.min(w - 46, 250), cx = x + sinkW / 2 + 4;
+    const sinkY = y + h * 0.66, sinkH = h * 0.42;
     ctx.fillStyle = '#94a3b8';
     ctx.fillRect(cx - sinkW / 2, sinkY, sinkW, 30);
     const fins = Math.max(4, Math.min(16, Math.round(20 / params.Rtheta)));
+    const finW = Math.min(8, sinkW / 28);
     for (let i = 0; i < fins; i++) {
-      const fx = cx - sinkW / 2 + 8 + i * (sinkW - 16) / (fins - 1);
-      ctx.fillRect(fx, sinkY - sinkH + 30, 6, sinkH - 30);
+      const fx = cx - sinkW / 2 + i * (sinkW - finW) / (fins - 1);
+      ctx.fillRect(fx, sinkY - sinkH, finW, sinkH);
     }
     // Chip
-    const chipY = sinkY + 30, chipW = sinkW * 0.7, chipH = 36;
+    const chipY = sinkY + 30, chipW = Math.max(sinkW * 0.7, 78), chipH = 36;
     const T = state.T;
     const tNorm = Math.max(0, Math.min(1, (T - 20) / 100));
     const r = Math.round(50 + tNorm * 200);
@@ -96,9 +97,9 @@ export function mount(rootEl) {
       ctx.lineWidth = 2;
       const t = Date.now() / 700;
       for (let i = 0; i < 4; i++) {
-        const xx = cx - 30 + i * 20;
+        const xx = cx + (i - 1.5) * sinkW * 0.22;
         const ph = (t + i * 0.3) % 1;
-        const yy = sinkY - sinkH * (0.2 + 0.8 * ph);
+        const yy = sinkY - sinkH - 16 - (sinkY - sinkH - y - 16) * ph;
         ctx.beginPath();
         ctx.moveTo(xx, yy + 12); ctx.lineTo(xx, yy);
         ctx.lineTo(xx - 4, yy + 4); ctx.moveTo(xx, yy); ctx.lineTo(xx + 4, yy + 4);
@@ -106,8 +107,7 @@ export function mount(rootEl) {
       }
     }
 
-    ctx.fillStyle = 'rgba(0,0,0,0.55)';
-    ctx.fillRect(x + 8, y + 8, 240, 70);
+    cv.readout(x + 8, y + 8, 240, 70);
     ctx.fillStyle = '#fff';
     ctx.font = 'bold 12px ui-monospace, Menlo, Consolas, monospace';
     ctx.fillText(`P = ${params.P} W`, x + 16, y + 28);

@@ -113,8 +113,7 @@ export function mount(rootEl) {
     // Readouts
     const litersH2 = state.qH2 * Vm * 1000; // mL
     const litersO2 = state.qO2 * Vm * 1000;
-    ctx.fillStyle = 'rgba(0,0,0,0.55)';
-    ctx.fillRect(8, 8, 320, 60);
+    cv.readout(8, 8, 320, 60);
     ctx.fillStyle = '#fff';
     ctx.font = 'bold 13px ui-monospace, Menlo, Consolas, monospace';
     ctx.fillText(`I = ${params.current.toFixed(2)} A    t = ${state.t.toFixed(1)} s    Q = ${(params.current * state.t).toFixed(1)} C`, 16, 28);
@@ -177,6 +176,7 @@ export function mount(rootEl) {
       { key: 'mlO2',   label: 'V O₂ (mL STP)', format: (v) => v.toFixed(2) },
       { key: 'ratio',  label: 'H₂/O₂',         format: (v) => v == null ? '–' : v.toFixed(2) },
     ],
+    graph: { x: 'Q', y: 'mlH2' },
     procedure: [
       'Set I = 1 A. Reset. Run for 30 seconds; click Record.',
       'Reset, run for 60 s. Record. Then 90 s. Verify mol H₂ doubles and triples.',

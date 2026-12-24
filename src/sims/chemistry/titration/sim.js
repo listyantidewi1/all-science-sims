@@ -193,8 +193,7 @@ export function mount(rootEl) {
     }
 
     // Big readout
-    ctx.fillStyle = 'rgba(0,0,0,0.55)';
-    ctx.fillRect(leftW + 40, 40, 220, 56);
+    cv.readout(leftW + 40, 40, 220, 56);
     ctx.fillStyle = '#fff';
     ctx.font = 'bold 22px system-ui, -apple-system, Roboto, sans-serif';
     ctx.fillText(`pH = ${ph.toFixed(2)}`, leftW + 50, 68);

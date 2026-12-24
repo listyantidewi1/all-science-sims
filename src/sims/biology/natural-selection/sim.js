@@ -128,8 +128,7 @@ export function mount(rootEl) {
     ctx.stroke();
 
     // Heading
-    ctx.fillStyle = 'rgba(0,0,0,0.5)';
-    ctx.fillRect(8, 8, 200, 36);
+    cv.readout(8, 8, 200, 36);
     ctx.fillStyle = '#fff';
     ctx.font = 'bold 13px system-ui, -apple-system, Roboto, sans-serif';
     ctx.fillText(`Generation ${gen}    n = ${pop.length}`, 14, 28);

@@ -85,26 +85,20 @@ export function mount(rootEl) {
       plotSeries('I', '#ef4444');
       plotSeries('R', '#10b981');
 
-      // legend
-      const labelY = padY + 14;
-      ctx.fillStyle = '#3b82f6'; ctx.fillRect(padX + 6, labelY - 8, 12, 4);
-      ctx.fillStyle = '#fff'; ctx.font = '11px system-ui, -apple-system, Roboto, sans-serif';
-      ctx.fillText(`S = ${(S*100).toFixed(1)}%`, padX + 22, labelY);
-      ctx.fillStyle = '#ef4444'; ctx.fillRect(padX + 100, labelY - 8, 12, 4);
-      ctx.fillStyle = '#fff';
-      ctx.fillText(`I = ${(I*100).toFixed(1)}%`, padX + 116, labelY);
-      ctx.fillStyle = '#10b981'; ctx.fillRect(padX + 200, labelY - 8, 12, 4);
-      ctx.fillStyle = '#fff';
-      ctx.fillText(`R = ${(R*100).toFixed(1)}%`, padX + 216, labelY);
-
       ctx.fillStyle = 'rgba(120,130,150,0.7)';
       ctx.font = '10px ui-monospace, Menlo, Consolas, monospace';
       ctx.fillText(`t = ${tEnd.toFixed(1)} days`, padX + gW - 90, padY + gH - 6);
     }
 
     // big readout
-    ctx.fillStyle = 'rgba(0,0,0,0.6)';
-    ctx.fillRect(8, H - 56, 320, 46);
+    cv.readout(8, H - 76, W - 16, 66);
+    [['S', S, '#3b82f6'], ['I', I, '#ef4444'], ['R', R, '#10b981']].forEach(([name, share, color], i) => {
+      ctx.fillStyle = color;
+      ctx.fillRect(16 + i * 100, H - 62, 12, 4);
+      ctx.fillStyle = '#fff';
+      ctx.font = '12px system-ui, -apple-system, Roboto, sans-serif';
+      ctx.fillText(`${name} = ${(share * 100).toFixed(1)}%`, 32 + i * 100, H - 56);
+    });
     ctx.fillStyle = '#fff';
     ctx.font = 'bold 13px system-ui, -apple-system, Roboto, sans-serif';
     ctx.fillText(`R₀ = ${params.R0.toFixed(2)}    recovery = ${params.recoveryDays} d`, 16, H - 36);

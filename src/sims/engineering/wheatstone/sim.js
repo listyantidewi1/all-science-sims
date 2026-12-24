@@ -106,8 +106,7 @@ export function mount(rootEl) {
     dot(A, 'A'); dot(B, 'B'); dot(C, 'C'); dot(D, 'D');
 
     // Header readout
-    ctx.fillStyle = 'rgba(0,0,0,0.55)';
-    ctx.fillRect(8, 8, 320, 80);
+    cv.readout(8, 8, 320, 80);
     ctx.fillStyle = '#fff';
     ctx.font = 'bold 13px ui-monospace, Menlo, Consolas, monospace';
     ctx.fillText(`V_B = ${r.Vb.toFixed(3)} V`, 16, 26);

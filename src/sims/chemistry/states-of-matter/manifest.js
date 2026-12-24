@@ -3,8 +3,8 @@ export default {
   subject: 'chemistry',
   title: { en: 'Ice, Water, Steam', id: 'Es, Air, Uap' },
   description: {
-    en: 'Heat or cool a box of tiny particles and watch them change. Cold particles sit still in rows (solid). Warm particles slide past each other (liquid). Hot particles zoom everywhere (gas). Try water, chocolate and candle wax to see that each one melts at a different temperature.',
-    id: 'Panaskan atau dinginkan sekotak partikel kecil dan lihat perubahannya. Partikel dingin duduk diam berbaris (padat). Partikel hangat saling bergeser (cair). Partikel panas terbang ke mana-mana (gas). Coba air, cokelat, dan lilin untuk melihat bahwa masing-masing meleleh pada suhu yang berbeda.',
+    en: 'A glass dish stands on a plate that heats and cools. Put ice, chocolate, candle wax or coconut oil in the dish and change the temperature from −20 °C to 120 °C. Beside the dish you see the particles of the material, drawn as a model. What do they do when the material melts, sets again or boils?',
+    id: 'Sebuah cawan kaca berdiri di atas pelat yang bisa memanaskan dan mendinginkan. Masukkan es, cokelat, lilin, atau minyak kelapa ke dalam cawan, lalu ubah suhunya dari −20 °C sampai 120 °C. Di samping cawan kamu melihat partikel bahan itu, digambar sebagai model. Apa yang dilakukan partikelnya saat bahan mencair, mengeras lagi, atau mendidih?',
   },
   topics: ['states-of-matter', 'particles', 'heat'],
   grade: [3, 4, 5],

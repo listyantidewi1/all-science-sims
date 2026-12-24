@@ -116,8 +116,7 @@ export function mount(rootEl) {
 
     // info
     const t = TYPES[params.type];
-    ctx.fillStyle = 'rgba(0,0,0,0.6)';
-    ctx.fillRect(8, 8, 320, 56);
+    cv.readout(8, 8, 320, 56);
     ctx.fillStyle = '#fff';
     ctx.font = 'bold 14px system-ui, -apple-system, Roboto, sans-serif';
     ctx.fillText(t.name, 16, 28);

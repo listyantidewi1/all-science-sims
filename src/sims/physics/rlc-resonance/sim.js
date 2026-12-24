@@ -49,8 +49,7 @@ export function mount(rootEl) {
     drawResponse(ctx, halfW + 30, 30, W - halfW - 60, H - 60);
 
     const fr = f0();
-    ctx.fillStyle = 'rgba(0,0,0,0.55)';
-    ctx.fillRect(8, 8, 320, 44);
+    cv.readout(8, 8, 320, 44);
     ctx.fillStyle = '#fff';
     ctx.font = 'bold 13px system-ui, -apple-system, Roboto, sans-serif';
     ctx.fillText(`f₀ = 1/(2π√(LC)) = ${fr.toFixed(0)} Hz`, 16, 26);

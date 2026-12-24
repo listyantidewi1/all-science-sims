@@ -153,8 +153,7 @@ export function mount(rootEl) {
     ctx.fillText('salt bridge', (leftX + beakerW + rightX) / 2 - 30, beakerY + 60);
 
     // Voltage display
-    ctx.fillStyle = 'rgba(0,0,0,0.6)';
-    ctx.fillRect(8, 8, 240, 36);
+    cv.readout(8, 8, 240, 36);
     ctx.fillStyle = '#fbbf24';
     ctx.font = 'bold 18px ui-monospace, Menlo, Consolas, monospace';
     ctx.fillText(`E°_cell = ${v.toFixed(2)} V`, 16, 32);

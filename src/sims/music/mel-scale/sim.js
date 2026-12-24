@@ -97,8 +97,7 @@ export function mount(rootEl) {
     ctx.save(); ctx.translate(padX - 40, padY + h / 2 + 30); ctx.rotate(-Math.PI / 2);
     ctx.fillText('Perceived pitch (mel) ↑', 0, 0); ctx.restore();
 
-    ctx.fillStyle = 'rgba(0,0,0,0.55)';
-    ctx.fillRect(8, 8, 280, 60);
+    cv.readout(8, 8, 280, 60);
     ctx.fillStyle = '#fff';
     ctx.font = 'bold 14px ui-monospace, Menlo, Consolas, monospace';
     ctx.fillText(`f = ${params.f.toFixed(1)} Hz`, 16, 28);

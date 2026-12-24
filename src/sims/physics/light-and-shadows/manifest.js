@@ -3,8 +3,8 @@ export default {
   subject: 'physics',
   title: { en: 'Light and Shadows', id: 'Cahaya dan Bayangan' },
   description: {
-    en: 'Drag a torch around a toy and watch its shadow on the wall. Move the torch close and the shadow grows big. Move it far away and the shadow shrinks. Move it up and the shadow moves down! Change the toy to glass or frosted plastic to see a faint shadow or no shadow at all.',
-    id: 'Geser senter di sekitar mainan dan lihat bayangannya di dinding. Dekatkan senter, bayangan jadi besar. Jauhkan senter, bayangan mengecil. Naikkan senter, bayangan turun! Ganti mainan menjadi kaca atau plastik buram untuk melihat bayangan samar atau tidak ada bayangan sama sekali.',
+    en: 'A lamp, a flat toy on a stick and a wall in a dark room. Move the lamp or the toy, make the lamp wider, or choose a toy of card, frosted plastic or clear plastic. The shadow on the wall is worked out from the real distances, and you can measure how tall it is and how sharp its edge is.',
+    id: 'Sebuah lampu, mainan pipih pada tongkat, dan dinding di ruangan gelap. Pindahkan lampu atau mainannya, buat lampunya lebih lebar, atau pilih mainan dari karton, plastik buram, atau plastik bening. Bayangan di dinding dihitung dari jarak yang sebenarnya. Kamu bisa mengukur tingginya dan melihat seberapa tajam tepinya.',
   },
   topics: ['light', 'shadows', 'materials'],
   grade: [2, 3, 4],

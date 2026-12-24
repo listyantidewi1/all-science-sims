@@ -130,8 +130,7 @@ export function mount(rootEl) {
     ctx.fillText('time (s) →', gx + gw - 60, gy + gh + 14);
 
     const alive = atoms.filter((a) => a.alive).length;
-    ctx.fillStyle = 'rgba(0,0,0,0.55)';
-    ctx.fillRect(8, 8, 280, 28);
+    cv.readout(8, 8, 280, 28);
     ctx.fillStyle = '#fff';
     ctx.font = 'bold 13px system-ui, -apple-system, Roboto, sans-serif';
     ctx.fillText(`${alive}/${params.N0} alive    t=${t.toFixed(1)} s`, 16, 28);

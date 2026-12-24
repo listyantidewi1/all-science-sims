@@ -54,9 +54,9 @@ export function mount(rootEl) {
     if (probe) drawCrosshair(ctx, probe, { bounds: probe.bounds, color: '#fbbf24', label: probe.label });
 
     // Top-left readout
-    ctx.fillStyle = 'rgba(0,0,0,0.55)';
+
     const offChart = fc() < fMin || fc() > fMax;
-    ctx.fillRect(8, 8, 280, offChart ? 72 : 56);
+    cv.readout(8, 8, 280, offChart ? 72 : 56);
     ctx.fillStyle = '#fff';
     ctx.font = 'bold 13px ui-monospace, Menlo, Consolas, monospace';
     ctx.fillText(`f_c = 1/(2πRC) = ${fc().toFixed(fc() < 1 ? 3 : 1)} Hz`, 16, 28);

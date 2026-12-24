@@ -61,8 +61,7 @@ export function mount(rootEl) {
     const piIn = n * Math.sin(Math.PI / n);
     const piOut = n * Math.tan(Math.PI / n);
 
-    ctx.fillStyle = 'rgba(0,0,0,0.6)';
-    ctx.fillRect(8, 8, 320, 90);
+    cv.readout(8, 8, 320, 90);
     ctx.fillStyle = '#fff';
     ctx.font = 'bold 13px ui-monospace, Menlo, Consolas, monospace';
     ctx.fillText(`n = ${n} sides`, 16, 26);

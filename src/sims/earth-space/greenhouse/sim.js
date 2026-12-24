@@ -156,8 +156,7 @@ export function mount(rootEl) {
     }
 
     // legend
-    ctx.fillStyle = 'rgba(0,0,0,0.55)';
-    ctx.fillRect(10, 10, 220, 50);
+    cv.readout(10, 10, 220, 50);
     ctx.fillStyle = '#fde047';
     ctx.fillRect(20, 22, 14, 6);
     ctx.fillStyle = '#fff';
@@ -171,8 +170,7 @@ export function mount(rootEl) {
     // temperature readout
     const T = tempK();
     const TC = T - 273.15;
-    ctx.fillStyle = 'rgba(0,0,0,0.6)';
-    ctx.fillRect(W - 240, 10, 230, 60);
+    cv.readout(W - 240, 10, 230, 60);
     ctx.fillStyle = '#fff';
     ctx.font = 'bold 14px system-ui, -apple-system, Roboto, sans-serif';
     ctx.fillText(`Surface: ${TC.toFixed(1)} °C`, W - 230, 32);

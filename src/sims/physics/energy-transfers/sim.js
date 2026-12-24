@@ -133,8 +133,7 @@ export function mount(rootEl) {
     ctx.textAlign = 'left';
 
     // Info strip below the ground line
-    ctx.fillStyle = 'rgba(0,0,0,0.55)';
-    ctx.fillRect(8, H - 42, right - 8, 38);
+    cv.readout(8, H - 42, right - 8, 38);
     ctx.fillStyle = '#fff';
     ctx.font = `bold 12px ${FONT}`;
     ctx.fillText(`${T('Total energy', 'Energi total')} = ${state.total.toFixed(0)} J   (${T('mass', 'massa')} ${MASS} kg, g = ${G} N/kg)`, 16, H - 26);

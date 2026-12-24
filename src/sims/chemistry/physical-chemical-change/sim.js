@@ -229,6 +229,7 @@ export function mount(rootEl) {
       { key: 'correct', label: L('correct?', 'benar?') },
       { key: 'signs', label: L('signs seen', 'tanda yang terlihat') },
     ],
+    graph: false,
     procedure: [
       L('Watch the first card. Decide: physical or chemical? Press your answer, then Record.', 'Lihat kartu pertama. Putuskan: fisika atau kimia? Tekan jawabanmu, lalu Catat.'),
       L('Press Next and repeat for all ten cards.', 'Tekan Berikutnya dan ulangi untuk sepuluh kartu.'),

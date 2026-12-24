@@ -1,4 +1,5 @@
 import { createCanvas } from '../../../lib/canvas.js';
+import { raster } from '../../../lib/raster.js';
 import { slider, button, row } from '../../../lib/controls.js';
 
 export function mount(rootEl) {
@@ -17,52 +18,51 @@ export function mount(rootEl) {
     maxIter: 100,
   };
 
-  let dirty = true;
+  let dirty = true, drawn = -1;
+  const cells = raster();
 
-  function render() {
-    const ctx = cv.ctx;
-    const W = cv.width, H = cv.height;
+  // From dark blue through light blue and white to gold and back: a colour for every escape time, without hard steps.
+  const STOPS = [[4, 12, 48], [22, 92, 178], [214, 240, 250], [250, 176, 40], [92, 28, 8], [4, 12, 48]];
+  function colour(n) {
+    const t = ((Math.sqrt(n) * 0.36) % 1) * (STOPS.length - 1), i = Math.floor(t), f = t - i;
+    return STOPS[i].map((v, k) => v + (STOPS[i + 1][k] - v) * f);
+  }
+
+  function compute() {
+    const W = Math.round(cv.width), H = Math.round(cv.height);
     const range = 3.0 / params.zoom;
     const xMin = params.cx - range / 2;
     const yMin = params.cy - range / 2;
     const dx = range / W;
     const dy = range / H;
-
-    const img = ctx.createImageData(W, H);
-    const data = img.data;
-    for (let py = 0; py < H; py++) {
-      for (let px = 0; px < W; px++) {
-        const cx = xMin + px * dx;
-        const cy = yMin + py * dy;
-        let zx = 0, zy = 0;
-        let iter = 0;
-        while (iter < params.maxIter && zx * zx + zy * zy < 4) {
-          const t = zx * zx - zy * zy + cx;
-          zy = 2 * zx * zy + cy;
-          zx = t;
-          iter++;
-        }
-        const idx = (py * W + px) * 4;
-        if (iter === params.maxIter) {
-          data[idx] = 0; data[idx + 1] = 0; data[idx + 2] = 0;
-        } else {
-          const t = iter / params.maxIter;
-          data[idx]     = (Math.sin(t * 6 + 0) * 127 + 128) | 0;
-          data[idx + 1] = (Math.sin(t * 6 + 2) * 127 + 128) | 0;
-          data[idx + 2] = (Math.sin(t * 6 + 4) * 127 + 128) | 0;
-        }
-        data[idx + 3] = 255;
+    cells.paint(W, H, (px, py) => {
+      const cx = xMin + px * dx, cy = yMin + py * dy;
+      let zx = 0, zy = 0, iter = 0;
+      while (iter < params.maxIter && zx * zx + zy * zy < 4) {
+        const t = zx * zx - zy * zy + cx;
+        zy = 2 * zx * zy + cy;
+        zx = t;
+        iter++;
       }
-    }
-    ctx.putImageData(img, 0, 0);
+      if (iter === params.maxIter) return [0, 0, 0];
+      // Two more steps, then the size of z tells how far between two whole numbers the escape lies.
+      for (let k = 0; k < 2; k++) { const t = zx * zx - zy * zy + cx; zy = 2 * zx * zy + cy; zx = t; }
+      return colour(Math.max(0, iter + 3 - Math.log2(Math.log2(zx * zx + zy * zy) / 2)));
+    });
+  }
 
-    ctx.fillStyle = 'rgba(0,0,0,0.6)';
-    ctx.fillRect(8, 8, 320, 28);
+  function render() {
+    const ctx = cv.ctx;
+    if (dirty) compute();
+    cells.draw(ctx, 0, 0, cv.width, cv.height);
+
+    cv.readout(8, 8, 320, 28);
     ctx.fillStyle = '#fff';
     ctx.font = 'bold 12px ui-monospace, Menlo, Consolas, monospace';
     ctx.fillText(`zoom: ${params.zoom.toFixed(2)}×    center: (${params.cx.toFixed(4)}, ${params.cy.toFixed(4)})    iter: ${params.maxIter}`, 16, 28);
 
     dirty = false;
+    drawn = cv.resizes;
   }
 
   function localPos(e) {
@@ -96,6 +96,7 @@ export function mount(rootEl) {
 
   let raf = 0;
   function tick() {
+    if (drawn !== cv.resizes) dirty = true; // a new size empties the canvas
     if (dirty) render();
     raf = requestAnimationFrame(tick);
   }

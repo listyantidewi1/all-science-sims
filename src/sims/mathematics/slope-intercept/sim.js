@@ -111,8 +111,7 @@ export function mount(rootEl) {
     drawPoint(ctx, x2(params.p2.x), y2(params.p2.y), '#a855f7');
 
     // Header
-    ctx.fillStyle = 'rgba(0,0,0,0.55)';
-    ctx.fillRect(8, 8, 380, 60);
+    cv.readout(8, 8, 380, 60);
     ctx.fillStyle = '#fff';
     ctx.font = 'bold 16px ui-monospace, Menlo, Consolas, monospace';
     if (m !== null && b !== null) {

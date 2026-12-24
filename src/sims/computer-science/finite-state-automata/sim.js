@@ -129,13 +129,7 @@ export function mount(rootEl) {
     }
 
     // Input tape display at top
-    const tapeY = 30;
     const tapeX = 60;
-    ctx.fillStyle = 'rgba(0,0,0,0.55)';
-    ctx.fillRect(8, 8, W - 16, 50);
-    ctx.fillStyle = '#fff';
-    ctx.font = 'bold 12px ui-monospace, Menlo, Consolas, monospace';
-    ctx.fillText(`DFA: ${dfa.name}    input: "${params.input}"`, 16, tapeY);
 
     const charW = 24;
     for (let i = 0; i < params.input.length; i++) {
@@ -154,9 +148,10 @@ export function mount(rootEl) {
     // Result
     const finalState = trace[trace.length - 1].state;
     const accepted = finalState && dfa.accept.includes(finalState);
-    ctx.fillStyle = 'rgba(0,0,0,0.55)';
-    ctx.fillRect(8, H - 56, 380, 48);
+    cv.readout(8, H - 76, W - 16, 72);
     ctx.fillStyle = '#fff';
+    ctx.font = 'bold 12px ui-monospace, Menlo, Consolas, monospace';
+    ctx.fillText(`DFA: ${dfa.name}    input: "${params.input}"`, 16, H - 58);
     ctx.font = 'bold 13px ui-monospace, Menlo, Consolas, monospace';
     ctx.fillText(`Step ${stepIdx} / ${trace.length - 1}    final state: ${finalState ?? '(error)'}`, 16, H - 36);
     ctx.fillStyle = accepted ? '#10b981' : '#ef4444';

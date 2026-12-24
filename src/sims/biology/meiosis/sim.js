@@ -40,8 +40,7 @@ export function mount(rootEl) {
     drawPhase(ctx, 30, 80, W - 60, H - 160, params.phase);
 
     // Header
-    ctx.fillStyle = 'rgba(0,0,0,0.55)';
-    ctx.fillRect(8, 8, 460, 60);
+    cv.readout(8, 8, 460, 60);
     ctx.fillStyle = '#fff';
     ctx.font = 'bold 14px system-ui, -apple-system, Roboto, sans-serif';
     ctx.fillText(`${params.phase + 1}/${PHASES.length}  ${PHASES[params.phase].name}`, 16, 30);

@@ -132,8 +132,7 @@ export function mount(rootEl) {
     }
 
     // info
-    ctx.fillStyle = 'rgba(0,0,0,0.6)';
-    ctx.fillRect(8, 8, 280, 44);
+    cv.readout(8, 8, 280, 44);
     ctx.fillStyle = '#fff';
     ctx.font = 'bold 12px ui-monospace, Menlo, Consolas, monospace';
     ctx.fillText(`I = ${params.current.toFixed(1)} A    direction: ${params.direction === 'out' ? 'out of page' : 'into page'}`, 16, 26);

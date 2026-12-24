@@ -89,8 +89,7 @@ export function mount(rootEl) {
       drawRotating(ctx, c);
     }
 
-    ctx.fillStyle = 'rgba(0,0,0,0.6)';
-    ctx.fillRect(8, 8, 330, 46);
+    cv.readout(8, 8, 330, 46);
     ctx.fillStyle = '#fff';
     ctx.font = 'bold 13px system-ui, -apple-system, Roboto, sans-serif';
     const view = params.view === 'inertial' ? 'Inertial (outside) view' : 'Rotating (on-disk) view';

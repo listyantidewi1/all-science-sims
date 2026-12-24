@@ -125,8 +125,7 @@ export function mount(rootEl) {
     ctx.textAlign = 'left';
 
     const total = TYPES.reduce((n, k) => n + state.stats[k].n, 0);
-    ctx.fillStyle = 'rgba(0,0,0,0.55)';
-    ctx.fillRect(8, 8, 310, 42);
+    cv.readout(8, 8, 310, 42);
     ctx.fillStyle = '#fff';
     ctx.font = 'bold 12px ui-monospace, Menlo, Consolas, monospace';
     ctx.fillText(`SOA ${params.soa} ms   validity ${params.validity}%   trials ${total}`, 16, 25);

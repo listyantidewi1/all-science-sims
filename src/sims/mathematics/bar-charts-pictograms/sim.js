@@ -9,28 +9,28 @@ const SURVEYS = {
   fruit: {
     title: { en: 'Our favourite fruit', id: 'Buah kesukaan kita' },
     items: [
-      { id: 'apple', icon: '🍎', color: '#ef4444', en: 'Apple', id: 'Apel' },
-      { id: 'banana', icon: '🍌', color: '#facc15', en: 'Banana', id: 'Pisang' },
-      { id: 'orange', icon: '🍊', color: '#f97316', en: 'Orange', id: 'Jeruk' },
-      { id: 'mango', icon: '🥭', color: '#22c55e', en: 'Mango', id: 'Mangga' },
+      { icon: '🍎', color: '#ef4444', en: 'Apple', id: 'Apel' },
+      { icon: '🍌', color: '#facc15', en: 'Banana', id: 'Pisang' },
+      { icon: '🍊', color: '#f97316', en: 'Orange', id: 'Jeruk' },
+      { icon: '🥭', color: '#22c55e', en: 'Mango', id: 'Mangga' },
     ],
   },
   pets: {
     title: { en: 'Our favourite pets', id: 'Hewan peliharaan kesukaan kita' },
     items: [
-      { id: 'cat', icon: '🐱', color: '#f59e0b', en: 'Cat', id: 'Kucing' },
-      { id: 'dog', icon: '🐶', color: '#a78bfa', en: 'Dog', id: 'Anjing' },
-      { id: 'fish', icon: '🐟', color: '#38bdf8', en: 'Fish', id: 'Ikan' },
-      { id: 'bird', icon: '🐦', color: '#4ade80', en: 'Bird', id: 'Burung' },
+      { icon: '🐱', color: '#f59e0b', en: 'Cat', id: 'Kucing' },
+      { icon: '🐶', color: '#a78bfa', en: 'Dog', id: 'Anjing' },
+      { icon: '🐟', color: '#38bdf8', en: 'Fish', id: 'Ikan' },
+      { icon: '🐦', color: '#4ade80', en: 'Bird', id: 'Burung' },
     ],
   },
   transport: {
     title: { en: 'How we get to school', id: 'Cara kita ke sekolah' },
     items: [
-      { id: 'walk', icon: '🚶', color: '#4ade80', en: 'Walk', id: 'Jalan kaki' },
-      { id: 'bike', icon: '🚲', color: '#38bdf8', en: 'Bicycle', id: 'Sepeda' },
-      { id: 'moto', icon: '🛵', color: '#f472b6', en: 'Motorbike', id: 'Motor' },
-      { id: 'car', icon: '🚗', color: '#f59e0b', en: 'Car', id: 'Mobil' },
+      { icon: '🚶', color: '#4ade80', en: 'Walk', id: 'Jalan kaki' },
+      { icon: '🚲', color: '#38bdf8', en: 'Bicycle', id: 'Sepeda' },
+      { icon: '🛵', color: '#f472b6', en: 'Motorbike', id: 'Motor' },
+      { icon: '🚗', color: '#f59e0b', en: 'Car', id: 'Mobil' },
     ],
   },
 };

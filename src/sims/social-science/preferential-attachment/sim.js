@@ -178,8 +178,7 @@ export function mount(rootEl) {
     ctx.fillText(`Degree distribution (log-log)`, hx + 6, hy - 4);
     ctx.fillText('degree k →', hx + hw - 70, hy + hh + 14);
 
-    ctx.fillStyle = 'rgba(0,0,0,0.6)';
-    ctx.fillRect(8, 8, 280, 32);
+    cv.readout(8, 8, 280, 32);
     ctx.fillStyle = '#fff';
     ctx.font = 'bold 13px system-ui, -apple-system, Roboto, sans-serif';
     ctx.fillText(`${nodes.length} nodes / ${params.targetN}    max degree: ${Math.max(...degrees, 0)}`, 16, 28);

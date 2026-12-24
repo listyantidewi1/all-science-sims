@@ -1,253 +1,480 @@
 import { createCanvas, loop } from '../../../lib/canvas.js';
-import { slider, button, row } from '../../../lib/controls.js';
+import { slider, select, button, row } from '../../../lib/controls.js';
+import { registerParam } from '../../../lib/params.js';
 import { dragHandle } from '../../../lib/handle.js';
 import { labPanel } from '../../../lib/lab.js';
+import { getLocale, num } from '../../../i18n/index.js';
+import { createGlobe, loadMaps, project } from './globe.js';
+import { drawGround, sunAt, sunHeight, shadowLength } from './ground.js';
 
+const T = (en, id) => (getLocale() === 'id' ? id : en);
+
+// `utc`: hours between the clock there and Universal Time (standard time, so without summer time).
+const UNIFORM = [[250, 250, 246], [196, 42, 46], [196, 42, 46]];
 const CITIES = [
-  { name: 'Jakarta',  lon: 107, color: '#f472b6' },
-  { name: 'London',   lon: 0,   color: '#facc15' },
-  { name: 'New York', lon: -74, color: '#4ade80' },
+  { id: 'jakarta', name: 'Jakarta', zone: 'WIB', lat: -6.2, lon: 106.8, utc: 7, color: '#ff9ed2', clothes: UNIFORM },
+  { id: 'makassar', name: 'Makassar', zone: 'WITA', lat: -5.1, lon: 119.4, utc: 8, color: '#ffd166', clothes: UNIFORM },
+  { id: 'jayapura', name: 'Jayapura', zone: 'WIT', lat: -2.5, lon: 140.7, utc: 9, color: '#9be564', clothes: UNIFORM },
+  { id: 'london', name: 'London', zone: '', lat: 51.5, lon: -0.1, utc: 0, color: '#ffb27a', clothes: [[84, 130, 190], [64, 70, 88], null] },
+  { id: 'new-york', name: 'New York', zone: '', lat: 40.7, lon: -74, utc: -5, color: '#8be9e0', clothes: [[226, 176, 60], [58, 84, 134], null] },
 ];
+const SIDE = 12;      // degrees: from the side we look a little from the north, so that the pole can be seen
+const LIMIT = 2000;   // cm: a longer shadow cannot be measured in a yard
 const TAU = Math.PI * 2;
-// Decorative continents: [angle on the globe, distance from centre (0..1), size]
-const LAND = [[0.2, 0.55, 0.3], [1.3, 0.3, 0.35], [2.4, 0.6, 0.25], [3.5, 0.45, 0.4], [4.6, 0.65, 0.22], [5.5, 0.25, 0.3]];
-const STARS = Array.from({ length: 70 }, (_, i) => [((i * 97) % 101) / 101, ((i * 53) % 89) / 89, 1 + (i % 3)]);
-
-// Local hour of a place <-> its angle on the globe seen from above the North Pole.
-// The Sun is to the left, so noon points left (angle pi) and the Earth turns anticlockwise.
-const hourToAngle = (h) => Math.PI / 2 + ((h - 6) / 24) * TAU;
-const angleToHour = (a) => ((((a - Math.PI / 2) / TAU) * 24 + 6) % 24 + 24) % 24;
-const sunHeight = (h) => Math.cos(((h - 12) / 24) * TAU); // 1 at noon, -1 at midnight
-const fmt = (h) => `${String(Math.floor(h) % 24).padStart(2, '0')}:${String(Math.round((h % 1) * 60) % 60).padStart(2, '0')}`;
+const STARS = Array.from({ length: 90 }, (_, i) => [((i * 97 + 13) % 211) / 211, ((i * 53 + 7) % 157) / 157, 0.45 + (i % 4) * 0.25]);
+const wrap = (v, n) => ((v % n) + n) % n;
+const clock = (h) => { const m = Math.round(h * 60); return `${String(Math.floor(m / 60) % 24).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`; };
 
 export function mount(rootEl) {
+  const main = document.createElement('div');
   const canvasWrap = document.createElement('div');
-  rootEl.appendChild(canvasWrap);
+  main.appendChild(canvasWrap);
+  const below = document.createElement('div');
+  below.style.cssText = 'display:grid;gap:var(--space-2);padding:var(--space-3) var(--space-4);font-size:var(--type-sm)';
+  const facts = document.createElement('div');
+  facts.style.cssText = 'display:flex;flex-wrap:wrap;gap:2px var(--space-5);font-variant-numeric:tabular-nums';
+  const clocks = document.createElement('div');
+  clocks.style.cssText = 'display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:var(--space-2)';
+  clocks.setAttribute('role', 'group');
+  clocks.setAttribute('aria-label', T('Clocks: choose a city', 'Jam dunia: pilih kota'));
+  const note = document.createElement('div');
+  note.style.cssText = 'color:var(--color-muted);font-size:var(--type-xs);line-height:1.5';
+  note.append(
+    `${T('A day around 21 March or 23 September, with standard time on the clocks. Not to scale: the Sun is really much larger and much farther away. Clouds are left out.', 'Hari di sekitar 21 Maret atau 23 September, dengan waktu standar pada jam. Tidak sesuai skala: Matahari sebenarnya jauh lebih besar dan jauh lebih jauh. Awan tidak digambar.')} `,
+    `${T('Pictures of the Earth', 'Gambar Bumi')}: `,
+    link('https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/', 'NASA Earth Observatory, Blue Marble'),
+    T(' and ', ' dan '),
+    link('https://science.nasa.gov/earth/earth-observatory/earth-at-night/maps/', 'Black Marble'),
+    T(' (public domain, colours made brighter).', ' (domain publik, warnanya dicerahkan).'),
+  );
+  below.append(facts, clocks, note); // the time comes before them, see the controls
+  main.appendChild(below);
+  rootEl.appendChild(main);
   const ctrlPanel = document.createElement('div');
   ctrlPanel.className = 'sim-controls';
   rootEl.appendChild(ctrlPanel);
 
-  const cv = createCanvas(canvasWrap, { aspect: 16 / 9 });
-  const state = { city: 0, hour: 9, playing: false };
-  let L = null;
+  const width = canvasWrap.clientWidth || 600;
+  const cv = createCanvas(canvasWrap, { aspect: width < 540 ? 0.61 : width < 760 ? 1.5 : 1.72 });
+  cv.canvas.setAttribute('role', 'img');
 
+  // now: Universal Time in hours. 08:00 there is 15:00 in Jakarta, when Indonesia faces us.
+  const state = { city: 0, now: 8, view: 'side', tilt: SIDE, playing: false, maps: null, failed: false };
+  const city = () => CITIES[state.city];
+  const clockOf = (c) => wrap(state.now + c.utc, 24);
+  const solar = (c) => wrap(state.now + c.lon / 15, 24); // hours by the Sun: 12 when it is highest
+  const sunOver = (c) => sunAt(c.lat, solar(c));
+  const facing = () => wrap((18 - state.now) * 15 + 180, 360) - 180; // the longitude in the middle: 18:00 by the Sun
+  const word = (c) => (sunOver(c).u > 0 ? T('day', 'siang') : T('night', 'malam'));
+
+  const globe = createGlobe(), small = createGlobe();
+  let gone = false, dirty = true;
+  loadMaps(new URL('./earth.webp', import.meta.url).href, new URL('./night.webp', import.meta.url).href)
+    .then((maps) => { if (!gone) { state.maps = maps; dirty = true; } }, () => { state.failed = true; dirty = true; });
+
+  // ---- The picture
+  let G = null;
   function layout() {
-    const W = cv.width, H = cv.height;
-    return { W, H, ex: W * 0.33, ey: H * 0.52, R: Math.min(W * 0.12, H * 0.3), sx: W * 0.07, sy: H * 0.52, sr: Math.min(W * 0.06, H * 0.14) };
+    const W = cv.width, H = cv.height, tall = W < H;
+    const space = tall ? { x: 0, y: 0, w: W, h: Math.round(H * 0.55) } : { x: 0, y: 0, w: Math.round(W * 0.54), h: H };
+    const land = tall ? { x: 0, y: space.h, w: W, h: H - space.h } : { x: space.w, y: 0, w: W - space.w, h: H };
+    const R = Math.min(space.w * 0.3, space.h * 0.325), r = Math.max(32, R * 0.36);
+    G = {
+      W, H, tall, space, land, R, cx: space.x + space.w * 0.535, cy: space.y + space.h * (tall ? 0.475 : 0.46),
+      small: { R: r, cx: space.x + space.w - r - 12, cy: space.y + space.h - r - 24 },
+    };
   }
-  function cityAngle(i) {
-    const sel = CITIES[state.city];
-    return hourToAngle(state.hour) + (CITIES[i].lon - sel.lon) * (Math.PI / 180);
-  }
-  function cityPos(i, r = 0.93) {
-    const a = cityAngle(i);
-    return { x: L.ex + Math.cos(a) * L.R * r, y: L.ey - Math.sin(a) * L.R * r };
-  }
-  function shadowWord(h) {
-    const alt = sunHeight(h);
-    if (alt <= 0) return 'none';
-    const len = 1 / Math.tan(Math.asin(Math.min(1, alt)));
-    return len < 0.8 ? 'short' : len < 2 ? 'medium' : 'long';
-  }
+  const spot = (lat, lon, g = G, tilt = state.tilt) => { const p = project(lat, lon, facing(), tilt); return { x: g.cx + p.x * g.R, y: g.cy - p.y * g.R, z: p.z, dx: p.x, dy: p.y }; };
 
   function draw() {
-    const ctx = cv.ctx;
-    L = layout();
-    const { W, H, ex, ey, R, sx, sy, sr } = L;
-    if (W < 20 || H < 20) return;
+    layout();
+    const { ctx } = cv, { space, land, R, cx, cy } = G;
+    if (G.W < 40) return;
+    drawSpace(ctx, space, cx, cy, R);
+    const c = city(), sun = sunOver(c);
+    const { dark } = drawGround(ctx, land, c, sun, T);
+    ctx.fillStyle = dark ? '#f8fafc' : '#0b1220';
+    ctx.textAlign = 'left';
+    ctx.font = '700 15px system-ui, sans-serif';
+    ctx.fillText(c.name, land.x + 12, land.y + 22);
+    ctx.font = '700 26px system-ui, sans-serif';
+    ctx.fillText(clock(clockOf(c)), land.x + 12, land.y + 48);
+    const cw = ctx.measureText(clock(clockOf(c))).width;
+    ctx.font = '600 13px system-ui, sans-serif';
+    ctx.fillText([c.zone, word(c)].filter(Boolean).join(' · '), land.x + 20 + cw, land.y + 47);
+    ctx.fillStyle = '#334155';
+    if (G.tall) ctx.fillRect(0, land.y - 1, G.W, 2); else ctx.fillRect(land.x - 1, 0, 2, G.H);
+    tell(c, sun);
+  }
 
-    // ---- Left: space, Sun, spinning Earth ----
-    ctx.fillStyle = '#0b1020';
-    ctx.fillRect(0, 0, W / 2, H);
-    ctx.fillStyle = '#e2e8f0';
-    for (const [u, v, r] of STARS) { ctx.beginPath(); ctx.arc(u * W * 0.5, v * H, r * 0.6, 0, TAU); ctx.fill(); }
-    ctx.strokeStyle = 'rgba(253,224,71,0.25)';
-    ctx.lineWidth = 3;
-    for (let k = -3; k <= 3; k++) {
-      const yy = ey + k * R * 0.3;
-      ctx.beginPath(); ctx.moveTo(sx + sr, yy); ctx.lineTo(ex - Math.sqrt(Math.max(0, R * R - (yy - ey) ** 2)) - 6, yy); ctx.stroke();
-    }
-    const sunGrad = ctx.createRadialGradient(sx, sy, sr * 0.6, sx, sy, sr * 2.2);
-    sunGrad.addColorStop(0, 'rgba(253,224,71,0.6)'); sunGrad.addColorStop(1, 'rgba(253,224,71,0)');
-    ctx.fillStyle = sunGrad;
-    ctx.beginPath(); ctx.arc(sx, sy, sr * 2.2, 0, TAU); ctx.fill();
-    ctx.fillStyle = '#fde047';
-    ctx.beginPath(); ctx.arc(sx, sy, sr, 0, TAU); ctx.fill();
-
-    // Earth: ocean, land turning with the spin, then the night half
-    const spin = cityAngle(0) - CITIES[0].lon * (Math.PI / 180);
+  function drawSpace(ctx, box, cx, cy, R) {
     ctx.save();
-    ctx.beginPath(); ctx.arc(ex, ey, R, 0, TAU); ctx.clip();
-    ctx.fillStyle = '#38bdf8'; ctx.fillRect(ex - R, ey - R, 2 * R, 2 * R);
-    ctx.fillStyle = '#4ade80';
-    for (const [a, d, s] of LAND) {
-      const ang = spin + a;
-      ctx.beginPath(); ctx.ellipse(ex + Math.cos(ang) * R * d, ey - Math.sin(ang) * R * d, R * s, R * s * 0.6, -ang, 0, TAU); ctx.fill();
-    }
-    ctx.fillStyle = 'rgba(2,6,23,0.72)';
-    ctx.beginPath(); ctx.arc(ex, ey, R, -Math.PI / 2, Math.PI / 2); ctx.fill();
-    ctx.restore();
-    ctx.strokeStyle = '#bae6fd'; ctx.lineWidth = 3;
-    ctx.beginPath(); ctx.arc(ex, ey, R, 0, TAU); ctx.stroke();
-    // spin arrow (anticlockwise)
-    ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 4;
-    ctx.beginPath(); ctx.arc(ex, ey, R + 22, -Math.PI / 2 + 0.5, -Math.PI / 2 - 0.4, true); ctx.stroke();
-    const ax = ex + Math.cos(-Math.PI / 2 - 0.4) * (R + 22), ay = ey + Math.sin(-Math.PI / 2 - 0.4) * (R + 22);
-    ctx.fillStyle = '#fbbf24';
-    ctx.beginPath(); ctx.moveTo(ax - 10, ay - 8); ctx.lineTo(ax - 10, ay + 12); ctx.lineTo(ax + 8, ay + 4); ctx.fill();
-
-    // Cities on the rim, plus a colour-matched list saying day or night
-    ctx.font = 'bold 16px system-ui, sans-serif';
-    ctx.textAlign = 'left';
-    for (let i = 0; i < CITIES.length; i++) {
-      const p = cityPos(i), sel = i === state.city;
-      const h = angleToHour(cityAngle(i));
-      ctx.fillStyle = CITIES[i].color;
-      ctx.beginPath(); ctx.arc(p.x, p.y, sel ? 13 : 9, 0, TAU); ctx.fill();
-      if (sel) { ctx.strokeStyle = '#fff'; ctx.lineWidth = 3; ctx.stroke(); }
-      const ly = 62 + i * 26;
-      ctx.beginPath(); ctx.arc(26, ly - 5, sel ? 9 : 6, 0, TAU); ctx.fill();
-      ctx.fillText(`${CITIES[i].name}: ${sunHeight(h) > 0 ? 'day' : 'night'}`, 42, ly);
-    }
-    ctx.fillStyle = '#e2e8f0';
-    ctx.font = 'bold 18px system-ui, sans-serif';
-    ctx.fillText('Earth spins, seen from above', 16, 30);
-
-    // ---- Right: the ground, the child, the stick and its shadow ----
-    const px = W / 2, pw = W / 2, horizon = H * 0.76;
-    const alt = sunHeight(state.hour);
-    ctx.fillStyle = skyColor(alt);
-    ctx.fillRect(px, 0, pw, H);
-    if (alt < 0.1) {
-      ctx.fillStyle = `rgba(255,255,255,${Math.min(1, (0.1 - alt) * 3)})`;
-      for (const [u, v, r] of STARS) { ctx.beginPath(); ctx.arc(px + u * pw, v * horizon * 0.8, r * 0.5, 0, TAU); ctx.fill(); }
-    }
-    const fromNoon = ((state.hour - 12 + 36) % 24) - 12; // -12..12 hours
-    const sunX = px + pw * (0.5 + 0.8 * fromNoon / 12);
-    const sunY = horizon - alt * H * 0.6;
-    if (alt > -0.08) {
-      ctx.fillStyle = '#fde047';
-      ctx.beginPath(); ctx.arc(sunX, sunY, 26, 0, TAU); ctx.fill();
-    } else {
-      const mx = px + pw * (0.1 + 0.8 * ((state.hour + 6) % 24) / 12);
-      ctx.fillStyle = '#fef9c3';
-      ctx.beginPath(); ctx.arc(mx, horizon + alt * H * 0.6, 20, 0, TAU); ctx.fill();
-      ctx.fillStyle = skyColor(alt);
-      ctx.beginPath(); ctx.arc(mx + 10, horizon + alt * H * 0.6 - 6, 17, 0, TAU); ctx.fill();
-    }
-    ctx.fillStyle = alt > 0 ? '#4ade80' : '#14532d';
-    ctx.fillRect(px, horizon, pw, H - horizon);
-
-    const cx = px + pw * 0.42, stickX = cx + 40, stickH = H * 0.24;
-    if (alt > 0) {
-      const len = Math.min(pw * 0.45, stickH / Math.tan(Math.asin(Math.min(1, alt))));
-      const dir = sunX > stickX ? -1 : 1;
-      ctx.strokeStyle = 'rgba(15,23,42,0.55)';
-      ctx.lineCap = 'round';
-      ctx.lineWidth = 9;
-      ctx.beginPath(); ctx.moveTo(stickX, horizon + 6); ctx.lineTo(stickX + dir * len, horizon + 6); ctx.stroke();
-      ctx.lineWidth = 22;
-      ctx.beginPath(); ctx.moveTo(cx, horizon + 8); ctx.lineTo(cx + dir * len * 0.9, horizon + 8); ctx.stroke();
-    }
-    // the child
-    ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 6; ctx.lineCap = 'round';
     ctx.beginPath();
-    ctx.moveTo(cx, horizon - stickH * 0.55); ctx.lineTo(cx, horizon - 18);
-    ctx.moveTo(cx, horizon - 18); ctx.lineTo(cx - 16, horizon);
-    ctx.moveTo(cx, horizon - 18); ctx.lineTo(cx + 16, horizon);
-    ctx.moveTo(cx, horizon - stickH * 0.5); ctx.lineTo(cx - 20, horizon - stickH * 0.3);
-    ctx.moveTo(cx, horizon - stickH * 0.5); ctx.lineTo(stickX, horizon - stickH * 0.45);
-    ctx.stroke();
-    ctx.fillStyle = '#fcd34d';
-    ctx.beginPath(); ctx.arc(cx, horizon - stickH * 0.55 - 16, 16, 0, TAU); ctx.fill();
-    ctx.fillStyle = '#f87171';
-    ctx.fillRect(cx - 12, horizon - stickH * 0.55, 24, stickH * 0.3);
-    ctx.strokeStyle = '#92400e'; ctx.lineWidth = 6;
-    ctx.beginPath(); ctx.moveTo(stickX, horizon); ctx.lineTo(stickX, horizon - stickH); ctx.stroke();
+    ctx.rect(box.x, box.y, box.w, box.h);
+    ctx.clip();
+    ctx.fillStyle = '#060a17';
+    ctx.fillRect(box.x, box.y, box.w, box.h);
+    ctx.fillStyle = '#dbe4f5';
+    for (const [a, b, r] of STARS) { if (b * box.h < 48 || (b * box.h > box.h - 30 && a > 0.2)) continue; ctx.globalAlpha = 0.35 + r * 0.4; ctx.beginPath(); ctx.arc(box.x + a * box.w, box.y + b * box.h, r, 0, TAU); ctx.fill(); }
+    ctx.globalAlpha = 1;
 
-    // Big readout
-    const dark = alt < 0.1;
-    ctx.fillStyle = dark ? '#f8fafc' : '#0f172a';
-    ctx.textAlign = 'left';
-    ctx.font = 'bold 18px system-ui, sans-serif';
-    ctx.fillText(CITIES[state.city].name, px + 16, 30);
-    ctx.font = 'bold 34px system-ui, sans-serif';
-    ctx.fillText(fmt(state.hour), px + 16, 66);
-    ctx.font = 'bold 20px system-ui, sans-serif';
-    const word = shadowWord(state.hour);
-    ctx.fillText(alt > 0 ? 'Day' : 'Night', px + 16, 94);
-    ctx.fillText(word === 'none' ? 'No shadow' : `Shadow: ${word}`, px + 16, H - 14);
-  }
-
-  function skyColor(alt) {
-    const stops = [[-1, [15, 23, 42]], [-0.12, [15, 23, 42]], [0, [251, 146, 60]], [0.3, [125, 211, 252]], [1, [125, 211, 252]]];
-    for (let i = 1; i < stops.length; i++) {
-      if (alt <= stops[i][0]) {
-        const t = (alt - stops[i - 1][0]) / (stops[i][0] - stops[i - 1][0]);
-        const c = stops[i - 1][1].map((a, k) => Math.round(a + (stops[i][1][k] - a) * t));
-        return `rgb(${c[0]},${c[1]},${c[2]})`;
-      }
+    // the Sun at the edge, and its light: the rays run side by side because the Sun is so far away
+    const sx = box.x - R * 0.12, sr = R * 0.42;
+    const glow = ctx.createRadialGradient(sx, cy, sr * 0.7, sx, cy, sr * 2.3);
+    glow.addColorStop(0, 'rgba(255,226,130,0.95)');
+    glow.addColorStop(0.3, 'rgba(255,190,70,0.4)');
+    glow.addColorStop(1, 'rgba(255,170,50,0)');
+    ctx.fillStyle = glow;
+    ctx.fillRect(box.x, cy - sr * 2.4, sr * 2.6, sr * 4.8);
+    const face = ctx.createRadialGradient(sx, cy, 0, sx, cy, sr);
+    face.addColorStop(0, '#fffbe6');
+    face.addColorStop(0.75, '#ffe07a');
+    face.addColorStop(1, '#ffb938');
+    ctx.fillStyle = face;
+    ctx.beginPath(); ctx.arc(sx, cy, sr, 0, TAU); ctx.fill();
+    ctx.strokeStyle = ctx.fillStyle = 'rgba(255,214,102,0.8)';
+    ctx.lineWidth = 1.6;
+    const rays = [];
+    for (const k of [-0.8, -0.4, 0, 0.4, 0.8]) {
+      const y = cy + k * R, from = box.x + (Math.abs(k) < 0.42 ? sr * 1.05 : sr * 0.55) + 4, to = cx - Math.sqrt(1 - k * k) * R - 9;
+      if (to - from < 12) continue;
+      rays.push([from, y - 4, to - from, 8]);
+      ctx.beginPath(); ctx.moveTo(from, y); ctx.lineTo(to - 5, y); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(to, y); ctx.lineTo(to - 8, y - 4); ctx.lineTo(to - 8, y + 4); ctx.fill();
     }
-    return 'rgb(125,211,252)';
+
+    const taken = [];
+    axis(ctx, G, state.tilt, true, taken);
+    ball(ctx, globe, G, state.tilt, 600);
+    axis(ctx, G, state.tilt, false, taken);
+    if (state.tilt < 60) indonesia(ctx, taken);
+    pins(ctx, taken, rays);
+
+    // the same moment, seen from the other place
+    const other = state.view === 'side' ? 90 : SIDE, s = G.small;
+    ball(ctx, small, s, other, 200);
+    ctx.strokeStyle = 'rgba(148,163,184,0.8)';
+    ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.arc(s.cx, s.cy, s.R + 3, 0, TAU); ctx.stroke();
+    const p = spot(city().lat, city().lon, s, other), rim = Math.hypot(p.dx, p.dy) > 0.9 ? 1 : 0;
+    if (p.z > 0 || (other === 90 && rim)) dot(ctx, p.x, p.y, 4.5, city().color);
+    else ring(ctx, p.x, p.y, 4, city().color);
+
+    ctx.font = '600 11px system-ui, sans-serif';
+    ctx.textAlign = 'right';
+    ctx.fillStyle = '#cbd5e1';
+    ctx.fillText(other === 90 ? T('the same, from above the North Pole', 'Bumi yang sama, dari atas Kutub Utara') : T('the same, from the side', 'Bumi yang sama, dari samping'), box.x + box.w - 10, box.y + box.h - 8);
+    ctx.textAlign = 'left';
+    ctx.font = '700 14px system-ui, sans-serif';
+    ctx.fillStyle = '#f1f5f9';
+    ctx.fillText(state.view === 'side' ? T('The Earth from the side', 'Bumi dari samping') : T('The Earth from above the North Pole', 'Bumi dari atas Kutub Utara'), box.x + 12, box.y + 21);
+    if (!state.maps) {
+      ctx.font = '600 12px system-ui, sans-serif';
+      outlined(ctx, state.failed ? T('The picture of the Earth did not load.', 'Gambar Bumi gagal dimuat.') : T('Loading the picture of the Earth…', 'Memuat gambar Bumi…'), box.x + 12, box.y + box.h - (box.w < 540 ? 24 : 8), '#f1f5f9');
+    }
+    ctx.restore();
   }
 
-  function setHour(h) {
-    state.hour = ((h % 24) + 24) % 24;
-    timeS.value = state.hour;
+  function ball(ctx, view, g, tilt, most) {
+    if (state.maps) {
+      const w = 2 * g.R * view.EDGE, dpr = cv.canvas.width / cv.width;
+      const moving = state.playing || Math.abs(state.tilt - goal()) > 0.01;
+      const seen = view.paint(state.maps, facing(), tilt, Math.min(most, w * dpr, moving ? most * 0.75 : most));
+      ctx.imageSmoothingQuality = 'high';
+      ctx.drawImage(seen, g.cx - w / 2, g.cy - w / 2, w, w);
+      return;
+    }
+    // without the map: a plain ball, lit on the right side
+    ctx.fillStyle = '#0b1b3a';
+    ctx.beginPath(); ctx.arc(g.cx, g.cy, g.R, 0, TAU); ctx.fill();
+    ctx.fillStyle = '#3b82f6';
+    ctx.beginPath(); ctx.arc(g.cx, g.cy, g.R, Math.PI / 2, Math.PI * 1.5); ctx.fill();
   }
 
-  // Drag the chosen city round the globe to turn the Earth by hand
-  const dragger = dragHandle(cv.canvas, {
+  // The line the Earth turns about, with an arrow for the direction of the turn.
+  function axis(ctx, g, tilt, behind, taken) {
+    const a = (tilt * Math.PI) / 180, up = Math.cos(a), top = 1.16;
+    ctx.strokeStyle = '#e2e8f0';
+    ctx.lineWidth = 2;
+    if (behind) { // the far end sticks out below
+      ctx.beginPath(); ctx.moveTo(g.cx, g.cy); ctx.lineTo(g.cx, g.cy + g.R * top * up); ctx.stroke();
+      return;
+    }
+    const pole = { x: g.cx, y: g.cy - g.R * up }, end = { x: g.cx, y: g.cy - g.R * top * up };
+    ctx.beginPath(); ctx.moveTo(pole.x, pole.y); ctx.lineTo(end.x, end.y); ctx.stroke();
+    dot(ctx, pole.x, pole.y, 3.5, '#f8fafc');
+    const flat = Math.sin(a), rx = g.R * (0.24 + 0.88 * flat ** 2), ry = rx * Math.max(0.3, flat);
+    const y = end.y + g.R * 0.03 * (1 - flat);
+    // seen from the north the turn is anticlockwise: near us it goes to the right
+    ctx.strokeStyle = ctx.fillStyle = '#7dd3fc';
+    ctx.lineWidth = 2.5;
+    const [from, to] = flat > 0.7 ? [Math.PI * 0.98, Math.PI * 0.16] : [Math.PI * 1.05, Math.PI * 0.06];
+    const arcAt = (k) => ({ x: g.cx + Math.cos(k) * rx, y: y + Math.sin(k) * ry });
+    const half = flat > 0.7 ? 1 : 0;
+    ctx.beginPath();
+    if (half) ctx.ellipse(g.cx, g.cy, rx, rx, 0, -Math.PI * 0.06, -Math.PI * 0.34, true); else ctx.ellipse(g.cx, y, rx, ry, 0, from, to, true);
+    ctx.stroke();
+    const k = half ? -Math.PI * 0.34 : to, tip = half ? { x: g.cx + Math.cos(k) * rx, y: g.cy + Math.sin(k) * rx } : arcAt(k);
+    const dir = half ? k - Math.PI / 2 : Math.atan2(-Math.cos(k) * ry, Math.sin(k) * rx);
+    ctx.save();
+    ctx.translate(tip.x, tip.y);
+    ctx.rotate(dir);
+    ctx.beginPath(); ctx.moveTo(8, 0); ctx.lineTo(-4, -5.5); ctx.lineTo(-4, 5.5); ctx.fill();
+    ctx.restore();
+    ctx.font = '600 12px system-ui, sans-serif';
+    const text = T('turns to the east', 'berputar ke timur'), tw = ctx.measureText(text).width;
+    const tx = Math.min(tip.x + (half ? 6 : 14), G.space.x + G.space.w - tw - 8), ty = half ? Math.max(tip.y - 10, G.space.y + 39) : tip.y + 1;
+    outlined(ctx, text, tx, ty, '#bae6fd');
+    taken.push([tx, ty - 12, tw, 16], ...(half ? [[g.cx + rx * 0.72 - 14, g.cy - rx * 0.72 - 14, 28, 28], [g.cx + rx - 14, g.cy - rx * 0.45, 14, 24]] : []));
+    ctx.font = '600 11px system-ui, sans-serif';
+    const np = T('North Pole', 'Kutub Utara'), nw = ctx.measureText(np).width;
+    let nx = g.cx - rx - 8 - nw, ny = end.y + 4;
+    if (half) { // beside the pole, where no city is
+      const dots = CITIES.map((c) => spot(c.lat, c.lon));
+      [nx, ny] = [[8, -7], [-nw - 8, -7], [8, 17], [-nw - 8, 17]].map(([a, b]) => [pole.x + a, pole.y + b])
+        .find(([a, b]) => !dots.some((d) => d.x > a - 8 && d.x < a + nw + 8 && d.y > b - 19 && d.y < b + 10)) ?? [pole.x + 8, pole.y - 7];
+    }
+    outlined(ctx, np, nx, ny, '#f8fafc');
+    taken.push([nx, ny - 11, nw, 14], [pole.x - 6, pole.y - 6, 12, 12]);
+  }
+
+  // A frame on the ball around the islands from Sabang to Merauke.
+  function indonesia(ctx, taken) {
+    const pts = [];
+    for (let l = 95; l <= 141; l += 2) pts.push([6, l]);
+    for (let a = 6; a >= -11; a -= 1) pts.push([a, 141]);
+    for (let l = 141; l >= 95; l -= 2) pts.push([-11, l]);
+    for (let a = -11; a <= 6; a += 1) pts.push([a, 95]);
+    ctx.strokeStyle = 'rgba(253,224,71,0.95)';
+    ctx.lineWidth = 1.5;
+    ctx.setLineDash([4, 3]);
+    ctx.beginPath();
+    let pen = false;
+    for (const [a, l] of pts) {
+      const p = spot(a, l);
+      if (p.z <= 0) { pen = false; continue; }
+      if (pen) ctx.lineTo(p.x, p.y); else ctx.moveTo(p.x, p.y);
+      pen = true;
+    }
+    ctx.stroke();
+    ctx.setLineDash([]);
+    const mid = spot(-13.5, 118);
+    if (mid.z < 0.3) return;
+    ctx.font = '700 13px system-ui, sans-serif';
+    const w = ctx.measureText('Indonesia').width;
+    outlined(ctx, 'Indonesia', mid.x - w / 2, mid.y + 12, '#fde047');
+    taken.push([mid.x - w / 2, mid.y, w, 16]);
+  }
+
+  // Cities: the chosen one has a name tag, the others a small name where there is room.
+  function pins(ctx, taken, rays) {
+    const above = state.tilt > 60;
+    const list = CITIES.map((c, i) => {
+      const p = spot(c.lat, c.lon), r = Math.hypot(p.dx, p.dy);
+      // From above the North Pole, Indonesia lies just past the edge: its pins stick out there.
+      const edge = above && r > 0.95 && p.z < 0.05, k = edge ? 1.035 / r : 1;
+      return { c, i, x: G.cx + p.dx * k * G.R, y: G.cy - p.dy * k * G.R, seen: p.z > 0 || edge, dx: p.dx, dy: p.dy };
+    });
+    for (const p of list) taken.push([p.x - 5, p.y - 5, 10, 10]);
+    for (const p of [...list].sort((a, b) => (b.i === state.city) - (a.i === state.city))) {
+      const chosen = p.i === state.city;
+      if (!p.seen && !chosen) continue;
+      const text = p.seen ? p.c.name : T(`${p.c.name}: on the far side`, `${p.c.name}: di sisi belakang`);
+      ctx.font = `${chosen ? 700 : 600} ${chosen ? 13 : 11}px system-ui, sans-serif`;
+      const pad = chosen ? 7 : 2, w = ctx.measureText(text).width + pad * 2, h = chosen ? 22 : 14;
+      const spots = [[12, -h - 8], [-w - 12, -h - 8], [12, 8], [-w - 12, 8], [-w / 2, -h - 14], [-w / 2, 14], [-w / 2, -h - 32], [-w / 2, 32], [12, -h - 30], [-w - 12, -h - 30], [12, 30], [-w - 12, 30]];
+      if (above && !p.seen) spots.reverse();
+      // Jakarta lies west of the others: with its tag on the left there is room for their names, but not over the Sun
+      if (p.i === 0 && p.seen && !above && p.x - w - 12 > G.space.x + G.R * 0.34) spots.unshift(spots[1]);
+      const free = spots.map(([a, b]) => [p.x + a, p.y + b, w, h]).filter((q) => inside(q) && !taken.some((t) => over(q, t)));
+      // a name belongs beside its own dot, not beside that of another city
+      const others = list.filter((o) => o !== p && o.seen), beside = (q) => others.every((o) => gap(q, p) + 3 < gap(q, o));
+      const at = chosen ? free[0] : free.find((q) => beside(q) && !rays.some((t) => over(q, t))) ?? free.find(beside) ?? free[0];
+      if (at) {
+        taken.push(at);
+        if (chosen || gap(at, p) > 18 || !beside(at)) {
+          ctx.strokeStyle = p.c.color;
+          ctx.lineWidth = chosen ? 1.5 : 1;
+          ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(Math.max(at[0], Math.min(p.x, at[0] + w)), Math.max(at[1], Math.min(p.y, at[1] + h))); ctx.stroke();
+        }
+        if (chosen) {
+          ctx.fillStyle = p.c.color;
+          ctx.beginPath(); ctx.roundRect(...at, 7); ctx.fill();
+          ctx.fillStyle = '#0b1220';
+          ctx.fillText(text, at[0] + pad, at[1] + 15.5);
+        } else outlined(ctx, text, at[0] + pad, at[1] + 11, p.c.color);
+      }
+      if (p.seen) dot(ctx, p.x, p.y, chosen ? 7 : 4, p.c.color); else ring(ctx, p.x, p.y, 6, p.c.color);
+    }
+  }
+  const inside = ([x, y, w, h]) => x > G.space.x + 4 && y > G.space.y + 28 && x + w < G.space.x + G.space.w - 4 && y + h < G.space.y + G.space.h - 4 && Math.hypot(Math.max(x, Math.min(G.small.cx, x + w)) - G.small.cx, Math.max(y, Math.min(G.small.cy, y + h)) - G.small.cy) > G.small.R + 4;
+  const over = ([a, b, c, d], [x, y, w, h]) => a < x + w + 2 && a + c + 2 > x && b < y + h + 2 && b + d + 2 > y;
+  const gap = ([x, y, w, h], p) => Math.hypot(Math.max(x - p.x, 0, p.x - x - w), Math.max(y - p.y, 0, p.y - y - h)); // from a box to a dot
+  const dot = (ctx, x, y, r, color) => { ctx.fillStyle = color; ctx.strokeStyle = '#0b1220'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.fill(); ctx.stroke(); };
+  const ring = (ctx, x, y, r, color) => { ctx.strokeStyle = color; ctx.lineWidth = 1.8; ctx.setLineDash([3, 2.5]); ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.stroke(); ctx.setLineDash([]); };
+  const outlined = (ctx, text, x, y, color) => { ctx.lineJoin = 'round'; ctx.lineWidth = 3.5; ctx.strokeStyle = 'rgba(6,10,23,0.85)'; ctx.strokeText(text, x, y); ctx.fillStyle = color; ctx.fillText(text, x, y); };
+
+  // ---- What the page says
+  const shadowText = (cm) => (cm == null ? T('none', 'tidak ada') : cm > LIMIT ? T('longer than 20 m', 'lebih dari 20 m') : `${num(Math.round(cm))} cm`);
+  let told = '', described = '';
+  function tell(c, sun) {
+    const cm = shadowLength(sun), high = sunHeight(sun);
+    const parts = [
+      [T('City', 'Kota'), `${c.name}, ${clock(clockOf(c))} ${c.zone}`.trim()],
+      [T('Height of the Sun', 'Tinggi Matahari'), sun.u > 0 ? `${num(Math.round(high))}° ${T('above the horizon', 'di atas cakrawala')}` : T('below the horizon', 'di bawah cakrawala')],
+      [T('Shadow of the 1 m stick', 'Bayangan tongkat 1 m'), shadowText(cm)],
+    ].map(([a, b]) => `<span>${a}: <b>${b}</b></span>`).join('');
+    if (parts !== told) { told = parts; facts.innerHTML = parts; }
+    for (const [i, b] of clockBtns.entries()) {
+      const o = CITIES[i], days = Math.floor((clockOf(c) + o.utc - c.utc) / 24);
+      const when = days < 0 ? T('yesterday', 'kemarin') : days > 0 ? T('tomorrow', 'besok') : '';
+      const up = sunOver(o).u > 0, text = `${o.name}|${o.zone}|${clock(clockOf(o))}|${up}|${when}|${i === state.city}`;
+      if (b.dataset.text === text) continue;
+      b.dataset.text = text;
+      b.innerHTML = `<span style="font-weight:600">${o.name}${o.zone ? ` <small>(${o.zone})</small>` : ''}</span><span style="font-size:20px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.15">${clock(clockOf(o))}</span><span style="font-size:12px">${up ? '☀' : '☾'} ${word(o)}${when ? `, ${when}` : ''}</span>`;
+      b.setAttribute('aria-pressed', String(i === state.city));
+      b.style.borderColor = i === state.city ? 'var(--accent)' : '';
+      b.style.boxShadow = i === state.city ? 'inset 0 0 0 1px var(--accent)' : '';
+    }
+    // for students who cannot see the picture: while the Earth turns a new text at each full hour, not at each frame
+    const key = `${c.id} ${state.playing ? Math.floor(clockOf(c)) : clock(clockOf(c))} ${sun.u > 0} ${state.view}`;
+    if (key !== described) {
+      described = key;
+      const others = CITIES.filter((o) => o !== c).map((o) => `${o.name}: ${word(o)}`).join(', ');
+      cv.canvas.setAttribute('aria-label', T(
+        `The Sun shines from the left on the turning Earth. In ${c.name} it is ${clock(clockOf(c))}, ${word(c)}. Shadow of the stick: ${shadowText(cm)}. ${others}.`,
+        `Matahari bersinar dari kiri ke Bumi yang berputar. Di ${c.name} pukul ${clock(clockOf(c))}, ${word(c)}. Bayangan tongkat: ${shadowText(cm)}. ${others}.`,
+      ));
+    }
+  }
+
+  // ---- Controls
+  const clockBtns = CITIES.map((c, i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'btn';
+    b.style.cssText = 'display:grid;gap:1px;justify-items:start;align-content:start;text-align:left;padding:8px 10px;min-height:64px;line-height:1.3';
+    b.addEventListener('click', () => { choose(i); b.dispatchEvent(new Event('change', { bubbles: true })); }); // the shared link follows
+    clocks.appendChild(b);
+    return b;
+  });
+  function choose(i) { // the moment stays the same; only the place changes
+    state.city = i;
+    timeS.value = clockOf(city());
+    dirty = true;
+  }
+  registerParam('city', {
+    get: () => city().id, initial: CITIES[0].id,
+    // a link says what the clock there shows, so here the time stays and not the moment
+    set: (v) => { const i = CITIES.findIndex((c) => c.id === v), h = timeS.value; if (i >= 0) { state.city = i; setClock(h); timeS.value = h; dirty = true; } },
+  });
+  const setClock = (h) => { state.now = wrap(h - city().utc, 24); };
+  const timeS = slider({ label: { en: 'Time in the chosen city', id: 'Waktu di kota yang dipilih' }, key: 'time', min: 0, max: 24, step: 0.25, value: 15, format: clock,
+    onInput: (v) => { pause(); setClock(v); } });
+  const viewS = select({ label: { en: 'Look at the Earth', id: 'Lihat Bumi' }, key: 'view', value: 'side',
+    options: [
+      { value: 'side', label: { en: 'from the side', id: 'dari samping' } },
+      { value: 'pole', label: { en: 'from above the North Pole', id: 'dari atas Kutub Utara' } },
+    ],
+    onChange: (v) => { state.view = v; if (animator.reduceMotion) state.tilt = goal(); } });
+  const goal = () => (state.view === 'side' ? SIDE : 90);
+  const big = (b) => { b.el.style.minHeight = '46px'; return b; };
+  const label = () => (state.playing ? { en: '❚❚ Pause', id: '❚❚ Jeda' } : { en: '▶ Let the Earth turn', id: '▶ Putar Bumi' });
+  const playBtn = big(button({ label: label(), primary: true, onClick: () => { state.playing = !state.playing; playBtn.label = label(); } }));
+  function pause() { if (state.playing) { state.playing = false; playBtn.label = label(); } }
+  const presets = [[7, 'Morning', 'Pagi'], [12, 'Midday', 'Tengah hari'], [17, 'Late afternoon', 'Sore'], [21, 'Evening', 'Malam']]
+    .map(([h, en, id]) => big(button({ label: { en: `${en} ${clock(h)}`, id: `${id} ${clock(h)}` }, onClick: () => { pause(); setClock(h); timeS.value = h; } })));
+  const time = document.createElement('div'); // right under the picture, so that a phone shows both at once
+  time.style.cssText = 'display:grid;gap:var(--space-2)';
+  time.append(timeS.el, row(playBtn));
+  below.prepend(time);
+  ctrlPanel.append(row(...presets), viewS.el);
+
+  const lab = labPanel({
+    title: { en: 'Lab: the shadow of a stick', id: 'Lab: bayangan sebuah tongkat' },
+    filename: 'day-and-night-lab.csv',
+    predict: {
+      en: 'The stick is 1 metre long. When is its shadow shortest: at 9 in the morning, at 12 noon or at 3 in the afternoon? Why do you think so?',
+      id: 'Panjang tongkat 1 meter. Kapan bayangannya paling pendek: pukul 9 pagi, pukul 12 siang, atau pukul 3 sore? Mengapa menurutmu begitu?',
+    },
+    procedure: [
+      { en: 'Choose Jakarta. Set the time to 07:00 and press Record.', id: 'Pilih Jakarta. Atur waktu ke 07:00, lalu tekan Catat.' },
+      { en: 'Stay in Jakarta. Do the same at 09:00, 12:00, 15:00 and 17:00.', id: 'Tetap di Jakarta. Lakukan hal yang sama pada 09:00, 12:00, 15:00, dan 17:00.' },
+      { en: 'Now set 21:00 and record.', id: 'Sekarang atur ke 21:00, lalu catat.' },
+      { en: 'Do not touch the time. Choose New York and record.', id: 'Jangan ubah waktunya. Pilih New York, lalu catat.' },
+    ],
+    columns: [
+      { key: 'city', label: { en: 'City', id: 'Kota' } },
+      { key: 'time', label: { en: 'Clock there', id: 'Jam di sana' }, format: (v) => (typeof v === 'number' ? clock(v) : v) },
+      { key: 'shadow', label: { en: 'Shadow (cm)', id: 'Bayangan (cm)' }, format: (v) => (typeof v === 'number' ? v.toFixed(0) : v) },
+      { key: 'dn', label: { en: 'Day or night', id: 'Siang atau malam' } }, // last: on a phone the table scrolls sideways
+    ],
+    graph: { x: 'time', y: 'shadow' },
+    conclude: {
+      en: 'When is the shadow longest and when is it shortest? Where is the Sun at those times? Use two numbers from your table.',
+      id: 'Kapan bayangan paling panjang dan kapan paling pendek? Di mana Matahari pada waktu itu? Pakai dua angka dari tabelmu.',
+    },
+    source: () => {
+      const c = city(), cm = shadowLength(sunOver(c));
+      return { city: c.name, time: Math.round(clockOf(c) * 60) / 60, dn: word(c), shadow: cm != null && cm <= LIMIT ? Math.round(cm) : null };
+    },
+  });
+  ctrlPanel.appendChild(lab.el);
+
+  // ---- Turning the Earth by hand
+  let last = null;
+  const nearSmall = (x, y) => G && Math.hypot(x - G.small.cx, y - G.small.cy) < Math.max(24, G.small.R + 6);
+  const drag = dragHandle(cv.canvas, {
     hitTest(x, y) {
-      if (!L) return null;
-      const p = cityPos(state.city);
-      return Math.hypot(x - p.x, y - p.y) < 28 ? 'city' : null;
+      if (!G) return null;
+      if (nearSmall(x, y)) return 'swap';
+      return Math.hypot(x - G.cx, y - G.cy) < G.R * 1.1 ? 'earth' : null;
     },
-    onDrag(_id, x, y) {
-      const a = Math.atan2(-(y - L.ey), x - L.ex);
-      setHour(angleToHour(a));
+    onStart(id, x, y) {
+      if (id === 'swap') { viewS.apply(state.view === 'side' ? 'pole' : 'side'); viewS.el.dispatchEvent(new Event('change', { bubbles: true })); return; }
+      pause();
+      last = { x, y };
     },
-    handles: () => (L ? [{ id: 'city', ...cityPos(state.city), label: `${CITIES[state.city].name} on the Earth (drag to turn it)` }] : []),
+    onDrag(id, x, y) {
+      if (id !== 'earth') return;
+      let turn; // hours
+      if (state.view === 'pole') {
+        const a = Math.atan2(last.y - G.cy, last.x - G.cx), b = Math.atan2(y - G.cy, x - G.cx);
+        turn = -((wrap(b - a + Math.PI, TAU) - Math.PI) / TAU) * 24; // y points down, so anticlockwise is minus
+      } else turn = ((x - last.x) / G.R) * (24 / TAU);
+      last = { x, y };
+      state.now = wrap(state.now + turn, 24);
+      timeS.value = clockOf(city());
+    },
+    handles: () => (G ? [
+      { id: 'earth', x: G.cx, y: G.cy + G.R * 0.8, label: T('Turn the Earth (left and right arrow)', 'Putar Bumi (panah kiri dan kanan)') },
+    ] : []),
     cursor: 'default',
     hoverCursor: 'grab',
   });
 
-  // ---- Controls ---------------------------------------------------------
-  const big = (b) => { b.el.style.minHeight = '46px'; return b; };
-  const cityBtns = CITIES.map((c, i) => big(button({ label: c.name, primary: i === state.city, onClick: () => {
-    state.city = i;
-    cityBtns.forEach((b, k) => b.el.classList.toggle('btn--primary', k === i));
-  } })));
-  const timeS = slider({ label: 'Time of day', key: 'time', min: 0, max: 24, step: 0.25, value: state.hour, format: fmt,
-    onInput: (v) => { state.hour = v % 24; } });
-  const playBtn = big(button({ label: 'Play', primary: true, onClick: () => { state.playing = !state.playing; playBtn.label = state.playing ? 'Pause' : 'Play'; } }));
-  const presets = [['Sunrise', 6], ['Noon', 12], ['Sunset', 18], ['Midnight', 0]].map(([n, h]) => big(button({ label: n, onClick: () => setHour(h) })));
-  ctrlPanel.append(row(...cityBtns), timeS.el, row(playBtn, ...presets));
+  // On a phone the picture fills the screen: a finger beside the Earth must still scroll the page.
+  cv.canvas.style.touchAction = 'pan-y';
+  cv.canvas.addEventListener('touchstart', (e) => { if (drag.isDragging()) e.preventDefault(); }, { passive: false });
 
-  const lab = labPanel({
-    title: 'Shadow watch',
-    filename: 'day-and-night-lab.csv',
-    columns: [
-      { key: 'city',   label: 'City' },
-      { key: 'time',   label: 'Time' },
-      { key: 'dn',     label: 'Day or night' },
-      { key: 'shadow', label: 'Shadow' },
-    ],
-    procedure: [
-      'Pick a city. Set the time to sunrise and click Record.',
-      'Move the time on by 3 hours and record again. Keep going until midnight.',
-      'Look at your table: when is the shadow shortest?',
-      'Pick a city on the other side of the Earth and compare.',
-    ],
-    predict: 'When do you think the shadow will be shortest? What happens to it at night?',
-    source: () => ({ city: CITIES[state.city].name, time: fmt(state.hour), dn: sunHeight(state.hour) > 0 ? 'day' : 'night', shadow: shadowWord(state.hour) }),
-  });
-  ctrlPanel.appendChild(lab.el);
-
+  // Draw again only when something changed.
+  let shown = '';
   const animator = loop((dt) => {
-    if (state.playing) setHour(state.hour + dt * 1.5);
-    draw();
+    if (state.playing) { state.now = wrap(state.now + dt * 1.5, 24); timeS.value = clockOf(city()); }
+    const to = goal();
+    if (state.tilt !== to) { const d = to - state.tilt, s = 110 * dt; state.tilt = Math.abs(d) <= s ? to : state.tilt + Math.sign(d) * s; }
+    const now = `${state.city} ${state.now} ${state.tilt} ${state.playing} ${cv.resizes}`;
+    if (dirty || now !== shown) { shown = now; dirty = false; draw(); }
   });
   animator.start();
-  return () => { animator.stop(); dragger.destroy(); cv.destroy(); };
+  return () => { gone = true; animator.stop(); drag.destroy(); cv.destroy(); };
+}
+
+function link(href, text) {
+  const a = document.createElement('a');
+  a.href = href;
+  a.target = '_blank';
+  a.rel = 'noopener';
+  a.textContent = text;
+  return a;
 }

@@ -14,11 +14,13 @@
 export function hoverProbe(canvas, getProbe) {
   let at = null; // where the mouse is, or where a finger last tapped
 
+  // Screen pixels in one unit of the sim's drawing (see createCanvas).
+  const perUnit = () => (window.devicePixelRatio || 1) * (canvas.unit ?? 1);
   function move(e) {
     const r = canvas.getBoundingClientRect();
     at = {
-      x: (e.clientX - r.left) * (canvas.width / r.width) / (window.devicePixelRatio || 1),
-      y: (e.clientY - r.top) * (canvas.height / r.height) / (window.devicePixelRatio || 1),
+      x: (e.clientX - r.left) * (canvas.width / r.width) / perUnit(),
+      y: (e.clientY - r.top) * (canvas.height / r.height) / perUnit(),
     };
   }
   // A finger always leaves after a tap: keep its place until the next tap.

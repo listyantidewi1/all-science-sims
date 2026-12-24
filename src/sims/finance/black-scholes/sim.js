@@ -130,10 +130,9 @@ export function mount(rootEl) {
     ctx.beginPath(); ctx.arc(cx, y2(cur.put), 6, 0, Math.PI * 2); ctx.fill();
 
     // info
-    ctx.fillStyle = 'rgba(0,0,0,0.6)';
-    ctx.fillRect(8, 8, 320, 60);
+    cv.readout(8, 8, 320, 60);
     ctx.fillStyle = '#0ea5e9';
-    ctx.fillRect(16, 22 - 8, 12, 4);
+    ctx.fillRect(16, 18, 12, 4);
     ctx.fillStyle = '#fff';
     ctx.font = 'bold 13px ui-monospace, Menlo, Consolas, monospace';
     ctx.fillText(`Call: $${cur.call.toFixed(3)}`, 36, 26);

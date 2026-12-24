@@ -329,6 +329,7 @@ export function mount(rootEl) {
       { key: 'den', label: 'Denitrification (kg/ha/yr)', format: (v) => v.toFixed(1) },
       { key: 'risk', label: 'Bloom risk' },
     ],
+    graph: { x: 'fert', y: 'runoff' },
     procedure: [
       'Fertiliser 0, legumes 0, rain 1.0. Let it run a few years to confirm the pools are steady, then Record.',
       'Set fertiliser to 100. Wait until steady (10–15 years; raise Speed to save time) and Record. Repeat for 200 and 300.',

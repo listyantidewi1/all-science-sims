@@ -360,6 +360,16 @@ main {
   overflow: hidden;
 }
 .sim-stage canvas { width: 100%; height: auto; display: block; background: var(--color-surface); }
+/* The numbers of a picture (lib/readout.js), on the dark ground that their colours were chosen for */
+.sim-readout {
+  display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-6);
+  padding: var(--space-2) var(--space-3); background: #0b1220; color: #fff;
+  font: 14px/1.5 ui-monospace, Menlo, Consolas, monospace; font-variant-numeric: tabular-nums;
+  min-height: calc(var(--lines, 1) * 1.5em + 2 * var(--space-2));
+}
+.sim-readout p { margin: 0; display: flex; flex-wrap: wrap; align-items: center; column-gap: var(--space-3); white-space: pre-wrap; }
+.sim-readout .is-bold { font-weight: 700; }
+.sim-readout .is-mark { flex: none; width: 16px; height: 8px; border-radius: 2px; box-shadow: 0 0 0 1px rgb(255 255 255 / 0.25); margin-right: calc(-1 * var(--space-1)); }
 
 /* Start gate — sim doesn't auto-run; user clicks Start to mount it */
 .sim-start {
@@ -472,68 +482,6 @@ main {
   color: var(--color-muted);
 }
 
-/* Lab panel */
-.lab-panel {
-  margin-top: var(--space-3);
-  padding: var(--space-3);
-  background: color-mix(in srgb, var(--color-fg) 4%, var(--color-surface));
-  border: 1px solid var(--color-border);
-  border-left: 3px solid var(--accent, var(--color-accent));
-  border-radius: var(--radius-2);
-  display: grid;
-  gap: var(--space-2);
-}
-.lab-panel__title {
-  margin: 0;
-  font-size: var(--type-md);
-  color: var(--accent, var(--color-accent));
-}
-.lab-section { margin: 0; }
-.lab-section > summary {
-  cursor: pointer;
-  font-weight: 600;
-  font-size: var(--type-sm);
-  color: var(--color-muted);
-  padding: 4px 0;
-  user-select: none;
-}
-.lab-section > summary:hover { color: var(--color-fg); }
-.lab-procedure {
-  margin: 4px 0 4px 16px;
-  padding: 0;
-  font-size: var(--type-sm);
-  display: grid;
-  gap: 4px;
-}
-.lab-procedure li {
-  display: grid;
-  grid-template-columns: 18px 1fr;
-  gap: 6px;
-  align-items: start;
-  color: var(--color-muted);
-  list-style: none;
-}
-.lab-procedure li.done > span { text-decoration: line-through; opacity: 0.6; }
-.lab-procedure input[type="checkbox"] { margin-top: 3px; accent-color: var(--accent, var(--color-accent)); }
-.lab-predict { margin: 4px 0; font-size: var(--type-sm); color: var(--color-muted); }
-.lab-predict-input {
-  width: 100%;
-  padding: 6px 8px;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-1);
-  background: var(--color-surface-2);
-  color: var(--color-fg);
-  font-family: var(--font-sans);
-  font-size: var(--type-sm);
-  resize: vertical;
-}
-.lab-table-wrap {
-  max-height: 240px;
-  overflow: auto;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-1);
-  background: var(--color-surface-2);
-}
 .lab-table {
   width: 100%;
   border-collapse: collapse;
@@ -720,6 +668,7 @@ main {
     min-height: max(100%, 420px);
     overflow-y: auto;
     align-self: stretch;
+    align-content: start;
   }
 }
 .sim-aside {
@@ -857,3 +806,118 @@ html:has(.zoom[open]) { overflow: hidden; } /* the page behind stays where it is
 .learn__questions li > p { color: var(--color-fg); margin-bottom: 4px; }
 .learn__questions details > summary { cursor: pointer; font-size: var(--type-sm); color: var(--color-accent); }
 .learn__questions details > p { margin: 6px 0 0; padding-left: var(--space-3); border-left: 2px solid var(--color-border); }
+
+/* Virtual lab: a full-width row under the picture and its controls, in the order predict → steps → measure → conclude */
+.lab-panel {
+  padding: var(--space-4);
+  border-top: 1px solid var(--color-border);
+  display: grid;
+  gap: var(--space-4);
+  align-content: start;
+}
+.sim-stage > .lab-panel { grid-column: 1 / -1; }
+.sim-controls .lab-panel { padding: var(--space-3) 0 0; }
+@media (min-width: 800px) {
+  .sim-stage > .lab-panel { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); column-gap: var(--space-6); }
+  .sim-stage > .lab-panel > * { grid-column: 1; }
+  .sim-stage > .lab-panel > .lab-panel__title,
+  .sim-stage > .lab-panel > .lab-buttons,
+  .sim-stage > .lab-panel > .lab-saved-hint { grid-column: 1 / -1; }
+  .sim-stage > .lab-panel > .lab-part--measure { grid-column: 2; grid-row: 2 / span 3; }
+}
+.lab-panel__title { margin: 0; font-size: var(--type-lg); }
+.lab-part { min-width: 0; display: grid; gap: var(--space-2); align-content: start; }
+.lab-part__title { margin: 0; font-size: var(--type-md); color: var(--accent, var(--color-accent)); }
+.lab-procedure { margin: 0; padding: 0; font-size: var(--type-sm); display: grid; gap: 6px; }
+.lab-procedure li { list-style: none; }
+.lab-procedure label { display: grid; grid-template-columns: 18px 1fr; gap: 8px; align-items: start; cursor: pointer; }
+.lab-procedure li.done span { text-decoration: line-through; opacity: 0.65; }
+.lab-procedure input[type="checkbox"] { margin-top: 3px; accent-color: var(--accent, var(--color-accent)); }
+.lab-predict, .lab-recall, .lab-graph__hint { margin: 0; font-size: var(--type-sm); }
+.lab-recall { padding: 6px 10px; border-left: 3px solid var(--accent, var(--color-accent)); background: var(--color-surface-2); overflow-wrap: anywhere; }
+.lab-predict-input {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-1);
+  background: var(--color-surface-2);
+  color: var(--color-fg);
+  font: var(--type-sm)/1.45 var(--font-sans);
+  resize: vertical;
+  field-sizing: content;
+  min-height: 3.6em;
+}
+.lab-record { justify-self: start; }
+.lab-table-wrap { max-height: 260px; overflow: auto; border: 1px solid var(--color-border); border-radius: var(--radius-1); background: var(--color-surface-2); }
+.lab-graph { display: grid; gap: var(--space-2); }
+.lab-graph__svg { width: 100%; max-width: 460px; height: auto; font-family: var(--font-sans); }
+.lab-graph__dot { fill: var(--accent, var(--color-accent)); stroke: var(--color-surface); stroke-width: 1; }
+.lab-graph__axes { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); font-size: var(--type-xs); color: var(--color-muted); }
+.lab-graph__axes label { display: inline-flex; align-items: center; gap: 6px; }
+.lab-graph__axes select { font: inherit; color: var(--color-fg); background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-1); padding: 4px 6px; max-width: 170px; }
+.lab-undo { font: inherit; color: var(--accent, var(--color-accent)); background: none; border: 0; padding: 0; text-decoration: underline; cursor: pointer; }
+
+/* A part of the controls that opens on request */
+.fold > summary { cursor: pointer; font-weight: 600; font-size: var(--type-sm); color: var(--color-muted); padding: 4px 0; }
+.fold > summary:hover { color: var(--color-fg); }
+
+/* The Record button again, beside the controls: at the foot of the controls column, and right under the picture on a phone */
+.lab-quick { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--space-2); align-items: center; padding: var(--space-2) var(--space-4); }
+.lab-quick__said { font-size: var(--type-xs); color: var(--color-muted); overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.lab-quick--column { display: none; }
+@media (min-width: 1024px) {
+  body:not(.is-embed) .lab-quick--column { display: grid; position: sticky; bottom: calc(-1 * var(--space-4)); margin: 0 calc(-1 * var(--space-4)) calc(-1 * var(--space-4)); background: var(--color-surface); border-top: 1px solid var(--color-border); grid-template-columns: 1fr; padding: var(--space-3) var(--space-4); }
+  body:not(.is-embed) .lab-quick--phone { display: none; }
+  body:not(.is-embed) .sim-controls:has(.lab-quick--column) { scroll-padding-bottom: 124px; } /* a control reached with Tab must not lie behind the Record bar */
+}
+
+/* Quiz in the Learn part: every answer says why */
+.quiz { display: grid; gap: var(--space-4); }
+.quiz__q { margin: 0; border: 0; padding: 0; min-width: 0; display: grid; gap: var(--space-2); }
+.quiz__q legend { padding: 0; font-weight: 600; margin-bottom: var(--space-2); }
+.quiz__option { display: grid; grid-template-columns: 1.4em 1fr; gap: 6px; text-align: left; width: 100%; padding: 8px 12px; font: var(--type-sm)/1.45 var(--font-sans); color: var(--color-fg); background: var(--color-surface-2); border: 1px solid var(--color-border); border-radius: var(--radius-1); cursor: pointer; }
+.quiz__option::before { content: '○'; color: var(--color-muted); }
+.quiz__option:hover { border-color: var(--accent, var(--color-accent)); }
+.quiz__option.is-right { border-color: #10b981; background: color-mix(in srgb, #10b981 12%, var(--color-surface)); }
+.quiz__option.is-right::before { content: '✓'; color: #059669; font-weight: 700; }
+.quiz__option.is-wrong { border-color: var(--color-danger); background: color-mix(in srgb, var(--color-danger) 8%, var(--color-surface)); }
+.quiz__option.is-wrong::before { content: '✗'; color: var(--color-danger); font-weight: 700; }
+.quiz__why { grid-column: 2; color: var(--color-muted); }
+
+.visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+
+.learn__teacher ul { margin: 0; padding-left: 1.2em; }
+.sim-mistake { margin: var(--space-4) 0 0; font-size: var(--type-sm); }
+
+/* Printed result sheet and empty worksheet */
+.print-sheet { display: none; }
+@media print {
+  .is-printing-sheet body > :not(.print-sheet) { display: none !important; }
+  .is-printing-sheet, .is-printing-sheet body { background: #fff; }
+  .is-printing-sheet .print-sheet { display: block; color: #000; background: #fff; font: 11pt/1.45 var(--font-sans); }
+  @page { margin: 12mm 14mm; }
+  .print-sheet h1 { font-size: 17pt; margin: 0; color: #000; }
+  .print-sheet h2 { font-size: 12pt; margin: 14pt 0 4pt; color: #000; break-after: avoid; }
+  .print-sheet p { margin: 0 0 6pt; }
+  .print-sheet ol { margin: 0; padding-left: 18pt; }
+  .print-sheet__lab { color: #444; }
+  .print-sheet__who { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 12pt; margin: 10pt 0; }
+  .print-sheet__who span { border-bottom: 0.75pt solid #000; padding-bottom: 2pt; }
+  .print-sheet__line { height: 19pt; border-bottom: 0.5pt solid #888; }
+  .print-sheet__answer { white-space: pre-wrap; border-left: 2pt solid #888; padding-left: 8pt; }
+  .print-sheet__pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8mm; align-items: center; break-inside: avoid; }
+  .print-sheet__pair img { width: 100%; }
+  .print-sheet__numbers { font: 9pt/1.45 ui-monospace, Menlo, Consolas, monospace; }
+  .print-sheet table { border-collapse: collapse; width: 100%; font-size: 9.5pt; margin-bottom: 8pt; }
+  .print-sheet th, .print-sheet td { border: 0.5pt solid #555; padding: 3pt 5pt; text-align: center; }
+  .print-sheet td:empty { height: 17pt; }
+  .print-sheet tr, .print-sheet svg, .print-sheet section { break-inside: avoid; }
+  .print-sheet .lab-graph__svg { width: 100%; }
+  .print-sheet .lab-graph__dot { fill: #000; }
+  .print-sheet__grid { display: block; width: 122mm; height: 52mm; }
+}
+
+/* A phone needs every pixel for the picture */
+@media (max-width: 560px) {
+  body:not(.is-embed) .sim-stage { margin-inline: calc(50% - 50vw); border-radius: 0; border-inline: 0; }
+}

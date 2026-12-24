@@ -121,8 +121,7 @@ export function mount(rootEl) {
       ctx.fillText(state.feedback === 'correct' ? '✓' : '✗', x + w / 2, cy + 8);
     }
     ctx.textAlign = 'left';
-    ctx.fillStyle = 'rgba(0,0,0,0.55)';
-    ctx.fillRect(x + 8, y + 8, 230, 50);
+    cv.readout(x + 8, y + 8, 230, 50);
     ctx.fillStyle = '#fff';
     ctx.font = 'bold 12px ui-monospace, monospace';
     ctx.fillText(`trial ${state.trials + 1}   standard I = ${s.I}`, x + 16, y + 26);

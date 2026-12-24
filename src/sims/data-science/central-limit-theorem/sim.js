@@ -194,6 +194,7 @@ export function mount(rootEl) {
       { key: 'mean',   label: 'mean of means', format: (v) => v.toFixed(4) },
       { key: 'sd',     label: 'SD of means',   format: (v) => v.toFixed(4) },
     ],
+    graph: { x: 'n', y: 'sd' },
     procedure: [
       'Pick a non-normal parent (Bimodal). Set n = 1. Draw 200 means. Record.',
       'Set n = 5. Click "Draw 100 means". Record. Distribution narrows.',

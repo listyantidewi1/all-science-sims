@@ -136,8 +136,7 @@ export function mount(rootEl) {
     ctx.fill();
 
     // legend
-    ctx.fillStyle = 'rgba(0,0,0,0.55)';
-    ctx.fillRect(padX + 8, padY + 8, 220, 60);
+    cv.readout(padX + 8, padY + 8, 220, 60);
     ctx.fillStyle = '#0ea5e9';
     ctx.fillRect(padX + 16, padY + 22, 18, 3);
     ctx.fillStyle = '#fff';

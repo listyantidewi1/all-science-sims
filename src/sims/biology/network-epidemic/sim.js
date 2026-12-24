@@ -185,8 +185,7 @@ export function mount(rootEl) {
     const netLabel = params.network === 'small-world'
       ? `small-world  k=${Math.max(2, 2 * Math.round(params.avgDeg / 2))}  p=${params.rewire.toFixed(2)}`
       : 'random (Erdős–Rényi)';
-    ctx.fillStyle = 'rgba(0,0,0,0.6)';
-    ctx.fillRect(8, 8, 380, 46);
+    cv.readout(8, 8, 380, 46);
     ctx.fillStyle = '#fff';
     ctx.font = 'bold 13px ui-monospace, Menlo, Consolas, monospace';
     ctx.fillText(`S=${counts.S}    I=${counts.I}    R=${counts.R}    V=${counts.V} (vaccinated)`, 16, 28);

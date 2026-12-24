@@ -207,9 +207,7 @@ export function mount(rootEl) {
 
     // Legend / readouts
     const lx = small ? 6 : 16, ly = small ? [13, 27, 41] : [26, 44, 60];
-    ctx.fillStyle = 'rgba(0,0,0,0.55)';
-    if (small) ctx.fillRect(0, 0, W, 47);
-    else ctx.fillRect(8, 8, 280, 60);
+    cv.readout(0, 0, W, 68);
     ctx.fillStyle = '#fff';
     ctx.font = 'bold 12px system-ui, -apple-system, Roboto, sans-serif';
     ctx.fillText('Tension (red)   /   Compression (blue)', lx, ly[0]);

@@ -322,6 +322,7 @@ export function mount(rootEl) {
       { key: 'lift', label: 'Looks higher by (cm)', format: (v) => v.toFixed(1) },
       { key: 'coin', label: 'Coin seen?' },
     ],
+    graph: { x: 'depth', y: 'lift' },
     procedure: [
       'Choose the straw. Set the viewing angle to 30°.',
       'Set the water level to 20%, read "looks higher by", press Record.',

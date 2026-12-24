@@ -169,8 +169,7 @@ export function mount(rootEl) {
     }
     const meanGroupSlope = groupSlopes.reduce((s, v) => s + v, 0) / 3;
     const flip = Math.sign(meanGroupSlope) !== Math.sign(aggF.m) && Math.abs(aggF.m) > 0.05;
-    ctx.fillStyle = 'rgba(0,0,0,0.6)';
-    ctx.fillRect(8, 8, 320, 56);
+    cv.readout(8, 8, 320, 56);
     ctx.fillStyle = '#fff';
     ctx.font = 'bold 13px system-ui, -apple-system, Roboto, sans-serif';
     ctx.fillText(`Group slopes: ${groupSlopes.map((s) => s.toFixed(2)).join(', ')}`, 16, 28);

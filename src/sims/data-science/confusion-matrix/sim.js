@@ -87,8 +87,7 @@ export function mount(rootEl) {
     drawROC(ctx, halfW + 30, 30, halfW - 60, H - 60);
 
     const m = metrics(params.threshold);
-    ctx.fillStyle = 'rgba(0,0,0,0.6)';
-    ctx.fillRect(8, 8, 280, 56);
+    cv.readout(8, 8, 280, 56);
     ctx.fillStyle = '#fff';
     ctx.font = 'bold 13px system-ui, -apple-system, Roboto, sans-serif';
     ctx.fillText(`thr=${params.threshold.toFixed(2)}    AUC=${auc().toFixed(3)}`, 16, 26);

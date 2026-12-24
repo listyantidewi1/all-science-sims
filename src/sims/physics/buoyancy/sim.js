@@ -20,6 +20,9 @@ const PRESETS = [
   { label: 'Custom', d: null },
 ];
 
+const G = 900;   // px/s²
+const DRAG = 3;  // 1/s
+
 export function mount(rootEl) {
   const canvasWrap = document.createElement('div');
   rootEl.appendChild(canvasWrap);
@@ -50,21 +53,22 @@ export function mount(rootEl) {
   function step(dt) {
     if (!block) return;
     const fluidDen = FLUIDS[params.fluid].density;
-    const fluidTopY = cv.height * 0.32;
-    const blockBottom = block.y + block.size / 2;
-    const submergedDepth = Math.max(0, Math.min(block.size, blockBottom - fluidTopY));
-    const blockArea = block.size * block.size;
-    const massPerArea = block.density * block.size; // proxy: density × side
-    const weight = massPerArea * 200; // arbitrary scaling
-    const buoyForce = fluidDen * submergedDepth * 200;
-    const drag = -block.vy * 0.6 * (submergedDepth / block.size);
-    const acc = (buoyForce - weight) / (massPerArea + 0.01) * 30 + drag * 30;
-    block.vy += acc * dt;
-    block.y += block.vy * dt;
+    const surface = cv.height * 0.32;
+    const n = 8;
+    for (let i = 0; i < n; i++) {
+      // Per unit of area: weight down, weight of the pushed-aside fluid up, and the drag of the fluid.
+      const depth = Math.max(0, Math.min(block.size, block.y + block.size / 2 - surface));
+      const mass = block.density * block.size;
+      const displaced = fluidDen * depth;
+      const force = G * (mass - displaced) - DRAG * displaced * block.vy;
+      block.vy += force / (mass + displaced / 2) * dt / n; // the fluid around the block moves with it
+      block.y += block.vy * dt / n;
+    }
 
-    // simple ground & ceiling
-    if (block.y > cv.height - block.size / 2) {
-      block.y = cv.height - block.size / 2;
+    // The bottom of the tank, and the top of the picture
+    const floor = cv.height - 32 - block.size / 2;
+    if (block.y > floor) {
+      block.y = floor;
       block.vy = 0;
     }
     if (block.y < block.size / 2) {
@@ -126,8 +130,7 @@ export function mount(rootEl) {
     else if (ratio > 1) verdict = `Sinks (block density > fluid)`;
     else verdict = `Neutral buoyancy`;
 
-    ctx.fillStyle = 'rgba(0,0,0,0.55)';
-    ctx.fillRect(8, 8, 320, 50);
+    cv.readout(8, 8, 320, 50);
     ctx.fillStyle = '#fff';
     ctx.font = 'bold 13px system-ui, -apple-system, Roboto, sans-serif';
     ctx.fillText(`${fluid.name} (ρ=${fluidDen.toFixed(2)} g/cm³)`, 16, 26);

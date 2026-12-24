@@ -1,6 +1,7 @@
 import { createCanvas, loop } from '../../../lib/canvas.js';
 import { slider, toggle, button, select, row } from '../../../lib/controls.js';
 import { dragHandle } from '../../../lib/handle.js';
+import { raster } from '../../../lib/raster.js';
 import { labPanel } from '../../../lib/lab.js';
 import { getLocale } from '../../../i18n/index.js';
 
@@ -92,6 +93,9 @@ export function mount(rootEl) {
   }
   regenerate();
 
+  const cells = raster();
+  const RGB = [[59, 130, 246], [249, 115, 22]];
+
   function recompute() {
     const { train, test } = state;
     // decision grid for the current k
@@ -102,6 +106,10 @@ export function mount(rootEl) {
       state.grid[j * GRID_X + i] = v.pred;
       state.gridFrac[j * GRID_X + i] = v.k ? Math.max(v.ones, v.zeros) / v.k : 0.5;
     }
+    cells.paint(GRID_X, GRID_Y, (i, j) => {
+      const at = (GRID_Y - 1 - j) * GRID_X + i;
+      return [...RGB[state.grid[at]], 0.10 + 0.18 * clamp((state.gridFrac[at] - 0.5) * 2, 0, 1)];
+    });
     // accuracy curves for every k (one sort per point, then running vote counts)
     const accFor = (set) => {
       const correct = new Array(KMAX + 1).fill(0);
@@ -153,14 +161,7 @@ export function mount(rootEl) {
     ctx.fillStyle = '#0b1220'; ctx.fillRect(0, 0, W, H);
 
     // decision regions
-    const cw = P.w / GRID_X, ch = P.h / GRID_Y;
-    for (let j = 0; j < GRID_Y; j++) for (let i = 0; i < GRID_X; i++) {
-      const idx = j * GRID_X + i;
-      ctx.fillStyle = COL[state.grid[idx]];
-      ctx.globalAlpha = 0.10 + 0.18 * clamp((state.gridFrac[idx] - 0.5) * 2, 0, 1);
-      ctx.fillRect(P.x + i * cw, P.y + (GRID_Y - 1 - j) * ch, cw + 0.6, ch + 0.6);
-    }
-    ctx.globalAlpha = 1;
+    cells.draw(ctx, P.x, P.y, P.w, P.h);
     ctx.strokeStyle = 'rgba(148,163,184,0.6)'; ctx.lineWidth = 1;
     ctx.strokeRect(P.x, P.y, P.w, P.h);
 

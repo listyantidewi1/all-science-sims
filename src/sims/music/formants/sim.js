@@ -135,8 +135,7 @@ export function mount(rootEl) {
       if (d < bestD) { bestD = d; best = v; }
     }
 
-    ctx.fillStyle = 'rgba(0,0,0,0.55)';
-    ctx.fillRect(8, 8, 280, 56);
+    cv.readout(8, 8, 280, 56);
     ctx.fillStyle = '#fff';
     ctx.font = 'bold 14px ui-monospace, Menlo, Consolas, monospace';
     ctx.fillText(`F1 = ${params.F1.toFixed(0)} Hz   F2 = ${params.F2.toFixed(0)} Hz`, 16, 28);

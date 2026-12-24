@@ -67,8 +67,7 @@ export function mount(rootEl) {
     const seParam = sSd / Math.sqrt(sample.length);
     const ci = ci95();
 
-    ctx.fillStyle = 'rgba(0,0,0,0.6)';
-    ctx.fillRect(8, 8, 360, 60);
+    cv.readout(8, 8, 360, 60);
     ctx.fillStyle = '#fff';
     ctx.font = 'bold 12px ui-monospace, Menlo, Consolas, monospace';
     ctx.fillText(`Sample x̄ = ${sMean.toFixed(2)}    s = ${sSd.toFixed(2)}`, 16, 26);
