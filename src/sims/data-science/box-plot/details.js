@@ -1,167 +1,257 @@
-// Long-form text for the sim page aside. Kept out of manifest.js so the
-// home page does not download every sim's objectives up front.
+// Long-form text for the sim page aside, kept out of manifest.js.
 export default {
   objectives: {
     en: [
-      'Compute the 5-number summary: min, Q1, median, Q3, max.',
-      'Read the IQR (Q3 − Q1) and the 1.5×IQR outlier rule.',
-      'See how box plots compress a distribution into a quick visual summary.',
+      'Find the median and the quartiles of a set of data, and draw a box plot from them.',
+      'Read a box plot: what does each of its four parts say about the data?',
+      'Compare two groups with their box plots.',
+      'Use the 1.5 × IQR rule to look for outliers, and judge what to do with them.',
     ],
     id: [
-      'Menghitung ringkasan 5-angka: min, Q1, median, Q3, max.',
-      'Membaca IQR (Q3 − Q1) dan aturan pencilan 1,5×IQR.',
-      'Memahami bagaimana plot kotak meringkas distribusi menjadi visual cepat.',
+      'Menentukan median dan kuartil suatu data, lalu menggambar diagram kotak garisnya.',
+      'Membaca diagram kotak garis: apa yang dikatakan setiap bagiannya tentang data?',
+      'Membandingkan dua kelompok dengan diagram kotak garisnya.',
+      'Memakai aturan 1,5 × IQR untuk mencari pencilan dan mempertimbangkan apa yang perlu dilakukan dengannya.',
     ],
   },
   tryThis: {
     en: [
-      'Symmetric data — box is centered, whiskers equal length.',
-      'Skewed data — median sits left or right of center, whiskers asymmetric.',
-      'Add an outlier — it sticks out as a dot beyond the whisker.',
+      'Choose "Heights, class 5" and go to step 5. Keep this box plot, then choose "Heights, class 8". What do the two box plots tell you about the classes? Is anyone in class 5 taller than the median of class 8?',
+      'In "Heights, class 8", choose the tallest pupil and set the height to 190 cm. Which of the five values of the box plot change, and which stay the same? What happens in step 6?',
+      'Type numbers of your own that make a box plot without whiskers. How do you do that?',
     ],
     id: [
-      'Data simetris — kotak terpusat, kumis sama panjang.',
-      'Data condong — median di kiri/kanan tengah, kumis tak simetris.',
-      'Tambah pencilan — muncul sebagai titik di luar kumis.',
+      'Pilih "Tinggi badan, kelas 5" dan buka langkah 5. Simpan diagram ini, lalu pilih "Tinggi badan, kelas 8". Apa yang ditunjukkan kedua diagram itu tentang kedua kelas? Adakah siswa kelas 5 yang lebih tinggi daripada median kelas 8?',
+      'Pada "Tinggi badan, kelas 8", pilih siswa yang paling tinggi dan ubah tinggi badannya menjadi 190 cm. Dari lima nilai pada diagram, mana yang berubah dan mana yang tetap? Apa yang terjadi pada langkah 6?',
+      'Ketik angkamu sendiri yang menghasilkan diagram kotak garis tanpa kumis. Bagaimana caranya?',
     ],
   },
 
-  // "Learn" section: the science behind the sim, for students and teachers.
   learn: {
     background: {
       en: [
-        'A long list of numbers is hard to take in at a glance, so statisticians summarise it. Sort the values from smallest to largest. The middle value is the median: half the data lie below it and half above. Now find the middle of the lower half, called the first quartile Q1, and the middle of the upper half, the third quartile Q3. Together with the minimum and maximum these make the five-number summary. Five numbers tell you where the centre is, how spread out the data are, and whether they lean to one side.',
-        'The box plot, introduced by the statistician John Tukey in the 1970s, draws these five numbers. The box runs from Q1 to Q3, so it contains the middle half of the data, and its length is the interquartile range, IQR = Q3 − Q1. The line inside the box is the median. The whiskers reach out to the smallest and largest values that are not outliers. By the usual rule a value is an outlier if it lies more than 1.5 × IQR below Q1 or above Q3; such values are drawn as separate dots. The sim lets you change the 1.5 multiplier, which shows that the rule is a sensible convention rather than a law: a smaller multiplier flags more points, a larger one flags fewer.',
-        'Type numbers into the box or pick a preset, and the plot, the dot plot underneath and the statistics panel update at once. The purple cross marks the mean, so you can compare it with the median: in the Skewed preset a few large values drag the mean well above the median, while the median barely moves. To find the quartiles the sim walks a quarter, a half and three quarters of the way along the sorted list, averaging two neighbours when the position falls between them. Many textbooks instead take the median of each half, which can give slightly different quartiles for the same data; both are accepted methods, so check which one your course uses.',
-        'A box plot is a summary, and summaries hide things. The Bimodal preset has two separate clusters, yet its box plot looks like a single wide box; only the dot plot reveals the gap, which is why the sim shows both. The dots are jittered up and down at random so that equal values do not hide each other; their vertical position carries no information. Finally, an outlier is just a value that is far from the rest, not necessarily a mistake: it may be a typing error, or the most interesting measurement in the whole set.',
+        'A long list of numbers is hard to take in. A box plot replaces it by five numbers. First put the values in order. The value in the middle is the median: half of the values lie below it and half above. With an even number of values, two of them stand in the middle, and the median lies halfway between them. Then find the middle of the lower half, the lower quartile Q1, and the middle of the upper half, the upper quartile Q3. Together with the smallest and the largest value these are the five numbers.',
+        'The box goes from Q1 to Q3, with a line at the median. The whiskers go from the box to the smallest and the largest value. So a box plot has four parts, and each part holds about a quarter of the data. The box holds the middle half. A long part does not mean that there are more values in it. It means that they lie further apart: they are more spread out. Where the values crowd together, the part is short.',
+        'The length of the box is the interquartile range, IQR = Q3 − Q1. It shows how far the middle half of the data is spread, and a single very large or very small value hardly changes it. The IQR also helps to find values that lie far from the others. The usual rule puts a fence 1.5 × IQR below Q1 and another one 1.5 × IQR above Q3. A value beyond a fence is called an outlier. It is drawn as a point of its own, and the whisker ends at the last value inside the fence. The number 1.5 is an agreement, not a law of nature. The American statistician John Tukey proposed this kind of plot in the 1970s.',
+        'An outlier is not always a mistake. Somebody may have typed a wrong number, but the value may also be true and interesting. So look first where it comes from. And remember that a box plot hides things: it does not show how many values there are, nor whether they form two separate groups. That is why it helps to look at the single dots as well.',
+        'There is more than one way to find quartiles. Here the quartiles are the medians of the two halves, and with an odd number of values the median belongs to neither half. Calculators and spreadsheets may give slightly different quartiles. In step 5 the whiskers go to the smallest and the largest value, as in many school books; in step 6 they stop at the fences. The pupils and their numbers in this sim are invented.',
       ],
       id: [
-        'Daftar bilangan yang panjang sulit dipahami sekilas, karena itu ahli statistik meringkasnya. Urutkan nilai dari terkecil ke terbesar. Nilai tengahnya adalah median: separuh data berada di bawahnya dan separuh di atasnya. Lalu cari nilai tengah dari separuh bawah, yang disebut kuartil pertama Q1, dan nilai tengah dari separuh atas, kuartil ketiga Q3. Bersama nilai minimum dan maksimum, kelimanya membentuk ringkasan lima angka. Lima angka ini memberi tahu di mana pusatnya, seberapa menyebar datanya, dan apakah data condong ke satu sisi.',
-        'Plot kotak, yang diperkenalkan ahli statistik John Tukey pada tahun 1970-an, menggambar kelima angka itu. Kotaknya membentang dari Q1 sampai Q3, sehingga berisi separuh tengah data, dan panjangnya adalah jangkauan antarkuartil, IQR = Q3 − Q1. Garis di dalam kotak adalah median. Kumisnya menjulur ke nilai terkecil dan terbesar yang bukan pencilan. Menurut aturan yang lazim, suatu nilai disebut pencilan jika berada lebih dari 1,5 × IQR di bawah Q1 atau di atas Q3; nilai seperti itu digambar sebagai titik terpisah. Simulasi ini membolehkan Anda mengubah pengali 1,5, yang menunjukkan bahwa aturan itu adalah kesepakatan yang masuk akal, bukan hukum: pengali lebih kecil menandai lebih banyak titik, pengali lebih besar menandai lebih sedikit.',
-        'Ketik bilangan ke dalam kotak atau pilih preset, dan plot, plot titik di bawahnya, serta panel statistik langsung terbarui. Tanda silang ungu menandai rata-rata, sehingga Anda bisa membandingkannya dengan median: pada preset Skewed beberapa nilai besar menarik rata-rata jauh di atas median, sementara median hampir tidak bergeser. Untuk menemukan kuartil, simulasi menelusuri seperempat, separuh, dan tiga perempat jalan sepanjang daftar terurut, dan merata-ratakan dua tetangga ketika posisinya jatuh di antara keduanya. Banyak buku pelajaran justru mengambil median tiap separuh, yang bisa memberi kuartil sedikit berbeda untuk data yang sama; keduanya metode yang diterima, jadi periksalah metode mana yang dipakai di kelas Anda.',
-        'Plot kotak adalah ringkasan, dan ringkasan menyembunyikan sesuatu. Preset Bimodal memiliki dua kelompok terpisah, tetapi plot kotaknya tampak seperti satu kotak lebar; hanya plot titik yang memperlihatkan celahnya, dan karena itulah simulasi menampilkan keduanya. Titik-titik digoyang naik-turun secara acak agar nilai yang sama tidak saling menutupi; posisi vertikalnya tidak membawa informasi. Terakhir, pencilan hanyalah nilai yang jauh dari yang lain, bukan berarti pasti kesalahan: bisa jadi salah ketik, atau justru pengukuran paling menarik dalam seluruh data.',
+        'Daftar angka yang panjang sulit dipahami. Diagram kotak garis menggantinya dengan lima angka. Mula-mula urutkan datanya. Nilai yang di tengah adalah median: separuh data berada di bawahnya dan separuh di atasnya. Jika banyaknya data genap, ada dua nilai di tengah, dan median terletak tepat di antara keduanya. Lalu cari nilai tengah bagian bawah, yaitu kuartil bawah Q1, dan nilai tengah bagian atas, yaitu kuartil atas Q3. Bersama nilai terkecil dan terbesar, itulah kelima angkanya.',
+        'Kotaknya terbentang dari Q1 sampai Q3, dengan garis di median. Kumisnya dari kotak ke nilai terkecil dan nilai terbesar. Jadi, diagram kotak garis mempunyai empat bagian, dan setiap bagian memuat kira-kira seperempat data. Kotaknya memuat separuh data yang di tengah. Bagian yang panjang tidak berarti datanya lebih banyak. Artinya, nilai-nilai di situ berjauhan: datanya lebih menyebar. Di tempat nilai-nilainya berdekatan, bagiannya pendek.',
+        'Panjang kotak disebut jangkauan interkuartil, IQR = Q3 − Q1. Ukuran ini menunjukkan seberapa menyebar separuh data yang di tengah, dan satu nilai yang sangat besar atau sangat kecil hampir tidak mengubahnya. IQR juga membantu mencari nilai yang jauh dari nilai lain. Menurut aturan yang lazim, ada pagar pada jarak 1,5 × IQR di bawah Q1 dan pagar lain 1,5 × IQR di atas Q3. Nilai di luar pagar disebut pencilan. Pencilan digambar sebagai titik tersendiri, dan kumisnya berakhir di nilai terakhir di dalam pagar. Angka 1,5 adalah kesepakatan, bukan hukum alam. Ahli statistika Amerika John Tukey mengusulkan diagram semacam ini pada tahun 1970-an.',
+        'Pencilan tidak selalu berarti kesalahan. Mungkin ada yang salah ketik, tetapi mungkin juga nilainya benar dan menarik. Jadi, periksa dulu dari mana asalnya. Ingat juga bahwa diagram kotak garis menyembunyikan beberapa hal: diagram ini tidak menunjukkan banyaknya data, dan tidak menunjukkan apakah datanya terbagi menjadi dua kelompok. Karena itu, ada baiknya titik-titiknya juga dilihat.',
+        'Ada beberapa cara menentukan kuartil. Di sini kuartil adalah median dari kedua bagian data, dan jika banyaknya data ganjil, median tidak ikut dalam kedua bagian itu. Kalkulator dan lembar sebar bisa memberikan kuartil yang sedikit berbeda. Pada langkah 5 kumisnya sampai ke nilai terkecil dan terbesar, seperti di banyak buku pelajaran; pada langkah 6 kumisnya dibatasi pagar. Siswa dan angka dalam simulasi ini adalah rekaan.',
       ],
     },
     figure: {
       caption: {
-        en: 'A box plot and the sorted data it summarises. The box spans Q1 to Q3 (the middle half, length IQR), the line is the median, whiskers reach the furthest values inside the fences at 1.5 × IQR from the box, and a value beyond a fence is drawn as an outlier dot.',
-        id: 'Plot kotak dan data terurut yang diringkasnya. Kotak membentang dari Q1 sampai Q3 (separuh tengah, panjang IQR), garisnya median, kumis mencapai nilai terjauh di dalam pagar 1,5 × IQR dari kotak, dan nilai di luar pagar digambar sebagai titik pencilan.',
+        en: 'Eleven values, first in a row and then on the number line. In the row all four parts are equally wide, two values each. On the number line the parts have different lengths, because the values on the right lie further apart.',
+        id: 'Sebelas nilai, mula-mula dalam barisan, lalu pada garis bilangan. Dalam barisan keempat bagiannya sama lebar, masing-masing dua nilai. Pada garis bilangan panjangnya berbeda, karena nilai-nilai di sebelah kanan lebih berjauhan.',
       },
       svg: (lang) => {
         const L = (en, id) => (lang === 'id' ? id : en);
-        const x = (v) => 30 + v * 3;
-        const data = [22, 27, 31, 36, 40, 43, 46, 48, 52, 55, 58, 63, 70, 82, 96];
-        const dots = data.map((v) => `<circle cx="${x(v)}" cy="60" r="4" fill="${v > 90 ? '#ef4444' : 'currentColor'}" opacity="${v > 90 ? 1 : 0.55}"/>`).join('');
+        const data = [2, 4, 5, 6, 8, 9, 12, 15, 19, 24, 30], C = ['#60a5fa', '#34d399', '#fbbf24', '#c084fc'];
+        const card = (i) => 35 + i * 30, X = (v) => 24 + v * 10.8, five = [[0, 2], [2, 5], [5, 9], [8, 19], [10, 30]];
+        const cards = data.map((v, i) => { const key = [2, 5, 8].includes(i); return `<rect x="${card(i) - 13}" y="32" width="26" height="25" rx="4" fill="${key ? 'currentColor' : 'none'}" stroke="currentColor" stroke-opacity=".6"/>${key ? `<text x="${card(i)}" y="50" class="b" style="fill:var(--color-bg,#fff)">${v}</text>` : `<text x="${card(i)}" y="50">${v}</text>`}`; }).join('');
+        const bars = [[0, 1], [3, 4], [6, 7], [9, 10]].map(([a, b], k) => `<rect x="${card(a) - 13}" y="62" width="${card(b) - card(a) + 26}" height="6" rx="3" fill="${C[k]}"/>`).join('');
+        const ends = [2, 5, 9, 19, 30], y = 176, h = 40;
+        const links = five.map(([i, v]) => `<path d="M${card(i)} 72 C${card(i)} 110 ${X(v)} 110 ${X(v)} ${v === 2 || v === 30 ? y + 8 : y - 2}" stroke="currentColor" stroke-opacity=".55" stroke-width="1.4" stroke-dasharray="4 3" fill="none"/>`).join('');
+        const lengths = ends.slice(1).map((b, k) => `<text x="${(X(ends[k]) + X(b)) / 2}" y="${y + h + 20}">${b - ends[k]}</text>`).join('');
         return `
-<svg viewBox="0 0 360 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${L('Box plot with its five-number summary and an outlier', 'Plot kotak dengan ringkasan lima angka dan sebuah pencilan')}">
-  <style>text{font:12px system-ui,sans-serif;fill:currentColor}.s{font-size:10px}.ax{stroke:currentColor;stroke-width:1;opacity:.5}.bx{stroke:#3b82f6;stroke-width:2;fill:#3b82f6;fill-opacity:.2}.w{stroke:#3b82f6;stroke-width:2}.f{stroke:#ef4444;stroke-width:1;stroke-dasharray:4 3;opacity:.8}</style>
-  <text x="30" y="20" font-weight="700">${L('Sorted data (n = 15)', 'Data terurut (n = 15)')}</text>
-  <text x="30" y="40" class="s" opacity=".7">${L('each dot is one value', 'tiap titik satu nilai')}</text>
-  ${dots}
-  <text x="${x(96)}" y="48" text-anchor="middle" fill="#ef4444" class="s">${L('outlier', 'pencilan')}</text>
-  <line x1="${x(40)}" y1="104" x2="${x(60)}" y2="104" class="w"/>
-  <line x1="${x(22)}" y1="124" x2="${x(40)}" y2="124" class="w"/>
-  <line x1="${x(22)}" y1="114" x2="${x(22)}" y2="134" class="w"/>
-  <line x1="${x(60)}" y1="124" x2="${x(82)}" y2="124" class="w"/>
-  <line x1="${x(82)}" y1="114" x2="${x(82)}" y2="134" class="w"/>
-  <rect x="${x(40)}" y="104" width="${x(60) - x(40)}" height="40" class="bx"/>
-  <line x1="${x(48)}" y1="104" x2="${x(48)}" y2="144" stroke="#f59e0b" stroke-width="3"/>
-  <circle cx="${x(96)}" cy="124" r="5" fill="#ef4444"/>
-  <line x1="${x(10)}" y1="96" x2="${x(10)}" y2="152" class="f"/>
-  <line x1="${x(90)}" y1="96" x2="${x(90)}" y2="152" class="f"/>
-  <text x="${x(10)}" y="92" text-anchor="middle" fill="#ef4444" class="s">Q1 − 1.5·IQR</text>
-  <text x="${x(90)}" y="92" text-anchor="middle" fill="#ef4444" class="s">Q3 + 1.5·IQR</text>
-  <line x1="30" y1="160" x2="340" y2="160" class="ax"/>
-  ${[0, 20, 40, 60, 80, 100].map((v) => `<line x1="${x(v)}" y1="160" x2="${x(v)}" y2="165" class="ax"/><text x="${x(v)}" y="177" text-anchor="middle" class="s" opacity=".7">${v}</text>`).join('')}
-  <text x="${x(22)}" y="196" text-anchor="middle" class="s">min</text>
-  <text x="${x(22)}" y="208" text-anchor="middle" class="s" font-weight="700">22</text>
-  <text x="${x(40)}" y="196" text-anchor="middle" fill="#3b82f6" class="s">Q1</text>
-  <text x="${x(40)}" y="208" text-anchor="middle" fill="#3b82f6" class="s" font-weight="700">40</text>
-  <text x="${x(48)}" y="196" text-anchor="middle" fill="#f59e0b" class="s">${L('median', 'median')}</text>
-  <text x="${x(48)}" y="208" text-anchor="middle" fill="#f59e0b" class="s" font-weight="700">48</text>
-  <text x="${x(60)}" y="196" text-anchor="middle" fill="#3b82f6" class="s">Q3</text>
-  <text x="${x(60)}" y="208" text-anchor="middle" fill="#3b82f6" class="s" font-weight="700">60</text>
-  <text x="${x(82)}" y="196" text-anchor="middle" class="s">${L('whisker end', 'ujung kumis')}</text>
-  <text x="${x(82)}" y="208" text-anchor="middle" class="s" font-weight="700">82</text>
-  <text x="30" y="232" class="s">${L('IQR = Q3 − Q1 = 20, so the fences are at 40 − 30 = 10 and 60 + 30 = 90; 96 lies outside.', 'IQR = Q3 − Q1 = 20, sehingga pagarnya di 40 − 30 = 10 dan 60 + 30 = 90; 96 berada di luar.')}</text>
+<svg viewBox="0 0 370 306" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${L('Eleven ordered values on cards, joined by lines with a box plot on a number line from 0 to 30', 'Sebelas nilai terurut pada kartu, dihubungkan dengan garis ke diagram kotak garis pada garis bilangan dari 0 sampai 30')}">
+  <style>text{font:15px system-ui,sans-serif;fill:currentColor;text-anchor:middle}.b{font-weight:700}</style>
+  <text x="${card(2)}" y="22" class="b">Q1</text><text x="${card(5)}" y="22" class="b">Median</text><text x="${card(8)}" y="22" class="b">Q3</text>
+  ${cards}${bars}${links}
+  <path d="M${X(2)} ${y + h / 2} H${X(5)}" stroke="${C[0]}" stroke-width="5"/><path d="M${X(19)} ${y + h / 2} H${X(30)}" stroke="${C[3]}" stroke-width="5"/>
+  <path d="M${X(2)} ${y + 9} V${y + h - 9} M${X(30)} ${y + 9} V${y + h - 9}" stroke="currentColor" stroke-width="2.4"/>
+  <rect x="${X(5)}" y="${y}" width="${X(9) - X(5)}" height="${h}" fill="${C[1]}"/><rect x="${X(9)}" y="${y}" width="${X(19) - X(9)}" height="${h}" fill="${C[2]}"/>
+  <rect x="${X(5)}" y="${y}" width="${X(19) - X(5)}" height="${h}" fill="none" stroke="currentColor" stroke-width="2"/>
+  <path d="M${X(9)} ${y} V${y + h}" stroke="#1e293b" stroke-width="4"/>
+  ${lengths}
+  <path d="M14 ${y + 98} H360" stroke="currentColor" stroke-width="1.6"/>
+  ${[0, 10, 20, 30].map((v) => `<path d="M${X(v)} ${y + 93} V${y + 104}" stroke="currentColor" stroke-width="1.6"/><text x="${X(v)}" y="${y + 121}">${v}</text>`).join('')}
+  <text x="185" y="${y + h + 38}">${L('length of each part', 'panjang setiap bagian')}</text>
 </svg>`;
       },
     },
     keyIdeas: {
       en: [
-        'The five-number summary (minimum, Q1, median, Q3, maximum) describes the centre, spread and skew of a data set with just five values.',
-        'The box holds the middle half of the data; its length, the IQR, is a measure of spread that outliers cannot distort.',
-        'A value more than 1.5 × IQR beyond the box is called an outlier and plotted as a separate dot; the whiskers stop at the furthest non-outlier.',
-        'The median is resistant to extreme values, while the mean is pulled toward them, so comparing the two reveals skew.',
-        'A box plot hides the shape inside the box, such as two separate clusters, so look at the raw dots as well.',
+        'Order the data first. The median is the middle value; Q1 and Q3 are the middles of the lower and the upper half.',
+        'A box plot shows five numbers: the smallest value, Q1, the median, Q3 and the largest value.',
+        'The box holds the middle half of the data. Each of the four parts holds about a quarter.',
+        'A longer part means more spread, not more data.',
+        'IQR = Q3 − Q1. A value more than 1.5 × IQR away from the box is called an outlier. Check it before you leave it out.',
+        'A box plot hides how many values there are and whether they form separate groups.',
       ],
       id: [
-        'Ringkasan lima angka (minimum, Q1, median, Q3, maksimum) menggambarkan pusat, sebaran, dan kecondongan data hanya dengan lima nilai.',
-        'Kotak berisi separuh tengah data; panjangnya, IQR, adalah ukuran sebaran yang tidak bisa diganggu pencilan.',
-        'Nilai yang lebih dari 1,5 × IQR di luar kotak disebut pencilan dan digambar sebagai titik terpisah; kumis berhenti di nilai bukan-pencilan yang terjauh.',
-        'Median tahan terhadap nilai ekstrem, sedangkan rata-rata tertarik ke arahnya, sehingga membandingkan keduanya memperlihatkan kecondongan.',
-        'Plot kotak menyembunyikan bentuk di dalam kotak, misalnya dua kelompok terpisah, jadi perhatikan juga titik-titik data mentahnya.',
+        'Urutkan data lebih dulu. Median adalah nilai tengah; Q1 dan Q3 adalah nilai tengah bagian bawah dan bagian atas.',
+        'Diagram kotak garis menunjukkan lima angka: nilai terkecil, Q1, median, Q3, dan nilai terbesar.',
+        'Kotaknya memuat separuh data yang di tengah. Setiap bagian dari keempat bagiannya memuat kira-kira seperempat data.',
+        'Bagian yang lebih panjang berarti datanya lebih menyebar, bukan lebih banyak.',
+        'IQR = Q3 − Q1. Nilai yang jaraknya lebih dari 1,5 × IQR dari kotak disebut pencilan. Periksa dulu sebelum membuangnya.',
+        'Diagram kotak garis tidak menunjukkan banyaknya data dan tidak menunjukkan apakah datanya terbagi menjadi beberapa kelompok.',
       ],
     },
     vocabulary: {
       en: [
-        ['Median', 'The middle value of the sorted data; half the values are below it and half above.'],
-        ['Quartiles (Q1, Q3)', 'The values one quarter and three quarters of the way through the sorted data; they enclose the middle half.'],
-        ['Interquartile range (IQR)', 'Q3 − Q1, the length of the box; a measure of spread based on the middle half of the data.'],
-        ['Whisker', 'The line from the box out to the smallest or largest value that is not an outlier.'],
-        ['Outlier', 'A value more than 1.5 × IQR (or the chosen multiplier) below Q1 or above Q3.'],
-        ['Fence', 'The cut-off at Q1 − 1.5 × IQR or Q3 + 1.5 × IQR beyond which values count as outliers.'],
-        ['Skewed', 'A distribution with a longer tail on one side, which shows as unequal whiskers and a median off-centre in the box.'],
+        ['Median', 'The value in the middle of the ordered data.'],
+        ['Quartiles', 'Three values that cut the ordered data into four parts with equally many values: Q1, the median (Q2) and Q3.'],
+        ['Range', 'The largest value minus the smallest value.'],
+        ['Interquartile range (IQR)', 'Q3 − Q1, the length of the box.'],
+        ['Whisker', 'The line from the box to the smallest or the largest value, or to the last value inside the fence.'],
+        ['Fence', 'A border 1.5 × IQR away from the box.'],
+        ['Outlier', 'A value beyond a fence.'],
+        ['Spread', 'How far apart the values lie.'],
       ],
       id: [
-        ['Median', 'Nilai tengah dari data terurut; separuh nilai berada di bawahnya dan separuh di atasnya.'],
-        ['Kuartil (Q1, Q3)', 'Nilai pada seperempat dan tiga perempat jalan dalam data terurut; keduanya mengurung separuh tengah.'],
-        ['Jangkauan antarkuartil (IQR)', 'Q3 − Q1, panjang kotak; ukuran sebaran berdasarkan separuh tengah data.'],
-        ['Kumis', 'Garis dari kotak ke nilai terkecil atau terbesar yang bukan pencilan.'],
-        ['Pencilan', 'Nilai yang lebih dari 1,5 × IQR (atau pengali yang dipilih) di bawah Q1 atau di atas Q3.'],
-        ['Pagar', 'Batas pada Q1 − 1,5 × IQR atau Q3 + 1,5 × IQR; nilai di luarnya dihitung sebagai pencilan.'],
-        ['Condong (skewed)', 'Distribusi dengan ekor lebih panjang di satu sisi, yang tampak sebagai kumis tak sama panjang dan median tidak di tengah kotak.'],
+        ['Median', 'Nilai yang di tengah setelah data diurutkan.'],
+        ['Kuartil', 'Tiga nilai yang membagi data terurut menjadi empat bagian yang sama banyak: Q1, median (Q2), dan Q3.'],
+        ['Jangkauan', 'Nilai terbesar dikurangi nilai terkecil.'],
+        ['Jangkauan interkuartil (IQR)', 'Q3 − Q1, yaitu panjang kotak. Disebut juga hamparan atau jangkauan antarkuartil.'],
+        ['Kumis', 'Garis dari kotak ke nilai terkecil atau terbesar, atau ke nilai terakhir di dalam pagar.'],
+        ['Pagar', 'Batas yang berjarak 1,5 × IQR dari kotak.'],
+        ['Pencilan', 'Nilai di luar pagar.'],
+        ['Sebaran', 'Seberapa berjauhan nilai-nilai suatu data.'],
       ],
     },
     misconceptions: {
       en: [
-        ['The whiskers always go to the minimum and maximum.', 'Only when there are no outliers. Otherwise each whisker stops at the most extreme value inside the fence, and the outliers are drawn as separate dots beyond it.'],
-        ['A longer part of the box contains more data.', 'Each quarter of the box plot (whisker, half-box, half-box, whisker) holds about a quarter of the data. A long section means those values are spread out, not that there are more of them.'],
-        ['An outlier is a wrong measurement that should be deleted.', 'The 1.5 × IQR rule only flags values that are unusually far from the rest. Some are errors, but many are real and important; investigate before removing anything.'],
-        ['The median line is the average.', 'The median is the middle value; the mean is the arithmetic average, shown in the sim as a purple cross. They coincide only for roughly symmetric data.'],
+        ['A longer part of the box plot holds more data.', 'Every part holds about a quarter of the data. In a long part the values are only further apart.'],
+        ['The line in the box is the average.', 'It is the median, the value in the middle. The average (mean) can lie somewhere else, above all when a few values are very large or very small.'],
+        ['The median lies in the middle of the box.', 'Only when the values on both sides of it are spread equally. In "Time to school" it lies far to the left.'],
+        ['An outlier is a mistake and must be left out.', 'The rule only says that the value lies far from the others. Check it first. A slow runner may have fallen, and that did happen.'],
       ],
       id: [
-        ['Kumis selalu menjulur ke nilai minimum dan maksimum.', 'Hanya jika tidak ada pencilan. Jika ada, tiap kumis berhenti di nilai paling ekstrem di dalam pagar, dan pencilan digambar sebagai titik terpisah di luarnya.'],
-        ['Bagian kotak yang lebih panjang berisi lebih banyak data.', 'Tiap perempat dari plot kotak (kumis, setengah kotak, setengah kotak, kumis) berisi sekitar seperempat data. Bagian yang panjang berarti nilainya tersebar, bukan jumlahnya lebih banyak.'],
-        ['Pencilan adalah pengukuran yang salah dan harus dihapus.', 'Aturan 1,5 × IQR hanya menandai nilai yang luar biasa jauh dari yang lain. Sebagian memang kesalahan, tetapi banyak yang nyata dan penting; selidiki dulu sebelum menghapus apa pun.'],
-        ['Garis median adalah rata-rata.', 'Median adalah nilai tengah; rata-rata adalah hasil pembagian jumlah dengan banyaknya data, ditampilkan di simulasi sebagai tanda silang ungu. Keduanya berimpit hanya untuk data yang kira-kira simetris.'],
+        ['Bagian diagram yang lebih panjang memuat data lebih banyak.', 'Setiap bagian memuat kira-kira seperempat data. Di bagian yang panjang, nilai-nilainya hanya lebih berjauhan.'],
+        ['Garis di dalam kotak adalah rata-rata.', 'Garis itu adalah median, nilai yang di tengah. Rata-rata bisa terletak di tempat lain, terutama jika ada beberapa nilai yang sangat besar atau sangat kecil.'],
+        ['Median selalu di tengah kotak.', 'Hanya jika nilai di kedua sisinya sama menyebar. Pada "Waktu ke sekolah" median terletak jauh di kiri.'],
+        ['Pencilan adalah kesalahan dan harus dibuang.', 'Aturan itu hanya mengatakan bahwa nilainya jauh dari nilai lain. Periksa dulu. Pelari yang lambat mungkin jatuh, dan itu memang terjadi.'],
       ],
     },
     realWorld: {
       en: [
-        'Teachers compare test results of several classes with side-by-side box plots: the medians show which class scored higher, the boxes show which was more consistent.',
-        'Weather services report temperature or rainfall as box plots by month, so a record-breaking day appears as an outlier dot.',
-        'Doctors use percentile charts, which are quartiles and other percentiles of children\'s heights and weights, to check whether a child is growing typically.',
-        'Quality inspectors in factories track part dimensions with box plots; a widening box or new outliers warn that a machine is drifting.',
+        'A teacher draws the box plots of two classes above each other. The medians show which class scored higher, the boxes show which class lies closer together.',
+        'Some growth charts for children have a line for the lower and for the upper quartile. About a quarter of all children of that age are shorter than the lower line.',
+        'A bus company looks at the box plot of its delays: a long whisker on the right means that some buses come very late.',
+        'Weather services compare the daily rainfall of different months with box plots. A day with extreme rain stands out as a point of its own.',
       ],
       id: [
-        'Guru membandingkan hasil ulangan beberapa kelas dengan plot kotak berdampingan: median menunjukkan kelas mana yang nilainya lebih tinggi, kotak menunjukkan kelas mana yang lebih konsisten.',
-        'Badan meteorologi melaporkan suhu atau curah hujan sebagai plot kotak per bulan, sehingga hari yang memecahkan rekor tampak sebagai titik pencilan.',
-        'Dokter memakai grafik persentil, yaitu kuartil dan persentil lain dari tinggi dan berat badan anak, untuk memeriksa apakah seorang anak tumbuh normal.',
-        'Pemeriksa mutu di pabrik memantau ukuran komponen dengan plot kotak; kotak yang melebar atau pencilan baru memperingatkan bahwa mesin mulai menyimpang.',
+        'Seorang guru menggambar diagram kotak garis dua kelas berdampingan. Mediannya menunjukkan kelas mana yang nilainya lebih tinggi, kotaknya menunjukkan kelas mana yang nilainya lebih berdekatan.',
+        'Pada beberapa grafik pertumbuhan anak ada garis untuk kuartil bawah dan kuartil atas. Kira-kira seperempat dari semua anak seusia itu lebih pendek daripada garis bawah.',
+        'Perusahaan bus melihat diagram kotak garis dari keterlambatan busnya: kumis yang panjang di kanan berarti ada bus yang datang sangat terlambat.',
+        'Badan cuaca membandingkan curah hujan harian pada bulan-bulan yang berbeda dengan diagram kotak garis. Hari dengan hujan ekstrem tampak sebagai titik tersendiri.',
       ],
     },
     questions: {
       en: [
-        { q: 'Find the five-number summary and IQR of 3, 5, 6, 8, 9, 11, 12, 15, 20. Is 20 an outlier by the 1.5 × IQR rule?', a: 'The data are already sorted and n = 9. Median = 9 (the 5th value). Q1 = 6 and Q3 = 12 (a quarter and three quarters of the way along, which here land exactly on the 3rd and 7th values). Min = 3, max = 20, IQR = 12 − 6 = 6. Upper fence = 12 + 1.5 × 6 = 21, so 20 is inside the fence and is not an outlier; the upper whisker reaches 20.' },
-        { q: 'Load the "With outliers" preset. Which values are flagged, and why does the mean differ from the median?', a: 'Q1 = 53.5, median = 57, Q3 = 60.5, so IQR = 7 and the upper fence is 60.5 + 10.5 = 71. The values 100 and 110 lie beyond it and are flagged; the upper whisker stops at 62. The mean is about 62.5, well above the median 57, because the two large values add a lot to the total but only count as two of the fifteen positions when finding the middle.' },
-        { q: 'With the "Skewed" preset, slide the IQR multiplier from 1.5 up to 3. What happens to the outlier, and what does that tell you about the rule?', a: 'At 1.5 the fence is 31.5 + 1.5 × 17 = 57, so 78 is an outlier. At 3 the fence moves to 31.5 + 51 = 82.5 and 78 is no longer flagged; the whisker now extends to it. The data have not changed, only the threshold, which shows that "outlier" depends on a chosen convention and should always be reported with it.' },
+        { q: 'Find the five numbers for 3, 5, 6, 8, 9, 11, 12, 15, 20. Is 20 an outlier?', a: 'There are 9 values, so the median is the 5th: 9. Lower half 3, 5, 6, 8: Q1 = (5 + 6) ÷ 2 = 5.5. Upper half 11, 12, 15, 20: Q3 = (12 + 15) ÷ 2 = 13.5. The smallest value is 3, the largest 20. IQR = 13.5 − 5.5 = 8, so the upper fence lies at 13.5 + 12 = 25.5. The value 20 lies inside, so it is no outlier. You can type the numbers into the sim to check this.' },
+        { q: 'Look at "Heights, a sports club". What can you see in the row of pupils that the box plot does not show?', a: 'There are two groups: seven small children of up to 124 cm and eight big ones from 156 cm. Nobody has a height in between. The box plot shows one wide box from 118 to 164 cm, as if there were heights everywhere in it.' },
+        { q: 'Why does the median hardly change when one value becomes very large, while the mean does change?', a: 'For the median only the place in the row counts. The largest value stays in the last place, however large it is. For the mean all values are added, so a very large value pulls it up.' },
       ],
       id: [
-        { q: 'Tentukan ringkasan lima angka dan IQR dari 3, 5, 6, 8, 9, 11, 12, 15, 20. Apakah 20 pencilan menurut aturan 1,5 × IQR?', a: 'Data sudah terurut dan n = 9. Median = 9 (nilai ke-5). Q1 = 6 dan Q3 = 12 (seperempat dan tiga perempat jalan, yang di sini tepat jatuh pada nilai ke-3 dan ke-7). Min = 3, maks = 20, IQR = 12 − 6 = 6. Pagar atas = 12 + 1,5 × 6 = 21, sehingga 20 masih di dalam pagar dan bukan pencilan; kumis atas mencapai 20.' },
-        { q: 'Muat preset "With outliers". Nilai mana yang ditandai, dan mengapa rata-rata berbeda dari median?', a: 'Q1 = 53,5, median = 57, Q3 = 60,5, sehingga IQR = 7 dan pagar atas 60,5 + 10,5 = 71. Nilai 100 dan 110 berada di luarnya dan ditandai; kumis atas berhenti di 62. Rata-ratanya sekitar 62,5, jauh di atas median 57, karena dua nilai besar itu menambah banyak pada jumlah total tetapi hanya terhitung sebagai dua dari lima belas posisi saat mencari nilai tengah.' },
-        { q: 'Dengan preset "Skewed", geser pengali IQR dari 1,5 ke 3. Apa yang terjadi pada pencilan, dan apa artinya bagi aturan itu?', a: 'Pada 1,5 pagarnya 31,5 + 1,5 × 17 = 57, sehingga 78 adalah pencilan. Pada 3 pagarnya bergeser ke 31,5 + 51 = 82,5 dan 78 tidak lagi ditandai; kumis kini menjulur sampai ke sana. Datanya tidak berubah, hanya ambangnya, yang menunjukkan bahwa "pencilan" bergantung pada kesepakatan yang dipilih dan harus selalu dilaporkan bersama ambang itu.' },
+        { q: 'Tentukan lima angka untuk 3, 5, 6, 8, 9, 11, 12, 15, 20. Apakah 20 pencilan?', a: 'Ada 9 data, jadi median adalah data ke-5, yaitu 9. Bagian bawah 3, 5, 6, 8: Q1 = (5 + 6) : 2 = 5,5. Bagian atas 11, 12, 15, 20: Q3 = (12 + 15) : 2 = 13,5. Nilai terkecilnya 3, terbesarnya 20. IQR = 13,5 − 5,5 = 8, jadi pagar atas di 13,5 + 12 = 25,5. Nilai 20 masih di dalam pagar, jadi bukan pencilan. Kamu dapat memeriksanya dengan mengetik angka ini di simulasi.' },
+        { q: 'Lihat "Tinggi badan, klub olahraga". Apa yang terlihat pada barisan siswa, tetapi tidak terlihat pada diagram kotak garis?', a: 'Ada dua kelompok: tujuh anak kecil yang tingginya paling besar 124 cm dan delapan anak besar mulai dari 156 cm. Tidak ada yang tingginya di antara itu. Diagramnya menampilkan satu kotak lebar dari 118 sampai 164 cm, seolah-olah ada siswa di setiap tinggi badan itu.' },
+        { q: 'Mengapa median hampir tidak berubah jika satu nilai menjadi sangat besar, sedangkan rata-rata berubah?', a: 'Untuk median, yang penting hanya urutannya. Nilai terbesar tetap di urutan terakhir, sebesar apa pun nilainya. Untuk rata-rata, semua nilai dijumlahkan, sehingga satu nilai yang sangat besar menarik rata-rata ke atas.' },
       ],
+    },
+    quiz: {
+      en: [
+        { q: 'Choose "50 m run". What is the median of the twelve times?', options: [
+          { text: '8.7 s', why: 'That is the 6th time. With twelve values two stand in the middle, so the 7th counts as well.' },
+          { text: '8.8 s', why: 'Right. The 6th and the 7th time are 8.7 s and 8.9 s, and 8.8 s lies halfway between them.', right: true },
+          { text: '9.0 s', why: 'That is the mean, rounded. The one slow run pulls it up.' },
+        ] },
+        { q: 'A box plot shows how long people waited at a clinic. The right half of the box is three times as long as the left half. What does that mean?', options: [
+          { text: 'Three times as many people are in the right half.', why: 'Both halves of the box hold about a quarter of the people.' },
+          { text: 'Most people waited longer than the median.', why: 'Half of the people waited longer than the median, whatever the box looks like.' },
+          { text: 'Somebody made a mistake with the clock.', why: 'Boxes like this are common. Waiting times often have a long side.' },
+          { text: 'In the right half the waiting times lie further apart.', why: 'Right. The number of people is about the same, but their times are more spread out.', right: true },
+        ] },
+        { q: 'Nine players scored 4, 5, 7, 8, 10, 11, 13, 14 and 20 points. What is Q1, by the way of this sim?', options: [
+          { text: '6 points', why: 'Right. The median 10 is left out. The lower half is 4, 5, 7, 8, and its middle is (5 + 7) ÷ 2 = 6.', right: true },
+          { text: '7 points', why: 'You get this when you count the median 10 as part of the lower half.' },
+          { text: '8 points', why: 'This is a quarter of the way from 4 to 20 on the number line. For quartiles you count values, not distances.' },
+        ] },
+        { q: 'In a list of heights, 85 cm is marked as an outlier. It belongs to a class of 13-year-olds. What should you do first?', options: [
+          { text: 'Delete it, because outliers are always wrong.', why: 'The rule only says that the value lies far from the others.' },
+          { text: 'Find out where the number comes from.', why: 'Right. Perhaps somebody measured while sitting or typed a wrong digit. When the value is true, it stays.', right: true },
+          { text: 'Make the fences wider until it is no longer an outlier.', why: 'Then you change the rule until the result suits you. The strange number is still there.' },
+        ] },
+      ],
+      id: [
+        { q: 'Pilih "Lari 50 m". Berapa median kedua belas waktu itu?', options: [
+          { text: '8,7 detik', why: 'Itu waktu ke-6. Dengan dua belas data ada dua nilai di tengah, jadi data ke-7 juga ikut dihitung.' },
+          { text: '8,8 detik', why: 'Benar. Waktu ke-6 dan ke-7 adalah 8,7 detik dan 8,9 detik, dan 8,8 detik terletak tepat di antaranya.', right: true },
+          { text: '9,0 detik', why: 'Itu rata-ratanya setelah dibulatkan. Satu pelari yang lambat menariknya ke atas.' },
+        ] },
+        { q: 'Sebuah diagram kotak garis menunjukkan lama orang menunggu di klinik. Separuh kanan kotaknya tiga kali lebih panjang daripada separuh kirinya. Apa artinya?', options: [
+          { text: 'Di separuh kanan ada tiga kali lebih banyak orang.', why: 'Kedua separuh kotak itu masing-masing memuat kira-kira seperempat dari semua orang.' },
+          { text: 'Sebagian besar orang menunggu lebih lama daripada median.', why: 'Separuh dari semua orang menunggu lebih lama daripada median, seperti apa pun bentuk kotaknya.' },
+          { text: 'Ada yang salah membaca jam.', why: 'Kotak seperti ini biasa. Waktu tunggu sering mempunyai satu sisi yang panjang.' },
+          { text: 'Di separuh kanan, lama menunggunya lebih berjauhan.', why: 'Benar. Banyak orangnya kira-kira sama, tetapi waktunya lebih menyebar.', right: true },
+        ] },
+        { q: 'Sembilan pemain mendapat 4, 5, 7, 8, 10, 11, 13, 14, dan 20 poin. Berapa Q1 menurut cara simulasi ini?', options: [
+          { text: '6 poin', why: 'Benar. Median 10 tidak diikutkan. Bagian bawahnya 4, 5, 7, 8, dan nilai tengahnya (5 + 7) : 2 = 6.', right: true },
+          { text: '7 poin', why: 'Kamu mendapat ini jika median 10 ikut dihitung dalam bagian bawah.' },
+          { text: '8 poin', why: 'Ini seperempat jarak dari 4 ke 20 pada garis bilangan. Untuk kuartil, yang dihitung adalah banyaknya data, bukan jaraknya.' },
+        ] },
+        { q: 'Dalam daftar tinggi badan siswa berumur 13 tahun, 85 cm ditandai sebagai pencilan. Apa yang sebaiknya kamu lakukan lebih dulu?', options: [
+          { text: 'Menghapusnya, karena pencilan selalu salah.', why: 'Aturan itu hanya mengatakan bahwa nilainya jauh dari nilai lain.' },
+          { text: 'Mencari tahu dari mana angka itu berasal.', why: 'Benar. Mungkin ada yang diukur sambil duduk atau ada angka yang salah ketik. Jika nilainya memang benar, nilai itu tetap dipakai.', right: true },
+          { text: 'Menggeser pagar sampai nilai itu bukan pencilan lagi.', why: 'Dengan begitu kamu mengubah aturan sampai hasilnya cocok. Angka yang aneh itu tetap ada.' },
+        ] },
+      ],
+    },
+    teacher: {
+      en: {
+        goal: 'Students read a box plot correctly: each part holds about a quarter of the data, and its length shows how far the values are spread.',
+        time: 'One lesson of 35 to 40 minutes for steps 1 to 5 and the lab. Fences, "Try this" and the quiz fit into a second lesson.',
+        before: [
+          'Let 11 or 15 students stand in a row by height. Who stands in the middle? Who stands in the middle of each half?',
+          'Let each student write the prediction. Do not say yet who is right.',
+        ],
+        during: [
+          'Go through steps 1 to 5 together with "Heights, class 8". Before each step ask what will come next.',
+          'Then pairs do the lab: one presses the parts, the other compares the colours in the row with the colours in the box plot.',
+          'Ask while they work: where do the pupils stand close together on the number line, and where not?',
+        ],
+        after: 'Collect the sentences from the conclusion. Then draw a box plot with one very long part on the board and ask what the data could be.',
+        answers: [
+          'Lab, "Time to school": the parts are 3, 4, 12 and 16 min long, with 3 pupils in each. "Heights, class 8": 8, 6, 5 and 11 cm, again 3 pupils in each. The other three of the 15 stand exactly on Q1, the median and Q3.',
+          'Conclusion: a long part tells that the values lie far apart. It does not tell that there are more pupils in it.',
+          'Task 1: the box of class 5 (132 to 143 cm) lies completely to the left of the box of class 8 (149 to 160 cm). The boxes are equally long, 11 cm. One pupil of class 5, with 158 cm, is taller than the median of class 8, 155 cm.',
+          'Task 2: only the largest value changes, from 171 to 190 cm. Q1, the median and Q3 stay at 149, 155 and 160 cm. The mean rises from 154.9 to 156.2 cm. In step 6 the fence stands at 176.5 cm, so 190 cm is an outlier and the whisker ends at 166 cm.',
+          'Task 3: Q1 must be equal to the smallest value and Q3 to the largest. With 5 to 7 numbers it is enough that the smallest two are equal and the largest two are equal, for example 2 2 4 6 6. With more numbers, more of them must be equal: with 15 numbers four at each end.',
+          'The other sets: "50 m run" has 12 values, median 8.8 s, Q1 = 8.25 s, Q3 = 9.4 s, and 12.4 s is an outlier. With the place (n + 1) ÷ 4, which some books use, Q1 would be 8.175 s and Q3 9.45 s; for the sets with 15 values both ways give the same. "Heights, a sports club" has two groups that the box plot hides.',
+        ],
+        listen: '"The box is longer here, so there are more pupils." Let the student press this part and count the pupils in the row. Also "The line is the average." Compare the median and the mean below the picture.',
+        oneDevice: 'Project the sim. Before you press a part, everyone shows with fingers how many pupils will be in it. Then one student counts them on the screen. Two students write the table on the board.',
+      },
+      id: {
+        goal: 'Siswa membaca diagram kotak garis dengan benar: setiap bagian memuat kira-kira seperempat data, dan panjangnya menunjukkan seberapa menyebar nilainya.',
+        time: 'Satu jam pelajaran (35 sampai 40 menit) untuk langkah 1 sampai 5 dan lab. Pagar, "Coba ini", dan "Uji dirimu" cukup untuk satu jam pelajaran lagi.',
+        before: [
+          'Minta 11 atau 15 siswa berbaris menurut tinggi badan. Siapa yang berdiri di tengah? Siapa yang berdiri di tengah setiap separuh barisan?',
+          'Minta setiap siswa menulis prediksi. Jangan dulu mengatakan siapa yang benar.',
+        ],
+        during: [
+          'Ikuti langkah 1 sampai 5 bersama-sama dengan "Tinggi badan, kelas 8". Sebelum setiap langkah, tanyakan apa yang akan muncul.',
+          'Lalu siswa mengerjakan lab berpasangan: satu menekan tombol bagian, satu membandingkan warna di barisan dengan warna di diagram.',
+          'Tanyakan saat mereka bekerja: di mana titik-titik pada garis bilangan berdekatan, dan di mana berjauhan?',
+        ],
+        after: 'Kumpulkan kalimat simpulan siswa. Lalu gambarlah di papan tulis diagram kotak garis dengan satu bagian yang sangat panjang, dan tanyakan data apa yang mungkin menghasilkannya.',
+        answers: [
+          'Lab, "Waktu ke sekolah": panjang bagiannya 3, 4, 12, dan 16 menit, masing-masing dengan 3 siswa. "Tinggi badan, kelas 8": 8, 6, 5, dan 11 cm, juga masing-masing 3 siswa. Tiga siswa lain dari 15 siswa itu tepat di Q1, median, dan Q3.',
+          'Simpulan: bagian yang panjang menunjukkan bahwa nilainya berjauhan. Panjangnya tidak menunjukkan bahwa siswanya lebih banyak.',
+          'Tugas 1: kotak kelas 5 (132 sampai 143 cm) seluruhnya di sebelah kiri kotak kelas 8 (149 sampai 160 cm). Kedua kotak sama panjang, 11 cm. Satu siswa kelas 5, dengan tinggi 158 cm, lebih tinggi daripada median kelas 8, yaitu 155 cm.',
+          'Tugas 2: hanya nilai terbesar yang berubah, dari 171 menjadi 190 cm. Q1, median, dan Q3 tetap 149, 155, dan 160 cm. Rata-ratanya naik dari 154,9 menjadi 156,2 cm. Pada langkah 6 pagarnya di 176,5 cm, jadi 190 cm adalah pencilan dan kumisnya berakhir di 166 cm.',
+          'Tugas 3: Q1 harus sama dengan nilai terkecil dan Q3 sama dengan nilai terbesar. Dengan 5 sampai 7 angka, cukup jika dua angka terkecil sama dan dua angka terbesar sama, misalnya 2 2 4 6 6. Jika angkanya lebih banyak, makin banyak pula angka yang harus sama: dengan 15 angka, empat di setiap ujung.',
+          'Data lain: "Lari 50 m" memuat 12 data, median 8,8 detik, Q1 = 8,25 detik, Q3 = 9,4 detik, dan 12,4 detik adalah pencilan. Dengan letak data ke-(n + 1) : 4, yang dipakai di beberapa buku, Q1 menjadi 8,175 detik dan Q3 9,45 detik; untuk data yang banyaknya 15 kedua cara memberikan hasil yang sama. "Tinggi badan, klub olahraga" terbagi menjadi dua kelompok yang tidak terlihat pada diagram.',
+        ],
+        listen: '"Kotaknya lebih panjang di sini, jadi siswanya lebih banyak." Minta siswa menekan bagian itu dan menghitung siswa di barisan. Juga "Garis itu rata-rata." Bandingkan median dan rata-rata di bawah gambar.',
+        oneDevice: 'Tampilkan simulasi dengan proyektor. Sebelum tombol bagian ditekan, semua siswa menunjukkan dengan jari berapa siswa yang ada di bagian itu. Lalu satu siswa menghitungnya di layar. Dua siswa menulis tabel di papan tulis.',
+      },
     },
   },
 };

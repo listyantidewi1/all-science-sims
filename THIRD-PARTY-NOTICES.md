@@ -2,8 +2,9 @@
 
 All-Science Sims is licensed under the PolyForm Noncommercial License 1.0.0 (see [LICENSE](LICENSE)). The Python
 interpreter used by the programming sims, and three of those sims, contain code adapted from the open-source projects
-listed below, the built site contains a small helper from Vite, the microscope shows photographs by others, and two
-space sims show maps by NASA. Those parts stay under their own licenses, which
+listed below, the built site contains a small helper from Vite, the microscope shows photographs by others, seven
+space sims show pictures by NASA, and one sim shows volcanoes made from public height data and satellite pictures.
+Those parts stay under their own licenses, which
 are reproduced or linked here. All of these licenses allow use, modification and redistribution, including in commercial products, as long as
 their notices are kept. They apply to the files named below in addition to LICENSE, and LICENSE does not restrict
 any right that they grant for those parts.
@@ -19,7 +20,8 @@ any right that they grant for those parts.
 | [matplotlib](#7-matplotlib) | `src/sims/computer-science/class-data-charts/sim.js` | Matplotlib License (PSF-based) |
 | [Vite](#8-vite) | the built site only | MIT |
 | [Microscope photographs](#9-microscope-photographs) | `src/sims/biology/microscope/photos/` | CC0 1.0; one picture CC BY 4.0 |
-| [NASA maps of the Earth and the Moon](#10-nasa-maps-of-the-earth-and-the-moon) | `src/sims/earth-space/day-and-night/`, `src/sims/earth-space/moon-phases/` | NASA images, generally not under copyright in the United States |
+| [NASA pictures of the Earth, the Moon and the planets](#10-nasa-pictures-of-the-earth-the-moon-and-the-planets) | `day-and-night`, `earth-interior`, `earth-rotation-revolution`, `eclipses`, `moon-phases`, `seasons` and `solar-system` in `src/sims/earth-space/` | NASA images, generally not under copyright in the United States |
+| [Heights and satellite pictures of six volcanoes](#11-heights-and-satellite-pictures-of-six-volcanoes) | `src/sims/earth-space/volcano-types/` | public data; the sources must be named |
 
 ---
 
@@ -291,8 +293,8 @@ educational and factual use; commercial use must not suggest that NASA endorses 
 
 | Files | Made from | Changes |
 | --- | --- | --- |
-| `day-and-night/earth.webp`, `earth-rotation-revolution/earth.webp`, the Earth in `moon-phases/above.webp` | [Blue Marble Next Generation](https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/base-topography-bathymetry/), September 2004: Reto Stöckli, NASA Earth Observatory (NASA Goddard Space Flight Center) | smaller and brighter |
-| `day-and-night/night.webp`, `earth-rotation-revolution/night.webp` | [Black Marble 2016](https://science.nasa.gov/earth/earth-observatory/earth-at-night/maps/): NASA Earth Observatory | smaller |
+| `day-and-night/earth.webp`, `earth-rotation-revolution/earth.webp`, `seasons/earth.webp`, `earth-interior/globe.webp`, the Earth in `moon-phases/above.webp` | [Blue Marble Next Generation](https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/base-topography-bathymetry/), September 2004: Reto Stöckli, NASA Earth Observatory (NASA Goddard Space Flight Center) | smaller and brighter; in `earth-interior` drawn as a ball and cut open |
+| `day-and-night/night.webp`, `earth-rotation-revolution/night.webp`, `seasons/night.webp` | [Black Marble 2016](https://science.nasa.gov/earth/earth-observatory/earth-at-night/maps/): NASA Earth Observatory | smaller |
 | `moon-phases/moon.webp`, the Moon in `moon-phases/above.webp` | [CGI Moon Kit](https://science.nasa.gov/svs/cgi-moon-kit/): NASA's Scientific Visualization Studio, Ernie Wright (USRA) and Noah Petro (NASA/GSFC), with data from the camera LROC of the Lunar Reconnaissance Orbiter (Arizona State University) | more contrast |
 | `moon-phases/relief.webp` | the height map of the same kit, with data from the instrument LOLA of the Lunar Reconnaissance Orbiter | slopes computed from the heights |
 | `eclipses/earth.webp` | [Blue Marble Next Generation](https://science.nasa.gov/earth/earth-observatory/blue-marble-next-generation/): Reto Stöckli, NASA Earth Observatory (NASA Goddard Space Flight Center) | smaller |
@@ -307,4 +309,21 @@ educational and factual use; commercial use must not suggest that NASA endorses 
 | the same file, Neptune | [PIA01492](https://images.nasa.gov/details/PIA01492): NASA/JPL | cut out, smaller |
 | the same file, Pluto | [PIA19857](https://images.nasa.gov/details/PIA19857): NASA/Johns Hopkins University Applied Physics Laboratory/Southwest Research Institute | cut out, smaller |
 
-The other pictures in the sims (`.webp` files that are not listed in sections 9 and 10) were rendered for this project.
+## 11. Heights and satellite pictures of six volcanoes
+
+The six pictures in `src/sims/earth-space/volcano-types/` (`anak.webp`, `mauna.webp`, `merapi.webp`, `paricutin.webp`,
+`tambora.webp`, `toba.webp`) and the side views in `profiles.js` were made for this project from the data below. The sea and
+the lake got one even colour, the two small cones a fine grain, and the colours of Paricutín were corrected.
+
+- **Heights**: [Terrain Tiles](https://registry.opendata.aws/terrain-tiles/), with the
+  [attribution that this data set asks for](https://github.com/tilezen/joerd/blob/master/docs/attribution.md):
+  United States 3DEP (formerly NED) and global GMTED2010 and SRTM terrain data courtesy of the U.S. Geological Survey;
+  Global ETOPO1 terrain data U.S. National Oceanic and Atmospheric Administration;
+  Mexico terrain data source: INEGI, Continental relief, 2016.
+- **Colours**: Landsat WELD true-colour pictures of 1999 to 2001. We acknowledge the use of imagery provided by services from
+  NASA's Global Imagery Browse Services (GIBS), part of NASA's Earth Science Data and Information System (ESDIS)
+  ([data use guidance](https://www.earthdata.nasa.gov/engage/open-data-services-software-policies/data-use-guidance)).
+
+---
+
+The other pictures in the sims (`.webp` files that are not listed in sections 9 to 11) were rendered for this project.

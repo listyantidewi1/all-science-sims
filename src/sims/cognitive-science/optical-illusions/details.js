@@ -3,26 +3,26 @@
 export default {
   objectives: {
     en: [
-      'Recognize that perception is interpretation, not measurement.',
-      'See how context warps size, length, and color judgments.',
-      'Connect illusions to underlying neural mechanisms.',
+      'Compare what you see in a figure with what you measure.',
+      'Work out from several tries whether you were only a little inexact or were led in one direction.',
+      'Tell apart what scientists know about illusions and what they do not know yet.',
     ],
     id: [
-      'Mengenali bahwa persepsi adalah interpretasi, bukan pengukuran.',
-      'Melihat konteks mempengaruhi penilaian ukuran, panjang, dan warna.',
-      'Menghubungkan ilusi dengan mekanisme neural.',
+      'Membandingkan apa yang kamu lihat pada sebuah gambar dengan hasil pengukuranmu.',
+      'Menyimpulkan dari beberapa percobaan apakah kamu hanya kurang teliti atau terdorong ke satu arah.',
+      'Membedakan apa yang sudah diketahui ilmuwan tentang ilusi dan apa yang belum.',
     ],
   },
   tryThis: {
     en: [
-      'Müller-Lyer: which horizontal line looks longer to you, the top one or the bottom one? Decide first, then switch on the overlay and compare the ends.',
-      'Café Wall: do the thin lines between the rows of tiles look level or tilted? Check with the overlay, then switch it off again. Do they look any different now?',
-      'Checker Shadow: which square looks darker, A or B? Write down your answer, then switch on the overlay. What does the strip between them show?',
+      'Choose the café wall. Are the grey lines level? Decide with your eyes first. Then find two different ways on this page to test it.',
+      'Choose the checker shadow. A friend does not believe what you say about the greys of tiles A and B. How can you prove it with the strip of paper?',
+      'Press "Set it yourself" and choose Ponzo. Can you get closer than 3% three times in a row while the railway is there? What helps you?',
     ],
     id: [
-      'Müller-Lyer: garis horizontal mana yang tampak lebih panjang bagi Anda, yang atas atau yang bawah? Tentukan dahulu, lalu nyalakan overlay dan bandingkan ujung-ujungnya.',
-      'Café Wall: apakah garis tipis di antara baris-baris ubin tampak mendatar atau miring? Periksa dengan overlay, lalu matikan lagi. Apakah sekarang garisnya tampak berbeda?',
-      'Checker Shadow: kotak mana yang tampak lebih gelap, A atau B? Catat jawaban Anda, lalu nyalakan overlay. Apa yang ditunjukkan pita di antara keduanya?',
+      'Pilih dinding kafe. Apakah garis abu-abunya mendatar? Putuskan dulu dengan matamu. Lalu temukan dua cara berbeda di halaman ini untuk mengujinya.',
+      'Pilih bayangan papan catur. Temanmu tidak percaya pada perkataanmu tentang abu-abu petak A dan B. Bagaimana kamu membuktikannya dengan potongan kertas?',
+      'Tekan "Atur sendiri" dan pilih Ponzo. Bisakah kamu meleset kurang dari 3% tiga kali berturut-turut saat gambar relnya ada? Apa yang membantumu?',
     ],
   },
 
@@ -30,127 +30,252 @@ export default {
   learn: {
     background: {
       en: [
-        'Seeing feels like looking through a window, but it is not. Light enters your eyes, and your brain then builds a picture using rules it has learned from a lifetime of looking at the world: things that are far away look small, lines that come together usually run off into the distance, and a surface in shadow sends less light to the eye than the same surface in sunlight. These rules are usually right, which is why you can catch a ball or walk through a doorway without thinking. An optical illusion is a drawing designed so that the rules give the wrong answer. The surprising part is that the illusion does not go away once you know the truth. You can measure the lines, prove they are equal, and still see one as longer, because perception is automatic and does not wait for your opinion.',
-        'This gallery shows six famous examples. In the Müller-Lyer figure, two lines of equal length end in fins; the line with fins pointing outward looks longer than the line with arrowheads. In the Ponzo figure, two equal bars sit between two converging lines, like railway tracks; the bar nearer the narrow end looks longer, because the brain treats it as farther away, and a far object that still looks this big must really be large. In the Ebbinghaus figure, the same orange circle looks small when surrounded by big circles and large when surrounded by small ones. In the Hering figure, two straight parallel lines seem to bow outward where they cross a fan of radiating lines. In the Café Wall, rows of black and white tiles shifted by half a tile make the perfectly straight grey mortar lines look as if they slope. In the Checker Shadow, a square inside a shadow looks lighter than it really is, because the brain quietly adds back the light it thinks the shadow took away.',
-        'Use the dropdown to pick an illusion and switch on the overlay to check it with dashed ruler lines, matching circles, or a connecting strip. The sim keeps each illusion in its simplest form, so it has limits worth knowing. It does not let you adjust a figure until it looks equal, which is how scientists measure how strong an illusion is, and it cannot tell you how strongly you personally are fooled. The illusions also depend on details: the Café Wall effect disappears if the thin grey mortar line is removed or made black or white, and the Checker Shadow drawn here is a flat, simplified version of the original photograph-like figure. In both, the two labelled squares are exactly the same grey. What the gallery can show is the main lesson: the same ink on the screen can look different depending on what surrounds it.',
+        'Light enters your eye and makes a small, flat picture at the back of it. Your brain works out from this picture what is out there: how large things are, how far away, and what colour. It does this very fast and without asking you. Most of the time the answer is good. You can catch a ball and pour water into a glass without measuring anything.',
+        'The flat picture alone is not enough. A small thing close by and a large thing far away can be equally large in it. A white wall in the shade can send as little light to the eye as a grey wall in the sun. So the brain also uses what is around a thing: other lines, other sizes, shadows. In an optical illusion the surroundings lead it to a wrong answer. That does not mean that your eyes are broken.',
+        'Knowing the answer hardly helps. You can measure two lines, read the same number twice, and they may still look different. What you see and what you know are partly separate. That is why people who must be exact use a ruler, a level or a colour chart, however good their eyes are.',
+        'To find out how strong an illusion is, scientists let people set a figure until it looks right, many times. They look at the average error and at its direction. This page does the same with you. How strong an illusion is differs from person to person. Someone who is easily misled by one figure need not be misled by another one.',
+        'Many illusions have been known for more than a hundred years, but there is no single explanation that fits all of them. For some, several ideas compete and experiments have not decided yet. Under each figure you can open what is known and what is not.',
       ],
       id: [
-        'Melihat terasa seperti memandang lewat jendela, padahal bukan. Cahaya masuk ke mata, lalu otak menyusun gambar dengan aturan yang dipelajarinya seumur hidup dari memandang dunia: benda yang jauh tampak kecil, garis-garis yang saling mendekat biasanya menjauh ke kejauhan, dan permukaan dalam bayangan mengirim lebih sedikit cahaya ke mata daripada permukaan yang sama di bawah sinar matahari. Aturan ini biasanya benar, dan karena itulah kita bisa menangkap bola atau melewati pintu tanpa berpikir. Ilusi optik adalah gambar yang sengaja dirancang agar aturan-aturan itu memberi jawaban yang salah. Yang mengejutkan, ilusinya tidak hilang setelah kita tahu kebenarannya. Kita bisa mengukur garisnya, membuktikan keduanya sama, dan tetap melihat salah satunya lebih panjang, karena persepsi berjalan otomatis dan tidak menunggu pendapat kita.',
-        'Galeri ini menampilkan enam contoh terkenal. Pada gambar Müller-Lyer, dua garis yang sama panjang berujung sirip; garis dengan sirip mengarah ke luar tampak lebih panjang daripada garis dengan ujung anak panah. Pada gambar Ponzo, dua batang yang sama panjang berada di antara dua garis yang saling mendekat, seperti rel kereta; batang yang lebih dekat ke ujung sempit tampak lebih panjang, karena otak menganggapnya lebih jauh, dan benda jauh yang masih tampak sebesar ini pasti benar-benar besar. Pada gambar Ebbinghaus, lingkaran jingga yang sama tampak kecil saat dikelilingi lingkaran besar dan tampak besar saat dikelilingi lingkaran kecil. Pada gambar Hering, dua garis lurus yang sejajar tampak melengkung keluar ketika memotong kipas garis-garis yang memancar. Pada Café Wall, baris ubin hitam-putih yang digeser setengah ubin membuat garis semen abu-abu yang lurus sempurna tampak miring. Pada Bayangan Papan Catur, kotak di dalam bayangan tampak lebih terang dari warna aslinya, karena otak diam-diam menambahkan kembali cahaya yang menurutnya diambil oleh bayangan.',
-        'Gunakan menu pilihan untuk memilih ilusi dan nyalakan overlay untuk memeriksanya dengan garis penggaris putus-putus, lingkaran pembanding, atau pita penghubung. Simulasi ini menjaga tiap ilusi dalam bentuk paling sederhana, sehingga ada batasan yang perlu diketahui. Ia tidak membiarkan Anda menyetel gambar sampai tampak sama, padahal begitulah cara ilmuwan mengukur kekuatan sebuah ilusi, dan ia tidak bisa memberi tahu seberapa kuat Anda pribadi tertipu. Ilusi juga bergantung pada detail: efek Café Wall hilang jika garis semen abu-abu yang tipis dihapus atau diganti hitam atau putih, dan Bayangan Papan Catur yang digambar di sini adalah versi datar dan sederhana dari gambar aslinya yang mirip foto. Pada keduanya, kedua kotak berlabel memiliki abu-abu yang persis sama. Yang bisa ditunjukkan galeri ini adalah pelajaran utamanya: tinta yang sama di layar bisa tampak berbeda tergantung apa yang mengelilinginya.',
+        'Cahaya masuk ke mata dan membentuk gambar kecil yang datar di bagian belakangnya. Dari gambar itu otak menyimpulkan apa yang ada di luar: seberapa besar bendanya, seberapa jauh, dan apa warnanya. Otak melakukannya dengan sangat cepat tanpa bertanya kepadamu. Biasanya jawabannya baik. Kamu bisa menangkap bola dan menuang air ke gelas tanpa mengukur apa pun.',
+        'Gambar datar itu saja tidak cukup. Benda kecil yang dekat dan benda besar yang jauh bisa tampak sama besar di dalamnya. Dinding putih di tempat teduh bisa mengirim cahaya ke mata sama sedikitnya dengan dinding abu-abu di bawah sinar matahari. Karena itu otak juga memakai hal-hal di sekitar benda: garis lain, ukuran lain, bayangan. Pada ilusi optik, hal-hal di sekitarnya membawa otak ke jawaban yang salah. Ini tidak berarti matamu rusak.',
+        'Mengetahui jawabannya hampir tidak membantu. Kamu bisa mengukur dua garis, membaca angka yang sama dua kali, dan keduanya mungkin tetap tampak berbeda. Apa yang kamu lihat dan apa yang kamu ketahui sebagian terpisah. Karena itu orang yang harus bekerja tepat memakai penggaris, waterpas, atau kartu warna, sebaik apa pun matanya.',
+        'Untuk mengetahui seberapa kuat sebuah ilusi, ilmuwan meminta orang mengatur gambar sampai tampak tepat, berkali-kali. Mereka melihat rata-rata kesalahannya dan arahnya. Halaman ini melakukan hal yang sama denganmu. Kuatnya sebuah ilusi berbeda dari orang ke orang. Orang yang mudah tertipu oleh satu gambar belum tentu tertipu oleh gambar lain.',
+        'Banyak ilusi sudah dikenal lebih dari seratus tahun, tetapi tidak ada satu penjelasan yang cocok untuk semuanya. Untuk beberapa ilusi, ada beberapa dugaan yang bersaing dan percobaan belum memberi keputusan. Di bawah setiap gambar kamu bisa membuka apa yang sudah diketahui dan apa yang belum.',
       ],
     },
     figure: {
       caption: {
-        en: 'Müller-Lyer: the two horizontal lines are exactly the same length, as the dashed ruler lines show, yet the one with outward fins looks longer. Below, Ebbinghaus: both orange circles are the same size.',
-        id: 'Müller-Lyer: kedua garis horizontal persis sama panjang, seperti ditunjukkan garis penggaris putus-putus, tetapi yang bersirip ke luar tampak lebih panjang. Di bawah, Ebbinghaus: kedua lingkaran jingga sama besar.',
+        en: 'A small tree nearby and a tree twice as tall and twice as far away fill the same angle at the eye. The flat picture in the eye is equally tall for both. The brain needs other signs to tell them apart. Drawn to scale: 3 m and 6 m tall, 7 m and 14 m away. The eye is drawn much too large.',
+        id: 'Pohon kecil yang dekat dan pohon yang dua kali lebih tinggi dan dua kali lebih jauh mengisi sudut yang sama di mata. Gambar datar di dalam mata sama tingginya untuk keduanya. Otak perlu petunjuk lain untuk membedakannya. Skalanya tepat: tinggi 3 m dan 6 m, jarak 7 m dan 14 m. Matanya digambar jauh terlalu besar.',
       },
       svg: (lang) => {
         const L = (en, id) => (lang === 'id' ? id : en);
-        const ring = (cx, cy, R, r, n) => Array.from({ length: n }, (_, i) => {
-          const a = (i / n) * Math.PI * 2;
-          return `<circle cx="${(cx + Math.cos(a) * R).toFixed(1)}" cy="${(cy + Math.sin(a) * R).toFixed(1)}" r="${r}" class="g"/>`;
-        }).join('');
+        const S = 18, X = 34, Y = 134; // 18 units for a metre; the eye is at the height of the ground
+        const tree = (d, h) => {
+          const x = X + d * S, H = h * S, w = H * 0.3;
+          return `<rect x="${x - H * 0.03}" y="${Y - H * 0.4}" width="${H * 0.06}" height="${H * 0.4}" fill="#7c5a3a"/><path d="M${x} ${Y - H} C${x + w * 0.9} ${Y - H} ${x + w * 1.2} ${Y - H * 0.55} ${x + w * 0.7} ${Y - H * 0.35} Q${x} ${Y - H * 0.24} ${x - w * 0.7} ${Y - H * 0.35} C${x - w * 1.2} ${Y - H * 0.55} ${x - w * 0.9} ${Y - H} ${x} ${Y - H}Z" fill="#3f8a4d"/>`;
+        };
+        const size = (y, d, words) => `<path d="M${X} ${y - 4} v8 M${X} ${y} H${X + d * S} m0 -4 v8" class="o"/><rect x="${X + (d * S) / 2 - 24}" y="${y - 9}" width="48" height="18" rx="4" class="bg"/><text x="${X + (d * S) / 2}" y="${y + 5}">${words}</text>`;
         return `
-<svg viewBox="0 0 360 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${L('Müller-Lyer and Ebbinghaus illusions with measuring overlays', 'Ilusi Müller-Lyer dan Ebbinghaus dengan overlay pengukur')}">
-  <style>text{font:12px system-ui,sans-serif;fill:currentColor}.s{font-size:10px;opacity:.65}.l{stroke:currentColor;stroke-width:3;fill:none;stroke-linecap:round}.r{stroke:#f59e0b;stroke-width:1.2;stroke-dasharray:4 3}.g{fill:currentColor;opacity:.35}</style>
-  <text x="12" y="18" font-weight="700">${L('Same length, different look', 'Sama panjang, tampak berbeda')}</text>
-  <path d="M100 40 L120 50 L100 60" class="l"/>
-  <line x1="120" y1="50" x2="240" y2="50" class="l"/>
-  <path d="M260 40 L240 50 L260 60" class="l"/>
-  <text x="270" y="54" class="s">${L('looks longer', 'tampak lebih panjang')}</text>
-  <path d="M140 80 L120 90 L140 100" class="l"/>
-  <line x1="120" y1="90" x2="240" y2="90" class="l"/>
-  <path d="M220 80 L240 90 L220 100" class="l"/>
-  <text x="270" y="94" class="s">${L('looks shorter', 'tampak lebih pendek')}</text>
-  <line x1="120" y1="32" x2="120" y2="112" class="r"/>
-  <line x1="240" y1="32" x2="240" y2="112" class="r"/>
-  <text x="124" y="118" fill="#f59e0b" class="s">${L('ruler: the ends line up', 'penggaris: ujungnya sejajar')}</text>
-  <text x="12" y="146" font-weight="700">${L('Same size, different look', 'Sama besar, tampak berbeda')}</text>
-  ${ring(90, 195, 38, 13, 6)}
-  <circle cx="90" cy="195" r="13" fill="#f59e0b"/>
-  ${ring(250, 195, 24, 5, 8)}
-  <circle cx="250" cy="195" r="13" fill="#f59e0b"/>
-  <circle cx="90" cy="195" r="13" fill="none" stroke="#10b981" stroke-width="1.2" stroke-dasharray="3 3"/>
-  <circle cx="250" cy="195" r="13" fill="none" stroke="#10b981" stroke-width="1.2" stroke-dasharray="3 3"/>
-  <line x1="103" y1="195" x2="237" y2="195" class="r"/>
-  <text x="136" y="236" fill="#10b981" class="s">${L('both orange circles: radius 13', 'kedua lingkaran jingga: jari-jari 13')}</text>
+<svg viewBox="0 0 322 206" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${L('A near small tree and a far large tree seen under the same angle', 'Pohon kecil yang dekat dan pohon besar yang jauh terlihat dengan sudut yang sama')}">
+  <style>text{font:13.5px system-ui,sans-serif;fill:currentColor;text-anchor:middle}.o{fill:none;stroke:currentColor;stroke-width:1.3}.bg{fill:#fff;stroke:none}.bg+text{fill:#1f2937}</style>
+  <line x1="${X}" y1="${Y}" x2="318" y2="${Y}" class="o"/>
+  ${tree(14, 6)}${tree(7, 3)}
+  <path d="M${X} ${Y} L${X + 14 * S} ${Y - 6 * S}" stroke="#d97706" stroke-width="1.8" stroke-dasharray="6 4" fill="none"/>
+  <path d="M${X} ${Y} L${X + 14 * S} ${Y}" stroke="#d97706" stroke-width="1.8" stroke-dasharray="6 4" fill="none"/>
+  <circle cx="${X - 10}" cy="${Y}" r="12" fill="#fff" stroke="#334155" stroke-width="1.6"/><path d="M${X - 1} ${Y - 7} A12 12 0 0 1 ${X - 1} ${Y + 7} Q${X - 6} ${Y} ${X - 1} ${Y - 7}Z" fill="#2563eb"/>
+  <text x="${X + 7 * S}" y="${Y - 3 * S - 14}">3 m</text>
+  <text x="${X + 14 * S - 46}" y="${Y - 6 * S + 8}">6 m</text>
+  ${size(162, 7, '7 m')}${size(190, 14, '14 m')}
 </svg>`;
       },
     },
     keyIdeas: {
       en: [
-        'Perception is the brain\'s interpretation of light, not a direct measurement of the world.',
-        'The brain uses shortcuts learned from experience, such as "converging lines mean distance" and "shadows make surfaces darker".',
-        'An illusion appears when a drawing triggers one of these shortcuts in a situation where it gives the wrong answer.',
-        'Context changes what we see: the same line, circle, or grey square looks different depending on what surrounds it.',
-        'Knowing the truth does not switch an illusion off, because perception happens automatically before you think about it.',
+        'Seeing is working out, not measuring. The brain uses the surroundings of a thing as well.',
+        'An illusion misleads most people in the same direction, but not equally strongly.',
+        'Knowing the answer hardly changes what you see.',
+        'Small errors in both directions mean that you were inexact. Errors that all point in one direction have a cause.',
+        'For many illusions, scientists still argue about the reason.',
       ],
       id: [
-        'Persepsi adalah tafsiran otak atas cahaya, bukan pengukuran langsung terhadap dunia.',
-        'Otak memakai jalan pintas yang dipelajari dari pengalaman, seperti "garis yang saling mendekat berarti jauh" dan "bayangan membuat permukaan lebih gelap".',
-        'Ilusi muncul ketika sebuah gambar memicu jalan pintas itu dalam situasi yang membuatnya memberi jawaban salah.',
-        'Konteks mengubah apa yang kita lihat: garis, lingkaran, atau kotak abu-abu yang sama tampak berbeda tergantung apa yang mengelilinginya.',
-        'Mengetahui kebenaran tidak mematikan ilusi, karena persepsi terjadi otomatis sebelum kita memikirkannya.',
+        'Melihat berarti menyimpulkan, bukan mengukur. Otak juga memakai hal-hal di sekitar benda.',
+        'Sebuah ilusi menipu kebanyakan orang ke arah yang sama, tetapi tidak sama kuatnya.',
+        'Mengetahui jawabannya hampir tidak mengubah apa yang kamu lihat.',
+        'Kesalahan kecil ke dua arah berarti kamu kurang teliti. Kesalahan yang semuanya ke satu arah punya penyebab.',
+        'Untuk banyak ilusi, ilmuwan masih memperdebatkan alasannya.',
       ],
     },
     vocabulary: {
       en: [
-        ['Perception', 'The picture of the world that the brain builds from the signals sent by the senses.'],
-        ['Optical illusion', 'An image that makes almost everyone see something different from what is really drawn.'],
-        ['Context', 'The surroundings of an object, which the brain uses when judging its size, length, or brightness.'],
-        ['Depth cue', 'A hint in a flat picture, such as converging lines, that the brain reads as distance.'],
-        ['Lightness constancy', 'The brain\'s habit of judging how light or dark a surface is after allowing for shadows and lighting.'],
-        ['Overlay', 'The dashed rulers and matching circles the sim draws on top of an illusion to check the true sizes.'],
+        ['Perception', 'What the brain makes of the signals from the eyes, ears and other senses.'],
+        ['Optical illusion', 'A picture or thing that looks different from what you measure.'],
+        ['Surroundings (context)', 'Everything around the part you are looking at.'],
+        ['Estimate', 'A value you find by looking, without measuring.'],
+        ['Error in percent', 'How far you are off, compared with the right size. 66 mm in place of 60 mm is 10% too long.'],
+        ['Systematic error', 'An error that goes in the same direction again and again. An average does not remove it.'],
       ],
       id: [
-        ['Persepsi', 'Gambaran dunia yang disusun otak dari sinyal yang dikirim pancaindra.'],
-        ['Ilusi optik', 'Gambar yang membuat hampir semua orang melihat sesuatu yang berbeda dari yang sebenarnya tergambar.'],
-        ['Konteks', 'Lingkungan di sekitar suatu benda, yang dipakai otak saat menilai ukuran, panjang, atau kecerahannya.'],
-        ['Petunjuk kedalaman', 'Isyarat dalam gambar datar, misalnya garis yang saling mendekat, yang dibaca otak sebagai jarak.'],
-        ['Kekonstanan kecerahan', 'Kebiasaan otak menilai terang-gelapnya suatu permukaan setelah memperhitungkan bayangan dan pencahayaan.'],
-        ['Overlay', 'Penggaris putus-putus dan lingkaran pembanding yang digambar simulasi di atas ilusi untuk memeriksa ukuran sebenarnya.'],
+        ['Persepsi', 'Hasil olahan otak dari sinyal mata, telinga, dan indra lainnya.'],
+        ['Ilusi optik', 'Gambar atau benda yang tampak berbeda dari hasil pengukurannya.'],
+        ['Konteks', 'Segala sesuatu di sekitar bagian yang sedang kamu lihat.'],
+        ['Perkiraan', 'Nilai yang kamu dapat dengan melihat saja, tanpa mengukur.'],
+        ['Kesalahan dalam persen', 'Seberapa jauh kamu meleset dibandingkan ukuran yang benar. 66 mm padahal seharusnya 60 mm berarti 10% terlalu panjang.'],
+        ['Kesalahan sistematis', 'Kesalahan yang berulang ke arah yang sama. Menghitung rata-rata tidak menghilangkannya.'],
       ],
     },
     misconceptions: {
       en: [
-        ['Illusions happen because there is something wrong with your eyes.', 'Your eyes are working fine. The illusion is created in the brain, by rules that are normally very useful. Being fooled is actually a sign that your visual system is doing its usual job.'],
-        ['Once you know the lines are equal, you will see them as equal.', 'Almost nobody does. You can know the answer and still see the illusion, because perception is automatic and is not changed by knowledge.'],
-        ['Only some people, or only children, are fooled by illusions.', 'Nearly everyone sees these illusions, including the scientists who study them. The strength can vary a little from person to person, but the direction is the same.'],
-        ['The illusion is in the screen or the drawing.', 'The lines on the screen are exactly equal; a ruler proves it. The difference exists only in how the brain interprets them.'],
+        ['Whoever falls for an illusion has bad eyes.', 'Most people with healthy eyes see these illusions. They arise when the brain works with the picture from the eyes.'],
+        ['When I know the answer, the illusion goes away.', 'For most people it stays. Look at a figure again after measuring and see for yourself.'],
+        ['Scientists know exactly how every illusion works.', 'They know well when an illusion gets stronger or weaker. Why it happens is still open for many of them.'],
+        ['You must have grown up among houses with corners to see the two lines wrongly.', 'That was a well-known idea. Some animals and children who had just gained their sight were misled too, so many researchers doubt it today.'],
       ],
       id: [
-        ['Ilusi terjadi karena ada yang salah dengan mata kita.', 'Mata kita bekerja dengan baik. Ilusi diciptakan di otak, oleh aturan-aturan yang biasanya sangat berguna. Tertipu justru pertanda sistem penglihatan kita bekerja seperti biasa.'],
-        ['Setelah tahu kedua garis sama panjang, kita akan melihatnya sama.', 'Hampir tidak ada yang bisa. Kita bisa tahu jawabannya dan tetap melihat ilusinya, karena persepsi berjalan otomatis dan tidak berubah oleh pengetahuan.'],
-        ['Hanya sebagian orang, atau hanya anak-anak, yang tertipu ilusi.', 'Hampir semua orang melihat ilusi ini, termasuk para ilmuwan yang mempelajarinya. Kekuatannya bisa sedikit berbeda antarorang, tetapi arahnya sama.'],
-        ['Ilusinya ada di layar atau di gambarnya.', 'Garis di layar persis sama; penggaris membuktikannya. Perbedaannya hanya ada pada cara otak menafsirkannya.'],
+        ['Orang yang tertipu ilusi matanya tidak sehat.', 'Kebanyakan orang dengan mata sehat melihat ilusi ini. Ilusi muncul saat otak mengolah gambar dari mata.'],
+        ['Kalau aku tahu jawabannya, ilusinya hilang.', 'Bagi kebanyakan orang, ilusinya tetap ada. Lihat lagi sebuah gambar setelah mengukurnya dan periksa sendiri.'],
+        ['Ilmuwan tahu persis cara kerja setiap ilusi.', 'Mereka tahu kapan sebuah ilusi menjadi lebih kuat atau lebih lemah. Alasan terjadinya masih belum pasti untuk banyak ilusi.'],
+        ['Hanya orang yang tumbuh di antara rumah bersudut yang keliru melihat kedua garis itu.', 'Dugaan itu pernah terkenal. Namun, beberapa hewan dan anak-anak yang baru bisa melihat juga tertipu, sehingga sekarang banyak peneliti meragukannya.'],
       ],
     },
     realWorld: {
       en: [
-        'The Moon looks much bigger near the horizon than high in the sky, although a photo shows it is the same size: another illusion of context.',
-        'Film makers use forced perspective, placing an actor farther from the camera so that they look small next to another actor, the Ponzo idea in reverse.',
-        'Clothing and interior design use the same tricks: vertical stripes and light colours make a body or a room look taller or larger.',
-        'Road designers sometimes paint stripes that get closer together to make drivers feel they are speeding up, so they slow down before a bend.',
+        'The Moon looks larger near the horizon than high in the sky. Hold a pencil at arm\'s length beside it both times: it is equally wide. Scientists do not agree on the reason.',
+        'Pilots learn about illusions. A runway that is narrower than usual can make them believe that they are higher than they are. So they also trust their instruments.',
+        'A colour looks different beside dark cloth and beside light cloth. Whoever sews or paints compares colours on the same background and in the same light.',
+        'Builders check a shelf with a level and a wall with a plumb line, because tiles, slanting ceilings and patterns can mislead the eye.',
       ],
       id: [
-        'Bulan tampak jauh lebih besar di dekat ufuk daripada tinggi di langit, padahal foto menunjukkan ukurannya sama: ilusi konteks yang lain.',
-        'Pembuat film memakai perspektif paksa, menempatkan seorang aktor lebih jauh dari kamera agar tampak kecil di samping aktor lain, kebalikan dari gagasan Ponzo.',
-        'Desain pakaian dan interior memakai trik yang sama: garis vertikal dan warna terang membuat tubuh atau ruangan tampak lebih tinggi atau lebih luas.',
-        'Perancang jalan kadang mengecat garis yang makin rapat agar pengemudi merasa sedang bertambah cepat, sehingga mereka memperlambat laju sebelum tikungan.',
+        'Bulan tampak lebih besar di dekat ufuk daripada saat tinggi di langit. Rentangkan lenganmu dan pegang pensil di sampingnya pada kedua waktu itu: lebarnya sama. Ilmuwan belum sepakat tentang alasannya.',
+        'Pilot belajar tentang ilusi. Landasan yang lebih sempit daripada biasanya bisa membuat mereka mengira pesawatnya lebih tinggi daripada sebenarnya. Karena itu mereka juga mengandalkan alat ukur di pesawat.',
+        'Sebuah warna tampak berbeda di samping kain gelap dan di samping kain terang. Penjahit dan pelukis membandingkan warna di atas latar yang sama dan dalam cahaya yang sama.',
+        'Tukang memeriksa rak dengan waterpas dan dinding dengan unting-unting, karena ubin, langit-langit miring, dan pola bisa menipu mata.',
       ],
     },
     questions: {
       en: [
-        { q: 'In the Ponzo illusion the two bars are the same length, but the top one looks longer. Explain why, using the idea of railway tracks.', a: 'The two converging lines look like railway tracks running into the distance, so the brain treats the top bar as farther away. If a far object makes the same-size image on the eye as a near one, the far object must really be bigger, so the brain shows the top bar as longer.' },
-        { q: 'You switch on the overlay in the Müller-Lyer illusion and see that the ends line up. Will the lines now look equal to you? Why or why not?', a: 'Usually not. Knowing the lines are equal does not change the picture the brain builds, because perception is automatic. The line with outward fins will still look a little longer, even though you know it is not.' },
-        { q: 'In a checker-shadow picture, why does a square inside the shadow look lighter than a square of the same grey outside the shadow?', a: 'The brain knows that shadows make surfaces look darker, so it adds back the light it thinks the shadow removed. A square that sends the same grey to the eye from inside a shadow is therefore judged to be a lighter surface. This is usually helpful, because it lets you recognise a white shirt as white whether it is in sun or shade.' },
+        { q: 'Two people set a line by eye, three times each. Sari is off by +3%, −2% and 0%. Dimas is off by +9%, +8% and +10%. What can you say about the two?', a: 'Sari is a little inexact, once too long and once too short. Dimas is off in the same direction each time and by almost the same amount. Something led him there. Look at his figure for the cause.' },
+        { q: 'Why does the page start each try with another line and another place of the slider?', a: 'So that you cannot remember the right place of the slider. You have to look at the lines each time. Only then does the experiment measure your eyes and not your memory.' },
+        { q: 'A white cup in the shade and a grey cup in the sun send equally much light to your eye. Why is it useful that the white cup still looks white to you?', a: 'You want to know what the cup is like, not how much light it sends at the moment. The brain allows for the shade, so you recognise the same cup in the sun and in the shade.' },
       ],
       id: [
-        { q: 'Pada ilusi Ponzo kedua batang sama panjang, tetapi batang atas tampak lebih panjang. Jelaskan mengapa, dengan memakai gagasan rel kereta.', a: 'Kedua garis yang saling mendekat tampak seperti rel kereta yang menjauh, sehingga otak menganggap batang atas lebih jauh. Jika benda yang jauh membentuk bayangan sebesar benda yang dekat di mata, benda jauh itu pasti benar-benar lebih besar, sehingga otak menampilkan batang atas sebagai lebih panjang.' },
-        { q: 'Anda menyalakan overlay pada ilusi Müller-Lyer dan melihat ujung-ujungnya sejajar. Apakah garisnya kini tampak sama bagi Anda? Mengapa?', a: 'Biasanya tidak. Mengetahui bahwa garisnya sama tidak mengubah gambaran yang disusun otak, karena persepsi berjalan otomatis. Garis dengan sirip ke luar tetap tampak sedikit lebih panjang, meski Anda tahu sebenarnya tidak.' },
-        { q: 'Pada gambar bayangan papan catur, mengapa kotak di dalam bayangan tampak lebih terang daripada kotak dengan abu-abu yang sama di luar bayangan?', a: 'Otak tahu bahwa bayangan membuat permukaan tampak lebih gelap, sehingga ia menambahkan kembali cahaya yang menurutnya dihilangkan bayangan. Kotak yang mengirim abu-abu yang sama ke mata dari dalam bayangan karenanya dinilai sebagai permukaan yang lebih terang. Ini biasanya berguna, karena membuat kita mengenali kemeja putih sebagai putih baik di bawah sinar matahari maupun di tempat teduh.' },
+        { q: 'Dua orang mengatur garis dengan mata, masing-masing tiga kali. Sari meleset +3%, −2%, dan 0%. Dimas meleset +9%, +8%, dan +10%. Apa yang bisa kamu katakan tentang keduanya?', a: 'Sari sedikit kurang teliti, sekali terlalu panjang dan sekali terlalu pendek. Dimas selalu meleset ke arah yang sama dan hampir sama besarnya. Ada sesuatu yang mendorongnya ke sana. Carilah penyebabnya pada gambarnya.' },
+        { q: 'Mengapa halaman ini memulai setiap percobaan dengan garis dan letak penggeser yang berbeda?', a: 'Supaya kamu tidak bisa mengingat letak penggeser yang benar. Kamu harus melihat garisnya setiap kali. Hanya dengan begitu percobaan ini mengukur matamu, bukan ingatanmu.' },
+        { q: 'Cangkir putih di tempat teduh dan cangkir abu-abu di bawah sinar matahari mengirim cahaya sama banyak ke matamu. Mengapa berguna bahwa cangkir putih itu tetap tampak putih?', a: 'Kamu ingin tahu seperti apa cangkirnya, bukan berapa banyak cahaya yang dikirimnya saat itu. Otak memperhitungkan tempat teduh, sehingga kamu mengenali cangkir yang sama di bawah sinar matahari maupun di tempat teduh.' },
       ],
+    },
+    quiz: {
+      en: [
+        {
+          q: 'Use the simulation. Choose Ebbinghaus, switch on the ruler and measure both orange discs. What do you find?',
+          options: [
+            { text: 'Left 16 mm, right 20 mm', why: 'That may be how it looks. Put the 0 exactly at the left edge of the disc and read the number at its right edge.' },
+            { text: 'Both 18 mm', why: 'The ruler shows 18 mm for both discs. Only the circles around them differ.', right: true },
+            { text: 'Left 20 mm, right 16 mm', why: 'Measure again. The upper edge of the ruler must run through the middle of the disc.' },
+          ],
+        },
+        {
+          q: 'You have measured two lines, and both are equally long. You put the ruler away and look again. What do most people see?',
+          options: [
+            { text: 'The lines look equal now, because they know the answer.', why: 'Knowing does not change the picture much. Try it with a figure on this page.' },
+            { text: 'The other line looks longer now.', why: 'Measuring does not turn an illusion round.' },
+            { text: 'One line still looks longer.', why: 'What we see and what we know are partly separate, so the illusion stays.', right: true },
+          ],
+        },
+        {
+          q: 'A sheet of white paper in the shade of a tree still looks white, although a grey stone in the sun sends just as much light to your eye. Why?',
+          options: [
+            { text: 'The brain compares the paper with what is around it and allows for the shade.', why: 'The checker shadow works in the same way. Here it helps you to see what the paper is really like.', right: true },
+            { text: 'The eye measures the light and finds more light from the paper.', why: 'Both send equally much light. Light alone cannot tell them apart.' },
+            { text: 'White things shine a little by themselves in the shade.', why: 'Paper sends back light that falls on it. It has no light of its own.' },
+          ],
+        },
+        {
+          q: 'Four students set a disc by eye, three times each. Whose errors show best that something in the figure misled them?',
+          options: [
+            { text: 'Ani: +4%, −5%, +2%', why: 'Her errors go in both directions. She is only a little inexact.' },
+            { text: 'Beni: 0%, +1%, −1%', why: 'He is almost exact.' },
+            { text: 'Citra: +15%, −14%, +1%', why: 'She is very inexact, but not in one direction. The average is close to 0.' },
+            { text: 'Dodi: −11%, −13%, −12%', why: 'All his errors go in one direction and are nearly equal. That is not chance.', right: true },
+          ],
+        },
+      ],
+      id: [
+        {
+          q: 'Gunakan simulasi. Pilih Ebbinghaus, nyalakan penggaris, dan ukur kedua lingkaran jingga. Apa hasilnya?',
+          options: [
+            { text: 'Kiri 16 mm, kanan 20 mm', why: 'Mungkin begitulah tampaknya. Letakkan angka 0 tepat di tepi kiri lingkaran dan baca angka di tepi kanannya.' },
+            { text: 'Keduanya 18 mm', why: 'Penggaris menunjukkan 18 mm untuk kedua lingkaran. Yang berbeda hanya lingkaran di sekitarnya.', right: true },
+            { text: 'Kiri 20 mm, kanan 16 mm', why: 'Ukur lagi. Tepi atas penggaris harus melewati tengah lingkaran.' },
+          ],
+        },
+        {
+          q: 'Kamu sudah mengukur dua garis, dan keduanya sama panjang. Penggarisnya kamu singkirkan, lalu kamu melihat lagi. Apa yang dilihat kebanyakan orang?',
+          options: [
+            { text: 'Kedua garis sekarang tampak sama, karena mereka tahu jawabannya.', why: 'Mengetahui jawabannya hampir tidak mengubah apa yang terlihat. Coba dengan sebuah gambar di halaman ini.' },
+            { text: 'Sekarang garis yang lain tampak lebih panjang.', why: 'Mengukur tidak membalik sebuah ilusi.' },
+            { text: 'Salah satu garis tetap tampak lebih panjang.', why: 'Apa yang kita lihat dan apa yang kita ketahui sebagian terpisah, jadi ilusinya tetap ada.', right: true },
+          ],
+        },
+        {
+          q: 'Selembar kertas putih di bawah pohon yang teduh tetap tampak putih, padahal batu abu-abu di bawah sinar matahari mengirim cahaya sama banyak ke matamu. Mengapa?',
+          options: [
+            { text: 'Otak membandingkan kertas dengan hal-hal di sekitarnya dan memperhitungkan tempat teduh.', why: 'Bayangan papan catur bekerja dengan cara yang sama. Di sini hal itu membantumu melihat seperti apa kertas itu sebenarnya.', right: true },
+            { text: 'Mata mengukur cahaya dan menemukan lebih banyak cahaya dari kertas.', why: 'Keduanya mengirim cahaya sama banyak. Dari cahaya saja, keduanya tidak bisa dibedakan.' },
+            { text: 'Benda putih sedikit bersinar sendiri di tempat teduh.', why: 'Kertas memantulkan cahaya yang jatuh padanya. Kertas tidak punya cahaya sendiri.' },
+          ],
+        },
+        {
+          q: 'Empat siswa mengatur sebuah lingkaran dengan mata, masing-masing tiga kali. Kesalahan siapa yang paling jelas menunjukkan bahwa sesuatu di gambar menipunya?',
+          options: [
+            { text: 'Ani: +4%, −5%, +2%', why: 'Kesalahannya ke dua arah. Ia hanya sedikit kurang teliti.' },
+            { text: 'Beni: 0%, +1%, −1%', why: 'Ia hampir tepat.' },
+            { text: 'Citra: +15%, −14%, +1%', why: 'Ia sangat kurang teliti, tetapi tidak ke satu arah. Rata-ratanya mendekati 0.' },
+            { text: 'Dodi: −11%, −13%, −12%', why: 'Semua kesalahannya ke satu arah dan hampir sama besar. Itu bukan kebetulan.', right: true },
+          ],
+        },
+      ],
+    },
+    teacher: {
+      en: {
+        goal: 'Students measure how far their own eyes are off, and tell a small inexactness from an error that has a cause.',
+        time: 'One lesson of 40 minutes. In a lesson of 35 minutes leave out step 4 of the lab.',
+        before: [
+          'Nothing on this page flashes. Still, stripes and rays can be unpleasant to look at, and in a few people with photosensitive epilepsy strong stripes can start a seizure. Ask beforehand, and let these students leave out the café wall and Hering.',
+          'Show Müller-Lyer without the ruler. Each student writes down which line looks longer. Count the votes, but do not say who is right.',
+          'Everyone writes a prediction with a number of percent before the first try.',
+        ],
+        during: [
+          'Each student needs nine tries. In pairs, one sets and the other writes. The partner says nothing while the first one is setting.',
+          'Watch that nobody holds a ruler or a finger against the screen in the lab. In "Try this" they may.',
+          'Ask: "Why do we take three tries and not one?" (One try can be off by chance.)',
+        ],
+        after: [
+          'Collect the averages with and without fins on the board. Do most of them go in one direction? How different are the students?',
+          'Open "what is known, and what is not" under two figures. Let students say in their own words which part is open. What experiment could help to decide?',
+          'Talk about other cases in which people measure because eyes can be wrong: a referee, a pilot, a builder, a doctor who reads an X-ray.',
+        ],
+        answers: [
+          'Lab: the numbers are different for each person, screen and distance, so this page gives no normal value. Expect small errors in both directions without fins. With fins most people make the lower line too long, with + in each try. A few will hardly be misled. That is a correct result too.',
+          'Step 4, for most people: Ponzo −, Ebbinghaus −, Hering −, checker shadow −, café wall +. With the café wall the sign says on which side the top row is higher: + is the right side.',
+          'Figures, measured: Müller-Lyer 64 mm and 64 mm, Ponzo 30 mm and 30 mm, Ebbinghaus 18 mm and 18 mm, Hering 44 mm in the middle and at the ends, café wall 10 mm for each row, checker shadow grey 132 and 132.',
+          'Try this 1: the lines are level. One way is the ruler along a grey line. The other way is to switch off "Show the extras around it": without the tiles the lines look level at once.',
+          'Try this 2: lay the strip over A and B at once. It has one grey all over, and its ends cannot be seen on either tile. So both tiles have its grey. Switching off the extras also shows two equal greys.',
+          'Try this 3: this is possible with some skill. It helps to cover the railway with two sheets of paper, to look at the ends of the bars one after the other, or to compare a bar with the width of a finger. All of these take away the surroundings or bring in a measure.',
+        ],
+        listen: '"I was wrong, so my eyes are bad." Ask: "How many of us were off in the same direction? Are all our eyes bad?"',
+        oneDevice: 'Show the page on the board and choose "Set it yourself". One student moves the slider, and the class calls "stop" when the lines look equal. Write down the error. Take six tries, three without and three with fins. Students at the back and at the front can compare whether distance matters.',
+      },
+      id: {
+        goal: 'Siswa mengukur seberapa jauh matanya sendiri meleset, dan membedakan ketidaktelitian kecil dari kesalahan yang punya penyebab.',
+        time: 'Satu jam pelajaran (40 menit). Jika hanya 35 menit, lewati langkah 4 pada lab.',
+        before: [
+          'Tidak ada yang berkedip di halaman ini. Namun, pola garis dan garis yang memancar bisa terasa tidak nyaman, dan pada sebagian kecil orang dengan epilepsi fotosensitif, pola garis yang kuat bisa memicu kejang. Tanyakan sebelumnya, dan izinkan siswa tersebut melewati dinding kafe dan Hering.',
+          'Tampilkan Müller-Lyer tanpa penggaris. Setiap siswa menulis garis mana yang tampak lebih panjang. Hitung suaranya, tetapi jangan katakan siapa yang benar.',
+          'Setiap siswa menulis prediksi dengan angka persen sebelum percobaan pertama.',
+        ],
+        during: [
+          'Setiap siswa melakukan sembilan percobaan. Berpasangan: satu mengatur, satu mencatat. Pencatat tidak berkomentar saat temannya mengatur.',
+          'Perhatikan agar tidak ada yang menempelkan penggaris atau jari ke layar selama lab. Pada "Coba ini" hal itu boleh.',
+          'Tanyakan: "Mengapa kita mencoba tiga kali, bukan sekali?" (Satu percobaan bisa meleset karena kebetulan.)',
+        ],
+        after: [
+          'Kumpulkan rata-rata dengan sirip dan tanpa sirip di papan tulis. Apakah sebagian besar ke satu arah? Seberapa berbeda hasil antarsiswa?',
+          'Buka "apa yang sudah diketahui dan apa yang belum" di bawah dua gambar. Minta siswa menjelaskan dengan kata-kata sendiri bagian mana yang belum pasti. Percobaan apa yang bisa membantu memutuskannya?',
+          'Bicarakan contoh lain saat orang mengukur karena mata bisa keliru: wasit, pilot, tukang bangunan, dokter yang membaca foto rontgen.',
+        ],
+        answers: [
+          'Lab: angkanya berbeda untuk setiap orang, layar, dan jarak, jadi halaman ini tidak memberi nilai normal. Tanpa sirip, kesalahannya biasanya kecil dan ke dua arah. Dengan sirip, kebanyakan orang membuat garis bawah terlalu panjang, dengan tanda + pada setiap percobaan. Beberapa siswa hampir tidak tertipu. Itu juga hasil yang benar.',
+          'Langkah 4, untuk kebanyakan orang: Ponzo −, Ebbinghaus −, Hering −, bayangan papan catur −, dinding kafe +. Pada dinding kafe, tandanya menunjukkan di sisi mana baris atas lebih tinggi: + berarti di kanan.',
+          'Hasil ukur gambar: Müller-Lyer 64 mm dan 64 mm, Ponzo 30 mm dan 30 mm, Ebbinghaus 18 mm dan 18 mm, Hering 44 mm di tengah dan di ujung, dinding kafe 10 mm untuk setiap baris, bayangan papan catur abu-abu 132 dan 132.',
+          'Coba ini 1: garisnya mendatar. Cara pertama: menempelkan penggaris pada garis abu-abu. Cara kedua: mematikan "Tampilkan gambar tambahan". Tanpa ubin, garisnya langsung tampak mendatar.',
+          'Coba ini 2: letakkan kertas di atas A dan B sekaligus. Abu-abunya sama di semua bagian, dan ujungnya tidak terlihat di kedua petak. Jadi, kedua petak memiliki abu-abu yang sama dengan kertas itu. Mematikan gambar tambahan juga menunjukkan dua abu-abu yang sama.',
+          'Coba ini 3: bisa, dengan sedikit latihan. Yang membantu: menutup relnya dengan dua lembar kertas, melihat ujung batang satu per satu, atau membandingkan batang dengan lebar jari. Semua cara itu menghilangkan gambar di sekitarnya atau memakai pembanding.',
+        ],
+        listen: '"Aku salah, berarti mataku jelek." Tanyakan: "Berapa banyak dari kita yang meleset ke arah yang sama? Apakah mata kita semua jelek?"',
+        oneDevice: 'Tampilkan halaman ini di papan dan pilih "Atur sendiri". Seorang siswa menggeser penggeser, dan kelas berseru "stop" saat kedua garis tampak sama panjang. Catat kesalahannya. Lakukan enam percobaan, tiga tanpa sirip dan tiga dengan sirip. Siswa di belakang dan di depan bisa membandingkan apakah jarak berpengaruh.',
+      },
     },
   },
 };

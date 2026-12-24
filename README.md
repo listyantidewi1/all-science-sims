@@ -197,7 +197,7 @@ Counts overlap because many sims span two levels. Primary sims use big controls,
 | Interactive Cell Explorer | Click any organelle in an animal or plant cell to see what it does. |
 | Natural Selection | Color-camouflaged prey reproduce on a colored background; the population shifts toward camouflaging hues. |
 | DNA Transcription & Translation | Type any DNA, watch RNA polymerase + ribosome walk it base-by-base into a polypeptide. |
-| Predator-Prey Ecosystem | 2D world of grass, rabbits, foxes — boom-and-bust population cycles emerge. |
+| Predator-Prey Ecosystem | A meadow with grass, rabbits and foxes, each following simple rules. Change the rules and read in two graphs how the numbers depend on each other. |
 | Enzyme Activity | Tune T and pH on pepsin, trypsin, amylase, catalase; activity curves shift; denaturation past 55 °C. |
 | Osmosis & Membrane Transport | Two compartments, semi-permeable membrane — water flows toward the saltier side. |
 | Hardy-Weinberg Equilibrium | Diploid population, set N and p; observe drift in small populations and selection shifting allele frequency. |
@@ -244,7 +244,7 @@ Counts overlap because many sims span two levels. Primary sims use big controls,
 | Sim | What you do |
 |---|---|
 | Solar System Orrery | Time one lap of each planet, compare the sizes side by side, and fly through a picture in which sizes and distances are both true. |
-| Seasons & Axial Tilt | Move Earth around its orbit; read day length at any latitude on any date. |
+| Seasons & Axial Tilt | Move the Earth along its orbit and see how high the Sun climbs and how long the day lasts in any place on any date. |
 | Plate Tectonics | Pick convergent / divergent / transform; the cross-section animates with earthquakes. |
 | Moon Phases | Move the Moon round the Earth day by day and compare the Moon in the sky of Jakarta, London and Sydney. |
 | Greenhouse Effect | Tune CO₂ ppm; visible photons stream down, IR photons bounce off the GHG layer; surface temperature responds. |
@@ -258,11 +258,11 @@ Counts overlap because many sims span two levels. Primary sims use big controls,
 | Black Hole Gravitational Lens | Drag a star behind a black hole; lensed images appear on either side, snap to a perfect Einstein ring when aligned. |
 | Hohmann Transfer Orbit | Two-burn fuel-optimal transfer between circular orbits; presets for Earth→Mars, Venus, Jupiter, LEO→GEO. |
 | Stellar Parallax | Earth orbits the Sun, target star wobbles against background; d (parsec) = 1 / p (arcsec). |
-| Earth's Interior | Drag a depth probe through 6,371 km; T, P, ρ, and material state by layer. |
+| Earth's Interior | Send a probe 6,371 km down through a cut-open Earth and find out what is solid and what is liquid. |
 | Hurricane Formation | Tune SST, latitude, wind shear; storm intensifies, weakens, or dies. Cyclone direction flips by hemisphere. |
-| Rock Cycle | Particles representing minerals flow between three rock types — igneous, sedimentary, metamorphic — and back to magma. |
+| Rock Cycle | Take a rock down into the heat or up to the rain, let millions of years pass, and see what it becomes. |
 | Star Life Cycle | Pick a star's mass and watch it walk through the H-R diagram from protostar to main sequence to giant to its final fate. |
-| Volcano Types | Magma viscosity and gas content determine what kind of volcano you get. |
+| Volcano Types | Measure the slopes of six real volcanoes, among them Merapi, Tambora and Toba, then change the magma of a model volcano. |
 | My Weather Station | Read a thermometer, a rain gauge and a wind vane, keep a diary, and compare the dry and the rainy season on Java. |
 | Earthquake Waves | Place an earthquake on a map and watch P and S waves spread out at different speeds. |
 | Air Pressure and Weather | Drag a HIGH and a LOW pressure centre around a simple weather map. |
@@ -322,7 +322,7 @@ Counts overlap because many sims span two levels. Primary sims use big controls,
 | Central Limit Theorem | Pick a wild parent (bimodal, exponential…); sample-mean histogram smooths into a Gaussian. |
 | Bayes' Theorem | Slide prevalence, sensitivity, specificity; population dot-grid and PPV update — the medical-test paradox in action. |
 | Confusion Matrix & ROC | Slide a classifier threshold across two overlapping populations; ROC and metrics update live. |
-| Outlier Effects | Drag any point — watch the mean lurch and the median barely flinch. |
+| Outlier Effects | Give one of five friends far more coins and see what the mean and the median do. Is a strange number always a mistake? |
 | Anscombe's Quartet | Four datasets with identical summary stats; drag any point in any panel to feel which one is robust. |
 | Monte Carlo: Estimate π | Throw darts into a square + quarter circle; watch the running estimate converge on π with a 1/√N error band. |
 | Simpson's Paradox | Drag three group centers around a scatter; the within-group slopes and the aggregate slope can disagree in sign. |
@@ -333,7 +333,7 @@ Counts overlap because many sims span two levels. Primary sims use big controls,
 | Bootstrap Resampling | Resample with replacement to build a 95% CI for the mean; compare to the parametric s/√n. |
 | Decision Tree Classifier | Greedy Gini splits on x or y; depth slider exposes overfitting on three datasets. |
 | Time Series Smoothing | Compare moving-average vs EMA on noisy series; tune window / α; toggle the underlying truth. |
-| Box Plot & 5-Number Summary | Type a list of numbers (or pick a preset) and watch the median, quartiles, and outliers fall into place. |
+| Box Plot & 5-Number Summary | A row of pupils turns step by step into a box plot. Compare two classes or type your own numbers. |
 | Correlation Explorer | Drag points around the canvas and watch the Pearson correlation coefficient r update live, from −1 (perfect anticorrelation) through 0 (no relationship) to +1 (perfect correlation). |
 | p-value & Hypothesis Testing | A null hypothesis says "no effect" — the test statistic comes from a known distribution. |
 | k-Nearest Neighbours | Drag a query point across a two-class dataset and watch the k-nearest-neighbours classifier look up its k closest training points and take a vote. |
@@ -515,7 +515,7 @@ Counts overlap because many sims span two levels. Primary sims use big controls,
 
 | Sim | What you do |
 |---|---|
-| Optical Illusions Gallery | Six classic illusions where your brain insists on the wrong answer even after you measure: Müller-Lyer, Ponzo, Café Wall, Hering, Ebbinghaus, and Checker Shadow. |
+| Optical Illusions Gallery | Six famous figures: look, measure with a ruler, then set them by eye and find out how far off you were. |
 | Visual Search | Find the target shape among distractors as fast as you can. |
 | Mental Rotation (Shepard task) | Roger Shepard's 1971 finding: people mentally "rotate" 3D shapes to compare them — and the time to decide grows linearly with the angle. |
 | Digit Span (Working Memory) | A sequence of digits flashes on the screen. |

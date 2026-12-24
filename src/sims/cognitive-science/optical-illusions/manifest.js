@@ -3,11 +3,12 @@ export default {
   subject: 'cognitive-science',
   title: { en: 'Optical Illusions Gallery', id: 'Galeri Ilusi Optik' },
   description: {
-    en: 'Six classic illusions where your brain insists on the wrong answer even after you measure: Müller-Lyer, Ponzo, Café Wall, Hering, Ebbinghaus, and Checker Shadow. Toggle the "rulers" overlay to confirm — the lines really are equal.',
-    id: 'Enam ilusi klasik di mana otak Anda bersikukuh pada jawaban yang salah meski setelah Anda mengukur: Müller-Lyer, Ponzo, Café Wall, Hering, Ebbinghaus, dan Bayangan Papan Catur. Aktifkan overlay "penggaris" untuk mengonfirmasi — garis-garis itu benar-benar sama.',
+    en: 'Six famous figures: Müller-Lyer, Ponzo, café wall, Ebbinghaus, Hering and the checker shadow. Look first and decide, then measure with a ruler or a strip of paper. After that, set a figure by eye until it looks right to you, and find out how far off you were.',
+    id: 'Enam gambar terkenal: Müller-Lyer, Ponzo, dinding kafe, Ebbinghaus, Hering, dan bayangan papan catur. Lihat dulu dan putuskan, lalu ukur dengan penggaris atau potongan kertas. Setelah itu, atur sendiri sebuah gambar sampai tampak tepat bagimu, dan cari tahu seberapa jauh kamu meleset.',
   },
   details: () => import('./details.js'),
   topics: ['perception', 'visual-processing'],
   grade: [5, 6, 7, 8, 9],
+  hasLab: true,
   load: () => import('./sim.js'),
 };

@@ -3,11 +3,12 @@ export default {
   subject: 'earth-space',
   title: { en: 'Volcano Types', id: 'Tipe Gunung Api' },
   description: {
-    en: 'Magma viscosity and gas content determine what kind of volcano you get. Sweep the two sliders to morph between the four big types — shield, cinder cone, stratovolcano, lava dome — and see the cone profile, eruption style (effusive vs explosive), and a representative example from Earth.',
-    id: 'Viskositas magma dan kandungan gas menentukan tipe gunung api. Geser dua slider untuk berubah antara empat tipe besar — perisai, kerucut bara, stratovolkano, kubah lava — dan lihat profil kerucut, gaya letusan (lelehan vs eksplosif), dan contoh nyata di Bumi.',
+    en: 'Look at six real volcanoes from above and from the side, among them Merapi, Tambora and Toba. The pictures are made from measured heights and satellite pictures. Measure how steep they are with two posts, compare all six at one scale, and then change the magma of a model volcano and let it erupt. Why do volcanoes look so different?',
+    id: 'Lihat enam gunung api nyata dari atas dan dari samping, antara lain Merapi, Tambora, dan Toba. Gambarnya dibuat dari hasil pengukuran ketinggian dan citra satelit. Ukur kecuramannya dengan dua patok, bandingkan keenamnya dengan satu skala, lalu ubah magma sebuah model gunung api dan biarkan meletus. Mengapa bentuk gunung api begitu berbeda-beda?',
   },
   details: () => import('./details.js'),
   topics: ['geology', 'volcanology'],
   grade: [6, 7, 8, 9],
+  hasLab: true,
   load: () => import('./sim.js'),
 };

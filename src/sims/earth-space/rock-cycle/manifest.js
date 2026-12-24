@@ -3,11 +3,12 @@ export default {
   subject: 'earth-space',
   title: { en: 'Rock Cycle', id: 'Siklus Batuan' },
   description: {
-    en: 'Particles representing minerals flow between three rock types — igneous, sedimentary, metamorphic — and back to magma. Click any process arrow (cooling, weathering, lithification, heat & pressure, melting) and watch each particle\'s journey through deep time.',
-    id: 'Partikel yang mewakili mineral mengalir antara tiga jenis batuan — beku, sedimen, metamorf — dan kembali ke magma. Klik panah proses (pendinginan, pelapukan, litifikasi, panas & tekanan, peleburan) dan amati perjalanan tiap partikel melintasi waktu geologis.',
+    en: 'Take a piece of rock and move it through the Earth’s crust: down where it is hot, up to the rain, or into the sea. Let millions of years pass and watch what it becomes.',
+    id: 'Ambil sepotong batu dan pindahkan di dalam kerak Bumi: ke bawah yang panas, ke atas yang kena hujan, atau ke laut. Biarkan jutaan tahun berlalu dan amati batunya menjadi apa.',
   },
   details: () => import('./details.js'),
   topics: ['geology'],
   grade: [5, 6, 7, 8, 9],
+  hasLab: true,
   load: () => import('./sim.js'),
 };

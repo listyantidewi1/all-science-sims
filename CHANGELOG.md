@@ -9,6 +9,29 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.30.0] — A sixth set of rebuilt primary sims
+
+### Changed
+
+Rebuilt in the same way as the sims of 1.25.0 to 1.29.0: pictures that look like the real things, a lab, a quiz that explains each answer, notes for the teacher, and all texts in English and Indonesian.
+
+- **Seasons & Axial Tilt**: the Earth on its way around the Sun, and the path of the Sun in the sky above one place. The height of the Sun at noon and the length of the day are calculated for any latitude and any date. The page says that distance does not make the seasons, and that wet and dry seasons in Indonesia come from the monsoon winds.
+- **Rock Cycle**: a cut through the crust from the rain down to 40 km. Students move a rock, let millions of years pass and see it change, with sixteen pictures from sand and shells to granite and gneiss.
+- **Volcano Types**: Mauna Loa, Merapi, Tambora, Toba, Paricutín and Anak Krakatau, made from measured heights and satellite pictures, with two posts to measure how steep they are, all six at one scale, and a model volcano with thin or sticky magma.
+- **Earth's Interior**: the Earth cut open and drawn to scale, the top 100 km enlarged for land, ocean and mountains, and a probe that compares the temperature with the melting point.
+- **Predator-Prey Ecosystem**: a meadow in which every rabbit and every fox follows a few simple rules. The ups and downs in the graphs are not prescribed. The same settings always give the same run.
+- **Box Plot & 5-Number Summary**: pupils stand in a row, and in six steps the row becomes a box plot. With five sets of invented data, own numbers and a comparison of two classes. The page says which way of finding quartiles it uses. The Indonesian title is now "Diagram Kotak Garis & Ringkasan 5 Angka".
+- **Outlier Effects**: the pocket money of 5 or 10 friends in stacks of coins, and three lists in which students decide whether a strange number is a mistake.
+- **Optical Illusions Gallery**: the six figures are drawn so that equal parts are equal to the pixel, with a ruler and a strip of paper to check it. In the lab students set a figure by eye and find out how far off they were.
+
+### Fixed
+
+- **Predator-Prey Ecosystem** had more foxes than rabbits. With the standard rules there are now about five rabbits for each fox.
+- **Volcano Types** drew all volcanoes at about the same size. A cinder cone is now small beside a shield volcano.
+- **Rock Cycle** suggested one fixed order. Each kind of rock can now become any other, and heat and pressure change a rock while it stays solid.
+- **Optical Illusions Gallery** gave one explanation of the Ponzo illusion as a fact. The page now says what is known and what is not.
+- Words that overlapped or were cut off in the pictures of Seasons, Rock Cycle, Box Plot, Outlier Effects and Predator-Prey Ecosystem.
+
 ## [1.29.0] — A fifth set of rebuilt primary sims
 
 ### Changed

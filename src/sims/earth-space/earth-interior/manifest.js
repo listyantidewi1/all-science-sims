@@ -3,11 +3,12 @@ export default {
   subject: 'earth-space',
   title: { en: "Earth's Interior", id: 'Bagian Dalam Bumi' },
   description: {
-    en: "A cross-section from crust to inner core, drawn to scale (kind of). Drag a probe down through 6,371 km and watch temperature, pressure, density, and material state — solid crust, plastic mantle, liquid outer core, solid inner core — change with depth.",
-    id: 'Penampang dari kerak ke inti dalam, digambar dengan skala (kira-kira). Seret probe turun sejauh 6.371 km dan amati suhu, tekanan, kerapatan, dan wujud material — kerak padat, mantel plastis, inti luar cair, inti dalam padat — berubah dengan kedalaman.',
+    en: 'The Earth with a piece cut out, drawn to scale. Send a probe from the ground down to the centre, 6,371 km deep. Read the layer, the temperature, the pressure and the melting point on the way, and look closely at the thin crust under land, ocean and mountains. What is solid down there, and what is liquid?',
+    id: 'Bumi yang dipotong sebagian dan digambar sesuai skala. Turunkan alat ukur dari permukaan sampai ke pusat, sedalam 6.371 km. Baca lapisan, suhu, tekanan, dan titik lelehnya, dan lihat dari dekat kerak yang tipis di bawah daratan, samudra, dan gunung. Apa yang padat di bawah sana, dan apa yang cair?',
   },
   details: () => import('./details.js'),
   topics: ['geology', 'planetary'],
   grade: [6, 7, 8, 9],
+  hasLab: true,
   load: () => import('./sim.js'),
 };
