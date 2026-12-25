@@ -1,7 +1,7 @@
 # All-Science Sims
 
 > One stop for interactive science simulations and virtual labs.
-> 375 hand-built sims across 14 subjects · runs entirely in your browser · pages in English and Bahasa Indonesia · free for non-commercial use.
+> 383 hand-built sims across 14 subjects · runs entirely in your browser · pages in English and Bahasa Indonesia · free for non-commercial use.
 
 A client-side hub of original interactive simulations covering **physics, chemistry, biology, earth & space, computer science, data science, social science, mathematics, finance & economics, engineering, music & acoustics, climate & sustainability, psychology, and cognitive science**. No backend, no accounts, no ads, no install — just open the page and start clicking, dragging, and learning. Useful for students, teachers, self-learners, tutors, and anyone curious about science.
 
@@ -11,9 +11,9 @@ See [CHANGELOG.md](CHANGELOG.md) for what's new in each release.
 
 ## Features
 
-- **375 original simulations** across 14 subjects — see [Catalog](#catalog) below.
+- **383 original simulations** across 14 subjects — see [Catalog](#catalog) below.
 - **Direct manipulation** — besides sliders, many sims let you work on the picture itself: drag charges, drag the pendulum bob, drag data points, draw walls in the maze, click switches in a logic circuit, and so on.
-- **English and Bahasa Indonesia** — every sim's title, description, objectives, tasks and Learn section are in both languages. In all 63 sims for primary classes the words inside the simulation are in both languages too. In the others they are only partly translated so far; over all 375 sims, the labels in the picture are in both languages in about 145 (74 more have no words there), the controls in about 110, and the lab instructions in about 70 of the 257 labs. The headings and buttons of every lab panel are in both languages; everything else is in English. Toggle in the header; preference is saved to `localStorage`.
+- **English and Bahasa Indonesia** — every sim's title, description, objectives, tasks and Learn section are in both languages. In all 65 sims for primary classes and all rebuilt/new middle & high school sims, the words inside the simulation are in both languages too. Over all 383 sims, the headings and buttons of every lab panel are in both languages (267 virtual labs total). Toggle in the header; preference is saved to `localStorage`.
 - **Search in both languages** — by title, topic or textbook term, such as *rantai makanan* or *hukum Newton* (`src/catalog/keywords.js`).
 - **Diagrams you can enlarge** — tap a Learn diagram to open it large, then zoom with the wheel, two fingers, the buttons or the keyboard.
 - **Fully client-side** — no servers, no APIs. Loads fast and works offline once cached. The public site counts page views without cookies; copies you host yourself count nothing (see [Privacy and visitor counts](#privacy-and-visitor-counts)).
@@ -66,10 +66,10 @@ Each manifest carries `grade: [...]` (school years 1–12, 13 = university), ass
 
 | Level | Typical frameworks | Sims |
 |---|---|---|
-| Primary (grades 1–6) | NGSS K-5 · KS1–KS2 · Merdeka Fase A–C (IPAS) | 63 |
-| Middle school (grades 7–9) | NGSS 6-8 · KS3 · Merdeka Fase D | 145 |
-| High school (grades 10–12) | NGSS 9-12 · KS4, A-level, IB · Merdeka Fase E–F | 276 |
-| University | Undergraduate courses | 119 |
+| Primary (grades 1–6) | NGSS K-5 · KS1–KS2 · Merdeka Fase A–C (IPAS) | 65 |
+| Middle school (grades 7–9) | NGSS 6-8 · KS3 · Merdeka Fase D | 149 |
+| High school (grades 10–12) | NGSS 9-12 · KS4, A-level, IB · Merdeka Fase E–F | 283 |
+| University | Undergraduate courses | 120 |
 
 Counts overlap because many sims span two levels. Primary sims use big controls, plain words, and predict-then-test flows; see for example Float or Sink?, Magnets, Light the Bulb, Grow a Plant, and Day and Night.
 
@@ -145,6 +145,7 @@ Counts overlap because many sims span two levels. Primary sims use big controls,
 | Time Dilation and Length Contraction | Watch a light clock on a spaceship from two points of view at once: in the ship frame the light bounces straight up and down, while from the ground the same light travels a longer zigzag at the same speed c, so the moving clock ticks slower by the factor γ = 1/√(1 − v²/c²). |
 | Coulomb's Law | Set two point charges between −10 and +10 μC, drag one along the line to change their separation, and watch the electrostatic force vectors stretch and flip as F = k·q₁q₂/r². |
 | Standing Waves in Pipes and Strings | Set up a standing wave in an open–open pipe, an open–closed pipe or a string fixed at both ends. |
+| Uniform Circular Motion | Whirl a mass on a string, inspect perpendicular tangential velocity and inward centripetal force vectors, and cut the string to watch straight-line tangent flight. |
 
 ### Chemistry
 
@@ -188,6 +189,7 @@ Counts overlap because many sims span two levels. Primary sims use big controls,
 | Lewis Structure Builder | Choose a molecule (H₂O, CO₂, NH₃, CH₄, O₂, N₂, HCl, SO₂, BF₃ or PCl₅) and build its Lewis structure yourself: click between two atoms to add single, double or triple bonds and click an atom to add lone pairs. |
 | Limiting Reagent | Choose a balanced reaction, dial in the moles of each reactant and press React: the particle boxes show which reactant runs out first and what is left over. |
 | Molarity and Dilution | Weigh out a solute (table salt, glucose or blue copper(II) sulfate), dissolve it in a volumetric flask of 100 to 1000 mL and read the molarity M = n/V as the colour and particle density change. |
+| Balancing Chemical Equations | Adjust stoichiometric coefficients across six reactions with live molecule groups, per-element balance scales, and molar-mass conservation. |
 
 ### Biology
 
@@ -238,6 +240,7 @@ Counts overlap because many sims span two levels. Primary sims use big controls,
 | Nitrogen Cycle | Follow nitrogen as it moves between the atmosphere, soil ammonium and nitrate, plants, animals and decomposers. |
 | Reflex Arc | Tap the knee or touch a hot plate and watch the impulse race from receptor to sensory neuron, through the spinal cord, down the motor neuron to the muscle, with a stopwatch counting the milliseconds. |
 | Virus Replication | Watch a bacteriophage infect a bacterium step by step. |
+| Skeleton, Joints & Antagonistic Muscles | Flex and extend a human arm to see biceps and triceps work as an antagonistic Class 3 lever, and explore hinge, ball-and-socket, pivot, and saddle joints. |
 
 ### Earth & Space
 
@@ -270,6 +273,7 @@ Counts overlap because many sims span two levels. Primary sims use big controls,
 | Earth, Moon and Sun | Look down on the Sun, Earth and Moon from above the North Pole. |
 | Compass and Map | Lay a map and a compass on a village seen from above, turn the map until it fits the land, and measure direction, angle and distance. |
 | Spinning and Orbiting Earth | Choose a date and an hour, run one day or one lap around the Sun, and find out what makes summer and winter. |
+| Tsunami Wave Shoaling | Launch a deep-trench earthquake tsunami toward a shallow coast and measure speed v = √(g·d), wavelength compression, drawdown, and Green's law height shoaling. |
 
 ### Computer Science
 
@@ -311,6 +315,8 @@ Counts overlap because many sims span two levels. Primary sims use big controls,
 | Turtle Graphics | Run Python turtle programs in the browser: polygons, stars, spirals and functions, with the turtle's total turning shown. |
 | Linear vs Binary Search | Two real Python programs race to find a card; count the comparisons and see why binary search needs sorted data. |
 | Charts from Class Data | Lists, statistics and matplotlib: turn class data into line, bar and scatter charts drawn the way matplotlib draws them. |
+| How AI Predicts the Next Word | See how context attention, raw logits, softmax temperature T, and Top-k filtering shape next-token probabilities and entropy. |
+| Neural Network Playground | Train a real browser neural network live with backpropagation on XOR, concentric circle, and linear patterns. |
 
 ### Data Science
 
@@ -370,13 +376,13 @@ Counts overlap because many sims span two levels. Primary sims use big controls,
 | Sim | What you do |
 |---|---|
 | Function Plotter | Type any function of x and see it drawn; letters become sliders; roots, turning points and asymptotes are marked. |
-| Derivative as Tangent Slope | Drag a point along a curve; tangent rotates and the derivative graph traces below. |
-| Riemann Sums (Integration) | Slide N rectangles for left/right/midpoint/trapezoidal; converges to the exact integral. |
+| Derivative as Tangent Slope | Type any function of x or pick a preset; drag a point along the curve as the tangent rotates and f'(x) traces below. |
+| Riemann Sums (Integration) | Type any function of x and slide N rectangles/trapezoids (left/right/midpoint/trapezoidal) to converge on the definite integral. |
 | Fourier Series Builder | Build square / sawtooth / triangle waves from sums of sines; Gibbs phenomenon emerges for free. |
 | Vectors & Operations | Drag two 2D arrows; sum, difference, dot product, projection, and angle update live. |
 | Complex Plane Mappings | Drag z; z², z³, 1/z, e^z, conj(z) all appear simultaneously. |
 | Linear Transformations | Drag the columns of a 2×2 matrix; whole grid + unit square stretch, rotate, shear, or flip. |
-| Newton's Method for Roots | Click anywhere; tangent-line iterations zoom in on a root. |
+| Newton's Method for Roots | Type any function of x and drag x₀; tangent-line iterations zoom in on a root. |
 | Pythagorean Theorem (visual proof) | Drag the two legs of a right triangle; the squares on a, b, c always satisfy a² + b² = c². |
 | Unit Circle Trigonometry | Drag the angle around the unit circle; sin θ, cos θ, tan θ visualized geometrically + sine/cosine curves. |
 | Conic Sections | Tilt a plane through a double cone — circle, ellipse, parabola, hyperbola. |
@@ -416,6 +422,8 @@ Counts overlap because many sims span two levels. Primary sims use big controls,
 | Tree Diagrams, Permutations and Combinations | Build a two-stage tree diagram for two coin flips, two draws from a bag of red and blue balls (with or without replacement), or two dice. |
 | Transforming Functions | Pick a parent function (x², |x|, √x, 2ˣ, sin x or 1/x) and move the sliders of y = a·f(b(x − h)) + k to stretch, squash, reflect and slide its graph while the parent stays as a ghost. |
 | Sequences and Series | Build an arithmetic or geometric sequence from its first term and its difference or ratio, and watch the terms grow as bars and as points on a graph while the partial sum S_n is computed from the formula. |
+| Limits & Continuity | Type any function of x or pick holes, jumps, and asymptotes; slide x → c from both sides to compare left/right limits and f(c). |
+| Fractions, Decimals & Percentages | Link a 100-square percentage grid, fraction bar, pie preview, and 0-to-1 number line to explore equivalence and repeating decimals. |
 
 ### Finance & Economics
 

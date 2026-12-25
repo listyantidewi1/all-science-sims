@@ -9,9 +9,29 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **Eight new flagship simulations** built to the full sim standard (live visuals, virtual labs, bilingual English/Indonesian controls and readouts using *kamu* and decimal commas, quizzes with per-option explanations, teacher notes, and keyboard/touch support):
+  - **Balancing Chemical Equations** (`chemistry/balancing-equations`, grades 7–10): adjust coefficients for six classic school reactions with CPK molecule drawings, per-element balance beams, simplest-ratio hints, and molar-mass conservation.
+  - **Uniform Circular Motion** (`physics/circular-motion`, grades 10–12): whirl a mass on a string with perpendicular tangential velocity and inward centripetal force vectors, plus a **Cut string** button that proves straight-line tangent flight by inertia.
+  - **Limits & Continuity** (`mathematics/limits-continuity`, grades 11–12): reuses the shared typed-function bar to compare left/right limits and f(c) across removable holes, jumps, vertical asymptotes, and continuous curves with a zoomable δ-neighborhood.
+  - **Fractions, Decimals & Percentages** (`mathematics/fractions-decimals-percents`, grades 4–6): linked 100-square percentage grid, fraction bar, pie preview, equivalent-fraction helper, and 0-to-1 number line with ½ benchmark and repeating-decimal detection.
+  - **Skeleton, Joints & Antagonistic Muscles** (`biology/joints-muscles`, grades 5, 8, 11): interactive human arm Class 3 lever showing biceps/triceps contraction and tendon force alongside four synovial joint types (hinge, ball-and-socket, pivot, saddle).
+  - **Tsunami Wave Shoaling** (`earth-space/tsunami-waves`, grades 7–11): deep-ocean trench to shallow-coast cross-section modeling v = √(g·d), wavelength compression λ = v·T, leading coastal drawdown, and Green's law height shoaling H ∝ d⁻¹/⁴.
+  - **How AI Predicts the Next Word** (`computer-science/ai-next-word`, grades 9–12): transparent next-token model with context attention arcs, draggable raw logits, exact softmax temperature T, Top-k filtering, entropy readout, and sampling trials.
+  - **Neural Network Playground** (`computer-science/neural-network`, grades 10–13): live browser backpropagation on XOR, Concentric Circle, Diagonal, and Clusters datasets showing why hidden layers and nonlinear activations (`tanh` / ReLU) are required.
+- Shared reusable typed-function input bar (`src/lib/mathinput.js`) powered by `src/lib/mathexpr.js`.
+
 ### Changed
 
 - **Function Plotter** draws any function of x that you type, such as `x^2 - 3`, `sin(2x)/x` or `|x - 2|`. It shows how the text was read as a formula, turns other letters into sliders, draws the curve from left to right, and changes one curve smoothly into the next. Roots, turning points, vertical asymptotes, holes and jumps are marked, a point with its tangent moves along the curve, and the window can be zoomed and moved. A mistake in the text is explained in English or Indonesian. The link in "Share" keeps the function and the window, and older links still work.
+- **Derivative & Tangent Line**, **Riemann Sums & Definite Integral**, and **Newton's Method** now accept any typed function of `x` (plus extra parameter sliders) via `src/lib/mathinput.js`, upgraded to the full sim standard with bilingual virtual labs, quizzes, and teacher notes.
+- **Six high-traffic middle/high school sims upgraded to the full sim standard** (complete English & Indonesian controls/readouts/labs, quizzes, teacher notes, and 360 px mobile & keyboard polish): **Series & Parallel Circuits**, **pH Indicator Lab** (with natural red-cabbage indicator and [H⁺]/[OH⁻]), **Punnett Square**, **Projectile Motion**, **Hooke's Law**, and **Slope-Intercept y = mx + b**.
+
+### Fixed
+
+- **Function Plotter**: choosing the Sine wave, Cosine wave, or Exponential preset now applies sensible parameter defaults instead of drawing a flat zero line; `zeros()` and `study()` ignore non-finite values so expressions like `sin(x)/0` or `1/0` never draw phantom lines or false roots; curves with different domains no longer morph across gaps; `log(x)` is rendered explicitly as log₁₀(x) in MathML and keypad labels; pressing Enter only replays animation when the expression is valid.
+- **Slope-Intercept**: vertical lines now display "no slope" instead of the literal word `undefined`.
 
 ## [1.31.0] — The last set of rebuilt primary sims
 

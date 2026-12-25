@@ -422,6 +422,15 @@ import turtleGraphics from '../sims/computer-science/turtle-graphics/manifest.js
 import linearBinarySearch from '../sims/computer-science/linear-binary-search/manifest.js';
 import classDataCharts from '../sims/computer-science/class-data-charts/manifest.js';
 
+import balancingEquations from '../sims/chemistry/balancing-equations/manifest.js';
+import circularMotion from '../sims/physics/circular-motion/manifest.js';
+import limitsContinuity from '../sims/mathematics/limits-continuity/manifest.js';
+import fractionsDecimalsPercents from '../sims/mathematics/fractions-decimals-percents/manifest.js';
+import jointsMuscles from '../sims/biology/joints-muscles/manifest.js';
+import tsunamiWaves from '../sims/earth-space/tsunami-waves/manifest.js';
+import aiNextWord from '../sims/computer-science/ai-next-word/manifest.js';
+import neuralNetwork from '../sims/computer-science/neural-network/manifest.js';
+
 export const SIMS = [
   projectileMotion, pendulum, wavesOnString, electricField, newtonsCradle, lenses, springsShm,
   doublePendulum, doppler, diffraction, buoyancy, orbitalMech, rlcResonance,
@@ -531,6 +540,10 @@ export const SIMS = [
 
   // 1.21.0 — algorithms and Python programming
   pythonTracer, problemToProgram, bugHunt, variablesTypes, parsonsPuzzle, listOperations, dictionaryLookup, functionCallStack, turtleGraphics, linearBinarySearch, classDataCharts,
+
+  // Flagship additions
+  balancingEquations, circularMotion, limitsContinuity, fractionsDecimalsPercents,
+  jointsMuscles, tsunamiWaves, aiNextWord, neuralNetwork,
 ];
 
 export const SIMS_BY_ID = Object.fromEntries(SIMS.map((s) => [`${s.subject}/${s.id}`, s]));
