@@ -3,8 +3,8 @@ export default {
   subject: 'mathematics',
   title: { en: "Newton's Method for Roots", id: 'Metode Newton untuk Akar' },
   description: {
-    en: "Click anywhere to drop a starting guess. Each iteration follows the tangent line down to the x-axis and uses that intersection as the next guess. Convergence is dazzling near a root — and surprisingly bad far from one.",
-    id: 'Klik di mana saja untuk menjatuhkan tebakan awal. Tiap iterasi mengikuti garis singgung ke sumbu-x dan memakai perpotongan itu sebagai tebakan berikutnya. Konvergensi memesona dekat akar — dan terkejut buruk jauh dari akar.',
+    en: 'Type any function or pick an example and choose a starting guess x₀. Watch each tangent line drop to the x-axis — dazzlingly fast near a root, and surprising when it overshoots.',
+    id: 'Ketik fungsi apa saja atau pilih contoh lalu tentukan tebakan awal x₀. Amati tiap garis singgung turun ke sumbu-x — sangat cepat dekat akar, dan mengejutkan saat melompat terlalu jauh.',
   },
   details: () => import('./details.js'),
   topics: ['numerical', 'roots'],
