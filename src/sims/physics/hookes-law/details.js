@@ -161,5 +161,91 @@ export default {
         { q: 'Pada grafik, garis pegas lunak paling landai. Apakah itu berarti pegas lunak paling kuat atau paling lemah?', a: 'Paling lemah, dalam arti paling tidak kaku. Kemiringan landai berarti gaya kecil menghasilkan pemanjangan besar, sehingga k kecil. Pegas kaku memiliki garis paling curam karena butuh gaya terbesar untuk tiap meter pemanjangan.' },
       ],
     },
+    quiz: {
+      en: [
+        { q: 'In the sim, choose the Medium spring (k = 80 N/m) and hang 2.0 kg (g = 9.8 m/s²). About how far does it stretch?', options: [
+          { text: '12.3 cm', why: 'That is the stretch for 1.0 kg, not 2.0 kg.' },
+          { text: '24.5 cm', why: 'Right. F = 2.0 × 9.8 = 19.6 N, so x = F/k = 19.6 / 80 = 0.245 m = 24.5 cm.', right: true },
+          { text: '49.0 cm', why: 'That would be the stretch for 4.0 kg.' },
+        ] },
+        { q: 'On a Force-vs-stretch graph, how can you recognise the stiffest spring?', options: [
+          { text: 'It has the steepest line.', why: 'Right. The slope of F vs x is k, so a stiffer spring (larger k) climbs more steeply.', right: true },
+          { text: 'It has the flattest line.', why: 'A flat line means small k (soft spring): a small force gives a big stretch.' },
+          { text: 'It starts higher than zero at x = 0.', why: 'With zero force, every unstretched spring starts at (0, 0).' },
+        ] },
+        { q: 'Within the elastic limit, you triple the hanging mass. What happens to the spring constant k?', options: [
+          { text: 'k triples as well.', why: 'Both F and x triple, so their ratio k = F/x stays unchanged.' },
+          { text: 'k stays the same.', why: 'Right. k is a property of the spring itself, independent of the load inside the elastic limit.', right: true },
+          { text: 'k drops to one third.', why: 'x increases by 3×, but F increases by 3× too.' },
+        ] },
+        { q: 'What happens on the graph once the stretch passes the 60 cm elastic limit?', options: [
+          { text: 'The line bends downward to a gentler slope because the spring yields.', why: 'Right. Past the elastic limit each extra newton stretches the spring more and deformation becomes permanent.', right: true },
+          { text: 'The force drops straight to zero.', why: 'The yielding spring still pulls back, just with reduced tangent stiffness.' },
+          { text: 'The line stays straight forever.', why: 'Hooke\'s law only holds up to the elastic limit.' },
+        ] },
+      ],
+      id: [
+        { q: 'Di simulasi, pilih pegas Sedang (k = 80 N/m) dan gantungkan 2,0 kg (g = 9,8 m/s²). Kira-kira berapa pemanjangannya?', options: [
+          { text: '12,3 cm', why: 'Itu pemanjangan untuk 1,0 kg, bukan 2,0 kg.' },
+          { text: '24,5 cm', why: 'Benar. F = 2,0 × 9,8 = 19,6 N, sehingga x = F/k = 19,6 / 80 = 0,245 m = 24,5 cm.', right: true },
+          { text: '49,0 cm', why: 'Itu pemanjangan untuk 4,0 kg.' },
+        ] },
+        { q: 'Pada grafik Gaya terhadap pemanjangan, bagaimana cara mengenali pegas yang paling kaku?', options: [
+          { text: 'Garisnya paling curam.', why: 'Benar. Kemiringan grafik F terhadap x adalah k, jadi pegas lebih kaku (k lebih besar) naik lebih curam.', right: true },
+          { text: 'Garisnya paling landai.', why: 'Garis landai berarti k kecil (pegas lunak): gaya kecil menghasilkan pemanjangan besar.' },
+          { text: 'Dimulai lebih tinggi dari nol di x = 0.', why: 'Tanpa gaya, semua pegas bermula di titik (0, 0).' },
+        ] },
+        { q: 'Di dalam batas elastis, kamu melipatgandakan massa beban menjadi tiga kali lipat. Apa yang terjadi pada konstanta pegas k?', options: [
+          { text: 'k ikut menjadi tiga kali lipat.', why: 'Baik F maupun x menjadi 3×, sehingga rasio k = F/x tetap sama.' },
+          { text: 'k tetap sama.', why: 'Benar. k adalah sifat pegas itu sendiri, tidak bergantung beban selama dalam batas elastis.', right: true },
+          { text: 'k turun menjadi sepertiga.', why: 'x menjadi 3×, tetapi F juga menjadi 3×.' },
+        ] },
+        { q: 'Apa yang terjadi pada grafik setelah pemanjangan melewati batas elastis 60 cm?', options: [
+          { text: 'Garisnya membelok lebih landai karena pegas mulai melunak (plastis).', why: 'Benar. Di luar batas elastis, tiap tambahan gaya memanjangkan pegas lebih jauh dan perubahan bentuk menjadi permanen.', right: true },
+          { text: 'Gayanya langsung jatuh ke nol.', why: 'Pegas yang melunak masih memberi gaya, hanya kekakuannya menurun.' },
+          { text: 'Garisnya tetap lurus selamanya.', why: 'Hukum Hooke hanya berlaku hingga batas elastis.' },
+        ] },
+      ],
+    },
+    teacher: {
+      en: {
+        goal: 'Students verify Hooke\'s law F = kx experimentally, identify k as the slope of F vs x, and recognise where proportionality ends at the elastic limit.',
+        time: '35–40 minutes for lab measurements and quiz.',
+        before: [
+          'Hold up a rubber band or spring and ask what happens if you hang one book, then two books.',
+          'Have students write their prediction for doubling the mass before recording.',
+        ],
+        during: [
+          'Pairs record five masses on the Medium spring (80 N/m), verifying F/x stays at 80 N/m.',
+          'Switch to the Soft spring (20 N/m) and push mass to 2.0 kg so students see F/x drop past 60 cm.',
+        ],
+        after: 'Connect the straight line on the right chart directly to the constant F/x column in the table.',
+        answers: [
+          'Medium (80 N/m): 0.5 kg → 4.9 N, 0.0613 m; 1.0 kg → 9.8 N, 0.1225 m; 2.0 kg → 19.6 N, 0.2450 m; all give F/x = 80.0 N/m.',
+          'Soft (20 N/m) at 2.0 kg: F = 19.6 N exceeds elastic limit (12 N at 0.6 m), stretching to 1.87 m so F/x drops.',
+        ],
+        listen: '"A heavier mass increases k." Point to the F/x column in the table showing 80 N/m on every row up to the elastic limit.',
+        oneDevice: 'Project the sim, drag the hanging mass down slowly, and ask students to call out when the dot crosses the red dashed elastic-limit line.',
+      },
+      id: {
+        goal: 'Siswa membuktikan hukum Hooke F = kx secara eksperimental, mengenali k sebagai kemiringan grafik F vs x, dan memahami berakhirnya kesebandingan di batas elastis.',
+        time: '35–40 menit untuk pengukuran lab dan kuis.',
+        before: [
+          'Tunjukkan karet gelang atau pegas dan tanyakan apa yang terjadi jika digantungi satu buku lalu dua buku.',
+          'Minta siswa menulis prediksi saat massa digandakan sebelum mencatat.',
+        ],
+        during: [
+          'Siswa berpasangan mencatat lima nilai massa pada pegas Sedang (80 N/m) dan memeriksa bahwa F/x tetap 80 N/m.',
+          'Beralih ke pegas Lunak (20 N/m) dan naikkan massa ke 2,0 kg agar terlihat F/x menurun melewati 60 cm.',
+        ],
+        after: 'Hubungkan garis lurus pada grafik kanan langsung dengan kolom F/x yang tetap di tabel.',
+        answers: [
+          'Sedang (80 N/m): 0,5 kg → 4,9 N, 0,0613 m; 1,0 kg → 9,8 N, 0,1225 m; 2,0 kg → 19,6 N, 0,2450 m; semuanya memberi F/x = 80,0 N/m.',
+          'Lunak (20 N/m) pada 2,0 kg: F = 19,6 N melewati batas elastis (12 N di 0,6 m), sehingga F/x turun.',
+        ],
+        listen: '"Beban lebih berat memperbesar k." Tunjuk kolom F/x di tabel yang tetap 80 N/m di semua baris dalam batas elastis.',
+        oneDevice: 'Proyeksikan simulasi, seret beban ke bawah perlahan, dan minta kelas berseru saat titik melewati garis putus-putus merah batas elastis.',
+      },
+    },
   },
 };

@@ -154,5 +154,91 @@ export default {
         { q: 'Dua garis punya kemiringan 3 dan 1/3. Jelaskan bagaimana masing-masing mengubah y ketika x bertambah 1, dan mana yang lebih curam.', a: 'Kemiringan 3 menaikkan y sebesar 3 untuk setiap langkah 1 pada x; kemiringan 1/3 hanya menaikkannya sepertiga, jadi perlu 3 langkah pada x untuk naik 1. Garis dengan kemiringan 3 lebih curam, bagaimanapun tampilannya di layar.' },
       ],
     },
+    quiz: {
+      en: [
+        { q: 'A line passes through (0, −2) and (4, 6). What are its slope m and y-intercept b?', options: [
+          { text: 'm = 2, b = −2', why: 'Right. m = (6 − (−2)) / (4 − 0) = 8 / 4 = 2, and the point (0, −2) directly gives b = −2.', right: true },
+          { text: 'm = 0.5, b = −2', why: 'That swaps run over rise (Δx/Δy) instead of rise over run (Δy/Δx).' },
+          { text: 'm = 2, b = 1', why: '1 is the x-intercept where y = 0, not the y-intercept b.' },
+        ] },
+        { q: 'In the sim, keep b = 2 and move Slope m from 2 to −2. What changes?', options: [
+          { text: 'The line pivots around (0, 2) from rising to falling.', why: 'Right. Changing m changes the tilt while the y-intercept (0, b) stays fixed.', right: true },
+          { text: 'The whole line slides down by 4 units.', why: 'Sliding up or down is controlled by b, not m.' },
+          { text: 'The line becomes vertical.', why: 'Slope −2 drops 2 units for every 1 unit right; it is not vertical.' },
+        ] },
+        { q: 'What is the slope of a horizontal line such as y = 3?', options: [
+          { text: '0', why: 'Right. Rise Δy = 0 for any horizontal run Δx, so m = 0 / Δx = 0.', right: true },
+          { text: '3', why: '3 is the y-intercept b, not the slope.' },
+          { text: 'No slope (undefined)', why: 'A vertical line (Δx = 0) has no slope; a horizontal line has slope 0.' },
+        ] },
+        { q: 'A taxi charges Rp 8,000 to start plus Rp 5,000 per km. In y = mx + b, which number is b?', options: [
+          { text: '5,000', why: '5,000 is the rate per km, so it is the slope m.' },
+          { text: '8,000', why: 'Right. The starting charge at x = 0 km is the y-intercept b.', right: true },
+          { text: '13,000', why: '13,000 is the fare after 1 km (m + b), not the starting intercept.' },
+        ] },
+      ],
+      id: [
+        { q: 'Sebuah garis melalui (0, −2) dan (4, 6). Berapa gradien m dan titik potong sumbu-y (b)?', options: [
+          { text: 'm = 2, b = −2', why: 'Benar. m = (6 − (−2)) / (4 − 0) = 8 / 4 = 2, dan titik (0, −2) langsung memberi b = −2.', right: true },
+          { text: 'm = 0,5, b = −2', why: 'Itu membalik Δx/Δy, bukan Δy/Δx.' },
+          { text: 'm = 2, b = 1', why: '1 adalah titik potong sumbu-x (saat y = 0), bukan titik potong sumbu-y.' },
+        ] },
+        { q: 'Di simulasi, pertahankan b = 2 lalu geser Gradien m dari 2 ke −2. Apa yang berubah?', options: [
+          { text: 'Garis berputar di sekitar (0, 2) dari naik menjadi turun.', why: 'Benar. Mengubah m mengubah kemiringan sementara titik potong (0, b) tetap di tempat.', right: true },
+          { text: 'Seluruh garis bergeser turun 4 satuan.', why: 'Pergeseran naik-turun diatur oleh b, bukan m.' },
+          { text: 'Garis menjadi tegak.', why: 'Gradien −2 turun 2 satuan tiap 1 langkah ke kanan; bukan garis tegak.' },
+        ] },
+        { q: 'Berapa gradien garis mendatar seperti y = 3?', options: [
+          { text: '0', why: 'Benar. Kenaikan Δy = 0 untuk setiap pergeseran Δx, jadi m = 0 / Δx = 0.', right: true },
+          { text: '3', why: '3 adalah titik potong sumbu-y (b), bukan gradiennya.' },
+          { text: 'Tidak terdefinisi', why: 'Garis tegak (Δx = 0) tidak punya gradien; garis mendatar gradiennya 0.' },
+        ] },
+        { q: 'Sebuah taksi mengenakan tarif buka pintu Rp 8.000 ditambah Rp 5.000 per km. Dalam y = mx + b, angka mana yang menjadi b?', options: [
+          { text: '5.000', why: '5.000 adalah tarif per km, jadi itu gradien m.' },
+          { text: '8.000', why: 'Benar. Biaya awal saat x = 0 km adalah titik potong sumbu-y (b).', right: true },
+          { text: '13.000', why: '13.000 adalah tarif setelah 1 km (m + b), bukan titik potong awal.' },
+        ] },
+      ],
+    },
+    teacher: {
+      en: {
+        goal: 'Students connect the slope-intercept equation y = mx + b to the rise/run triangle and y-axis crossing, and distinguish slope 0 from a vertical line.',
+        time: '35 minutes for the lab and quiz.',
+        before: [
+          'Ask students how they would describe the steepness of a staircase using numbers.',
+          'Have them predict how changing m from +2 to 0 to −2 moves a line with b = 2.',
+        ],
+        during: [
+          'Pairs complete the two lab sweeps (varying m with b fixed, then varying b with m fixed).',
+          'Have them drag P1 and P2 onto the same x-value to see why Δx = 0 gives a vertical line with no slope.',
+        ],
+        after: 'Review the four slope cases: positive (rising), negative (falling), zero (horizontal), and vertical (no slope).',
+        answers: [
+          'b = 2 with m = 2, 0, −2: all cross (0, 2); m = 2 rises, m = 0 is horizontal y = 2, m = −2 falls.',
+          'm = 1 with b = −3, 0, 4: three parallel lines shifted vertically.',
+        ],
+        listen: '"A vertical line has slope 0." Contrast dragging P2 level with P1 (Δy = 0 → m = 0) versus directly above P1 (Δx = 0 → division by zero).',
+        oneDevice: 'Project the sim, name a target equation such as y = −2x + 3, and have two students direct how to place the red and purple points to match it.',
+      },
+      id: {
+        goal: 'Siswa menghubungkan persamaan garis y = mx + b dengan segitiga kenaikan/pergeseran dan titik potong sumbu-y, serta membedakan gradien 0 dengan garis tegak.',
+        time: '35 menit untuk lab dan kuis.',
+        before: [
+          'Tanyakan bagaimana siswa menjelaskan kecuraman tangga dengan angka.',
+          'Minta mereka memprediksi perubahan garis saat m diubah dari +2 ke 0 lalu ke −2 dengan b = 2.',
+        ],
+        during: [
+          'Siswa berpasangan menyelesaikan dua percobaan lab (mengubah m dengan b tetap, lalu mengubah b dengan m tetap).',
+          'Minta mereka menyeret P1 dan P2 ke nilai x yang sama untuk melihat mengapa Δx = 0 menghasilkan garis tegak tanpa gradien.',
+        ],
+        after: 'Tinjau empat kasus gradien: positif (naik), negatif (turun), nol (mendatar), dan garis tegak (tidak terdefinisi).',
+        answers: [
+          'b = 2 dengan m = 2; 0; −2: semuanya memotong (0, 2); m = 2 naik, m = 0 mendatar y = 2, m = −2 turun.',
+          'm = 1 dengan b = −3; 0; 4: tiga garis sejajar yang bergeser tegak.',
+        ],
+        listen: '"Garis tegak gradiennya 0." Bandingkan menyeret P2 sejajar mendatar dengan P1 (Δy = 0 → m = 0) dengan tepat di atas P1 (Δx = 0 → pembagian dengan nol).',
+        oneDevice: 'Proyeksikan simulasi, sebutkan persamaan sasaran seperti y = −2x + 3, lalu minta dua siswa mengarahkan letak titik merah dan ungu agar cocok.',
+      },
+    },
   },
 };

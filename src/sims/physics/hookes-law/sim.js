@@ -1,17 +1,23 @@
 import { createCanvas, loop } from '../../../lib/canvas.js';
-import { slider, button, row } from '../../../lib/controls.js';
+import { slider, button } from '../../../lib/controls.js';
 import { hoverProbe, drawCrosshair } from '../../../lib/chart.js';
 import { dragHandle } from '../../../lib/handle.js';
 import { labPanel } from '../../../lib/lab.js';
+import { getLocale, num, tr } from '../../../i18n/index.js';
 
 const g = 9.8;
 const SPRINGS = [
-  { name: 'Soft',   k: 20,  color: '#0ea5e9' },
-  { name: 'Medium', k: 80,  color: '#10b981' },
-  { name: 'Stiff',  k: 200, color: '#fbbf24' },
+  { id: 'soft', name: { en: 'Soft', id: 'Lunak' }, k: 20, color: '#0ea5e9' },
+  { id: 'medium', name: { en: 'Medium', id: 'Sedang' }, k: 80, color: '#10b981' },
+  { id: 'stiff', name: { en: 'Stiff', id: 'Kaku' }, k: 200, color: '#fbbf24' },
 ];
+const FONT = 'system-ui, -apple-system, Roboto, sans-serif';
+const MONO = 'ui-monospace, Menlo, Consolas, monospace';
 
 export function mount(rootEl) {
+  const T = (en, id) => (getLocale() === 'id' ? id : en);
+  const fmt = (v, d = 2) => num(Number(v.toFixed(d)), d).replace('-', '−');
+
   const canvasWrap = document.createElement('div');
   rootEl.appendChild(canvasWrap);
   const ctrlPanel = document.createElement('div');
@@ -19,42 +25,52 @@ export function mount(rootEl) {
   rootEl.appendChild(ctrlPanel);
 
   const cv = createCanvas(canvasWrap, { aspect: 16 / 9 });
+  cv.canvas.setAttribute('role', 'img');
 
   const params = {
     activeIdx: 1,
     mass: 1.0,
-    elasticLimit: 0.6, // m
+    elasticLimit: 0.6,
   };
 
   let chartRect = null;
-
-  // Past the elastic limit the spring yields: it stretches MORE for each extra newton,
-  // so the tangent stiffness drops to YIELD_FRAC · k (a simple bilinear plastic model).
+  let massPos = null;
   const YIELD_FRAC = 0.3;
+
   function forceOf(spring, x) {
     if (x <= params.elasticLimit) return spring.k * x;
     return spring.k * params.elasticLimit + YIELD_FRAC * spring.k * (x - params.elasticLimit);
   }
   function stretchOf(spring, force) {
-    // Linear up to the elastic-limit force; then the softer plastic slope (inverse of forceOf).
     const elasticForce = spring.k * params.elasticLimit;
     if (force <= elasticForce) return force / spring.k;
     return params.elasticLimit + (force - elasticForce) / (YIELD_FRAC * spring.k);
   }
 
+  function updateAria() {
+    const sp = SPRINGS[params.activeIdx];
+    const F = params.mass * g;
+    const x = stretchOf(sp, F);
+    cv.canvas.setAttribute('aria-label', T(
+      `${tr(sp.name)} spring (k = ${sp.k} N/m) holding ${fmt(params.mass, 2)} kg (F = ${fmt(F, 2)} N), stretched ${fmt(x * 100, 1)} cm, beside a force-versus-stretch graph.`,
+      `Pegas ${tr(sp.name).toLowerCase()} (k = ${sp.k} N/m) menahan beban ${fmt(params.mass, 2)} kg (F = ${fmt(F, 2)} N), memanjang ${fmt(x * 100, 1)} cm, di samping grafik gaya terhadap pemanjangan.`
+    ));
+  }
+
   function draw() {
     const ctx = cv.ctx;
-    const W = cv.width, H = cv.height;
+    const W = cv.width;
+    const H = cv.height;
     ctx.fillStyle = '#0b1220';
     ctx.fillRect(0, 0, W, H);
 
     const halfW = W * 0.4;
+    drawSpring(ctx, 26, 26, halfW - 44, H - 52);
 
-    // Spring rig on the left
-    drawSpring(ctx, 30, 30, halfW - 60, H - 60);
-
-    // Chart on the right
-    const cx = halfW + 30, cy = 30, cw = W - cx - 30, ch = H - 60;
+    const cx = halfW + 34;
+    const cy = 28;
+    const cw = W - cx - 22;
+    const ch = H - 62;
     chartRect = { x: cx, y: cy, w: cw, h: ch };
     drawChart(ctx, cx, cy, cw, ch);
 
@@ -65,36 +81,32 @@ export function mount(rootEl) {
   function drawSpring(ctx, x, y, w, h) {
     const spring = SPRINGS[params.activeIdx];
     const force = params.mass * g;
-    const x_m = stretchOf(spring, force); // stretch in meters
-    const pixelsPerM = (h - 100) / 1.5; // scale 1.5m to most of the canvas
-    const cx = x + w / 2;
-    const topY = y + 20;
-    const stretchPx = Math.min((h - 100), x_m * pixelsPerM);
-    const massY = topY + stretchPx + 60;
+    const xM = stretchOf(spring, force);
+    const pixelsPerM = (h - 96) / 1.5;
+    const cx = x + w * 0.44;
+    const topY = y + 18;
+    const stretchPx = Math.min(h - 96, xM * pixelsPerM);
+    const massY = topY + stretchPx + 56;
 
-    // Ceiling
     ctx.fillStyle = '#475569';
-    ctx.fillRect(x + 20, topY - 8, w - 40, 8);
+    ctx.fillRect(cx - 46, topY - 8, 92, 8);
 
-    // Spring coil
     const coils = 14;
     const coilWidth = 24;
     ctx.strokeStyle = spring.color;
     ctx.lineWidth = 2.5;
     ctx.beginPath();
     ctx.moveTo(cx, topY);
-    const len = stretchPx + 50;
+    const len = stretchPx + 48;
     for (let i = 0; i <= coils * 2; i++) {
       const u = i / (coils * 2);
-      const yy = topY + u * len;
-      const xx = cx + (i % 2 === 0 ? -coilWidth / 2 : coilWidth / 2);
-      ctx.lineTo(xx, yy);
+      ctx.lineTo(cx + (i % 2 === 0 ? -coilWidth / 2 : coilWidth / 2), topY + u * len);
     }
     ctx.lineTo(cx, topY + len);
     ctx.stroke();
 
-    // Mass
-    const mw = 70, mh = 50;
+    const mw = 68;
+    const mh = 46;
     massPos = { x: cx, y: massY + mh / 2 };
     ctx.fillStyle = '#0ea5e9';
     ctx.fillRect(cx - mw / 2, massY, mw, mh);
@@ -102,107 +114,97 @@ export function mount(rootEl) {
     ctx.lineWidth = 2;
     ctx.strokeRect(cx - mw / 2, massY, mw, mh);
     ctx.fillStyle = '#fff';
-    ctx.font = 'bold 13px ui-monospace, Menlo, Consolas, monospace';
+    ctx.font = `700 12px ${MONO}`;
     ctx.textAlign = 'center';
-    ctx.fillText(`${params.mass.toFixed(2)} kg`, cx, massY + 30);
+    ctx.fillText(`${fmt(params.mass, 2)} kg`, cx, massY + 27);
     ctx.textAlign = 'left';
 
-    // Stretch ruler
+    const rulerX = cx + 46;
     ctx.strokeStyle = '#fbbf24';
-    ctx.lineWidth = 1;
-    ctx.beginPath();
-    ctx.moveTo(cx + 80, topY); ctx.lineTo(cx + 80, massY);
-    ctx.stroke();
+    ctx.lineWidth = 1.2;
+    ctx.beginPath(); ctx.moveTo(rulerX, topY); ctx.lineTo(rulerX, massY); ctx.stroke();
     ctx.fillStyle = '#fbbf24';
-    ctx.font = 'bold 11px ui-monospace, Menlo, Consolas, monospace';
-    ctx.fillText(`x = ${(x_m * 100).toFixed(1)} cm`, cx + 86, (topY + massY) / 2);
+    ctx.font = `700 11px ${MONO}`;
+    ctx.fillText(`x = ${fmt(xM * 100, 1)} cm`, rulerX + 6, (topY + massY) / 2);
 
-    // Header
-    cv.readout(8, 8, 220, 50);
+    cv.readout(8, 8, 480, xM > params.elasticLimit ? 68 : 48);
     ctx.fillStyle = spring.color;
-    ctx.font = 'bold 14px ui-monospace, Menlo, Consolas, monospace';
-    ctx.fillText(`${spring.name} spring  k = ${spring.k} N/m`, 16, 28);
-    ctx.fillStyle = '#fff';
-    ctx.font = '11px ui-monospace, Menlo, Consolas, monospace';
-    ctx.fillText(`F = mg = ${force.toFixed(2)} N`, 16, 46);
-    if (x_m > params.elasticLimit) {
-      cv.readout(8, 60, 220, 20);
-      ctx.fillStyle = '#ef4444';
-      ctx.font = 'bold 11px ui-monospace, Menlo, Consolas, monospace';
-      ctx.fillText('beyond elastic limit — yielding', 16, 74);
+    ctx.font = `700 13px ${MONO}`;
+    ctx.fillText(`${T(`${tr(spring.name)} spring`, `Pegas ${tr(spring.name).toLowerCase()}`)}   k = ${spring.k} N/m`, 14, 24);
+    ctx.fillStyle = '#e2e8f0';
+    ctx.font = `12px ${MONO}`;
+    ctx.fillText(`F = mg = ${fmt(force, 2)} N   x = ${fmt(xM * 100, 1)} cm`, 14, 42);
+    if (xM > params.elasticLimit) {
+      ctx.fillStyle = '#f87171';
+      ctx.font = `700 12px ${MONO}`;
+      ctx.fillText(T('Beyond elastic limit — spring yields!', 'Melewati batas elastis — pegas mulai melunak!'), 14, 62);
     }
   }
 
   function drawChart(ctx, x, y, w, h) {
-    ctx.strokeStyle = 'rgba(120,130,150,0.3)';
+    ctx.strokeStyle = 'rgba(148,163,184,0.35)';
     ctx.strokeRect(x, y, w, h);
-    ctx.fillStyle = 'rgba(120,130,150,0.85)';
-    ctx.font = 'bold 11px system-ui, -apple-system, Roboto, sans-serif';
-    ctx.fillText('Force vs stretch', x + 6, y - 6);
+    ctx.fillStyle = 'rgba(203,213,225,0.88)';
+    ctx.font = `700 12px ${FONT}`;
+    ctx.fillText(T('Force F vs stretch x', 'Gaya F terhadap pemanjangan x'), x + 4, y - 8);
 
     const Fmax = 200;
     const xMax = 1.2;
     const x2 = (xx) => x + (xx / xMax) * w;
     const y2 = (F) => y + h - (F / Fmax) * (h - 16) - 8;
 
-    // gridlines
-    ctx.strokeStyle = 'rgba(120,130,150,0.15)';
+    ctx.strokeStyle = 'rgba(148,163,184,0.16)';
     for (let i = 0; i <= 6; i++) {
       const xx = (i / 6) * xMax;
       ctx.beginPath(); ctx.moveTo(x2(xx), y); ctx.lineTo(x2(xx), y + h); ctx.stroke();
-      ctx.fillStyle = 'rgba(120,130,150,0.7)';
-      ctx.font = '10px ui-monospace, Menlo, Consolas, monospace';
-      ctx.fillText(`${(xx * 100).toFixed(0)}cm`, x2(xx) - 16, y + h + 14);
+      if (cv.width < 460 && i % 2 !== 0) continue;
+      ctx.fillStyle = 'rgba(203,213,225,0.78)';
+      ctx.font = `11px ${MONO}`;
+      ctx.textAlign = 'center';
+      ctx.fillText(`${Math.round(xx * 100)} cm`, x2(xx), y + h + 15);
     }
+    ctx.textAlign = 'right';
     for (let F = 0; F <= 200; F += 50) {
       ctx.beginPath(); ctx.moveTo(x, y2(F)); ctx.lineTo(x + w, y2(F)); ctx.stroke();
-      ctx.fillStyle = 'rgba(120,130,150,0.7)';
-      ctx.fillText(`${F}N`, x - 32, y2(F) + 3);
+      ctx.fillStyle = 'rgba(203,213,225,0.78)';
+      ctx.fillText(`${F} N`, x - 6, y2(F) + 4);
     }
+    ctx.textAlign = 'left';
 
-    // Three spring lines
     for (let i = 0; i < SPRINGS.length; i++) {
       const sp = SPRINGS[i];
       const isActive = i === params.activeIdx;
-      ctx.strokeStyle = sp.color + (isActive ? 'ff' : '88');
-      ctx.lineWidth = isActive ? 2.5 : 1.5;
+      ctx.strokeStyle = sp.color + (isActive ? 'ff' : '77');
+      ctx.lineWidth = isActive ? 2.6 : 1.5;
       ctx.beginPath();
-      const N = 100;
-      for (let s = 0; s <= N; s++) {
-        const xx = (s / N) * xMax;
-        // F as a function of x (linear, then the softer yield slope)
+      for (let s = 0; s <= 100; s++) {
+        const xx = (s / 100) * xMax;
         const F = forceOf(sp, xx);
-        const sx = x2(xx), sy = y2(Math.min(Fmax, F));
+        const sx = x2(xx);
+        const sy = y2(Math.min(Fmax, F));
         if (s === 0) ctx.moveTo(sx, sy); else ctx.lineTo(sx, sy);
       }
       ctx.stroke();
     }
 
-    // Elastic limit line
-    ctx.strokeStyle = 'rgba(239,68,68,0.5)';
+    ctx.strokeStyle = 'rgba(239,68,68,0.65)';
     ctx.setLineDash([4, 4]);
-    ctx.beginPath();
-    ctx.moveTo(x2(params.elasticLimit), y); ctx.lineTo(x2(params.elasticLimit), y + h);
-    ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(x2(params.elasticLimit), y); ctx.lineTo(x2(params.elasticLimit), y + h); ctx.stroke();
     ctx.setLineDash([]);
-    ctx.fillStyle = '#ef4444';
-    ctx.font = '10px ui-monospace, Menlo, Consolas, monospace';
-    ctx.fillText('elastic limit', x2(params.elasticLimit) + 4, y + 16);
+    ctx.fillStyle = '#f87171';
+    ctx.font = `11px ${FONT}`;
+    ctx.fillText(T('elastic limit', 'batas elastis'), x2(params.elasticLimit) + 4, y + 16);
 
-    // Current point
     const sp = SPRINGS[params.activeIdx];
     const F = params.mass * g;
-    const xs = stretchOf(sp, F);
+    const xs = Math.min(xMax, stretchOf(sp, F));
     ctx.fillStyle = '#fff';
-    ctx.beginPath();
-    ctx.arc(x2(xs), y2(F), 7, 0, Math.PI * 2);
-    ctx.fill();
+    ctx.beginPath(); ctx.arc(x2(xs), y2(Math.min(Fmax, F)), 7, 0, Math.PI * 2); ctx.fill();
     ctx.strokeStyle = sp.color;
-    ctx.lineWidth = 2;
+    ctx.lineWidth = 2.2;
     ctx.stroke();
   }
 
-  // Hover the chart
   const hover = hoverProbe(cv.canvas, (sx, sy) => {
     if (!chartRect) return null;
     const { x, y, w, h } = chartRect;
@@ -210,77 +212,91 @@ export function mount(rootEl) {
     const xx = ((sx - x) / w) * 1.2;
     const sp = SPRINGS[params.activeIdx];
     const F = forceOf(sp, xx);
-    return { x: sx, y: sy, label: [`x = ${(xx * 100).toFixed(1)} cm`, `F = ${F.toFixed(1)} N`] };
+    return { x: sx, y: sy, label: [`x = ${fmt(xx * 100, 1)} cm`, `F = ${fmt(F, 1)} N`] };
   });
 
-  // Drag the mass to change weight
-  let massPos = null; // screen position of the hanging mass, recorded by drawSpring
+  let dragStartY = 0;
+  let dragStartMass = 0;
   const drag = dragHandle(cv.canvas, {
     hitTest(sx, sy) {
-      const W = cv.width, H = cv.height;
-      const halfW = W * 0.4;
-      // Approximate: if cursor is in left half and below ceiling, drag mass
-      if (sx > 50 && sx < halfW - 10 && sy > 80) return 'mass';
+      if (massPos && Math.hypot(sx - massPos.x, sy - massPos.y) < 42) return 'mass';
       return null;
     },
     onStart(_id, _sx, sy) { dragStartY = sy; dragStartMass = params.mass; },
     onDrag(_id, _sx, sy) {
-      const dy = sy - dragStartY;
-      params.mass = Math.max(0.1, Math.min(20, dragStartMass + dy / 30));
-      mS.value = params.mass;
+      const next = Math.max(0.1, Math.min(20, dragStartMass + (sy - dragStartY) / 30));
+      mS.apply(Number(next.toFixed(1)));
     },
-    handles: () => (massPos ? [{ id: 'mass', x: massPos.x, y: massPos.y, label: 'Hanging mass (drag down to add weight)' }] : []),
+    handles: () => (massPos ? [{
+      id: 'mass',
+      x: massPos.x,
+      y: massPos.y,
+      label: T('Hanging mass (Up/Down arrow keys change weight)', 'Beban gantung (tombol panah Atas/Bawah ubah massa)'),
+    }] : []),
     cursor: 'grab',
     hoverCursor: 'grab',
   });
-  let dragStartY = 0, dragStartMass = 0;
 
-  // controls
   const sprRow = document.createElement('div');
   sprRow.className = 'ctrl-row';
-  for (let i = 0; i < SPRINGS.length; i++) {
-    const sp = SPRINGS[i];
-    const b = button({ label: `${sp.name} (${sp.k})`, onClick: () => { params.activeIdx = i; } });
+  const sprBtns = SPRINGS.map((sp, i) => {
+    const b = button({
+      label: { en: `${sp.name.en} (${sp.k} N/m)`, id: `${sp.name.id} (${sp.k} N/m)` },
+      primary: i === params.activeIdx,
+      onClick: () => {
+        params.activeIdx = i;
+        sprBtns.forEach((btn, idx) => btn.el.classList.toggle('btn--primary', idx === i));
+        updateAria();
+      },
+    });
     sprRow.appendChild(b.el);
-  }
-  const mS = slider({ label: 'Mass (kg)', min: 0.1, max: 20, step: 0.1, value: params.mass, format: (v) => v.toFixed(2),
-    onInput: (v) => { params.mass = v; } });
+    return b;
+  });
+  const mS = slider({
+    label: { en: 'Mass (kg)', id: 'Massa (kg)' }, key: 'mass-kg', min: 0.1, max: 20, step: 0.1, value: params.mass, format: (v) => v.toFixed(2),
+    onInput: (v) => { params.mass = v; updateAria(); },
+  });
   ctrlPanel.append(sprRow, mS.el);
 
-  // Lab — F vs x to verify F = kx and read off k from the slope.
   const lab = labPanel({
-    title: "Hooke's law lab — F = kx",
+    title: { en: "Hooke's law lab: F = kx", id: 'Lab hukum Hooke: F = kx' },
     filename: 'hookes-law-lab.csv',
-    columns: [
-      { key: 'spring', label: 'spring' },
-      { key: 'm',      label: 'mass (kg)', format: (v) => v.toFixed(2) },
-      { key: 'F',      label: 'F = mg (N)', format: (v) => v.toFixed(2) },
-      { key: 'x',      label: 'stretch x (m)', format: (v) => v.toFixed(4) },
-      { key: 'k_calc', label: 'F/x (N/m)',  format: (v) => v.toFixed(1) },
-    ],
+    predict: {
+      en: 'If you double the hanging mass on a spring (within its elastic limit), what do you expect happens to the stretch x and to the ratio F ÷ x?',
+      id: 'Jika kamu menggandakan massa beban pada pegas (di dalam batas elastisnya), apa yang kamu perkirakan terjadi pada pemanjangan x dan perbandingan F ÷ x?',
+    },
     procedure: [
-      'Pick a spring. Set mass = 0.5 kg, record. Then 1.0, 1.5, 2.0, 2.5 kg.',
-      'For each row: F = mg. Compute F/x; it should equal the spring constant k.',
-      'Switch to a stiffer spring and repeat — same procedure, different k.',
-      'Plot F (y) vs x (x). The slope is k.',
-      'Push past the elastic limit (~60 cm) — the line bends. Why?',
+      { en: 'Choose the Medium spring (80 N/m). Set Mass to 0.5, 1.0, 1.5, 2.0 and 2.5 kg and press Record at each.', id: 'Pilih pegas Sedang (80 N/m). Atur Massa ke 0,5; 1,0; 1,5; 2,0; dan 2,5 kg lalu tekan Catat di tiap nilai.' },
+      { en: 'Switch to the Soft spring (20 N/m) and record Mass = 0.5 kg and 1.0 kg.', id: 'Beralih ke pegas Lunak (20 N/m) lalu catat Massa = 0,5 kg dan 1,0 kg.' },
+      { en: 'On the Soft spring, raise Mass to 2.0 kg (past the 60 cm elastic limit) and press Record.', id: 'Pada pegas Lunak, naikkan Massa ke 2,0 kg (melewati batas elastis 60 cm) lalu tekan Catat.' },
     ],
-    predict: 'If you double the mass, what happens to the stretch? Will F/x stay constant?',
+    columns: [
+      { key: 'spring', label: { en: 'Spring', id: 'Pegas' } },
+      { key: 'm', label: { en: 'Mass (kg)', id: 'Massa (kg)' }, format: (v) => v.toFixed(2) },
+      { key: 'F', label: { en: 'F = mg (N)', id: 'F = mg (N)' }, format: (v) => v.toFixed(2) },
+      { key: 'x', label: { en: 'Stretch x (m)', id: 'Pemanjangan x (m)' }, format: (v) => v.toFixed(4) },
+      { key: 'k_calc', label: { en: 'F/x (N/m)', id: 'F/x (N/m)' }, format: (v) => v.toFixed(1) },
+    ],
+    conclude: {
+      en: 'How does F ÷ x behave inside the elastic limit, and what changes once the spring passes 60 cm? Support your claim with numbers from your table.',
+      id: 'Bagaimana perilaku F ÷ x di dalam batas elastis, dan apa yang berubah setelah pegas melewati 60 cm? Dukung jawabanmu dengan angka dari tabelmu.',
+    },
     source: () => {
       const sp = SPRINGS[params.activeIdx];
       const F = params.mass * g;
       const x = stretchOf(sp, F);
       return {
-        spring: sp.name,
+        spring: tr(sp.name),
         m: params.mass,
         F,
         x,
-        k_calc: x > 1e-6 ? F / x : null,
+        k_calc: x > 1e-6 ? F / x : 0,
       };
     },
   });
   ctrlPanel.appendChild(lab.el);
 
+  updateAria();
   const animator = loop(() => draw());
   animator.start();
   return () => { animator.stop(); hover.destroy(); drag.destroy(); cv.destroy(); };

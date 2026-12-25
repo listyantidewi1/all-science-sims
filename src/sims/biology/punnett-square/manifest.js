@@ -3,8 +3,8 @@ export default {
   subject: 'biology',
   title: { en: 'Punnett Square', id: 'Diagram Punnett' },
   description: {
-    en: 'Cross two parents at one or two gene loci and see the offspring genotype and phenotype ratios fill in automatically.',
-    id: 'Silangkan dua induk pada satu atau dua lokus gen dan lihat rasio genotipe dan fenotipe keturunan terisi otomatis.',
+    en: 'Cross two pea-plant parents for one or two genes and explore how alleles combine into offspring genotypes and phenotypes.',
+    id: 'Silangkan dua induk tanaman ercis untuk satu atau dua gen, lalu amati bagaimana alel bergabung membentuk genotipe dan fenotipe keturunan.',
   },
   details: () => import('./details.js'),
   topics: ['genetics', 'mendelian'],
