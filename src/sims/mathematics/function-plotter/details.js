@@ -32,19 +32,19 @@ export default {
         'A function is a rule that turns each input x into exactly one output y = f(x). Its graph is the set of all points (x, f(x)), so reading a graph is reading the rule: where the curve crosses the x-axis the output is zero (a root), where it crosses the y-axis you see f(0), and where it turns around the output stops growing and starts shrinking. Type a rule and the plotter shows how it was read, as a formula, and draws its graph. Any letter other than x and e, such as a or b, becomes a slider, so you can see what that number does to the shape.',
         'In a polynomial the numbers in front of the powers are the coefficients. In the quadratic ax² + bx + c, the sign of a decides whether the parabola opens upward or downward, a larger |a| makes it narrower, and c is the y-intercept because f(0) = c. In the cubic ax³ + bx² + cx + d the leading term ax³ takes over for large |x|: with a positive, the curve falls on the far left and rises on the far right, and a cubic always crosses the x-axis at least once. The default a = 1, b = 0, c = −4, d = 0 gives f(x) = x³ − 4x = x(x − 2)(x + 2), which is why you see roots at −2, 0 and 2.',
         'The sine wave of the examples is a·sin(bx + c) + d. Books often write it as A·sin(ωx + φ) + d: a is A, b is ω and c is φ. A is the amplitude (half the height of the wave), ω controls how many waves fit in a given width (the period is 2π/ω, so doubling ω halves the period), φ slides the wave left or right, and d lifts the whole wave up or down. For a·e^(bx) + d the sign of b decides growth or decay, and the curve never reaches the line y = d: that line is a horizontal asymptote, which is why e^x alone never crosses y = 0. The logarithm a·ln(x) + d is only defined for x greater than 0, so the left half stays empty.',
-        'The picture is a window, not the whole graph: a parabola that opens upward rises forever, even where the curve leaves the window. Zoom or move the window to see more. The page finds roots, turning points and asymptotes by calculating many values, so they are marked with ≈ and may miss something extremely thin. A wave that is too fast for the picture is drawn as a band, and the page tells you to zoom in. Angles are in radians. For a negative x, x^(1/3) is the real cube root, as in school books.',
+        'The picture is a window, not the whole graph: a parabola that opens upward rises forever, even where the curve leaves the window. Zoom or move the window to see more. The page finds roots, turning points and asymptotes by calculating many values, so they are marked with ≈ and may miss something extremely thin. A wave that is too fast for the picture is drawn as a band, and the page tells you to zoom in. Angles are in radians, log(x) uses base 10 (write log2(x) for base 2) while ln(x) uses base e, and for a negative x, x^(1/3) is the real cube root as in school books.',
       ],
       id: [
         'Fungsi adalah aturan yang mengubah setiap masukan x menjadi tepat satu keluaran y = f(x). Grafiknya adalah kumpulan semua titik (x, f(x)), sehingga membaca grafik berarti membaca aturannya: di tempat kurva memotong sumbu-x keluarannya nol (akar), di tempat kurva memotong sumbu-y kamu melihat f(0), dan di tempat kurva berbalik arah keluarannya berhenti naik dan mulai turun. Ketik sebuah aturan, lalu penggambar menunjukkan bagaimana aturan itu dibaca, sebagai rumus, dan melukis grafiknya. Huruf selain x dan e, misalnya a atau b, menjadi penggeser, sehingga kamu bisa melihat pengaruh bilangan itu pada bentuknya.',
         'Pada polinomial, bilangan di depan pangkat disebut koefisien. Pada fungsi kuadrat ax² + bx + c, tanda a menentukan parabola membuka ke atas atau ke bawah, |a| yang lebih besar membuatnya lebih sempit, dan c adalah titik potong sumbu-y karena f(0) = c. Pada fungsi kubik ax³ + bx² + cx + d, suku pemimpin ax³ mendominasi untuk |x| besar: dengan a positif, kurva turun di ujung kiri dan naik di ujung kanan, dan kubik selalu memotong sumbu-x paling sedikit sekali. Nilai awal a = 1, b = 0, c = −4, d = 0 memberi f(x) = x³ − 4x = x(x − 2)(x + 2), itulah sebabnya akar-akarnya terlihat di −2, 0, dan 2.',
         'Gelombang sinus di daftar contoh adalah a·sin(bx + c) + d. Buku sering menulisnya sebagai A·sin(ωx + φ) + d: a adalah A, b adalah ω, dan c adalah φ. A adalah amplitudo (setengah tinggi gelombang), ω mengatur berapa banyak gelombang yang muat dalam lebar tertentu (periodenya 2π/ω, jadi menggandakan ω membuat periode setengahnya), φ menggeser gelombang ke kiri atau kanan, dan d mengangkat seluruh gelombang ke atas atau ke bawah. Untuk a·e^(bx) + d, tanda b menentukan pertumbuhan atau peluruhan, dan kurva tidak pernah menyentuh garis y = d: garis itu adalah asimtot mendatar, sehingga e^x saja tidak pernah memotong y = 0. Logaritma a·ln(x) + d hanya terdefinisi untuk x lebih besar dari 0, jadi sisi kirinya kosong.',
-        'Gambar ini adalah jendela, bukan seluruh grafik: parabola yang membuka ke atas naik selamanya, juga di tempat kurvanya keluar dari jendela. Perbesar, perkecil, atau geser jendelanya untuk melihat lebih banyak. Halaman ini mencari akar, titik balik, dan asimtot dengan menghitung banyak nilai, jadi hasilnya ditandai ≈ dan bisa melewatkan sesuatu yang sangat tipis. Gelombang yang terlalu cepat untuk gambar ini dilukis sebagai pita, dan halaman ini memintamu memperbesar. Sudut memakai radian. Untuk x negatif, x^(1/3) adalah akar pangkat tiga real, seperti di buku sekolah.',
+        'Gambar ini adalah jendela, bukan seluruh grafik: parabola yang membuka ke atas naik selamanya, juga di tempat kurvanya keluar dari jendela. Perbesar, perkecil, atau geser jendelanya untuk melihat lebih banyak. Halaman ini mencari akar, titik balik, dan asimtot dengan menghitung banyak nilai, jadi hasilnya ditandai ≈ dan bisa melewatkan sesuatu yang sangat tipis. Gelombang yang terlalu cepat untuk gambar ini dilukis sebagai pita, dan halaman ini memintamu memperbesar. Sudut memakai radian, log(x) berbasis 10 (tulis log2(x) atau ²log x untuk basis 2) sedangkan ln(x) berbasis e, dan untuk x negatif, x^(1/3) adalah akar pangkat tiga real seperti di buku sekolah.',
       ],
     },
     figure: {
       caption: {
-        en: 'The default cubic f(x) = x³ − 4x. Roots (red) are where f(x) = 0; turning points (amber) are where the curve changes from rising to falling. With a positive, the ends go down on the left and up on the right.',
-        id: 'Kubik awal f(x) = x³ − 4x. Akar (merah) adalah tempat f(x) = 0; titik balik (kuning) adalah tempat kurva berubah dari naik ke turun. Dengan a positif, ujung kiri turun dan ujung kanan naik.',
+        en: 'The default cubic f(x) = x³ − 4x. Roots (red) are where f(x) = 0; turning points (green) are where the curve changes from rising to falling. With a positive, the ends go down on the left and up on the right.',
+        id: 'Kubik awal f(x) = x³ − 4x. Akar (merah) adalah tempat f(x) = 0; titik balik (hijau) adalah tempat kurva berubah dari naik ke turun. Dengan a positif, ujung kiri turun dan ujung kanan naik.',
       },
       svg: (lang) => {
         const L = (en, id) => (lang === 'id' ? id : en);
@@ -59,16 +59,16 @@ export default {
   <text x="270" y="134" class="s">2</text>
   <clipPath id="w"><rect x="30" y="12" width="300" height="216"/></clipPath>
   <path d="M58.7 239.6 L68 190.4 L77.3 150.8 L86.7 120 L96 97.2 L105.3 81.6 L114.7 72.4 L124 68.8 L133.3 70 L142.7 75.2 L152 83.6 L161.3 94.4 L170.7 106.8 L180 120 L189.3 133.2 L198.7 145.6 L208 156.4 L217.3 164.8 L226.7 170 L236 171.2 L245.3 167.6 L254.7 158.4 L264 142.8 L273.3 120 L282.7 89.2 L292 49.6 L301.3 0.4" fill="none" stroke="#3b82f6" stroke-width="2.5" stroke-linejoin="round" clip-path="url(#w)"/>
-  <circle cx="86.7" cy="120" r="4.5" fill="#ef4444"/>
-  <circle cx="180" cy="120" r="4.5" fill="#ef4444"/>
-  <circle cx="273.3" cy="120" r="4.5" fill="#ef4444"/>
+  <rect x="82.2" y="115.5" width="9" height="9" fill="#ef4444"/>
+  <rect x="175.5" y="115.5" width="9" height="9" fill="#ef4444"/>
+  <rect x="268.8" y="115.5" width="9" height="9" fill="#ef4444"/>
   <text x="200" y="112" fill="#ef4444">${L('roots: f(x) = 0', 'akar: f(x) = 0')}</text>
-  <circle cx="126.1" cy="68.7" r="4.5" fill="#f59e0b"/>
-  <circle cx="233.9" cy="171.3" r="4.5" fill="#f59e0b"/>
-  <text x="40" y="60" fill="#f59e0b">${L('turning point', 'titik balik')}</text>
-  <text x="222" y="190" fill="#f59e0b">${L('turning point', 'titik balik')}</text>
-  <text x="34" y="226" fill="#10b981" class="s">${L('left end: down (a greater than 0)', 'ujung kiri: turun (a lebih dari 0)')}</text>
-  <text x="206" y="34" fill="#10b981" class="s">${L('right end: up', 'ujung kanan: naik')}</text>
+  <polygon points="126.1,63.2 131.6,68.7 126.1,74.2 120.6,68.7" fill="#10b981"/>
+  <polygon points="233.9,165.8 239.4,171.3 233.9,176.8 228.4,171.3" fill="#10b981"/>
+  <text x="40" y="60" fill="#10b981">${L('turning point', 'titik balik')}</text>
+  <text x="222" y="190" fill="#10b981">${L('turning point', 'titik balik')}</text>
+  <text x="34" y="226" fill="#0ea5e9" class="s">${L('left end: down (a greater than 0)', 'ujung kiri: turun (a lebih dari 0)')}</text>
+  <text x="206" y="34" fill="#0ea5e9" class="s">${L('right end: up', 'ujung kanan: naik')}</text>
 </svg>`;
       },
     },

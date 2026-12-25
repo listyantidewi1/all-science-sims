@@ -8,13 +8,13 @@ import { study, slope } from './graph.js';
 
 // The first six keep the names of older versions, which are part of links that people saved.
 const EXAMPLES = [
-  ['cubic', 'ax^3 + bx^2 + cx + d', { en: 'Cubic', id: 'Kubik' }],
-  ['quadratic', 'ax^2 + bx + c', { en: 'Quadratic', id: 'Kuadrat' }],
-  ['sine', 'a sin(bx + c) + d', { en: 'Sine wave', id: 'Gelombang sinus' }],
-  ['cosine', 'a cos(bx + c) + d', { en: 'Cosine wave', id: 'Gelombang kosinus' }],
-  ['expo', 'a e^(bx) + d', { en: 'Exponential', id: 'Eksponensial' }],
-  ['log', 'a ln(x) + d', { en: 'Logarithm', id: 'Logaritma' }],
-  ['line', 'mx + c', { en: 'Straight line', id: 'Garis lurus' }],
+  ['cubic', 'ax^3 + bx^2 + cx + d', { en: 'Cubic', id: 'Kubik' }, { a: 1, b: 0, c: -4, d: 0 }],
+  ['quadratic', 'ax^2 + bx + c', { en: 'Quadratic', id: 'Kuadrat' }, { a: 1, b: 0, c: -2 }],
+  ['sine', 'a sin(bx + c) + d', { en: 'Sine wave', id: 'Gelombang sinus' }, { a: 1, b: 1, c: 0, d: 0 }],
+  ['cosine', 'a cos(bx + c) + d', { en: 'Cosine wave', id: 'Gelombang kosinus' }, { a: 1, b: 1, c: 0, d: 0 }],
+  ['expo', 'a e^(bx) + d', { en: 'Exponential', id: 'Eksponensial' }, { a: 1, b: 1, d: 0 }],
+  ['log', 'a ln(x) + d', { en: 'Logarithm', id: 'Logaritma' }, { a: 1, d: 0 }],
+  ['line', 'mx + c', { en: 'Straight line', id: 'Garis lurus' }, { m: 1, c: 0 }],
   ['abs', '|x - 2| - 1', { en: 'Absolute value', id: 'Nilai mutlak' }],
   ['circle', '√(16 - x^2)', { en: 'Half a circle', id: 'Setengah lingkaran' }],
   ['rational', '1/(x^2 - 4)', { en: 'Fraction with asymptotes', id: 'Pecahan dengan asimtot' }],
@@ -23,7 +23,7 @@ const EXAMPLES = [
   ['fading', '3e^(-x/4) cos(3x)', { en: 'Fading wave', id: 'Gelombang meredam' }],
   ['steps', 'floor(x)', { en: 'Staircase', id: 'Tangga' }],
 ];
-const KEYS = [['x', 'x'], ['x²', '^2'], ['xⁿ', '^'], ['√', '√('], ['|x|', '|'], ['(', '('], [')', ')'], ['π', 'π'], ['e', 'e'], ['sin', 'sin('], ['cos', 'cos('], ['tan', 'tan('], ['ln', 'ln('], ['log', 'log(']];
+const KEYS = [['x', 'x'], ['x²', '^2'], ['xⁿ', '^'], ['√', '√('], ['|x|', '|'], ['(', '('], [')', ')'], ['π', 'π'], ['e', 'e'], ['sin', 'sin('], ['cos', 'cos('], ['tan', 'tan('], ['ln', 'ln('], ['log₁₀', 'log(']];
 const HOME = { cx: 0, cy: 0, hx: 6, ratio: 1 }; // middle, half the width, units of y in the length of one unit of x
 const BLUE = '#58c4dd', YELLOW = '#ffd866', RED = '#ff7b72', GREEN = '#83c167', GREY = 'rgba(203,213,225,0.85)';
 const FONT = 'system-ui, -apple-system, Roboto, sans-serif';
@@ -125,12 +125,12 @@ export function mount(rootEl) {
     const same = rule && formula.outerHTML === rule.formula;
     if (!same || !read.querySelector('math')) read.replaceChildren(formula);
     if (same) return true;
-    const from = graph && !graph.walls.length && graph.lines.length === 1 && !graph.wild ? f : null;
+    const from = graph && !graph.walls.length && !graph.ends.length && graph.lines.length === 1 && !graph.wild ? f : null;
     rule = Object.assign(parsed, { formula: formula.outerHTML });
     placeSliders();
     recount();
     if (!seen()) fit();
-    if (animate && !animator.reduceMotion) move = { kind: from && graph.lines.length === 1 && !graph.walls.length && !graph.wild ? 'change' : 'draw', t: 0, from };
+    if (animate && !animator.reduceMotion) move = { kind: from && graph.lines.length === 1 && !graph.walls.length && !graph.ends.length && !graph.wild ? 'change' : 'draw', t: 0, from };
     return true;
   }
   function recount() {
@@ -163,11 +163,23 @@ export function mount(rootEl) {
   }
 
   // ---- controls ------------------------------------------------------------------------------------------------------------
-  const own = { value: 'own', label: { en: 'My own function', id: 'Fungsi saya sendiri' } };
+  const own = { value: 'own', label: { en: 'My own function', id: 'Fungsimu sendiri' } };
   const pick = select({
     label: { en: 'Examples', id: 'Contoh' }, key: 'function', value: 'cubic',
     options: [...EXAMPLES.map(([value, rule_, name]) => ({ value, label: `${tr(name)}: ${rule_}` })), own],
-    onChange: (v) => { const ex = EXAMPLES.find((e) => e[0] === v); if (ex) { view = { ...HOME }; setRule(ex[1]); moved(); } },
+    onChange: (v) => {
+      const ex = EXAMPLES.find((e) => e[0] === v);
+      if (!ex) return;
+      if (ex[3]) {
+        for (const [k, val] of Object.entries(ex[3])) {
+          values[k] = val;
+          if (sliders.has(k)) sliders.get(k).value = val;
+        }
+      }
+      view = { ...HOME };
+      setRule(ex[1]);
+      moved();
+    },
   });
   const exampleOf = (s) => EXAMPLES.find((e) => e[1] === s)?.[0] ?? 'own';
   registerParam('f', {
@@ -186,8 +198,10 @@ export function mount(rootEl) {
   input.addEventListener('keydown', (e) => {
     if (e.key !== 'Enter') return;
     clearTimeout(waiting);
-    setRule(input.value);
-    replay();
+    if (setRule(input.value)) {
+      replay();
+      left.dispatchEvent(new Event('change', { bubbles: true }));
+    }
   });
 
   const letterBox = make('div');

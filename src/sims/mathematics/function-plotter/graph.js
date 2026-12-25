@@ -28,18 +28,20 @@ export function zeros(g, lo, hi, n = 1500) {
       if ((i === 0 || ys[i - 1] !== 0) && (i === n || ys[i + 1] !== 0)) add(xs[i]);
       continue;
     }
-    if (i && ys[i - 1] * ys[i] < 0) {
+    if (i && Number.isFinite(ys[i - 1]) && Number.isFinite(ys[i]) && ys[i - 1] * ys[i] < 0) {
       let a = xs[i - 1], b = xs[i];
       const up = ys[i] > 0;
       for (let k = 0; k < 60; k++) { const m = (a + b) / 2, v = g(m); if (v === 0) { a = b = m; break; } if ((v > 0) === up) b = m; else a = m; }
       const x = neat((a + b) / 2, g);
       // 1/x also changes its sign, without a zero
-      if (Math.abs(g(x)) <= Math.max(Math.abs(ys[i - 1]), Math.abs(ys[i]))) add(x);
-    } else if (i > 0 && i < n && ys[i - 1] * ys[i] > 0 && ys[i] * ys[i + 1] > 0) {
+      const gx = g(x);
+      if (Number.isFinite(gx) && Math.abs(gx) <= Math.max(Math.abs(ys[i - 1]), Math.abs(ys[i]))) add(x);
+    } else if (i > 0 && i < n && Number.isFinite(ys[i - 1]) && Number.isFinite(ys[i]) && Number.isFinite(ys[i + 1]) && ys[i - 1] * ys[i] > 0 && ys[i] * ys[i + 1] > 0) {
       const [p, q, r] = [ys[i - 1], ys[i], ys[i + 1]].map(Math.abs);
       if (q <= p && q <= r && (q < p || q < r)) {
         const x = neat(lowest((t) => Math.abs(g(t)), xs[i - 1], xs[i + 1]), g);
-        if (Math.abs(g(x)) < 1e-10 * (1 + Math.max(p, r))) add(x);
+        const gx = g(x);
+        if (Number.isFinite(gx) && Math.abs(gx) < 1e-10 * (1 + Math.max(p, r))) add(x);
       }
     }
   }
@@ -114,10 +116,17 @@ export function study(f, cutters, lo, hi, columns) {
       const x = xs[k++];
       if (x <= a.c + eps) continue;
       const y = f(x);
-      if (Number.isNaN(y) || (many && line.length && Math.abs(y - line.at(-1)[1]) > span * 4)) {
-        if (Number.isNaN(y)) { if (line.length) { const e = edge(f, line.at(-1)[0], x); put(e, f(e)); } close(); old = null; continue; }
+      if (!Number.isFinite(y)) {
+        if (Number.isNaN(y)) {
+          if (line.length) { const e = edge(f, line.at(-1)[0], x); put(e, f(e)); }
+        } else if (line.length && Math.abs(line.at(-1)[1]) < 1e100) {
+          put(x, y);
+        }
         close();
+        old = null;
+        continue;
       }
+      if (many && line.length && Math.abs(y - line.at(-1)[1]) > span * 4) close();
       if (!line.length && old === null && k > 1 && xs[k - 2] > a.c && Number.isNaN(f(xs[k - 2]))) { const e = edge(f, x, xs[k - 2]); put(e, f(e)); }
       if (line.length > 1) { const [p, q] = line.slice(-2); samples++; if ((q[1] - p[1]) * (y - q[1]) < 0) bends++; }
       put(x, y);
