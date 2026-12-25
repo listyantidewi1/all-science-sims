@@ -1,131 +1,462 @@
 import { createCanvas, loop } from '../../../lib/canvas.js';
-import { slider, select, button, row } from '../../../lib/controls.js';
-import { getLocale } from '../../../i18n/index.js';
+import { slider, select, toggle, button, row } from '../../../lib/controls.js';
+import { registerParam } from '../../../lib/params.js';
+import { dragHandle } from '../../../lib/handle.js';
+import { parseFunction, MathError } from '../../../lib/mathexpr.js';
+import { getLocale, num, tr } from '../../../i18n/index.js';
+import { study, slope } from './graph.js';
 
-const T = (en, id) => (getLocale() === 'id' ? id : en);
+// The first six keep the names of older versions, which are part of links that people saved.
+const EXAMPLES = [
+  ['cubic', 'ax^3 + bx^2 + cx + d', { en: 'Cubic', id: 'Kubik' }],
+  ['quadratic', 'ax^2 + bx + c', { en: 'Quadratic', id: 'Kuadrat' }],
+  ['sine', 'a sin(bx + c) + d', { en: 'Sine wave', id: 'Gelombang sinus' }],
+  ['cosine', 'a cos(bx + c) + d', { en: 'Cosine wave', id: 'Gelombang kosinus' }],
+  ['expo', 'a e^(bx) + d', { en: 'Exponential', id: 'Eksponensial' }],
+  ['log', 'a ln(x) + d', { en: 'Logarithm', id: 'Logaritma' }],
+  ['line', 'mx + c', { en: 'Straight line', id: 'Garis lurus' }],
+  ['abs', '|x - 2| - 1', { en: 'Absolute value', id: 'Nilai mutlak' }],
+  ['circle', '√(16 - x^2)', { en: 'Half a circle', id: 'Setengah lingkaran' }],
+  ['rational', '1/(x^2 - 4)', { en: 'Fraction with asymptotes', id: 'Pecahan dengan asimtot' }],
+  ['hole', '(x^2 - 1)/(x - 1)', { en: 'Line with a hole', id: 'Garis berlubang' }],
+  ['tan', 'tan x', { en: 'Tangent', id: 'Tangen' }],
+  ['fading', '3e^(-x/4) cos(3x)', { en: 'Fading wave', id: 'Gelombang meredam' }],
+  ['steps', 'floor(x)', { en: 'Staircase', id: 'Tangga' }],
+];
+const KEYS = [['x', 'x'], ['x²', '^2'], ['xⁿ', '^'], ['√', '√('], ['|x|', '|'], ['(', '('], [')', ')'], ['÷', '/'], ['π', 'π'], ['e', 'e'], ['sin', 'sin('], ['cos', 'cos('], ['tan', 'tan('], ['ln', 'ln('], ['log', 'log(']];
+const HOME = { cx: 0, cy: 0, hx: 6, ratio: 1 }; // middle, half the width, units of y in the length of one unit of x
+const BLUE = '#58c4dd', YELLOW = '#ffd866', RED = '#ff7b72', GREEN = '#83c167', GREY = 'rgba(203,213,225,0.85)';
+const FONT = 'system-ui, -apple-system, Roboto, sans-serif';
+const DRAWING = 1.6, CHANGING = 0.7; // seconds
 
-const KINDS = {
-  cubic:    { label: 'Cubic ax³+bx²+cx+d', f: (p, x) => p.a * x * x * x + p.b * x * x + p.c * x + p.d, params: ['a', 'b', 'c', 'd'] },
-  quadratic:{ label: 'Quadratic ax²+bx+c', f: (p, x) => p.a * x * x + p.b * x + p.c, params: ['a', 'b', 'c'] },
-  sine:     { label: 'A·sin(ωx + φ) + d', f: (p, x) => p.a * Math.sin(p.b * x + p.c) + p.d, params: ['a', 'b', 'c', 'd'] },
-  cosine:   { label: 'A·cos(ωx + φ) + d', f: (p, x) => p.a * Math.cos(p.b * x + p.c) + p.d, params: ['a', 'b', 'c', 'd'] },
-  expo:     { label: 'a·e^(b·x) + d',     f: (p, x) => p.a * Math.exp(p.b * x) + p.d, params: ['a', 'b', 'd'] },
-  log:      { label: 'a·ln(x) + d (x>0)',  f: (p, x) => x > 0 ? p.a * Math.log(x) + p.d : NaN, params: ['a', 'd'] },
-};
+const CSS = `
+.fp-bar { background: #0b1220; color: #e8eef9; padding: var(--space-3); display: grid; gap: var(--space-2); }
+.fp-line { display: flex; align-items: center; gap: var(--space-2); font: 600 18px/1.3 ui-monospace, Menlo, Consolas, monospace; }
+.fp-line input { flex: 1; min-width: 0; min-height: 44px; padding: 6px 12px; font: inherit; font-weight: 500; color: #fff; background: #131d31; border: 2px solid #3b4a67; border-radius: 8px; }
+.fp-line input:focus-visible { outline: 2px solid ${BLUE}; outline-offset: 1px; }
+.fp-line input[aria-invalid="true"] { border-color: ${RED}; }
+.fp-keys { display: flex; flex-wrap: wrap; gap: 6px; }
+.fp-keys button { min-width: 42px; min-height: 40px; padding: 4px 8px; border: 1px solid #3b4a67; border-radius: 6px; background: #1b2740; color: #e8eef9; font: 500 15px ${FONT}; cursor: pointer; }
+.fp-keys button:hover { background: #27375a; }
+.fp-read { min-height: 58px; display: flex; align-items: center; overflow-x: auto; }
+.fp-read math { font-size: 22px; color: ${BLUE}; margin: 0; width: max-content; }
+.fp-read p { margin: 0; font-size: 15px; color: #ffb4ad; }
+.fp-help { font-size: var(--type-sm); }
+.fp-help summary { cursor: pointer; font-weight: 600; }
+.fp-help dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; margin: var(--space-2) 0 0; }
+.fp-help dt { font-family: ui-monospace, Menlo, Consolas, monospace; }
+.fp-help dd { margin: 0; color: var(--color-muted); }`;
 
 export function mount(rootEl) {
-  const canvasWrap = document.createElement('div');
-  rootEl.appendChild(canvasWrap);
-  const ctrlPanel = document.createElement('div');
-  ctrlPanel.className = 'sim-controls';
-  rootEl.appendChild(ctrlPanel);
+  const T = (en, id) => (getLocale() === 'id' ? id : en);
+  const make = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
+  const point = getLocale() === 'id' ? ',' : '.';
 
-  const cv = createCanvas(canvasWrap, { aspect: 4 / 3 });
+  // ---- page ----------------------------------------------------------------------------------------------------------------
+  const left = make('div'), bar = make('div', 'fp-bar'), line = make('label', 'fp-line'), keys = make('div', 'fp-keys'), read = make('div', 'fp-read');
+  const input = make('input');
+  Object.assign(input, { type: 'text', maxLength: 200, autocomplete: 'off', spellcheck: false, placeholder: 'x^2 - 3' });
+  input.setAttribute('autocapitalize', 'off');
+  input.setAttribute('autocorrect', 'off');
+  input.setAttribute('aria-label', T('Type a function of x', 'Ketik fungsi x'));
+  line.append(make('span', '', 'f(x) ='), input);
+  read.setAttribute('aria-live', 'polite');
+  for (const [label, text] of KEYS) {
+    const b = make('button', '', label);
+    b.type = 'button';
+    b.setAttribute('aria-label', T(`Insert ${label}`, `Sisipkan ${label}`));
+    b.addEventListener('pointerdown', (e) => e.preventDefault()); // the text box keeps its place (and the phone its keyboard)
+    b.addEventListener('click', () => {
+      input.setRangeText(text, input.selectionStart, input.selectionEnd, 'end');
+      typed();
+    });
+    keys.append(b);
+  }
+  bar.append(line, keys, read);
+  const picture = make('div');
+  left.append(make('style', '', CSS), bar, picture);
+  const panel = make('div', 'sim-controls');
+  rootEl.append(left, panel);
 
-  const params = { kind: 'cubic', a: 1, b: 0, c: -4, d: 0 };
+  const cv = createCanvas(picture, { aspect: 4 / 3 });
+  cv.canvas.setAttribute('role', 'img');
 
-  const X_MIN = -6, X_MAX = 6, Y_MIN = -6, Y_MAX = 6;
-  function w2sX(x, W) { return 40 + ((x - X_MIN) / (X_MAX - X_MIN)) * (W - 60); }
-  function w2sY(y, H) { return 30 + ((Y_MAX - y) / (Y_MAX - Y_MIN)) * (H - 60); }
+  // ---- state ---------------------------------------------------------------------------------------------------------------
+  const values = { a: 1, b: 0, c: -4, d: 0 };
+  const startOf = (letter) => values[letter] ?? 1;
+  let text = '', rule = null, f = () => NaN, view = { ...HOME }, graph = null, x0 = 1;
+  let show = { points: true, tangent: false, table: false };
+  let dirty = true, drawnFor = '', move = null; // move: the drawing that is going on, { kind, t, from }
+
+  const half = () => ({ x: view.hx, y: ((view.hx * cv.height) / cv.width) * view.ratio });
+  const px = (x) => ((x - view.cx) / view.hx + 1) * (cv.width / 2);
+  const py = (y) => Math.max(-1e6, Math.min(1e6, (1 - (y - view.cy) / half().y) * (cv.height / 2)));
+  const xOf = (p) => ((p * 2) / cv.width - 1) * view.hx + view.cx;
+
+  const places = (size) => Math.max(0, Math.min(8, 2 - Math.floor(Math.log10(size || 1)) - 1));
+  const near = () => Math.max(2, places(view.hx));
+  /** A number for the page: short, and in powers of ten when it is far too long. */
+  function say(v, digits = near()) {
+    if (Math.abs(v) < 0.5 * 10 ** -digits) return '0';
+    if (Math.abs(v) >= 1e6) { const e = Math.floor(Math.log10(Math.abs(v))); return `${say(v / 10 ** e, 2)} · 10^${e}`; }
+    return num(Number(v.toFixed(digits))).replace('-', '−');
+  }
+  function sayX(v) { // 1.5708 → π/2 for sine and its family
+    const n = Math.round((v / Math.PI) * 12);
+    if (!rule?.trig || !n || Math.abs(n) > 240 || Math.abs((n * Math.PI) / 12 - v) > 1e-6) return say(v);
+    const g = ((a, b) => { while (b) [a, b] = [b, a % b]; return a; })(Math.abs(n), 12), p = Math.abs(n) / g, q = 12 / g;
+    return `${n < 0 ? '−' : ''}${p === 1 ? '' : p}π${q === 1 ? '' : `/${q}`}`;
+  }
+
+  // ---- a new rule ----------------------------------------------------------------------------------------------------------
+  function setRule(next, { animate = true } = {}) {
+    text = next;
+    if (input.value !== next) input.value = next;
+    let parsed;
+    try { parsed = parseFunction(next); } catch (err) {
+      if (!(err instanceof MathError)) throw err;
+      input.setAttribute('aria-invalid', String(Boolean(next.trim())));
+      read.replaceChildren(make('p', '', tr(err.text)));
+      return false;
+    }
+    input.removeAttribute('aria-invalid');
+    const formula = parsed.mathml(point);
+    const same = rule && formula.outerHTML === rule.formula;
+    if (!same || !read.querySelector('math')) read.replaceChildren(formula);
+    if (same) return true;
+    const from = graph && !graph.walls.length && graph.lines.length === 1 && !graph.wild ? f : null;
+    rule = Object.assign(parsed, { formula: formula.outerHTML });
+    placeSliders();
+    recount();
+    if (!seen()) fit();
+    if (animate && !animator.reduceMotion) move = { kind: from && graph.lines.length === 1 && !graph.walls.length && !graph.wild ? 'change' : 'draw', t: 0, from };
+    return true;
+  }
+  function recount() {
+    f = rule.compile(values);
+    graph = null;
+    look();
+  }
+  function look() {
+    const h = half();
+    graph = study(f, rule.cuts(values), view.cx - h.x, view.cx + h.x, Math.round(cv.width));
+    drawnFor = `${cv.width} ${cv.height}`;
+    dirty = true;
+    describe();
+  }
+  const samples = () => graph.lines.flat().map((p) => p[1]).filter((y) => Math.abs(y) < 1e100);
+  function seen() {
+    const ys = samples(), h = half().y;
+    return !ys.length || ys.filter((y) => Math.abs(y - view.cy) < h).length > ys.length * 0.04;
+  }
+  /** Choose the height of the window so that the curve fills it. Beside an asymptote a part must stay outside. */
+  function fit() {
+    const ys = samples().sort((a, b) => a - b);
+    if (!ys.length) return;
+    const cut = graph.walls.length ? Math.floor(ys.length * 0.08) : 0;
+    let lo = ys[cut], hi = ys[ys.length - 1 - cut];
+    if (hi - lo < 1e-9 * (1 + Math.abs(hi))) { const h = (view.hx * cv.height) / cv.width; lo -= h; hi += h; }
+    view.cy = (lo + hi) / 2;
+    view.ratio = Math.max(1e-6, (((hi - lo) / 2) * 1.15) / ((view.hx * cv.height) / cv.width));
+    look();
+  }
+
+  // ---- controls ------------------------------------------------------------------------------------------------------------
+  const own = { value: 'own', label: { en: 'My own function', id: 'Fungsi saya sendiri' } };
+  const pick = select({
+    label: { en: 'Examples', id: 'Contoh' }, key: 'function', value: 'cubic',
+    options: [...EXAMPLES.map(([value, rule_, name]) => ({ value, label: `${tr(name)}: ${rule_}` })), own],
+    onChange: (v) => { const ex = EXAMPLES.find((e) => e[0] === v); if (ex) { view = { ...HOME }; setRule(ex[1]); moved(); } },
+  });
+  const exampleOf = (s) => EXAMPLES.find((e) => e[1] === s)?.[0] ?? 'own';
+  registerParam('f', {
+    get: () => (pick.value === 'own' ? text : ''),
+    set: (v) => { const s = String(v).slice(0, 200); pick.value = exampleOf(s); setRule(s); moved(); },
+    initial: '',
+  });
+  let waiting = 0;
+  function typed() {
+    pick.value = exampleOf(input.value);
+    text = input.value;
+    clearTimeout(waiting);
+    waiting = setTimeout(() => { setRule(input.value); moved(); left.dispatchEvent(new Event('change', { bubbles: true })); }, 250); // `change`: the share link is written again
+  }
+  input.addEventListener('input', typed);
+  input.addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter') return;
+    clearTimeout(waiting);
+    setRule(input.value);
+    replay();
+  });
+
+  const letterBox = make('div');
+  letterBox.style.cssText = 'display:grid;gap:var(--space-3)';
+  const sliders = new Map();
+  function placeSliders() {
+    for (const letter of rule.letters) {
+      if (sliders.has(letter)) continue;
+      values[letter] = startOf(letter);
+      sliders.set(letter, slider({
+        label: letter, key: letter, min: -6, max: 6, step: 0.05, value: values[letter], format: (v) => v.toFixed(2),
+        onInput: (v) => { values[letter] = v; if (rule.letters.includes(letter)) { move = null; recount(); } },
+      }));
+    }
+    letterBox.replaceChildren(...rule.letters.map((l) => sliders.get(l).el));
+    letterBox.hidden = !rule.letters.length;
+  }
+
+  // The view belongs to a link too: "middle x, middle y, half width, stretch".
+  const viewText = () => [view.cx, view.cy, view.hx, view.ratio].map((v) => Number(v.toPrecision(6))).join('_');
+  registerParam('view', {
+    get: viewText, initial: viewText(),
+    set: (v) => {
+      const [cx, cy, hx, ratio] = String(v).split('_').map(Number);
+      if (![cx, cy, hx, ratio].every(Number.isFinite) || Math.abs(cx) > 1e6 || Math.abs(cy) > 1e12 || hx < 0.005 || hx > 5000 || ratio < 1e-6 || ratio > 1e12) return;
+      view = { cx, cy, hx, ratio };
+      moved();
+    },
+  });
+
+  const xSlider = slider({ label: { en: 'Point at x', id: 'Titik di x' }, key: 'x', min: -6, max: 6, step: 0.05, value: x0, format: (v) => v.toFixed(near()), onInput: (v) => { x0 = v; dirty = true; } });
+  const xInput = xSlider.el.querySelector('input');
+  /** The window moved: count again, and give the slider of the point the same ends. */
+  function moved() {
+    look();
+    const step = 10 ** Math.floor(Math.log10(view.hx / 50)) * 5;
+    const lo = Math.ceil((view.cx - view.hx) / step - 1e-9) * step, hi = Math.floor((view.cx + view.hx) / step + 1e-9) * step;
+    Object.assign(xInput, { min: lo.toFixed(9), max: hi.toFixed(9), step: step.toFixed(9) });
+    x0 = Math.max(lo, Math.min(hi, x0));
+    xSlider.value = x0;
+  }
+  const zoom = (k) => { view.hx = Math.max(0.005, Math.min(5000, view.hx * k)); moved(); };
+  const pan = (dx, dy) => { view.cx += dx * view.hx; view.cy += dy * half().y; view.cx = Math.max(-1e6, Math.min(1e6, view.cx)); moved(); };
+  const small = (label, name, onClick) => { const b = button({ label, onClick: () => { move = null; onClick(); left.dispatchEvent(new Event('change', { bubbles: true })); } }); b.el.setAttribute('aria-label', name); b.el.title = name; return b; };
+  function replay() { move = { kind: 'draw', t: 0, from: null }; dirty = true; }
+
+  const flag = (key, label, value) => toggle({ label, key, value, onChange: (on) => { show[key] = on; dirty = true; } });
+  const help = make('details', 'fp-help');
+  help.append(make('summary', '', T('What can I type?', 'Apa saja yang bisa diketik?')));
+  const list = make('dl');
+  for (const [k, v] of [
+    ['2x^2 - 3x', T('powers with ^, multiplication without a sign', 'pangkat dengan ^, perkalian tanpa tanda')],
+    ['(x+1)/(x-2)', T('brackets keep a fraction together', 'kurung menyatukan pecahan')],
+    ['1/2x', T('is ½·x; write 1/(2x) for the other one', 'artinya ½·x; tulis 1/(2x) untuk yang lain')],
+    ['√x  |x|  π  e', T('or sqrt(x), abs(x), pi', 'atau akar(x), abs(x), pi')],
+    ['sin cos tan', T('x is in radians; also cot, arcsin …', 'x dalam radian; juga cot, arcsin …')],
+    ['ln x  log x', T('base e and base 10; log2(x) for base 2', 'basis e dan basis 10; log2(x) atau ²log x untuk basis 2')],
+    ['a x + b', T('other letters become sliders', 'huruf lain menjadi penggeser')],
+    ['floor round min max', T('steps, and the smaller or larger: max(x, 0)', 'tangga, dan yang lebih kecil atau besar: max(x, 0)')],
+  ]) list.append(make('dt', '', k), make('dd', '', v));
+  help.append(list);
+
+  panel.append(
+    pick.el, letterBox,
+    row(button({ label: { en: '▶ Draw it again', id: '▶ Gambar ulang' }, primary: true, onClick: replay })),
+    xSlider.el,
+    flag('points', { en: 'Mark roots and turning points', id: 'Tandai akar dan titik balik' }, true).el,
+    flag('tangent', { en: 'Tangent at the point', id: 'Garis singgung di titik itu' }, false).el,
+    flag('table', { en: 'Start with a table of points', id: 'Mulai dari tabel titik' }, false).el,
+    row(
+      small('+', T('Zoom in', 'Perbesar'), () => zoom(0.5)), small('−', T('Zoom out', 'Perkecil'), () => zoom(2)),
+      small('←', T('Look further left', 'Lihat lebih ke kiri'), () => pan(-0.5, 0)), small('→', T('Look further right', 'Lihat lebih ke kanan'), () => pan(0.5, 0)),
+      small('↑', T('Look further up', 'Lihat lebih ke atas'), () => pan(0, 0.5)), small('↓', T('Look further down', 'Lihat lebih ke bawah'), () => pan(0, -0.5)),
+    ),
+    row(
+      small(T('Fit the height', 'Paskan tingginya'), T('Fit the height of the window to the curve', 'Paskan tinggi jendela dengan kurva'), () => { fit(); }),
+      small(T('Normal view', 'Tampilan awal'), T('Back to the normal view', 'Kembali ke tampilan awal'), () => { view = { ...HOME }; moved(); }),
+    ),
+    help,
+  );
+
+  // ---- picture -------------------------------------------------------------------------------------------------------------
+  const nice = (size) => { const p = 10 ** Math.floor(Math.log10(size)), m = size / p; return p * (m <= 1 ? 1 : m <= 2 ? 2 : m <= 5 ? 5 : 10); };
+  const ticks = (mid, h, step) => { const out = []; for (let k = Math.ceil((mid - h) / step); k * step <= mid + h && out.length < 60; k++) out.push(k * step); return out; };
+  const smooth = (t) => { const s = Math.max(0, Math.min(1, t)); return s * s * s * (s * (6 * s - 15) + 10); };
+  const xStep = () => nice((view.hx * 2 * 58) / cv.width);
+
+  function grid(ctx, W, H) {
+    const h = half(), sx = xStep(), sy = view.ratio === 1 ? sx : nice((h.y * 2 * 46) / H);
+    const label = (v, step) => (Math.abs(v) >= 1e6 || (step < 1e-4) ? v.toExponential(1).replace('.', point) : num(Number(v.toFixed(places(step) + 1)))).replace('-', '−');
+    const ox = Math.max(0, Math.min(W, px(0))), oy = Math.max(0, Math.min(H, py(0)));
+    ctx.lineWidth = 1;
+    ctx.strokeStyle = 'rgba(88,196,221,0.17)';
+    ctx.beginPath();
+    for (const x of ticks(view.cx, h.x, sx)) { ctx.moveTo(px(x), 0); ctx.lineTo(px(x), H); }
+    for (const y of ticks(view.cy, h.y, sy)) { ctx.moveTo(0, py(y)); ctx.lineTo(W, py(y)); }
+    ctx.stroke();
+    ctx.strokeStyle = 'rgba(232,238,249,0.75)';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.moveTo(0, oy); ctx.lineTo(W, oy); ctx.moveTo(ox, 0); ctx.lineTo(ox, H); ctx.stroke();
+    ctx.fillStyle = GREY;
+    ctx.font = `12px ${FONT}`;
+    ctx.textAlign = 'center';
+    const under = oy + 16 < H - 2 ? oy + 15 : oy - 6;
+    for (const x of ticks(view.cx, h.x, sx)) if (Math.abs(x) > sx / 2 && px(x) > 14 && px(x) < W - 24) ctx.fillText(label(x, sx), px(x), under);
+    const rightSide = ox < 46;
+    ctx.textAlign = rightSide ? 'left' : 'right';
+    for (const y of ticks(view.cy, h.y, sy)) if (Math.abs(y) > sy / 2 && py(y) > 22 && py(y) < H - 8 && Math.abs(py(y) - oy) > 10) ctx.fillText(label(y, sy), rightSide ? ox + 6 : ox - 6, py(y) + 4);
+    ctx.font = `italic 15px Georgia, serif`;
+    ctx.fillStyle = '#e8eef9';
+    ctx.textAlign = 'left';
+    ctx.fillText('x', W - 13, oy - 7 < 12 ? oy + 16 : oy - 7);
+    ctx.fillText('y', ox + 8 > W - 14 ? ox - 16 : ox + 8, 14);
+  }
+
+  function curve(ctx, upTo, blend, from) {
+    ctx.strokeStyle = BLUE;
+    ctx.lineWidth = graph.wild ? 1 : 3;
+    ctx.lineJoin = 'round';
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    let tip = null;
+    for (const l of graph.lines) {
+      let first = true;
+      for (const [x, y] of l) {
+        if (x > upTo) break;
+        const at = blend < 1 ? from(x) * (1 - blend) + y * blend : y;
+        if (!Number.isFinite(at)) { first = true; continue; }
+        const p = [px(x), py(at)];
+        if (first) ctx.moveTo(...p); else ctx.lineTo(...p);
+        first = false;
+        tip = p;
+      }
+    }
+    ctx.stroke();
+    return tip;
+  }
+
+  const spot = (ctx, x, y, shape, color, size = 6, filled = true) => {
+    const X = px(x), Y = py(y);
+    ctx.beginPath();
+    if (shape === 'square') ctx.rect(X - size * 0.85, Y - size * 0.85, size * 1.7, size * 1.7);
+    else if (shape === 'diamond') { ctx.moveTo(X, Y - size * 1.25); ctx.lineTo(X + size * 1.25, Y); ctx.lineTo(X, Y + size * 1.25); ctx.lineTo(X - size * 1.25, Y); ctx.closePath(); }
+    else ctx.arc(X, Y, size, 0, 2 * Math.PI);
+    ctx.fillStyle = filled ? color : '#0b1220';
+    ctx.fill();
+    ctx.strokeStyle = filled ? '#0b1220' : color;
+    ctx.lineWidth = 2;
+    ctx.stroke();
+  };
 
   function draw() {
-    const ctx = cv.ctx;
-    const W = cv.width, H = cv.height;
+    const ctx = cv.ctx, W = cv.width, H = cv.height;
     ctx.fillStyle = '#0b1220';
     ctx.fillRect(0, 0, W, H);
+    grid(ctx, W, H);
 
-    // grid
-    ctx.strokeStyle = 'rgba(120,130,150,0.18)';
-    ctx.lineWidth = 1;
-    for (let x = X_MIN; x <= X_MAX; x++) {
-      ctx.beginPath(); ctx.moveTo(w2sX(x, W), 30); ctx.lineTo(w2sX(x, W), H - 30); ctx.stroke();
-    }
-    for (let y = Y_MIN; y <= Y_MAX; y++) {
-      ctx.beginPath(); ctx.moveTo(40, w2sY(y, H)); ctx.lineTo(W - 20, w2sY(y, H)); ctx.stroke();
-    }
+    const h = half(), lo = view.cx - h.x, wide = 2 * h.x;
+    // How far the drawing is: first the points of the table, one after the other, then the line, then the marks.
+    const long = show.table ? 2 : 1, t = move ? move.t / (move.kind === 'draw' ? DRAWING * long : CHANGING) : 1;
+    const dots = show.table && move?.kind === 'draw' ? Math.min(1, t * 2) : 1;
+    const s = move?.kind === 'draw' ? smooth(show.table ? t * 2 - 1 : t) : 1, blend = move?.kind === 'change' ? smooth(t) : 1;
+    const upTo = lo + s * wide;
 
-    // axes
-    ctx.strokeStyle = 'rgba(120,130,150,0.7)';
+    ctx.setLineDash([7, 6]);
+    ctx.strokeStyle = 'rgba(255,123,114,0.75)';
     ctx.lineWidth = 1.5;
-    ctx.beginPath();
-    ctx.moveTo(40, w2sY(0, H)); ctx.lineTo(W - 20, w2sY(0, H));
-    ctx.moveTo(w2sX(0, W), 30); ctx.lineTo(w2sX(0, W), H - 30);
-    ctx.stroke();
+    if (blend === 1) for (const x of graph.walls) if (x <= upTo) { ctx.beginPath(); ctx.moveTo(px(x), 0); ctx.lineTo(px(x), H); ctx.stroke(); }
+    ctx.setLineDash([]);
 
-    // axis labels
-    ctx.fillStyle = 'rgba(120,130,150,0.7)';
-    ctx.font = '10px ui-monospace, Menlo, Consolas, monospace';
-    for (let x = X_MIN; x <= X_MAX; x++) if (x !== 0) ctx.fillText(String(x), w2sX(x, W) - 4, w2sY(0, H) + 12);
-    for (let y = Y_MIN; y <= Y_MAX; y++) if (y !== 0) ctx.fillText(String(y), w2sX(0, W) + 4, w2sY(y, H) + 3);
-
-    // function curve
-    const kind = KINDS[params.kind];
-    ctx.strokeStyle = '#0ea5e9';
-    ctx.lineWidth = 2.5;
-    ctx.beginPath();
-    let started = false;
-    for (let i = 0; i <= 600; i++) {
-      const x = X_MIN + (i / 600) * (X_MAX - X_MIN);
-      const y = kind.f(params, x);
-      if (!Number.isFinite(y) || y < Y_MIN * 4 || y > Y_MAX * 4) { started = false; continue; }
-      const sx = w2sX(x, W), sy = w2sY(y, H);
-      if (!started) { ctx.moveTo(sx, sy); started = true; } else ctx.lineTo(sx, sy);
+    const tip = s > 0 ? curve(ctx, upTo + wide * 1e-6, blend, move?.from) : null;
+    if (blend === 1) for (const e of graph.ends) if (e.x <= upTo) spot(ctx, e.x, e.y, 'circle', BLUE, 5, e.filled);
+    if (show.table) {
+      for (const x of ticks(view.cx, h.x, xStep())) {
+        const y = f(x);
+        if (Number.isFinite(y) && x <= lo + dots * wide && blend === 1) spot(ctx, x, y, 'circle', '#e8eef9', 4.5);
+      }
     }
-    ctx.stroke();
-
-    // formula
-    cv.readout(8, 8, 320, 28);
-    ctx.fillStyle = '#fff';
-    ctx.font = 'bold 13px ui-monospace, Menlo, Consolas, monospace';
-    ctx.fillText(formula(), 16, 28);
-  }
-
-  function formula() {
-    const k = params.kind;
-    if (k === 'cubic') return `f(x) = ${params.a}x³ + ${params.b}x² + ${params.c}x + ${params.d}`;
-    if (k === 'quadratic') return `f(x) = ${params.a}x² + ${params.b}x + ${params.c}`;
-    if (k === 'sine') return `f(x) = ${params.a}·sin(${params.b}x + ${params.c}) + ${params.d}`;
-    if (k === 'cosine') return `f(x) = ${params.a}·cos(${params.b}x + ${params.c}) + ${params.d}`;
-    if (k === 'expo') return `f(x) = ${params.a}·e^(${params.b}x) + ${params.d}`;
-    if (k === 'log') return `f(x) = ${params.a}·ln(x) + ${params.d}`;
-    return '';
-  }
-
-  function rebuild() {
-    ctrlPanel.innerHTML = '';
-    const kindSel = select({
-      label: 'Function',
-      options: Object.entries(KINDS).map(([k, v]) => ({ value: k, label: v.label })),
-      value: params.kind,
-      onChange: (v) => { params.kind = v; rebuild(); },
-    });
-    ctrlPanel.appendChild(kindSel.el);
-    const used = KINDS[params.kind].params;
-    const isTrig = params.kind === 'sine' || params.kind === 'cosine';
-    // sine/cosine sliders are stored as a, b, c, d but play the roles of A, ω, φ, d in the formula
-    const TRIG_LABELS = {
-      a: T('A (amplitude)', 'A (amplitudo)'),
-      b: T('ω (angular frequency)', 'ω (frekuensi sudut)'),
-      c: T('φ (phase)', 'φ (fase)'),
-      d: T('d (vertical shift)', 'd (geseran tegak)'),
-    };
-    for (const name of used) {
-      const isFreq = isTrig && name === 'b';
-      const isExpoB = params.kind === 'expo' && name === 'b';
-      const min = isFreq ? 0 : isExpoB ? -2 : -5;
-      const max = isFreq ? 6 : isExpoB ? 2 : 5;
-      const step = isExpoB ? 0.05 : 0.1;
-      const s = slider({
-        label: isTrig ? TRIG_LABELS[name] : name, key: name, // key keeps the deep-link params a, b, c, d
-        min, max, step, value: params[name] || 0, format: (v) => v.toFixed(2),
-        onInput: (v) => { params[name] = v; },
-      });
-      ctrlPanel.appendChild(s.el);
+    if (move?.kind === 'draw' && tip && s < 1) {
+      const glow = ctx.createRadialGradient(...tip, 0, ...tip, 16);
+      glow.addColorStop(0, 'rgba(255,255,255,0.95)');
+      glow.addColorStop(0.3, 'rgba(88,196,221,0.6)');
+      glow.addColorStop(1, 'rgba(88,196,221,0)');
+      ctx.fillStyle = glow;
+      ctx.beginPath(); ctx.arc(...tip, 16, 0, 2 * Math.PI); ctx.fill();
     }
-  }
-  rebuild();
 
-  const animator = loop(() => draw());
+    const m = slope(f, x0), y0 = f(x0), at = Number.isFinite(y0);
+    if (!move) {
+      if (show.tangent && m !== null) {
+        ctx.strokeStyle = YELLOW;
+        ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(0, py(y0 + m * (lo - x0))); ctx.lineTo(W, py(y0 + m * (lo + wide - x0))); ctx.stroke();
+      }
+      if (show.points) {
+        for (const x of graph.roots) spot(ctx, x, 0, 'square', RED);
+        for (const p of graph.turns) spot(ctx, p.x, p.y, 'diamond', GREEN);
+      }
+      ctx.setLineDash([3, 4]);
+      ctx.strokeStyle = 'rgba(255,216,102,0.6)';
+      ctx.lineWidth = 1.2;
+      if (at) { ctx.beginPath(); ctx.moveTo(px(x0), py(0)); ctx.lineTo(px(x0), py(y0)); ctx.stroke(); }
+      ctx.setLineDash([]);
+      spot(ctx, x0, at ? y0 : 0, 'circle', YELLOW, 8, at);
+    }
+    numbers(ctx, m, y0);
+  }
+
+  const some = (list) => (list.length > 8 ? `${list.slice(0, 8).join('; ')}; …` : list.join('; '));
+  const noValue = () => T('no value here', 'tidak ada nilai di sini');
+  function lines(m, y0) {
+    const out = [[YELLOW, `x = ${say(x0)}   f(x) ${Number.isFinite(y0) ? `= ${say(y0)}` : `: ${noValue()}`}`]];
+    if (show.tangent) out.push([YELLOW, m === null ? T('No tangent with a slope here', 'Tidak ada garis singgung bergradien di sini') : `${T('Slope of the tangent', 'Gradien garis singgung')} = ${say(m)}`]);
+    if (graph.wild) out.push([RED, T('f changes faster than this picture can show. Zoom in.', 'f berubah lebih cepat daripada yang bisa ditampilkan. Perbesar gambarnya.')]);
+    else if (!graph.lines.some((l) => l.length > 1)) out.push([RED, T('f has no value for any x in this window.', 'f tidak punya nilai untuk semua x di jendela ini.')]);
+    else if (show.points && graph.crowded) out.push([GREY, T('Too many roots or turning points to mark. Zoom in.', 'Akar atau titik balik terlalu banyak untuk ditandai. Perbesar gambarnya.')]);
+    else if (show.points) {
+      if (graph.roots.length) out.push([RED, `■ ${T('Roots', 'Akar')}: x ≈ ${some(graph.roots.map(sayX))}`]);
+      if (graph.turns.length) out.push([GREEN, `◆ ${T('Turning points', 'Titik balik')} ≈ ${some(graph.turns.map((p) => `(${sayX(p.x)}; ${say(p.y)})`))}`]);
+    }
+    if (graph.walls.length && !graph.wild) out.push([RED, `┆ ${T('Vertical asymptotes', 'Asimtot tegak')}: x ≈ ${some(graph.walls.map(sayX))}`]);
+    if (view.ratio !== 1) out.push([GREY, T('The two axes have different scales.', 'Kedua sumbu memakai skala yang berbeda.')]);
+    return out;
+  }
+  function numbers(ctx, m, y0) {
+    const all = lines(m, y0);
+    cv.readout(8, 8, 600, 24 * all.length + 8);
+    ctx.font = `14px ${FONT}`;
+    all.forEach(([color, words], i) => { ctx.fillStyle = color; ctx.fillText(words, 14, 26 + 24 * i); });
+  }
+  function describe() {
+    cv.canvas.setAttribute('aria-label', `${T('Graph of', 'Grafik')} f(x) = ${text}. ${lines(slope(f, x0), f(x0)).slice(1).map((l) => l[1]).join('. ')}`);
+  }
+
+  // ---- pointer -------------------------------------------------------------------------------------------------------------
+  let touch = false, grab = null;
+  const kind = (e) => { touch = e.pointerType === 'touch'; };
+  cv.canvas.addEventListener('pointerdown', kind); // before dragHandle hears of it
+  const drag = dragHandle(cv.canvas, {
+    hitTest: (x, y) => {
+      const y0 = f(x0);
+      if (Math.hypot(x - px(x0), y - py(Number.isFinite(y0) ? y0 : 0)) < 18) return 'point';
+      return touch ? null : 'window'; // a finger beside the point scrolls the page; the arrow buttons move the window
+    },
+    onStart: (id, x, y) => { move = null; grab = { x, y, cx: view.cx, cy: view.cy }; },
+    onDrag: (id, x, y) => {
+      if (id === 'point') { xSlider.apply(xOf(x)); return; }
+      view.cx = Math.max(-1e6, Math.min(1e6, grab.cx - ((x - grab.x) * 2 * view.hx) / cv.width));
+      view.cy = grab.cy + ((y - grab.y) * 2 * half().y) / cv.height;
+      moved();
+    },
+    onEnd: () => { dirty = true; describe(); left.dispatchEvent(new Event('change', { bubbles: true })); },
+    hoverCursor: 'grab',
+    handles: () => { const y0 = f(x0); return [{ id: 'point', x: px(x0), y: Math.max(0, Math.min(cv.height, py(Number.isFinite(y0) ? y0 : 0))), label: T('Point on the curve, left and right', 'Titik pada kurva, kiri dan kanan') }]; },
+    keyStep: 5,
+  });
+
+  const animator = loop((dt) => {
+    if (drawnFor !== `${cv.width} ${cv.height}`) moved();
+    if (move) {
+      move.t += dt;
+      if (move.t >= (move.kind === 'draw' ? DRAWING * (show.table ? 2 : 1) : CHANGING)) move = null;
+      dirty = true;
+    }
+    if (!dirty) return;
+    dirty = false;
+    draw();
+  });
+  setRule(EXAMPLES[0][1]);
+  moved();
   animator.start();
-  return () => { animator.stop(); cv.destroy(); };
+  return () => { clearTimeout(waiting); animator.stop(); drag.destroy(); cv.destroy(); };
 }
