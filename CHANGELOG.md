@@ -9,6 +9,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- **Function Plotter** no longer gives a finite value to an expression with an undefined intermediate result (for example `1/(1/x)` at zero), or draws unbounded numerical overflow as real points. Trigonometric poles and missing values stay gaps; invalid text explicitly identifies the last valid graph, which is also used for the share link.
+
+### Added
+
+- **Function Plotter** understands scientific notation and decimal commas in semicolon-separated function arguments. It has a pause/resume control, a bilingual predict-and-measure lab, a quiz with answer explanations, and teacher notes.
+
 ## [1.32.0] — Type any function
 
 ### Changed

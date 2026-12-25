@@ -13,7 +13,7 @@ See [CHANGELOG.md](CHANGELOG.md) for what's new in each release.
 
 - **375 original simulations** across 14 subjects — see [Catalog](#catalog) below.
 - **Direct manipulation** — besides sliders, many sims let you work on the picture itself: drag charges, drag the pendulum bob, drag data points, draw walls in the maze, click switches in a logic circuit, and so on.
-- **English and Bahasa Indonesia** — every sim's title, description, objectives, tasks and Learn section are in both languages. In all 63 sims for primary classes the words inside the simulation are in both languages too. In the others they are only partly translated so far; over all 375 sims, the labels in the picture are in both languages in about 145 (74 more have no words there), the controls in about 110, and the lab instructions in about 70 of the 257 labs. The headings and buttons of every lab panel are in both languages; everything else is in English. Toggle in the header; preference is saved to `localStorage`.
+- **English and Bahasa Indonesia** — every sim's title, description, objectives, tasks and Learn section are in both languages. In all 63 sims for primary classes the words inside the simulation are in both languages too. In the others they are only partly translated so far; over all 375 sims, the labels in the picture are in both languages in about 145 (74 more have no words there), the controls in about 110, and the lab instructions in about 70 of the 258 labs. The headings and buttons of every lab panel are in both languages; everything else is in English. Toggle in the header; preference is saved to `localStorage`.
 - **Search in both languages** — by title, topic or textbook term, such as *rantai makanan* or *hukum Newton* (`src/catalog/keywords.js`).
 - **Diagrams you can enlarge** — tap a Learn diagram to open it large, then zoom with the wheel, two fingers, the buttons or the keyboard.
 - **Fully client-side** — no servers, no APIs. Loads fast and works offline once cached. The public site counts page views without cookies; copies you host yourself count nothing (see [Privacy and visitor counts](#privacy-and-visitor-counts)).
@@ -369,7 +369,7 @@ Counts overlap because many sims span two levels. Primary sims use big controls,
 
 | Sim | What you do |
 |---|---|
-| Function Plotter | Type any function of x and see it drawn; letters become sliders; roots, turning points and asymptotes are marked. |
+| Function Plotter | Type a real-valued expression of x and see it drawn; parameter letters become sliders, gaps stay open, and the lab records input/output pairs. |
 | Derivative as Tangent Slope | Drag a point along a curve; tangent rotates and the derivative graph traces below. |
 | Riemann Sums (Integration) | Slide N rectangles for left/right/midpoint/trapezoidal; converges to the exact integral. |
 | Fourier Series Builder | Build square / sawtooth / triangle waves from sums of sines; Gibbs phenomenon emerges for free. |
