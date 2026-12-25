@@ -121,6 +121,7 @@ const TERMS = [
   ['persamaan linear satu variabel | plsv | aljabar | algebra', 'mathematics/linear-equation-balance'],
   ['persamaan garis lurus | gradien | kemiringan garis | fungsi linear | slope', 'mathematics/slope-intercept'],
   ['fungsi kuadrat | persamaan kuadrat | parabola | diskriminan', 'mathematics/quadratic mathematics/function-plotter'],
+  ['grafik fungsi | menggambar grafik | kalkulator grafik | graphing calculator | draw a function | plot a graph', 'mathematics/function-plotter mathematics/function-transformations'],
   ['statistika | penyajian data | diagram batang | rata-rata | statistics', 'mathematics/bar-charts-pictograms mathematics/mean-median-mode computer-science/class-data-charts data-science/box-plot'],
   ['peluang | kaidah pencacahan | permutasi | kombinasi | probability', 'mathematics/probability-trees mathematics/galton-board data-science/bayes-theorem'],
   ['trigonometri | sinus cosinus tangen | sin cos tan', 'mathematics/trig-ratios mathematics/unit-circle'],

@@ -84,12 +84,14 @@ export function study(f, cutters, lo, hi, columns) {
 
   const out = { lines: [], walls: [], ends: [], roots: [], turns: [], crowded: false, wild: many };
   const atCut = cuts.map((c) => ({ c, y: f(c), left: limit(f, c, -1, span), right: limit(f, c, 1, span) }));
-  for (const { c, y, left, right } of atCut) {
+  for (const cut of atCut) {
+    const { c, y, left, right } = cut;
     const wall = Math.abs(left) === Infinity || Math.abs(right) === Infinity;
     if (wall) out.walls.push(c);
     // tan(π/2) is a very large number for the computer, which does not hold π exactly: that is no value
     const has = Number.isFinite(y) && !(wall && Math.abs(y) > 1e9), sides = [left, right].filter(Number.isFinite), same = (a, b) => Math.abs(a - b) < 2e-3 * (1 + Math.abs(a));
-    if (has && sides.length === 2 && same(left, y) && same(right, y)) continue;
+    cut.through = has && sides.length === 2 && same(left, y) && same(right, y); // √(x²) at 0: nothing breaks
+    if (cut.through) continue;
     for (const s of sides) if (!(has && same(s, y)) && !out.ends.some((e) => e.x === c && same(e.y, s))) out.ends.push({ x: c, y: s, filled: false });
     if (has) out.ends.push({ x: c, y, filled: true });
   }
@@ -99,7 +101,7 @@ export function study(f, cutters, lo, hi, columns) {
   for (let i = 0; i < columns; i++) for (const p of [0, 0.29, 0.71]) xs.push(lo + (span * (i + p)) / columns);
   xs.push(hi);
   let k = 0, bends = 0, samples = 0;
-  const walls = [{ c: lo - eps, right: null }, ...atCut, { c: hi + eps, left: null }];
+  const walls = [{ c: lo - eps, right: null }, ...atCut.filter((cut) => !cut.through), { c: hi + eps, left: null }];
   for (let w = 0; w + 1 < walls.length; w++) {
     const a = walls[w], b = walls[w + 1];
     let line = [];

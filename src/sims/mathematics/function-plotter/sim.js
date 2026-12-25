@@ -23,7 +23,7 @@ const EXAMPLES = [
   ['fading', '3e^(-x/4) cos(3x)', { en: 'Fading wave', id: 'Gelombang meredam' }],
   ['steps', 'floor(x)', { en: 'Staircase', id: 'Tangga' }],
 ];
-const KEYS = [['x', 'x'], ['x²', '^2'], ['xⁿ', '^'], ['√', '√('], ['|x|', '|'], ['(', '('], [')', ')'], ['÷', '/'], ['π', 'π'], ['e', 'e'], ['sin', 'sin('], ['cos', 'cos('], ['tan', 'tan('], ['ln', 'ln('], ['log', 'log(']];
+const KEYS = [['x', 'x'], ['x²', '^2'], ['xⁿ', '^'], ['√', '√('], ['|x|', '|'], ['(', '('], [')', ')'], ['π', 'π'], ['e', 'e'], ['sin', 'sin('], ['cos', 'cos('], ['tan', 'tan('], ['ln', 'ln('], ['log', 'log(']];
 const HOME = { cx: 0, cy: 0, hx: 6, ratio: 1 }; // middle, half the width, units of y in the length of one unit of x
 const BLUE = '#58c4dd', YELLOW = '#ffd866', RED = '#ff7b72', GREEN = '#83c167', GREY = 'rgba(203,213,225,0.85)';
 const FONT = 'system-ui, -apple-system, Roboto, sans-serif';
@@ -39,8 +39,9 @@ const CSS = `
 .fp-keys button { min-width: 42px; min-height: 40px; padding: 4px 8px; border: 1px solid #3b4a67; border-radius: 6px; background: #1b2740; color: #e8eef9; font: 500 15px ${FONT}; cursor: pointer; }
 .fp-keys button:hover { background: #27375a; }
 .fp-read { min-height: 58px; display: flex; align-items: center; overflow-x: auto; }
-.fp-read math { font-size: 22px; color: ${BLUE}; margin: 0; width: max-content; }
+.fp-read math { font-size: 22px; color: ${BLUE}; font-family: 'Cambria Math', 'STIX Two Math', math, serif; margin: 0; width: max-content; }
 .fp-read p { margin: 0; font-size: 15px; color: #ffb4ad; }
+.fp-move .btn { padding: 8px 12px; min-width: 40px; min-height: 40px; justify-content: center; }
 .fp-help { font-size: var(--type-sm); }
 .fp-help summary { cursor: pointer; font-weight: 600; }
 .fp-help dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; margin: var(--space-2) 0 0; }
@@ -202,7 +203,7 @@ export function mount(rootEl) {
       }));
     }
     letterBox.replaceChildren(...rule.letters.map((l) => sliders.get(l).el));
-    letterBox.hidden = !rule.letters.length;
+    letterBox.style.display = rule.letters.length ? 'grid' : 'none';
   }
 
   // The view belongs to a link too: "middle x, middle y, half width, stretch".
@@ -233,6 +234,7 @@ export function mount(rootEl) {
   const small = (label, name, onClick) => { const b = button({ label, onClick: () => { move = null; onClick(); left.dispatchEvent(new Event('change', { bubbles: true })); } }); b.el.setAttribute('aria-label', name); b.el.title = name; return b; };
   function replay() { move = { kind: 'draw', t: 0, from: null }; dirty = true; }
 
+  const moves = (...items) => { const r = row(...items); r.classList.add('fp-move'); r.style.gap = '6px'; return r; };
   const flag = (key, label, value) => toggle({ label, key, value, onChange: (on) => { show[key] = on; dirty = true; } });
   const help = make('details', 'fp-help');
   help.append(make('summary', '', T('What can I type?', 'Apa saja yang bisa diketik?')));
@@ -256,7 +258,7 @@ export function mount(rootEl) {
     flag('points', { en: 'Mark roots and turning points', id: 'Tandai akar dan titik balik' }, true).el,
     flag('tangent', { en: 'Tangent at the point', id: 'Garis singgung di titik itu' }, false).el,
     flag('table', { en: 'Start with a table of points', id: 'Mulai dari tabel titik' }, false).el,
-    row(
+    moves(
       small('+', T('Zoom in', 'Perbesar'), () => zoom(0.5)), small('−', T('Zoom out', 'Perkecil'), () => zoom(2)),
       small('←', T('Look further left', 'Lihat lebih ke kiri'), () => pan(-0.5, 0)), small('→', T('Look further right', 'Lihat lebih ke kanan'), () => pan(0.5, 0)),
       small('↑', T('Look further up', 'Lihat lebih ke atas'), () => pan(0, 0.5)), small('↓', T('Look further down', 'Lihat lebih ke bawah'), () => pan(0, -0.5)),

@@ -369,7 +369,7 @@ Counts overlap because many sims span two levels. Primary sims use big controls,
 
 | Sim | What you do |
 |---|---|
-| Function Plotter | Slide coefficients of polynomials, sin, cos, e^x, ln; live curve responds. |
+| Function Plotter | Type any function of x and see it drawn; letters become sliders; roots, turning points and asymptotes are marked. |
 | Derivative as Tangent Slope | Drag a point along a curve; tangent rotates and the derivative graph traces below. |
 | Riemann Sums (Integration) | Slide N rectangles for left/right/midpoint/trapezoidal; converges to the exact integral. |
 | Fourier Series Builder | Build square / sawtooth / triangle waves from sums of sines; Gibbs phenomenon emerges for free. |

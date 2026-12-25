@@ -3,8 +3,8 @@ export default {
   subject: 'mathematics',
   title: { en: 'Function Plotter', id: 'Penggambar Fungsi' },
   description: {
-    en: 'Slide the coefficients of a polynomial, or pick sin/cos/exp/log, and watch the curve respond. The simplest place to build intuition for what each parameter does.',
-    id: 'Geser koefisien polinomial, atau pilih sin/cos/exp/log, lalu amati kurva merespons. Tempat termudah untuk membangun intuisi tentang peran tiap parameter.',
+    en: 'Type any function of x, such as x^2 - 3 or sin(2x)/x, and watch the page draw it. Letters like a and b become sliders. Roots, turning points and asymptotes are found for you, and you can move a point along the curve.',
+    id: 'Ketik fungsi x apa saja, misalnya x^2 - 3 atau sin(2x)/x, lalu lihat halaman ini menggambarnya. Huruf seperti a dan b menjadi penggeser. Akar, titik balik, dan asimtot dicarikan, dan kamu bisa menggerakkan sebuah titik di sepanjang kurva.',
   },
   details: () => import('./details.js'),
   topics: ['algebra', 'graphing'],
