@@ -9,6 +9,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- **Function Plotter** draws any function of x that you type, such as `x^2 - 3`, `sin(2x)/x` or `|x - 2|`. It shows how the text was read as a formula, turns other letters into sliders, draws the curve from left to right, and changes one curve smoothly into the next. Roots, turning points, vertical asymptotes, holes and jumps are marked, a point with its tangent moves along the curve, and the window can be zoomed and moved. A mistake in the text is explained in English or Indonesian. The link in "Share" keeps the function and the window, and older links still work.
+
 ## [1.31.0] — The last set of rebuilt primary sims
 
 With this version all 54 sims that primary classes use and that were still in the old style are rebuilt.
