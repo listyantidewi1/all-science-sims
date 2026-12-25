@@ -73,7 +73,8 @@ export function mount(rootEl) {
     const tauMin = travelTimeMin(xKm);
     const dtMin = elapsedMin - tauMin; // > 0 means wave has passed xKm
     // Wave train: leading small drawdown trough (sea recedes), then main tall crest + trailing crest
-    const env = Math.exp(-((dtMin - periodMin * 0.45) / (periodMin * 0.85)) ** 2);
+    const u = (dtMin - periodMin * 0.45) / (periodMin * 0.85);
+    const env = Math.exp(-(u * u));
     const phase = (2 * Math.PI * dtMin) / periodMin;
     // -sin(phase) gives a leading trough (receding water) followed by a tall surge!
     const shape = -Math.sin(phase) * env;
