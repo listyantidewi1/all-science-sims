@@ -97,3 +97,10 @@ Dewi's initial handoff: 63 primary-class sims meet the new standard; 312 older-c
 ### Coordination checkpoint — new branch detected while working
 
 Dewi warned that other agents might be working on this repo simultaneously and asked to read the handoff. Rechecked GitHub: `codex/function-plotter-accuracy` appeared after the intake check. At inspection it pointed to exactly the same main commit, 8cf6467 (0 commits ahead/behind); there was no HANDOFF.md at main or either root/docs path on that branch, and no open PR. This may be another assistant preparing similar work. Leave that branch untouched, use only `fix/function-plotter-correctness`, and compare the two before merging either if the other gains commits. Do not duplicate or overwrite another assistant's work. If Dewi refers to a handoff not yet pushed, ask for its location or wait for it to become available.
+
+### PR checkpoint — 26 December 2026, 00:40 WIB
+
+- Authorized GitHub connector created all nine blobs; each returned SHA matched the local Git blob. The reconstructed remote tree SHA `55780f8d64e43ac2d5209473c3671eb004228ee2` matched the local tested tree (including handoff). The remote branch `fix/function-plotter-correctness` was created at commit `6cf0eed1b8e9c1239e32f67087451bcf33e3fe6d`.
+- Opened **draft PR #6**: https://github.com/listyantidewi1/all-science-sims/pull/6, to main. Not merged or published. The root handoff was read back from the remote branch and verified. No main write. Another agent's `codex/function-plotter-accuracy` remained identical to main on the recheck; keep it untouched and compare any new commits before merge.
+- Final local full suite in progress at this checkpoint: 916 passed, 0 failures reported so far, of 1,139 total. This is not a completed result. Verify final outcome in the next entry before considering this ready for review.
+- Dewi reiterated the handoff must be updated at each checkpoint, and requested continuing with Astra/no model change; do not start any overlapping project or write to other agents' branches. No additional curriculum sim was implemented yet.
