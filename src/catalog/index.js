@@ -431,6 +431,12 @@ import tsunamiWaves from '../sims/earth-space/tsunami-waves/manifest.js';
 import aiNextWord from '../sims/computer-science/ai-next-word/manifest.js';
 import neuralNetwork from '../sims/computer-science/neural-network/manifest.js';
 
+import rotationalDynamics from '../sims/physics/rotational-dynamics/manifest.js';
+import thermodynamicProcesses from '../sims/physics/thermodynamic-processes/manifest.js';
+import kirchhoffLaws from '../sims/physics/kirchhoff-laws/manifest.js';
+import collisions2d from '../sims/physics/collisions-2d/manifest.js';
+import opticalInstruments from '../sims/physics/optical-instruments/manifest.js';
+
 export const SIMS = [
   projectileMotion, pendulum, wavesOnString, electricField, newtonsCradle, lenses, springsShm,
   doublePendulum, doppler, diffraction, buoyancy, orbitalMech, rlcResonance,
@@ -544,6 +550,7 @@ export const SIMS = [
   // Flagship additions
   balancingEquations, circularMotion, limitsContinuity, fractionsDecimalsPercents,
   jointsMuscles, tsunamiWaves, aiNextWord, neuralNetwork,
+  rotationalDynamics, thermodynamicProcesses, kirchhoffLaws, collisions2d, opticalInstruments,
 ];
 
 export const SIMS_BY_ID = Object.fromEntries(SIMS.map((s) => [`${s.subject}/${s.id}`, s]));

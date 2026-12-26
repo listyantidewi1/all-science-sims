@@ -11,6 +11,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Five new bilingual physics labs for grades 10–12 cover rotational dynamics and angular momentum, four thermodynamic processes on a P–V diagram, Kirchhoff’s laws with battery resistance, two-dimensional disk collisions and optical instruments. Each includes measurements, a printable worksheet, a quiz and teacher notes. The catalog now has 388 simulations and 273 labs.
+
 - **Eight new flagship simulations** built to the full sim standard (live visuals, virtual labs, bilingual English/Indonesian controls and readouts using *kamu* and decimal commas, quizzes with per-option explanations, teacher notes, and keyboard/touch support):
   - **Balancing Chemical Equations** (`chemistry/balancing-equations`, grades 7–10): adjust coefficients for six classic school reactions with CPK molecule drawings, per-element balance beams, simplest-ratio hints, and molar-mass conservation.
   - **Uniform Circular Motion** (`physics/circular-motion`, grades 10–12): whirl a mass on a string with perpendicular tangential velocity and inward centripetal force vectors, plus a **Cut string** button that proves straight-line tangent flight by inertia.

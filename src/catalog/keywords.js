@@ -5,6 +5,11 @@
  * tests/search.spec.js checks that every sim named here exists.
  */
 const TERMS = [
+  ['momen inersia | dinamika rotasi | benda menggelinding | momentum sudut | angular momentum | rolling motion', 'physics/rotational-dynamics'],
+  ['isobarik | isokhorik | isokorik | isotermal | adiabatik | hukum pertama termodinamika | diagram pv | first law of thermodynamics', 'physics/thermodynamic-processes'],
+  ['hukum kirchhoff | hukum kirchoff | kuat arus | ggl | tegangan jepit | hambatan dalam | kirchhoff laws | battery internal resistance', 'physics/kirchhoff-laws'],
+  ['tumbukan dua dimensi | tumbukan 2d | koefisien restitusi | kekekalan momentum | 2d collisions | oblique impact', 'physics/collisions-2d'],
+  ['lup | mikroskop | teropong bintang | lensa objektif | lensa okuler | perbesaran sudut | magnifier | telescope | microscope', 'physics/optical-instruments'],
   // --- Life science
   ['rantai makanan | jaring-jaring makanan | food chain | piramida makanan | produsen konsumen pengurai', 'biology/food-web biology/ecosystem biology/pond-ecosystem'],
   ['ekosistem | komponen biotik abiotik | keseimbangan ekosistem', 'biology/pond-ecosystem biology/ecosystem biology/food-web biology/river-health'],
