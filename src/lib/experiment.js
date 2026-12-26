@@ -92,6 +92,7 @@ export function experiment(root, { id, fields, model, draw, describe, note, lab,
     const bg=ctx.createLinearGradient(0,0,0,h);
     bg.addColorStop(0,'#11263e'); bg.addColorStop(1,'#091321');
     ctx.fillStyle=bg; ctx.fillRect(0,0,w,h); ctx.lineCap='round'; ctx.lineJoin='round';
+    fields.forEach((field,i)=>{ if (field.visible) inputs[i].el.style.display=field.visible(state)?'':'none'; });
     draw(drawing(ctx,w,h),state,result);
     ctx.restore();
     const lines=describe(state,result);
