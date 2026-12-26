@@ -2,6 +2,10 @@ import { createCanvas, loop } from '../../../lib/canvas.js';
 import { slider, button, row, toggle } from '../../../lib/controls.js';
 import { hoverProbe, drawCrosshair } from '../../../lib/chart.js';
 import { labPanel } from '../../../lib/lab.js';
+import { localNumbers, num, tr } from '../../../i18n/index.js';
+
+// For values that can pass 1000, where num() would add a thousands separator to the English text.
+const plain = (v, digits) => localNumbers(v.toFixed(digits), v);
 
 export function mount(rootEl) {
   const canvasWrap = document.createElement('div');
@@ -126,14 +130,16 @@ export function mount(rootEl) {
     // axis labels
     ctx.fillStyle = 'rgba(120,130,150,0.85)';
     ctx.font = '11px system-ui, -apple-system, Roboto, sans-serif';
-    ctx.fillText('Atoms remaining', gx + 6, gy - 4);
-    ctx.fillText('time (s) →', gx + gw - 60, gy + gh + 14);
+    ctx.fillText(tr({ en: 'Atoms remaining', id: 'Atom tersisa' }), gx + 6, gy - 4);
+    const timeText = tr({ en: 'time (s) →', id: 'waktu (s) →' });
+    ctx.fillText(timeText, gx + gw - ctx.measureText(timeText).width, gy + gh + 14);
 
     const alive = atoms.filter((a) => a.alive).length;
     cv.readout(8, 8, 280, 28);
     ctx.fillStyle = '#fff';
     ctx.font = 'bold 13px system-ui, -apple-system, Roboto, sans-serif';
-    ctx.fillText(`${alive}/${params.N0} alive    t=${t.toFixed(1)} s`, 16, 28);
+    const aliveText = tr({ en: 'alive', id: 'tersisa' });
+    ctx.fillText(`${alive}/${params.N0} ${aliveText}    t=${plain(t, 1)} s`, 16, 28);
 
     const probe = hover.get();
     if (probe) drawCrosshair(ctx, probe, { bounds: { x: gx, y: gy, w: gw, h: gh }, color: '#fbbf24', label: probe.label });
@@ -161,40 +167,58 @@ export function mount(rootEl) {
       x: sx,
       y: y2(theory),
       label: [
-        `t = ${tt.toFixed(2)} s`,
-        `theoretical: ${theory.toFixed(1)}`,
-        `actual: ${actual.toFixed(0)}`,
+        `t = ${num(tt, 2)} s`,
+        `${tr({ en: 'theoretical', id: 'teoretis' })}: ${plain(theory, 1)}`,
+        `${tr({ en: 'actual', id: 'aktual' })}: ${plain(actual, 0)}`,
       ],
     };
   });
 
   // controls
-  const N0S = slider({ label: 'Starting atoms N₀', min: 20, max: 1000, step: 10, value: params.N0,
+  const N0S = slider({ label: { en: 'Starting atoms N₀', id: 'Atom awal N₀' }, min: 20, max: 1000, step: 10, value: params.N0,
     onInput: (v) => { params.N0 = v; reset(); } });
-  const hlS = slider({ label: 'Half-life T₁⁄₂ (s)', min: 0.5, max: 30, step: 0.1, value: params.halfLife, format: (v) => v.toFixed(1),
+  const hlS = slider({ label: { en: 'Half-life T₁⁄₂ (s)', id: 'Waktu paruh T₁⁄₂ (s)' }, min: 0.5, max: 30, step: 0.1, value: params.halfLife, format: (v) => v.toFixed(1),
     onInput: (v) => { params.halfLife = v; } });
-  const tT = toggle({ label: 'Show theoretical curve', value: params.showTheoretical, onChange: (v) => { params.showTheoretical = v; } });
-  const resetB = button({ label: 'Reset', primary: true, onClick: reset });
+  const tT = toggle({ label: { en: 'Show theoretical curve', id: 'Tampilkan kurva teoretis' }, value: params.showTheoretical, onChange: (v) => { params.showTheoretical = v; } });
+  const resetB = button({ label: { en: 'Reset', id: 'Atur ulang' }, primary: true, onClick: reset });
   ctrlPanel.append(N0S.el, hlS.el, tT.el, row(resetB));
 
   // Lab — verify exponential decay and the half-life relationship.
   const lab = labPanel({
-    title: 'Radioactive decay lab — half-life',
+    title: { en: 'Radioactive decay lab — half-life', id: 'Lab peluruhan radioaktif: waktu paruh' },
     filename: 'radioactive-decay-lab.csv',
     columns: [
       { key: 't',     label: 't (s)',   format: (v) => v.toFixed(1) },
-      { key: 'N',     label: 'atoms remaining' },
+      { key: 'N',     label: { en: 'atoms remaining', id: 'atom tersisa' } },
       { key: 'frac',  label: 'N/N₀',    format: (v) => v.toFixed(3) },
-      { key: 'theory', label: 'predicted', format: (v) => v.toFixed(0) },
+      { key: 'theory', label: { en: 'predicted', id: 'prediksi' }, format: (v) => v.toFixed(0) },
     ],
     procedure: [
-      'Set N₀ = 200, T₁/₂ = 4 s. Reset and let it run.',
-      'Record atoms at t = 0, 4, 8, 12, 16 s — that\'s 0, 1, 2, 3, 4 half-lives.',
-      'After n half-lives, you should see N₀/2ⁿ atoms (statistically).',
-      'Plot N vs t (semi-log) — should be a straight line with slope −ln(2)/T₁/₂.',
-      'Repeat with different N₀ and T₁/₂ — same scaling law applies.',
+      {
+        en: 'Set N₀ = 200, T₁/₂ = 4 s. Reset and let it run.',
+        id: 'Atur N₀ = 200, T₁/₂ = 4 s. Tekan Atur ulang dan biarkan berjalan.',
+      },
+      {
+        en: 'Record atoms at t = 0, 4, 8, 12, 16 s — that\'s 0, 1, 2, 3, 4 half-lives.',
+        id: 'Catat jumlah atom pada t = 0, 4, 8, 12, 16 s, yaitu 0, 1, 2, 3, 4 waktu paruh.',
+      },
+      {
+        en: 'After n half-lives, you should see N₀/2ⁿ atoms (statistically).',
+        id: 'Setelah n waktu paruh, kamu seharusnya melihat N₀/2ⁿ atom (secara statistik).',
+      },
+      {
+        en: 'Plot N vs t (semi-log) — should be a straight line with slope −ln(2)/T₁/₂.',
+        id: 'Buat grafik N terhadap t (semi-log). Hasilnya seharusnya garis lurus dengan kemiringan −ln(2)/T₁/₂.',
+      },
+      {
+        en: 'Repeat with different N₀ and T₁/₂ — same scaling law applies.',
+        id: 'Ulangi dengan N₀ dan T₁/₂ yang berbeda. Hukum yang sama tetap berlaku.',
+      },
     ],
-    predict: 'A 100-mg sample with T₁/₂ = 5 days. How much remains after 15 days? After 25 days?',
+    predict: {
+      en: 'A 100-mg sample with T₁/₂ = 5 days. How much remains after 15 days? After 25 days?',
+      id: 'Sebuah sampel 100 mg memiliki T₁/₂ = 5 hari. Berapa yang tersisa setelah 15 hari? Setelah 25 hari?',
+    },
     source: () => {
       const alive = atoms.filter((a) => a.alive).length;
       const theory = params.N0 * Math.pow(0.5, t / params.halfLife);
