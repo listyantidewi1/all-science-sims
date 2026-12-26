@@ -250,12 +250,24 @@ export function mount(rootEl) {
     ctx.restore();
   }
 
+  // Text with a dark outline stays readable where it has to cross a bone or a muscle.
+  function outlined(ctx, text, x, y) {
+    ctx.save();
+    ctx.lineJoin = 'round';
+    ctx.lineWidth = 4;
+    ctx.strokeStyle = '#0b1220';
+    ctx.strokeText(text, x, y);
+    ctx.restore();
+    ctx.fillText(text, x, y);
+  }
+
   function drawMuscle(ctx, x1, y1, x2, y2, bulge, activeFrac, label, sideSign) {
     const mx = (x1 + x2) / 2, my = (y1 + y2) / 2;
     const dx = x2 - x1, dy = y2 - y1;
     const len = Math.hypot(dx, dy) || 1;
-    const nx = (-dy / len) * sideSign;
-    const ny = (dx / len) * sideSign;
+    // Outward side of the arm: right of the humerus for the biceps (+1), left for the triceps (-1).
+    const nx = (dy / len) * sideSign;
+    const ny = (-dx / len) * sideSign;
 
     // White tendons at ends
     ctx.strokeStyle = '#cbd5e1';
@@ -299,13 +311,17 @@ export function mount(rootEl) {
     }
 
     // Label
-    const lx = mx + nx * (wOut + 22);
-    const ly = my + ny * (wOut + 22);
+    const lines = label.split(/ (?=\()/);
     ctx.fillStyle = activeFrac > 0.55 ? '#fda4af' : '#cbd5e1';
     ctx.font = '700 11.5px system-ui, sans-serif';
     ctx.textAlign = sideSign > 0 ? 'left' : 'right';
     ctx.textBaseline = 'middle';
-    ctx.fillText(label, lx, ly);
+    const reach = wOut / 2 + 8;
+    const edge = Math.max(...lines.map((s) => ctx.measureText(s).width)) + 6;
+    const lx = sideSign > 0 ? mx + nx * reach : Math.max(edge, mx + nx * reach);
+    // The biceps label sits higher, where a bent forearm leaves room for it.
+    const ly = my + ny * reach - (sideSign > 0 ? Math.abs(dy) * 0.16 : 0);
+    lines.forEach((s, i) => outlined(ctx, s, lx, ly + (i - (lines.length - 1) / 2) * 14));
   }
 
   function drawArrow(ctx, x1, y1, x2, y2, color, text) {
@@ -325,13 +341,13 @@ export function mount(rootEl) {
     if (text) {
       ctx.font = '700 11.5px system-ui, sans-serif';
       ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
-      ctx.fillText(text, x2 + 6, y2);
+      outlined(ctx, text, x2 + 6, y2);
     }
   }
 
   function drawArmScene(ctx, W, H, b) {
-    const scale = Math.min(W, H) * 0.92; // px per meter? Wait: arm is 0.30m upper + 0.34m lower = 0.64m
-    const pxPerM = Math.min(W * 0.62, H * 0.66) / 0.48;
+    // The stretched arm (0.28 m + 0.34 m) hangs straight down: keep 90 px under the hand for the weight and its arrow.
+    const pxPerM = Math.min((W * 0.62) / 0.48, (H * 0.82 - 90) / 0.62);
     const shX = W * 0.34;
     const shY = H * 0.18;
     const elX = shX;
@@ -416,7 +432,7 @@ export function mount(rootEl) {
     ctx.font = '700 11px system-ui, sans-serif';
     ctx.textAlign = 'left';
     ctx.textBaseline = 'middle';
-    ctx.fillText(`${Math.round(elbowDeg)}°`, elX + 30, elY - 12);
+    ctx.fillText(`${Math.round(elbowDeg)}°`, elX + 30, elY - (elbowDeg > 130 ? 26 : 12));
 
     // Hand & Dumbbell Load
     ctx.beginPath();
@@ -438,9 +454,9 @@ export function mount(rootEl) {
       ctx.stroke();
       ctx.fillStyle = '#f8fafc';
       ctx.font = '700 11px system-ui, sans-serif';
-      ctx.textAlign = 'center';
+      ctx.textAlign = 'left';
       ctx.textBaseline = 'middle';
-      ctx.fillText(`${num(loadKg, 1)} kg`, handX, handY);
+      ctx.fillText(`${num(loadKg, 1)} kg`, handX + dr + 6, handY);
     }
 
     // Force vectors
@@ -462,9 +478,12 @@ export function mount(rootEl) {
     ctx.fillStyle = '#94a3b8';
     ctx.font = '600 11px system-ui, sans-serif';
     ctx.textAlign = 'center';
-    ctx.fillText(T('Humerus', 'Tulang lengan atas (Humerus)'), shX, shY - 22);
-    ctx.fillText(T('Elbow (Fulcrum)', 'Siku (Titik tumpu)'), elX - 58, elY + 4);
-    ctx.fillText(T('Drag hand ↑↓', 'Seret tangan ↑↓'), handX, handY - 26);
+    const humerus = T('Humerus', 'Tulang lengan atas (Humerus)');
+    ctx.fillText(humerus, Math.max(ctx.measureText(humerus).width / 2 + 6, shX - 30), shY - 36);
+    outlined(ctx, T('Drag hand ↑↓', 'Seret tangan ↑↓'), handX, handY - 26);
+    ctx.textAlign = 'right';
+    ctx.fillText(T('Elbow', 'Siku'), elX - 22, elY + 2);
+    ctx.fillText(T('(Fulcrum)', '(Titik tumpu)'), elX - 22, elY + 16);
 
     // Top-right Class 3 lever callout
     ctx.fillStyle = '#94a3b8';

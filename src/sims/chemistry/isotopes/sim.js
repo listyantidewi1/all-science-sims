@@ -199,7 +199,7 @@ export function mount(rootEl) {
     const beamTop = cardY + cardH + 18;
     const beamX0 = 40;
     const beamX1 = w - 40;
-    const beamY = beamTop + 42;
+    const beamY = beamTop + 66; // leaves room for the largest pan below the caption
     const span = m.iso2.mass - m.iso1.mass;
     const frac = span > 0 ? (m.weightedMass - m.iso1.mass) / span : 0.5;
     const fulcX = beamX0 + frac * (beamX1 - beamX0);

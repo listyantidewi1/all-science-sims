@@ -64,6 +64,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **RLE & Huffman Compression**: the "Repeated letters" example no longer claims that RLE wins; Huffman is smaller there (35 against 64 bits).
+- **Skeleton, Joints & Antagonistic Muscles**: the biceps and triceps labels and bulges are on their own side of the arm, labels no longer cover each other, and the stretched arm fits in the picture.
+- **Rotational Dynamics**: the names of the rolling shapes are no longer hidden behind them, and the lowest track stays visible on steep slopes.
+- **Isotopes & Weighted Atomic Mass**: the caption of the balance is no longer covered by the left pan.
+- **Solubility Product**: powers of ten are written as 10⁻³ instead of 10^−3, and the sliders show the concentration itself.
 - **Function Plotter** no longer gives a finite value to an expression with an undefined intermediate result (for example `1/(1/x)` at zero), or draws unbounded numerical overflow as real points. Trigonometric poles and missing values stay gaps; invalid text explicitly identifies the last valid graph, which is also used for the share link.
 - **Function Plotter** now starts the sine, cosine and exponential examples with nonzero coefficients. The keypad and formula show log₁₀ explicitly. Enter only replays valid expressions, and the graph skips curve transitions across gaps.
 - **Slope-Intercept**: vertical lines now display "no slope" instead of the literal word `undefined`.
