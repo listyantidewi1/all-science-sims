@@ -1,7 +1,7 @@
 # All-Science Sims
 
 > One stop for interactive science simulations and virtual labs.
-> 388 hand-built sims across 14 subjects · runs entirely in your browser · pages in English and Bahasa Indonesia · free for non-commercial use.
+> 396 hand-built sims across 14 subjects · runs entirely in your browser · pages in English and Bahasa Indonesia · free for non-commercial use.
 
 A client-side hub of original interactive simulations covering **physics, chemistry, biology, earth & space, computer science, data science, social science, mathematics, finance & economics, engineering, music & acoustics, climate & sustainability, psychology, and cognitive science**. No backend, no accounts, no ads, no install — just open the page and start clicking, dragging, and learning. Useful for students, teachers, self-learners, tutors, and anyone curious about science.
 
@@ -11,9 +11,9 @@ See [CHANGELOG.md](CHANGELOG.md) for what's new in each release.
 
 ## Features
 
-- **388 original simulations** across 14 subjects — see [Catalog](#catalog) below.
+- **396 original simulations** across 14 subjects — see [Catalog](#catalog) below.
 - **Direct manipulation** — besides sliders, many sims let you work on the picture itself: drag charges, drag the pendulum bob, drag data points, draw walls in the maze, click switches in a logic circuit, and so on.
-- **English and Bahasa Indonesia** — Titles, descriptions, objectives, tasks and Learn sections are available in both languages. All 65 primary sims have bilingual controls and visuals. Translation is still in progress for older grades. All 273 virtual labs have bilingual panel headings and buttons. Switch languages in the header. The browser remembers your choice.
+- **English and Bahasa Indonesia** — Titles, descriptions, objectives, tasks and Learn sections are available in both languages. All 67 primary sims have bilingual controls and visuals. Translation is still in progress for older grades. All 281 virtual labs have bilingual panel headings and buttons. Switch languages in the header. The browser remembers your choice.
 - **Search in both languages** — by title, topic or textbook term, such as *rantai makanan* or *hukum Newton* (`src/catalog/keywords.js`).
 - **Diagrams you can enlarge** — tap a Learn diagram to open it large, then zoom with the wheel, two fingers, the buttons or the keyboard.
 - **Fully client-side** — no servers, no APIs. Loads fast and works offline once cached. The public site counts page views without cookies; copies you host yourself count nothing (see [Privacy and visitor counts](#privacy-and-visitor-counts)).
@@ -66,9 +66,9 @@ Each manifest carries `grade: [...]` (school years 1–12, 13 = university), ass
 
 | Level | Typical frameworks | Sims |
 |---|---|---|
-| Primary (grades 1–6) | NGSS K-5 · KS1–KS2 · Merdeka Fase A–C (IPAS) | 65 |
-| Middle school (grades 7–9) | NGSS 6-8 · KS3 · Merdeka Fase D | 149 |
-| High school (grades 10–12) | NGSS 9-12 · KS4, A-level, IB · Merdeka Fase E–F | 288 |
+| Primary (grades 1–6) | NGSS K-5 · KS1–KS2 · Merdeka Fase A–C (IPAS) | 67 |
+| Middle school (grades 7–9) | NGSS 6-8 · KS3 · Merdeka Fase D | 155 |
+| High school (grades 10–12) | NGSS 9-12 · KS4, A-level, IB · Merdeka Fase E–F | 294 |
 | University | Undergraduate courses | 120 |
 
 Counts overlap because many sims span two levels. Primary sims use big controls, plain words, and predict-then-test flows; see for example Float or Sink?, Magnets, Light the Bulb, Grow a Plant, and Day and Night.
@@ -195,6 +195,10 @@ Counts overlap because many sims span two levels. Primary sims use big controls,
 | Limiting Reagent | Choose a balanced reaction, dial in the moles of each reactant and press React: the particle boxes show which reactant runs out first and what is left over. |
 | Molarity and Dilution | Weigh out a solute (table salt, glucose or blue copper(II) sulfate), dissolve it in a volumetric flask of 100 to 1000 mL and read the molarity M = n/V as the colour and particle density change. |
 | Balancing Chemical Equations | Adjust stoichiometric coefficients across six reactions with live molecule groups, per-element balance scales, and molar-mass conservation. |
+| Isotopes & Weighted Atomic Mass | Slide natural isotope abundances for Cl, B, C, Cu, and Br to watch the balance fulcrum and mass spectrum explain decimal atomic masses. |
+| Redox & Oxidation Numbers | Track oxidation-number changes, animated electron flow, and balanced half-reactions across six classic redox reactions. |
+| Solubility Product (Ksp) & Precipitation | Compare ion product Q against Ksp to trigger precipitation and quantify the common-ion effect for five sparingly soluble salts. |
+| Natural Indicators in the Kitchen | Test household liquids with butterfly pea flower (bunga telang), turmeric, red cabbage, and hibiscus extracts to classify acids, neutrals, and bases. |
 
 ### Biology
 
@@ -246,6 +250,10 @@ Counts overlap because many sims span two levels. Primary sims use big controls,
 | Reflex Arc | Tap the knee or touch a hot plate and watch the impulse race from receptor to sensory neuron, through the spinal cord, down the motor neuron to the muscle, with a stopwatch counting the milliseconds. |
 | Virus Replication | Watch a bacteriophage infect a bacterium step by step. |
 | Skeleton, Joints & Antagonistic Muscles | Flex and extend a human arm to see biceps and triceps work as an antagonistic Class 3 lever, and explore hinge, ball-and-socket, pivot, and saddle joints. |
+| Blood Types & Transfusion (ABO & Rh) | Run an Anti-A, Anti-B, and Anti-D antisera clumping card on mystery patients and test red-blood-cell transfusion compatibility across all eight ABO/Rh types. |
+| Flower Parts, Pollination & Seed Dispersal | Inspect flower organs, animate pollination through fruit development, and measure seed-dispersal distances by wind, water, animals, and explosive pods. |
+| Plant Transpiration & Stomata | Measure water uptake on a bubble potometer while live guard cells open and close a stomatal pore in response to light, humidity, wind, temperature, and drought. |
+| Ecological Succession | Compare 200 years of primary succession on bare volcanic rock (Anak Krakatau) with post-fire secondary succession across soil depth, canopy, and biodiversity. |
 
 ### Earth & Space
 
