@@ -437,6 +437,15 @@ import kirchhoffLaws from '../sims/physics/kirchhoff-laws/manifest.js';
 import collisions2d from '../sims/physics/collisions-2d/manifest.js';
 import opticalInstruments from '../sims/physics/optical-instruments/manifest.js';
 
+import isotopes from '../sims/chemistry/isotopes/manifest.js';
+import redox from '../sims/chemistry/redox/manifest.js';
+import solubilityProduct from '../sims/chemistry/solubility-product/manifest.js';
+import naturalIndicators from '../sims/chemistry/natural-indicators/manifest.js';
+import bloodTypes from '../sims/biology/blood-types/manifest.js';
+import flowerPollination from '../sims/biology/flower-pollination/manifest.js';
+import plantTranspiration from '../sims/biology/plant-transpiration/manifest.js';
+import ecologicalSuccession from '../sims/biology/ecological-succession/manifest.js';
+
 export const SIMS = [
   projectileMotion, pendulum, wavesOnString, electricField, newtonsCradle, lenses, springsShm,
   doublePendulum, doppler, diffraction, buoyancy, orbitalMech, rlcResonance,
@@ -551,6 +560,8 @@ export const SIMS = [
   balancingEquations, circularMotion, limitsContinuity, fractionsDecimalsPercents,
   jointsMuscles, tsunamiWaves, aiNextWord, neuralNetwork,
   rotationalDynamics, thermodynamicProcesses, kirchhoffLaws, collisions2d, opticalInstruments,
+  isotopes, redox, solubilityProduct, naturalIndicators,
+  bloodTypes, flowerPollination, plantTranspiration, ecologicalSuccession,
 ];
 
 export const SIMS_BY_ID = Object.fromEntries(SIMS.map((s) => [`${s.subject}/${s.id}`, s]));

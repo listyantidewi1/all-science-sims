@@ -6,9 +6,9 @@ Generated from the manifests; regenerate after adding sims.
 
 | Level | Sims |
 |---|---|
-| Primary (grades 1–6) | 65 |
-| Middle school (grades 7–9) | 149 |
-| High school (grades 10–12) | 288 |
+| Primary (grades 1–6) | 67 |
+| Middle school (grades 7–9) | 155 |
+| High school (grades 10–12) | 294 |
 | University (beyond school) | 120 |
 
 ## Primary (grades 1–6)
@@ -39,6 +39,7 @@ Generated from the manifests; regenerate after adding sims.
 |---|---|---|
 | [Ice, Water, Steam](https://all-science-sims.vercel.app/chemistry/states-of-matter/) | Grades 3–5 | NGSS 2-PS1 / 5-PS1 · KS2 States of matter (Y4) · Merdeka Fase B IPAS |
 | [Dissolve It!](https://all-science-sims.vercel.app/chemistry/dissolving/) | Grades 4–6 | NGSS 5-PS1-3 / 5-PS1-4 · KS2 States of matter (Y4/Y5) · Merdeka Fase B–C IPAS (zat) |
+| [Natural Indicators in the Kitchen](https://all-science-sims.vercel.app/chemistry/natural-indicators/) | Grades 4–7 | NGSS 5-PS1-3 · KS2 Properties of materials · Merdeka Fase B–C IPAS (indikator alami) |
 
 ### Biology
 
@@ -54,6 +55,7 @@ Generated from the manifests; regenerate after adding sims.
 | [My Five Senses](https://all-science-sims.vercel.app/biology/five-senses/) | Grades 3–4 | NGSS 1-LS1-1 · KS1 Animals incl. humans (Y1) · Merdeka Fase B IPAS (pancaindra) |
 | [Pond Life](https://all-science-sims.vercel.app/biology/pond-ecosystem/) | Grades 5–6 | NGSS 5-LS2-1 · KS2 Living things & habitats (Y4/Y6) · Merdeka Fase C IPAS (biotik–abiotik) |
 | [Skeleton, Joints & Antagonistic Muscles](https://all-science-sims.vercel.app/biology/joints-muscles/) | Grades 5–11 | NGSS 4-LS1-1 / MS-LS1-3 · KS2–KS3 Skeleton & muscles · Merdeka Fase C–F (sistem gerak) |
+| [Flower Parts, Pollination & Seed Dispersal](https://all-science-sims.vercel.app/biology/flower-pollination/) | Grades 4–8 | NGSS 4-LS1-1 / MS-LS1-4 · KS2 Plants (Y3/Y5) · Merdeka Fase B–D IPAS (perkembangbiakan tumbuhan) |
 
 ### Earth & Space
 
@@ -191,6 +193,8 @@ Generated from the manifests; regenerate after adding sims.
 | [Particle Model of Matter](https://all-science-sims.vercel.app/chemistry/particle-model/) | Grades 7–9 | NGSS MS-PS1-4 · KS3 Particle model · Merdeka Fase D |
 | [Food Label Detective](https://all-science-sims.vercel.app/chemistry/food-additives/) | Grades 8–9 | NGSS MS-LS1-7 · KS3 Food & nutrition · Merdeka Fase D (zat aditif & adiktif) |
 | [Balancing Chemical Equations](https://all-science-sims.vercel.app/chemistry/balancing-equations/) | Grades 7–10 | NGSS MS-PS1-5 · KS3–KS4 Chemical reactions · Merdeka Fase D–E (penyetaraan reaksi) |
+| [Isotopes & Weighted Atomic Mass](https://all-science-sims.vercel.app/chemistry/isotopes/) | Grades 8–11 | NGSS MS-PS1-1 / HS-PS1-1 · KS3–KS4 Atomic structure · Merdeka Fase D–E (struktur atom & isotop) |
+| [Natural Indicators in the Kitchen](https://all-science-sims.vercel.app/chemistry/natural-indicators/) | Grades 4–7 | NGSS MS-PS1-2 · KS3 Acids & alkalis · Merdeka Fase C–D (indikator alami) |
 
 ### Biology
 
@@ -214,6 +218,10 @@ Generated from the manifests; regenerate after adding sims.
 | [Classification Key](https://all-science-sims.vercel.app/biology/dichotomous-key/) | Grade 7 | NGSS MS-LS4-2 · KS3 Biology (classification) · Merdeka Fase D (klasifikasi) |
 | [River Health](https://all-science-sims.vercel.app/biology/river-health/) | Grades 7–9 | NGSS MS-LS2-4 / MS-ESS3-3 · KS3 Biology (ecosystems) · Merdeka Fase D (pencemaran) |
 | [Skeleton, Joints & Antagonistic Muscles](https://all-science-sims.vercel.app/biology/joints-muscles/) | Grades 5–11 | NGSS 4-LS1-1 / MS-LS1-3 · KS2–KS3 Skeleton & muscles · Merdeka Fase C–F (sistem gerak) |
+| [Blood Types & Transfusion (ABO & Rh)](https://all-science-sims.vercel.app/biology/blood-types/) | Grades 8–12 | NGSS MS-LS1-3 / HS-LS3-2 · KS3–KS4 Circulation & immunity · Merdeka Fase D–F (golongan darah) |
+| [Flower Parts, Pollination & Seed Dispersal](https://all-science-sims.vercel.app/biology/flower-pollination/) | Grades 4–8 | NGSS MS-LS1-4 · KS3 Plant reproduction · Merdeka Fase C–D (reproduksi tumbuhan) |
+| [Plant Transpiration & Stomata](https://all-science-sims.vercel.app/biology/plant-transpiration/) | Grades 8–12 | NGSS MS-LS1-6 / HS-LS1-2 · KS3–KS4 Plant transport · Merdeka Fase D–F (transpirasi & stomata) |
+| [Ecological Succession](https://all-science-sims.vercel.app/biology/ecological-succession/) | Grades 7–11 | NGSS MS-LS2-4 / HS-LS2-6 · KS3–KS4 Ecosystems · Merdeka Fase D–E (suksesi ekologis) |
 
 ### Earth & Space
 
@@ -453,6 +461,9 @@ Generated from the manifests; regenerate after adding sims.
 | [Limiting Reagent](https://all-science-sims.vercel.app/chemistry/limiting-reagent/) | Grade 10 | NGSS HS-PS1-7 · GCSE/A-level Chemistry (moles) · Merdeka IPA Fase E (stoikiometri) |
 | [Molarity and Dilution](https://all-science-sims.vercel.app/chemistry/molarity-dilution/) | Grades 10–11 | NGSS HS-PS1-7 · A-level Chemistry (amount of substance) · Merdeka IPA Fase E / Kimia Fase F (larutan) |
 | [Balancing Chemical Equations](https://all-science-sims.vercel.app/chemistry/balancing-equations/) | Grades 7–10 | NGSS MS-PS1-5 / HS-PS1-7 · KS3–KS4 Chemistry · Merdeka Fase D–E (penyetaraan reaksi) |
+| [Isotopes & Weighted Atomic Mass](https://all-science-sims.vercel.app/chemistry/isotopes/) | Grades 8–11 | NGSS HS-PS1-1 · KS4/A-level Atomic structure · Merdeka Fase E (struktur atom & isotop) |
+| [Redox & Oxidation Numbers](https://all-science-sims.vercel.app/chemistry/redox/) | Grades 10–12 | NGSS HS-PS1-2 · KS4/A-level Redox · Merdeka Fase E–F (reaksi redoks & biloks) |
+| [Solubility Product (Ksp) & Precipitation](https://all-science-sims.vercel.app/chemistry/solubility-product/) | Grades 11–12 | AP Chemistry (Ksp equilibria) · A-level Chemistry · Merdeka Kimia Fase F (kelarutan & Ksp) |
 
 ### Biology
 
@@ -491,6 +502,9 @@ Generated from the manifests; regenerate after adding sims.
 | [Reflex Arc](https://all-science-sims.vercel.app/biology/reflex-arc/) | Grades 11–12 | NGSS HS-LS1-3 · A-level Biology (nervous system) · Merdeka Biologi Fase F (sistem koordinasi) |
 | [Virus Replication](https://all-science-sims.vercel.app/biology/virus-replication/) | Grade 10 | NGSS HS-LS1-1 · A-level Biology (pathogens) · Merdeka IPA Fase E (virus) |
 | [Skeleton, Joints & Antagonistic Muscles](https://all-science-sims.vercel.app/biology/joints-muscles/) | Grades 5–11 | NGSS HS-LS1-2 · A-level Biology / PE (musculoskeletal levers) · Merdeka Biologi Fase F (sistem gerak) |
+| [Blood Types & Transfusion (ABO & Rh)](https://all-science-sims.vercel.app/biology/blood-types/) | Grades 8–12 | NGSS HS-LS3-2 / HS-LS1-3 · A-level Biology (immunity & codominance) · Merdeka Biologi Fase F (sistem peredaran darah & golongan darah) |
+| [Plant Transpiration & Stomata](https://all-science-sims.vercel.app/biology/plant-transpiration/) | Grades 8–12 | NGSS HS-LS1-2 / HS-LS1-3 · A-level Biology (mass transport in plants) · Merdeka Biologi Fase F (jaringan tumbuhan & transpirasi) |
+| [Ecological Succession](https://all-science-sims.vercel.app/biology/ecological-succession/) | Grades 7–11 | NGSS HS-LS2-6 · A-level Biology (succession) · Merdeka IPA Fase E (ekosistem & suksesi) |
 
 ### Earth & Space
 
