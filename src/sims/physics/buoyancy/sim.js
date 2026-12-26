@@ -1,29 +1,30 @@
 import { createCanvas, loop } from '../../../lib/canvas.js';
 import { slider, select, button, row } from '../../../lib/controls.js';
 import { labPanel } from '../../../lib/lab.js';
+import { getLocale, num } from '../../../i18n/index.js';
 
 const FLUIDS = {
-  water:    { name: 'Water',           density: 1.00, color: '#3b82f6' },
-  oil:      { name: 'Vegetable oil',   density: 0.92, color: '#fbbf24' },
-  saltwater:{ name: 'Salt water',      density: 1.03, color: '#06b6d4' },
-  glycerin: { name: 'Glycerin',        density: 1.26, color: '#a855f7' },
-  mercury:  { name: 'Mercury',         density: 13.6, color: '#cbd5e1' },
+  water:     { name: { en: 'Water', id: 'Air tawar' },           density: 1.00, color: '#3b82f6' },
+  oil:       { name: { en: 'Vegetable oil', id: 'Minyak goreng' }, density: 0.92, color: '#fbbf24' },
+  saltwater: { name: { en: 'Salt water', id: 'Air laut' },       density: 1.03, color: '#06b6d4' },
+  glycerin:  { name: { en: 'Glycerin', id: 'Gliserin' },         density: 1.26, color: '#a855f7' },
+  mercury:   { name: { en: 'Mercury', id: 'Raksa' },             density: 13.6, color: '#cbd5e1' },
 };
 
 const PRESETS = [
-  { label: 'Ice (0.92)', d: 0.92 },
-  { label: 'Wood (0.65)', d: 0.65 },
-  { label: 'Cork (0.25)', d: 0.25 },
-  { label: 'Aluminum (2.7)', d: 2.7 },
-  { label: 'Iron (7.87)', d: 7.87 },
-  { label: 'Gold (19.3)', d: 19.3 },
-  { label: 'Custom', d: null },
+  { label: { en: 'Ice (0.92)', id: 'Es (0,92)' }, d: 0.92 },
+  { label: { en: 'Wood (0.65)', id: 'Kayu (0,65)' }, d: 0.65 },
+  { label: { en: 'Cork (0.25)', id: 'Gabus (0,25)' }, d: 0.25 },
+  { label: { en: 'Aluminum (2.7)', id: 'Aluminium (2,7)' }, d: 2.7 },
+  { label: { en: 'Iron (7.87)', id: 'Besi (7,87)' }, d: 7.87 },
+  { label: { en: 'Gold (19.3)', id: 'Emas (19,3)' }, d: 19.3 },
 ];
 
 const G = 900;   // px/s²
 const DRAG = 3;  // 1/s
 
 export function mount(rootEl) {
+  const T = (en, id) => (getLocale() === 'id' ? id : en);
   const canvasWrap = document.createElement('div');
   rootEl.appendChild(canvasWrap);
   const ctrlPanel = document.createElement('div');
@@ -31,13 +32,14 @@ export function mount(rootEl) {
   rootEl.appendChild(ctrlPanel);
 
   const cv = createCanvas(canvasWrap, { aspect: 4 / 3 });
+  cv.canvas.setAttribute('role', 'img');
 
   const params = {
     fluid: 'water',
     density: 0.6,         // g/cm³
     size: 50,             // px
   };
-  let block = null; // {x, y, vy, density}
+  let block = null;
 
   function spawn() {
     block = {
@@ -118,77 +120,101 @@ export function mount(rootEl) {
       ctx.fillStyle = '#fff';
       ctx.font = 'bold 11px ui-monospace, Menlo, Consolas, monospace';
       ctx.textAlign = 'center';
-      ctx.fillText(`ρ=${block.density.toFixed(2)}`, block.x, block.y + 4);
+      ctx.fillText(`ρ=${num(block.density, 2)}`, block.x, block.y + 4);
       ctx.textAlign = 'left';
     }
 
     // info
-    const fluidDen = FLUIDS[params.fluid].density;
+    const fluidDen = fluid.density;
     const ratio = params.density / fluidDen;
     let verdict;
-    if (ratio < 1) verdict = `Floats — ${Math.round((1 - ratio) * 100)}% above surface`;
-    else if (ratio > 1) verdict = `Sinks (block density > fluid)`;
-    else verdict = `Neutral buoyancy`;
+    if (ratio < 1) {
+      const above = Math.round((1 - ratio) * 100);
+      verdict = T(`Floats — ${above}% above surface`, `Mengapung — ${above}% di atas permukaan`);
+    } else if (ratio > 1) {
+      verdict = T('Sinks (block density > fluid)', 'Tenggelam (ρ benda > ρ fluida)');
+    } else {
+      verdict = T('Neutral buoyancy (suspended)', 'Melayang (ρ benda = ρ fluida)');
+    }
 
-    cv.readout(8, 8, 320, 50);
+    const fName = T(fluid.name.en, fluid.name.id);
+    cv.readout(8, 8, Math.min(340, W - 16), 50);
     ctx.fillStyle = '#fff';
     ctx.font = 'bold 13px system-ui, -apple-system, Roboto, sans-serif';
-    ctx.fillText(`${fluid.name} (ρ=${fluidDen.toFixed(2)} g/cm³)`, 16, 26);
+    ctx.fillText(`${fName} (ρ=${num(fluidDen, 2)} g/cm³)`, 16, 26);
     ctx.font = '12px system-ui, -apple-system, Roboto, sans-serif';
     ctx.fillText(verdict, 16, 46);
+    cv.canvas.setAttribute('aria-label', `${fName}, ${verdict}`);
   }
 
-  // controls
+  // controls (exact English label strings preserve existing deep-link keys)
   const fluidSel = select({
-    label: 'Fluid',
-    options: Object.entries(FLUIDS).map(([k, v]) => ({ value: k, label: v.name + ` (${v.density})` })),
+    label: { en: 'Fluid', id: 'Fluida' },
+    options: Object.entries(FLUIDS).map(([k, v]) => ({
+      value: k,
+      label: { en: `${v.name.en} (${v.density})`, id: `${v.name.id} (${num(v.density, 2)})` },
+    })),
     value: params.fluid,
     onChange: (v) => { params.fluid = v; spawn(); },
   });
   const dS = slider({
-    label: 'Object density (g/cm³)', min: 0.1, max: 22, step: 0.05, value: params.density, format: (v) => v.toFixed(2),
+    label: { en: 'Object density (g/cm³)', id: 'Massa jenis benda (g/cm³)' }, min: 0.1, max: 22, step: 0.05, value: params.density, format: (v) => v.toFixed(2),
     onInput: (v) => { params.density = v; if (block) block.density = v; },
   });
   const sizeS = slider({
-    label: 'Object size (px)', min: 20, max: 100, step: 1, value: params.size,
+    label: { en: 'Object size (px)', id: 'Ukuran benda (px)' }, min: 20, max: 100, step: 1, value: params.size,
     onInput: (v) => { params.size = v; if (block) block.size = v; },
   });
   const presetRow = document.createElement('div');
   presetRow.className = 'ctrl-row';
-  for (const p of PRESETS.filter((p) => p.d != null)) {
+  for (const p of PRESETS) {
     const b = button({ label: p.label, onClick: () => { params.density = p.d; dS.value = p.d; spawn(); } });
     presetRow.appendChild(b.el);
   }
-  const dropB = button({ label: 'Drop new block', primary: true, onClick: spawn });
+  const dropB = button({ label: { en: 'Drop new block', id: 'Jatuhkan balok lagi' }, primary: true, onClick: spawn });
 
   ctrlPanel.append(fluidSel.el, dS.el, sizeS.el, presetRow, row(dropB));
 
   // Lab — verify Archimedes: ρ_object / ρ_fluid = submerged fraction.
   const lab = labPanel({
-    title: "Buoyancy lab — Archimedes' principle",
+    title: { en: "Buoyancy lab — Archimedes' principle", id: 'Lab gaya apung — hukum Archimedes' },
     filename: 'buoyancy-lab.csv',
     columns: [
-      { key: 'fluid',     label: 'fluid' },
-      { key: 'rho_fluid', label: 'ρ fluid (g/cm³)', format: (v) => v.toFixed(2) },
-      { key: 'rho_obj',   label: 'ρ object (g/cm³)', format: (v) => v.toFixed(2) },
-      { key: 'predict',   label: 'pred. submerged %', format: (v) => v == null ? 'sinks' : (v * 100).toFixed(1) + '%' },
-      { key: 'state',     label: 'observed' },
+      { key: 'fluid',     label: { en: 'Fluid', id: 'Fluida' } },
+      { key: 'rho_fluid', label: { en: 'ρ fluid (g/cm³)', id: 'ρ fluida (g/cm³)' }, format: (v) => num(v, 2) },
+      { key: 'rho_obj',   label: { en: 'ρ object (g/cm³)', id: 'ρ benda (g/cm³)' }, format: (v) => num(v, 2) },
+      { key: 'predict',   label: { en: 'Submerged %', id: 'Tercelup %' }, format: (v) => (v == null ? T('sinks', 'tenggelam') : `${num(v * 100, 1)}%`) },
+      { key: 'state',     label: { en: 'Observed', id: 'Teramati' } },
     ],
     procedure: [
-      'Water (ρ = 1.00). Drop ice (ρ = 0.92): predict 92% submerged. Record.',
-      'Wood (ρ = 0.65): predict 65% submerged. Record.',
-      'Iron (ρ = 7.87): predict it sinks (ρ_object > ρ_fluid). Record.',
-      'Switch fluid to mercury (ρ = 13.6): now iron floats! Predict % submerged.',
-      'Verify: ρ_object / ρ_fluid = submerged fraction (when < 1).',
+      { en: 'Water (ρ = 1.00). Drop ice (ρ = 0.92): predict 92% submerged. Record.', id: 'Air tawar (ρ = 1,00). Jatuhkan es (ρ = 0,92): prediksi 92% tercelup lalu Catat.' },
+      { en: 'Wood (ρ = 0.65): predict 65% submerged. Record.', id: 'Kayu (ρ = 0,65): prediksi 65% tercelup lalu Catat.' },
+      { en: 'Iron (ρ = 7.87): predict it sinks (ρ_object > ρ_fluid). Record.', id: 'Besi (ρ = 7,87): prediksi tenggelam (ρ benda > ρ fluida) lalu Catat.' },
+      { en: 'Switch fluid to mercury (ρ = 13.6): now iron floats! Predict % submerged and Record.', id: 'Ganti fluida ke raksa (ρ = 13,6): besi kini mengapung! Prediksi % tercelup lalu Catat.' },
+      { en: 'Verify: ρ_object / ρ_fluid = submerged fraction (when < 1).', id: 'Periksa: ρ benda / ρ fluida = bagian tercelup (saat < 1).' },
     ],
-    predict: 'A wooden block (ρ=0.7) in water vs salt water (ρ=1.03). Will it float higher in one? By how much?',
+    predict: {
+      en: 'A wooden block (ρ = 0.70) is placed in fresh water vs salt water (ρ = 1.03). Will it float higher in one? By how much?',
+      id: 'Balok kayu (ρ = 0,70) diletakkan di air tawar dibanding air laut (ρ = 1,03). Apakah balok mengapung lebih tinggi di salah satunya?',
+    },
+    conclude: {
+      en: 'State the general rule using ρ_object and ρ_fluid that predicts whether a solid floats, suspends neutrally, or sinks.',
+      id: 'Tuliskan aturan umum memakai ρ benda dan ρ fluida untuk memprediksi benda mengapung, melayang, atau tenggelam.',
+    },
     source: () => {
-      const rhoF = FLUIDS[params.fluid].density;
+      const f = FLUIDS[params.fluid];
+      const rhoF = f.density;
       const rhoO = params.density;
       const ratio = rhoO / rhoF;
-      const state = ratio >= 1 ? 'sinks' : ratio < 0.05 ? 'floats high' : 'floats';
+      const state = ratio > 1
+        ? T('sinks', 'tenggelam')
+        : ratio === 1
+          ? T('suspended', 'melayang')
+          : ratio < 0.05
+            ? T('floats high', 'mengapung tinggi')
+            : T('floats', 'mengapung');
       return {
-        fluid: FLUIDS[params.fluid].name,
+        fluid: T(f.name.en, f.name.id),
         rho_fluid: rhoF,
         rho_obj: rhoO,
         predict: ratio >= 1 ? null : ratio,

@@ -9,6 +9,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- **Second batch of six iconic middle/high school sims upgraded to full bilingual EN/ID controls, readouts, virtual labs, quizzes, and teacher notes** (preserving all existing deep-link keys): **Simple Pendulum** (`physics/pendulum`), **Buoyancy & Archimedes' Principle** (`physics/buoyancy`), **Ideal Gas Laws** (`chemistry/gas-laws`), **Osmosis & Membrane Transport** (`biology/osmosis`), **Photosynthesis & Limiting Factors** (`biology/photosynthesis`), and **Pythagorean Theorem** (`mathematics/pythagorean`, adding accessible leg sliders and a new bilingual virtual lab — bringing the catalog to **293 labs**).
+
+### Fixed
+
+- **Osmosis & Membrane Transport**: fixed a string-vs-number concentration comparison bug where lexicographical comparison of rounded percentages (e.g., `"9" > "15"`) could point the net-water-flow arrow in the wrong direction.
+
 ## [1.33.0] — More than 400 simulations
 
 ### Added
