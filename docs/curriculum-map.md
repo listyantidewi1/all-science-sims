@@ -8,7 +8,7 @@ Generated from the manifests; regenerate after adding sims.
 |---|---|
 | Primary (grades 1–6) | 65 |
 | Middle school (grades 7–9) | 149 |
-| High school (grades 10–12) | 283 |
+| High school (grades 10–12) | 288 |
 | University (beyond school) | 120 |
 
 ## Primary (grades 1–6)
@@ -411,6 +411,11 @@ Generated from the manifests; regenerate after adding sims.
 | [Coulomb's Law](https://all-science-sims.vercel.app/physics/coulombs-law/) | Grades 11–12 | NGSS HS-PS2-4 · A-level Physics (electric fields) · Merdeka Fisika Fase F (listrik statis) |
 | [Standing Waves in Pipes and Strings](https://all-science-sims.vercel.app/physics/standing-waves-pipes/) | Grade 11 | NGSS HS-PS4-1 · A-level Physics (stationary waves) · Merdeka Fisika Fase F (gelombang bunyi) |
 | [Uniform Circular Motion](https://all-science-sims.vercel.app/physics/circular-motion/) | Grades 10–12 | NGSS HS-PS2-1 · A-level Physics (circular motion) · Merdeka Fisika Fase E–F (gerak melingkar) |
+| [Rotational Dynamics & Moment of Inertia](https://all-science-sims.vercel.app/physics/rotational-dynamics/) | Grades 11–12 | Upper secondary physics · Merdeka Fisika Fase F (rotasi dan momentum sudut) |
+| [Thermodynamic Processes on a P–V Diagram](https://all-science-sims.vercel.app/physics/thermodynamic-processes/) | Grade 11 | Upper secondary physics · Merdeka Fisika Fase F (hukum pertama termodinamika) |
+| [Kirchhoff’s Laws & Internal Resistance](https://all-science-sims.vercel.app/physics/kirchhoff-laws/) | Grades 10–12 | Upper secondary physics · Merdeka Fisika Fase E–F (arus searah dan rangkaian) |
+| [Collisions in Two Dimensions](https://all-science-sims.vercel.app/physics/collisions-2d/) | Grades 10–12 | Upper secondary physics · Merdeka Fisika Fase E–F (momentum dan impuls) |
+| [Optical Instruments](https://all-science-sims.vercel.app/physics/optical-instruments/) | Grade 11 | Upper secondary physics · Merdeka Fisika Fase F (alat optik) |
 
 ### Chemistry
 

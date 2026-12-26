@@ -1,7 +1,7 @@
 # All-Science Sims
 
 > One stop for interactive science simulations and virtual labs.
-> 383 hand-built sims across 14 subjects · runs entirely in your browser · pages in English and Bahasa Indonesia · free for non-commercial use.
+> 388 hand-built sims across 14 subjects · runs entirely in your browser · pages in English and Bahasa Indonesia · free for non-commercial use.
 
 A client-side hub of original interactive simulations covering **physics, chemistry, biology, earth & space, computer science, data science, social science, mathematics, finance & economics, engineering, music & acoustics, climate & sustainability, psychology, and cognitive science**. No backend, no accounts, no ads, no install — just open the page and start clicking, dragging, and learning. Useful for students, teachers, self-learners, tutors, and anyone curious about science.
 
@@ -11,9 +11,9 @@ See [CHANGELOG.md](CHANGELOG.md) for what's new in each release.
 
 ## Features
 
-- **383 original simulations** across 14 subjects — see [Catalog](#catalog) below.
+- **388 original simulations** across 14 subjects — see [Catalog](#catalog) below.
 - **Direct manipulation** — besides sliders, many sims let you work on the picture itself: drag charges, drag the pendulum bob, drag data points, draw walls in the maze, click switches in a logic circuit, and so on.
-- **English and Bahasa Indonesia** — Titles, descriptions, objectives, tasks and Learn sections are available in both languages. All 65 primary sims have bilingual controls and visuals. Translation is still in progress for older grades. All 268 virtual labs have bilingual panel headings and buttons. Switch languages in the header. The browser remembers your choice.
+- **English and Bahasa Indonesia** — Titles, descriptions, objectives, tasks and Learn sections are available in both languages. All 65 primary sims have bilingual controls and visuals. Translation is still in progress for older grades. All 273 virtual labs have bilingual panel headings and buttons. Switch languages in the header. The browser remembers your choice.
 - **Search in both languages** — by title, topic or textbook term, such as *rantai makanan* or *hukum Newton* (`src/catalog/keywords.js`).
 - **Diagrams you can enlarge** — tap a Learn diagram to open it large, then zoom with the wheel, two fingers, the buttons or the keyboard.
 - **Fully client-side** — no servers, no APIs. Loads fast and works offline once cached. The public site counts page views without cookies; copies you host yourself count nothing (see [Privacy and visitor counts](#privacy-and-visitor-counts)).
@@ -68,7 +68,7 @@ Each manifest carries `grade: [...]` (school years 1–12, 13 = university), ass
 |---|---|---|
 | Primary (grades 1–6) | NGSS K-5 · KS1–KS2 · Merdeka Fase A–C (IPAS) | 65 |
 | Middle school (grades 7–9) | NGSS 6-8 · KS3 · Merdeka Fase D | 149 |
-| High school (grades 10–12) | NGSS 9-12 · KS4, A-level, IB · Merdeka Fase E–F | 283 |
+| High school (grades 10–12) | NGSS 9-12 · KS4, A-level, IB · Merdeka Fase E–F | 288 |
 | University | Undergraduate courses | 120 |
 
 Counts overlap because many sims span two levels. Primary sims use big controls, plain words, and predict-then-test flows; see for example Float or Sink?, Magnets, Light the Bulb, Grow a Plant, and Day and Night.
@@ -146,6 +146,11 @@ Counts overlap because many sims span two levels. Primary sims use big controls,
 | Coulomb's Law | Set two point charges between −10 and +10 μC, drag one along the line to change their separation, and watch the electrostatic force vectors stretch and flip as F = k·q₁q₂/r². |
 | Standing Waves in Pipes and Strings | Set up a standing wave in an open–open pipe, an open–closed pipe or a string fixed at both ends. |
 | Uniform Circular Motion | Whirl a mass on a string, inspect perpendicular tangential velocity and inward centripetal force vectors, and cut the string to watch straight-line tangent flight. |
+| Rotational Dynamics & Moment of Inertia | Race a sphere, a cylinder and a ring, then change the spacing of two spinning masses. |
+| Thermodynamic Processes on a P–V Diagram | Move a piston along four ideal gas paths and compare heat, work and internal energy. |
+| Kirchhoff’s Laws & Internal Resistance | Wire a virtual voltmeter across parts of a two-loop circuit and compare three current readings. |
+| Collisions in Two Dimensions | Aim a disk off-centre and track both velocity components before and after contact. |
+| Optical Instruments | Trace rays through a magnifier, microscope and telescope and change the focal lengths. |
 
 ### Chemistry
 
