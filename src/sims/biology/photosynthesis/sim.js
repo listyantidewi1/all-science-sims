@@ -1,8 +1,10 @@
 import { createCanvas, loop } from '../../../lib/canvas.js';
 import { slider, button, row } from '../../../lib/controls.js';
 import { labPanel } from '../../../lib/lab.js';
+import { getLocale, num } from '../../../i18n/index.js';
 
 export function mount(rootEl) {
+  const T = (en, id) => (getLocale() === 'id' ? id : en);
   const canvasWrap = document.createElement('div');
   rootEl.appendChild(canvasWrap);
   const ctrlPanel = document.createElement('div');
@@ -10,6 +12,7 @@ export function mount(rootEl) {
   rootEl.appendChild(ctrlPanel);
 
   const cv = createCanvas(canvasWrap, { aspect: 16 / 9 });
+  cv.canvas.setAttribute('role', 'img');
 
   const params = {
     light: 0.6,    // 0..1
@@ -18,6 +21,7 @@ export function mount(rootEl) {
   };
   let bubbles = [];
   let lastEmit = 0;
+  let paused = false;
 
   function rate() {
     // Light: saturating
@@ -34,12 +38,13 @@ export function mount(rootEl) {
     const fC = 1 - Math.exp(-params.co2 * 30);
     const fT = Math.exp(-Math.pow((params.temp - 25) / 12, 2)) * (params.temp > 50 ? 0.05 : 1);
     const m = Math.min(fL, fC, fT);
-    if (m === fL) return 'Light';
+    if (m === fL) return T('Light', 'Cahaya');
     if (m === fC) return 'CO₂';
-    return 'Temperature';
+    return T('Temperature', 'Suhu');
   }
 
   function step(dt) {
+    if (paused) return;
     const r = rate();
     lastEmit += dt;
     const period = r > 0.01 ? 0.5 / r : 99;
@@ -120,59 +125,116 @@ export function mount(rootEl) {
 
     // info
     const r = rate();
-    cv.readout(8, 8, 280, 60);
+    const lf = limitingFactor();
+    cv.readout(8, 8, Math.min(W - 16, 336), 66);
     ctx.fillStyle = '#fff';
     ctx.font = 'bold 14px system-ui, -apple-system, Roboto, sans-serif';
-    ctx.fillText(`Photosynthesis rate: ${(r * 100).toFixed(0)}%`, 16, 28);
+    ctx.fillText(`${T('Photosynthesis rate', 'Laju fotosintesis')}: ${num(r * 100, 0)}%`, 16, 28);
     ctx.font = '12px system-ui, -apple-system, Roboto, sans-serif';
-    ctx.fillText(`Limiting factor: ${limitingFactor()}`, 16, 48);
+    ctx.fillText(`${T('Limiting factor', 'Faktor pembatas')}: ${lf}`, 16, 48);
     ctx.font = '11px ui-monospace, Menlo, Consolas, monospace';
-    ctx.fillText(`Light ${(params.light*100).toFixed(0)}%   CO₂ ${params.co2.toFixed(3)}% (${Math.round(params.co2 * 10000)} ppm)   T ${params.temp}°C`, 16, 65);
+    ctx.fillText(
+      `${T('Light', 'Cahaya')} ${num(params.light * 100, 0)}%   CO₂ ${num(params.co2, 3)}% (${num(Math.round(params.co2 * 10000), 0)} ppm)   T ${num(params.temp, 0)}°C`,
+      16,
+      65,
+    );
+    cv.canvas.setAttribute(
+      'aria-label',
+      `${T('Photosynthesis rate', 'Laju fotosintesis')} ${num(r * 100, 0)}%, ${T('limiting factor', 'faktor pembatas')} ${lf}`,
+    );
   }
 
-  // controls
-  const lightS = slider({ label: 'Light intensity', min: 0, max: 1, step: 0.01, value: params.light, format: (v) => `${(v*100).toFixed(0)}%`,
-    onInput: (v) => { params.light = v; } });
-  const co2S = slider({ label: 'CO₂ concentration (% of air)', key: 'co2-concentration', min: 0, max: 0.1, step: 0.001, value: params.co2, format: (v) => `${v.toFixed(3)}% (${Math.round(v * 10000)} ppm)`,
-    onInput: (v) => { params.co2 = v; } });
-  const tS = slider({ label: 'Temperature (°C)', min: 0, max: 60, step: 1, value: params.temp,
-    onInput: (v) => { params.temp = v; } });
-  const presetRow = document.createElement('div');
-  presetRow.className = 'ctrl-row';
-  for (const [name, p] of [
-    ['Optimal', { light: 0.8, co2: 0.06, temp: 25 }],
-    ['Dim', { light: 0.1, co2: 0.04, temp: 25 }],
-    ['Drought', { light: 0.9, co2: 0.005, temp: 35 }],
-    ['Heatwave', { light: 0.8, co2: 0.04, temp: 50 }],
-  ]) {
-    const b = button({ label: name, onClick: () => { Object.assign(params, p); lightS.value = p.light; co2S.value = p.co2; tS.value = p.temp; } });
-    presetRow.appendChild(b.el);
-  }
-  ctrlPanel.append(lightS.el, co2S.el, tS.el, presetRow);
+  // controls (exact English labels/keys preserve deep links)
+  const lightS = slider({
+    label: { en: 'Light intensity', id: 'Intensitas cahaya' },
+    min: 0, max: 1, step: 0.01, value: params.light,
+    format: (v) => `${num(v * 100, 0)}%`,
+    onInput: (v) => { params.light = v; },
+  });
+  const co2S = slider({
+    label: { en: 'CO₂ concentration (% of air)', id: 'Konsentrasi CO₂ (% udara)' },
+    key: 'co2-concentration',
+    min: 0, max: 0.1, step: 0.001, value: params.co2,
+    format: (v) => `${num(v, 3)}% (${num(Math.round(v * 10000), 0)} ppm)`,
+    onInput: (v) => { params.co2 = v; },
+  });
+  const tS = slider({
+    label: { en: 'Temperature (°C)', id: 'Suhu (°C)' },
+    min: 0, max: 60, step: 1, value: params.temp,
+    format: (v) => `${num(v, 0)} °C`,
+    onInput: (v) => { params.temp = v; },
+  });
+
+  const pauseB = button({
+    label: { en: 'Pause', id: 'Jeda' },
+    onClick: () => {
+      paused = !paused;
+      pauseB.label = paused ? { en: 'Play', id: 'Lanjut' } : { en: 'Pause', id: 'Jeda' };
+    },
+  });
+
+  const presetBtns = [
+    [{ en: 'Optimal', id: 'Optimal' }, { light: 0.8, co2: 0.06, temp: 25 }],
+    [{ en: 'Dim', id: 'Redup' }, { light: 0.1, co2: 0.04, temp: 25 }],
+    [{ en: 'Drought', id: 'Kekeringan' }, { light: 0.9, co2: 0.005, temp: 35 }],
+    [{ en: 'Heatwave', id: 'Gelombang panas' }, { light: 0.8, co2: 0.04, temp: 50 }],
+  ].map(([name, p]) => button({
+    label: name,
+    onClick: () => {
+      Object.assign(params, p);
+      lightS.value = p.light;
+      co2S.value = p.co2;
+      tS.value = p.temp;
+    },
+  }));
+  ctrlPanel.append(lightS.el, co2S.el, tS.el, row(...presetBtns, pauseB));
 
   // Lab — find limiting factors and the temperature optimum.
   const lab = labPanel({
-    title: 'Photosynthesis lab — find the limiting factor',
+    title: {
+      en: 'Photosynthesis lab — find the limiting factor',
+      id: 'Lab fotosintesis — temukan faktor pembatas',
+    },
     filename: 'photosynthesis-lab.csv',
     columns: [
-      { key: 'light', label: 'light',     format: (v) => v.toFixed(2) },
-      { key: 'co2',   label: 'CO₂ (%)',    format: (v) => v.toFixed(3) },
-      { key: 'T',     label: 'T (°C)' },
-      { key: 'rate',  label: 'rel. rate',  format: (v) => v.toFixed(3) },
+      { key: 'light', label: { en: 'Light', id: 'Cahaya' },        format: (v) => num(v, 2) },
+      { key: 'co2',   label: { en: 'CO₂ (%)', id: 'CO₂ (%)' },     format: (v) => num(v, 3) },
+      { key: 'T',     label: { en: 'T (°C)', id: 'T (°C)' },       format: (v) => num(v, 0) },
+      { key: 'rate',  label: { en: 'Rel. rate', id: 'Laju rel.' }, format: (v) => num(v, 3) },
+      { key: 'limit', label: { en: 'Limiting', id: 'Pembatas' } },
     ],
     procedure: [
-      'Hold CO₂ = 0.04 % (ordinary air), T = 25 °C. Sweep light: 0.1, 0.3, 0.5, 0.7, 1.0. Record.',
-      'Note saturation: at high light, more light barely helps. The plant becomes light-saturated.',
-      'Now hold light = 1.0 high. Sweep CO₂: 0.005, 0.01, 0.02, 0.05, 0.1 %. Record.',
-      'Hold light = 1.0, CO₂ = 0.05 %. Sweep T: 5, 15, 25, 35, 45 °C. Find the optimum (~25°C).',
-      'Above ~40°C, enzymes denature; below 5°C, kinetics stall. Plot rate vs T.',
+      {
+        en: 'Hold CO₂ = 0.04% (ordinary air) and T = 25 °C. Sweep Light across 0.1, 0.3, 0.5, 0.7, and 1.0, recording each point.',
+        id: 'Tahan CO₂ = 0,04% (udara biasa) dan T = 25 °C. Ubah Cahaya ke 0,1; 0,3; 0,5; 0,7; dan 1,0 lalu catat tiap titik.',
+      },
+      {
+        en: 'Notice saturation: above ~50% light, extra light stops raising the rate because CO₂ becomes the bottleneck.',
+        id: 'Amati kejenuhan: di atas ~50% cahaya, tambahan cahaya tidak lagi menaikkan laju karena CO₂ menjadi penghambat.',
+      },
+      {
+        en: 'Hold Light = 1.0 (100%) and T = 25 °C. Sweep CO₂ across 0.005, 0.01, 0.02, 0.05, and 0.1% and record.',
+        id: 'Tahan Cahaya = 1,0 (100%) dan T = 25 °C. Ubah CO₂ ke 0,005; 0,01; 0,02; 0,05; dan 0,1% lalu catat.',
+      },
+      {
+        en: 'Hold Light = 1.0 and CO₂ = 0.05%. Sweep T across 5, 15, 25, 35, and 45 °C to locate the enzyme optimum (~25 °C).',
+        id: 'Tahan Cahaya = 1,0 dan CO₂ = 0,05%. Ubah T ke 5; 15; 25; 35; dan 45 °C untuk menemukan suhu optimum enzim (~25 °C).',
+      },
     ],
-    predict: 'A greenhouse can boost growth by raising CO₂ AND adding light. Why isn\'t increasing T past 30 °C as helpful?',
+    predict: {
+      en: 'A greenhouse can boost plant growth by raising CO₂ AND adding light. Why isn\'t heating the greenhouse past 35 °C just as helpful?',
+      id: 'Rumah kaca bisa mempercepat pertumbuhan tanaman dengan menaikkan CO₂ DAN menambah cahaya. Mengapa memanaskan rumah kaca melewati 35 °C tidak sama bermanfaatnya?',
+    },
+    conclude: {
+      en: 'Using your table, explain why raising light from 60% to 100% in ordinary air (0.04% CO₂) leaves the rate stuck at 70%.',
+      id: 'Berdasarkan tabelmu, jelaskan mengapa menaikkan cahaya dari 60% ke 100% di udara biasa (0,04% CO₂) membuat laju tertahan di 70%.',
+    },
     source: () => ({
       light: params.light,
       co2: params.co2,
       T: params.temp,
       rate: rate(),
+      limit: limitingFactor(),
     }),
   });
   ctrlPanel.appendChild(lab.el);

@@ -144,5 +144,81 @@ export default {
         { q: 'Seret C sampai a = 4 sementara b tetap 4. Apakah sisi miringnya tepat 6? Jelaskan dengan persegi.', a: 'Tidak. Kedua persegi kecil berluas 16 masing-masing, total 32, jadi kuadrat sisi miringnya 32. Karena 5 × 5 = 25 dan 6 × 6 = 36, sisi miringnya antara 5 dan 6, sekitar 5,66. Simulasi menunjukkan c = 5,66.' },
       ],
     },
+    quiz: {
+      en: [
+        {
+          q: 'A right triangle has legs a = 6 and b = 8. What is the length of the hypotenuse c?',
+          options: [
+            { text: '14', why: '14 is a + b; the theorem adds square areas (36 + 64 = 100), not side lengths.' },
+            { text: '10', right: true, why: '6² + 8² = 36 + 64 = 100, and √100 = 10 (a doubled 3-4-5 triangle).' },
+            { text: '100', why: '100 is c² (the area of the hypotenuse square), not the side length c.' },
+          ],
+        },
+        {
+          q: 'A ladder 13 m long rests against a wall with its base 5 m from the wall. How high up the wall does it reach?',
+          options: [
+            { text: '8 m', why: 'You cannot subtract the lengths directly; subtract the square areas instead.' },
+            { text: '12 m', right: true, why: 'c² − b² = 169 − 25 = 144, and √144 = 12 m.' },
+            { text: '13.9 m', why: 'A leg can never be longer than the hypotenuse (13 m).' },
+          ],
+        },
+        {
+          q: 'For an isosceles right triangle with a = 4 and b = 4, what is the area of the square on the hypotenuse?',
+          options: [
+            { text: '16', why: '16 is the area of just one of the leg squares.' },
+            { text: '32', right: true, why: '4² + 4² = 16 + 16 = 32, so the hypotenuse is √32 ≈ 5.66.' },
+            { text: '64', why: '(4 + 4)² = 64 includes the extra 2ab rectangle; a² + b² is only 32.' },
+          ],
+        },
+      ],
+      id: [
+        {
+          q: 'Sebuah segitiga siku-siku memiliki kaki a = 6 dan b = 8. Berapa panjang sisi miring c?',
+          options: [
+            { text: '14', why: '14 adalah a + b; teorema ini menjumlahkan luas persegi (36 + 64 = 100), bukan panjang sisi.' },
+            { text: '10', right: true, why: '6² + 8² = 36 + 64 = 100, dan √100 = 10 (segitiga 3-4-5 yang digandakan).' },
+            { text: '100', why: '100 adalah c² (luas persegi sisi miring), bukan panjang sisinya.' },
+          ],
+        },
+        {
+          q: 'Tangga sepanjang 13 m disandarkan ke dinding dengan alas berjarak 5 m dari dinding. Berapa tinggi ujung tangga pada dinding?',
+          options: [
+            { text: '8 m', why: 'Panjang sisi tidak bisa dikurangi langsung; kurangkan luas perseginya.' },
+            { text: '12 m', right: true, why: 'c² − b² = 169 − 25 = 144, dan √144 = 12 m.' },
+            { text: '13,9 m', why: 'Sisi kaki tidak mungkin lebih panjang daripada sisi miring (13 m).' },
+          ],
+        },
+        {
+          q: 'Untuk segitiga siku-siku sama kaki dengan a = 4 dan b = 4, berapa luas persegi pada sisi miringnya?',
+          options: [
+            { text: '16', why: '16 adalah luas persegi pada salah satu kaki saja.' },
+            { text: '32', right: true, why: '4² + 4² = 16 + 16 = 32, sehingga sisi miringnya √32 ≈ 5,66.' },
+            { text: '64', why: '(4 + 4)² = 64 terlalu besar; a² + b² hanya 32.' },
+          ],
+        },
+      ],
+    },
+    teacher: {
+      en: {
+        goal: 'Students connect a² + b² = c² directly to the areas of three squares on a right triangle, distinguishing side lengths from areas and recognizing both Pythagorean triples and irrational hypotenuses.',
+        time: '30 minutes: 5 min area prediction, 15 min triple & scaling lab, 10 min solving for a missing leg and non-integer √32 debrief.',
+        before: ['Ask students to predict c for a = 6 and b = 8 without using a calculator, then check if any guessed 6 + 8 = 14.'],
+        during: ['Have students drag B and C or use the sliders to test doubled triples (6-8-10) and record the areas a², b², and c² in the lab table.', 'Pause on Isosceles (4-4) so students see that c² = 32 is exact even when c ≈ 5.66 is irrational.'],
+        after: ['Solve one “missing leg” problem (c = 13, b = 5 → a² = 169 − 25 = 144) so students do not blindly add squares in every problem.'],
+        answers: ['Prediction (a = 6, b = 8): leg squares 36 and 64, hypotenuse square 100, c = 10.', 'Doubling legs from 3-4-5 to 6-8-10 doubles c (5 → 10) and quadruples every area (9→36, 16→64, 25→100).', 'Isosceles (4-4): c² = 32, between 5² = 25 and 6² = 36, so c ≈ 5.66 is not a whole number.'],
+        listen: '“Just add a and b to get c” or “always add the two given squares even when the hypotenuse is already known.” Use the color-coded squares to show which square is the largest.',
+        oneDevice: 'Project 3-4-5, then drag a to 4 and b to 4 and ask the class to bracket √32 between two whole numbers before revealing c = 5.66.',
+      },
+      id: {
+        goal: 'Siswa menghubungkan a² + b² = c² langsung dengan luas tiga persegi pada segitiga siku-siku, membedakan panjang sisi dari luas, serta mengenali tripel Pythagoras maupun sisi miring irasional.',
+        time: '30 menit: 5 menit prediksi luas, 15 menit lab tripel & penskalaan, 10 menit latihan mencari kaki yang hilang dan diskusi √32.',
+        before: ['Minta siswa memprediksi c untuk a = 6 dan b = 8 tanpa kalkulator, lalu amati apakah ada yang menebak 6 + 8 = 14.'],
+        during: ['Minta siswa menyeret B dan C atau memakai slider untuk menguji kelipatan tripel (6-8-10) dan mencatat luas a², b², dan c² di tabel lab.', 'Berhenti di praatur Sama kaki (4-4) agar siswa melihat c² = 32 adalah bilangan bulat tepat meski c ≈ 5,66 irasional.'],
+        after: ['Bahas satu soal mencari kaki yang hilang (c = 13, b = 5 → a² = 169 − 25 = 144) agar siswa tidak selalu menjumlahkan kuadrat di setiap soal.'],
+        answers: ['Prediksi (a = 6, b = 8): luas persegi kaki 36 dan 64, persegi sisi miring 100, c = 10.', 'Menggandakan kaki dari 3-4-5 ke 6-8-10 menggandakan c (5 → 10) dan melipatempatkan luasnya (9→36, 16→64, 25→100).', 'Sama kaki (4-4): c² = 32, di antara 5² = 25 dan 6² = 36, sehingga c ≈ 5,66 bukan bilangan bulat.'],
+        listen: '“Tinggal jumlahkan a dan b untuk dapat c” atau “selalu jumlahkan dua kuadrat yang diketahui walau sisi miring sudah diketahui.” Gunakan tiga warna persegi untuk menegaskan mana persegi terbesar.',
+        oneDevice: 'Proyeksikan 3-4-5, lalu geser ke Sama kaki (4-4) dan minta kelas memperkirakan √32 di antara dua bilangan bulat sebelum menampilkan c = 5,66.',
+      },
+    },
   },
 };

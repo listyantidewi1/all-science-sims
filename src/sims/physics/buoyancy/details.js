@@ -151,5 +151,81 @@ export default {
         { q: 'Temanmu berkata balok yang dua kali lebih besar akan mengapung lebih rendah karena lebih berat. Uji dengan simulasi dan jelaskan hasilnya.', a: 'Balok yang lebih besar mengapung pada bagian yang sama. Beratnya memang dua kali, tetapi volume fluida yang dapat dipindahkannya untuk bagian tercelup yang sama juga dua kali, sehingga gaya apung ikut menggandakan dan titik seimbangnya tidak berubah. Hanya kerapatan, bukan ukuran, yang menentukan seberapa dalam balok mengapung.' },
       ],
     },
+    quiz: {
+      en: [
+        {
+          q: 'Ice has density 0.92 g/cm³ and fresh water has 1.00 g/cm³. Roughly what percent of an ice block sits UNDER water?',
+          options: [
+            { text: '8% submerged', why: '8% is the tip sticking ABOVE the water; 92% lies underneath!' },
+            { text: '92% submerged', right: true, why: 'Submerged fraction = ρ_ice / ρ_water = 0.92 / 1.00 = 92%.' },
+            { text: '100% — it sinks to the bottom', why: 'Because 0.92 < 1.00, ice floats.' },
+          ],
+        },
+        {
+          q: 'Why does an iron block (7.87 g/cm³) sink in water (1.00) yet float easily in liquid mercury (13.6)?',
+          options: [
+            { text: 'Iron is denser than water, but LESS dense than mercury', right: true, why: '7.87 / 13.6 ≈ 58%, so iron floats with 58% submerged in mercury.' },
+            { text: 'Mercury removes gravity from iron', why: 'Gravity still pulls downward; mercury’s high density produces a stronger upward buoyant force.' },
+            { text: 'Iron becomes hollow in mercury', why: 'Iron’s density stays 7.87 g/cm³; only the fluid density changed.' },
+          ],
+        },
+        {
+          q: 'If you increase the Object size slider for a wooden block (0.65 g/cm³) in water, what happens to its submerged fraction?',
+          options: [
+            { text: 'It sinks deeper because it is heavier', why: 'Both weight and displaced-fluid buoyant force grow proportionally with volume.' },
+            { text: 'It stays at 65% submerged because only density ratio ρ_obj / ρ_fluid matters', right: true, why: 'Archimedes’ equilibrium cancels volume V out: V_sub / V = ρ_obj / ρ_fluid.' },
+            { text: 'It pops completely out of the water', why: 'It must still displace water equal to its weight.' },
+          ],
+        },
+      ],
+      id: [
+        {
+          q: 'Es bermassa jenis 0,92 g/cm³ dan air tawar 1,00 g/cm³. Sekitar berapa persen balok es berada DI BAWAH permukaan air?',
+          options: [
+            { text: '8% tercelup', why: '8% adalah bagian yang muncul DI ATAS air; 92% berada di bawah permukaan!' },
+            { text: '92% tercelup', right: true, why: 'Bagian tercelup = ρ_es / ρ_air = 0,92 / 1,00 = 92%.' },
+            { text: '100% — tenggelam ke dasar', why: 'Karena 0,92 < 1,00, es mengapung.' },
+          ],
+        },
+        {
+          q: 'Mengapa balok besi (7,87 g/cm³) tenggelam di air (1,00) tetapi mengapung di raksa (13,6)?',
+          options: [
+            { text: 'Besi lebih rapat daripada air, tetapi KURANG rapat dibandingkan raksa', right: true, why: '7,87 / 13,6 ≈ 58%, sehingga besi mengapung dengan 58% tercelup di raksa.' },
+            { text: 'Raksa menghilangkan gravitasi pada besi', why: 'Gravitasi tetap menarik ke bawah; raksa yang sangat rapat memberi gaya apung ke atas jauh lebih besar.' },
+            { text: 'Besi berubah menjadi berongga di dalam raksa', why: 'Massa jenis besi tetap 7,87 g/cm³; hanya massa jenis fluidanya yang berubah.' },
+          ],
+        },
+        {
+          q: 'Jika kamu memperbesar slider Ukuran benda pada balok kayu (0,65 g/cm³) di air, bagaimana fraksi bagian tercelupnya?',
+          options: [
+            { text: 'Tenggelam lebih dalam karena lebih berat', why: 'Baik berat benda maupun gaya apung sama-sama membesar sebanding volume.' },
+            { text: 'Tetap 65% tercelup karena hanya rasio ρ_benda / ρ_fluida yang menentukan', right: true, why: 'Pada keseimbangan Archimedes volume V saling meniadakan: V_celup / V = ρ_benda / ρ_fluida.' },
+            { text: 'Terangkat seluruhnya ke atas air', why: 'Balok tetap harus memindahkan air seberat dirinya.' },
+          ],
+        },
+      ],
+    },
+    teacher: {
+      en: {
+        goal: 'Students connect Archimedes’ principle to the submerged-fraction formula V_sub / V = ρ_obj / ρ_fluid and test the size-invariance misconception.',
+        time: '35 minutes: 5 min prediction, 20 min multi-fluid lab table, 10 min ships & icebergs discussion.',
+        before: ['Ask students to predict whether wood floats higher in fresh water (1.00) or salt water (1.03).'],
+        during: ['Have students drop Iron into Water and then switch to Mercury — watching solid iron float challenges naive “heavy things sink” rules.', 'Ask pairs to drag Object size from 20 px to 100 px while floating to confirm the submerged fraction stays constant.'],
+        after: ['Tie the lab to steel ships (hollow hull lowers average density below 1.00 g/cm³) and Plimsoll load lines between freshwater rivers and salty oceans.'],
+        answers: ['Prediction: Wood (0.70) is 70% submerged in fresh water vs 68% submerged in salt water — it floats ~2% higher in salt water.', 'Iron in mercury: 7.87 / 13.6 ≈ 57.9% submerged.'],
+        listen: '“Bigger blocks float lower.” Have students drag the Object size slider live and observe the waterline stays at the exact same relative height.',
+        oneDevice: 'Drop Gold (19.3) vs Iron (7.87) into Mercury on the projector to drive home that density, not metal-ness, governs floating.',
+      },
+      id: {
+        goal: 'Siswa menghubungkan hukum Archimedes dengan rumus fraksi tercelup V_celup / V = ρ_benda / ρ_fluida dan menguji miskonsepsi ukuran benda.',
+        time: '35 menit: 5 menit prediksi, 20 menit tabel lab multi-fluida, 10 menit diskusi kapal & gunung es.',
+        before: ['Minta siswa memprediksi apakah kayu mengapung lebih tinggi di air tawar (1,00) atau air laut (1,03).'],
+        during: ['Minta siswa menjatuhkan Besi ke Air lalu mengganti fluida ke Raksa — melihat besi mengapung mematahkan anggapan “logam pasti tenggelam”.', 'Ajak siswa menggeser Ukuran benda dari 20 px ke 100 px untuk melihat fraksi tercelup tetap konstan.'],
+        after: ['Kaitkan lab ini dengan kapal baja (rongga udara menurunkan massa jenis rata-rata di bawah 1,00 g/cm³) dan garis muat Plimsoll antara sungai dan laut.'],
+        answers: ['Prediksi: Kayu (0,70) tercelup 70% di air tawar dibanding 68% di air laut — mengapung ~2% lebih tinggi di air laut.', 'Besi di raksa: 7,87 / 13,6 ≈ 57,9% tercelup.'],
+        listen: '“Balok lebih besar pasti tenggelam lebih dalam.” Geser slider Ukuran benda langsung agar siswa melihat garis air tetap pada proporsi yang sama.',
+        oneDevice: 'Jatuhkan Emas (19,3) dibanding Besi (7,87) ke dalam Raksa di proyektor untuk menegaskan bahwa perbandingan massa jenis lah kuncinya.',
+      },
+    },
   },
 };

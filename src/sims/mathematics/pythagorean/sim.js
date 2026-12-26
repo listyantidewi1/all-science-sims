@@ -1,8 +1,11 @@
 import { createCanvas, loop } from '../../../lib/canvas.js';
 import { scrollBeside } from '../../../lib/handle.js';
-import { button, row } from '../../../lib/controls.js';
+import { slider, button, row } from '../../../lib/controls.js';
+import { labPanel } from '../../../lib/lab.js';
+import { getLocale, num } from '../../../i18n/index.js';
 
 export function mount(rootEl) {
+  const T = (en, id) => (getLocale() === 'id' ? id : en);
   const canvasWrap = document.createElement('div');
   rootEl.appendChild(canvasWrap);
   const ctrlPanel = document.createElement('div');
@@ -10,6 +13,7 @@ export function mount(rootEl) {
   rootEl.appendChild(ctrlPanel);
 
   const cv = createCanvas(canvasWrap, { aspect: 1 });
+  cv.canvas.setAttribute('role', 'img');
 
   // Triangle vertices: A (right angle), B, C
   // We place A at the bottom-left, B horizontally to the right, C vertically up.
@@ -103,22 +107,46 @@ export function mount(rootEl) {
     // Labels
     ctx.fillStyle = '#fff';
     ctx.font = 'bold 14px system-ui, -apple-system, Roboto, sans-serif';
-    ctx.fillText(`a = ${a.toFixed(2)}`, p.A.x - aPx / 2 - 10, p.C.y + aPx / 2);
-    ctx.fillText(`b = ${b.toFixed(2)}`, p.A.x + bPx / 2 - 16, p.A.y + bPx / 2 + 6);
-    ctx.fillText(`c = ${c.toFixed(2)}`, (p.B.x + p.C.x) / 2 + 10, (p.B.y + p.C.y) / 2);
+    ctx.fillText(`a = ${num(a, 2)}`, p.A.x - aPx / 2 - 14, p.C.y + aPx / 2);
+    ctx.fillText(`b = ${num(b, 2)}`, p.A.x + bPx / 2 - 20, p.A.y + bPx / 2 + 6);
+    ctx.fillText(`c = ${num(c, 2)}`, (p.B.x + p.C.x) / 2 + 10, (p.B.y + p.C.y) / 2);
 
     // Equation
-    cv.readout(8, 8, 320, 36);
+    cv.readout(8, 8, Math.min(W - 16, 320), 46);
     ctx.fillStyle = '#fff';
     ctx.font = 'bold 13px ui-monospace, Menlo, Consolas, monospace';
-    ctx.fillText(`a² + b² = c²`, 16, 28);
+    ctx.fillText('a² + b² = c²', 16, 28);
     ctx.font = '12px ui-monospace, Menlo, Consolas, monospace';
-    ctx.fillText(`${(a * a).toFixed(2)} + ${(b * b).toFixed(2)} = ${(c * c).toFixed(2)} ✓`, 16, 44);
+    ctx.fillText(`${num(a * a, 2)} + ${num(b * b, 2)} = ${num(c * c, 2)} ✓`, 16, 46);
 
-    ctx.fillStyle = 'rgba(120,130,150,0.7)';
+    ctx.fillStyle = 'rgba(180,192,210,0.8)';
     ctx.font = '11px system-ui, -apple-system, Roboto, sans-serif';
-    ctx.fillText('Drag the red dots at B (right) and C (top)', 12, H - 12);
+    ctx.fillText(
+      T('Drag the red dots at B (right) and C (top), or use the sliders', 'Seret titik merah di B (kanan) dan C (atas), atau gunakan slider'),
+      12,
+      H - 12,
+    );
+    cv.canvas.setAttribute(
+      'aria-label',
+      `${T('Right triangle', 'Segitiga siku-siku')} a = ${num(a, 2)}, b = ${num(b, 2)}, c = ${num(c, 2)}, a² + b² = ${num(c * c, 2)}`,
+    );
   }
+
+  // controls (sliders synced with drag handles for keyboard & mobile precision)
+  const aS = slider({
+    label: { en: 'Vertical leg a', id: 'Sisi tegak a' },
+    key: 'a',
+    min: 0.5, max: MAX_LEG, step: 0.1, value: params.a,
+    format: (v) => num(v, 1),
+    onInput: (v) => { params.a = v; },
+  });
+  const bS = slider({
+    label: { en: 'Horizontal leg b', id: 'Sisi datar b' },
+    key: 'b',
+    min: 0.5, max: MAX_LEG, step: 0.1, value: params.b,
+    format: (v) => num(v, 1),
+    onInput: (v) => { params.b = v; },
+  });
 
   // drag handles
   function localPos(e) {
@@ -127,37 +155,104 @@ export function mount(rootEl) {
   }
   cv.canvas.style.cursor = 'pointer';
   scrollBeside(cv.canvas, () => drag); // a finger beside the handles scrolls the page
-  cv.canvas.addEventListener('pointerdown', (e) => {
+  const onDown = (e) => {
     const pos = localPos(e);
     const p = points();
-    if (Math.hypot(pos.x - p.B.x, pos.y - p.B.y) < 16) drag = 'B';
-    else if (Math.hypot(pos.x - p.C.x, pos.y - p.C.y) < 16) drag = 'C';
+    if (Math.hypot(pos.x - p.B.x, pos.y - p.B.y) < 18) drag = 'B';
+    else if (Math.hypot(pos.x - p.C.x, pos.y - p.C.y) < 18) drag = 'C';
     if (drag) dragScale = scale();
-  });
-  window.addEventListener('pointermove', (e) => {
+  };
+  const onMove = (e) => {
     if (!drag) return;
     const pos = localPos(e);
     const o = center();
     const s = scale();
     if (drag === 'B') {
-      params.b = Math.max(0.5, Math.min(MAX_LEG, (pos.x - o.x) / s));
+      params.b = Math.round(Math.max(0.5, Math.min(MAX_LEG, (pos.x - o.x) / s)) * 10) / 10;
+      bS.value = params.b;
     } else if (drag === 'C') {
-      params.a = Math.max(0.5, Math.min(MAX_LEG, (o.y - pos.y) / s));
+      params.a = Math.round(Math.max(0.5, Math.min(MAX_LEG, (o.y - pos.y) / s)) * 10) / 10;
+      aS.value = params.a;
     }
-  });
-  window.addEventListener('pointerup', () => { drag = null; dragScale = null; });
+  };
+  const onUp = () => { drag = null; dragScale = null; };
+  cv.canvas.addEventListener('pointerdown', onDown);
+  window.addEventListener('pointermove', onMove);
+  window.addEventListener('pointerup', onUp);
 
-  // controls
-  const presetRow = document.createElement('div');
-  presetRow.className = 'ctrl-row';
-  for (const [name, a, b] of [['3-4-5', 4, 3], ['5-12-13', 12, 5], ['8-15-17', 15, 8], ['Isosceles', 4, 4]]) {
-    // exact integer sides; scale() shrinks the drawing so the larger triples still fit
-    const btn = button({ label: name, onClick: () => { params.a = a; params.b = b; } });
-    presetRow.appendChild(btn.el);
-  }
-  ctrlPanel.append(presetRow);
+  const presets = [
+    [{ en: '3-4-5', id: '3-4-5' }, 4, 3],
+    [{ en: '5-12-13', id: '5-12-13' }, 12, 5],
+    [{ en: '8-15-17', id: '8-15-17' }, 15, 8],
+    [{ en: 'Isosceles', id: 'Sama kaki' }, 4, 4],
+  ].map(([name, a, b]) => button({
+    label: name,
+    onClick: () => {
+      params.a = a;
+      params.b = b;
+      aS.value = a;
+      bS.value = b;
+    },
+  }));
+  ctrlPanel.append(aS.el, bS.el, row(...presets));
+
+  // Lab — verify a² + b² = c² across integer triples and non-integer triangles.
+  const lab = labPanel({
+    title: {
+      en: 'Pythagorean theorem lab — compare square areas',
+      id: 'Lab Teorema Pythagoras — bandingkan luas persegi',
+    },
+    filename: 'pythagorean-lab.csv',
+    columns: [
+      { key: 'a',   label: { en: 'a', id: 'a' },           format: (v) => num(v, 2) },
+      { key: 'b',   label: { en: 'b', id: 'b' },           format: (v) => num(v, 2) },
+      { key: 'c',   label: { en: 'c', id: 'c' },           format: (v) => num(v, 2) },
+      { key: 'a2',  label: { en: 'a²', id: 'a²' },         format: (v) => num(v, 2) },
+      { key: 'b2',  label: { en: 'b²', id: 'b²' },         format: (v) => num(v, 2) },
+      { key: 'sum', label: { en: 'a²+b²', id: 'a²+b²' },   format: (v) => num(v, 2) },
+      { key: 'c2',  label: { en: 'c²', id: 'c²' },         format: (v) => num(v, 2) },
+    ],
+    procedure: [
+      {
+        en: 'Click 3-4-5 and Record. Confirm that the areas 16 + 9 equal 25, while a + b = 7 is strictly larger than c = 5.',
+        id: 'Tekan 3-4-5 lalu Catat. Pastikan luas 16 + 9 sama dengan 25, sedangkan a + b = 7 lebih besar daripada c = 5.',
+      },
+      {
+        en: 'Double both legs using the sliders (a = 8, b = 6) and Record. Does the hypotenuse double too?',
+        id: 'Gandakan kedua sisi siku dengan slider (a = 8, b = 6) lalu Catat. Apakah sisi miringnya juga menjadi dua kali lipat?',
+      },
+      {
+        en: 'Click 5-12-13 and 8-15-17, recording each Pythagorean triple.',
+        id: 'Tekan 5-12-13 dan 8-15-17, lalu catat masing-masing tripel Pythagoras.',
+      },
+      {
+        en: 'Click Isosceles (a = 4, b = 4) and Record. Explain why c ≈ 5.66 is not a whole number.',
+        id: 'Tekan Sama kaki (a = 4, b = 4) lalu Catat. Jelaskan mengapa c ≈ 5,66 bukan bilangan bulat.',
+      },
+    ],
+    predict: {
+      en: 'If a right triangle has legs a = 6 and b = 8, what will the areas of the three squares be, and how long is the hypotenuse c?',
+      id: 'Jika segitiga siku-siku memiliki kaki a = 6 dan b = 8, berapa luas ketiga perseginya, dan berapa panjang sisi miring c?',
+    },
+    conclude: {
+      en: 'Using your table, explain why a + b is never equal to c for a right triangle, even though a² + b² always equals c².',
+      id: 'Berdasarkan tabelmu, jelaskan mengapa a + b tidak pernah sama dengan c pada segitiga siku-siku, meskipun a² + b² selalu sama dengan c².',
+    },
+    source: () => {
+      const a = params.a, b = params.b, c = Math.hypot(a, b);
+      const a2 = a * a, b2 = b * b, c2 = c * c;
+      return { a, b, c, a2, b2, sum: a2 + b2, c2 };
+    },
+  });
+  ctrlPanel.appendChild(lab.el);
 
   const animator = loop(() => draw());
   animator.start();
-  return () => { animator.stop(); cv.destroy(); };
+  return () => {
+    animator.stop();
+    cv.canvas.removeEventListener('pointerdown', onDown);
+    window.removeEventListener('pointermove', onMove);
+    window.removeEventListener('pointerup', onUp);
+    cv.destroy();
+  };
 }

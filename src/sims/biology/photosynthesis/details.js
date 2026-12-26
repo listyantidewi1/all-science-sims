@@ -38,7 +38,7 @@ export default {
       id: [
         'Fotosintesis adalah cara tumbuhan membangun gula dari karbon dioksida dan air dengan energi cahaya, sambil melepaskan oksigen sebagai hasil samping: karbon dioksida + air, dengan cahaya, menghasilkan glukosa + oksigen. Prosesnya terjadi di kloroplas dan memiliki dua bagian yang saling terkait. Reaksi bergantung cahaya memakai cahaya untuk memecah air dan melepaskan oksigen; reaksi tak bergantung cahaya (siklus Calvin) memakai energi yang ditangkap itu untuk mengikat karbon dioksida menjadi gula dengan bantuan enzim. Karena kedua bagian terkait, laju keseluruhan ditahan oleh pasokan mana pun yang lebih dulu menipis: cahaya, karbon dioksida, atau aktivitas enzim yang ditentukan suhu.',
         'Simulasi mengukur laju sebagai aliran gelembung oksigen yang naik dari tumbuhan air yang terendam, percobaan sekolah klasik dengan Hydrilla. Setiap faktor diubah menjadi "kapasitas" antara 0 dan 1, dan lajunya adalah yang terkecil dari ketiganya. Inilah hukum faktor pembatas: menambah sesuatu yang sudah cukup bagi tumbuhan tidak berpengaruh apa pun. Cahaya dan karbon dioksida masing-masing mengikuti kurva jenuh, naik tajam di awal lalu mendatar. Suhu mengikuti kurva berpunuk yang berpusat di sekitar 25 °C, turun di kedua sisi dan runtuh di atas 50 °C karena enzim kehilangan bentuknya.',
-        'Slider mengatur intensitas cahaya, konsentrasi karbon dioksida, dan suhu, dan tampilan menyebutkan faktor yang saat itu membatasi. Coba naikkan cahaya dari 60% ke 100% pada pengaturan awal: lajunya hampir tidak bergerak, karena karbon dioksidalah penyempitnya. Naikkan karbon dioksida sebagai gantinya dan laju naik sampai cahaya mengambil alih sebagai pembatas. Praatur menunjukkan situasi khas: "Dim" dibatasi cahaya, "Drought" dibatasi karbon dioksida karena tumbuhan yang kehausan menutup stomatanya, dan "Heatwave" dibatasi suhu.',
+        'Slider mengatur intensitas cahaya, konsentrasi karbon dioksida, dan suhu, dan tampilan menyebutkan faktor yang saat itu membatasi. Coba naikkan cahaya dari 60% ke 100% pada pengaturan awal: lajunya hampir tidak bergerak, karena karbon dioksidalah penyempitnya. Naikkan karbon dioksida sebagai gantinya dan laju naik sampai cahaya mengambil alih sebagai pembatas. Praatur menunjukkan situasi khas: "Redup" dibatasi cahaya, "Kekeringan" dibatasi karbon dioksida karena tumbuhan yang kehausan menutup stomatanya, dan "Gelombang panas" dibatasi suhu.',
         'Model ini adalah karikatur dalam beberapa hal. Kurva respons sungguhan berpadu mulus, bukan berganti mendadak dari satu pembatas ke pembatas berikutnya. Slider karbon dioksida dinyatakan dalam persen volume udara: udara biasa mengandung sekitar 0,04% (400 ppm), dan ujung atas slider, 0,1% (1000 ppm), kira-kira kadar yang ditambahkan petani rumah kaca; kurva kejenuhan disetel agar udara biasa memberi sekitar 70% dari laju maksimum. Punuk suhu di sini simetris, sedangkan pada tumbuhan sungguhan nilai optimumnya bergantung pada spesies dan penurunan di atasnya sebagian berupa kerusakan permanen. Gelembung hanya menghitung produksi oksigen kotor; tumbuhan sungguhan juga memakai sebagian oksigen untuk respirasi, dan ukuran gelembung bervariasi, sehingga menghitung gelembung adalah ukuran kasar.',
       ],
     },
@@ -122,7 +122,7 @@ export default {
       id: [
         ['Lebih banyak cahaya selalu berarti lebih banyak fotosintesis.', 'Hanya selama cahaya menjadi faktor pembatas. Setelah tumbuhan jenuh cahaya, cahaya tambahan tidak berpengaruh, dan cahaya yang sangat kuat bahkan bisa merusak fotosistem.'],
         ['Tumbuhan mendapat makanannya dari tanah.', 'Hampir seluruh massa kering tumbuhan berasal dari karbon dioksida yang diambil dari udara dan diikat lewat fotosintesis. Tanah memasok air dan sedikit mineral, bukan karbonnya.'],
-        ['Semakin hangat selalu semakin baik bagi tumbuhan.', 'Laju naik seiring suhu hanya sampai nilai optimum. Di atasnya, enzim mulai terdenaturasi dan laju turun tajam, seperti ditunjukkan praatur "Heatwave".'],
+        ['Semakin hangat selalu semakin baik bagi tumbuhan.', 'Laju naik seiring suhu hanya sampai nilai optimum. Di atasnya, enzim mulai terdenaturasi dan laju turun tajam, seperti ditunjukkan praatur "Gelombang panas".'],
         ['Tumbuhan berfotosintesis pada siang hari dan hanya berespirasi pada malam hari.', 'Tumbuhan berespirasi setiap saat, siang dan malam. Pada siang hari fotosintesis biasanya melampaui respirasi, sehingga ada pelepasan oksigen neto, tetapi keduanya berlangsung bersamaan.'],
       ],
     },
@@ -151,6 +151,82 @@ export default {
         { q: 'Jelaskan mengapa laju fotosintesis tumbuhan lebih rendah pada 45 °C daripada pada 25 °C, padahal reaksi kimia umumnya lebih cepat saat lebih hangat.', a: 'Fotosintesis bergantung pada enzim. Pemanasan mempercepat gerak molekul, tetapi di atas nilai optimum enzim mulai kehilangan bentuknya (terdenaturasi), sehingga enzim yang masih berfungsi berkurang. Hilangnya enzim melebihi tambahan kecepatan molekul, dan laju pun turun.' },
         { q: 'Seorang petani di rumah kaca yang terang bersuhu 25 °C ingin pertumbuhan lebih cepat dan mempertimbangkan menambah lampu atau menambah CO₂. Mana yang lebih mungkin membantu, dan bagaimana memeriksanya dengan simulasi ini?', a: 'Menambah CO₂ lebih mungkin membantu, karena cahaya terang kemungkinan sudah jenuh dan CO₂ yang membatasi. Di simulasi, atur cahaya tinggi dan CO₂ pada 0,04%: menaikkan cahaya lebih lanjut tidak berpengaruh, sedangkan menaikkan CO₂ menambah laju gelembung, sampai cahaya atau suhu yang gantian membatasi.' },
       ],
+    },
+    quiz: {
+      en: [
+        {
+          q: 'At 60% light, 0.04% CO₂, and 25 °C, CO₂ is the limiting factor (rate 70%). What happens if you increase light to 100% while leaving CO₂ and temperature unchanged?',
+          options: [
+            { text: 'The rate jumps to 100%', why: 'Extra light cannot bypass a CO₂ shortage once light is already saturated.' },
+            { text: 'The rate stays at 70% because CO₂ is still the bottleneck', right: true, why: 'By the law of limiting factors, raising a non-limiting input produces no increase.' },
+            { text: 'The rate drops to 0%', why: 'Bright light does not immediately shut off photosynthesis in this model.' },
+          ],
+        },
+        {
+          q: 'Why does the photosynthesis rate collapse when temperature rises from 25 °C to 50 °C?',
+          options: [
+            { text: 'Water stops containing sunlight', why: 'Sunlight does not vanish in warm water.' },
+            { text: 'Photosynthetic enzymes denature (lose their active shape) at excessive heat', right: true, why: 'Calvin-cycle enzymes work fastest near their optimum (~25 °C) and break down when overheated.' },
+            { text: 'CO₂ turns into oxygen automatically', why: 'CO₂ does not spontaneously become O₂ without enzyme-catalyzed reactions.' },
+          ],
+        },
+        {
+          q: 'In the Drought preset (bright sun, closed stomata, very low 0.005% CO₂), which single change restores the rate fastest?',
+          options: [
+            { text: 'Raising CO₂ supply', right: true, why: 'At 0.005% CO₂, carbon dioxide is the severe limiting factor (~14% capacity), so lifting CO₂ raises the rate immediately.' },
+            { text: 'Turning light from 90% to 100%', why: 'Light is already near saturation (97%), so more light does nothing.' },
+            { text: 'Raising temperature from 35 °C to 45 °C', why: 'Heating further past the 25 °C optimum slows enzymes even more.' },
+          ],
+        },
+      ],
+      id: [
+        {
+          q: 'Pada cahaya 60%, CO₂ 0,04%, dan 25 °C, CO₂ menjadi faktor pembatas (laju 70%). Apa yang terjadi jika kamu menaikkan cahaya ke 100% sementara CO₂ dan suhu tetap?',
+          options: [
+            { text: 'Laju melonjak ke 100%', why: 'Tambahan cahaya tidak dapat melewati hambatan kekurangan CO₂ saat cahaya sudah jenuh.' },
+            { text: 'Laju tetap 70% karena CO₂ masih menjadi faktor pembatas', right: true, why: 'Menurut hukum faktor pembatas, menambah faktor yang bukan pembatas tidak menaikkan laju.' },
+            { text: 'Laju turun ke 0%', why: 'Cahaya terang tidak langsung menghentikan fotosintesis dalam model ini.' },
+          ],
+        },
+        {
+          q: 'Mengapa laju fotosintesis runtuh ketika suhu naik dari 25 °C ke 50 °C?',
+          options: [
+            { text: 'Air berhenti mengandung cahaya matahari', why: 'Cahaya matahari tidak hilang di air hangat.' },
+            { text: 'Enzim fotosintesis mengalami denaturasi (kehilangan bentuk aktifnya) pada panas berlebih', right: true, why: 'Enzim siklus Calvin bekerja paling cepat di sekitar suhu optimum (~25 °C) dan rusak saat terlalu panas.' },
+            { text: 'CO₂ berubah menjadi oksigen dengan sendirinya', why: 'CO₂ tidak berubah menjadi O₂ tanpa reaksi yang dikatalisis enzim.' },
+          ],
+        },
+        {
+          q: 'Pada praatur Kekeringan (matahari terang, stomata menutup, CO₂ sangat rendah 0,005%), satu perubahan mana yang paling cepat memulihkan laju?',
+          options: [
+            { text: 'Menaikkan pasokan CO₂', right: true, why: 'Pada CO₂ 0,005%, karbon dioksida menjadi pembatas utama (kapasitas ~14%), sehingga menaikkan CO₂ langsung meningkatkan laju.' },
+            { text: 'Menaikkan cahaya dari 90% ke 100%', why: 'Cahaya sudah mendekati jenuh (97%), sehingga tambahan cahaya tidak berpengaruh.' },
+            { text: 'Menaikkan suhu dari 35 °C ke 45 °C', why: 'Pemanasan lebih jauh di atas suhu optimum 25 °C justru memperlambat enzim.' },
+          ],
+        },
+      ],
+    },
+    teacher: {
+      en: {
+        goal: 'Students apply Blackman\'s law of limiting factors to pondweed oxygen bubbling, distinguishing light saturation, CO₂ limitation, and enzyme denaturation at high temperature.',
+        time: '35 minutes: 5 min greenhouse prediction, 20 min three-sweep lab (light, CO₂, temperature), 10 min limiting-factor graph debrief.',
+        before: ['Ask students whether adding brighter lamps always speeds up plant growth, and have them record a prediction in the lab box.'],
+        during: ['Have students hold CO₂ at 0.04% and sweep light from 10% to 100% — watch the limiting-factor readout flip from Light to CO₂ around 30% light.', 'Compare the four presets (Optimal, Dim, Drought, Heatwave) and ask which slider unlocks each bottleneck.'],
+        after: ['Plot rate vs T from their table to show the asymmetric real-world risk: overheating denatures enzymes permanently, unlike cold slowing.'],
+        answers: ['Prediction: heating past ~30–35 °C denatures photosynthetic enzymes, dropping the rate even when light and CO₂ are plentiful.', 'At default (60% light, 0.04% CO₂, 25 °C): rate stays 70% if light rises to 100%; rate rises to ~83% if CO₂ rises to 0.06%.', 'Temperature sweep (100% light, 0.05% CO₂): peaks at 25 °C (~78%) and drops to ~6% at 45 °C.'],
+        listen: '“More light or warmer air always helps plants grow faster.” Challenge students to test both claims directly on the sliders while watching the bubble stream.',
+        oneDevice: 'Project the pondweed tank, set Dim, ask the class which slider to move first, then switch to Optimal and Heatwave so everyone sees the bubble stream collapse at 50 °C.',
+      },
+      id: {
+        goal: 'Siswa menerapkan hukum faktor pembatas Blackman pada gelembung oksigen Hydrilla, membedakan kejenuhan cahaya, pembatasan CO₂, dan denaturasi enzim pada suhu tinggi.',
+        time: '35 menit: 5 menit prediksi rumah kaca, 20 menit lab tiga sapuan (cahaya, CO₂, suhu), 10 menit diskusi grafik faktor pembatas.',
+        before: ['Tanyakan kepada siswa apakah menambah lampu yang lebih terang selalu mempercepat pertumbuhan tanaman, lalu minta mereka mencatat prediksi di kotak lab.'],
+        during: ['Minta siswa menahan CO₂ di 0,04% dan menggeser cahaya dari 10% ke 100% — amati label faktor pembatas berpindah dari Cahaya ke CO₂ sekitar 30% cahaya.', 'Bandingkan keempat praatur (Optimal, Redup, Kekeringan, Gelombang panas) dan tanyakan slider mana yang membuka hambatan masing-masing.'],
+        after: ['Buat grafik laju terhadap suhu dari tabel siswa untuk menunjukkan risiko nyata: panas berlebih mendenaturasi enzim secara permanen, berbeda dengan pendinginan.'],
+        answers: ['Prediksi: memanaskan melewati ~30–35 °C mendenaturasi enzim fotosintesis sehingga laju turun meski cahaya dan CO₂ melimpah.', 'Pada pengaturan awal (cahaya 60%, CO₂ 0,04%, 25 °C): laju tetap 70% jika cahaya naik ke 100%; laju naik ke ~83% jika CO₂ naik ke 0,06%.', 'Sapuan suhu (cahaya 100%, CO₂ 0,05%): memuncak di 25 °C (~78%) dan anjlok ke ~6% pada 45 °C.'],
+        listen: '“Makin terang atau makin hangat selalu makin baik untuk tanaman.” Tantang siswa menguji kedua anggapan itu langsung di slider sambil mengamati aliran gelembung.',
+        oneDevice: 'Proyeksikan wadah Hydrilla, pilih Redup, tanyakan slider mana yang harus digeser lebih dulu, lalu pindah ke Optimal dan Gelombang panas agar seluruh kelas melihat gelembung terhenti pada 50 °C.',
+      },
     },
   },
 };
