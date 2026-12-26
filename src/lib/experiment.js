@@ -1,0 +1,115 @@
+import { createCanvas, loop } from './canvas.js';
+import { slider, button, select, row } from './controls.js';
+import { labPanel } from './lab.js';
+import { num, tr } from '../i18n/index.js';
+
+export const L = (en, id) => ({ en, id });
+export const T = (en, id) => tr(L(en, id));
+export const fmt = (v, digits = 2) => num(Number(v.toFixed(digits)) || 0, digits);
+export const range = (key, label, min, max, step, value, unit = '') =>
+  ({ key, label, min, max, step, value, format: v => (v + ' ' + unit).trim() });
+export const choice = (key, label, items) => ({
+  key, label, value: Object.keys(items)[0],
+  options: Object.entries(items).map(([value, label]) => ({ value, label })),
+});
+export const column = (key, label, digits = 2) => ({
+  key, label, format: v => typeof v === 'number' ? v.toFixed(digits) : v,
+});
+export const blue = '#6ddaff', gold = '#ffd479', mint = '#65e7b1', rose = '#ff93a5';
+export const ink = '#e4efff', faint = '#8ea8c6', grid = '#29415e';
+
+function drawing(ctx, w, h) {
+  const line = (points, color = faint, width = 2, dash = []) => {
+    ctx.strokeStyle = color; ctx.lineWidth = width; ctx.setLineDash(dash);
+    ctx.beginPath();
+    points.forEach(([x,y], i) => i ? ctx.lineTo(x,y) : ctx.moveTo(x,y));
+    ctx.stroke(); ctx.setLineDash([]);
+  };
+  const arrow = (x, y, u, v, color = ink, width = 2.5) => {
+    const length = Math.hypot(u-x,v-y);
+    if (length < 0.01) return;
+    const a = Math.atan2(v-y,u-x), size = Math.min(9,length/2);
+    line([[x,y],[u,v]],color,width);
+    line([a-0.48,null,a+0.48].map(t => t === null ? [u,v] :
+      [u-size*Math.cos(t),v-size*Math.sin(t)]),color,width);
+  };
+  function dot(x,y,r,fill,stroke,width=2) {
+    ctx.beginPath(); ctx.arc(x,y,r,0,Math.PI*2);
+    if (fill) { ctx.fillStyle=fill; ctx.fill(); }
+    if (stroke) { ctx.strokeStyle=stroke; ctx.lineWidth=width; ctx.stroke(); }
+  }
+  function box(x,y,width,height,fill,r=6) {
+    ctx.beginPath(); ctx.roundRect(x,y,width,height,r); ctx.fillStyle=fill; ctx.fill();
+  }
+  function label(text,x,y,color=ink,align='center',size=16) {
+    ctx.textAlign=align; ctx.textBaseline='middle';
+    ctx.font='600 '+size+'px system-ui, sans-serif'; ctx.fillStyle=color;
+    ctx.fillText(text,x,y);
+  }
+  return { ctx,w,h,line,arrow,dot,box,label };
+}
+
+// The time control scrubs the same analytic solution used by playback and Record.
+// Repainting depends only on controls, playback or a canvas resize.
+export function experiment(root, { id, fields, model, draw, describe, note, lab, timeline }) {
+  const picture=document.createElement('div'), controls=document.createElement('div');
+  controls.className='sim-controls'; root.append(picture,controls);
+  const cv=createCanvas(picture,{aspect: width => Math.min(1.56, width/380)});
+  cv.canvas.setAttribute('role','img');
+  const state=Object.fromEntries(fields.map(f=>[f.key,f.value]));
+  let dirty=true, lastSize=-1, playing=false, time=timeline?.initial ?? 0;
+  let scrub, play;
+  const pause=()=>{ playing=false; if (play) play.label=L('Play','Putar'); };
+  const seek=v=>{ time=v; if (scrub) scrub.value=v; dirty=true; };
+  const inputs=fields.map(field=>{
+    const update=value=>{
+      state[field.key]=value;
+      if (timeline && !timeline.keep?.includes(field.key)) { pause(); seek(timeline.initial ?? 0); }
+      dirty=true;
+    };
+    return field.options ? select({...field,onChange:update}) : slider({...field,onInput:update});
+  });
+  if (timeline) {
+    scrub=slider({key:'progress',label:timeline.label ?? L('Progress','Kemajuan'),min:0,max:100,
+      step:0.1,value:time,format:v=>v.toFixed(1)+'%',onInput:v=>{pause();seek(v);}});
+    play=button({label:L('Play','Putar'),primary:true,onClick:()=>{
+      if (playing) return pause();
+      if (time>=100) seek(0);
+      playing=true; play.label=L('Pause','Jeda');
+    }});
+    controls.append(row(play,button({label:L('Rewind','Kembali ke awal'),onClick:()=>{pause();seek(0);}})),scrub.el);
+  }
+  for (const input of inputs) controls.append(input.el);
+  const hint=document.createElement('p');
+  hint.style.cssText='font-size:0.94rem;line-height:1.48;margin:0';
+  controls.append(hint);
+  const snapshot=()=>model(state,time/100);
+  const panel=labPanel({...lab,filename:id+'.csv',source:()=>lab.measure(state,snapshot())});
+  controls.append(panel.el);
+  function render() {
+    const result=snapshot(), {ctx,width:w,height:h}=cv;
+    ctx.save();
+    const bg=ctx.createLinearGradient(0,0,0,h);
+    bg.addColorStop(0,'#11263e'); bg.addColorStop(1,'#091321');
+    ctx.fillStyle=bg; ctx.fillRect(0,0,w,h); ctx.lineCap='round'; ctx.lineJoin='round';
+    draw(drawing(ctx,w,h),state,result);
+    ctx.restore();
+    const lines=describe(state,result);
+    hint.textContent=tr(typeof note==='function'?note(state):note);
+    cv.canvas.setAttribute('aria-label',[tr(lab.title),...lines.map(l=>l[0])].join('. '));
+    cv.readout(0,0,1500,lines.length*24);
+    ctx.textAlign='left'; ctx.font='600 15px system-ui';
+    lines.forEach(([s,color=ink],i)=>{ctx.fillStyle=color;ctx.fillText(s,4,15+i*24);});
+    dirty=false; lastSize=cv.resizes;
+  }
+  const clock=loop(dt=>{
+    if (playing) {
+      const seconds=typeof timeline.seconds==='function'?timeline.seconds(state):timeline.seconds;
+      seek(Math.min(100,time+100*dt/seconds));
+      if (time===100) pause();
+    }
+    if (dirty || cv.resizes!==lastSize) render();
+  });
+  render(); clock.start();
+  return ()=>{clock.stop();cv.destroy();};
+}
