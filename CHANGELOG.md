@@ -11,6 +11,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **Eight new bilingual Chemistry & Biology labs** (full sim standard with virtual labs, quizzes with explanations, teacher notes, Indonesian *kamu* & decimal commas):
+  - **Isotopes & Weighted Atomic Mass** (`chemistry/isotopes`, grades 8–11): balance fulcrum, schematic nuclei, and mass spectrum across Cl, B, C, Cu, and Br using IUPAC masses.
+  - **Redox & Oxidation Numbers** (`chemistry/redox`, grades 10–12): animated electron-transfer arcs, oxidation-number ladder, and balanced half-reactions across six classic reactions.
+  - **Solubility Product ($K_{sp}$) & Precipitation** (`chemistry/solubility-product`, grades 11–12): ion product $Q$ vs $K_{sp}$ beaker precipitation (including golden $\text{PbI}_2$) and exact common-ion solubility solver.
+  - **Natural Indicators in the Kitchen** (`chemistry/natural-indicators`, grades 4–7): test household liquids with butterfly pea flower (*bunga telang*), turmeric (*kunyit*), red cabbage, and hibiscus extracts.
+  - **Blood Types & Transfusion (ABO & Rh)** (`biology/blood-types`, grades 8–12): Anti-A / Anti-B / Anti-D antisera agglutination cards, mystery patients, and packed-RBC donor–recipient compatibility.
+  - **Flower Parts, Pollination & Seed Dispersal** (`biology/flower-pollination`, grades 4–8): flower dissection, pollination-to-fruit animation, and dispersal distance lab (winged *meranti*, coconut, animal, explosive pod).
+  - **Plant Transpiration & Stomata** (`biology/plant-transpiration`, grades 8–12): bubble potometer with Tetens VPD model paired with live turgid/flaccid guard cells.
+  - **Ecological Succession** (`biology/ecological-succession`, grades 7–11): 200-year comparison of primary volcanic island succession (Anak Krakatau) vs post-fire secondary succession.
+  The catalog now has **396 simulations** and **281 labs**.
+
 - **Microscope Simulator** expanded from 7 to **23 real-photograph slides** grouped into Basics & Plants, Animal Cells & Tissues, and Microorganisms: added onion root-tip mitosis, dicot leaf cross-section, leaf stomata & guard cells, corn monocot stem, buttercup dicot root, corn monocot root, woody stem annual rings, skeletal/cardiac/smooth muscle, compact bone (osteons), hyaline cartilage, ciliated trachea lining, spinal cord motor neuron, adipose (fat) tissue, and Gram-stained *Streptococcus* bacteria — all from verified CC0 1.0 / Public Domain sources documented in `THIRD-PARTY-NOTICES.md`.
 
 - Five new bilingual physics labs for grades 10–12 cover rotational dynamics and angular momentum, four thermodynamic processes on a P–V diagram, Kirchhoff’s laws with battery resistance, two-dimensional disk collisions and optical instruments. Each includes measurements, a printable worksheet, a quiz and teacher notes. The catalog now has 388 simulations and 273 labs.
