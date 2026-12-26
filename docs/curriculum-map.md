@@ -6,10 +6,10 @@ Generated from the manifests; regenerate after adding sims.
 
 | Level | Sims |
 |---|---|
-| Primary (grades 1–6) | 67 |
-| Middle school (grades 7–9) | 155 |
-| High school (grades 10–12) | 294 |
-| University (beyond school) | 120 |
+| Primary (grades 1–6) | 71 |
+| Middle school (grades 7–9) | 160 |
+| High school (grades 10–12) | 300 |
+| University (beyond school) | 123 |
 
 ## Primary (grades 1–6)
 
@@ -73,6 +73,7 @@ Generated from the manifests; regenerate after adding sims.
 | [Day and Night](https://all-science-sims.vercel.app/earth-space/day-and-night/) | Grades 2–5 | NGSS 1-ESS1-1 / 5-ESS1-2 · KS2 Earth & space (Y5) · Merdeka Fase C IPAS |
 | [Compass and Map](https://all-science-sims.vercel.app/earth-space/compass-map/) | Grades 3–5 | NGSS K-ESS3 · KS1–KS2 Geography (maps, compass) · Merdeka Fase B IPAS (peta) |
 | [Spinning and Orbiting Earth](https://all-science-sims.vercel.app/earth-space/earth-rotation-revolution/) | Grades 5–6 | NGSS 5-ESS1-2 · KS2 Earth & space (Y5) · Merdeka Fase C IPAS (rotasi & revolusi) |
+| [Soil Erosion & Terracing](https://all-science-sims.vercel.app/earth-space/soil-erosion/) | Grades 5–10 | NGSS 4-ESS2-1 / MS-ESS3-3 · KS2–KS3 Geography · Merdeka Fase C–D IPAS (erosi & terasering) |
 
 ### Computer Science
 
@@ -90,6 +91,12 @@ Generated from the manifests; regenerate after adding sims.
 | [Box Plot & 5-Number Summary](https://all-science-sims.vercel.app/data-science/box-plot/) | Grades 6–10 | CCSS 6.SP / HS-S-ID · KS3–KS4 Maths · Merdeka Fase D–E |
 | [Teach the Machine](https://all-science-sims.vercel.app/data-science/teachable-classifier/) | Grades 5–9 | CSTA 1B-AP · KS2–KS3 Computing · Merdeka Koding & KA Fase C–D (mengenali pola, klasifikasi) |
 
+### Social Science
+
+| Sim | Grades | Standards |
+|---|---|---|
+| [Barter vs Money (Village Market)](https://all-science-sims.vercel.app/social-science/barter-vs-money/) | Grades 3–6 | C3 D2.Eco.5 · KS2 History/PSHE · Merdeka Fase B–C IPAS (uang & barter) |
+
 ### Mathematics
 
 | Sim | Grades | Standards |
@@ -106,12 +113,14 @@ Generated from the manifests; regenerate after adding sims.
 | [Number Line Jumps](https://all-science-sims.vercel.app/mathematics/number-line/) | Grades 1–3 | CCSS 1.NBT / 2.NBT · KS1 Number · Merdeka Matematika Fase A–B (bilangan) |
 | [Place Value Blocks](https://all-science-sims.vercel.app/mathematics/place-value-blocks/) | Grades 1–4 | CCSS 2.NBT.A · KS1–KS2 Number & place value · Merdeka Matematika Fase A–B (nilai tempat) |
 | [Fractions, Decimals & Percentages](https://all-science-sims.vercel.app/mathematics/fractions-decimals-percents/) | Grades 4–6 | CCSS 4.NF–6.RP · KS2 Fractions, decimals & percentages · Merdeka Matematika Fase B–C (pecahan, desimal, persen) |
+| [Surface Area, Volume & 3D Nets](https://all-science-sims.vercel.app/mathematics/solids-volume/) | Grades 5–12 | CCSS 6.G.A.4 · KS2–KS3 3D shapes & nets · Merdeka Fase C (jaring-jaring kubus & balok) |
 
 ### Finance & Economics
 
 | Sim | Grades | Standards |
 |---|---|---|
 | [Pocket Money Planner](https://all-science-sims.vercel.app/finance/pocket-money/) | Grades 3–5 | CCSS 2.MD.C.8 · KS1–KS2 Maths (money) · Merdeka Fase B IPAS (uang) / Matematika Fase C |
+| [Discounts, Tax & Change](https://all-science-sims.vercel.app/finance/discounts-tax-change/) | Grades 4–7 | CCSS 6.RP.A.3 / 7.RP.A.3 · KS2 Money & percentages · Merdeka Fase C Matematika (diskon, pajak & uang) |
 
 ### Engineering
 
@@ -247,6 +256,7 @@ Generated from the manifests; regenerate after adding sims.
 | [Air Pressure and Weather](https://all-science-sims.vercel.app/earth-space/air-pressure-weather/) | Grades 7–9 | NGSS MS-ESS2-5 · KS3 Earth & atmosphere · Merdeka Fase D |
 | [Earth, Moon and Sun](https://all-science-sims.vercel.app/earth-space/earth-moon-sun-positions/) | Grades 7–9 | NGSS MS-ESS1-1 · KS3 Physics (space) · Merdeka Fase D (bumi–bulan–matahari) |
 | [Tsunami Wave Shoaling](https://all-science-sims.vercel.app/earth-space/tsunami-waves/) | Grades 7–11 | NGSS MS-ESS3-2 / HS-PS4-1 · KS3–KS4 Waves & hazards · Merdeka Fase D–F (mitigasi bencana & gelombang) |
+| [Soil Erosion & Terracing](https://all-science-sims.vercel.app/earth-space/soil-erosion/) | Grades 5–10 | NGSS MS-ESS2-2 / MS-ESS3-3 · KS3 Geography · Merdeka Fase D (erosi tanah & konservasi) |
 
 ### Computer Science
 
@@ -268,6 +278,8 @@ Generated from the manifests; regenerate after adding sims.
 | [Turtle Graphics](https://all-science-sims.vercel.app/computer-science/turtle-graphics/) | Grades 8–12 | CSTA 2-AP-12 · KS3 Computing (text-based programming) · Merdeka Informatika Fase D–F (perulangan dan fungsi) |
 | [Linear vs Binary Search](https://all-science-sims.vercel.app/computer-science/linear-binary-search/) | Grades 9–12 | CSTA 3A-AP-15 · GCSE Computer Science (searching) · Merdeka Informatika Fase E–F (algoritma pencarian) |
 | [How AI Predicts the Next Word](https://all-science-sims.vercel.app/computer-science/ai-next-word/) | Grades 9–12 | CSTA 3A-IC / AI4K12 · KS4 Computing · Merdeka Koding & KA Fase D–F (cara kerja LLM) |
+| [Image Convolution & Filters](https://all-science-sims.vercel.app/computer-science/image-convolution/) | Grades 8–12 · University | CSTA 2-DA-07 / 3A-AP-15 · KS3–KS4 Computing · Merdeka Informatika Fase D–F |
+| [RLE & Huffman Compression](https://all-science-sims.vercel.app/computer-science/compression/) | Grades 8–12 · University | CSTA 2-DA-07 · KS3–KS4 Data representation · Merdeka Informatika Fase D–E (kompresi data) |
 
 ### Data Science
 
@@ -315,7 +327,8 @@ Generated from the manifests; regenerate after adding sims.
 | [Equation Balance](https://all-science-sims.vercel.app/mathematics/linear-equation-balance/) | Grades 7–8 | CCSS 6.EE.B / 7.EE.B.4 · KS3 Algebra · Merdeka Matematika Fase D (persamaan linear) |
 | [Mean, Median, Mode](https://all-science-sims.vercel.app/mathematics/mean-median-mode/) | Grades 7–9 | CCSS 6.SP.B.5 · KS3 Statistics · Merdeka Matematika Fase D (ukuran pemusatan) |
 | [Similar and Congruent Triangles](https://all-science-sims.vercel.app/mathematics/similar-triangles/) | Grade 9 | CCSS 8.G.A.4 / HSG-SRT · KS3–KS4 Geometry · Merdeka Matematika Fase D (kesebangunan) |
-| [Surface Area and Volume](https://all-science-sims.vercel.app/mathematics/solids-volume/) | Grades 8–9 | CCSS 7.G.B.6 / 8.G.C.9 · KS3 Geometry & measures · Merdeka Matematika Fase D (bangun ruang) |
+| [Surface Area, Volume & 3D Nets](https://all-science-sims.vercel.app/mathematics/solids-volume/) | Grades 5–12 | CCSS 7.G.B.6 / 8.G.C.9 · KS3 Geometry & measures · Merdeka Matematika Fase D (bangun ruang) |
+| [Law of Sines & Cosines](https://all-science-sims.vercel.app/mathematics/law-of-sines-cosines/) | Grades 9–12 | CCSS HSG-SRT.D.10 / HSG-SRT.D.11 · KS4 Higher Maths · Merdeka Fase E–F (aturan sinus & kosinus) |
 
 ### Finance & Economics
 
@@ -324,6 +337,7 @@ Generated from the manifests; regenerate after adding sims.
 | [Compound Interest](https://all-science-sims.vercel.app/finance/compound-interest/) | Grades 9–12 | CCSS HS-F-LE · KS4 Maths · Merdeka Fase E |
 | [Inflation Eraser](https://all-science-sims.vercel.app/finance/inflation/) | Grades 9–12 | C3 Economics · KS4 Maths · Merdeka Fase E |
 | [Progressive Tax Brackets](https://all-science-sims.vercel.app/finance/tax-brackets/) | Grades 9–12 | C3 Economics · KS4 Maths · Merdeka Fase E |
+| [Discounts, Tax & Change](https://all-science-sims.vercel.app/finance/discounts-tax-change/) | Grades 4–7 | CCSS 7.RP.A.3 · KS3 Percentages & financial maths · Merdeka Fase D Matematika (aritmetika sosial) |
 
 ### Engineering
 
@@ -523,6 +537,7 @@ Generated from the manifests; regenerate after adding sims.
 | [Hurricane Formation](https://all-science-sims.vercel.app/earth-space/hurricane/) | Grades 8–11 | NGSS MS-ESS2 · KS3–KS4 Geography · Merdeka Fase D–E |
 | [Star Life Cycle](https://all-science-sims.vercel.app/earth-space/star-life-cycle/) | Grades 8–11 | NGSS MS-ESS1 / HS-ESS1 · KS4 Physics · Merdeka Fase D–E |
 | [Tsunami Wave Shoaling](https://all-science-sims.vercel.app/earth-space/tsunami-waves/) | Grades 7–11 | NGSS HS-ESS3-1 / HS-PS4-1 · KS4 Physics & Geography · Merdeka Fase E–F (mitigasi bencana & gelombang) |
+| [Soil Erosion & Terracing](https://all-science-sims.vercel.app/earth-space/soil-erosion/) | Grades 5–10 | NGSS HS-ESS3-4 · KS4 Geography (soil conservation) · Merdeka Fase E (konservasi tanah) |
 
 ### Computer Science
 
@@ -562,6 +577,8 @@ Generated from the manifests; regenerate after adding sims.
 | [Charts from Class Data](https://all-science-sims.vercel.app/computer-science/class-data-charts/) | Grades 10–12 | CSTA 3A-DA-12 · GCSE Computer Science (data processing) · Merdeka Informatika Fase E–F (analisis data dengan program) |
 | [How AI Predicts the Next Word](https://all-science-sims.vercel.app/computer-science/ai-next-word/) | Grades 9–12 | CSTA 3A-IC / AI4K12 · KS4/A-level Computing · Merdeka Koding & KA Fase E–F (cara kerja LLM) |
 | [Neural Network Playground](https://all-science-sims.vercel.app/computer-science/neural-network/) | Grades 10–12 · University | CSTA 3B-AP-08 · A-level Computer Science / AI · Merdeka Koding & KA Fase E–F (jaringan saraf tiruan) |
+| [Image Convolution & Filters](https://all-science-sims.vercel.app/computer-science/image-convolution/) | Grades 8–12 · University | CSTA 3A-AP-15 / 3B-AP-08 · A-level Computer Science · Merdeka Informatika Fase F |
+| [RLE & Huffman Compression](https://all-science-sims.vercel.app/computer-science/compression/) | Grades 8–12 · University | CSTA 3A-DA-10 · GCSE/A-level Computer Science (Huffman & RLE) · Merdeka Informatika Fase F |
 
 ### Data Science
 
@@ -645,6 +662,9 @@ Generated from the manifests; regenerate after adding sims.
 | [Transforming Functions](https://all-science-sims.vercel.app/mathematics/function-transformations/) | Grades 11–12 | CCSS HSF-BF.B.3 · A-level Maths (functions) · Merdeka Matematika Fase F (transformasi, komposisi, invers fungsi) |
 | [Sequences and Series](https://all-science-sims.vercel.app/mathematics/sequences-series/) | Grades 10–11 | CCSS HSF-BF.A.2 / HSF-LE · A-level Maths (sequences) · Merdeka Matematika Fase F (barisan dan deret, bunga majemuk) |
 | [Limits & Continuity](https://all-science-sims.vercel.app/mathematics/limits-continuity/) | Grades 11–12 | AP Calculus · A-level Maths · Merdeka Matematika Fase F (limit & kekontinuan) |
+| [Surface Area, Volume & 3D Nets](https://all-science-sims.vercel.app/mathematics/solids-volume/) | Grades 5–12 | CCSS HSG-GMD · KS4–A-level 3D geometry · Merdeka Matematika Fase F (dimensi tiga & diagonal ruang) |
+| [Law of Sines & Cosines](https://all-science-sims.vercel.app/mathematics/law-of-sines-cosines/) | Grades 9–12 | CCSS HSG-SRT.D.10 / HSG-SRT.D.11 · KS4/A-level Maths · Merdeka Fase E–F (aturan sinus & kosinus) |
+| [Eigenvalues & Eigenvectors](https://all-science-sims.vercel.app/mathematics/eigenvalues/) | Grades 11–12 · University | A-level Further Maths · IB HL · University Linear Algebra |
 
 ### Finance & Economics
 
@@ -808,6 +828,8 @@ Generated from the manifests; regenerate after adding sims.
 | [RSA Public-Key Crypto (toy)](https://all-science-sims.vercel.app/computer-science/rsa/) | Grade 12 · University | A-level Computer Science · University · AP/IB Higher |
 | [Finite-State Automata](https://all-science-sims.vercel.app/computer-science/finite-state-automata/) | Grades 11–12 · University | A-level Computer Science · University · AP/IB Higher |
 | [Neural Network Playground](https://all-science-sims.vercel.app/computer-science/neural-network/) | Grades 10–12 · University | CSTA 3B-AP-08 · A-level Computer Science · University (deep learning) |
+| [Image Convolution & Filters](https://all-science-sims.vercel.app/computer-science/image-convolution/) | Grades 8–12 · University | University Computer Vision · Deep Learning (CNNs) |
+| [RLE & Huffman Compression](https://all-science-sims.vercel.app/computer-science/compression/) | Grades 8–12 · University | University Algorithms & Information Theory |
 
 ### Data Science
 
@@ -857,6 +879,7 @@ Generated from the manifests; regenerate after adding sims.
 | [Newton's Method for Roots](https://all-science-sims.vercel.app/mathematics/newtons-method/) | Grade 12 · University | AP Calculus · A-level Maths · University |
 | [Matrix Multiplication](https://all-science-sims.vercel.app/mathematics/matrix-mult/) | Grades 11–12 · University | CCSS HS-N-VM · A-level Further Maths · Merdeka Fase F |
 | [Mandelbrot Set](https://all-science-sims.vercel.app/mathematics/mandelbrot/) | Grades 11–12 · University | A-level Further Maths · University · AP/IB Higher |
+| [Eigenvalues & Eigenvectors](https://all-science-sims.vercel.app/mathematics/eigenvalues/) | Grades 11–12 · University | University Linear Algebra · A-level Further Maths |
 
 ### Finance & Economics
 

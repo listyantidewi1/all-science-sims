@@ -1,7 +1,7 @@
 # All-Science Sims
 
 > One stop for interactive science simulations and virtual labs.
-> 396 hand-built sims across 14 subjects · runs entirely in your browser · pages in English and Bahasa Indonesia · free for non-commercial use.
+> 403 hand-built sims across 14 subjects · runs entirely in your browser · pages in English and Bahasa Indonesia · free for non-commercial use.
 
 A client-side hub of original interactive simulations covering **physics, chemistry, biology, earth & space, computer science, data science, social science, mathematics, finance & economics, engineering, music & acoustics, climate & sustainability, psychology, and cognitive science**. No backend, no accounts, no ads, no install — just open the page and start clicking, dragging, and learning. Useful for students, teachers, self-learners, tutors, and anyone curious about science.
 
@@ -11,9 +11,9 @@ See [CHANGELOG.md](CHANGELOG.md) for what's new in each release.
 
 ## Features
 
-- **396 original simulations** across 14 subjects — see [Catalog](#catalog) below.
+- **403 original simulations** across 14 subjects — see [Catalog](#catalog) below.
 - **Direct manipulation** — besides sliders, many sims let you work on the picture itself: drag charges, drag the pendulum bob, drag data points, draw walls in the maze, click switches in a logic circuit, and so on.
-- **English and Bahasa Indonesia** — Titles, descriptions, objectives, tasks and Learn sections are available in both languages. All 67 primary sims have bilingual controls and visuals. Translation is still in progress for older grades. All 281 virtual labs have bilingual panel headings and buttons. Switch languages in the header. The browser remembers your choice.
+- **English and Bahasa Indonesia** — Titles, descriptions, objectives, tasks and Learn sections are available in both languages. All 71 primary sims have bilingual controls and visuals. Translation is still in progress for older grades. All 288 virtual labs have bilingual panel headings and buttons. Switch languages in the header. The browser remembers your choice.
 - **Search in both languages** — by title, topic or textbook term, such as *rantai makanan* or *hukum Newton* (`src/catalog/keywords.js`).
 - **Diagrams you can enlarge** — tap a Learn diagram to open it large, then zoom with the wheel, two fingers, the buttons or the keyboard.
 - **Fully client-side** — no servers, no APIs. Loads fast and works offline once cached. The public site counts page views without cookies; copies you host yourself count nothing (see [Privacy and visitor counts](#privacy-and-visitor-counts)).
@@ -66,10 +66,10 @@ Each manifest carries `grade: [...]` (school years 1–12, 13 = university), ass
 
 | Level | Typical frameworks | Sims |
 |---|---|---|
-| Primary (grades 1–6) | NGSS K-5 · KS1–KS2 · Merdeka Fase A–C (IPAS) | 67 |
-| Middle school (grades 7–9) | NGSS 6-8 · KS3 · Merdeka Fase D | 155 |
-| High school (grades 10–12) | NGSS 9-12 · KS4, A-level, IB · Merdeka Fase E–F | 294 |
-| University | Undergraduate courses | 120 |
+| Primary (grades 1–6) | NGSS K-5 · KS1–KS2 · Merdeka Fase A–C (IPAS) | 71 |
+| Middle school (grades 7–9) | NGSS 6-8 · KS3 · Merdeka Fase D | 160 |
+| High school (grades 10–12) | NGSS 9-12 · KS4, A-level, IB · Merdeka Fase E–F | 300 |
+| University | Undergraduate courses | 123 |
 
 Counts overlap because many sims span two levels. Primary sims use big controls, plain words, and predict-then-test flows; see for example Float or Sink?, Magnets, Light the Bulb, Grow a Plant, and Day and Night.
 
@@ -287,6 +287,7 @@ Counts overlap because many sims span two levels. Primary sims use big controls,
 | Compass and Map | Lay a map and a compass on a village seen from above, turn the map until it fits the land, and measure direction, angle and distance. |
 | Spinning and Orbiting Earth | Choose a date and an hour, run one day or one lap around the Sun, and find out what makes summer and winter. |
 | Tsunami Wave Shoaling | Launch a deep-trench earthquake tsunami toward a shallow coast and measure speed v = √(g·d), wavelength compression, drawdown, and Green's law height shoaling. |
+| Soil Erosion & Terracing | Run a hillside rainstorm to compare bare soil, down-slope furrows, contour planting, terraced slopes (terasering), and dense forest across runoff, infiltration, and mud loss. |
 
 ### Computer Science
 
@@ -330,6 +331,8 @@ Counts overlap because many sims span two levels. Primary sims use big controls,
 | Charts from Class Data | Lists, statistics and matplotlib: turn class data into line, bar and scatter charts drawn the way matplotlib draws them. |
 | How AI Predicts the Next Word | See how context attention, raw logits, softmax temperature T, and Top-k filtering shape next-token probabilities and entropy. |
 | Neural Network Playground | Train a real browser neural network live with backpropagation on XOR, concentric circle, and linear patterns. |
+| Image Convolution & Filters | Slide a 3×3 convolution kernel across a 10×10 grayscale image to blur, sharpen, emboss, or detect edges while inspecting all nine multiply-accumulate terms. |
+| RLE & Huffman Compression | Build a live binary Huffman prefix tree and compare 8-bit ASCII, Run-Length Encoding (RLE), Huffman payload bits, and the Shannon entropy limit. |
 
 ### Data Science
 
@@ -383,6 +386,7 @@ Counts overlap because many sims span two levels. Primary sims use big controls,
 | Threshold Diffusion on a Network | Granovetter cascade — adoption depends on network structure and threshold, not just contagiousness. |
 | Logistic Population Growth | A population grows exponentially when small but levels off as it approaches the carrying capacity K. |
 | Tit-for-Tat Tournament | Axelrod's famous tournament: six strategies (Always Cooperate, Always Defect, Tit-for-Tat, Tit-for-Two-Tats, Random, Grim Trigger) play 200-round iterated Prisoner's Dilemma round-robin against each other. |
+| Barter vs Money (Village Market) | Trade rice, fish, pottery, cloth, and fruit across five village stalls to experience the double coincidence of wants, barter deadlocks, and 2-step coin exchange. |
 
 ### Mathematics
 
@@ -437,6 +441,8 @@ Counts overlap because many sims span two levels. Primary sims use big controls,
 | Sequences and Series | Build an arithmetic or geometric sequence from its first term and its difference or ratio, and watch the terms grow as bars and as points on a graph while the partial sum S_n is computed from the formula. |
 | Limits & Continuity | Type any function of x or pick holes, jumps, and asymptotes; slide x → c from both sides to compare left/right limits and f(c). |
 | Fractions, Decimals & Percentages | Link a 100-square percentage grid, fraction bar, pie preview, and 0-to-1 number line to explore equivalence and repeating decimals. |
+| Law of Sines & Cosines | Solve non-right triangles in SAS, SSS, and SSA modes, with a swinging arc revealing 0, 1, or 2 triangles in the ambiguous case. |
+| Eigenvalues & Eigenvectors | Drag a unit vector v around the circle to align Av = λv on real eigenspaces and compare stretch, shear, reflection, and complex rotation matrices. |
 
 ### Finance & Economics
 
@@ -459,6 +465,7 @@ Counts overlap because many sims span two levels. Primary sims use big controls,
 | Sharpe Ratio | Sharpe = (return − risk-free) / volatility. |
 | Tax-Advantaged Accounts | You contribute $5,000/year for 30 years. |
 | Pocket Money Planner | Share weekly rupiah notes and coins among three glass jars, pay a weekly list, and see in which week there is enough for a football. |
+| Discounts, Tax & Change | Apply percentage discounts and sales tax (11% PPN) in Rupiah or Dollars, test discount/tax order commutativity, and count exact banknote and coin change. |
 
 ### Engineering
 

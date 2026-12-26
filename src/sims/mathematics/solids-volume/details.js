@@ -155,13 +155,91 @@ export default {
         { q: 'A cone has r = 3 cm and h = 4 cm. What is its slant height, and what is its total surface area?', a: 'ℓ = √(3² + 4²) = 5 cm. A = πr² + πrℓ = 9π + 15π = 24π ≈ 75.4 cm². Its volume is ⅓ × 9π × 4 = 12π ≈ 37.7 cm³.' },
         { q: 'A cube has edge 4 cm. The edge is doubled to 8 cm. By what factor do the surface area and the volume grow?', a: 'Surface area goes from 6 × 16 = 96 cm² to 6 × 64 = 384 cm², 4 times larger (2²). Volume goes from 64 cm³ to 512 cm³, 8 times larger (2³).' },
         { q: 'Why does the net of a cylinder have a rectangle of width 2πr?', a: 'The curved side unrolls into a rectangle. Its height is the cylinder\'s height h, and its width is the distance around the circle, the circumference 2πr. So the curved area is 2πr × h.' },
+        { q: 'A cube has edge s = 6 cm. Find its face diagonal AC and space diagonal AG.', a: 'Face diagonal AC = s√2 = 6√2 ≈ 8.49 cm. Space diagonal AG = s√3 = 6√3 ≈ 10.39 cm.' },
       ],
       id: [
         { q: 'Sebuah tabung memiliki r = 3 cm dan t = 10 cm. Tentukan volume dan luas permukaannya (π ≈ 3,14).', a: 'V = πr²t = 3,14 × 9 × 10 ≈ 282,6 cm³. A = 2πr² + 2πrt = 2 × 3,14 × 9 + 2 × 3,14 × 3 × 10 = 56,5 + 188,4 ≈ 244,9 cm².' },
         { q: 'Sebuah kerucut memiliki r = 3 cm dan t = 4 cm. Berapa tinggi sisi miringnya, dan berapa luas permukaan totalnya?', a: 'ℓ = √(3² + 4²) = 5 cm. A = πr² + πrℓ = 9π + 15π = 24π ≈ 75,4 cm². Volumenya ⅓ × 9π × 4 = 12π ≈ 37,7 cm³.' },
         { q: 'Kubus bersisi 4 cm. Sisinya digandakan menjadi 8 cm. Berapa kali luas permukaan dan volumenya bertambah?', a: 'Luas permukaan dari 6 × 16 = 96 cm² menjadi 6 × 64 = 384 cm², 4 kali lebih besar (2²). Volume dari 64 cm³ menjadi 512 cm³, 8 kali lebih besar (2³).' },
         { q: 'Mengapa jaring-jaring tabung memiliki persegi panjang selebar 2πr?', a: 'Selimut tabung terbuka menjadi persegi panjang. Tingginya adalah tinggi tabung t, dan lebarnya adalah jarak mengelilingi lingkaran, yaitu keliling 2πr. Jadi luas selimut adalah 2πr × t.' },
+        { q: 'Sebuah kubus memiliki rusuk s = 6 cm. Tentukan diagonal bidang AC dan diagonal ruang AG.', a: 'Diagonal bidang AC = s√2 = 6√2 ≈ 8,49 cm. Diagonal ruang AG = s√3 = 6√3 ≈ 10,39 cm.' },
       ],
+    },
+    quiz: {
+      en: [
+        {
+          q: 'A cube has edge s = 5 cm. What is the exact length of its internal space diagonal AG?',
+          options: [
+            { text: '5√2 cm', why: '5√2 cm is the face diagonal AC across one square face, not across the interior.' },
+            { text: '5√3 cm', right: true, why: 'By Pythagoras on right triangle A–C–G, AG = √((5√2)² + 5²) = √(50 + 25) = 5√3 cm.' },
+            { text: '15 cm', why: '15 cm is walking along three edges (5 + 5 + 5), not the straight diagonal shortcut.' },
+          ],
+        },
+        {
+          q: 'A cube’s edge doubles from 4 cm to 8 cm. By what factor does its volume grow?',
+          options: [
+            { text: '2 times', why: 'Lengths (including diagonals) double, not volumes.' },
+            { text: '4 times', why: 'Surface area scales by 2² = 4, while volume scales by 2³.' },
+            { text: '8 times', right: true, why: 'Volume grows with the cube of length: 2³ = 8 (from 64 cm³ to 512 cm³).' },
+          ],
+        },
+        {
+          q: 'Do the Cross, T-shape, Z-shape, and L-shape cube nets all have the same surface area for the same side s?',
+          options: [
+            { text: 'Yes — every valid cube net has 6 identical squares of area s², so A = 6s²', right: true, why: 'Rearranging how the 6 congruent faces are unfolded never changes their total area.' },
+            { text: 'No — the Z-shape net has a larger surface area because it looks wider', why: 'Count the squares: all four valid cube nets consist of exactly 6 squares of area s².' },
+            { text: 'Only the Cross net folds into a cube', why: 'A cube actually has 11 distinct valid nets, including Cross, T-shape, Z-shape, and L-shape.' },
+          ],
+        },
+      ],
+      id: [
+        {
+          q: 'Sebuah kubus memiliki rusuk s = 5 cm. Berapakah panjang tepat diagonal ruang AG?',
+          options: [
+            { text: '5√2 cm', why: '5√2 cm adalah panjang diagonal bidang AC pada satu sisi persegi, bukan menembus ruang.' },
+            { text: '5√3 cm', right: true, why: 'Dengan Pythagoras pada segitiga siku-siku A–C–G, AG = √((5√2)² + 5²) = √(50 + 25) = 5√3 cm.' },
+            { text: '15 cm', why: '15 cm adalah jarak menyusuri tiga rusuk (5 + 5 + 5), bukan lintasan lurus diagonal.' },
+          ],
+        },
+        {
+          q: 'Rusuk sebuah kubus digandakan dari 4 cm menjadi 8 cm. Berapa kali lipat volumenya bertambah?',
+          options: [
+            { text: '2 kali', why: 'Panjang (termasuk diagonal) menjadi 2 kali, bukan volumenya.' },
+            { text: '4 kali', why: 'Luas permukaan bertambah 2² = 4 kali, sedangkan volume bertambah 2³ kali.' },
+            { text: '8 kali', right: true, why: 'Volume sebanding dengan pangkat tiga panjang: 2³ = 8 (dari 64 cm³ menjadi 512 cm³).' },
+          ],
+        },
+        {
+          q: 'Apakah pola jaring-jaring kubus Salib, T, Z, dan L memiliki luas permukaan yang sama untuk rusuk s yang sama?',
+          options: [
+            { text: 'Ya — setiap jaring-jaring kubus terdiri dari 6 persegi identik seluas s², sehingga A = 6s²', right: true, why: 'Mengubah cara membentangkan 6 sisi kongruen tidak pernah mengubah jumlah luasnya.' },
+            { text: 'Tidak — pola Z punya luas lebih besar karena terlihat lebih melebar', why: 'Hitung perseginya: keempat pola jaring-jaring kubus sama-sama terdiri dari tepat 6 persegi seluas s².' },
+            { text: 'Hanya pola Salib yang bisa dilipat menjadi kubus', why: 'Kubus sebenarnya memiliki 11 pola jaring-jaring berbeda yang valid, termasuk Salib, T, Z, dan L.' },
+          ],
+        },
+      ],
+    },
+    teacher: {
+      en: {
+        goal: 'Connect 2-D nets, 3-D volume/surface area formulas, and internal Pythagoras diagonals (s√2, s√3) across primary, middle, and high school.',
+        time: '35–45 minutes depending on grade band (primary focuses on cube nets; middle on V/A; high school on diagonals AC & AG).',
+        before: ['Have students predict what happens to diagonal length, surface area, and volume when a cube’s edge doubles.'],
+        during: ['In Primary classes, toggle the 4 cube nets and ask which colored squares fold opposite each other.', 'In High School classes, rotate the cube with Show diagonals on so students clearly see right triangle A–C–G standing vertically inside the cube.'],
+        after: ['Compare the 1/3 cone-to-cylinder volume ratio and the k / k² / k³ scaling law across recorded table rows.'],
+        answers: ['Doubling s from 4 to 8 cm: diagonal ×2 (6.93 → 13.86 cm), surface area ×4 (96 → 384 cm²), volume ×8 (64 → 512 cm³).', 'Cylinder vs Cone (r=3, h=6): 169.65 vs 56.55 cm³ → exact ratio 3:1.', 'AC = s√2 and CG = s meet at 90° at C, so AG = √(2s² + s²) = s√3.'],
+        listen: '“The space diagonal of a cube is 2s.” Rotate the 3-D cube to highlight right triangle A–C–G and compare s√3 ≈ 1.73s with 2s.',
+        oneDevice: 'Rotate the 3-D cube slowly on the projector while asking students to identify the right angle at vertex C inside triangle A–C–G.',
+      },
+      id: {
+        goal: 'Menghubungkan jaring-jaring 2-D, rumus volume/luas permukaan 3-D, dan diagonal Pythagoras (s√2, s√3) lintas SD, SMP, dan SMA.',
+        time: '35–45 menit sesuai jenjang (SD fokus jaring-jaring kubus; SMP volume/luas; SMA diagonal ruang AC & AG).',
+        before: ['Minta siswa memprediksi perubahan panjang diagonal, luas permukaan, dan volume saat rusuk kubus digandakan.'],
+        during: ['Di kelas SD, ganti 4 pola jaring-jaring kubus dan tanyakan warna sisi mana yang saling berhadapan saat dilipat.', 'Di kelas SMA, putar kubus dengan diagonal aktif agar siswa melihat jelas segitiga siku-siku A–C–G di dalam ruang kubus.'],
+        after: ['Bandingkan rasio 1/3 volume kerucut terhadap tabung serta hukum skala k / k² / k³ dari baris tabel lab.'],
+        answers: ['Menggandakan s dari 4 ke 8 cm: diagonal ×2 (6,93 → 13,86 cm), luas permukaan ×4 (96 → 384 cm²), volume ×8 (64 → 512 cm³).', 'Tabung vs Kerucut (r=3, h=6): 169,65 vs 56,55 cm³ → rasio tepat 3:1.', 'AC = s√2 dan CG = s tegak lurus di C, sehingga AG = √(2s² + s²) = s√3.'],
+        listen: '“Diagonal ruang kubus panjangnya 2s.” Putar kubus 3-D untuk menyorot segitiga siku-siku A–C–G dan bandingkan s√3 ≈ 1,73s dengan 2s.',
+        oneDevice: 'Putar kubus 3-D perlahan di proyektor sambil meminta siswa menunjuk sudut siku-siku pada titik C di dalam segitiga A–C–G.',
+      },
     },
   },
 };
