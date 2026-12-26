@@ -202,3 +202,7 @@ Dewi warned that other agents might be working on this repo simultaneously and a
    - Computer Science: *Image Convolution & Filters*, *RLE & Huffman Compression*
    - Primary Social Science & Finance: *Barter vs Money / Village Market*, *Discounts, Tax & Change*
    - Plus high-search-demand candidates awaiting Dewi's pick: *Build an Atom*, *Food Tests (Biuret/Benedict/Lugol)*, *Vernier Caliper & Micrometer*, *Flame Test*.
+7. **Remote PR checkpoint • 26 December 2026, 09:03 WIB**:
+   - Staged all 39 files on `feat/chem-bio-labs`, confirmed `git diff --cached --check` exited 0 with no whitespace issues, committed `afdf359` (*Add 8 bilingual Chemistry & Biology labs (396 sims, 281 labs)*), and pushed `origin/feat/chem-bio-labs`.
+   - Opened **PR #11** (`https://github.com/listyantidewi1/all-science-sims/pull/11`, `feat/chem-bio-labs` → `feat/microscope-slides`). Verified live GitHub state via `gh pr list`: both **PR #10** (`feat/microscope-slides` → `main`) and **PR #11** (`feat/chem-bio-labs` → `feat/microscope-slides`) report `mergeable: MERGEABLE`. `main` remains untouched at `8d6610f`.
+   - **Resume here:** Before editing anything, re-check `gh pr list`, `gh issue list`, and `git fetch origin`. Do **not** merge PR #10 or PR #11 or push to `main` without Dewi's approval; do **not** edit `stoichiometry`, `solubility`, or `radioactive-decay` (Issue #9). Write every small step, test attempt, failure, fix, commit SHA, and PR URL into this file as you go.
