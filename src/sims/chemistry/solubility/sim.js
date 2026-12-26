@@ -1,6 +1,7 @@
 import { createCanvas, loop } from '../../../lib/canvas.js';
 import { slider, select, button, row } from '../../../lib/controls.js';
 import { labPanel } from '../../../lib/lab.js';
+import { localNumbers, num, tr } from '../../../i18n/index.js';
 
 // Solubility (g per 100 g water) at temperature T (°C). Approximated curves.
 // Piecewise-linear interpolation through tabulated [T, solubility] points.
@@ -17,10 +18,10 @@ function interp(points) {
 // CuSO₄ (anhydrous basis), literature values: 14.3 g/100 g at 0 °C, 20.7 at 20, 28.5 at 40, 40 at 60, 55 at 80, 75.4 at 100.
 const CUSO4_DATA = [[0, 14.3], [20, 20.7], [40, 28.5], [60, 40], [80, 55], [100, 75.4]];
 const SOLUTES = {
-  KNO3:  { name: 'KNO₃ (potassium nitrate)', curve: (T) => 13 + 1.05 * T + 0.012 * T * T, color: '#fbbf24' },
-  NaCl:  { name: 'NaCl (table salt)',          curve: (T) => 35.7 + 0.05 * T,             color: '#e2e8f0' },
-  CuSO4: { name: 'CuSO₄ (copper sulfate)',     curve: interp(CUSO4_DATA),                 color: '#22d3ee' },
-  Sugar: { name: 'Sugar (sucrose)',            curve: (T) => 180 + 1.7 * T,                color: '#fef3c7' },
+  KNO3:  { name: { en: 'KNO₃ (potassium nitrate)', id: 'KNO₃ (kalium nitrat)' }, curve: (T) => 13 + 1.05 * T + 0.012 * T * T, color: '#fbbf24' },
+  NaCl:  { name: { en: 'NaCl (table salt)', id: 'NaCl (garam dapur)' }, curve: (T) => 35.7 + 0.05 * T,             color: '#e2e8f0' },
+  CuSO4: { name: { en: 'CuSO₄ (copper sulfate)', id: 'CuSO₄ (tembaga(II) sulfat)' }, curve: interp(CUSO4_DATA),                 color: '#22d3ee' },
+  Sugar: { name: { en: 'Sugar (sucrose)', id: 'Gula (sukrosa)' }, curve: (T) => 180 + 1.7 * T,                color: '#fef3c7' },
 };
 
 export function mount(rootEl) {
@@ -90,17 +91,17 @@ export function mount(rootEl) {
     // Label
     ctx.fillStyle = 'rgba(120,130,150,0.95)';
     ctx.font = 'bold 13px system-ui, -apple-system, Roboto, sans-serif';
-    ctx.fillText(`${params.waterGrams} g H₂O at ${params.temp}°C`, bX, bY - 10);
+    ctx.fillText(tr({ en: `${params.waterGrams} g H₂O at ${params.temp}°C`, id: `${params.waterGrams} g H₂O pada ${params.temp}°C` }), bX, bY - 10);
 
     // status banner
     const sol = solubility() * params.waterGrams / 100;
-    let status = 'Unsaturated';
+    let status = { en: 'Unsaturated', id: 'Tidak jenuh' };
     let statusColor = '#10b981';
-    if (params.addedG > sol) { status = 'Saturated + deposit'; statusColor = '#ef4444'; }
-    else if (Math.abs(params.addedG - sol) < 0.5) { status = 'Saturated'; statusColor = '#f59e0b'; }
+    if (params.addedG > sol) { status = { en: 'Saturated + deposit', id: 'Jenuh + endapan' }; statusColor = '#ef4444'; }
+    else if (Math.abs(params.addedG - sol) < 0.5) { status = { en: 'Saturated', id: 'Jenuh' }; statusColor = '#f59e0b'; }
     ctx.fillStyle = statusColor;
     ctx.font = 'bold 14px system-ui, -apple-system, Roboto, sans-serif';
-    ctx.fillText(status, bX, bY + bH + 22);
+    ctx.fillText(tr(status), bX, bY + bH + 22);
 
     // Solubility curve
     const gX = bX + bW + 60, gY = bY, gW = W - gX - 30, gH = bH;
@@ -148,64 +149,87 @@ export function mount(rootEl) {
     // axis labels
     ctx.fillStyle = 'rgba(120,130,150,0.8)';
     ctx.font = '11px system-ui, -apple-system, Roboto, sans-serif';
-    ctx.fillText('Solubility (g / 100g H₂O)', gX - 30, gY - 6);
-    ctx.fillText('Temperature (°C)', gX + gW - 100, gY + gH + 16);
+    ctx.fillText(tr({ en: 'Solubility (g / 100g H₂O)', id: 'Kelarutan (g / 100g H₂O)' }), gX - 30, gY - 10);
+    const tempText = tr({ en: 'Temperature (°C)', id: 'Suhu (°C)' });
+    ctx.fillText(tempText, gX + gW - ctx.measureText(tempText).width, gY + gH + 16);
 
     // info
     cv.readout(bX + bW - 220, bY, 220, 70);
     ctx.fillStyle = '#fff';
     ctx.font = 'bold 12px system-ui, -apple-system, Roboto, sans-serif';
-    ctx.fillText(`Limit: ${(solubility() * params.waterGrams / 100).toFixed(1)} g`, bX + bW - 210, bY + 18);
-    ctx.fillText(`Added: ${params.addedG.toFixed(1)} g`, bX + bW - 210, bY + 36);
-    ctx.fillText(`Dissolved: ${dissolvedG().toFixed(1)}, Deposit: ${depositG().toFixed(1)} g`, bX + bW - 210, bY + 54);
+    const limit = solubility() * params.waterGrams / 100;
+    // Can pass 1000, where num() would add a thousands separator to the English text.
+    const limitText = localNumbers(limit.toFixed(1), limit);
+    ctx.fillText(tr({ en: `Limit: ${limitText} g`, id: `Batas: ${limitText} g` }), bX + bW - 210, bY + 18);
+    ctx.fillText(tr({ en: `Added: ${num(params.addedG, 1)} g`, id: `Ditambahkan: ${num(params.addedG, 1)} g` }), bX + bW - 210, bY + 36);
+    const dissolvedText = num(dissolvedG(), 1), depositText = num(depositG(), 1);
+    ctx.fillText(tr({ en: `Dissolved: ${dissolvedText}, Deposit: ${depositText} g`, id: `Terlarut: ${dissolvedText}, Endapan: ${depositText} g` }), bX + bW - 210, bY + 54);
   }
 
   // controls
   const solSel = select({
-    label: 'Solute',
+    label: { en: 'Solute', id: 'Zat terlarut' },
     options: Object.entries(SOLUTES).map(([k, v]) => ({ value: k, label: v.name })),
     value: params.solute,
     onChange: (v) => { params.solute = v; },
   });
   const tempS = slider({
-    label: 'Temperature (°C)', min: 0, max: 100, step: 1, value: params.temp,
+    label: { en: 'Temperature (°C)', id: 'Suhu (°C)' }, min: 0, max: 100, step: 1, value: params.temp,
     onInput: (v) => { params.temp = v; },
   });
   const waterS = slider({
-    label: 'Water (g)', min: 50, max: 300, step: 5, value: params.waterGrams,
+    label: { en: 'Water (g)', id: 'Air (g)' }, min: 50, max: 300, step: 5, value: params.waterGrams,
     onInput: (v) => { params.waterGrams = v; },
   });
   const addedS = slider({
-    label: 'Solute added (g)', min: 0, max: 300, step: 1, value: params.addedG,
+    label: { en: 'Solute added (g)', id: 'Zat terlarut ditambahkan (g)' }, min: 0, max: 300, step: 1, value: params.addedG,
     onInput: (v) => { params.addedG = v; },
   });
   const spoonB = button({ label: '+5 g', primary: true, onClick: () => {
     params.addedG = Math.min(300, params.addedG + 5);
     addedS.value = params.addedG;
   } });
-  const clearB = button({ label: 'Pour out', onClick: () => { params.addedG = 0; addedS.value = 0; } });
+  const clearB = button({ label: { en: 'Pour out', id: 'Buang larutan' }, onClick: () => { params.addedG = 0; addedS.value = 0; } });
 
   ctrlPanel.append(solSel.el, tempS.el, waterS.el, addedS.el, row(spoonB, clearB));
 
   // Lab — measure solubility curves and find where solutions saturate.
   const lab = labPanel({
-    title: 'Solubility lab — solubility vs temperature',
+    title: { en: 'Solubility lab — solubility vs temperature', id: 'Lab kelarutan: kelarutan terhadap suhu' },
     filename: 'solubility-lab.csv',
     columns: [
-      { key: 'solute', label: 'solute' },
+      { key: 'solute', label: { en: 'solute', id: 'zat terlarut' } },
       { key: 'T',      label: 'T (°C)',  format: (v) => v.toFixed(0) },
-      { key: 'sol',    label: 'g/100g water', format: (v) => v.toFixed(1) },
+      { key: 'sol',    label: { en: 'g/100g water', id: 'g/100g air' }, format: (v) => v.toFixed(1) },
     ],
     procedure: [
-      'Pick KNO₃. Sweep T = 0, 20, 40, 60, 80 °C. Record each solubility.',
-      'KNO₃ rises steeply with T. Plot solubility vs T — strongly concave.',
-      'Switch to NaCl. Sweep the same T values. NaCl is nearly flat — barely T-dependent.',
-      'Sugar: very high solubility, scales linearly.',
-      'CuSO₄: moderate increase. Useful for crystal-growing demos (cool to crystallize).',
+      {
+        en: 'Pick KNO₃. Sweep T = 0, 20, 40, 60, 80 °C. Record each solubility.',
+        id: 'Pilih KNO₃. Atur T = 0, 20, 40, 60, 80 °C secara berurutan. Catat kelarutannya setiap kali.',
+      },
+      {
+        en: 'KNO₃ rises steeply with T. Plot solubility vs T — strongly concave.',
+        id: 'Kelarutan KNO₃ naik tajam terhadap T. Buat grafik kelarutan terhadap T: kurvanya sangat melengkung.',
+      },
+      {
+        en: 'Switch to NaCl. Sweep the same T values. NaCl is nearly flat — barely T-dependent.',
+        id: 'Ganti ke NaCl. Pakai nilai T yang sama. Kurva NaCl hampir datar, hampir tidak bergantung pada T.',
+      },
+      {
+        en: 'Sugar: very high solubility, scales linearly.',
+        id: 'Gula: kelarutannya sangat tinggi dan naik secara linear.',
+      },
+      {
+        en: 'CuSO₄: moderate increase. Useful for crystal-growing demos (cool to crystallize).',
+        id: 'CuSO₄: naik sedang. Cocok untuk demo menumbuhkan kristal (dinginkan agar mengkristal).',
+      },
     ],
-    predict: 'You dissolve 60 g KNO₃ in 100 g water at 60 °C. As you cool to 20 °C, how much will crystallize out?',
+    predict: {
+      en: 'You dissolve 60 g KNO₃ in 100 g water at 60 °C. As you cool to 20 °C, how much will crystallize out?',
+      id: 'Kamu melarutkan 60 g KNO₃ dalam 100 g air pada 60 °C. Saat didinginkan sampai 20 °C, berapa gram yang akan mengkristal?',
+    },
     source: () => ({
-      solute: SOLUTES[params.solute].name,
+      solute: tr(SOLUTES[params.solute].name),
       T: params.temp,
       sol: SOLUTES[params.solute].curve(params.temp),
     }),

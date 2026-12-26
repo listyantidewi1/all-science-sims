@@ -40,6 +40,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- **Stoichiometry & Limiting Reagent**, **Solubility & Saturation** and **Radioactive Decay & Half-Life**: the controls, picture labels, tooltips and labs are now in Indonesian on the `/id/` pages. In Stoichiometry the texts on the cards no longer run into each other.
 - **Derivative & Tangent Line**, **Riemann Sums & Definite Integral**, and **Newton's Method** now accept any typed function of `x` (plus extra parameter sliders) via `src/lib/mathinput.js`, upgraded to the full sim standard with bilingual virtual labs, quizzes, and teacher notes.
 - **Six high-traffic middle/high school sims upgraded to the full sim standard** (complete English & Indonesian controls/readouts/labs, quizzes, teacher notes, and 360 px mobile & keyboard polish): **Series & Parallel Circuits**, **pH Indicator Lab** (with natural red-cabbage indicator and [H⁺]/[OH⁻]), **Punnett Square**, **Projectile Motion**, **Hooke's Law**, and **Slope-Intercept y = mx + b**.
 
