@@ -446,6 +446,14 @@ import flowerPollination from '../sims/biology/flower-pollination/manifest.js';
 import plantTranspiration from '../sims/biology/plant-transpiration/manifest.js';
 import ecologicalSuccession from '../sims/biology/ecological-succession/manifest.js';
 
+import lawOfSinesCosines from '../sims/mathematics/law-of-sines-cosines/manifest.js';
+import eigenvalues from '../sims/mathematics/eigenvalues/manifest.js';
+import soilErosion from '../sims/earth-space/soil-erosion/manifest.js';
+import imageConvolution from '../sims/computer-science/image-convolution/manifest.js';
+import compression from '../sims/computer-science/compression/manifest.js';
+import barterVsMoney from '../sims/social-science/barter-vs-money/manifest.js';
+import discountsTaxChange from '../sims/finance/discounts-tax-change/manifest.js';
+
 export const SIMS = [
   projectileMotion, pendulum, wavesOnString, electricField, newtonsCradle, lenses, springsShm,
   doublePendulum, doppler, diffraction, buoyancy, orbitalMech, rlcResonance,
@@ -562,6 +570,7 @@ export const SIMS = [
   rotationalDynamics, thermodynamicProcesses, kirchhoffLaws, collisions2d, opticalInstruments,
   isotopes, redox, solubilityProduct, naturalIndicators,
   bloodTypes, flowerPollination, plantTranspiration, ecologicalSuccession,
+  lawOfSinesCosines, eigenvalues, soilErosion, imageConvolution, compression, barterVsMoney, discountsTaxChange,
 ];
 
 export const SIMS_BY_ID = Object.fromEntries(SIMS.map((s) => [`${s.subject}/${s.id}`, s]));

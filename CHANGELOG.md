@@ -11,6 +11,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **Seven new bilingual labs across Mathematics, Earth & Space, Computer Science, Social Science, and Finance** plus a major 3D Nets & Cube Diagonals extension — crossing **400+ simulations**:
+  - **Law of Sines & Cosines** (`mathematics/law-of-sines-cosines`, grades 9–12): SAS/SSS/SSA triangle solver with swinging radius arc illustrating 0, 1, or 2 triangles in the ambiguous case.
+  - **Eigenvalues & Eigenvectors** (`mathematics/eigenvalues`, grades 11–12 & university): interactive 2×2 transformation dragging unit vector $\mathbf{v}$ onto real eigenspaces, plus repeated shear and complex rotation cases.
+  - **Soil Erosion & Terracing** (`earth-space/soil-erosion`, grades 5–10): hillside rainstorm comparing bare soil, down-slope furrows, contour planting, terraced slopes (*terasering*), and dense forest with live runoff-jar clarity and infiltration.
+  - **Image Convolution & Filters** (`computer-science/image-convolution`, grades 8–12 & university): 3×3 sliding convolution kernel over 10×10 grayscale images inspecting all 9 multiply-accumulate terms.
+  - **RLE & Huffman Compression** (`computer-science/compression`, grades 8–12 & university): live binary Huffman prefix tree comparing 8-bit ASCII, RLE, Huffman payload bits, and the Shannon entropy limit on presets or custom text.
+  - **Barter vs Money (Village Market)** (`social-science/barter-vs-money`, grades 3–6): primary village market demonstrating double coincidence of wants, barter deadlocks, and 2-step coin exchange.
+  - **Discounts, Tax & Change** (`finance/discounts-tax-change`, grades 4–7): Rupiah & Dollar shop checkout comparing discounts, 11% PPN/sales tax, calculation-order commutativity, and exact banknote/coin change.
+  - Extended **Surface Area, Volume & 3D Nets** (`mathematics/solids-volume`, grades 5–12) with a dedicated Cube mode, four color-coded cube nets (Cross, T, Z, L), 3D face & space diagonals ($s\sqrt{2}$ and $s\sqrt{3}$), full Indonesian localization, quiz, and teacher notes.
+  The catalog now has **403 simulations** and **288 labs**.
+
 - **Eight new bilingual Chemistry & Biology labs** (full sim standard with virtual labs, quizzes with explanations, teacher notes, Indonesian *kamu* & decimal commas):
   - **Isotopes & Weighted Atomic Mass** (`chemistry/isotopes`, grades 8–11): balance fulcrum, schematic nuclei, and mass spectrum across Cl, B, C, Cu, and Br using IUPAC masses.
   - **Redox & Oxidation Numbers** (`chemistry/redox`, grades 10–12): animated electron-transfer arcs, oxidation-number ladder, and balanced half-reactions across six classic reactions.
