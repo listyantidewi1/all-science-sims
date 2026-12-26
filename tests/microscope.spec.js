@@ -26,10 +26,15 @@ const look = (page) => page.locator('.sim-stage canvas').evaluate(async (canvas)
 });
 
 test('every slide shows a photograph at every power', async ({ page }) => {
-  test.setTimeout(90_000);
+  test.setTimeout(180_000);
   const errors = trackErrors(page);
   await open(page);
-  for (const slide of ['letter', 'onion', 'stem', 'blood', 'paramecium', 'cheek', 'pondwater']) {
+  const allSlides = [
+    'letter', 'onion', 'mitosis', 'stem', 'monocot-stem', 'woody-stem', 'dicot-leaf', 'stomata', 'dicot-root', 'monocot-root',
+    'blood', 'cheek', 'skeletal-muscle', 'cardiac-muscle', 'smooth-muscle', 'compact-bone', 'cartilage', 'trachea', 'motor-neuron', 'adipose',
+    'paramecium', 'pondwater', 'bacteria',
+  ];
+  for (const slide of allSlides) {
     await page.getByLabel('Slide', { exact: true }).selectOption(slide);
     for (const objective of ['0', '1', '2', '3']) {
       await page.getByLabel('Objective lens').selectOption(objective);
@@ -111,6 +116,9 @@ test('is in Indonesian, with decimal commas, and names its sources', async ({ pa
   await expect(page.locator('.sim-stage')).toContainText('Perbesaran total: 10× × 40× = 400×');
   await expect(page.locator('.sim-stage')).toContainText('0,375 mm = 375 µm');
   await expect(page.locator('.sim-stage a[href*="commons.wikimedia.org"]')).toContainText('CC BY 4.0');
+  await expect(page.locator('.sim-stage select optgroup')).toHaveCount(3);
+  await page.getByLabel('Preparat', { exact: true }).selectOption('bacteria');
+  await expect(page.locator('.sim-stage a[href*="commons.wikimedia.org"]')).toContainText('CC0');
 });
 
 test('a link to the onion with the strongest lens opens at the same place', async ({ page, context }) => {

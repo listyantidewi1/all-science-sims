@@ -4,7 +4,7 @@ import { dragHandle } from '../../../lib/handle.js';
 import { labPanel } from '../../../lib/lab.js';
 import { registerParam } from '../../../lib/params.js';
 import { getLocale, num as numberText, tr } from '../../../i18n/index.js';
-import { SLIDES, CREDITS } from './slides.js';
+import { SLIDES, SLIDE_GROUPS, CREDITS } from './slides.js';
 import { createView } from './view.js';
 
 const T = (en, id) => (getLocale() === 'id' ? id : en);
@@ -374,8 +374,16 @@ export function mount(rootEl) {
   // ---- Controls
   const slideSel = select({
     label: T('Slide', 'Preparat'), key: 'slide', value: params.slide,
-    options: Object.entries(SLIDES).map(([value, s]) => ({ value, label: tr(s.name) })),
-    onChange: (v) => { params.slide = v; params.x = 0; params.y = 0; if (slide().range?.[params.obj]) { const [x0, x1, y0, y1] = limits(); params.x = (x0 + x1) / 2; params.y = (y0 + y1) / 2; } lensOrSlideChanged(); },
+    options: SLIDE_GROUPS.map((g) => ({
+      label: g.label,
+      options: g.slides.map((value) => ({ value, label: SLIDES[value].name })),
+    })),
+    onChange: (v) => {
+      params.slide = v; params.x = 0; params.y = 0;
+      if (slide().range?.[params.obj]) { const [x0, x1, y0, y1] = limits(); params.x = (x0 + x1) / 2; params.y = (y0 + y1) / 2; }
+      lensOrSlideChanged();
+      if (!navigator.connection?.saveData) view.loadAll([slide()], () => alive);
+    },
   });
   const objSel = select({
     label: T('Objective lens', 'Lensa objektif'), key: 'objective', value: String(params.obj),
@@ -479,10 +487,10 @@ export function mount(rootEl) {
   let shown = '', dirty = true, alive = true;
   function tryAgain() { view.retry(); dirty = true; }
   window.addEventListener('online', tryAgain);
-  // Once the first slide is there, fetch the others while the student looks: later the connection may be gone.
+  // Preload the active slide's other objectives gently so switching lenses feels instant without downloading all 23 slides upfront.
   const restLater = setTimeout(() => {
-    if (!navigator.connection?.saveData) view.loadAll(Object.values(slides), () => alive);
-  }, 4000);
+    if (!navigator.connection?.saveData) view.loadAll([slide()], () => alive);
+  }, 2000);
   const animator = loop((dt) => {
     if (focusing) {
       focusing.t = Math.min(1, focusing.t + (animator.reduceMotion ? 1 : dt / 0.6));

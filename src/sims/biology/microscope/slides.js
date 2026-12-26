@@ -156,7 +156,359 @@ export const SLIDES = {
     },
     credit: 'inat',
   },
+  mitosis: {
+    name: { en: 'Onion root tip (mitosis)', id: 'Ujung akar bawang bombai (mitosis)' },
+    z: 16, reach: 1000, blob: '#b4487e',
+    range: { 2: [-340, 340, -110, 110], 3: [-55, 55, -1, 1] },
+    layers: [
+      sprite('mitosis-40', 2.637, 0, 0, 0, { at: [0, 1] }),
+      sprite('mitosis-100', 1.055, 0, 0, 0, { at: [2] }),
+      sprite('mitosis-400', 0.264, 0, 0, 0, { at: [3] }),
+    ],
+    labels: [
+      [0, 360, { en: 'root cap', id: 'tudung akar' }, [0, 1]],
+      [0, 60, { en: 'growing tip (meristem)', id: 'ujung tumbuh (meristem)' }, [0, 1, 2]],
+      [-36, 4, { en: 'anaphase (separating chromosomes)', id: 'anafase (kromosom memisah)' }, [3]],
+      [36, -40, { en: 'prophase (coiled chromosomes)', id: 'profase (kromosom memadat)' }, [3]],
+      [-10, -14, { en: 'interphase nucleus', id: 'inti interfase' }, [3]],
+      [25, 2, WALL, [3]],
+    ],
+    note: {
+      en: 'Lengthwise cut through the growing tip of an onion root (Allium), stained so dividing chromosomes stand out in dark magenta. Switch up to 100× to see cells caught in prophase and anaphase.',
+      id: 'Irisan membujur ujung tumbuh akar bawang bombai (Allium), diwarnai agar kromosom yang sedang membelah tampak ungu tua. Naikkan ke lensa 100× untuk melihat sel pada tahap profase dan anafase.',
+    },
+    credit: 'bcc',
+  },
+  'dicot-leaf': {
+    name: { en: 'Dicot leaf, cut across', id: 'Daun dikotil, irisan melintang' },
+    z: -24, reach: 1100, blob: '#4c9973',
+    range: { 2: [-340, 340, -110, 110], 3: [-55, 55, -1, 1] },
+    layers: [
+      sprite('leaf-40', 2.637, 0, 0, 0, { at: [0, 1] }),
+      sprite('leaf-100', 1.055, 0, 0, 0, { at: [2] }),
+      sprite('leaf-400', 0.264, 0, 0, 0, { at: [3] }),
+    ],
+    labels: [
+      [-60, 120, { en: 'midrib vein', id: 'tulang daun utama' }, [0, 1]],
+      [0, -155, { en: 'upper epidermis', id: 'epidermis atas' }, [2]],
+      [-110, -55, { en: 'palisade mesophyll', id: 'mesofil palisade' }, [2]],
+      [110, 85, { en: 'spongy mesophyll', id: 'mesofil spons' }, [2]],
+      [0, 165, { en: 'lower epidermis', id: 'epidermis bawah' }, [2]],
+      [-10, -64, { en: 'upper epidermis', id: 'epidermis atas' }, [3]],
+      [-24, -22, { en: 'palisade mesophyll', id: 'mesofil palisade' }, [3]],
+      [20, 32, { en: 'spongy mesophyll', id: 'mesofil spons' }, [3]],
+      [-14, 42, { en: 'air space', id: 'rongga udara' }, [3]],
+      [4, 62, { en: 'lower epidermis', id: 'epidermis bawah' }, [3]],
+    ],
+    note: {
+      en: 'Cross-sections of broad dicot leaves (privet at 4×–40×, lilac at 100×). Tall palisade cells near the sunlit upper surface trap light, while loose spongy cells below leave air spaces for gases.',
+      id: 'Irisan melintang daun dikotil (Ligustrum pada 4×–40×, Syringa pada 100×). Sel palisade yang tegak di dekat permukaan atas menangkap cahaya, sedangkan sel spons yang longgar di bawahnya menyisakan rongga udara untuk pertukaran gas.',
+    },
+    credit: 'bcc',
+  },
+  stomata: {
+    name: { en: 'Leaf stomata and guard cells', id: 'Stomata dan sel penjaga daun' },
+    z: 44, reach: 600, blob: '#3e8e6e',
+    range: { 2: [-340, 340, -110, 110], 3: [-55, 55, -1, 1] },
+    layers: [
+      sprite('stomata-100', 1.055, 0, 0, 0, { at: [0, 1, 2] }),
+      sprite('stomata-400', 0.264, 0, 0, 0, { at: [3] }),
+    ],
+    labels: [
+      [0, -145, { en: 'epidermis', id: 'epidermis' }, [0, 1, 2]],
+      [0, 60, { en: 'mesophyll', id: 'mesofil' }, [1, 2]],
+      [54, 42, { en: 'guard cells (stoma)', id: 'sel penjaga (stomata)' }, [3]],
+      [42, 6, { en: 'substomatal air space', id: 'ruang udara stomata' }, [3]],
+      [-35, 18, { en: 'lower epidermis', id: 'epidermis bawah' }, [3]],
+      [-56, -42, { en: 'spongy mesophyll', id: 'mesofil spons' }, [3]],
+    ],
+    note: {
+      en: 'Cross-sections of leaf epidermis showing tiny pores (stomata) bordered by pairs of guard cells. At 100× you can see a stoma opening into an air chamber beneath the lower skin of a Ligustrum leaf.',
+      id: 'Irisan melintang epidermis daun yang memperlihatkan pori kecil (stomata) yang diapit sepasang sel penjaga. Pada lensa 100× tampak stomata yang membuka ke ruang udara di bawah epidermis bawah daun Ligustrum.',
+    },
+    credit: 'bcc',
+  },
+  'monocot-stem': {
+    name: { en: 'Corn stem, cut across (monocot)', id: 'Batang jagung (Zea), monokotil' },
+    z: -32, reach: 1000, blob: '#7a5fa8',
+    range: { 2: [-340, 340, -110, 110], 3: [-55, 55, -1, 1] },
+    layers: [
+      sprite('mstem-40', 2.637, 0, 0, 0, { at: [0, 1] }),
+      sprite('mstem-100', 1.055, 0, 0, 0, { at: [2] }),
+      sprite('mstem-400', 0.264, 0, 0, 0, { at: [3] }),
+    ],
+    labels: [
+      [0, -340, { en: 'epidermis', id: 'epidermis' }, [0, 1]],
+      [150, 80, { en: 'scattered vascular bundles', id: 'berkas pengangkut tersebar' }, [0, 1, 2]],
+      [10, 22, { en: 'xylem vessel', id: 'pembuluh xilem' }, [3]],
+      [-16, -24, { en: 'phloem', id: 'floem' }, [3]],
+      [66, 4, { en: 'bundle sheath', id: 'seludang berkas' }, [3]],
+      [-72, 18, { en: 'ground tissue', id: 'jaringan dasar' }, [3]],
+    ],
+    note: {
+      en: 'Cross-sections of a corn stem (Zea mays). Unlike the dicot clover stem whose bundles form a ring, a monocot stem scatters its vascular bundles throughout the ground tissue.',
+      id: 'Irisan melintang batang jagung (Zea mays). Berbeda dengan batang dikotil semanggi yang berkas pengangkutnya melingkar, batang monokotil memiliki berkas pengangkut yang tersebar di seluruh jaringan dasar.',
+    },
+    credit: 'bcc',
+  },
+  'dicot-root': {
+    name: { en: 'Buttercup root, cut across (dicot)', id: 'Akar Ranunculus (dikotil), irisan melintang' },
+    z: 22, reach: 900, blob: '#9c4c86',
+    range: { 2: [-340, 340, -110, 110], 3: [-55, 55, -1, 1] },
+    layers: [
+      sprite('droot-40', 2.637, 0, 0, 0, { at: [0, 1] }),
+      sprite('droot-100', 1.055, 0, 0, 0, { at: [2] }),
+      sprite('droot-400', 0.264, 0, 0, 0, { at: [3] }),
+    ],
+    labels: [
+      [0, 0, { en: 'central vascular cylinder', id: 'silinder pusat (stele)' }, [0, 1]],
+      [-300, -120, { en: 'cortex', id: 'korteks' }, [0, 1, 2]],
+      [115, -55, { en: 'vascular cylinder', id: 'silinder pusat' }, [2]],
+      [-12, 0, { en: 'xylem (star shape)', id: 'xilem (bentuk bintang)' }, [3]],
+      [28, -22, { en: 'phloem', id: 'floem' }, [3]],
+      [58, 12, { en: 'endodermis', id: 'endodermis' }, [3]],
+      [-74, -20, { en: 'cortex with starch grains', id: 'korteks berisi butir pati' }, [3]],
+    ],
+    note: {
+      en: 'Cross-sections of a buttercup root (Ranunculus), a classic dicot root. Purple starch grains fill the cortex, and thick-walled red xylem forms a star right in the middle.',
+      id: 'Irisan melintang akar Ranunculus, contoh khas akar dikotil. Butir pati berwarna ungu memenuhi korteks, dan pembuluh xilem berdinding tebal berwarna merah membentuk bintang tepat di tengah.',
+    },
+    credit: 'bcc',
+  },
+  'monocot-root': {
+    name: { en: 'Corn root, cut across (monocot)', id: 'Akar jagung (Zea), monokotil' },
+    z: -14, reach: 900, blob: '#489d8b',
+    range: { 2: [-340, 340, -110, 110], 3: [-55, 55, -1, 1] },
+    layers: [
+      sprite('mroot-40', 2.637, 0, 0, 0, { at: [0, 1] }),
+      sprite('mroot-100', 1.055, 0, 0, 0, { at: [2] }),
+      sprite('mroot-400', 0.264, 0, 0, 0, { at: [3] }),
+    ],
+    labels: [
+      [0, 0, { en: 'pith', id: 'empulur' }, [0, 1, 2]],
+      [210, 0, { en: 'cortex', id: 'korteks' }, [1, 2]],
+      [48, 0, { en: 'pith', id: 'empulur' }, [3]],
+      [32, 42, { en: 'xylem vessel', id: 'pembuluh xilem' }, [3]],
+      [-54, 6, { en: 'endodermis', id: 'endodermis' }, [3]],
+      [-96, -20, { en: 'cortex', id: 'korteks' }, [3]],
+    ],
+    note: {
+      en: 'Cross-sections of a corn root (Zea mays). Compare it with the dicot buttercup root: here a wide pith fills the centre, surrounded by a ring of large xylem vessels.',
+      id: 'Irisan melintang akar jagung (Zea mays). Bandingkan dengan akar dikotil Ranunculus: di sini empulur yang lebar mengisi bagian tengah, dikelilingi cincin pembuluh xilem yang besar.',
+    },
+    credit: 'bcc',
+  },
+  'woody-stem': {
+    name: { en: 'Woody stem with growth rings', id: 'Batang berkayu (lingkaran tahun)' },
+    z: 38, reach: 1000, blob: '#2f8c7a',
+    range: { 2: [-340, 340, -110, 110], 3: [-455, 455, -225, 225] },
+    layers: [
+      sprite('woody-40', 2.637, 0, 0, 0, { at: [0, 1] }),
+      sprite('woody-100', 1.055, 0, 0, 0, { at: [2, 3] }),
+    ],
+    labels: [
+      [0, -180, { en: 'annual growth rings', id: 'lingkaran tahun' }, [0, 1]],
+      [0, 480, { en: 'bark and phloem', id: 'kulit kayu dan floem' }, [0, 1]],
+      [-420, -140, { en: 'pith', id: 'empulur' }, [2]],
+      [-18, -32, { en: 'xylem vessels', id: 'pembuluh xilem' }, [2, 3]],
+      [60, 62, { en: 'medullary ray', id: 'jari-jari empulur' }, [2, 3]],
+      [-115, 20, { en: 'annual ring border', id: 'batas lingkaran tahun' }, [2, 3]],
+    ],
+    note: {
+      en: 'Cross-sections of young woody tree stems (basswood at 4×–10×, tulip tree at 40×–100×). Each growing season adds a ring of wide spring xylem vessels followed by denser late-season wood.',
+      id: 'Irisan melintang batang pohon berkayu muda (Tilia pada 4×–10×, Liriodendron pada 40×–100×). Setiap musim tumbuh menambah satu lingkaran pembuluh xilem besar yang diikuti kayu musim akhir yang lebih rapat.',
+    },
+    credit: 'bcc',
+  },
+  'skeletal-muscle': {
+    name: { en: 'Skeletal (striated) muscle', id: 'Otot rangka (lurik)' },
+    z: -28, reach: 1500, blob: '#d84f8e',
+    range: { 3: [-190, 190, -75, 75] },
+    layers: [
+      { kind: 'repeat', file: 'skel-100', u: 0.522, at: [0, 1, 2] },
+      sprite('skel-200', 0.527, 0, 0, 0, { at: [3] }),
+    ],
+    labels: [
+      [88, 12, { en: 'striated muscle fibre', id: 'serat otot lurik' }, [3]],
+      [74, -22, { en: 'peripheral nucleus', id: 'inti sel di tepi' }, [3]],
+      [114, -46, { en: 'cross-striations', id: 'garis melintang (lurik)' }, [3]],
+    ],
+    note: {
+      en: 'Teased skeletal muscle fibres stained pink and purple. Skeletal muscle cells are long parallel cylinders with dark-and-light stripes (striations) and many nuclei pushed to the edges. The low-power view repeats one photograph seamlessly.',
+      id: 'Serat otot rangka yang diurai dan diwarnai merah muda dan ungu. Sel otot rangka berbentuk silinder panjang sejajar dengan garis gelap-terang (lurik) dan banyak inti di tepinya. Tampilan perbesaran rendah mengulang satu foto secara mulus.',
+    },
+    credit: 'bcc',
+  },
+  'cardiac-muscle': {
+    name: { en: 'Cardiac (heart) muscle', id: 'Otot jantung' },
+    z: 12, reach: 1500, blob: '#c74b78',
+    range: { 3: [-55, 55, -1, 1] },
+    layers: [
+      { kind: 'repeat', file: 'cardiac-100', u: 0.522, at: [0, 1, 2] },
+      sprite('cardiac-400', 0.264, 0, 0, 0, { at: [3] }),
+    ],
+    labels: [
+      [-18, -14, { en: 'branched cardiac fibre', id: 'serat otot jantung bercabang' }, [3]],
+      [34, 24, { en: 'intercalated disc', id: 'diskus interkalaris' }, [3]],
+      [-62, 16, { en: 'striations', id: 'garis lurik' }, [3]],
+    ],
+    note: {
+      en: 'Heart muscle tissue (pink stain at 4×–40×, iron stain at 100×). Unlike skeletal muscle, cardiac fibres branch and meet at dark intercalated discs that pass the heartbeat signal from cell to cell.',
+      id: 'Jaringan otot jantung (pewarna merah muda pada 4×–40×, pewarna besi pada 100×). Berbeda dengan otot rangka, serat otot jantung bercabang dan bertemu di diskus interkalaris gelap yang meneruskan sinyal detak antarsel.',
+    },
+    credit: 'bcc',
+  },
+  'smooth-muscle': {
+    name: { en: 'Smooth muscle', id: 'Otot polos' },
+    z: -48, reach: 1500, blob: '#c956a6',
+    range: { 3: [-55, 55, -1, 1] },
+    layers: [
+      { kind: 'repeat', file: 'smooth-100', u: 0.261, at: [0, 1, 2] },
+      sprite('smooth-400', 0.264, 0, 0, 0, { at: [3] }),
+    ],
+    labels: [
+      [-28, 6, { en: 'spindle-shaped cell', id: 'sel berbentuk gelendong' }, [3]],
+      [22, -18, { en: 'central nucleus', id: 'inti di tengah sel' }, [3]],
+    ],
+    note: {
+      en: 'Smooth muscle from an internal organ wall. Its tapered, spindle-shaped cells have a single central nucleus and no cross-striations. Compare it with skeletal and cardiac muscle.',
+      id: 'Otot polos dari dinding organ dalam. Selnya runcing berbentuk gelendong dengan satu inti di tengah dan tanpa garis lurik. Bandingkan dengan otot rangka dan otot jantung.',
+    },
+    credit: 'bcc',
+  },
+  'compact-bone': {
+    name: { en: 'Compact bone (osteons)', id: 'Tulang kompak (osteon)' },
+    z: 52, reach: 1000, blob: '#8e8a72',
+    range: { 2: [-340, 340, -110, 110], 3: [-55, 55, -1, 1] },
+    layers: [
+      sprite('bone-40', 2.637, 0, 0, 0, { at: [0, 1] }),
+      sprite('bone-100', 1.055, 0, 0, 0, { at: [2] }),
+      sprite('bone-400', 0.264, 0, 0, 0, { at: [3] }),
+    ],
+    labels: [
+      [0, -40, { en: 'osteons (Haversian systems)', id: 'osteon (sistem Havers)' }, [0, 1]],
+      [90, -18, { en: 'central canal', id: 'saluran Havers' }, [2]],
+      [-115, -35, { en: 'osteon', id: 'osteon' }, [2]],
+      [0, -46, { en: 'central (Haversian) canal', id: 'saluran Havers (pusat)' }, [3]],
+      [-40, 12, { en: 'osteocyte lacuna', id: 'lakuna (ruang osteosit)' }, [3]],
+      [34, -8, { en: 'concentric lamellae', id: 'lamela konsentris' }, [3]],
+      [10, 20, { en: 'canaliculi', id: 'kanalikuli' }, [3]],
+    ],
+    note: {
+      en: 'Thinly ground slice of human compact bone. Hard bone is built from cylinders called osteons around central blood-vessel canals, with bone cells tucked inside dark oval spaces (lacunae).',
+      id: 'Irisan tipis tulang kompak manusia yang diasah. Tulang keras tersusun dari silinder bernama osteon yang mengelilingi saluran pembuluh darah (saluran Havers), dengan sel tulang di dalam ruang gelap bernama lakuna.',
+    },
+    credit: 'bcc',
+  },
+  cartilage: {
+    name: { en: 'Hyaline cartilage', id: 'Tulang rawan hialin' },
+    z: -8, reach: 650, blob: '#d876a2',
+    range: { 2: [-340, 340, -110, 110], 3: [-190, 190, -75, 75] },
+    layers: [
+      sprite('cart-100', 1.055, 0, 0, 0, { at: [0, 1, 2] }),
+      sprite('cart-200', 0.527, 0, 0, 0, { at: [3] }),
+    ],
+    labels: [
+      [0, 10, { en: 'hyaline cartilage', id: 'tulang rawan hialin' }, [0, 1, 2]],
+      [-12, 18, { en: 'chondrocyte in lacuna', id: 'kondrosit dalam lakuna' }, [3]],
+      [42, -16, { en: 'cartilage matrix', id: 'matriks tulang rawan' }, [3]],
+      [-18, -55, { en: 'perichondrium', id: 'perikondrium' }, [3]],
+    ],
+    note: {
+      en: 'Cross-section of hyaline cartilage, the smooth flexible tissue that cushions joints and shapes the windpipe. Cartilage cells (chondrocytes) sit inside pale pockets called lacunae.',
+      id: 'Irisan melintang tulang rawan hialin, jaringan halus dan lentur yang melapisi sendi serta membentuk cincin trakea. Sel tulang rawan (kondrosit) berada di dalam rongga pucat bernama lakuna.',
+    },
+    credit: 'bcc',
+  },
+  trachea: {
+    name: { en: 'Ciliated airway lining (trachea)', id: 'Epitel bersilia saluran napas (trakea)' },
+    z: 30, reach: 650, blob: '#d45588',
+    range: { 2: [-340, 340, -110, 110], 3: [-190, 190, -75, 75] },
+    layers: [
+      sprite('trachea-100', 1.055, 0, 0, 0, { at: [0, 1, 2] }),
+      sprite('trachea-200', 0.527, 0, 0, 0, { at: [3] }),
+    ],
+    labels: [
+      [0, -105, { en: 'ciliated airway lining', id: 'epitel bersilia' }, [0, 1, 2]],
+      [0, 40, { en: 'connective tissue', id: 'jaringan ikat' }, [1, 2]],
+      [-68, -16, { en: 'cilia', id: 'silia' }, [3]],
+      [-32, 0, { en: 'columnar epithelium', id: 'epitel silindris' }, [3]],
+      [74, 10, { en: 'hyaline cartilage', id: 'tulang rawan hialin' }, [3]],
+    ],
+    note: {
+      en: 'Cross-section of a mammalian windpipe (trachea). At 100× you can spot the fringe of microscopic hairs (cilia) that sweep mucus and dust up and out of the lungs.',
+      id: 'Irisan melintang batang tenggorok (trakea) mamalia. Pada lensa 100× tampak deretan rambut mikroskopis (silia) yang menyapu lendir dan debu keluar dari paru-paru.',
+    },
+    credit: 'bcc',
+  },
+  'motor-neuron': {
+    name: { en: 'Spinal cord motor neuron', id: 'Neuron motorik sumsum tulang belakang' },
+    z: -36, reach: 650, blob: '#8e68a8',
+    range: { 2: [-340, 340, -110, 110], 3: [-55, 55, -1, 1] },
+    layers: [
+      sprite('neuron-100', 1.055, 0, 0, 0, { at: [0, 1, 2] }),
+      sprite('neuron-400', 0.264, 0, 0, 0, { at: [3] }),
+    ],
+    labels: [
+      [30, 50, { en: 'motor neuron', id: 'neuron motorik' }, [0, 1, 2]],
+      [-16, 4, { en: 'cell body (soma)', id: 'badan sel (soma)' }, [3]],
+      [-8, -4, { en: 'nucleus & nucleolus', id: 'inti sel & nukleolus' }, [3]],
+      [-72, -10, { en: 'dendrite', id: 'dendrit' }, [3]],
+      [74, 30, { en: 'glial cell nucleus', id: 'inti sel glia' }, [3]],
+    ],
+    note: {
+      en: 'Smear from spinal cord grey matter stained violet. The large star-shaped motor neuron has long branches (dendrites and axon) that carry electrical messages, surrounded by tiny dark nuclei of support (glial) cells.',
+      id: 'Apusan materi kelabu sumsum tulang belakang yang diwarnai ungu. Neuron motorik besar berbentuk bintang memiliki juluran panjang (dendrit dan akson) penghantar impuls listrik, dikelilingi inti kecil sel pendukung (glia).',
+    },
+    credit: 'bcc',
+  },
+  adipose: {
+    name: { en: 'Adipose (fat) tissue', id: 'Jaringan lemak (adiposa)' },
+    z: 8, reach: 1500, blob: '#e5b8c2',
+    layers: [
+      { kind: 'repeat', file: 'adipose-400', u: 0.130 },
+    ],
+    labels: [
+      [0, 0, { en: 'fat droplet inside adipocyte', id: 'tetes lemak dalam sel adiposa' }, [2, 3]],
+      [42, 22, { en: 'cell boundary and nucleus', id: 'batas sel dan inti sel' }, [3]],
+    ],
+    note: {
+      en: 'Stained adipose (fat) tissue. Each large cell is almost completely filled by a clear droplet of stored fat, pushing the cytoplasm and nucleus into a thin pink ring at the rim. The sheet repeats one photograph seamlessly.',
+      id: 'Jaringan lemak (adiposa) yang diwarnai. Setiap sel besar hampir seluruhnya diisi tetes lemak bening, mendorong sitoplasma dan inti sel menjadi cincin tipis merah muda di tepi. Lembarannya mengulang satu foto secara mulus.',
+    },
+    credit: 'bcc',
+  },
+  bacteria: {
+    name: { en: 'Bacteria, Gram stain (Streptococcus)', id: 'Bakteri, pewarnaan Gram (Streptococcus)' },
+    z: -54, reach: 1500, blob: '#7a3eb1',
+    layers: [
+      { kind: 'repeat', file: 'bacteria-gram', u: 0.085 },
+    ],
+    labels: [
+      [0, 0, { en: 'Gram-positive cocci (~1 µm)', id: 'kokus Gram-positif (~1 µm)' }, [3]],
+    ],
+    note: {
+      en: 'Gram-stained Streptococcus pneumoniae bacteria. Purple Gram-positive spheres (cocci) are only about 1 µm across — roughly seven times smaller than a red blood cell — so you need the 40× or 100× oil lens to see pairs and short chains clearly. The smear repeats one photograph seamlessly.',
+      id: 'Bakteri Streptococcus pneumoniae dengan pewarnaan Gram. Sel bulat (kokus) Gram-positif berwarna ungu ini lebarnya hanya sekitar 1 µm — kira-kira tujuh kali lebih kecil daripada sel darah merah — jadi kamu perlu lensa 40× atau 100× minyak imersi agar pasangan dan rantai pendeknya tampak jelas. Apusannya mengulang satu foto secara mulus.',
+    },
+    credit: 'cdc',
+  },
 };
+
+export const SLIDE_GROUPS = [
+  {
+    label: { en: 'Basics & Plants', id: 'Dasar & Tumbuhan' },
+    slides: ['letter', 'onion', 'mitosis', 'stem', 'monocot-stem', 'woody-stem', 'dicot-leaf', 'stomata', 'dicot-root', 'monocot-root'],
+  },
+  {
+    label: { en: 'Animal Cells & Tissues', id: 'Sel & Jaringan Hewan' },
+    slides: ['blood', 'cheek', 'skeletal-muscle', 'cardiac-muscle', 'smooth-muscle', 'compact-bone', 'cartilage', 'trachea', 'motor-neuron', 'adipose'],
+  },
+  {
+    label: { en: 'Microorganisms', id: 'Mikroorganisme' },
+    slides: ['paramecium', 'pondwater', 'bacteria'],
+  },
+];
 
 export const CREDITS = {
   bcc: {
@@ -170,5 +522,9 @@ export const CREDITS = {
   cheek: {
     text: { en: 'Photograph: Daliasalloum, Wikimedia Commons (CC BY 4.0), cells cut out', id: 'Foto: Daliasalloum, Wikimedia Commons (CC BY 4.0), sel dipotong dari latarnya' },
     href: 'https://commons.wikimedia.org/wiki/File:Human_epithelial_cells_stained_with_methylene_blue_dye.jpg',
+  },
+  cdc: {
+    text: { en: 'Photograph: Arnold Kaufman, CDC Public Health Image Library #21340 (public domain, CC0)', id: 'Foto: Arnold Kaufman, CDC Public Health Image Library #21340 (domain publik, CC0)' },
+    href: 'https://commons.wikimedia.org/wiki/File:Gram_stain_of_Streptococcus_pneumoniae.jpg',
   },
 };

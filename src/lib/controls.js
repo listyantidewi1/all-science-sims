@@ -109,12 +109,22 @@ export function select({ label, key, options, value, onChange }) {
   sel.className = 'btn';
   sel.style.gridColumn = '1 / -1';
   sel.setAttribute('aria-label', tr(label));
-  for (const opt of options) {
+  const addOption = (parent, opt) => {
     const o = document.createElement('option');
     o.value = opt.value;
     o.textContent = tr(opt.label);
     if (opt.value === value) o.selected = true;
-    sel.appendChild(o);
+    parent.appendChild(o);
+  };
+  for (const opt of options) {
+    if (opt.options) {
+      const g = document.createElement('optgroup');
+      g.label = tr(opt.label);
+      for (const item of opt.options) addOption(g, item);
+      sel.appendChild(g);
+    } else {
+      addOption(sel, opt);
+    }
   }
   sel.addEventListener('change', () => onChange?.(sel.value));
   wrap.append(lab, document.createElement('span'), sel);

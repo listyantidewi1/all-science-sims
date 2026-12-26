@@ -219,7 +219,7 @@ Counts overlap because many sims span two levels. Primary sims use big controls,
 | Population Pyramid | 5-year age groups, male/female; demographic-transition presets (Niger, US, Japan). |
 | Cardiac Cycle | A schematic heart pumps in real time. |
 | Food Web Builder | Build the food web of a rice field, take one kind of animal away, and watch what happens to the others. |
-| Microscope Simulator | Real photographs through a virtual compound microscope: seven slides, four lenses, focus, light and a ruler. |
+| Microscope Simulator | Real photographs through a virtual compound microscope: 23 slides (plants, mitosis, animal tissues, microorganisms), four lenses, focus, light and a ruler. |
 | Meiosis | Step through meiosis I and II — the cell division that makes haploid gametes from a diploid parent. |
 | Antibiotic Resistance Evolution | Start with a population of bacteria. |
 | The Food Journey | Follow a bite from the mouth to the toilet, look inside each organ, and compare a usual, a quick and a slow body. |

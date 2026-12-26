@@ -11,6 +11,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **Microscope Simulator** expanded from 7 to **23 real-photograph slides** grouped into Basics & Plants, Animal Cells & Tissues, and Microorganisms: added onion root-tip mitosis, dicot leaf cross-section, leaf stomata & guard cells, corn monocot stem, buttercup dicot root, corn monocot root, woody stem annual rings, skeletal/cardiac/smooth muscle, compact bone (osteons), hyaline cartilage, ciliated trachea lining, spinal cord motor neuron, adipose (fat) tissue, and Gram-stained *Streptococcus* bacteria — all from verified CC0 1.0 / Public Domain sources documented in `THIRD-PARTY-NOTICES.md`.
+
 - Five new bilingual physics labs for grades 10–12 cover rotational dynamics and angular momentum, four thermodynamic processes on a P–V diagram, Kirchhoff’s laws with battery resistance, two-dimensional disk collisions and optical instruments. Each includes measurements, a printable worksheet, a quiz and teacher notes. The catalog now has 388 simulations and 273 labs.
 
 - **Eight new flagship simulations** built to the full sim standard (live visuals, virtual labs, bilingual English/Indonesian controls and readouts using *kamu* and decimal commas, quizzes with per-option explanations, teacher notes, and keyboard/touch support):
