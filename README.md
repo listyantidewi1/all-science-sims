@@ -13,7 +13,7 @@ See [CHANGELOG.md](CHANGELOG.md) for what's new in each release.
 
 - **407 original simulations** across 14 subjects — see [Catalog](#catalog) below.
 - **Direct manipulation** — besides sliders, many sims let you work on the picture itself: drag charges, drag the pendulum bob, drag data points, draw walls in the maze, click switches in a logic circuit, and so on.
-- **English and Bahasa Indonesia** — Titles, descriptions, objectives, tasks and Learn sections are available in both languages. All 72 primary sims have bilingual controls and visuals. Translation is still in progress for older grades. All 292 virtual labs have bilingual panel headings and buttons. Switch languages in the header. The browser remembers your choice.
+- **English and Bahasa Indonesia** — Titles, descriptions, objectives, tasks and Learn sections are available in both languages. All 72 primary sims have bilingual controls and visuals. Translation is still in progress for older grades. All 293 virtual labs have bilingual panel headings and buttons. Switch languages in the header. The browser remembers your choice.
 - **Search in both languages** — by title, topic or textbook term, such as *rantai makanan* or *hukum Newton* (`src/catalog/keywords.js`).
 - **Diagrams you can enlarge** — tap a Learn diagram to open it large, then zoom with the wheel, two fingers, the buttons or the keyboard.
 - **Fully client-side** — no servers, no APIs. Loads fast and works offline once cached. The public site counts page views without cookies; copies you host yourself count nothing (see [Privacy and visitor counts](#privacy-and-visitor-counts)).

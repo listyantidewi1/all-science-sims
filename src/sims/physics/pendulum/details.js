@@ -142,5 +142,81 @@ export default {
         { q: 'Mengapa "T terukur" di simulasi menjadi lebih besar dari prediksi rumus ketika sudut awal diatur ke 60°?', a: 'Karena pendekatan sudut kecil (sin θ ≈ θ) tidak lagi berlaku. Gaya pemulih sebenarnya lebih lemah dari yang diasumsikan, sehingga ayunan lebih lama: sekitar 7% lebih panjang pada 60°.' },
       ],
     },
+    quiz: {
+      en: [
+        {
+          q: 'If you quadruple a pendulum’s string length from 0.5 m to 2.0 m, what happens to its period T?',
+          options: [
+            { text: 'It doubles (×2)', right: true, why: 'Because T = 2π√(L/g), multiplying L by 4 multiplies T by √4 = 2.' },
+            { text: 'It quadruples (×4)', why: 'Period grows with the square root of L, not linearly with L.' },
+            { text: 'It stays unchanged', why: 'Longer pendulums take noticeably longer to complete one full swing.' },
+          ],
+        },
+        {
+          q: 'Take the same pendulum from Earth (g = 9.8 m/s²) to the Moon (g ≈ 1.6 m/s²). How does its period change?',
+          options: [
+            { text: 'Gets shorter (swings faster)', why: 'Weaker gravity gives a weaker restoring pull, slowing each swing down.' },
+            { text: 'Gets longer by about √6 ≈ 2.45 times', right: true, why: 'Since g sits in the denominator of √(L/g), dividing g by 6 multiplies T by √6.' },
+            { text: 'Does not depend on gravity', why: 'Gravity is the restoring force driving the pendulum.' },
+          ],
+        },
+        {
+          q: 'At large release angles like 90°, how does the real measured period compare with the small-angle formula 2π√(L/g)?',
+          options: [
+            { text: 'Slightly longer than 2π√(L/g)', right: true, why: 'Because sin θ < θ for large angles, the actual restoring torque is weaker than assumed, lengthening the period.' },
+            { text: 'Exactly identical at every angle up to 170°', why: 'Isochronism is only an approximation valid for small angles (< ~15°).' },
+            { text: 'Shorter than 2π√(L/g)', why: 'Weaker restoring force always slows oscillation and increases T.' },
+          ],
+        },
+      ],
+      id: [
+        {
+          q: 'Jika panjang tali bandul diperbesar empat kali dari 0,5 m menjadi 2,0 m, apa yang terjadi pada periodenya T?',
+          options: [
+            { text: 'Menjadi dua kali lipat (×2)', right: true, why: 'Karena T = 2π√(L/g), mengalikan L dengan 4 mengalikan T dengan √4 = 2.' },
+            { text: 'Menjadi empat kali lipat (×4)', why: 'Periode sebanding dengan akar kuadrat L, bukan linear terhadap L.' },
+            { text: 'Tetap sama', why: 'Tali yang lebih panjang jelas membutuhkan waktu lebih lama untuk satu ayunan penuh.' },
+          ],
+        },
+        {
+          q: 'Bawa bandul yang sama dari Bumi (g = 9,8 m/s²) ke Bulan (g ≈ 1,6 m/s²). Bagaimana perubahan periodenya?',
+          options: [
+            { text: 'Lebih pendek (berayun lebih cepat)', why: 'Gravitasi yang lebih lemah memperkecil gaya pemulih sehingga ayunan melambat.' },
+            { text: 'Lebih panjang sekitar √6 ≈ 2,45 kali', right: true, why: 'Karena g berada di penyebut √(L/g), membagi g dengan 6 mengalikan T dengan √6.' },
+            { text: 'Tidak bergantung pada gravitasi', why: 'Gravitasi adalah gaya pemulih utama yang menggerakkan bandul.' },
+          ],
+        },
+        {
+          q: 'Pada sudut simpangan besar seperti 90°, bagaimana periode terukur sebenarnya dibanding rumus sudut kecil 2π√(L/g)?',
+          options: [
+            { text: 'Sedikit lebih panjang daripada 2π√(L/g)', right: true, why: 'Karena sin θ < θ pada sudut besar, gaya pemulih nyata lebih lemah dari perkiraan sehingga periode memanjang.' },
+            { text: 'Persis sama pada semua sudut hingga 170°', why: 'Isokronisme hanya pendekatan yang akurat untuk sudut kecil (< ~15°).' },
+            { text: 'Lebih pendek daripada 2π√(L/g)', why: 'Gaya pemulih yang lebih lemah selalu memperlambat ayunan dan memperbesar T.' },
+          ],
+        },
+      ],
+    },
+    teacher: {
+      en: {
+        goal: 'Students verify T = 2π√(L/g) experimentally, linearize T² vs L, and discover where the small-angle approximation breaks down.',
+        time: '35 minutes: 5 min prediction, 20 min lab table, 10 min T² vs L graph & large-angle debrief.',
+        before: ['Ask students to predict whether doubling L doubles T, and whether doubling bob mass would change T.'],
+        during: ['Have students wait one full oscillation after changing L so Measured T settles before pressing Record.', 'Invite them to drag the bob directly to 90° and compare Measured T with small-angle T.'],
+        after: ['Show that plotting T² against L produces a straight line of slope 4π²/g, letting students measure g from a pendulum!'],
+        answers: ['Prediction: T grows with √L (quadrupling L from 0.5 m to 2.0 m doubles T from 1.42 s to 2.84 s).', 'At 60°, real T is ~7% longer than 2π√(L/g).'],
+        listen: '“Heavier bobs swing faster.” Explain that gravitational pull and inertia both scale with mass m, so m cancels out completely.',
+        oneDevice: 'Project the pendulum at L = 1.0 m (T ≈ 2.0 s) and let the whole class count ten swings aloud with a stopwatch to verify the simulator.',
+      },
+      id: {
+        goal: 'Siswa membuktikan T = 2π√(L/g) lewat percobaan, membandingkan grafik T² vs L, dan menemukan batas pendekatan sudut kecil.',
+        time: '35 menit: 5 menit prediksi, 20 menit tabel lab, 10 menit grafik T² vs L & diskusi sudut besar.',
+        before: ['Minta siswa memprediksi apakah menggandakan L akan menggandakan T, dan apakah massa bandul memengaruhi T.'],
+        during: ['Minta siswa menunggu satu ayunan penuh setelah mengubah L agar T terukur stabil sebelum menekan Catat.', 'Ajak siswa menyeret bandul langsung ke 90° lalu membandingkan T terukur dengan T sudut kecil.'],
+        after: ['Tunjukkan bahwa grafik T² terhadap L berupa garis lurus bergradien 4π²/g yang dapat dipakai menentukan percepatan gravitasi g!'],
+        answers: ['Prediksi: T sebanding dengan √L (mengubah L dari 0,5 m ke 2,0 m menggandakan T dari 1,42 s menjadi 2,84 s).', 'Pada 60°, T nyata sekitar 7% lebih besar daripada 2π√(L/g).'],
+        listen: '“Bandul lebih berat berayun lebih cepat.” Jelaskan bahwa gaya berat dan inersia sama-sama sebanding dengan massa m sehingga m saling meniadakan.',
+        oneDevice: 'Proyeksikan bandul pada L = 1,0 m (T ≈ 2,0 s) dan ajak seluruh kelas menghitung 10 ayunan bersama stopwatch untuk mencocokkan hasil simulasi.',
+      },
+    },
   },
 };

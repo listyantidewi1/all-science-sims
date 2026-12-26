@@ -1,8 +1,10 @@
 import { createCanvas, loop } from '../../../lib/canvas.js';
 import { slider, button, row } from '../../../lib/controls.js';
 import { labPanel } from '../../../lib/lab.js';
+import { getLocale, num } from '../../../i18n/index.js';
 
 export function mount(rootEl) {
+  const T = (en, id) => (getLocale() === 'id' ? id : en);
   const canvasWrap = document.createElement('div');
   rootEl.appendChild(canvasWrap);
   const ctrlPanel = document.createElement('div');
@@ -10,6 +12,7 @@ export function mount(rootEl) {
   rootEl.appendChild(ctrlPanel);
 
   const cv = createCanvas(canvasWrap, { aspect: 4 / 3 });
+  cv.canvas.setAttribute('role', 'img');
 
   const params = {
     n: 80,         // particle count
@@ -18,11 +21,10 @@ export function mount(rootEl) {
   };
 
   let particles = [];
-  // Pressure = momentum delivered to the walls per second, per unit wall length.
-  // Each wall hit reverses the normal velocity component and hands the wall 2m|v_normal| (m = 1).
-  let impulsePerSec = 0;   // smoothed total |Δp| per second on all walls
-  let impulse = 0;         // accumulated |Δp| in the current window
+  let impulsePerSec = 0;
+  let impulse = 0;
   let lastTick = 0;
+  let paused = false;
 
   const RADIUS = 4;
 
@@ -55,7 +57,6 @@ export function mount(rootEl) {
   spawn();
 
   function rescaleSpeeds() {
-    // Set RMS speed to sqrt(T)*targetScale.
     let sum2 = 0;
     for (const p of particles) sum2 += p.vx * p.vx + p.vy * p.vy;
     const currRMS = Math.sqrt(sum2 / Math.max(1, particles.length));
@@ -66,9 +67,9 @@ export function mount(rootEl) {
   }
 
   function step(dt) {
+    if (paused) return;
     const b = box();
 
-    // Adjust particle count
     while (particles.length < params.n) {
       const speed = Math.sqrt(params.T) * 6;
       const a = Math.random() * Math.PI * 2;
@@ -86,16 +87,13 @@ export function mount(rootEl) {
     for (const p of particles) {
       p.x += p.vx * dt;
       p.y += p.vy * dt;
-      // Walls — each bounce transfers |Δp| = 2m|v_normal| to the wall (m = 1)
       if (p.x < b.x + RADIUS) { p.x = b.x + RADIUS; p.vx = -p.vx; impulse += 2 * Math.abs(p.vx); }
       if (p.x > b.x + b.w - RADIUS) { p.x = b.x + b.w - RADIUS; p.vx = -p.vx; impulse += 2 * Math.abs(p.vx); }
       if (p.y < b.y + RADIUS) { p.y = b.y + RADIUS; p.vy = -p.vy; impulse += 2 * Math.abs(p.vy); }
       if (p.y > b.y + b.h - RADIUS) { p.y = b.y + b.h - RADIUS; p.vy = -p.vy; impulse += 2 * Math.abs(p.vy); }
-      // Keep inside if box shrunk
       if (p.x > b.x + b.w - RADIUS) p.x = b.x + b.w - RADIUS;
     }
 
-    // Momentum-transfer rate as an exponential moving average per second
     lastTick += dt;
     if (lastTick > 0.5) {
       const rate = impulse / lastTick;
@@ -105,9 +103,6 @@ export function mount(rootEl) {
     }
   }
 
-  // Pressure (2-D: force per unit wall length) = (Σ|Δp| per second) / perimeter.
-  // Kinetic theory gives P = n m <v²> / (2A) with <v²> = 36 T here, so P ∝ nT/V.
-  // The unit scale is chosen so that the full box at n = 80, T = 300 K reads ≈ 1000.
   function pressure() {
     const b = box();
     const wallLen = 2 * (b.w + b.h);
@@ -121,79 +116,90 @@ export function mount(rootEl) {
     ctx.clearRect(0, 0, W, H);
     const b = box();
 
-    // box
     ctx.strokeStyle = 'rgba(120,130,150,0.9)';
     ctx.lineWidth = 2;
     ctx.strokeRect(b.x, b.y, b.w, b.h);
 
-    // particles — color by speed
     for (const p of particles) {
       const sp = Math.hypot(p.vx, p.vy);
       const norm = Math.min(1, sp / (Math.sqrt(800) * 6));
       const r = 60 + 195 * norm;
       const g = 60;
       const blue = 60 + 195 * (1 - norm);
-      ctx.fillStyle = `rgb(${r|0},${g},${blue|0})`;
+      ctx.fillStyle = `rgb(${r | 0},${g},${blue | 0})`;
       ctx.beginPath();
       ctx.arc(p.x, p.y, RADIUS, 0, Math.PI * 2);
       ctx.fill();
     }
 
-    // PV = nRT — display each variable plus a derived "PV/nT" check.
-    // Pressure = momentum transferred to the walls per second per unit wall length.
     const pseudoP = pressure();
-    const PV_nT = pseudoP * params.Vfrac / (params.n * params.T);
+    const PV_nT = (pseudoP * params.Vfrac) / (params.n * params.T);
 
     ctx.fillStyle = 'rgba(255,255,255,0.95)';
-    ctx.font = 'bold 13px system-ui, -apple-system, Roboto, sans-serif';
+    ctx.font = 'bold 12px system-ui, -apple-system, Roboto, sans-serif';
     const lines = [
-      `n = ${params.n}    T = ${params.T} K    V (rel) = ${params.Vfrac.toFixed(2)}`,
-      `Pressure ≈ ${pseudoP.toFixed(1)} (momentum to walls /s /length)`,
-      `PV / nT = ${PV_nT.toFixed(4)}  (should be roughly constant)`,
+      `n = ${num(params.n, 0)}   T = ${num(params.T, 0)} K   V (${T('rel', 'rel')}) = ${num(params.Vfrac, 2)}`,
+      `${T('Pressure', 'Tekanan')} ≈ ${num(pseudoP, 1)} (${T('wall impulse/s/len', 'impuls dinding/s/panjang')})`,
+      `PV / nT = ${num(PV_nT, 4)}  (${T('roughly constant', 'hampir konstan')})`,
     ];
     let y0 = 18;
-    cv.readout(b.x + 4, b.y + 4, 360, lines.length * 16 + 6);
+    cv.readout(b.x + 4, b.y + 4, Math.min(360, W - b.x - 12), lines.length * 16 + 6);
     ctx.fillStyle = '#fff';
     for (const line of lines) { ctx.fillText(line, b.x + 10, y0 + b.y); y0 += 16; }
+    cv.canvas.setAttribute('aria-label', `${T('Ideal Gas Laws', 'Hukum Gas Ideal')}: n=${params.n}, T=${params.T} K, V=${num(params.Vfrac, 2)}, P=${num(pseudoP, 1)}`);
   }
 
-  // controls
+  // controls (exact English labels preserve deep links)
   const nS = slider({
-    label: 'Particles (n)', min: 10, max: 250, step: 1, value: params.n,
+    label: { en: 'Particles (n)', id: 'Jumlah partikel (n)' }, min: 10, max: 250, step: 1, value: params.n,
     onInput: (v) => { params.n = v; },
   });
   const tS = slider({
-    label: 'Temperature T (K)', min: 100, max: 800, step: 5, value: params.T,
+    label: { en: 'Temperature T (K)', id: 'Suhu T (K)' }, min: 100, max: 800, step: 5, value: params.T,
     onInput: (v) => { params.T = v; rescaleSpeeds(); },
   });
   const vS = slider({
-    label: 'Volume (V relative)', min: 0.3, max: 1.0, step: 0.01, value: params.Vfrac, format: (v) => v.toFixed(2),
+    label: { en: 'Volume (V relative)', id: 'Volume (V relatif)' }, min: 0.3, max: 1.0, step: 0.01, value: params.Vfrac, format: (v) => v.toFixed(2),
     onInput: (v) => { params.Vfrac = v; },
   });
-  const resetB = button({ label: 'Reset', onClick: spawn });
+  const pauseB = button({
+    label: { en: 'Pause', id: 'Jeda' },
+    primary: true,
+    onClick: () => {
+      paused = !paused;
+      pauseB.label = paused ? { en: 'Play', id: 'Lanjut' } : { en: 'Pause', id: 'Jeda' };
+    },
+  });
+  const resetB = button({ label: { en: 'Reset', id: 'Ulangi' }, onClick: spawn });
 
-  ctrlPanel.append(nS.el, tS.el, vS.el, row(resetB));
+  ctrlPanel.append(nS.el, tS.el, vS.el, row(pauseB, resetB));
 
   // Lab — verify Boyle/Charles/Gay-Lussac and that PV/nT ≈ constant.
   const lab = labPanel({
-    title: 'Gas laws lab — PV = nRT',
+    title: { en: 'Gas laws lab — PV = nRT', id: 'Lab hukum gas — PV = nRT' },
     filename: 'gas-laws-lab.csv',
     columns: [
-      { key: 'n',  label: 'n (particles)' },
-      { key: 'T',  label: 'T (K)' },
-      { key: 'V',  label: 'V (rel)',     format: (v) => v.toFixed(2) },
-      { key: 'P',  label: 'P (units)',   format: (v) => v.toFixed(2) },
-      { key: 'PV', label: 'P·V',         format: (v) => v.toFixed(3) },
-      { key: 'PVnT', label: 'PV/(nT)',   format: (v) => v.toFixed(4) },
+      { key: 'n',    label: { en: 'n (particles)', id: 'n (partikel)' }, format: (v) => num(v, 0) },
+      { key: 'T',    label: { en: 'T (K)', id: 'T (K)' },                format: (v) => num(v, 0) },
+      { key: 'V',    label: { en: 'V (rel)', id: 'V (rel)' },            format: (v) => num(v, 2) },
+      { key: 'P',    label: { en: 'P (units)', id: 'P (satuan)' },       format: (v) => num(v, 1) },
+      { key: 'PV',   label: { en: 'P·V', id: 'P·V' },                    format: (v) => num(v, 2) },
+      { key: 'PVnT', label: { en: 'PV/(nT)', id: 'PV/(nT)' },            format: (v) => num(v, 4) },
     ],
     procedure: [
-      'Boyle\'s law: hold T and n constant. Set V = 1.0, wait, record. Then 0.7, 0.5, 0.3.',
-      'Verify: as V drops, P rises so that P·V stays roughly constant.',
-      'Charles\'s law: hold V and n constant. Set T = 200, 400, 600, 800 K. Record each.',
-      'Verify: V/T constant when P fixed (here it\'s P that grows with T at fixed V).',
-      'Combined: change all three. Confirm PV/(nT) ≈ constant — that\'s R.',
+      { en: "Boyle's law: hold T and n constant. Set V = 1.0, wait ~2 s, press Record. Repeat at 0.7, 0.5, and 0.3.", id: 'Hukum Boyle: jaga T dan n tetap. Atur V = 1,0, tunggu ~2 dtk, tekan Catat. Ulangi pada 0,7; 0,5; dan 0,3.' },
+      { en: 'Verify: as V drops, P rises so that P·V stays roughly constant.', id: 'Periksa: saat V mengecil, P naik sehingga P·V tetap hampir konstan.' },
+      { en: "Gay-Lussac's law: hold V and n constant. Set T = 200, 400, 600, 800 K and Record each.", id: 'Hukum Gay-Lussac: jaga V dan n tetap. Atur T = 200, 400, 600, 800 K lalu Catat tiap kali.' },
+      { en: 'Combined check: change n, T, and V together. Confirm PV/(nT) stays roughly constant.', id: 'Uji gabungan: ubah n, T, dan V bersama. Pastikan nilai PV/(nT) tetap hampir konstan.' },
     ],
-    predict: 'If you halve V at constant T, what should happen to P? Halve T at constant V?',
+    predict: {
+      en: 'If you halve volume V at constant T, what should happen to pressure P? What if you halve T (in kelvin) at constant V?',
+      id: 'Jika kamu memotong volume V menjadi setengah pada T tetap, bagaimana tekanan P berubah? Bagaimana jika T (dalam kelvin) menjadi setengah pada V tetap?',
+    },
+    conclude: {
+      en: 'Explain at the particle level why compressing V to half doubles wall collisions per second, doubling pressure.',
+      id: 'Jelaskan pada tingkat partikel mengapa memampatkan V menjadi setengah menggandakan tumbukan dinding per detik sehingga tekanan menjadi dua kali lipat.',
+    },
     source: () => {
       const P = pressure();
       const V = params.Vfrac;
@@ -203,7 +209,7 @@ export function mount(rootEl) {
         V,
         P,
         PV: P * V,
-        PVnT: P * V / (params.n * params.T),
+        PVnT: (P * V) / (params.n * params.T),
       };
     },
   });

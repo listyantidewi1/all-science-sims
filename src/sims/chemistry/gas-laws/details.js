@@ -160,5 +160,81 @@ export default {
         { q: 'Di simulasi, menggandakan T menggandakan angka tekanan, padahal partikel hanya bergerak √2 ≈ 1,41 kali lebih cepat. Dari mana faktor 1,41 yang satunya lagi?', a: 'Tekanan bergantung pada seberapa sering dinding ditumbuk dan seberapa keras. Partikel yang lebih cepat menyeberangi kotak lebih singkat, sehingga menumbuk 1,41 kali lebih sering, dan tiap tumbukan memindahkan momentum 2mv yang juga 1,41 kali lebih besar. Hasil kalinya, 1,41 × 1,41 = 2, adalah penggandaan yang diprediksi rumus; angka yang hanya menghitung tumbukan akan kehilangan faktor kedua itu.' },
       ],
     },
+    quiz: {
+      en: [
+        {
+          q: 'You compress a sealed gas from V = 1.0 to V = 0.5 at constant temperature T. What happens to pressure P?',
+          options: [
+            { text: 'It drops by half', why: 'Squeezing particles into half the space makes them hit the walls twice as often, not half.' },
+            { text: 'It doubles (Boyle’s law: P₁V₁ = P₂V₂)', right: true, why: 'At constant n and T, P ∝ 1/V so halving volume doubles pressure.' },
+            { text: 'It stays constant', why: 'Pressure rises whenever particle density increases.' },
+          ],
+        },
+        {
+          q: 'A rigid tank at 300 K (27 °C) is heated to 600 K (327 °C). By what factor does pressure change?',
+          options: [
+            { text: 'Doubles (×2)', right: true, why: 'At fixed V and n, P ∝ T in kelvin: 600 K / 300 K = 2.' },
+            { text: 'Increases by 12× (327 / 27)', why: 'Never take ratios in °C — ideal gas laws strictly require absolute temperature in kelvin (K)!' },
+            { text: 'Quadruples (×4)', why: 'Pressure scales linearly with kelvin temperature T, not T².' },
+          ],
+        },
+        {
+          q: 'Why must PV / (nT) stay roughly constant even when you change n, V, and T all at once?',
+          options: [
+            { text: 'Because PV = nRT, so PV/(nT) equals the universal gas constant R (up to small random particle noise)', right: true, why: 'All three variables combine into one single invariant ratio for an ideal gas.' },
+            { text: 'Because particles stop colliding when heated', why: 'Heating increases both collision rate and impact momentum.' },
+            { text: 'Because volume has no effect on pressure', why: 'Pressure depends inversely on volume V.' },
+          ],
+        },
+      ],
+      id: [
+        {
+          q: 'Kamu memampatkan gas tertutup dari V = 1,0 menjadi V = 0,5 pada suhu T tetap. Apa yang terjadi pada tekanan P?',
+          options: [
+            { text: 'Turun menjadi setengahnya', why: 'Memampatkan partikel ke ruang setengahnya membuat dinding ditumbuk dua kali lebih sering, bukan setengah.' },
+            { text: 'Menjadi dua kali lipat (Hukum Boyle: P₁V₁ = P₂V₂)', right: true, why: 'Pada n dan T tetap, P berbanding terbalik dengan V sehingga V setengah membuat P dua kali lipat.' },
+            { text: 'Tetap konstan', why: 'Tekanan meningkat setiap kali kerapatan partikel bertambah.' },
+          ],
+        },
+        {
+          q: 'Tangki kaku berisi gas pada 300 K (27 °C) dipanaskan menjadi 600 K (327 °C). Berapa kali lipat tekanannya berubah?',
+          options: [
+            { text: 'Menjadi dua kali lipat (×2)', right: true, why: 'Pada V dan n tetap, P sebanding dengan suhu mutlak kelvin: 600 K / 300 K = 2.' },
+            { text: 'Naik 12 kali (327 / 27)', why: 'Jangan membandingkan rasio dalam °C — hukum gas ideal wajib memakai suhu mutlak kelvin (K)!' },
+            { text: 'Menjadi empat kali lipat (×4)', why: 'Tekanan sebanding lurus dengan suhu kelvin T, bukan T².' },
+          ],
+        },
+        {
+          q: 'Mengapa PV / (nT) tetap hampir konstan meskipun kamu mengubah n, V, dan T bersamaan?',
+          options: [
+            { text: 'Karena PV = nRT, sehingga PV/(nT) sama dengan konstanta gas R (hanya berfluktuasi kecil karena gerak acak partikel)', right: true, why: 'Ketiga variabel terikat dalam satu perbandingan tetap untuk gas ideal.' },
+            { text: 'Karena partikel berhenti bertumbukan saat dipanaskan', why: 'Pemanasan justru meningkatkan frekuensi tumbukan dan momentumnya.' },
+            { text: 'Karena volume tidak memengaruhi tekanan', why: 'Tekanan berbanding terbalik dengan volume V.' },
+          ],
+        },
+      ],
+    },
+    teacher: {
+      en: {
+        goal: 'Students derive Boyle’s, Gay-Lussac’s, and the Ideal Gas Law directly from particle wall-collision impulses rather than memorizing formulas.',
+        time: '35 minutes: 5 min prediction, 20 min Boyle & Gay-Lussac data recording, 10 min kinetic-theory debrief.',
+        before: ['Ask students to predict what happens to P when V is halved (constant T) and when T is halved in kelvin (constant V).'],
+        during: ['Remind students to wait ~2 seconds after changing a slider so the moving-average pressure readout settles before clicking Record.', 'Have them check the final column PV/(nT) across all rows to see the invariant emerge experimentally.'],
+        after: ['Explain why doubling T doubles P even though speed increases only by √2 (√2 more hits × √2 harder hits = 2× impulse/sec).'],
+        answers: ['Halving V doubles P (P·V stays constant).', 'Halving kelvin T halves P (P/T stays constant).', 'PV/(nT) remains near a single constant value across all valid rows.'],
+        listen: '“Gas pressure rises at 50 °C vs 25 °C by a factor of 2.” Reinforce converting to kelvin: 323 K / 298 K ≈ 1.08 (only +8%!).',
+        oneDevice: 'Slide V from 1.0 down to 0.3 on the projector while asking students to watch both particle density and the live pressure readout jump together.',
+      },
+      id: {
+        goal: 'Siswa menemukan Hukum Boyle, Gay-Lussac, dan Gas Ideal langsung dari impuls tumbukan partikel ke dinding, bukan sekadar menghafal rumus.',
+        time: '35 menit: 5 menit prediksi, 20 menit pencatatan data Boyle & Gay-Lussac, 10 menit diskusi teori kinetik.',
+        before: ['Minta siswa memprediksi perubahan P saat V menjadi setengah (T tetap) dan saat T kelvin menjadi setengah (V tetap).'],
+        during: ['Ingatkan siswa menunggu ~2 detik setelah menggeser slider agar rata-rata tekanan stabil sebelum menekan Catat.', 'Ajak siswa mengecek kolom terakhir PV/(nT) di semua baris untuk melihat konstanta tetap muncul dari data.'],
+        after: ['Jelaskan mengapa menggandakan T menggandakan P meski kelajuan hanya naik √2 kali (√2 lebih sering × √2 lebih keras = 2× impuls/detik).'],
+        answers: ['V setengah membuat P dua kali lipat (P·V konstan).', 'T kelvin setengah membuat P setengahnya (P/T konstan).', 'PV/(nT) tetap berkisar di satu nilai konstan pada semua baris.'],
+        listen: '“Tekanan pada 50 °C dua kali tekanan pada 25 °C.” Tegaskan konversi kelvin: 323 K / 298 K ≈ 1,08 (hanya naik 8%!).',
+        oneDevice: 'Geser V dari 1,0 ke 0,3 di proyektor sambil mengajak kelas mengamati kerapatan partikel dan angka tekanan naik bersamaan.',
+      },
+    },
   },
 };

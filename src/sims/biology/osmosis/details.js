@@ -156,5 +156,81 @@ export default {
         { q: 'Kamu mengatur slider "Diffusion rate" ke nilai maksimum. Apakah keadaan akhirnya berubah? Apa yang berubah?', a: 'Keadaan akhirnya sama: air mengalir sampai kedua sisi punya persentase solut yang sama. Hanya kecepatannya yang berubah, sehingga kesetimbangan tercapai lebih cepat. Dalam kehidupan nyata, air yang lebih hangat atau membran yang lebih permeabel memberi efek serupa.' },
       ],
     },
+    quiz: {
+      en: [
+        {
+          q: 'Left side has 30 salt and right side has 60 salt (both start with 200 water). Which way is the net flow of water?',
+          options: [
+            { text: 'Left → Right (from lower solute % to higher solute %)', right: true, why: 'Water diffuses down its own concentration gradient — from hypotonic left (13% salt) to hypertonic right (23% salt).' },
+            { text: 'Right → Left', why: 'Water moves toward the MORE concentrated solute side to dilute it.' },
+            { text: 'Salt moves Right → Left instead', why: 'The semipermeable membrane blocks large solute/salt particles; only water passes.' },
+          ],
+        },
+        {
+          q: 'What happens to a human red blood cell placed in hypotonic pure distilled water?',
+          options: [
+            { text: 'It shrivels (crenates)', why: 'Shriveling happens in hypertonic salty solutions when water leaves the cell.' },
+            { text: 'Water rushes in, making the cell swell and potentially burst (lyse)', right: true, why: 'Animal cells lack a rigid cell wall, so unchecked osmotic inflow stretches and bursts the membrane.' },
+            { text: 'Nothing changes', why: 'Pure water is strongly hypotonic compared to blood plasma.' },
+          ],
+        },
+        {
+          q: 'At isotonic equilibrium, what are the water molecules doing?',
+          options: [
+            { text: 'Frozen completely still', why: 'Thermal motion never stops above absolute zero.' },
+            { text: 'Still moving randomly, with zero NET flow because both sides match solute concentration', right: true, why: 'Dynamic equilibrium means equal water movement in both directions.' },
+            { text: 'All pushed onto the left side', why: 'Water spreads so both compartments equalize solute percentage.' },
+          ],
+        },
+      ],
+      id: [
+        {
+          q: 'Sisi kiri berisi 30 garam dan sisi kanan 60 garam (keduanya mulai dengan 200 air). Ke arah mana aliran air neto bergerak?',
+          options: [
+            { text: 'Kiri → Kanan (dari % solut rendah ke % solut lebih tinggi)', right: true, why: 'Air berdifusi dari sisi hipotonik kiri (13% garam) ke sisi hipertonik kanan (23% garam) untuk menyeimbangkan konsentrasi.' },
+            { text: 'Kanan → Kiri', why: 'Air bergerak menuju sisi yang LEBIH pekat (hipertonik).' },
+            { text: 'Garam berpindah Kanan → Kiri', why: 'Membran semipermeabel menahan partikel garam; hanya air yang dapat melintas.' },
+          ],
+        },
+        {
+          q: 'Apa yang terjadi pada sel darah merah manusia jika diletakkan di air murni yang hipotonik?',
+          options: [
+            { text: 'Mengkerut (krenasi)', why: 'Mengkerut terjadi pada larutan garam hipertonik ketika air keluar dari sel.' },
+            { text: 'Air masuk deras sehingga sel membengkak dan dapat pecah (lisis)', right: true, why: 'Sel hewan tidak memiliki dinding sel kaku sehingga pemasukan air berlebihan dapat memecahkan membran.' },
+            { text: 'Tidak terjadi perubahan apa pun', why: 'Air murni sangat hipotonik dibandingkan plasma darah.' },
+          ],
+        },
+        {
+          q: 'Pada kesetimbangan isotonik, apa yang dilakukan molekul-molekul air?',
+          options: [
+            { text: 'Berhenti diam total', why: 'Gerak termal partikel tidak pernah berhenti.' },
+            { text: 'Tetap bergerak acak, dengan aliran NETO nol karena konsentrasi solut kedua sisi sudah sama', right: true, why: 'Kesetimbangan dinamis berarti perpindahan ke kiri dan ke kanan sama besar.' },
+            { text: 'Berkumpul seluruhnya di sisi kiri', why: 'Air tersebar sehingga persentase solut di kedua sisi menjadi setara.' },
+          ],
+        },
+      ],
+    },
+    teacher: {
+      en: {
+        goal: 'Students visualize osmosis as passive water movement across a semipermeable membrane from hypotonic to hypertonic regions until solute percentages equalize.',
+        time: '35 minutes: 5 min prediction, 20 min salt-imbalance & isotonic lab, 10 min red blood cell & plant turgor tie-in.',
+        before: ['Ask students to predict whether a cell gains or loses water in hypertonic salt water versus hypotonic pure water.'],
+        during: ['Point out the live hypotonic/hypertonic/isotonic labels updating in the readout bar as water crosses the dashed membrane.', 'Have students test Diffusion rate = 0.5 vs 3.0 to confirm rate changes speed, not final equilibrium ratio.'],
+        after: ['Connect the lab to hospital IV saline (0.9% isotonic NaCl), crisp lettuce soaked in cold water, and wilted salted cucumbers.'],
+        answers: ['Prediction: loses water in hypertonic solution; gains water in hypotonic solution.', '30 vs 60 salt equilibrates at ~133 water left and ~267 water right (both ~18% solute).'],
+        listen: '“Salt moves through the membrane to balance the sides.” Emphasize visually that the yellow salt dots stay trapped on their own side — only blue water dots cross.',
+        oneDevice: 'Start with 30 vs 60 salt on the projector and pause once both percentages hit ~18%, asking why water counts are unequal (133 vs 267) even though concentrations match.',
+      },
+      id: {
+        goal: 'Siswa memvisualisasikan osmosis sebagai perpindahan pasif air melintasi membran semipermeabel dari hipotonik ke hipertonik hingga persentase solut setara.',
+        time: '35 menit: 5 menit prediksi, 20 menit lab perbedaan garam & isotonik, 10 menit kaitan sel darah merah & turgor tumbuhan.',
+        before: ['Minta siswa memprediksi apakah sel menerima atau kehilangan air pada larutan garam hipertonik dibanding air murni hipotonik.'],
+        during: ['Tunjukkan label hipotonik/hipertonik/isotonik yang berubah langsung pada panel bacaan saat air melintasi membran.', 'Minta siswa menguji Laju difusi 0,5 vs 3,0 untuk memastikan kecepatan berubah tetapi rasio setimbang akhirnya tetap sama.'],
+        after: ['Kaitkan dengan cairan infus rumah sakit (NaCl 0,9% isotonik), sayuran segar yang direndam air dingin, dan acar timun yang layu karena garam.'],
+        answers: ['Prediksi: kehilangan air pada larutan hipertonik; menerima air pada larutan hipotonik.', 'Garam 30 vs 60 setimbang pada ~133 air kiri dan ~267 air kanan (keduanya ~18% solut).'],
+        listen: '“Garam berpindah menyeberangi membran agar seimbang.” Tunjukkan langsung bahwa titik kuning garam terperangkap di sisinya — hanya titik biru air yang melintas.',
+        oneDevice: 'Mulai dengan 30 vs 60 garam di proyektor lalu tekan Jeda saat keduanya mencapai ~18%, dan tanyakan mengapa jumlah airnya tidak sama (133 vs 267) padahal konsentrasinya sudah setara.',
+      },
+    },
   },
 };
