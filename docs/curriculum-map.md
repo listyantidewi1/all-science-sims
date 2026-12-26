@@ -6,9 +6,9 @@ Generated from the manifests; regenerate after adding sims.
 
 | Level | Sims |
 |---|---|
-| Primary (grades 1–6) | 71 |
-| Middle school (grades 7–9) | 160 |
-| High school (grades 10–12) | 300 |
+| Primary (grades 1–6) | 72 |
+| Middle school (grades 7–9) | 164 |
+| High school (grades 10–12) | 304 |
 | University (beyond school) | 123 |
 
 ## Primary (grades 1–6)
@@ -40,6 +40,7 @@ Generated from the manifests; regenerate after adding sims.
 | [Ice, Water, Steam](https://all-science-sims.vercel.app/chemistry/states-of-matter/) | Grades 3–5 | NGSS 2-PS1 / 5-PS1 · KS2 States of matter (Y4) · Merdeka Fase B IPAS |
 | [Dissolve It!](https://all-science-sims.vercel.app/chemistry/dissolving/) | Grades 4–6 | NGSS 5-PS1-3 / 5-PS1-4 · KS2 States of matter (Y4/Y5) · Merdeka Fase B–C IPAS (zat) |
 | [Natural Indicators in the Kitchen](https://all-science-sims.vercel.app/chemistry/natural-indicators/) | Grades 4–7 | NGSS 5-PS1-3 · KS2 Properties of materials · Merdeka Fase B–C IPAS (indikator alami) |
+| [Build an Atom](https://all-science-sims.vercel.app/chemistry/build-an-atom/) | Grades 6–10 | NGSS MS-PS1-1 · KS3 Atomic structure · Merdeka Fase C–D (atom & unsur) |
 
 ### Biology
 
@@ -186,6 +187,7 @@ Generated from the manifests; regenerate after adding sims.
 | [Pressure: Pins and Snowshoes](https://all-science-sims.vercel.app/physics/pressure-solids/) | Grades 7–9 | NGSS MS-PS2-2 · KS3 Physics (pressure) · Merdeka Fase D (tekanan) |
 | [Static Electricity](https://all-science-sims.vercel.app/physics/static-electricity/) | Grade 9 | NGSS MS-PS2-3 · KS3 Physics (static electricity) · Merdeka Fase D (listrik statis) |
 | [Thermal Expansion](https://all-science-sims.vercel.app/physics/thermal-expansion/) | Grade 7 | NGSS MS-PS1-4 · KS3 Physics (energy, particles) · Merdeka Fase D (kalor & pemuaian) |
+| [Vernier Caliper & Micrometer](https://all-science-sims.vercel.app/physics/caliper-micrometer/) | Grades 7–11 | NGSS MS-PS1 / HS-PS2 · KS3–KS4 Precision measurement · Merdeka IPA Fase D–E (jangka sorong & mikrometer sekrup) |
 
 ### Chemistry
 
@@ -204,6 +206,8 @@ Generated from the manifests; regenerate after adding sims.
 | [Balancing Chemical Equations](https://all-science-sims.vercel.app/chemistry/balancing-equations/) | Grades 7–10 | NGSS MS-PS1-5 · KS3–KS4 Chemical reactions · Merdeka Fase D–E (penyetaraan reaksi) |
 | [Isotopes & Weighted Atomic Mass](https://all-science-sims.vercel.app/chemistry/isotopes/) | Grades 8–11 | NGSS MS-PS1-1 / HS-PS1-1 · KS3–KS4 Atomic structure · Merdeka Fase D–E (struktur atom & isotop) |
 | [Natural Indicators in the Kitchen](https://all-science-sims.vercel.app/chemistry/natural-indicators/) | Grades 4–7 | NGSS MS-PS1-2 · KS3 Acids & alkalis · Merdeka Fase C–D (indikator alami) |
+| [Build an Atom](https://all-science-sims.vercel.app/chemistry/build-an-atom/) | Grades 6–10 | NGSS MS-PS1-1 · KS3–KS4 Atomic structure · Merdeka Fase D–E (struktur atom, ion & isotop) |
+| [Flame Test & Metal Ions](https://all-science-sims.vercel.app/chemistry/flame-test/) | Grades 8–12 | NGSS MS-PS1-2 / HS-PS1-1 · KS4 Chemical analysis (flame tests) · Merdeka Fase D–F (uji nyala logam) |
 
 ### Biology
 
@@ -231,6 +235,7 @@ Generated from the manifests; regenerate after adding sims.
 | [Flower Parts, Pollination & Seed Dispersal](https://all-science-sims.vercel.app/biology/flower-pollination/) | Grades 4–8 | NGSS MS-LS1-4 · KS3 Plant reproduction · Merdeka Fase C–D (reproduksi tumbuhan) |
 | [Plant Transpiration & Stomata](https://all-science-sims.vercel.app/biology/plant-transpiration/) | Grades 8–12 | NGSS MS-LS1-6 / HS-LS1-2 · KS3–KS4 Plant transport · Merdeka Fase D–F (transpirasi & stomata) |
 | [Ecological Succession](https://all-science-sims.vercel.app/biology/ecological-succession/) | Grades 7–11 | NGSS MS-LS2-4 / HS-LS2-6 · KS3–KS4 Ecosystems · Merdeka Fase D–E (suksesi ekologis) |
+| [Food Nutrient Tests](https://all-science-sims.vercel.app/biology/food-tests/) | Grades 7–10 | NGSS MS-LS1-7 · KS3–KS4 Biology (food tests) · Merdeka IPA Fase D (uji makanan: Lugol, Benedict, Biuret) |
 
 ### Earth & Space
 
@@ -438,6 +443,7 @@ Generated from the manifests; regenerate after adding sims.
 | [Kirchhoff’s Laws & Internal Resistance](https://all-science-sims.vercel.app/physics/kirchhoff-laws/) | Grades 10–12 | Upper secondary physics · Merdeka Fisika Fase E–F (arus searah dan rangkaian) |
 | [Collisions in Two Dimensions](https://all-science-sims.vercel.app/physics/collisions-2d/) | Grades 10–12 | Upper secondary physics · Merdeka Fisika Fase E–F (momentum dan impuls) |
 | [Optical Instruments](https://all-science-sims.vercel.app/physics/optical-instruments/) | Grade 11 | Upper secondary physics · Merdeka Fisika Fase F (alat optik) |
+| [Vernier Caliper & Micrometer](https://all-science-sims.vercel.app/physics/caliper-micrometer/) | Grades 7–11 | NGSS HS-ETS1 · GCSE/A-level Practical physics · Merdeka IPA Fase E (pengukuran & ketidakpastian) |
 
 ### Chemistry
 
@@ -478,6 +484,8 @@ Generated from the manifests; regenerate after adding sims.
 | [Isotopes & Weighted Atomic Mass](https://all-science-sims.vercel.app/chemistry/isotopes/) | Grades 8–11 | NGSS HS-PS1-1 · KS4/A-level Atomic structure · Merdeka Fase E (struktur atom & isotop) |
 | [Redox & Oxidation Numbers](https://all-science-sims.vercel.app/chemistry/redox/) | Grades 10–12 | NGSS HS-PS1-2 · KS4/A-level Redox · Merdeka Fase E–F (reaksi redoks & biloks) |
 | [Solubility Product (Ksp) & Precipitation](https://all-science-sims.vercel.app/chemistry/solubility-product/) | Grades 11–12 | AP Chemistry (Ksp equilibria) · A-level Chemistry · Merdeka Kimia Fase F (kelarutan & Ksp) |
+| [Build an Atom](https://all-science-sims.vercel.app/chemistry/build-an-atom/) | Grades 6–10 | NGSS HS-PS1-1 · GCSE Chemistry (atomic structure) · Merdeka IPA Fase E (struktur atom) |
+| [Flame Test & Metal Ions](https://all-science-sims.vercel.app/chemistry/flame-test/) | Grades 8–12 | NGSS HS-PS1-1 / HS-PS4-3 · GCSE/A-level Analytical chemistry · Merdeka Kimia Fase E–F (uji nyala & spektrum) |
 
 ### Biology
 
@@ -519,6 +527,7 @@ Generated from the manifests; regenerate after adding sims.
 | [Blood Types & Transfusion (ABO & Rh)](https://all-science-sims.vercel.app/biology/blood-types/) | Grades 8–12 | NGSS HS-LS3-2 / HS-LS1-3 · A-level Biology (immunity & codominance) · Merdeka Biologi Fase F (sistem peredaran darah & golongan darah) |
 | [Plant Transpiration & Stomata](https://all-science-sims.vercel.app/biology/plant-transpiration/) | Grades 8–12 | NGSS HS-LS1-2 / HS-LS1-3 · A-level Biology (mass transport in plants) · Merdeka Biologi Fase F (jaringan tumbuhan & transpirasi) |
 | [Ecological Succession](https://all-science-sims.vercel.app/biology/ecological-succession/) | Grades 7–11 | NGSS HS-LS2-6 · A-level Biology (succession) · Merdeka IPA Fase E (ekosistem & suksesi) |
+| [Food Nutrient Tests](https://all-science-sims.vercel.app/biology/food-tests/) | Grades 7–10 | NGSS HS-LS1-6 · GCSE Biology (required practical: food tests) · Merdeka Fase E (uji zat makanan) |
 
 ### Earth & Space
 
