@@ -159,5 +159,93 @@ export default {
         { q: 'Pada persilangan dihibrid AaBb × AaBb, berapa bagian keturunan yang menampakkan sifat dominan untuk A tetapi resesif untuk B?', a: '3/16. Tinjau tiap gen secara terpisah: 3/4 menampakkan A dominan dan 1/4 menampakkan bb resesif; 3/4 × 1/4 = 3/16, sesuai angka "3" untuk A_bb pada rasio 9:3:3:1.' },
       ],
     },
+    quiz: {
+      en: [
+        { q: 'Cross Aa × Aa in the sim. What fraction of offspring are expected to be homozygous recessive (aa)?', options: [
+          { text: '1/4 (25%)', why: 'Right. The four equally likely squares are AA, Aa, Aa, aa, so 1 out of 4 is aa.', right: true },
+          { text: '1/2 (50%)', why: '50% is the heterozygous Aa fraction, not aa.' },
+          { text: '3/4 (75%)', why: '3/4 is the fraction showing the dominant phenotype (AA and Aa).' },
+        ] },
+        { q: 'In a test cross Aa × aa, what is the expected phenotype ratio (dominant : recessive)?', options: [
+          { text: '3 : 1', why: '3 : 1 comes from Aa × Aa, not Aa × aa.' },
+          { text: '1 : 1', why: 'Right. The four boxes are Aa, Aa, aa, aa — half dominant, half recessive.', right: true },
+          { text: '1 : 0', why: 'That occurs when the dominant parent is homozygous AA.' },
+        ] },
+        { q: 'Two carrier parents (Aa × Aa) have three children who all show the dominant trait. What is the chance their fourth child has genotype aa?', options: [
+          { text: '100%, because one of every four children must be aa.', why: 'Each pregnancy is independent; past children do not force the next outcome.' },
+          { text: '25% (1 in 4), the same as for each earlier child.', why: 'Right. Each fertilisation draws independently from the Punnett square.', right: true },
+          { text: '0%, because the dominant allele took over.', why: 'Both parents still carry the recessive allele a.' },
+        ] },
+        { q: 'In the dihybrid cross AaBb × AaBb, how many of the 16 boxes show both recessive traits (aabb)?', options: [
+          { text: '1 out of 16', why: 'Right. Only the bottom-right combination ab × ab gives aabb (1/4 × 1/4 = 1/16).', right: true },
+          { text: '3 out of 16', why: '3/16 shows one dominant trait and one recessive trait (A_bb or aaB_).' },
+          { text: '4 out of 16', why: '1/4 is the recessive chance for one gene alone, not two independent genes together.' },
+        ] },
+      ],
+      id: [
+        { q: 'Silangkan Aa × Aa di simulasi. Berapa bagian keturunan yang diharapkan homozigot resesif (aa)?', options: [
+          { text: '1/4 (25%)', why: 'Benar. Empat kotak yang sama peluangnya adalah AA, Aa, Aa, aa, jadi 1 dari 4 adalah aa.', right: true },
+          { text: '1/2 (50%)', why: '50% adalah bagian heterozigot Aa, bukan aa.' },
+          { text: '3/4 (75%)', why: '3/4 adalah bagian yang menampakkan fenotipe dominan (AA dan Aa).' },
+        ] },
+        { q: 'Pada uji silang Aa × aa, berapa rasio fenotipe yang diharapkan (dominan : resesif)?', options: [
+          { text: '3 : 1', why: '3 : 1 berasal dari Aa × Aa, bukan Aa × aa.' },
+          { text: '1 : 1', why: 'Benar. Empat kotaknya adalah Aa, Aa, aa, aa — separuh dominan, separuh resesif.', right: true },
+          { text: '1 : 0', why: 'Itu terjadi jika induk dominannya homozigot AA.' },
+        ] },
+        { q: 'Dua orang tua pembawa (Aa × Aa) punya tiga anak yang semuanya menampakkan sifat dominan. Berapa peluang anak keempatnya bergenotipe aa?', options: [
+          { text: '100%, karena satu dari setiap empat anak pasti aa.', why: 'Setiap kehamilan bersifat independen; anak sebelumnya tidak memaksa hasil berikutnya.' },
+          { text: '25% (1 dari 4), sama seperti pada tiap anak sebelumnya.', why: 'Benar. Setiap pembuahan mengambil peluang secara independen dari diagram Punnett.', right: true },
+          { text: '0%, karena alel dominan sudah menguasai.', why: 'Kedua orang tua tetap membawa alel resesif a.' },
+        ] },
+        { q: 'Pada persilangan dihibrid AaBb × AaBb, berapa dari 16 kotak yang menampakkan kedua sifat resesif (aabb)?', options: [
+          { text: '1 dari 16', why: 'Benar. Hanya kombinasi ab × ab yang menghasilkan aabb (1/4 × 1/4 = 1/16).', right: true },
+          { text: '3 dari 16', why: '3/16 menampakkan satu sifat dominan dan satu sifat resesif (A_bb atau aaB_).' },
+          { text: '4 dari 16', why: '1/4 adalah peluang resesif untuk satu gen saja, bukan dua gen bebas sekaligus.' },
+        ] },
+      ],
+    },
+    teacher: {
+      en: {
+        goal: 'Students construct monohybrid and dihybrid Punnett squares and distinguish genotype ratios from phenotype ratios as probabilities.',
+        time: '35–45 minutes including monohybrid, test cross, and dihybrid lab recording.',
+        before: [
+          'Ask why two purple-flowered pea plants can sometimes produce white-flowered offspring.',
+          'Have students predict the Aa × Aa phenotype ratio before running the sim.',
+        ],
+        during: [
+          'Pairs test AA × aa, Aa × Aa, and Aa × aa first, then switch to dihybrid AaBb × AaBb to locate the 9:3:3:1 groups.',
+          'Emphasise that each box is a probability per offspring, not a guarantee across 4 children.',
+        ],
+        after: 'Compare genotype ratio (1:2:1) vs phenotype ratio (3:1) for Aa × Aa and connect dihybrid 9:3:3:1 to (3:1) × (3:1).',
+        answers: [
+          'Aa × Aa: genotypes 1 AA : 2 Aa : 1 aa; phenotypes 3 purple : 1 white.',
+          'Aa × aa (test cross): genotypes 1 Aa : 1 aa; phenotypes 1 purple : 1 white.',
+          'AaBb × AaBb: phenotypes 9 purple round : 3 purple wrinkled : 3 white round : 1 white wrinkled.',
+        ],
+        listen: '"Dominant means stronger or healthier." Clarify that dominance only describes which allele masks the other in a heterozygote.',
+        oneDevice: 'Project AaBb × AaBb, hide the ratio panel, and have groups count the four phenotypes from the 16-box grid before revealing the totals.',
+      },
+      id: {
+        goal: 'Siswa menyusun diagram Punnett monohibrid dan dihibrid serta membedakan rasio genotipe dan fenotipe sebagai peluang.',
+        time: '35–45 menit termasuk pencatatan lab monohibrid, uji silang, dan dihibrid.',
+        before: [
+          'Tanyakan mengapa dua tanaman ercis berbunga ungu kadang bisa menghasilkan keturunan berbunga putih.',
+          'Minta siswa memprediksi rasio fenotipe Aa × Aa sebelum menjalankan simulasi.',
+        ],
+        during: [
+          'Siswa berpasangan menguji AA × aa, Aa × Aa, dan Aa × aa dulu, lalu beralih ke dihibrid AaBb × AaBb untuk menemukan kelompok 9:3:3:1.',
+          'Tekankan bahwa setiap kotak adalah peluang tiap keturunan, bukan jaminan dari 4 anak.',
+        ],
+        after: 'Bandingkan rasio genotipe (1:2:1) vs fenotipe (3:1) pada Aa × Aa dan hubungkan 9:3:3:1 dengan (3:1) × (3:1).',
+        answers: [
+          'Aa × Aa: genotipe 1 AA : 2 Aa : 1 aa; fenotipe 3 ungu : 1 putih.',
+          'Aa × aa (uji silang): genotipe 1 Aa : 1 aa; fenotipe 1 ungu : 1 putih.',
+          'AaBb × AaBb: fenotipe 9 ungu bulat : 3 ungu keriput : 3 putih bulat : 1 putih keriput.',
+        ],
+        listen: '"Dominan berarti lebih kuat atau lebih sehat." Jelaskan bahwa dominansi hanya berarti alel mana yang menutupi alel lain pada heterozigot.',
+        oneDevice: 'Proyeksikan AaBb × AaBb, tutup bagian rasio, dan minta kelompok menghitung keempat fenotipe dari 16 kotak sebelum menampilkan hasilnya.',
+      },
+    },
   },
 };

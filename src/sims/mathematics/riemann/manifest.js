@@ -3,8 +3,8 @@ export default {
   subject: 'mathematics',
   title: { en: 'Riemann Sums (Integration)', id: 'Jumlah Riemann (Integrasi)' },
   description: {
-    en: 'Approximate the area under a curve with rectangles. Slide N from 5 to 200 and watch left, right, and midpoint sums all converge to the same definite integral.',
-    id: 'Aproksimasi luas di bawah kurva dengan persegi panjang. Geser N dari 5 ke 200 dan amati jumlah kiri, kanan, dan titik tengah menyatu ke integral tentu yang sama.',
+    en: 'Type any function or pick an example and approximate its signed area with rectangles or trapezoids. Slide N up to 200 and compare left, right, midpoint, and trapezoidal sums.',
+    id: 'Ketik fungsi apa saja atau pilih contoh lalu dekati luas bertandanya dengan persegi panjang atau trapesium. Geser N sampai 200 dan bandingkan jumlah kiri, kanan, titik tengah, dan trapesium.',
   },
   details: () => import('./details.js'),
   topics: ['calculus', 'integration'],

@@ -45,6 +45,14 @@ test('roots, turning points, asymptotes and holes are where they should be', () 
   expect(hole.ends).toHaveLength(1);
   expect(hole.ends[0].filled).toBe(false);
   expect(hole.ends[0].y).toBeCloseTo(2, 3);
+  expect(graphOf('sin(x)/x').ends).toHaveLength(1);
+  expect(graphOf('sin(x)/x').ends[0].filled).toBe(false);
+  expect(graphOf('sin(x)/x').ends[0].y).toBeCloseTo(1, 3);
+  expect(graphOf('e^(-x^2)').turns).toHaveLength(1);
+  expect(graphOf('abs(x)').turns[0].x).toBeCloseTo(0, 6);
+  expect(graphOf('sin(x)/0').roots).toEqual([]);
+  expect(graphOf('sin(x)/0').lines).toEqual([]);
+  expect(graphOf('1/0').lines).toEqual([]);
   expect(graphOf('√(4-x²)').roots).toEqual([-2, 2]);
   expect(graphOf('5').turns).toEqual([]);
   expect(graphOf('sin(1000x)').wild).toBe(true);
@@ -81,12 +89,19 @@ test('typing a function draws it, and the shared link brings it back', async ({ 
   await expect(numbers).toContainText('Roots: x ≈ −2; 0; 2');
   await box.fill('x^2 - 9');
   await expect(numbers).toContainText('Roots: x ≈ −3; 3');
-  await box.fill('x^2 - ');
+  await box.fill('2+');
   await expect(page.locator('.fp-read')).toContainText('Something is missing');
   await expect(numbers).toContainText('Roots: x ≈ −3; 3'); // the last good curve stays
   await expect(page.locator('.fp-previous')).toContainText('Showing the last valid function: x^2 - 9');
   await expect(page.locator('.sim-stage canvas').first()).toHaveAttribute('aria-label', /Graph of f\(x\) = x\^2 - 9\./);
   expect(new URL(await page.locator('.share input').inputValue()).searchParams.get('f')).toBe('x^2 - 9');
+  await box.fill('sin(');
+  await box.press('Enter');
+  await expect(page.locator('.fp-read')).toContainText('Something is missing');
+  await box.fill('foo(x)');
+  await expect(page.locator('.fp-read')).toContainText('I do not know');
+  await box.fill('log(x)');
+  await expect(page.locator('.fp-read msub')).toContainText('10');
   await box.fill('k|x| - 2');
   await expect(page.getByRole('slider', { name: 'k', exact: true })).toBeVisible();
   await page.getByRole('button', { name: 'Zoom out' }).click();
@@ -95,6 +110,27 @@ test('typing a function draws it, and the shared link brings it back', async ({ 
   await page.goto(`${link}&autostart=1`);
   await expect(box).toHaveValue('k|x| - 2');
   await expect(page.locator('.share input')).toHaveValue(link);
+  expect(errors).toEqual([]);
+});
+
+test('picking Sine wave or Exponential from Examples draws a real curve, not a flat line', async ({ page }) => {
+  const errors = trackErrors(page);
+  await page.goto(PAGE);
+  const sel = page.getByLabel('Examples');
+  await sel.selectOption('sine');
+  await expect(page.getByRole('slider', { name: 'b', exact: true })).toHaveValue('1');
+  await expect(page.locator('.sim-readout')).toContainText('Roots: x ≈');
+  await sel.selectOption('cosine');
+  const b = page.getByRole('slider', { name: 'b', exact: true });
+  await expect(b).toHaveValue('1');
+  await b.fill('0');
+  const saved = await page.locator('.share input').inputValue();
+  await page.goto(saved + '&autostart=1');
+  await expect(sel).toHaveValue('cosine');
+  await expect(b).toHaveValue('0');
+  await sel.selectOption('expo');
+  await expect(page.getByRole('slider', { name: 'b', exact: true })).toHaveValue('1');
+  await expect(page.locator('.sim-readout')).toContainText('f(x) = 2.72');
   expect(errors).toEqual([]);
 });
 

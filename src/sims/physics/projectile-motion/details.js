@@ -154,5 +154,91 @@ export default {
         { q: 'Saat hambatan udara dinyalakan, sudut peluncuran terbaik turun di bawah 45°. Jelaskan mengapa.', a: 'Hambatan bekerja sepanjang penerbangan dan membuang energi. Tembakan tinggi lebih lama di udara, sehingga hambatan punya lebih banyak waktu memperlambatnya, dan selama itu gerak menyampingnya lambat. Sudut lebih rendah membuat penerbangan singkat dan kelajuan menyamping tetap besar, sehingga jangkauan yang hilang lebih sedikit.' },
       ],
     },
+    quiz: {
+      en: [
+        { q: 'At the very top of a projectile\'s path (no air drag), what is true about its velocity?', options: [
+          { text: 'Both vx and vy are zero.', why: 'Only vy is zero at the peak; vx keeps the projectile moving forward.' },
+          { text: 'vy is zero, while vx equals its launch horizontal speed.', why: 'Right. Gravity only pulls vertically, so vx stays constant while vy crosses zero at the peak.', right: true },
+          { text: 'vx is zero and vy is maximum.', why: 'The horizontal component never drops to zero without drag.' },
+        ] },
+        { q: 'Set Speed = 35 m/s, Drag = 0, Gravity = 9.8 m/s². Which launch angle matches the range of 30°?', options: [
+          { text: '45°', why: '45° gives the maximum range (about 125 m), farther than 30° (about 108 m).' },
+          { text: '60°', why: 'Right. Complementary angles (30° and 60°) have sin(60°) = sin(120°), giving the same range ~108 m.', right: true },
+          { text: '75°', why: '75° pairs with 15°, not 30°.' },
+        ] },
+        { q: 'What happens to the best launch angle for maximum range when air drag is turned on?', options: [
+          { text: 'It drops below 45°.', why: 'Right. Lower angles shorten flight time so drag removes less horizontal speed.', right: true },
+          { text: 'It rises above 45°.', why: 'Higher angles spend more time in the air losing speed to drag.' },
+          { text: 'It stays exactly 45°.', why: '45° is optimal only on flat ground with zero air drag.' },
+        ] },
+        { q: 'If you launch the same ball on Mars (g = 3.7 m/s²) instead of Earth (9.8 m/s²) with no drag, what happens to its range?', options: [
+          { text: 'It becomes more than twice as far.', why: 'Right. Range R = v₀² sin(2θ)/g is inversely proportional to g, so 9.8/3.7 ≈ 2.65× farther.', right: true },
+          { text: 'It stays the same because speed did not change.', why: 'Weaker gravity gives longer flight time before landing, increasing range.' },
+          { text: 'It shrinks by half.', why: 'Lower gravity keeps the ball aloft longer, not shorter.' },
+        ] },
+      ],
+      id: [
+        { q: 'Tepat di puncak lintasan proyektil (tanpa hambatan udara), pernyataan mana yang benar tentang kecepatannya?', options: [
+          { text: 'Baik vx maupun vy bernilai nol.', why: 'Hanya vy yang nol di puncak; vx tetap membawa proyektil bergerak maju.' },
+          { text: 'vy bernilai nol, sedangkan vx sama dengan kecepatan horizontal awal.', why: 'Benar. Gravitasi hanya menarik ke bawah, sehingga vx tetap sedangkan vy melewati nol di puncak.', right: true },
+          { text: 'vx nol dan vy maksimum.', why: 'Komponen horizontal tidak pernah menjadi nol tanpa hambatan udara.' },
+        ] },
+        { q: 'Atur Kelajuan = 35 m/s, Hambatan = 0, Gravitasi = 9,8 m/s². Sudut mana yang jangkauannya sama dengan 30°?', options: [
+          { text: '45°', why: '45° memberi jangkauan maksimum (sekitar 125 m), lebih jauh daripada 30° (sekitar 108 m).' },
+          { text: '60°', why: 'Benar. Sudut berpenyiku (30° dan 60°) punya sin(60°) = sin(120°), memberi jangkauan sama sekitar 108 m.', right: true },
+          { text: '75°', why: '75° berpasangan dengan 15°, bukan 30°.' },
+        ] },
+        { q: 'Apa yang terjadi pada sudut terbaik untuk jangkauan terjauh ketika hambatan udara dinyalakan?', options: [
+          { text: 'Turun di bawah 45°.', why: 'Benar. Sudut lebih rendah memperpendek waktu terbang sehingga hambatan udara mengurangi kelajuan lebih sedikit.', right: true },
+          { text: 'Naik di atas 45°.', why: 'Sudut lebih tinggi membuat benda lebih lama di udara kehilangan kelajuan akibat hambatan.' },
+          { text: 'Tetap tepat 45°.', why: '45° hanya optimal di tanah datar tanpa hambatan udara.' },
+        ] },
+        { q: 'Jika bola yang sama diluncurkan di Mars (g = 3,7 m/s²) dibanding Bumi (9,8 m/s²) tanpa hambatan udara, apa yang terjadi pada jangkauannya?', options: [
+          { text: 'Menjadi lebih dari dua kali lebih jauh.', why: 'Benar. Jangkauan R = v₀² sin(2θ)/g berbanding terbalik dengan g, jadi 9,8/3,7 ≈ 2,65× lebih jauh.', right: true },
+          { text: 'Tetap sama karena kelajuan awal tidak berubah.', why: 'Gravitasi lebih kecil memberi waktu melayang lebih lama sehingga jangkauan bertambah.' },
+          { text: 'Menyusut menjadi separuhnya.', why: 'Gravitasi lebih kecil justru membuat bola lebih lama di udara.' },
+        ] },
+      ],
+    },
+    teacher: {
+      en: {
+        goal: 'Students separate projectile motion into independent horizontal and vertical components and test how angle, speed, gravity, and air drag affect range.',
+        time: '40 minutes for the angle-sweep lab and quiz.',
+        before: [
+          'Toss a ball gently across the room and ask what forces act on it after it leaves your hand.',
+          'Have students predict the best launch angle and whether two angles can hit the same spot.',
+        ],
+        during: [
+          'Pairs keep drag = 0, v₀ = 35 m/s and record 15°, 30°, 45°, 60°, 75°, noticing ghost trails overlapping at landing.',
+          'Turn on velocity vectors and pause near the peak so students see vy ≈ 0 while vx is unchanged.',
+        ],
+        after: 'Compare measured ranges with v₀² sin(2θ)/g, then discuss why drag shifts the optimum below 45°.',
+        answers: [
+          'v₀ = 35 m/s, g = 9.8 m/s², drag = 0: 15° & 75° → ~62.5 m; 30° & 60° → ~108.3 m; 45° → ~125.0 m.',
+          'With drag = 0.10: range shrinks and 38°–40° beats 45°.',
+        ],
+        listen: '"At the top of the arc velocity is zero." Use Pause at the peak with velocity vectors visible to show the red horizontal vx arrow is still full length.',
+        oneDevice: 'Project the sim, fire 30°, ask the class to predict which higher angle will hit the exact same spot, then fire 60° on top of the ghost trail.',
+      },
+      id: {
+        goal: 'Siswa memisahkan gerak parabola menjadi komponen horizontal dan vertikal yang saling bebas serta menguji pengaruh sudut, kelajuan, gravitasi, dan hambatan udara terhadap jangkauan.',
+        time: '40 menit untuk lab variasi sudut dan kuis.',
+        before: [
+          'Lemparkan bola pelan di depan kelas dan tanyakan gaya apa saja yang bekerja setelah bola lepas dari tangan.',
+          'Minta siswa memprediksi sudut terbaik dan apakah dua sudut berbeda dapat mendarat di titik sama.',
+        ],
+        during: [
+          'Siswa berpasangan menjaga hambatan = 0, v₀ = 35 m/s lalu mencatat 15°, 30°, 45°, 60°, 75° sambil mengamati jejak bayangan yang bertemu.',
+          'Nyalakan vektor kecepatan lalu tekan Jeda dekat puncak agar terlihat vy ≈ 0 sementara vx tetap.',
+        ],
+        after: 'Bandingkan jangkauan terukur dengan v₀² sin(2θ)/g, lalu bahas mengapa hambatan udara menggeser sudut optimum di bawah 45°.',
+        answers: [
+          'v₀ = 35 m/s, g = 9,8 m/s², hambatan = 0: 15° & 75° → ~62,5 m; 30° & 60° → ~108,3 m; 45° → ~125,0 m.',
+          'Dengan hambatan = 0,10: jangkauan berkurang dan sudut 38°–40° lebih jauh daripada 45°.',
+        ],
+        listen: '"Di puncak lintasan kecepatannya nol." Pakai tombol Jeda di puncak dengan vektor kecepatan aktif untuk menunjukkan panah merah vx tetap panjang.',
+        oneDevice: 'Proyeksikan simulasi, tembakkan pada 30°, minta kelas menebak sudut lebih tinggi yang mendarat di titik sama, lalu tembakkan 60° di atas jejak bayangannya.',
+      },
+    },
   },
 };

@@ -9,13 +9,30 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **Eight new flagship simulations** built to the full sim standard (live visuals, virtual labs, bilingual English/Indonesian controls and readouts using *kamu* and decimal commas, quizzes with per-option explanations, teacher notes, and keyboard/touch support):
+  - **Balancing Chemical Equations** (`chemistry/balancing-equations`, grades 7–10): adjust coefficients for six classic school reactions with CPK molecule drawings, per-element balance beams, simplest-ratio hints, and molar-mass conservation.
+  - **Uniform Circular Motion** (`physics/circular-motion`, grades 10–12): whirl a mass on a string with perpendicular tangential velocity and inward centripetal force vectors, plus a **Cut string** button that proves straight-line tangent flight by inertia.
+  - **Limits & Continuity** (`mathematics/limits-continuity`, grades 11–12): reuses the shared typed-function bar to compare left/right limits and f(c) across removable holes, jumps, vertical asymptotes, and continuous curves with a zoomable δ-neighborhood.
+  - **Fractions, Decimals & Percentages** (`mathematics/fractions-decimals-percents`, grades 4–6): linked 100-square percentage grid, fraction bar, pie preview, equivalent-fraction helper, and 0-to-1 number line with ½ benchmark and repeating-decimal detection.
+  - **Skeleton, Joints & Antagonistic Muscles** (`biology/joints-muscles`, grades 5, 8, 11): interactive human arm Class 3 lever showing biceps/triceps contraction and tendon force alongside four synovial joint types (hinge, ball-and-socket, pivot, saddle).
+  - **Tsunami Wave Shoaling** (`earth-space/tsunami-waves`, grades 7–11): deep-ocean trench to shallow-coast cross-section modeling v = √(g·d), wavelength compression λ = v·T, leading coastal drawdown, and Green's law height shoaling H ∝ d⁻¹/⁴.
+  - **How AI Predicts the Next Word** (`computer-science/ai-next-word`, grades 9–12): transparent next-token model with context attention arcs, draggable raw logits, exact softmax temperature T, Top-k filtering, entropy readout, and sampling trials.
+  - **Neural Network Playground** (`computer-science/neural-network`, grades 10–13): live browser backpropagation on XOR, Concentric Circle, Diagonal, and Clusters datasets showing why hidden layers and nonlinear activations (`tanh` / ReLU) are required.
+- Shared reusable typed-function input bar (`src/lib/mathinput.js`) powered by `src/lib/mathexpr.js`.
+- **Function Plotter** understands scientific notation and decimal commas in semicolon-separated function arguments. It has a pause/resume control, a bilingual predict-and-measure lab, a quiz with answer explanations, and teacher notes.
+
+### Changed
+
+- **Derivative & Tangent Line**, **Riemann Sums & Definite Integral**, and **Newton's Method** now accept any typed function of `x` (plus extra parameter sliders) via `src/lib/mathinput.js`, upgraded to the full sim standard with bilingual virtual labs, quizzes, and teacher notes.
+- **Six high-traffic middle/high school sims upgraded to the full sim standard** (complete English & Indonesian controls/readouts/labs, quizzes, teacher notes, and 360 px mobile & keyboard polish): **Series & Parallel Circuits**, **pH Indicator Lab** (with natural red-cabbage indicator and [H⁺]/[OH⁻]), **Punnett Square**, **Projectile Motion**, **Hooke's Law**, and **Slope-Intercept y = mx + b**.
+
 ### Fixed
 
 - **Function Plotter** no longer gives a finite value to an expression with an undefined intermediate result (for example `1/(1/x)` at zero), or draws unbounded numerical overflow as real points. Trigonometric poles and missing values stay gaps; invalid text explicitly identifies the last valid graph, which is also used for the share link.
-
-### Added
-
-- **Function Plotter** understands scientific notation and decimal commas in semicolon-separated function arguments. It has a pause/resume control, a bilingual predict-and-measure lab, a quiz with answer explanations, and teacher notes.
+- **Function Plotter** now starts the sine, cosine and exponential examples with nonzero coefficients. The keypad and formula show log₁₀ explicitly. Enter only replays valid expressions, and the graph skips curve transitions across gaps.
+- **Slope-Intercept**: vertical lines now display "no slope" instead of the literal word `undefined`.
 
 ## [1.32.0] — Type any function
 

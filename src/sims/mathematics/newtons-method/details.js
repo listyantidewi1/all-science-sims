@@ -153,5 +153,91 @@ export default {
         { q: 'Apa yang salah jika metode Newton pada x³ − x dimulai di x₀ = 1/√3 ≈ 0,577?', a: 'Di sana f\'(x) = 3x² − 1 = 0, jadi garis singgungnya mendatar dan tidak pernah bertemu sumbu; rumusnya akan membagi dengan nol. Simulasi berhenti ketika kemiringan di bawah sekitar 10⁻⁹. Mulai sedikit di kiri atau kanannya memberi garis singgung yang hampir mendatar dan lompatan besar, itulah sebabnya 0,6 terlempar ke 5,4.' },
       ],
     },
+    quiz: {
+      en: [
+        { q: 'Type x^2 - 2 in the sim and start at x₀ = 2. What is x₁ after one Newton step?', options: [
+          { text: '1.5', why: 'Right. f(2) = 2 and f\'(2) = 4, so x₁ = 2 − 2/4 = 1.5.', right: true },
+          { text: '1.0', why: 'That subtracts f(2) without dividing by f\'(2).' },
+          { text: '1.414', why: 'That is √2 itself — Newton takes 3 steps from 2 to reach 1.414214.' },
+        ] },
+        { q: 'Why does Newton\'s method stop when f\'(xₙ) = 0?', options: [
+          { text: 'Because xₙ must already be a root.', why: 'A turning point can sit far from the x-axis.' },
+          { text: 'Because the tangent line is horizontal and never crosses the x-axis (dividing by zero).', why: 'Right. xₙ₊₁ = xₙ − f(xₙ)/f\'(xₙ) divides by f\'(xₙ), which is zero at a flat tangent.', right: true },
+          { text: 'Because the function is not defined there.', why: 'f(xₙ) is defined; only the slope is zero.' },
+        ] },
+        { q: 'On x³ − x, starting at x₀ = 0.5 lands on which root?', options: [
+          { text: '1', why: '1 is closer, but the tangent at 0.5 slopes downward and shoots left across the axis.' },
+          { text: '0', why: 'The tangent crosses at x = −1, skipping past 0.' },
+          { text: '−1', why: 'Right. f(0.5) = −0.375 and f\'(0.5) = −0.25, so x₁ = 0.5 − 1.5 = −1 in one step.', right: true },
+        ] },
+        { q: 'Near a simple root, if step x₂ has error 0.01, roughly what error do you expect at x₃?', options: [
+          { text: 'About 0.005', why: 'Halving the error each step is linear convergence (like bisection), much slower than Newton.' },
+          { text: 'About 0.0001', why: 'Right. Quadratic convergence roughly squares the error each step: (0.01)² = 0.0001.', right: true },
+          { text: 'About 0.01', why: 'Error drops dramatically once close to a simple root.' },
+        ] },
+      ],
+      id: [
+        { q: 'Ketik x^2 - 2 di simulasi dan mulai di x₀ = 2. Berapa x₁ setelah satu langkah Newton?', options: [
+          { text: '1,5', why: 'Benar. f(2) = 2 dan f\'(2) = 4, jadi x₁ = 2 − 2/4 = 1,5.', right: true },
+          { text: '1,0', why: 'Itu mengurangi f(2) tanpa membaginya dengan f\'(2).' },
+          { text: '1,414', why: 'Itu nilai √2 sendiri — Newton butuh 3 langkah dari 2 untuk mencapai 1,414214.' },
+        ] },
+        { q: 'Mengapa metode Newton berhenti ketika f\'(xₙ) = 0?', options: [
+          { text: 'Karena xₙ pasti sudah merupakan akar.', why: 'Titik balik bisa berada jauh dari sumbu-x.' },
+          { text: 'Karena garis singgung mendatar dan tidak pernah memotong sumbu-x (pembagian dengan nol).', why: 'Benar. xₙ₊₁ = xₙ − f(xₙ)/f\'(xₙ) membagi dengan f\'(xₙ) yang bernilai nol saat garis singgung mendatar.', right: true },
+          { text: 'Karena fungsinya tidak terdefinisi di sana.', why: 'f(xₙ) terdefinisi; hanya kemiringannya yang nol.' },
+        ] },
+        { q: 'Pada x³ − x, memulai di x₀ = 0,5 mendarat pada akar yang mana?', options: [
+          { text: '1', why: '1 lebih dekat, tetapi garis singgung di 0,5 miring turun dan melesat ke kiri.' },
+          { text: '0', why: 'Garis singgung memotong di x = −1, melewati 0.' },
+          { text: '−1', why: 'Benar. f(0,5) = −0,375 dan f\'(0,5) = −0,25, jadi x₁ = 0,5 − 1,5 = −1 dalam satu langkah.', right: true },
+        ] },
+        { q: 'Dekat akar sederhana, jika langkah x₂ memiliki galat 0,01, kira-kira berapa galat di x₃?', options: [
+          { text: 'Sekitar 0,005', why: 'Membagi dua galat tiap langkah adalah konvergensi linear (seperti bagi-dua), jauh lebih lambat dari Newton.' },
+          { text: 'Sekitar 0,0001', why: 'Benar. Konvergensi kuadratik kira-kira menguadratkan galat tiap langkah: (0,01)² = 0,0001.', right: true },
+          { text: 'Sekitar 0,01', why: 'Galat turun sangat cepat begitu dekat ke akar sederhana.' },
+        ] },
+      ],
+    },
+    teacher: {
+      en: {
+        goal: 'Students trace Newton\'s tangent iteration geometrically, see quadratic convergence near a root, and observe failure modes such as flat tangents and root-switching.',
+        time: '35–45 minutes including lab measurements and typing custom functions.',
+        before: [
+          'Ask how a calculator finds √2 or solves cos(x) = 0.5x when no algebraic formula works.',
+          'Have students predict whether starting twice as far from a root takes twice as many iterations.',
+        ],
+        during: [
+          'Pairs test x³ − 2x − 5 from x₀ = 2.5, 1.5, 0.5 and −2, then switch to x³ − x around x₀ = 0.45, 0.5 and 0.6.',
+          'Invite students to type their own function such as x^2 - 5 or sin(x) - 0.5x and find its roots.',
+        ],
+        after: 'Highlight how fast digits double near a root, and why a nearly horizontal tangent flings the next guess far away.',
+        answers: [
+          'x³ − 2x − 5 from x₀ = 2.5 converges to 2.094551 in 4 steps; from x₀ = 1.5 in 5 steps (2.094551).',
+          'x³ − x: x₀ = 0.5 hits −1 in 1 step; x₀ = 0.6 jumps to 5.4 then converges to 1; x₀ = 0.45 oscillates before settling.',
+        ],
+        listen: '"Newton always goes to the nearest root." Show x³ − x at x₀ = 0.5 landing on −1 immediately.',
+        oneDevice: 'Project x³ − x, place x₀ near 0.58 and slowly nudge left/right with arrow keys so the whole class sees the tangent swing wildly across the turning point.',
+      },
+      id: {
+        goal: 'Siswa menelusuri iterasi garis singgung Newton secara geometris, melihat konvergensi kuadratik dekat akar, dan mengamati kegagalan seperti garis singgung mendatar atau berpindah akar.',
+        time: '35–45 menit termasuk pencatatan lab dan mengetik fungsi sendiri.',
+        before: [
+          'Tanyakan bagaimana kalkulator mencari √2 atau menyelesaikan cos(x) = 0,5x saat tidak ada rumus aljabar.',
+          'Minta siswa memprediksi apakah mulai dua kali lebih jauh membutuhkan iterasi dua kali lebih banyak.',
+        ],
+        during: [
+          'Siswa berpasangan menguji x³ − 2x − 5 dari x₀ = 2,5; 1,5; 0,5; dan −2, lalu beralih ke x³ − x di sekitar x₀ = 0,45; 0,5; dan 0,6.',
+          'Ajak siswa mengetik fungsi sendiri seperti x^2 - 5 atau sin(x) - 0,5x untuk mencari akarnya.',
+        ],
+        after: 'Tekankan betapa cepat digit benar berlipat ganda dekat akar, dan mengapa garis singgung hampir mendatar melempar tebakan sangat jauh.',
+        answers: [
+          'x³ − 2x − 5 dari x₀ = 2,5 konvergen ke 2,094551 dalam 4 langkah; dari x₀ = 1,5 dalam 5 langkah.',
+          'x³ − x: x₀ = 0,5 langsung ke −1 dalam 1 langkah; x₀ = 0,6 melompat ke 5,4 lalu konvergen ke 1; x₀ = 0,45 memantul dulu sebelum menetap.',
+        ],
+        listen: '"Metode Newton selalu menuju akar terdekat." Tunjukkan x³ − x di x₀ = 0,5 yang langsung mendarat di −1.',
+        oneDevice: 'Proyeksikan x³ − x, taruh x₀ dekat 0,58 lalu geser perlahan ke kiri/kanan dengan tombol panah agar seluruh kelas melihat garis singgung berayun liar melewati titik balik.',
+      },
+    },
   },
 };

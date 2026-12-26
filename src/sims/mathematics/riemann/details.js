@@ -154,5 +154,91 @@ export default {
         { q: 'Atur f(x) = x³ − x dengan a = −1 dan b = 1. Mengapa integral eksaknya terbaca 0 padahal kurva jelas membatasi dua daerah?', a: 'Dari −1 sampai 0 kurva berada di atas sumbu dan dari 0 sampai 1 di bawahnya, dan karena x³ − x fungsi ganjil kedua daerah itu sama luas. Satu dihitung positif dan satu negatif, jadi total bertandanya 0. Untuk mendapat luas total kamu perlu mengintegralkan |f| atau menjumlahkan kedua bagian secara terpisah: 1/4 + 1/4 = 1/2.' },
       ],
     },
+    quiz: {
+      en: [
+        { q: 'For f(x) = x² on [0, 3] with N = 3, what is the Left Riemann sum?', options: [
+          { text: '5', why: 'Right. Δx = 1 and heights at x = 0, 1, 2 are 0, 1, 4, giving 0 + 1 + 4 = 5.', right: true },
+          { text: '9', why: '9 is the exact integral, not the 3-rectangle left sum.' },
+          { text: '14', why: '14 is the Right sum (1 + 4 + 9).' },
+        ] },
+        { q: 'On an interval where f(x) is strictly increasing, which statement is true?', options: [
+          { text: 'Left sum underestimates and Right sum overestimates.', why: 'Right. Each left edge is the lowest point on its strip, and each right edge is the highest.', right: true },
+          { text: 'Left sum overestimates and Right sum underestimates.', why: 'That happens when f(x) is decreasing, not increasing.' },
+          { text: 'Both give the exact integral.', why: 'Only for a constant function do left and right sums equal the exact integral.' },
+        ] },
+        { q: 'In the sim, type x^3 - x and set a = −1, b = 1. Why is the definite integral 0?', options: [
+          { text: 'Because N is too small.', why: 'Even as N → ∞ the exact integral is 0.' },
+          { text: 'Because the positive area on [−1, 0] and negative signed area on [0, 1] have equal size and cancel.', why: 'Right. Definite integrals measure signed area.', right: true },
+          { text: 'Because the curve never leaves the x-axis.', why: 'The curve rises to +0.385 and drops to −0.385.' },
+        ] },
+        { q: 'When you double N from 10 to 20, how much does the error of the Midpoint rule typically shrink?', options: [
+          { text: 'By about half (factor of 2).', why: 'That is the 1/N rate of the Left and Right rules.' },
+          { text: 'By about four times (factor of 4).', why: 'Right. Midpoint and Trapezoidal errors shrink like 1/N², so doubling N cuts the error to about a quarter.', right: true },
+          { text: 'It does not shrink after N = 10.', why: 'Error keeps shrinking toward 0 as N increases.' },
+        ] },
+      ],
+      id: [
+        { q: 'Untuk f(x) = x² pada [0, 3] dengan N = 3, berapa jumlah Riemann kiri?', options: [
+          { text: '5', why: 'Benar. Δx = 1 dan tinggi di x = 0, 1, 2 adalah 0, 1, 4, sehingga 0 + 1 + 4 = 5.', right: true },
+          { text: '9', why: '9 adalah integral eksaknya, bukan jumlah kiri 3 persegi panjang.' },
+          { text: '14', why: '14 adalah jumlah kanan (1 + 4 + 9).' },
+        ] },
+        { q: 'Pada selang di mana f(x) naik terus, pernyataan mana yang benar?', options: [
+          { text: 'Jumlah kiri menaksir terlalu rendah dan jumlah kanan terlalu tinggi.', why: 'Benar. Tepi kiri adalah titik terendah pada tiap pita, dan tepi kanan adalah yang tertinggi.', right: true },
+          { text: 'Jumlah kiri terlalu tinggi dan jumlah kanan terlalu rendah.', why: 'Itu terjadi saat f(x) turun, bukan naik.' },
+          { text: 'Keduanya memberi integral eksak.', why: 'Hanya fungsi konstan yang memberi hasil eksak untuk kiri dan kanan.' },
+        ] },
+        { q: 'Di simulasi, ketik x^3 - x dan atur a = −1, b = 1. Mengapa integral tentunya bernilai 0?', options: [
+          { text: 'Karena N terlalu kecil.', why: 'Bahkan saat N → ∞ nilai integral eksaknya tetap 0.' },
+          { text: 'Karena luas positif pada [−1, 0] dan luas bertanda negatif pada [0, 1] sama besar sehingga saling meniadakan.', why: 'Benar. Integral tentu mengukur luas bertanda.', right: true },
+          { text: 'Karena kurva tidak pernah meninggalkan sumbu-x.', why: 'Kurva naik sampai +0,385 dan turun sampai −0,385.' },
+        ] },
+        { q: 'Saat N digandakan dari 10 menjadi 20, kira-kira berapa kali galat aturan titik tengah menyusut?', options: [
+          { text: 'Sekitar 2 kali (menjadi separuhnya).', why: 'Itu laju 1/N milik aturan kiri dan kanan.' },
+          { text: 'Sekitar 4 kali (menjadi seperempatnya).', why: 'Benar. Galat titik tengah dan trapesium menyusut seperti 1/N², jadi menggandakan N membagi galat sekitar empat kali.', right: true },
+          { text: 'Tidak menyusut lagi setelah N = 10.', why: 'Galat terus mengecil menuju 0 saat N bertambah.' },
+        ] },
+      ],
+    },
+    teacher: {
+      en: {
+        goal: 'Students see definite integrals as limits of signed rectangle/trapezoid sums and compare 1/N vs 1/N² convergence across rules, including for their own typed functions.',
+        time: '40–45 minutes for prediction, lab table, and quiz.',
+        before: [
+          'Ask how to find the area under y = x² from 0 to 3 using only rectangles.',
+          'Have students predict how doubling N changes the error for Left vs Midpoint.',
+        ],
+        during: [
+          'Pairs complete the lab for x² on [−1, 2], then type their own function such as √(4 − x²) on [−2, 2] to approximate 2π ≈ 6.283.',
+          'Ask why typing 1/x on [−1, 1] triggers a break warning (vertical asymptote inside the interval).',
+        ],
+        after: 'Compare the recorded error ratios when N doubles (≈ 0.5 for Left/Right, ≈ 0.25 for Midpoint/Trapezoidal).',
+        answers: [
+          'x² on [−1, 2]: exact = 3. Left N = 4 gives 2.0625 (err −0.9375); N = 8 gives 2.4844 (err −0.5156). Midpoint N = 4 gives 2.8594 (err −0.1406); N = 8 gives 2.9648 (err −0.0352, quartered).',
+          'x³ − x on [−1, 1]: exact = 0 because signed areas cancel.',
+        ],
+        listen: '"Area cannot be negative." Point to the red rectangles below the x-axis and contrast net displacement with total distance.',
+        oneDevice: 'Project x² on [−1, 2] at N = 4, switch Left → Right → Midpoint → Trapezoidal while students vote on over/under-estimate before checking the error line.',
+      },
+      id: {
+        goal: 'Siswa memahami integral tentu sebagai limit jumlah persegi panjang/trapesium bertanda dan membandingkan laju konvergensi 1/N vs 1/N², termasuk untuk fungsi yang mereka ketik sendiri.',
+        time: '40–45 menit untuk prediksi, tabel lab, dan kuis.',
+        before: [
+          'Tanyakan cara menghitung luas di bawah y = x² dari 0 sampai 3 hanya dengan persegi panjang.',
+          'Minta siswa memprediksi pengaruh menggandakan N terhadap galat aturan Kiri vs Titik tengah.',
+        ],
+        during: [
+          'Siswa berpasangan melengkapi lab untuk x² pada [−1, 2], lalu mengetik fungsi sendiri seperti √(4 − x²) pada [−2, 2] untuk mendekati 2π ≈ 6,283.',
+          'Tanyakan mengapa mengetik 1/x pada [−1, 1] memunculkan peringatan (ada asimtot tegak di dalam selang).',
+        ],
+        after: 'Bandingkan rasio galat saat N digandakan (≈ 0,5 untuk Kiri/Kanan, ≈ 0,25 untuk Titik tengah/Trapesium).',
+        answers: [
+          'x² pada [−1, 2]: eksak = 3. Kiri N = 4 memberi 2,0625 (galat −0,9375); N = 8 memberi 2,4844. Titik tengah N = 4 memberi 2,8594 (galat −0,1406); N = 8 memberi 2,9648 (galat seperempatnya).',
+          'x³ − x pada [−1, 1]: eksak = 0 karena luas positif dan negatif saling meniadakan.',
+        ],
+        listen: '"Luas tidak mungkin negatif." Tunjuk persegi panjang merah di bawah sumbu-x dan bandingkan perpindahan bersih dengan jarak total.',
+        oneDevice: 'Proyeksikan x² pada [−1, 2] dengan N = 4, ganti Kiri → Kanan → Titik tengah → Trapesium sementara kelas menebak lebih besar atau lebih kecil sebelum melihat galatnya.',
+      },
+    },
   },
 };

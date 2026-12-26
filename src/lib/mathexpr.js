@@ -100,7 +100,7 @@ function tokenize(text) {
       }
       if (out.at(-1).name === 'log' && (m = /^(_\(?(\d+)\)?|(\d+)(?=\s*\())/.exec(text.slice(i)))) {
         out.at(-1).base = Number(m[2] ?? m[3]);
-        if (out.at(-1).base < 2) fail('The base of a logarithm must be a whole number from 2 up.', 'Basis logaritma harus bilangan bulat mulai dari 2.');
+        if (!Number.isFinite(out.at(-1).base) || out.at(-1).base < 2) fail('The base of a logarithm must be a whole number from 2 up.', 'Basis logaritma harus bilangan bulat mulai dari 2.');
         i += m[0].length;
       }
     } else if ('+-*/^()|,;'.includes(c)) {
@@ -365,7 +365,7 @@ function draw(n, point) {
     if (n.name === 'abs') return wrap('|', show(a), '|');
     if (n.name === 'sqrt') return el('msqrt', show(a));
     if (n.name === 'cbrt') return el('mroot', show(a), el('mn', '3'));
-    const name = n.name === 'log' && n.base !== 10 ? el('msub', el('mi', 'log'), el('mn', String(n.base))) : el('mi', n.name);
+    const name = n.name === 'log' ? el('msub', el('mi', 'log'), el('mn', String(n.base))) : el('mi', n.name);
     const list = el('mrow');
     n.args.forEach((k, i) => { if (i) list.append(op(';')); list.append(show(k)); });
     return el('mrow', name, wrap('(', list, ')'));
