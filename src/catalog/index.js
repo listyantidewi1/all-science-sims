@@ -454,6 +454,11 @@ import compression from '../sims/computer-science/compression/manifest.js';
 import barterVsMoney from '../sims/social-science/barter-vs-money/manifest.js';
 import discountsTaxChange from '../sims/finance/discounts-tax-change/manifest.js';
 
+import buildAnAtom from '../sims/chemistry/build-an-atom/manifest.js';
+import caliperMicrometer from '../sims/physics/caliper-micrometer/manifest.js';
+import foodTests from '../sims/biology/food-tests/manifest.js';
+import flameTest from '../sims/chemistry/flame-test/manifest.js';
+
 export const SIMS = [
   projectileMotion, pendulum, wavesOnString, electricField, newtonsCradle, lenses, springsShm,
   doublePendulum, doppler, diffraction, buoyancy, orbitalMech, rlcResonance,
@@ -571,6 +576,7 @@ export const SIMS = [
   isotopes, redox, solubilityProduct, naturalIndicators,
   bloodTypes, flowerPollination, plantTranspiration, ecologicalSuccession,
   lawOfSinesCosines, eigenvalues, soilErosion, imageConvolution, compression, barterVsMoney, discountsTaxChange,
+  buildAnAtom, caliperMicrometer, foodTests, flameTest,
 ];
 
 export const SIMS_BY_ID = Object.fromEntries(SIMS.map((s) => [`${s.subject}/${s.id}`, s]));

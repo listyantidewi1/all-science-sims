@@ -26,6 +26,10 @@ const TERMS = [
   ['kompresi data | rle | huffman | pohon huffman | entropi shannon | lossless compression', 'computer-science/compression'],
   ['barter | pasar desa | alat tukar | kecocokan ganda | barter vs money | double coincidence of wants', 'social-science/barter-vs-money'],
   ['diskon | pajak | ppn | kembalian | struk belanja | discounts | sales tax | change', 'finance/discounts-tax-change finance/pocket-money'],
+  ['rakit atom | proton neutron elektron | nomor atom | nomor massa | kation anion | build an atom', 'chemistry/build-an-atom chemistry/bohr-atom chemistry/isotopes'],
+  ['jangka sorong | mikrometer sekrup | skala utama | skala nonius | vernier caliper | micrometer screw gauge', 'physics/caliper-micrometer physics/measurement-units'],
+  ['uji makanan | lugol | benedict | biuret | kertas buram | amilum glukosa protein lemak | food tests | nutrient tests', 'biology/food-tests'],
+  ['uji nyala | uji nyala api | warna nyala logam | kaca kobalt | kembang api | flame test | metal ions', 'chemistry/flame-test chemistry/emission-spectra'],
   // --- Life science
   ['rantai makanan | jaring-jaring makanan | food chain | piramida makanan | produsen konsumen pengurai', 'biology/food-web biology/ecosystem biology/pond-ecosystem'],
   ['ekosistem | komponen biotik abiotik | keseimbangan ekosistem', 'biology/pond-ecosystem biology/ecosystem biology/food-web biology/river-health'],
