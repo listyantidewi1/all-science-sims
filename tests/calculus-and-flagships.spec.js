@@ -245,4 +245,3 @@ test('Stage 3 upgraded SMP/SMA sims work cleanly in Indonesian with virtual labs
   }
   expect(errors).toEqual([]);
 });
-

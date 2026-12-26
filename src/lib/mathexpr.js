@@ -3,7 +3,7 @@
  *
  *   const e = parseFunction('2x² + sin x');   // throws MathError with a `text` of { en, id }
  *   e.letters;                                // other letters that need a value: ['a', 'b']
- *   const f = e.compile({ a: 2, b: 1 });      // f(x) → number; NaN or ±Infinity where there is no value
+ *   const f = e.compile({ a: 2, b: 1 });      // f(x) → finite real number, or NaN where there is no representable value
  *   e.cuts(values);                           // functions whose zeros are the only places where f can jump or end
  *   e.mathml();                               // <math> element that shows how the text was read
  *
@@ -15,9 +15,17 @@ export class MathError extends Error {
 }
 const fail = (en, id) => { throw new MathError(en, id); };
 
+// π is rounded in double precision. Recognize exact representable multiples
+// of π (or π/2 for cos), but don't erase legitimate small nonzero arguments.
+const trigRatio = (v, numerator, denominator, offset = 0) => {
+  const k = Math.round((v - offset) / Math.PI);
+  if (Math.abs(v) < 1e8 && v === k * Math.PI + offset) return NaN;
+  return numerator(v) / denominator(v);
+};
+const one = () => 1;
 const FUNCTIONS = {
-  sin: Math.sin, cos: Math.cos, tan: Math.tan,
-  cot: (v) => Math.cos(v) / Math.sin(v), sec: (v) => 1 / Math.cos(v), csc: (v) => 1 / Math.sin(v),
+  sin: Math.sin, cos: Math.cos, tan: (v) => trigRatio(v, Math.sin, Math.cos, Math.PI / 2),
+  cot: (v) => trigRatio(v, Math.cos, Math.sin), sec: (v) => trigRatio(v, one, Math.cos, Math.PI / 2), csc: (v) => trigRatio(v, one, Math.sin),
   arcsin: Math.asin, arccos: Math.acos, arctan: Math.atan,
   sinh: Math.sinh, cosh: Math.cosh, tanh: Math.tanh,
   sqrt: Math.sqrt, cbrt: Math.cbrt, ln: Math.log, exp: Math.exp, abs: Math.abs,
@@ -52,14 +60,19 @@ function clean(text) {
 }
 
 /** 'xsin' → x, sin. Known names first, then single letters; null when that leaves something over, as in 'sinus'. */
-function split(word) {
+function split(word, memo = new Map()) {
   if (!word) return [];
+  if (memo.has(word)) return memo.get(word);
   const name = NAMES.find((n) => word.startsWith(n)) ?? (word.startsWith('pi') ? 'pi' : null);
-  if (name) { const rest = split(word.slice(name.length)); if (rest) return [name, ...rest]; }
-  if (word[0] === 'x' || LETTERS.includes(word[0]) || (word[0] === 'e' && word.length === 1)) {
-    const rest = split(word.slice(1));
-    if (rest) return [word[0], ...rest];
+  if (name) {
+    const rest = split(word.slice(name.length), memo);
+    if (rest) { const result = [name, ...rest]; memo.set(word, result); return result; }
   }
+  if (word[0] === 'x' || LETTERS.includes(word[0]) || (word[0] === 'e' && word.length === 1)) {
+    const rest = split(word.slice(1), memo);
+    if (rest) { const result = [word[0], ...rest]; memo.set(word, result); return result; }
+  }
+  memo.set(word, null);
   return null;
 }
 
@@ -70,7 +83,7 @@ function tokenize(text) {
     const rest = text.slice(i), c = text[i];
     let m;
     if (/\s/.test(c)) { i++; continue; }
-    if ((m = (many.at(-1) ? /^(\d+(\.\d+)?|\.\d+)/ : /^(\d+([.,]\d+)?|[.,]\d+)/).exec(rest))) {
+    if ((m = (many.at(-1) ? /^(?:\d+(?:\.\d+)?|\.\d+)(?:e[+-]?\d+)?/ : /^(?:\d+(?:[.,]\d+)?|[.,]\d+)(?:e[+-]?\d+)?/).exec(rest))) {
       out.push({ t: 'num', v: Number(m[0].replace(',', '.')), s: m[0].replace(',', '.') });
       i += m[0].length;
     } else if ((m = /^[a-z]+/.exec(rest))) {
@@ -91,7 +104,17 @@ function tokenize(text) {
         i += m[0].length;
       }
     } else if ('+-*/^()|,;'.includes(c)) {
-      if (c === '(') many.push(MANY.has(out.at(-1)?.name));
+      if (c === '(') {
+        // A semicolon is unambiguous in both languages; permit decimal
+        // commas in this argument list when it uses semicolons.
+        let depth = 0, semicolon = false;
+        for (const next of text.slice(i + 1)) {
+          if (next === '(') depth++;
+          else if (next === ')') { if (depth === 0) break; depth--; }
+          else if (next === ';' && depth === 0) { semicolon = true; break; }
+        }
+        many.push(MANY.has(out.at(-1)?.name) && !semicolon);
+      }
       if (c === ')') many.pop();
       out.push({ t: c });
       i++;
@@ -239,7 +262,12 @@ const gcd = (a, b) => (b ? gcd(b, a % b) : a);
 function fraction(n) {
   if (n.t === 'neg') { const f = fraction(n.a); return f && [-f[0], f[1]]; }
   let p, q;
-  if (n.t === 'num') { q = 10 ** (n.s.split('.')[1]?.length ?? 0); p = Math.round(n.v * q); }
+  if (n.t === 'num') {
+    const [m, e = '0'] = n.s.split('e');
+    const scale = (m.split('.')[1]?.length ?? 0) - Number(e);
+    p = Number(m.replace('.', '')) * 10 ** Math.max(0, -scale);
+    q = 10 ** Math.max(0, scale);
+  }
   else if (n.t === 'bin' && n.op === '/') {
     const a = fraction(n.a), b = fraction(n.b);
     if (!a || !b || !b[0]) return null;
@@ -251,6 +279,14 @@ function fraction(n) {
 }
 
 function compile(n, values) {
+  const raw = operation(n, values);
+  return (x) => {
+    const v = raw(x);
+    return Number.isFinite(v) ? v : NaN;
+  };
+}
+
+function operation(n, values) {
   switch (n.t) {
     case 'num': return () => n.v;
     case 'const': { const v = CONSTANTS[n.name]; return () => v; }
@@ -271,7 +307,7 @@ function compile(n, values) {
       const f = fraction(n.b);
       // x^(1/3) of a negative number: school mathematics takes the real root, Math.pow gives NaN.
       if (f && f[1] > 1 && f[1] % 2) return (x) => { const v = a(x); return v < 0 ? (f[0] % 2 ? -1 : 1) * (-v) ** (f[0] / f[1]) : v ** (f[0] / f[1]); };
-      return (x) => a(x) ** b(x);
+      return (x) => { const v = a(x), w = b(x); return Number.isFinite(v) && Number.isFinite(w) ? v ** w : NaN; };
     }
   }
 }
@@ -310,13 +346,17 @@ const el = (tag, ...children) => {
 };
 const op = (s, space = null) => { const e = el('mo', s); if (space !== null) { e.setAttribute('lspace', space); e.setAttribute('rspace', space); } return e; };
 const wrap = (l, body, r) => el('mrow', op(l), body, op(r));
-const rank = (n) => (n.t === 'bin' ? { '+': 1, '-': 1, '*': 2, '/': 4, '^': 3 }[n.op] : n.t === 'neg' ? 1.5 : 5);
+const rank = (n) => (n.t === 'num' && n.s.includes('e') ? 2 : n.t === 'bin' ? { '+': 1, '-': 1, '*': 2, '/': 4, '^': 3 }[n.op] : n.t === 'neg' ? 1.5 : 5);
 const startsWithDigit = (n) => n.t === 'num' || (n.t === 'bin' && '*^'.includes(n.op) && startsWithDigit(n.a)) || (n.t === 'bin' && n.op === '/');
 
 function draw(n, point) {
   const show = (k) => draw(k, point);
   const atLeast = (k, r) => (rank(k) < r ? wrap('(', show(k), ')') : show(k));
-  if (n.t === 'num') return el('mn', n.s.replace('.', point).replace(/^(?=[.,])/, '0'));
+  if (n.t === 'num') {
+    const [m, e] = n.s.split('e');
+    const mantissa = el('mn', m.replace('.', point).replace(/^(?=[.,])/, '0'));
+    return e === undefined ? mantissa : el('mrow', mantissa, op('·'), el('msup', el('mn', '10'), el('mn', e.replace('-', '−'))));
+  }
   if (n.t === 'const') return el('mi', n.name === 'pi' ? 'π' : 'e');
   if (n.t === 'var') return el('mi', n.name);
   if (n.t === 'neg') return el('mrow', op('−', '0'), atLeast(n.a, 2));
@@ -339,6 +379,14 @@ function draw(n, point) {
 /** Read a rule such as `x^2`, `y = 2x + 1` or `f(x) = sin x`. */
 export function parseFunction(text) {
   if (text.length > LONGEST) fail(`This is too long. Use at most ${LONGEST} characters.`, `Terlalu panjang. Pakai paling banyak ${LONGEST} karakter.`);
+  // Match the original bracket types before normalizing them to parentheses.
+  const stack = [];
+  for (const ch of text) {
+    if ('([{'.includes(ch)) stack.push(ch);
+    else if (')]}'.includes(ch) && stack.pop() !== { ')': '(', ']': '[', '}': '{' }[ch]) {
+      fail('The brackets do not match.', 'Pasangan kurungnya tidak cocok.');
+    }
+  }
   const rule = clean(text).replace(/^\s*(y|[fgh]\s*\(\s*x\s*\))\s*=/, '');
   if (rule.includes('=')) fail('This is an equation, not a function. Write y = … with only x on the right: one x must give one y.', 'Ini persamaan, bukan fungsi. Tulis y = … dengan hanya x di sebelah kanan: satu x harus memberi satu y.');
   const tree = parse(tokenize(rule));

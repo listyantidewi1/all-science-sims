@@ -40,8 +40,7 @@ export function zeros(g, lo, hi, n = 1500) {
       const [p, q, r] = [ys[i - 1], ys[i], ys[i + 1]].map(Math.abs);
       if (q <= p && q <= r && (q < p || q < r)) {
         const x = neat(lowest((t) => Math.abs(g(t)), xs[i - 1], xs[i + 1]), g);
-        const gx = g(x);
-        if (Number.isFinite(gx) && Math.abs(gx) < 1e-10 * (1 + Math.max(p, r))) add(x);
+        if (Math.abs(g(x)) <= 1e-10 * Math.max(p, r)) add(x);
       }
     }
   }
@@ -76,7 +75,11 @@ const MOST = 40;
  * roots:  [x, …]    turns: [{ x, y, high }]    crowded: there are too many of them to mark
  * wild:   true when f changes faster than the picture can show
  */
-export function study(f, cutters, lo, hi, columns) {
+export function study(evaluate, cutters, lo, hi, columns) {
+  const f = (x) => {
+    const y = evaluate(x);
+    return Number.isFinite(y) ? y : NaN;
+  };
   const span = hi - lo, eps = span * 1e-9;
   let cuts = [];
   for (const g of cutters) cuts.push(...zeros(g, lo, hi));
@@ -117,11 +120,7 @@ export function study(f, cutters, lo, hi, columns) {
       if (x <= a.c + eps) continue;
       const y = f(x);
       if (!Number.isFinite(y)) {
-        if (Number.isNaN(y)) {
-          if (line.length) { const e = edge(f, line.at(-1)[0], x); put(e, f(e)); }
-        } else if (line.length && Math.abs(line.at(-1)[1]) < 1e100) {
-          put(x, y);
-        }
+        if (line.length) { const e = edge(f, line.at(-1)[0], x); put(e, f(e)); }
         close();
         old = null;
         continue;

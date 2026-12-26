@@ -21,17 +21,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - **How AI Predicts the Next Word** (`computer-science/ai-next-word`, grades 9–12): transparent next-token model with context attention arcs, draggable raw logits, exact softmax temperature T, Top-k filtering, entropy readout, and sampling trials.
   - **Neural Network Playground** (`computer-science/neural-network`, grades 10–13): live browser backpropagation on XOR, Concentric Circle, Diagonal, and Clusters datasets showing why hidden layers and nonlinear activations (`tanh` / ReLU) are required.
 - Shared reusable typed-function input bar (`src/lib/mathinput.js`) powered by `src/lib/mathexpr.js`.
+- **Function Plotter** understands scientific notation and decimal commas in semicolon-separated function arguments. It has a pause/resume control, a bilingual predict-and-measure lab, a quiz with answer explanations, and teacher notes.
 
 ### Changed
 
-- **Function Plotter** draws any function of x that you type, such as `x^2 - 3`, `sin(2x)/x` or `|x - 2|`. It shows how the text was read as a formula, turns other letters into sliders, draws the curve from left to right, and changes one curve smoothly into the next. Roots, turning points, vertical asymptotes, holes and jumps are marked, a point with its tangent moves along the curve, and the window can be zoomed and moved. A mistake in the text is explained in English or Indonesian. The link in "Share" keeps the function and the window, and older links still work.
 - **Derivative & Tangent Line**, **Riemann Sums & Definite Integral**, and **Newton's Method** now accept any typed function of `x` (plus extra parameter sliders) via `src/lib/mathinput.js`, upgraded to the full sim standard with bilingual virtual labs, quizzes, and teacher notes.
 - **Six high-traffic middle/high school sims upgraded to the full sim standard** (complete English & Indonesian controls/readouts/labs, quizzes, teacher notes, and 360 px mobile & keyboard polish): **Series & Parallel Circuits**, **pH Indicator Lab** (with natural red-cabbage indicator and [H⁺]/[OH⁻]), **Punnett Square**, **Projectile Motion**, **Hooke's Law**, and **Slope-Intercept y = mx + b**.
 
 ### Fixed
 
-- **Function Plotter**: choosing the Sine wave, Cosine wave, or Exponential preset now applies sensible parameter defaults instead of drawing a flat zero line; `zeros()` and `study()` ignore non-finite values so expressions like `sin(x)/0` or `1/0` never draw phantom lines or false roots; curves with different domains no longer morph across gaps; `log(x)` is rendered explicitly as log₁₀(x) in MathML and keypad labels; pressing Enter only replays animation when the expression is valid.
+- **Function Plotter** no longer gives a finite value to an expression with an undefined intermediate result (for example `1/(1/x)` at zero), or draws unbounded numerical overflow as real points. Trigonometric poles and missing values stay gaps; invalid text explicitly identifies the last valid graph, which is also used for the share link.
+- **Function Plotter** now starts the sine, cosine and exponential examples with nonzero coefficients. The keypad and formula show log₁₀ explicitly. Enter only replays valid expressions, and the graph skips curve transitions across gaps.
 - **Slope-Intercept**: vertical lines now display "no slope" instead of the literal word `undefined`.
+
+## [1.32.0] — Type any function
+
+### Changed
+
+- **Function Plotter** draws any function of x that you type, such as `x^2 - 3`, `sin(2x)/x` or `|x - 2|`. It shows how the text was read as a formula, turns other letters into sliders, draws the curve from left to right, and changes one curve smoothly into the next. Roots, turning points, vertical asymptotes, holes and jumps are marked, a point with its tangent moves along the curve, and the window can be zoomed and moved. A mistake in the text is explained in English or Indonesian. The link in "Share" keeps the function and the window, and older links still work.
 
 ## [1.31.0] — The last set of rebuilt primary sims
 

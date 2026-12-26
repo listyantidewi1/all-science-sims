@@ -1,5 +1,6 @@
 import { createCanvas, loop } from '../../../lib/canvas.js';
 import { slider, select, toggle, button, row } from '../../../lib/controls.js';
+import { labPanel } from '../../../lib/lab.js';
 import { registerParam } from '../../../lib/params.js';
 import { dragHandle } from '../../../lib/handle.js';
 import { parseFunction, MathError } from '../../../lib/mathexpr.js';
@@ -30,7 +31,7 @@ const FONT = 'system-ui, -apple-system, Roboto, sans-serif';
 const DRAWING = 1.6, CHANGING = 0.7; // seconds
 
 const CSS = `
-.fp-bar { background: #0b1220; color: #e8eef9; padding: var(--space-3); display: grid; gap: var(--space-2); }
+.fp-bar { min-width: 0; background: #0b1220; color: #e8eef9; padding: var(--space-3); display: grid; gap: var(--space-2); }
 .fp-line { display: flex; align-items: center; gap: var(--space-2); font: 600 18px/1.3 ui-monospace, Menlo, Consolas, monospace; }
 .fp-line input { flex: 1; min-width: 0; min-height: 44px; padding: 6px 12px; font: inherit; font-weight: 500; color: #fff; background: #131d31; border: 2px solid #3b4a67; border-radius: 8px; }
 .fp-line input:focus-visible { outline: 2px solid ${BLUE}; outline-offset: 1px; }
@@ -40,7 +41,9 @@ const CSS = `
 .fp-keys button:hover { background: #27375a; }
 .fp-read { min-height: 58px; display: flex; align-items: center; overflow-x: auto; }
 .fp-read math { font-size: 22px; color: ${BLUE}; font-family: 'Cambria Math', 'STIX Two Math', math, serif; margin: 0; width: max-content; }
-.fp-read p { margin: 0; font-size: 15px; color: #ffb4ad; }
+.fp-read p { margin: 0; font-size: 15px; color: #ffb4ad; overflow-wrap: anywhere; }
+.fp-controls .btn { min-height: 44px; }
+.fp-previous { margin: 0; padding: 6px 12px; color: #e8eef9; background: #131d31; font-size: 14px; overflow-wrap: anywhere; }
 .fp-move .btn { padding: 8px 12px; min-width: 40px; min-height: 40px; justify-content: center; }
 .fp-help { font-size: var(--type-sm); }
 .fp-help summary { cursor: pointer; font-weight: 600; }
@@ -49,7 +52,7 @@ const CSS = `
 .fp-help dd { margin: 0; color: var(--color-muted); }`;
 
 export function mount(rootEl) {
-  const T = (en, id) => (getLocale() === 'id' ? id : en);
+  const T = (en, id) => tr({ en, id });
   const make = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
   const point = getLocale() === 'id' ? ',' : '.';
 
@@ -74,9 +77,10 @@ export function mount(rootEl) {
     keys.append(b);
   }
   bar.append(line, keys, read);
-  const picture = make('div');
-  left.append(make('style', '', CSS), bar, picture);
-  const panel = make('div', 'sim-controls');
+  const picture = make('div'), previous = make('p', 'fp-previous');
+  previous.hidden = true;
+  left.append(make('style', '', CSS), bar, previous, picture);
+  const panel = make('div', 'sim-controls fp-controls');
   rootEl.append(left, panel);
 
   const cv = createCanvas(picture, { aspect: 4 / 3 });
@@ -85,9 +89,9 @@ export function mount(rootEl) {
   // ---- state ---------------------------------------------------------------------------------------------------------------
   const values = { a: 1, b: 0, c: -4, d: 0 };
   const startOf = (letter) => values[letter] ?? 1;
-  let text = '', rule = null, f = () => NaN, view = { ...HOME }, graph = null, x0 = 1;
+  let activeText = '', rule = null, f = () => NaN, view = { ...HOME }, graph = null, x0 = 1;
   let show = { points: true, tangent: false, table: false };
-  let dirty = true, drawnFor = '', move = null; // move: the drawing that is going on, { kind, t, from }
+  let paused = false, dirty = true, drawnFor = '', move = null; // move: the drawing that is going on, { kind, t, from }
 
   const half = () => ({ x: view.hx, y: ((view.hx * cv.height) / cv.width) * view.ratio });
   const px = (x) => ((x - view.cx) / view.hx + 1) * (cv.width / 2);
@@ -98,8 +102,15 @@ export function mount(rootEl) {
   const near = () => Math.max(2, places(view.hx));
   /** A number for the page: short, and in powers of ten when it is far too long. */
   function say(v, digits = near()) {
-    if (Math.abs(v) < 0.5 * 10 ** -digits) return '0';
-    if (Math.abs(v) >= 1e6) { const e = Math.floor(Math.log10(Math.abs(v))); return `${say(v / 10 ** e, 2)} · 10^${e}`; }
+    if (!Number.isFinite(v)) return T('not defined here', 'tidak terdefinisi di sini');
+    if (v === 0) return '0';
+    if (Math.abs(v) < 0.5 * 10 ** -digits && Math.abs(v) >= 1e-6) {
+      return num(Number(v.toPrecision(2))).replace('-', '−');
+    }
+    if (Math.abs(v) >= 1e6 || Math.abs(v) < 1e-6) {
+      const [mantissa, exponent] = v.toExponential(2).split('e');
+      return `${num(Number(mantissa)).replace('-', '−')} · 10^${Number(exponent)}`;
+    }
     return num(Number(v.toFixed(digits))).replace('-', '−');
   }
   function sayX(v) { // 1.5708 → π/2 for sine and its family
@@ -111,26 +122,32 @@ export function mount(rootEl) {
 
   // ---- a new rule ----------------------------------------------------------------------------------------------------------
   function setRule(next, { animate = true } = {}) {
-    text = next;
     if (input.value !== next) input.value = next;
     let parsed;
     try { parsed = parseFunction(next); } catch (err) {
       if (!(err instanceof MathError)) throw err;
-      input.setAttribute('aria-invalid', String(Boolean(next.trim())));
+      input.setAttribute('aria-invalid', 'true');
       read.replaceChildren(make('p', '', tr(err.text)));
+      previous.textContent = T('Showing the last valid function: ', 'Menampilkan fungsi terakhir yang valid: ') + activeText;
+      previous.hidden = false;
       return false;
     }
     input.removeAttribute('aria-invalid');
+    previous.hidden = true;
+    activeText = next;
+    pick.value = exampleOf(next);
     const formula = parsed.mathml(point);
     const same = rule && formula.outerHTML === rule.formula;
     if (!same || !read.querySelector('math')) read.replaceChildren(formula);
-    if (same) return true;
-    const from = graph && !graph.walls.length && !graph.ends.length && graph.lines.length === 1 && !graph.wild ? f : null;
+    if (same) { describe(); return true; }
+    const continuous = (g) => g && !g.walls.length && !g.ends.length && g.lines.length === 1 && !g.wild && g.lines[0].length > 1;
+    const from = continuous(graph) ? f : null;
     rule = Object.assign(parsed, { formula: formula.outerHTML });
     placeSliders();
     recount();
     if (!seen()) fit();
-    if (animate && !animator.reduceMotion) move = { kind: from && graph.lines.length === 1 && !graph.walls.length && !graph.ends.length && !graph.wild ? 'change' : 'draw', t: 0, from };
+    move = null;
+    if (animate && !animator.reduceMotion && !paused) move = { kind: from && continuous(graph) ? 'change' : 'draw', t: 0, from };
     return true;
   }
   function recount() {
@@ -168,29 +185,31 @@ export function mount(rootEl) {
     label: { en: 'Examples', id: 'Contoh' }, key: 'function', value: 'cubic',
     options: [...EXAMPLES.map(([value, rule_, name]) => ({ value, label: `${tr(name)}: ${rule_}` })), own],
     onChange: (v) => {
+      clearTimeout(waiting);
       const ex = EXAMPLES.find((e) => e[0] === v);
-      if (!ex) return;
-      if (ex[3]) {
-        for (const [k, val] of Object.entries(ex[3])) {
-          values[k] = val;
-          if (sliders.has(k)) sliders.get(k).value = val;
-        }
-      }
+      if (!ex) { input.focus(); return; }
       view = { ...HOME };
       setRule(ex[1]);
       moved();
     },
   });
+  // Only reset coefficients on a manual selection. Shared links omit sliders
+  // at their initial values, so applying a link must retain those values.
+  pick.el.addEventListener('change', () => {
+    const defaults = EXAMPLES.find(([id]) => id === pick.value)?.[3];
+    for (const [key, value] of Object.entries(defaults ?? {})) {
+      values[key] = value;
+      if (sliders.has(key)) sliders.get(key).value = value;
+    }
+  }, true);
   const exampleOf = (s) => EXAMPLES.find((e) => e[1] === s)?.[0] ?? 'own';
   registerParam('f', {
-    get: () => (pick.value === 'own' ? text : ''),
-    set: (v) => { const s = String(v).slice(0, 200); pick.value = exampleOf(s); setRule(s); moved(); },
+    get: () => (pick.value === 'own' ? activeText : ''),
+    set: (v) => { if (!setRule(String(v).slice(0, 200))) pick.value = exampleOf(activeText); moved(); },
     initial: '',
   });
   let waiting = 0;
   function typed() {
-    pick.value = exampleOf(input.value);
-    text = input.value;
     clearTimeout(waiting);
     waiting = setTimeout(() => { setRule(input.value); moved(); left.dispatchEvent(new Event('change', { bubbles: true })); }, 250); // `change`: the share link is written again
   }
@@ -199,7 +218,8 @@ export function mount(rootEl) {
     if (e.key !== 'Enter') return;
     clearTimeout(waiting);
     if (setRule(input.value)) {
-      replay();
+      moved();
+      if (!paused && !animator.reduceMotion) replay();
       left.dispatchEvent(new Event('change', { bubbles: true }));
     }
   });
@@ -232,24 +252,39 @@ export function mount(rootEl) {
     },
   });
 
-  const xSlider = slider({ label: { en: 'Point at x', id: 'Titik di x' }, key: 'x', min: -6, max: 6, step: 0.05, value: x0, format: (v) => v.toFixed(near()), onInput: (v) => { x0 = v; dirty = true; } });
+  const xSlider = slider({ label: { en: 'Point at x', id: 'Titik di x' }, key: 'x', min: -6, max: 6, step: 0.05, value: x0, format: (v) => v.toFixed(near()), onInput: (v) => { x0 = v; dirty = true; describe(); } });
   const xInput = xSlider.el.querySelector('input');
   /** The window moved: count again, and give the slider of the point the same ends. */
   function moved() {
     look();
-    const step = 10 ** Math.floor(Math.log10(view.hx / 50)) * 5;
+    const step = 10 ** Math.floor(Math.log10(view.hx / 100)) * 5;
     const lo = Math.ceil((view.cx - view.hx) / step - 1e-9) * step, hi = Math.floor((view.cx + view.hx) / step + 1e-9) * step;
     Object.assign(xInput, { min: lo.toFixed(9), max: hi.toFixed(9), step: step.toFixed(9) });
     x0 = Math.max(lo, Math.min(hi, x0));
-    xSlider.value = x0;
+    xSlider.apply(x0);
   }
   const zoom = (k) => { view.hx = Math.max(0.005, Math.min(5000, view.hx * k)); moved(); };
   const pan = (dx, dy) => { view.cx += dx * view.hx; view.cy += dy * half().y; view.cx = Math.max(-1e6, Math.min(1e6, view.cx)); moved(); };
   const small = (label, name, onClick) => { const b = button({ label, onClick: () => { move = null; onClick(); left.dispatchEvent(new Event('change', { bubbles: true })); } }); b.el.setAttribute('aria-label', name); b.el.title = name; return b; };
-  function replay() { move = { kind: 'draw', t: 0, from: null }; dirty = true; }
+  function replay() {
+    if (input.value !== activeText) {
+      clearTimeout(waiting);
+      if (!setRule(input.value)) return;
+      moved();
+      left.dispatchEvent(new Event('change', { bubbles: true }));
+    }
+    paused = false;
+    pauseB.label = { en: 'Pause drawing', id: 'Jeda gambar' };
+    move = { kind: 'draw', t: 0, from: null }; dirty = true;
+  }
+  const pauseB = button({ label: { en: 'Pause drawing', id: 'Jeda gambar' }, onClick: () => {
+    paused = !paused;
+    pauseB.label = paused ? { en: 'Resume drawing', id: 'Lanjutkan gambar' } : { en: 'Pause drawing', id: 'Jeda gambar' };
+    dirty = true;
+  } });
 
   const moves = (...items) => { const r = row(...items); r.classList.add('fp-move'); r.style.gap = '6px'; return r; };
-  const flag = (key, label, value) => toggle({ label, key, value, onChange: (on) => { show[key] = on; dirty = true; } });
+  const flag = (key, label, value) => toggle({ label, key, value, onChange: (on) => { show[key] = on; dirty = true; describe(); } });
   const help = make('details', 'fp-help');
   help.append(make('summary', '', T('What can I type?', 'Apa saja yang bisa diketik?')));
   const list = make('dl');
@@ -260,14 +295,15 @@ export function mount(rootEl) {
     ['√x  |x|  π  e', T('or sqrt(x), abs(x), pi', 'atau akar(x), abs(x), pi')],
     ['sin cos tan', T('x is in radians; also cot, arcsin …', 'x dalam radian; juga cot, arcsin …')],
     ['ln x  log x', T('base e and base 10; log2(x) for base 2', 'basis e dan basis 10; log2(x) atau ²log x untuk basis 2')],
+    ['1e-3', T('scientific notation: 1 × 10⁻³; write 2*e for twice the constant e', 'notasi ilmiah: 1 × 10⁻³; tulis 2*e untuk dua kali konstanta e')],
     ['a x + b', T('other letters become sliders', 'huruf lain menjadi penggeser')],
-    ['floor round min max', T('steps, and the smaller or larger: max(x, 0)', 'tangga, dan yang lebih kecil atau besar: max(x, 0)')],
+    ['floor round min max', T('steps, and the smaller or larger: max(x, 0.5) or max(x; 0.5)', 'tangga, dan yang lebih kecil atau besar: max(x; 0,5)')],
   ]) list.append(make('dt', '', k), make('dd', '', v));
   help.append(list);
 
   panel.append(
     pick.el, letterBox,
-    row(button({ label: { en: '▶ Draw it again', id: '▶ Gambar ulang' }, primary: true, onClick: replay })),
+    row(button({ label: { en: '▶ Draw it again', id: '▶ Gambar ulang' }, primary: true, onClick: replay }), pauseB),
     xSlider.el,
     flag('points', { en: 'Mark roots and turning points', id: 'Tandai akar dan titik balik' }, true).el,
     flag('tangent', { en: 'Tangent at the point', id: 'Garis singgung di titik itu' }, false).el,
@@ -283,6 +319,38 @@ export function mount(rootEl) {
     ),
     help,
   );
+
+  panel.append(labPanel({
+    title: { en: 'Lab: input and output', id: 'Lab: masukan dan keluaran' },
+    filename: 'function-plotter.csv',
+    predict: {
+      en: 'For f(x) = x^2, how do you think f(−2) and f(2) compare? Write your prediction and why.',
+      id: 'Untuk f(x) = x^2, bagaimana menurutmu perbandingan f(−2) dan f(2)? Tulis prediksi dan alasanmu.',
+    },
+    procedure: [
+      { en: 'Type x^2 in the function box and press Enter. Press Normal view.', id: 'Ketik x^2 di kotak fungsi, lalu tekan Enter. Tekan Tampilan awal.' },
+      { en: 'Set Point at x to −2. Read f(x) below the graph and press Record.', id: 'Atur Titik di x ke −2. Baca f(x) di bawah grafik, lalu tekan Catat.' },
+      { en: 'Repeat at x = −1, 0, 1 and 2 without changing the function.', id: 'Ulangi pada x = −1, 0, 1, dan 2 tanpa mengubah fungsi.' },
+      { en: 'Compare the rows for opposite values of x.', id: 'Bandingkan baris untuk nilai x yang berlawanan tanda.' },
+    ],
+    columns: [
+      { key: 'rule', label: { en: 'Function', id: 'Fungsi' } },
+      { key: 'x', label: 'x', format: (v) => say(v) },
+      { key: 'y', label: 'f(x)', format: (v) => say(v) },
+    ],
+    graph: { x: 'x', y: 'y' },
+    sheetRows: 5,
+    conclude: {
+      en: 'What relationship do you find between f(−x) and f(x)? Support your claim with at least two pairs of measurements.',
+      id: 'Hubungan apa yang kamu temukan antara f(−x) dan f(x)? Dukung kesimpulanmu dengan paling sedikit dua pasang hasil pengukuran.',
+    },
+    source: () => {
+      if (input.value !== activeText) throw new Error(T('Finish entering a valid function first.', 'Selesaikan penulisan fungsi yang valid terlebih dahulu.'));
+      const y = f(x0);
+      if (!Number.isFinite(y)) throw new Error(T('Choose a point where the function has a finite real value.', 'Pilih titik dengan nilai fungsi real berhingga.'));
+      return { rule: activeText, x: x0, y };
+    },
+  }).el);
 
   // ---- picture -------------------------------------------------------------------------------------------------------------
   const nice = (size) => { const p = 10 ** Math.floor(Math.log10(size)), m = size / p; return p * (m <= 1 ? 1 : m <= 2 ? 2 : m <= 5 ? 5 : 10); };
@@ -302,12 +370,24 @@ export function mount(rootEl) {
     ctx.stroke();
     ctx.strokeStyle = 'rgba(232,238,249,0.75)';
     ctx.lineWidth = 1.5;
-    ctx.beginPath(); ctx.moveTo(0, oy); ctx.lineTo(W, oy); ctx.moveTo(ox, 0); ctx.lineTo(ox, H); ctx.stroke();
+    ctx.beginPath();
+    if (py(0) >= 0 && py(0) <= H) { ctx.moveTo(0, oy); ctx.lineTo(W, oy); }
+    if (px(0) >= 0 && px(0) <= W) { ctx.moveTo(ox, 0); ctx.lineTo(ox, H); }
+    ctx.stroke();
     ctx.fillStyle = GREY;
     ctx.font = `12px ${FONT}`;
     ctx.textAlign = 'center';
     const under = oy + 16 < H - 2 ? oy + 15 : oy - 6;
-    for (const x of ticks(view.cx, h.x, sx)) if (Math.abs(x) > sx / 2 && px(x) > 14 && px(x) < W - 24) ctx.fillText(label(x, sx), px(x), under);
+    let right = -Infinity;
+    for (const x of ticks(view.cx, h.x, sx)) {
+      const pos = px(x), words = label(x, sx), width = ctx.measureText(words).width;
+      if (Math.abs(x) <= sx / 2 || pos - width / 2 < 3 || pos + width / 2 > W - 22 || pos - width / 2 < right + 6) continue;
+      // When the curve runs just below the x-axis, place the number above it.
+      const other = under > oy ? oy - 7 : oy + 15, y = f(x);
+      const at = Number.isFinite(y) && Math.abs(py(y) - (under - 5)) < 11 && other > 11 && other < H - 2 ? other : under;
+      ctx.fillText(words, pos, at);
+      right = pos + width / 2;
+    }
     const rightSide = ox < 46;
     ctx.textAlign = rightSide ? 'left' : 'right';
     for (const y of ticks(view.cy, h.y, sy)) if (Math.abs(y) > sy / 2 && py(y) > 22 && py(y) < H - 8 && Math.abs(py(y) - oy) > 10) ctx.fillText(label(y, sy), rightSide ? ox + 6 : ox - 6, py(y) + 4);
@@ -338,6 +418,9 @@ export function mount(rootEl) {
       }
     }
     ctx.stroke();
+    if (blend === 1) for (const l of graph.lines) {
+      if (l.length === 1 && l[0][0] <= upTo) spot(ctx, ...l[0], 'circle', BLUE, 3);
+    }
     return tip;
   }
 
@@ -417,7 +500,8 @@ export function mount(rootEl) {
     const out = [[YELLOW, `x = ${say(x0)}   f(x) ${Number.isFinite(y0) ? `= ${say(y0)}` : `: ${noValue()}`}`]];
     if (show.tangent) out.push([YELLOW, m === null ? T('No tangent with a slope here', 'Tidak ada garis singgung bergradien di sini') : `${T('Slope of the tangent', 'Gradien garis singgung')} = ${say(m)}`]);
     if (graph.wild) out.push([RED, T('f changes faster than this picture can show. Zoom in.', 'f berubah lebih cepat daripada yang bisa ditampilkan. Perbesar gambarnya.')]);
-    else if (!graph.lines.some((l) => l.length > 1)) out.push([RED, T('f has no value for any x in this window.', 'f tidak punya nilai untuk semua x di jendela ini.')]);
+    else if (!graph.lines.length) out.push([RED, T('No finite real values were found in this window.', 'Tidak ditemukan nilai real berhingga di jendela ini.')]);
+    else if (!graph.lines.some((l) => l.length > 1)) out.push([RED, T('Only isolated values were found. Try zooming in.', 'Hanya ditemukan titik-titik terpisah. Coba perbesar.')]);
     else if (show.points && graph.crowded) out.push([GREY, T('Too many roots or turning points to mark. Zoom in.', 'Akar atau titik balik terlalu banyak untuk ditandai. Perbesar gambarnya.')]);
     else if (show.points) {
       if (graph.roots.length) out.push([RED, `■ ${T('Roots', 'Akar')}: x ≈ ${some(graph.roots.map(sayX))}`]);
@@ -434,7 +518,7 @@ export function mount(rootEl) {
     all.forEach(([color, words], i) => { ctx.fillStyle = color; ctx.fillText(words, 14, 26 + 24 * i); });
   }
   function describe() {
-    cv.canvas.setAttribute('aria-label', `${T('Graph of', 'Grafik')} f(x) = ${text}. ${lines(slope(f, x0), f(x0)).slice(1).map((l) => l[1]).join('. ')}`);
+    cv.canvas.setAttribute('aria-label', `${T('Graph of', 'Grafik')} f(x) = ${activeText}. ${lines(slope(f, x0), f(x0)).map((l) => l[1]).join('. ')}`);
   }
 
   // ---- pointer -------------------------------------------------------------------------------------------------------------
@@ -462,7 +546,7 @@ export function mount(rootEl) {
 
   const animator = loop((dt) => {
     if (drawnFor !== `${cv.width} ${cv.height}`) moved();
-    if (move) {
+    if (move && !paused) {
       move.t += dt;
       if (move.t >= (move.kind === 'draw' ? DRAWING * (show.table ? 2 : 1) : CHANGING)) move = null;
       dirty = true;
