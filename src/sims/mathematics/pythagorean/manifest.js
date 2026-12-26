@@ -9,5 +9,6 @@ export default {
   details: () => import('./details.js'),
   topics: ['geometry', 'theorems'],
   grade: [7, 8, 9],
+  hasLab: true,
   load: () => import('./sim.js'),
 };

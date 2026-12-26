@@ -58,11 +58,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- **Second batch of six iconic middle/high school sims upgraded to full bilingual EN/ID controls, readouts, virtual labs, quizzes, and teacher notes** (preserving all existing deep-link keys): **Simple Pendulum** (`physics/pendulum`), **Buoyancy & Archimedes' Principle** (`physics/buoyancy`), **Ideal Gas Laws** (`chemistry/gas-laws`), **Osmosis & Membrane Transport** (`biology/osmosis`), **Photosynthesis & Limiting Factors** (`biology/photosynthesis`), and **Pythagorean Theorem** (`mathematics/pythagorean`, adding accessible leg sliders and a new bilingual virtual lab — bringing the catalog to **293 labs**).
 - **Derivative & Tangent Line**, **Riemann Sums & Definite Integral**, and **Newton's Method** now accept any typed function of `x` (plus extra parameter sliders) via `src/lib/mathinput.js`, upgraded to the full sim standard with bilingual virtual labs, quizzes, and teacher notes.
 - **Six high-traffic middle/high school sims upgraded to the full sim standard** (complete English & Indonesian controls/readouts/labs, quizzes, teacher notes, and 360 px mobile & keyboard polish): **Series & Parallel Circuits**, **pH Indicator Lab** (with natural red-cabbage indicator and [H⁺]/[OH⁻]), **Punnett Square**, **Projectile Motion**, **Hooke's Law**, and **Slope-Intercept y = mx + b**.
 
 ### Fixed
 
+- **Osmosis & Membrane Transport**: fixed a string-vs-number concentration comparison bug where lexicographical comparison of rounded percentages (e.g., `"9" > "15"`) could point the net-water-flow arrow in the wrong direction.
 - **Function Plotter** no longer gives a finite value to an expression with an undefined intermediate result (for example `1/(1/x)` at zero), or draws unbounded numerical overflow as real points. Trigonometric poles and missing values stay gaps; invalid text explicitly identifies the last valid graph, which is also used for the share link.
 - **Function Plotter** now starts the sine, cosine and exponential examples with nonzero coefficients. The keypad and formula show log₁₀ explicitly. Enter only replays valid expressions, and the graph skips curve transitions across gaps.
 - **Slope-Intercept**: vertical lines now display "no slope" instead of the literal word `undefined`.
