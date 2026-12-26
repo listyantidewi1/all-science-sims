@@ -1,7 +1,7 @@
 # All-Science Sims
 
 > One stop for interactive science simulations and virtual labs.
-> 403 hand-built sims across 14 subjects · runs entirely in your browser · pages in English and Bahasa Indonesia · free for non-commercial use.
+> 407 hand-built sims across 14 subjects · runs entirely in your browser · pages in English and Bahasa Indonesia · free for non-commercial use.
 
 A client-side hub of original interactive simulations covering **physics, chemistry, biology, earth & space, computer science, data science, social science, mathematics, finance & economics, engineering, music & acoustics, climate & sustainability, psychology, and cognitive science**. No backend, no accounts, no ads, no install — just open the page and start clicking, dragging, and learning. Useful for students, teachers, self-learners, tutors, and anyone curious about science.
 
@@ -11,9 +11,9 @@ See [CHANGELOG.md](CHANGELOG.md) for what's new in each release.
 
 ## Features
 
-- **403 original simulations** across 14 subjects — see [Catalog](#catalog) below.
+- **407 original simulations** across 14 subjects — see [Catalog](#catalog) below.
 - **Direct manipulation** — besides sliders, many sims let you work on the picture itself: drag charges, drag the pendulum bob, drag data points, draw walls in the maze, click switches in a logic circuit, and so on.
-- **English and Bahasa Indonesia** — Titles, descriptions, objectives, tasks and Learn sections are available in both languages. All 71 primary sims have bilingual controls and visuals. Translation is still in progress for older grades. All 288 virtual labs have bilingual panel headings and buttons. Switch languages in the header. The browser remembers your choice.
+- **English and Bahasa Indonesia** — Titles, descriptions, objectives, tasks and Learn sections are available in both languages. All 72 primary sims have bilingual controls and visuals. Translation is still in progress for older grades. All 292 virtual labs have bilingual panel headings and buttons. Switch languages in the header. The browser remembers your choice.
 - **Search in both languages** — by title, topic or textbook term, such as *rantai makanan* or *hukum Newton* (`src/catalog/keywords.js`).
 - **Diagrams you can enlarge** — tap a Learn diagram to open it large, then zoom with the wheel, two fingers, the buttons or the keyboard.
 - **Fully client-side** — no servers, no APIs. Loads fast and works offline once cached. The public site counts page views without cookies; copies you host yourself count nothing (see [Privacy and visitor counts](#privacy-and-visitor-counts)).
@@ -66,9 +66,9 @@ Each manifest carries `grade: [...]` (school years 1–12, 13 = university), ass
 
 | Level | Typical frameworks | Sims |
 |---|---|---|
-| Primary (grades 1–6) | NGSS K-5 · KS1–KS2 · Merdeka Fase A–C (IPAS) | 71 |
-| Middle school (grades 7–9) | NGSS 6-8 · KS3 · Merdeka Fase D | 160 |
-| High school (grades 10–12) | NGSS 9-12 · KS4, A-level, IB · Merdeka Fase E–F | 300 |
+| Primary (grades 1–6) | NGSS K-5 · KS1–KS2 · Merdeka Fase A–C (IPAS) | 72 |
+| Middle school (grades 7–9) | NGSS 6-8 · KS3 · Merdeka Fase D | 164 |
+| High school (grades 10–12) | NGSS 9-12 · KS4, A-level, IB · Merdeka Fase E–F | 304 |
 | University | Undergraduate courses | 123 |
 
 Counts overlap because many sims span two levels. Primary sims use big controls, plain words, and predict-then-test flows; see for example Float or Sink?, Magnets, Light the Bulb, Grow a Plant, and Day and Night.
@@ -151,6 +151,7 @@ Counts overlap because many sims span two levels. Primary sims use big controls,
 | Kirchhoff’s Laws & Internal Resistance | Wire a virtual voltmeter across parts of a two-loop circuit and compare three current readings. |
 | Collisions in Two Dimensions | Aim a disk off-centre and track both velocity components before and after contact. |
 | Optical Instruments | Trace rays through a magnifier, microscope and telescope and change the focal lengths. |
+| Vernier Caliper & Micrometer | Clamp everyday objects and mystery cylinders in a magnified 0.05 mm Vernier Caliper (Jangka Sorong) and 0.01 mm Micrometer Screw Gauge (Mikrometer Sekrup), with practice-quiz hiding mode. |
 
 ### Chemistry
 
@@ -199,6 +200,8 @@ Counts overlap because many sims span two levels. Primary sims use big controls,
 | Redox & Oxidation Numbers | Track oxidation-number changes, animated electron flow, and balanced half-reactions across six classic redox reactions. |
 | Solubility Product (Ksp) & Precipitation | Compare ion product Q against Ksp to trigger precipitation and quantify the common-ion effect for five sparingly soluble salts. |
 | Natural Indicators in the Kitchen | Test household liquids with butterfly pea flower (bunga telang), turmeric, red cabbage, and hibiscus extracts to classify acids, neutrals, and bases. |
+| Build an Atom | Add or remove protons, neutrons, and electrons (H–Ne) to explore Bohr shells, net charge, nuclide notation, and nuclear stability. |
+| Flame Test & Metal Ions | Dip a nichrome wire into seven metal chloride salts and three mystery samples in a Bunsen flame, inspect visible spectral lines, and use cobalt-blue glass to filter Na⁺ glare. |
 
 ### Biology
 
@@ -254,6 +257,7 @@ Counts overlap because many sims span two levels. Primary sims use big controls,
 | Flower Parts, Pollination & Seed Dispersal | Inspect flower organs, animate pollination through fruit development, and measure seed-dispersal distances by wind, water, animals, and explosive pods. |
 | Plant Transpiration & Stomata | Measure water uptake on a bubble potometer while live guard cells open and close a stomatal pore in response to light, humidity, wind, temperature, and drought. |
 | Ecological Succession | Compare 200 years of primary succession on bare volcanic rock (Anak Krakatau) with post-fire secondary succession across soil depth, canopy, and biodiversity. |
+| Food Nutrient Tests | Run Lugol (starch), Benedict + hot water bath (reducing sugars), Biuret (protein), and grease-spot paper (fat) across everyday foods and mystery snacks. |
 
 ### Earth & Space
 

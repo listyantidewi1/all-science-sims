@@ -11,6 +11,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **Four high-search-demand school labs** (full bilingual standard with virtual labs, quizzes, teacher notes, Indonesian *kamu* & decimal commas):
+  - **Build an Atom** (`chemistry/build-an-atom`, grades 6–10): interactive proton, neutron, and electron builder (H–Ne) with Bohr shells, nuclear stability jitter, nuclide symbol tile, and mini periodic table.
+  - **Vernier Caliper & Micrometer** (`physics/caliper-micrometer`, grades 7–11): magnified 0.05 mm Vernier Caliper (*Jangka Sorong*) and 0.01 mm Micrometer Screw Gauge (*Mikrometer Sekrup*) with mystery cylinders and practice-quiz hiding mode.
+  - **Food Nutrient Tests** (`biology/food-tests`, grades 7–10): 4-reagent rack (*Uji Makanan*) covering Lugol (starch), Benedict + hot water bath (reducing sugars), Biuret (protein), and translucent grease-spot paper (fat) plus mystery snacks.
+  - **Flame Test & Metal Ions** (`chemistry/flame-test`, grades 8–12): flickering Bunsen flame for seven metal chloride cations, visible emission spectrum strip, cobalt-blue glass Na⁺ filter trick, and three mystery salts.
+  The catalog now has **407 simulations** and **292 labs**.
+
 - **Seven new bilingual labs across Mathematics, Earth & Space, Computer Science, Social Science, and Finance** plus a major 3D Nets & Cube Diagonals extension — crossing **400+ simulations**:
   - **Law of Sines & Cosines** (`mathematics/law-of-sines-cosines`, grades 9–12): SAS/SSS/SSA triangle solver with swinging radius arc illustrating 0, 1, or 2 triangles in the ambiguous case.
   - **Eigenvalues & Eigenvectors** (`mathematics/eigenvalues`, grades 11–12 & university): interactive 2×2 transformation dragging unit vector $\mathbf{v}$ onto real eigenspaces, plus repeated shear and complex rotation cases.
