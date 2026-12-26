@@ -8,7 +8,7 @@ const shapes=[
 ];
 const radius=0.25;
 function draw({ctx,w,h,label,dot,line,box,arrow},s,{slope,racers,time,omega}) {
-  const run=Math.min(w-74,(h-267)/Math.tan(slope));
+  const run=Math.min(w-74,(h-310)/Math.tan(slope));
   const drop=run*Math.tan(slope), start=(w-run)/2;
   const r=Math.min(15,radius*run/(s.length*Math.cos(slope)));
   label(T('Rolling without slipping','Menggelinding tanpa slip'),16,20,ink,'left');
@@ -20,7 +20,10 @@ function draw({ctx,w,h,label,dot,line,box,arrow},s,{slope,racers,time,omega}) {
     line([[start,y],[end,y+drop]],grid,8);
     line([[start,y],[x,cy]],color,3);
     line([[end,y+drop-23],[end,y+drop+5]],ink,2,[3,3]);
-    label(T(name.en,name.id),start-16,y-28,color,'left',14);
+    // Along the underside of the track, where neither ball nor neighbouring track can cover it.
+    ctx.save(); ctx.translate(start,y); ctx.rotate(slope);
+    label(T(name.en,name.id),4,14,color,'left',14);
+    ctx.restore();
     const bx=x+r*Math.sin(slope), by=cy-r*Math.cos(slope);
     const gradient=ctx.createRadialGradient(bx-r/3,by-r/2,0,bx,by,r);
     gradient.addColorStop(0,'#fff'); gradient.addColorStop(1,color);

@@ -6,11 +6,14 @@ import { SALTS, evaluateKsp } from './model.js';
 
 const T = (en, id) => (getLocale() === 'id' ? id : en);
 
+const SUPERSCRIPT = '⁰¹²³⁴⁵⁶⁷⁸⁹';
+const power = (e) => `10${e < 0 ? '⁻' : ''}${String(Math.abs(e)).replace(/\d/g, (d) => SUPERSCRIPT[d])}`;
+
 function sci(v, digits = 2) {
   if (!Number.isFinite(v) || v <= 0) return '0';
-  const e = Math.floor(Math.log10(v));
+  const e = Math.floor(Math.log10(v) + 1e-9);
   const m = v / 10 ** e;
-  return `${num(m, digits)} × 10^${e < 0 ? `−${Math.abs(e)}` : e}`;
+  return `${num(m, digits)} × ${power(e)}`;
 }
 
 export function mount(rootEl) {
@@ -43,7 +46,7 @@ export function mount(rootEl) {
     max: -1,
     step: 0.2,
     value: state.logCat,
-    format: (v) => `10^${v < 0 ? `−${num(Math.abs(v), 1)}` : num(v, 1)} M`,
+    format: (v) => `${sci(10 ** v, 1)} M`,
     onInput: (v) => { state.logCat = v; dirty = true; },
   });
 
@@ -54,7 +57,7 @@ export function mount(rootEl) {
     max: -1,
     step: 0.2,
     value: state.logAn,
-    format: (v) => `10^${v < 0 ? `−${num(Math.abs(v), 1)}` : num(v, 1)} M`,
+    format: (v) => `${sci(10 ** v, 1)} M`,
     onInput: (v) => { state.logAn = v; dirty = true; },
   });
 

@@ -2,7 +2,7 @@
 
 export const PRESETS = {
   banner: {
-    name: { en: 'Repeated letters (RLE wins)', id: 'Huruf berulang (RLE unggul)' },
+    name: { en: 'Repeated letters (RLE shrinks it)', id: 'Huruf berulang (RLE mengecilkan)' },
     text: 'AAAAAABBBCCDDDDDDDD',
   },
   nusantara: {
