@@ -3,8 +3,8 @@ export default {
   subject: 'physics',
   title: { en: 'Springs & Simple Harmonic Motion', id: 'Pegas & Gerak Harmonik Sederhana' },
   description: {
-    en: 'Hang a mass on a spring, drag it down, and let it bob. Side-by-side time and position graphs trace out a perfect sine wave that depends on mass, stiffness, and damping.',
-    id: 'Gantungkan beban pada pegas, tarik ke bawah, lalu lepaskan. Grafik waktu dan posisi yang berdampingan menggambar gelombang sinus sempurna yang dipengaruhi massa, kekakuan, dan redaman.',
+    en: 'Pull a mass down on a spring, let it go and time its swings. Change the mass, the stiffness, the pull and the damping, and find out which of them set the time of one swing.',
+    id: 'Tarik beban pada pegas ke bawah, lepaskan, lalu ukur waktu getarannya. Ubah massa, kekakuan, tarikan, dan redaman, lalu cari tahu mana yang menentukan waktu satu getaran.',
   },
   details: () => import('./details.js'),
   topics: ['oscillation', 'spring'],

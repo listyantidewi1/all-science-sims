@@ -1,238 +1,89 @@
-import { createCanvas, loop } from '../../../lib/canvas.js';
-import { scrollBeside } from '../../../lib/handle.js';
-import { slider, button, row } from '../../../lib/controls.js';
-import { labPanel } from '../../../lib/lab.js';
+import { spring, motion, runTime } from './model.js';
+import { experiment, L, T, fmt, range, column, blue, gold, mint, ink, grid, faint } from '../../../lib/experiment.js';
 
-export function mount(rootEl) {
-  const canvasWrap = document.createElement('div');
-  rootEl.appendChild(canvasWrap);
-  const ctrlPanel = document.createElement('div');
-  ctrlPanel.className = 'sim-controls';
-  rootEl.appendChild(ctrlPanel);
+const MAX = 2; // m, the largest start distance
 
-  const cv = createCanvas(canvasWrap, { aspect: 16 / 9 });
+function layout(w, h) {
+  const phone = w < 520;
+  const spring = { x: phone ? 62 : 110, top: 30, rest: h * 0.55, scale: (h * 0.45 - 40) / MAX };
+  return { spring, graph: { x: phone ? 138 : 250, y: 46, w: w - (phone ? 138 : 250) - 16, h: h - 92 } };
+}
 
-  const params = {
-    m: 1.0,        // kg
-    k: 8.0,        // N/m
-    damping: 0.0,
-    g: 9.8,        // gravity (used to find equilibrium offset)
-    amplitude: 1.0, // initial displacement
-  };
+function draw({ ctx, w, h, line, box, label }, s, r) {
+  const { spring: p, graph: g } = layout(w, h), y = p.rest + r.x * p.scale;
+  line([[p.x - 42, p.top], [p.x + 42, p.top]], faint, 6);
+  const coil = [[p.x, p.top], [p.x, p.top + 8]], turns = 14, end = y - 26;
+  for (let i = 0; i <= turns; i++) coil.push([p.x + (i % 2 ? 11 : -11), p.top + 14 + ((end - 8 - p.top - 14) * i) / turns]);
+  line([...coil, [p.x, end], [p.x, y - 18]], ink, 2);
+  line([[p.x - 50, p.rest], [p.x + 50, p.rest]], gold, 2, [5, 4]);
+  box(p.x - 27, y - 18, 54, 36, '#2563eb');
+  label(fmt(s.m, 1) + ' kg', p.x, y, '#fff', 'center', 14);
 
-  let y = 0, vy = 0, t = 0;
-  let history = []; // {t, y}
-  let dragging = false;
-  let dragOffset = 0;
-
-  function reset() {
-    y = params.amplitude;
-    vy = 0;
-    t = 0;
-    history = [];
+  // The graph has the same scale and direction as the picture beside it: down is down.
+  const at = (t, x) => [g.x + (g.w * t) / runTime(s), p.rest + x * p.scale];
+  line([[g.x, p.rest], [g.x + g.w, p.rest]], gold, 1, [5, 4]);
+  line([[g.x, g.y], [g.x, g.y + g.h]], faint, 1.5);
+  const end2 = runTime(s), step = [0.5, 1, 2, 5, 10, 20].find((v) => end2 / v <= (g.w < 260 ? 5 : 9));
+  for (let t = step; t <= end2; t += step) {
+    const x = at(t, 0)[0];
+    line([[x, g.y], [x, g.y + g.h]], grid, 1);
+    label(fmt(t, step < 1 ? 1 : 0), x, g.y + g.h + 14, faint, 'center', 13);
   }
-  reset();
+  label(T('time (s)', 'waktu (s)'), g.x + g.w, 18, faint, 'right', 14);
+  const steps = Math.max(2, Math.ceil((g.w * r.time) / end2)), path = [];
+  for (let i = 0; i <= steps; i++) { const t = (r.time * i) / steps; path.push(at(t, motion(s, t).x)); }
+  if (r.time) line(path, blue, 2.5);
+  const now = at(r.time, r.x);
+  ctx.beginPath(); ctx.arc(now[0], now[1], 5, 0, Math.PI * 2); ctx.fillStyle = mint; ctx.fill();
+}
 
-  function step(dt) {
-    if (dragging) { history.push({ t, y }); if (history.length > 800) history.shift(); t += dt; return; }
-    const sub = 4;
-    const h = dt / sub;
-    for (let s = 0; s < sub; s++) {
-      const a = -(params.k / params.m) * y - params.damping * vy;
-      vy += a * h;
-      y += vy * h;
-    }
-    t += dt;
-    history.push({ t, y });
-    if (history.length > 800) history.shift();
-  }
-
-  function draw() {
-    const ctx = cv.ctx;
-    const W = cv.width, H = cv.height;
-    ctx.clearRect(0, 0, W, H);
-
-    // split: left third = spring, right two-thirds = graph
-    const leftW = W * 0.34;
-    const cx = leftW / 2;
-    const ceilY = 30;
-    const equil = H / 2 + 20;
-    const scale = 60; // px per unit displacement
-
-    // Ceiling
-    ctx.fillStyle = 'rgba(120,130,150,0.5)';
-    ctx.fillRect(cx - 60, ceilY - 8, 120, 6);
-    ctx.strokeStyle = 'rgba(120,130,150,0.5)';
-    for (let i = 0; i < 8; i++) {
-      ctx.beginPath();
-      ctx.moveTo(cx - 60 + i * 17, ceilY - 8);
-      ctx.lineTo(cx - 60 + i * 17 - 6, ceilY - 16);
-      ctx.stroke();
-    }
-
-    // Mass position
-    const massY = equil + y * scale;
-    // Spring zigzag from ceiling to mass
-    drawSpring(ctx, cx, ceilY, cx, massY - 22);
-
-    // Mass
-    ctx.fillStyle = '#3b82f6';
-    ctx.fillRect(cx - 26, massY - 22, 52, 44);
-    ctx.strokeStyle = '#1e3a8a';
-    ctx.lineWidth = 2;
-    ctx.strokeRect(cx - 26, massY - 22, 52, 44);
-    ctx.fillStyle = '#fff';
-    ctx.font = 'bold 13px system-ui, -apple-system, Roboto, sans-serif';
-    ctx.textAlign = 'center';
-    ctx.fillText(`${params.m.toFixed(1)} kg`, cx, massY + 5);
-    ctx.textAlign = 'left';
-
-    // Equilibrium reference
-    ctx.strokeStyle = 'rgba(120,130,150,0.4)';
-    ctx.setLineDash([4, 4]);
-    ctx.beginPath();
-    ctx.moveTo(cx - 60, equil); ctx.lineTo(cx + 60, equil);
-    ctx.stroke();
-    ctx.setLineDash([]);
-
-    // Graph (right)
-    drawGraph(ctx, leftW + 20, 30, W - leftW - 40, H - 60);
-
-    // Info
-    const T = 2 * Math.PI * Math.sqrt(params.m / params.k);
-    cv.readout(8, 8, 230, 38);
-    ctx.fillStyle = '#fff';
-    ctx.font = 'bold 13px system-ui, -apple-system, Roboto, sans-serif';
-    ctx.fillText(`T = 2π√(m/k) = ${T.toFixed(2)} s`, 16, 28);
-
-    ctx.fillStyle = 'rgba(120,130,150,0.7)';
-    ctx.font = '11px system-ui, -apple-system, Roboto, sans-serif';
-    ctx.fillText('Drag the blue mass up or down', 12, H - 12);
-  }
-
-  function drawSpring(ctx, x1, y1, x2, y2) {
-    const segs = 16;
-    const dx = (x2 - x1) / segs;
-    const dy = (y2 - y1) / segs;
-    ctx.strokeStyle = '#94a3b8';
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    ctx.moveTo(x1, y1);
-    for (let i = 1; i < segs; i++) {
-      const px = x1 + dx * i + (i % 2 === 0 ? -8 : 8);
-      const py = y1 + dy * i;
-      ctx.lineTo(px, py);
-    }
-    ctx.lineTo(x2, y2);
-    ctx.stroke();
-  }
-
-  function drawGraph(ctx, x, y, w, h) {
-    ctx.strokeStyle = 'rgba(120,130,150,0.4)';
-    ctx.strokeRect(x, y, w, h);
-    if (history.length < 2) return;
-    const tWindow = 8;
-    const tEnd = history[history.length - 1].t;
-    const tStart = Math.max(0, tEnd - tWindow);
-    const yMax = 1.5 * Math.max(0.5, params.amplitude);
-    const x2 = (tt) => x + ((tt - tStart) / tWindow) * w;
-    const y2 = (yy) => y + h / 2 + (yy / yMax) * (h / 2 - 8);
-
-    // axes
-    ctx.strokeStyle = 'rgba(120,130,150,0.3)';
-    ctx.beginPath();
-    ctx.moveTo(x, y + h / 2); ctx.lineTo(x + w, y + h / 2);
-    ctx.stroke();
-    // y-axis labels
-    ctx.fillStyle = 'rgba(120,130,150,0.7)';
-    ctx.font = '10px ui-monospace, Menlo, Consolas, monospace';
-    ctx.fillText('+A', x + 4, y + h * 0.15);
-    ctx.fillText('0', x + 4, y + h / 2 + 12);
-    ctx.fillText('−A', x + 4, y + h * 0.85);
-    ctx.fillText('time →', x + w - 50, y + h - 4);
-
-    ctx.strokeStyle = '#3b82f6';
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    let started = false;
-    for (const h_ of history) {
-      if (h_.t < tStart) continue;
-      const sx = x2(h_.t), sy = y2(h_.y);
-      if (!started) { ctx.moveTo(sx, sy); started = true; }
-      else ctx.lineTo(sx, sy);
-    }
-    ctx.stroke();
-  }
-
-  // Drag the mass
-  function localPos(e) {
-    const rect = cv.canvas.getBoundingClientRect();
-    return { x: (e.clientX - rect.left) * cv.width / rect.width, y: (e.clientY - rect.top) * cv.height / rect.height };
-  }
-  cv.canvas.style.cursor = 'grab';
-  scrollBeside(cv.canvas, () => dragging); // a finger beside the handles scrolls the page
-  cv.canvas.addEventListener('pointerdown', (e) => {
-    const p = localPos(e);
-    const cx = cv.width * 0.34 / 2;
-    const equil = cv.height / 2 + 20;
-    const massY = equil + y * 60;
-    if (p.x > cx - 30 && p.x < cx + 30 && Math.abs(p.y - massY) < 28) {
-      dragging = true;
-      dragOffset = p.y - massY;
-      vy = 0;
-      cv.canvas.style.cursor = 'grabbing';
-    }
-  });
-  window.addEventListener('pointermove', (e) => {
-    if (!dragging) return;
-    const p = localPos(e);
-    const equil = cv.height / 2 + 20;
-    y = (p.y - dragOffset - equil) / 60;
-    y = Math.max(-2.5, Math.min(2.5, y));
-    vy = 0;
-  });
-  window.addEventListener('pointerup', () => {
-    if (dragging) { dragging = false; cv.canvas.style.cursor = 'grab'; vy = 0; t = 0; history = []; }
-  });
-
-  // controls
-  const mS = slider({ label: 'Mass m (kg)', min: 0.1, max: 5, step: 0.1, value: params.m, format: (v) => v.toFixed(1),
-    onInput: (v) => { params.m = v; reset(); } });
-  const kS = slider({ label: 'Stiffness k (N/m)', min: 1, max: 30, step: 0.5, value: params.k, format: (v) => v.toFixed(1),
-    onInput: (v) => { params.k = v; reset(); } });
-  const dS = slider({ label: 'Damping', min: 0, max: 2, step: 0.05, value: params.damping, format: (v) => v.toFixed(2),
-    onInput: (v) => { params.damping = v; } });
-  const ampS = slider({ label: 'Initial displacement', min: 0.1, max: 2, step: 0.05, value: params.amplitude, format: (v) => v.toFixed(2),
-    onInput: (v) => { params.amplitude = v; reset(); } });
-  const resetB = button({ label: 'Reset', primary: true, onClick: reset });
-  ctrlPanel.append(mS.el, kS.el, dS.el, ampS.el, row(resetB));
-
-  // Lab — verify T = 2π√(m/k) and that amplitude doesn't affect period.
-  const lab = labPanel({
-    title: 'Spring SHM lab — period vs mass and stiffness',
-    filename: 'springs-shm-lab.csv',
-    columns: [
-      { key: 'm',       label: 'm (kg)',  format: (v) => v.toFixed(2) },
-      { key: 'k',       label: 'k (N/m)', format: (v) => v.toFixed(1) },
-      { key: 'amp',     label: 'A₀',      format: (v) => v.toFixed(2) },
-      { key: 'T_theory', label: 'T = 2π√(m/k)', format: (v) => v.toFixed(3) },
+export function mount(root) {
+  return experiment(root, {
+    id: 'springs-shm', model: spring, draw,
+    timeline: { seconds: runTime },
+    fields: [
+      { ...range('m', L('Mass m (kg)', 'Massa m (kg)'), 0.1, 5, 0.1, 1, 'kg'), paramKey: 'mass-m-kg' },
+      { ...range('k', L('Stiffness k (N/m)', 'Kekakuan k (N/m)'), 1, 30, 0.5, 8, 'N/m'), paramKey: 'stiffness-k-n-m' },
+      { ...range('b', L('Damping (N·s/m)', 'Redaman (N·s/m)'), 0, 15, 0.05, 0, ''), paramKey: 'damping' },
+      { ...range('A', L('Pulled down by (m)', 'Ditarik ke bawah (m)'), 0.1, MAX, 0.05, 1, 'm'), paramKey: 'initial-displacement' },
     ],
-    procedure: [
-      'Set m = 1, k = 8, no damping. Predict T = 2π√(1/8) ≈ 2.22 s. Record.',
-      'Quadruple mass (m = 4): predicts T to double. Record.',
-      'Quadruple k instead (k = 32): predicts T to halve. Record.',
-      'Vary amplitude only (m, k fixed) — T should not change.',
-      'Add damping — T (period of decaying oscillation) is barely affected for light damping.',
+    drag: {
+      handle: (s, r, w, h) => { const { spring: p } = layout(w, h); return { x: p.x, y: p.rest + r.x * p.scale, label: T('Mass on the spring', 'Beban pada pegas') }; },
+      move: (x, y, s, w, h) => { const { spring: p } = layout(w, h); return { A: (y - p.rest) / p.scale }; },
+    },
+    describe: (s, r) => [
+      ['t = ' + fmt(r.time) + ' s · ' + (Math.abs(r.x) < 0.005 ? T('at the resting point', 'di titik setimbang')
+        : fmt(Math.abs(r.x)) + ' m ' + (r.x > 0 ? T('below the resting point', 'di bawah titik setimbang') : T('above the resting point', 'di atas titik setimbang')))],
+      [T('Speed', 'Kelajuan') + ' ' + fmt(Math.abs(r.v)) + ' m/s', mint],
+      [r.swings ? T('Full swings', 'Getaran penuh') + ': ' + r.swings + ' · ' + T('completed at', 'selesai pada') + ' ' + fmt(r.clock) + ' s'
+        : T('No full swing yet', 'Belum ada satu getaran penuh'), gold],
     ],
-    predict: 'If m = 2 kg and k = 50 N/m, what is T? Now what if you double both?',
-    source: () => ({
-      m: params.m, k: params.k, amp: params.amplitude,
-      T_theory: 2 * Math.PI * Math.sqrt(params.m / params.k),
-    }),
+    note: L('Drag the mass or use the slider, then play. One full swing is from the lowest point back to the lowest point. The dashed line is where the mass hangs at rest. Playback is in real time.',
+      'Seret beban atau gunakan penggeser, lalu putar. Satu getaran penuh dimulai dari titik terendah sampai kembali ke titik terendah. Garis putus-putus menunjukkan tempat beban menggantung diam. Gerak ditampilkan dalam waktu nyata.'),
+    lab: {
+      title: L('What sets the time of one swing?', 'Apa yang menentukan waktu satu getaran?'),
+      predict: L('You make the mass four times as large. How does the time of one swing change? And if you only pull the mass down further?',
+        'Kamu membuat massanya empat kali lebih besar. Bagaimana waktu satu getaran berubah? Bagaimana jika kamu hanya menarik beban lebih jauh ke bawah?'),
+      procedure: [
+        L('Set 1 kg, 8 N/m, no damping, pulled down 1 m. Play to the end and record.', 'Atur 1 kg, 8 N/m, tanpa redaman, ditarik 1 m. Putar sampai selesai lalu catat.'),
+        L('Repeat with 2, 3 and 4 kg. Change nothing else.', 'Ulangi dengan 2, 3, dan 4 kg. Jangan mengubah yang lain.'),
+        L('Go back to 1 kg. Pull the mass down 0.5 m, then 2 m. Record both.', 'Kembali ke 1 kg. Tarik beban 0,5 m, lalu 2 m. Catat keduanya.'),
+        L('Return to 1 kg and 1 m. Record with a stiffness of 2 N/m, then 18 N/m.', 'Kembali ke 1 kg dan 1 m. Catat dengan kekakuan 2 N/m, lalu 18 N/m.'),
+      ],
+      columns: [
+        column('m', L('Mass (kg)', 'Massa (kg)'), 1), column('k', L('Stiffness (N/m)', 'Kekakuan (N/m)'), 1),
+        column('b', L('Damping (N·s/m)', 'Redaman (N·s/m)')), column('A', L('Pulled down (m)', 'Ditarik (m)')),
+        column('swings', L('Full swings', 'Getaran penuh'), 0), column('clock', L('Time for them (s)', 'Waktu totalnya (s)')),
+        column('period', L('One swing (s)', 'Satu getaran (s)'), 3), column('reach', L('Last lowest point (m)', 'Titik terendah terakhir (m)')),
+      ],
+      graph: { x: 'm', y: 'period' },
+      measure(s, r) {
+        if (!r.period) throw new Error(T('It creeps back without swinging', 'Beban kembali tanpa berayun'));
+        if (!r.swings) throw new Error(T('Wait for a full swing', 'Tunggu satu getaran penuh'));
+        return { m: s.m, k: s.k, b: s.b, A: s.A, swings: r.swings, clock: r.clock, period: r.clock / r.swings, reach: r.reach };
+      },
+      conclude: L('Which of the three quantities changed the time of one swing, and by what factor? Test your rule on a mass and stiffness that you have not tried yet.',
+        'Mana dari ketiga besaran itu yang mengubah waktu satu getaran, dan berapa kali lipat? Uji aturanmu pada massa dan kekakuan yang belum kamu coba.'),
+    },
   });
-  ctrlPanel.appendChild(lab.el);
-
-  const animator = loop((dt) => { step(dt); draw(); });
-  animator.start();
-  return () => { animator.stop(); cv.destroy(); };
 }

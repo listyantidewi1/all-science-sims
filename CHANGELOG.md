@@ -10,6 +10,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Changed
+- **Springs, Doppler Effect, Snell's Law, Inclined Plane and Atwood Machine** are now measured instead of read from a formula, fully in English and Indonesian, with quizzes and teacher notes. Pupils time swings, crests, slides and falls and work out the rule themselves. Doppler uses metres and seconds and times each crest as it arrives, so the pitch is right at every speed and beside the road. Snell has an unknown block to identify. Existing links keep working. In Doppler the source now drives past instead of being dragged.
+
 - **Newton's Cradle, Double Pendulum and Orbital Mechanics** now have bilingual investigations, quizzes and teacher notes, so every physics lesson has a dedicated lab. The cradle measures speed, momentum and energy before and after the impact. The double pendulum measures how long two almost equal starts stay together, with a graph of their separation. Orbits use AU, years, km/s and Sun masses, and show the areas swept in equal times. Existing links keep working.
 
 - **Electric Field and Magnetic Field around a Wire** now have dedicated bilingual investigations with fixed probes, numeric measurements, keyboard controls, quizzes and worked teacher notes.

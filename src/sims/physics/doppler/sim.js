@@ -1,241 +1,74 @@
-import { createCanvas, loop } from '../../../lib/canvas.js';
-import { scrollBeside } from '../../../lib/handle.js';
-import { slider, toggle, button, row } from '../../../lib/controls.js';
-import { labPanel } from '../../../lib/lab.js';
+import { passing } from './model.js';
+import { experiment, L, T, fmt, range, column, blue, gold, mint, ink, faint, rose } from '../../../lib/experiment.js';
 
-export function mount(rootEl) {
-  const canvasWrap = document.createElement('div');
-  rootEl.appendChild(canvasWrap);
-  const ctrlPanel = document.createElement('div');
-  ctrlPanel.className = 'sim-controls';
-  rootEl.appendChild(ctrlPanel);
+const place = (w, h, far) => ({ cx: w / 2, road: h * 0.42, scale: (w - 40) / (2 * far) });
 
-  const cv = createCanvas(canvasWrap, { aspect: 16 / 9 });
-
-  const params = {
-    speedSrc: 80,         // px/s
-    speedSound: 120,      // px/s
-    freqSrc: 1.5,         // Hz of emission
-    autoplay: true,
-  };
-
-  let source = { x: 100, y: 0, vx: params.speedSrc, vy: 0 };
-  let observer = { x: 0, y: 0 };
-  let waves = []; // {x0, y0, t0}
-  let t = 0;
-  let dragging = null;
-  let lastEmit = 0;
-
-  function reset() {
-    waves = [];
-    t = 0;
-    lastEmit = 0;
-    source.x = 100;
-    source.y = cv.height / 2;
-    source.vx = params.speedSrc;
-    source.vy = 0;
-    observer.x = cv.width / 2;
-    observer.y = cv.height / 2;
+function draw({ ctx, w, h, line, arrow, dot, label }, s, r) {
+  const { cx, road, scale } = place(w, h, r.far), X = (x) => cx + x * scale;
+  line([[0, road], [w, road]], '#29415e', 10);
+  ctx.save();
+  ctx.beginPath(); ctx.rect(0, 0, w, h - 34); ctx.clip();
+  for (const { sent, x } of r.crests) {
+    const radius = (r.time - sent) * s.c * scale;
+    if (radius < 1.5 * w) dot(X(x), road, radius, null, blue, 1.4);
   }
-
-  function step(dt) {
-    t += dt;
-    if (params.autoplay && !dragging) {
-      source.x += source.vx * dt;
-      // bounce off walls
-      if (source.x > cv.width - 30) { source.x = cv.width - 30; source.vx = -Math.abs(source.vx); }
-      if (source.x < 30) { source.x = 30; source.vx = Math.abs(source.vx); }
-    }
-    // emit waves at fixed period
-    const period = 1 / params.freqSrc;
-    while (t - lastEmit > period) {
-      lastEmit += period;
-      waves.push({ x: source.x, y: source.y, t0: lastEmit });
-    }
-    // age out old waves
-    waves = waves.filter((w) => (t - w.t0) * params.speedSound < Math.max(cv.width, cv.height) * 1.4);
+  ctx.restore();
+  const sx = X(r.x), ly = road + s.d * scale;
+  if (sx < w + 12) {
+    dot(sx, road, 9, rose, ink, 2);
+    if (s.v) arrow(sx + 12, road, sx + 24 + s.v / 12, road, rose, 3);
+    label(T('source', 'sumber'), sx, road - 24, rose, sx < 40 ? 'left' : 'center', 15);
   }
+  dot(cx, ly, 10, mint, ink, 2);
+  label(T('listener', 'pendengar'), cx, ly + 25, mint, 'center', 15);
+  const bar = [100, 200, 500, 1000, 2000].findLast((m) => m * scale < w / 3) ?? 100;
+  line([[16, h - 16], [16 + bar * scale, h - 16]], faint, 3);
+  label(fmt(bar, 0) + ' m', 24 + bar * scale, h - 16, faint, 'left', 14);
+}
 
-  function draw() {
-    const ctx = cv.ctx;
-    const W = cv.width, H = cv.height;
-    ctx.fillStyle = '#0b1220';
-    ctx.fillRect(0, 0, W, H);
-
-    // wavefronts
-    ctx.strokeStyle = 'rgba(96,165,250,0.7)';
-    ctx.lineWidth = 1.5;
-    for (const w of waves) {
-      const r = (t - w.t0) * params.speedSound;
-      ctx.beginPath();
-      ctx.arc(w.x, w.y, r, 0, Math.PI * 2);
-      ctx.stroke();
-    }
-
-    // source
-    ctx.fillStyle = '#ef4444';
-    ctx.beginPath();
-    ctx.arc(source.x, source.y, 10, 0, Math.PI * 2);
-    ctx.fill();
-    // velocity arrow
-    const v = Math.hypot(source.vx, source.vy);
-    if (v > 1) {
-      ctx.strokeStyle = '#ef4444';
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.moveTo(source.x, source.y);
-      ctx.lineTo(source.x + source.vx * 0.4, source.y + source.vy * 0.4);
-      ctx.stroke();
-    }
-
-    // observer
-    ctx.fillStyle = '#10b981';
-    ctx.beginPath();
-    ctx.arc(observer.x, observer.y, 12, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.fillStyle = '#fff';
-    ctx.font = '11px system-ui, -apple-system, Roboto, sans-serif';
-    ctx.fillText('observer (at rest)', observer.x - 44, observer.y + 28);
-    ctx.fillStyle = '#fff';
-    ctx.fillText('source', source.x - 18, source.y - 16);
-
-    // Compute observed frequency at the observer
-    // A ring emitted at (x0,y0,t0) with current radius r and "speed" c approaches obs at speed
-    //   c * cos(α), where α is angle between (obs−source_at_emit) and source velocity.
-    // Approx instantaneous: f_obs = f_src * c / (c + v_src · n̂_obs−src). The observer is
-    // treated as stationary (it can be repositioned, but has no velocity of its own).
-    const dx = observer.x - source.x;
-    const dy = observer.y - source.y;
-    const r = Math.hypot(dx, dy);
-    let fObs = params.freqSrc;
-    if (r > 0.1) {
-      const nx = dx / r, ny = dy / r;
-      const vAlong = source.vx * nx + source.vy * ny; // positive: source moving toward observer
-      const denom = params.speedSound - vAlong;
-      fObs = denom > 0 ? params.freqSrc * params.speedSound / denom : null;
-    }
-
-    // Mach cone if supersonic
-    const v_src = Math.hypot(source.vx, source.vy);
-    if (v_src > params.speedSound) {
-      const sinA = params.speedSound / v_src;
-      const cosA = Math.sqrt(1 - sinA * sinA);
-      const dirX = source.vx / v_src, dirY = source.vy / v_src;
-      // Cone behind source (opposite direction)
-      const len = Math.max(W, H);
-      ctx.strokeStyle = 'rgba(245,158,11,0.7)';
-      ctx.lineWidth = 2;
-      // Two edges of the cone
-      const offX = -dirY, offY = dirX;
-      ctx.beginPath();
-      ctx.moveTo(source.x, source.y);
-      ctx.lineTo(source.x - dirX * len * cosA + offX * len * sinA, source.y - dirY * len * cosA + offY * len * sinA);
-      ctx.moveTo(source.x, source.y);
-      ctx.lineTo(source.x - dirX * len * cosA - offX * len * sinA, source.y - dirY * len * cosA - offY * len * sinA);
-      ctx.stroke();
-    }
-
-    // Readout
-    cv.readout(8, 8, 280, 60);
-    ctx.fillStyle = '#fff';
-    ctx.font = 'bold 13px system-ui, -apple-system, Roboto, sans-serif';
-    ctx.fillText(`Source f = ${params.freqSrc.toFixed(2)} Hz`, 16, 26);
-    ctx.fillText(fObs ? `Observed f = ${fObs.toFixed(2)} Hz` : 'Supersonic — observer in shock', 16, 44);
-    ctx.font = '11px ui-monospace, Menlo, Consolas, monospace';
-    ctx.fillText(`v_src = ${v_src.toFixed(0)}    c = ${params.speedSound}`, 16, 60);
-  }
-
-  // Drag handlers
-  function localPos(e) {
-    const rect = cv.canvas.getBoundingClientRect();
-    return { x: (e.clientX - rect.left) * cv.width / rect.width, y: (e.clientY - rect.top) * cv.height / rect.height };
-  }
-  cv.canvas.style.cursor = 'pointer';
-  scrollBeside(cv.canvas, () => dragging); // a finger beside the handles scrolls the page
-  cv.canvas.addEventListener('pointerdown', (e) => {
-    const p = localPos(e);
-    if (Math.hypot(p.x - source.x, p.y - source.y) < 16) dragging = 'source';
-    else if (Math.hypot(p.x - observer.x, p.y - observer.y) < 18) dragging = 'observer';
-    if (dragging) cv.canvas.style.cursor = 'grabbing';
-  });
-  let prevPos = null;
-  window.addEventListener('pointermove', (e) => {
-    if (!dragging) return;
-    const p = localPos(e);
-    if (dragging === 'source') {
-      // estimate velocity from movement
-      if (prevPos) {
-        source.vx = (p.x - prevPos.x) * 30;
-        source.vy = (p.y - prevPos.y) * 30;
-      }
-      source.x = p.x;
-      source.y = p.y;
-      prevPos = { ...p };
-    } else if (dragging === 'observer') {
-      observer.x = p.x;
-      observer.y = p.y;
-    }
-  });
-  window.addEventListener('pointerup', () => {
-    dragging = null;
-    prevPos = null;
-    cv.canvas.style.cursor = 'pointer';
-  });
-
-  // controls
-  const speedS = slider({
-    label: 'Source speed', min: 0, max: 250, step: 1, value: params.speedSrc,
-    onInput: (v) => { params.speedSrc = v; if (params.autoplay) source.vx = Math.sign(source.vx || 1) * v; },
-  });
-  const cS = slider({
-    label: 'Sound speed (c)', min: 30, max: 250, step: 1, value: params.speedSound,
-    onInput: (v) => { params.speedSound = v; },
-  });
-  const fS = slider({
-    label: 'Source frequency (Hz)', min: 0.3, max: 5, step: 0.1, value: params.freqSrc, format: (v) => v.toFixed(1),
-    onInput: (v) => { params.freqSrc = v; },
-  });
-  const autoT = toggle({ label: 'Auto-orbit source', value: params.autoplay, onChange: (v) => { params.autoplay = v; } });
-  const resetB = button({ label: 'Reset', primary: true, onClick: () => { reset(); } });
-
-  ctrlPanel.append(speedS.el, cS.el, fS.el, autoT.el, row(resetB));
-
-  // Lab — verify f' = f · c / (c − v) when source approaches and f · c / (c + v) when receding.
-  const lab = labPanel({
-    title: 'Doppler effect lab — frequency shift vs source speed',
-    filename: 'doppler-lab.csv',
-    columns: [
-      { key: 'v',    label: 'v_source (px/s)', format: (v) => v.toFixed(1) },
-      { key: 'c',    label: 'c (px/s)',        format: (v) => v.toFixed(0) },
-      { key: 'f',    label: 'f source (Hz)',   format: (v) => v.toFixed(2) },
-      { key: 'fApp', label: "f' approaching",  format: (v) => v == null ? '–' : v.toFixed(3) },
-      { key: 'fRec', label: "f' receding",     format: (v) => v.toFixed(3) },
-      { key: 'rApp', label: 'shift % approach', format: (v) => v == null ? '–' : v.toFixed(1) + '%' },
+export function mount(root) {
+  return experiment(root, {
+    id: 'doppler', model: passing, draw,
+    timeline: { seconds: (s) => Math.min(20, Math.max(6, passing(s, 0).end)) },
+    fields: [
+      { ...range('v', L('Source speed (m/s)', 'Kelajuan sumber (m/s)'), 0, 500, 5, 100, 'm/s'), paramKey: 'source-speed' },
+      { ...range('c', L('Speed of sound (m/s)', 'Kelajuan bunyi (m/s)'), 100, 400, 10, 340, 'm/s'), paramKey: 'sound-speed-c' },
+      { ...range('f', L('Crests sent per second (Hz)', 'Puncak yang dikirim per detik (Hz)'), 0.5, 5, 0.1, 2, 'Hz'), paramKey: 'source-frequency-hz' },
+      range('d', L('Listener beside the road (m)', 'Jarak pendengar dari jalan (m)'), 0, 400, 10, 0, 'm'),
     ],
-    procedure: [
-      'Set source speed = 30 px/s, c = 120, f = 1.5 Hz. Predict approaching f.',
-      'Increase source speed to 60, then 100. Watch the shift grow.',
-      'For each row, verify f_approach = f · c / (c − v) and f_recede = f · c / (c + v).',
-      'Note: at v = c, the approaching frequency diverges — that\'s the sonic boom.',
-      'Mach number = v/c. The shift % roughly equals the Mach number for small v.',
+    drag: {
+      handle: (s, r, w, h) => { const p = place(w, h, r.far); return { x: p.cx, y: p.road + s.d * p.scale, label: T('Listener', 'Pendengar') }; },
+      move: (x, y, s, w, h) => { const p = place(w, h, passing(s, 0).far); return { d: (y - p.road) / p.scale }; },
+    },
+    describe: (s, r) => [
+      ['t = ' + fmt(r.time) + ' s · ' + T('sent by the source', 'dikirim sumber') + ': ' + fmt(s.f, 1) + ' Hz'],
+      [T('Heard by the listener now', 'Didengar pendengar sekarang') + ': ' + (r.now ? fmt(r.now) + ' Hz'
+        : r.arrived ? T('crests arrive close together', 'puncak tiba berdekatan') : T('nothing yet', 'belum ada')), mint],
     ],
-    predict: 'A 1000 Hz siren moves at 50 m/s through still air (c = 343 m/s). What frequency do you hear approaching? Receding?',
-    source: () => {
-      const v = params.speedSrc, c = params.speedSound, f = params.freqSrc;
-      const fApp = v < c ? f * c / (c - v) : null; // at or above the speed of sound no wave runs ahead of the source
-      const fRec = f * c / (c + v);
-      return {
-        v, c, f,
-        fApp,
-        fRec,
-        rApp: fApp == null ? null : (fApp - f) / f * 100,
-      };
+    note: L('A real tone has hundreds of crests per second. Here only a few are sent, so that you can count them. The pitch heard is found from the time between two crests that arrive. The whole run is shown in 6 to 20 seconds, whatever the clock says.',
+      'Nada sungguhan memiliki ratusan puncak per detik. Di sini hanya beberapa yang dikirim supaya bisa kamu hitung. Frekuensi yang didengar diperoleh dari selang waktu antara dua puncak yang tiba. Seluruh percobaan ditampilkan dalam 6 sampai 20 detik, berapa pun waktu pada jam.'),
+    lab: {
+      title: L('What does the listener hear?', 'Apa yang didengar pendengar?'),
+      predict: L('The source sends 2 crests per second and drives straight past the listener. Does the listener hear more or fewer than 2 per second on the way in? And on the way out? Is the change equally large both times?',
+        'Sumber mengirim 2 puncak per detik dan melaju lurus melewati pendengar. Apakah pendengar mendengar lebih atau kurang dari 2 per detik saat sumber mendekat? Bagaimana saat menjauh? Apakah perubahannya sama besar?'),
+      procedure: [
+        L('Use 340 m/s for sound, 2 Hz, and a listener at 0 m. Set the source speed to 0. Play to the end and record.', 'Gunakan kelajuan bunyi 340 m/s, 2 Hz, dan pendengar pada 0 m. Atur kelajuan sumber 0. Putar sampai selesai lalu catat.'),
+        L('Repeat at 50, 100, 170 and 255 m/s. Record each time.', 'Ulangi pada 50, 100, 170, dan 255 m/s. Catat setiap kali.'),
+        L('Pause while the source is on its way in. Compare the spacing of the circles in front of it and behind it.', 'Jeda saat sumber sedang mendekat. Bandingkan jarak antarlingkaran di depan dan di belakangnya.'),
+        L('Set 400 m/s, faster than the sound. Play and record. What does the listener hear before the source passes?', 'Atur 400 m/s, lebih cepat dari bunyi. Putar lalu catat. Apa yang didengar pendengar sebelum sumber lewat?'),
+      ],
+      columns: [
+        column('v', L('Source speed (m/s)', 'Kelajuan sumber (m/s)'), 0), column('c', L('Speed of sound (m/s)', 'Kelajuan bunyi (m/s)'), 0),
+        column('f', L('Sent (Hz)', 'Dikirim (Hz)'), 1), column('d', L('Beside the road (m)', 'Dari jalan (m)'), 0),
+        column('before', L('Heard on the way in (Hz)', 'Didengar saat mendekat (Hz)')), column('after', L('Heard on the way out (Hz)', 'Didengar saat menjauh (Hz)')),
+      ],
+      graph: { x: 'v', y: 'before' },
+      measure(s, r) {
+        if (r.time < r.end) throw new Error(T('Play to the end first', 'Putar sampai selesai dahulu'));
+        return { v: s.v, c: s.c, f: s.f, d: s.d, before: r.before, after: r.after };
+      },
+      conclude: L('How do the circles explain the two frequencies? Use the row at 170 m/s: how far apart are the crests in front of the source and behind it?',
+        'Bagaimana lingkaran-lingkaran itu menjelaskan kedua frekuensi? Gunakan baris 170 m/s: berapa jarak antarpuncak di depan dan di belakang sumber?'),
     },
   });
-  ctrlPanel.appendChild(lab.el);
-
-  reset();
-  const animator = loop((dt) => { step(dt); draw(); });
-  animator.start();
-  return () => { animator.stop(); cv.destroy(); };
 }

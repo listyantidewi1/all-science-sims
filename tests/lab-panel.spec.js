@@ -96,8 +96,10 @@ test('is in Indonesian with a decimal comma, and fits a phone', async ({ page })
 });
 
 test('a picture says what it shows to a screen reader, and the mistake link names the page', async ({ page }) => {
-  await start(page);
+  await start(page, '/physics/mirrors/'); // describes nothing itself, so the page does
   await expect(page.getByRole('img', { name: /^Picture of the simulation/ })).toHaveCount(1);
+  await start(page); // describes its own picture, with the numbers
+  await expect(page.getByRole('img', { name: /θ₁ = 30\.0°/ })).toHaveCount(1);
   const link = page.getByRole('link', { name: 'Found a mistake? Tell us' });
   await expect(link).toHaveAttribute('href', /issues\/new\?title=physics%2Fsnell/);
 });

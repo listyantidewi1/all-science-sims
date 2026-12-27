@@ -1,5 +1,6 @@
 import { createCanvas, loop } from './canvas.js';
 import { slider, button, select, row } from './controls.js';
+import { dragHandle } from './handle.js';
 import { labPanel } from './lab.js';
 import { num, tr } from '../i18n/index.js';
 
@@ -51,7 +52,10 @@ function drawing(ctx, w, h) {
 
 // The time control scrubs the same analytic solution used by playback and Record.
 // Repainting depends only on controls, playback or a canvas resize.
-export function experiment(root, { id, fields, model, draw, describe, note, lab, timeline }) {
+// `limit(state, key)` keeps two controls consistent: it returns the values to change after `key` has moved.
+// `drag` makes a part of the picture movable: `handle(state, result, w, h)` gives { x, y, label } or nothing, and
+// `move(x, y, state, w, h)` the new values. They go through the controls, so the range and step stay the same.
+export function experiment(root, { id, fields, model, draw, describe, note, lab, timeline, limit, drag }) {
   const picture=document.createElement('div'), controls=document.createElement('div');
   controls.className='sim-controls'; root.append(picture,controls);
   const cv=createCanvas(picture,{aspect: width => Math.min(1.56, width/380)});
@@ -65,9 +69,11 @@ export function experiment(root, { id, fields, model, draw, describe, note, lab,
     const update=value=>{
       state[field.key]=value;
       if (timeline && !timeline.keep?.includes(field.key)) { pause(); seek(timeline.initial ?? 0); }
+      const changes=limit?.(state,field.key) ?? {};
+      fields.forEach((f,i)=>{ if (f.key in changes) { state[f.key]=changes[f.key]; inputs[i].value=changes[f.key]; } });
       dirty=true;
     };
-    return field.options ? select({...field,onChange:update}) : slider({...field,key:field.paramKey ?? field.key,onInput:update});
+    return field.options ? select({...field,key:field.paramKey ?? field.key,onChange:update}) : slider({...field,key:field.paramKey ?? field.key,onInput:update});
   });
   if (timeline) {
     scrub=slider({key:'progress',label:timeline.label ?? L('Progress','Kemajuan'),min:0,max:100,
@@ -86,6 +92,16 @@ export function experiment(root, { id, fields, model, draw, describe, note, lab,
   const snapshot=()=>model(state,time/100);
   const panel=labPanel({...lab,filename:id+'.csv',source:()=>lab.measure(state,snapshot())});
   controls.append(panel.el);
+  const grip=()=>drag.handle(state,snapshot(),cv.width,cv.height);
+  const handle=drag && dragHandle(cv.canvas,{
+    hitTest(x,y) { const at=grip(); return at && Math.hypot(at.x-x,at.y-y)<26 ? 'grip' : null; },
+    handles:()=>{ const at=grip(); return at ? [{id:'grip',...at}] : []; },
+    onDrag(_,x,y) {
+      const changes=drag.move(x,y,state,cv.width,cv.height);
+      fields.forEach((f,i)=>{ if (f.key in changes) inputs[i].apply(changes[f.key]); });
+    },
+    keyStep:8,
+  });
   function render() {
     const result=snapshot(), {ctx,width:w,height:h}=cv;
     ctx.save();
@@ -112,5 +128,5 @@ export function experiment(root, { id, fields, model, draw, describe, note, lab,
     if (dirty || cv.resizes!==lastSize) render();
   });
   render(); clock.start();
-  return ()=>{clock.stop();cv.destroy();};
+  return ()=>{clock.stop();handle?.destroy();cv.destroy();};
 }

@@ -3,8 +3,8 @@ export default {
   subject: 'physics',
   title: { en: 'Inclined Plane with Friction', id: 'Bidang Miring dengan Gesekan' },
   description: {
-    en: 'A block on a ramp. Drag the angle slider, set the friction coefficient, and watch the block slide, stick, or accelerate. Live free-body diagram showing the resolved gravity components, normal force, and friction.',
-    id: 'Balok di atas bidang miring. Geser sudut, atur koefisien gesekan, dan amati balok meluncur, diam, atau memercepat. Diagram benda bebas langsung menampilkan komponen gravitasi terurai, gaya normal, dan gesekan.',
+    en: 'Set a block down on a ramp and find the angle at which it begins to slide. Time the slide to measure its acceleration, compare light and heavy blocks, and see how weight, normal force and friction share the work.',
+    id: 'Letakkan balok di bidang miring dan cari sudut saat balok mulai meluncur. Ukur waktunya untuk menemukan percepatan, bandingkan balok ringan dan berat, dan amati peran berat, gaya normal, dan gesekan.',
   },
   details: () => import('./details.js'),
   topics: ['mechanics', 'forces'],
