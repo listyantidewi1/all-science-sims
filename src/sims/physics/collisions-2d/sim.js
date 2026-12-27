@@ -7,14 +7,18 @@ function draw({w,h,line,label,box,arrow,dot},s,m) {
   box(12,46,w-24,h-92,'#102e3b',15);
   for(let i=-6;i<=6;i++) line([[X(i/4),Y(-0.9)],[X(i/4),Y(0.9)]],grid,1);
   for(let i=-3;i<=3;i++) line([[X(-1.5),Y(i/4)],[X(1.5),Y(i/4)]],grid,1);
-  label(T('A approaches B','A mendekati B'),16,23,ink,'left');
+  label(m.t<0?T('A approaches B','A mendekati B'):T('After impact','Setelah tumbukan'),16,23,ink,'left');
   label('t = '+fmt(m.t)+' s',w-16,23,mint,'right');
   const [x,y]=m.start;
   const xy=p=>[X(p[0]),Y(p[1])];
   const start=[X(x-1.2),Y(y)];
-  const end=impact(s,1);
-  line([start,xy(m.start),xy(end.A)],blue,2,[5,6]);
-  line([[X(0),Y(0)],xy(end.B)],gold,2,[2,5]);
+  if (m.t>=0) {
+    const end=impact(s,1);
+    line([xy(m.start),xy(end.A)],blue,2,[5,6]);
+    line([[X(0),Y(0)],xy(end.B)],gold,2,[2,5]);
+  } else {
+    line([start,xy(m.start)],blue,2,[5,6]);
+  }
   line([start,...(m.t>=0?[xy(m.start)]:[]),xy(m.A)],blue,3);
   line([[X(0),Y(0)],xy(m.B)],gold,3);
   line([[X(2*x),Y(2*y)],[X(-x),Y(-y)]],faint,1.5,[4,4]);
@@ -42,7 +46,12 @@ export function mount(root) {
       range('mass',L('Mass of B','Massa B'),0.5,3,0.5,1,'kg'),
       range('e',L('Restitution e','Restitusi e'),0,1,0.1,1),
     ],
-    describe:(s,m)=>[
+    describe:(s,m)=>m.t<0?[
+      [T('Before impact','Sebelum tumbukan')+' · (vₓ, vᵧ)'],
+      ['A = ('+fmt(s.speed)+'; 0) m/s',blue],
+      ['B = (0; 0) m/s',gold],
+      [T('Record from 50% onwards','Catat mulai 50%')],
+    ]:[
       [T('After impact','Setelah tumbukan')+' · (vₓ, vᵧ)'],
       ['A = ('+fmt(m.ax)+'; '+fmt(m.ay)+') m/s',blue],
       ['B = ('+fmt(m.bx)+'; '+fmt(m.by)+') m/s',gold],
@@ -57,10 +66,14 @@ export function mount(root) {
       procedure:[
         L('Set B to 1 kg, speed to 3 m/s and e to 1. Play at offset 0 m and record.','Atur B ke 1 kg, kelajuan 3 m/s dan e = 1. Putar dengan simpangan 0 m lalu catat.'),
         L('Repeat at +0.09, +0.18, −0.09 and −0.18 m. Record after each impact.','Ulangi pada +0,09; +0,18; −0,09 dan −0,18 m. Catat setelah tiap tumbukan.'),
+        L('Keep the offset at −0.18 m. Change only B to 2 kg and repeat.','Pertahankan simpangan −0,18 m. Ubah hanya massa B menjadi 2 kg dan ulangi.'),
       ],
-      columns:[column('offset',L('Offset (m)','Simpangan (m)')),column('ay','vᵧ A (m/s)'),column('by','vᵧ B (m/s)'),column('energy','Eₖ (J)')],
-      graph:{x:'offset',y:'ay'},measure:(s,m)=>({offset:s.offset,ay:m.ay,by:m.by,energy:m.energy}),
-      conclude:L('Compare opposite offsets using numbers. What happened to the total vertical momentum?','Bandingkan simpangan berlawanan dengan angka. Bagaimana momentum vertikal totalnya?'),
+      columns:[column('offset',L('Offset (m)','Simpangan (m)')),column('mass',L('Mass B (kg)','Massa B (kg)')),column('ay','vᵧ A (m/s)'),column('by','vᵧ B (m/s)'),column('energy','Eₖ (J)')],
+      graph:{x:'offset',y:'ay'},measure:(s,m)=>{
+        if (m.t<0) throw new Error(T('Reach contact at 50% first','Capai titik kontak 50% dahulu'));
+        return {offset:s.offset,mass:s.mass,ay:m.ay,by:m.by,energy:m.energy};
+      },
+      conclude:L('Compare opposite offsets using numbers. Compare mᴀvᵧᴀ + mʙvᵧʙ for both masses of B. Allow for rounding.','Bandingkan simpangan berlawanan dengan angka. Bandingkan mᴀvᵧᴀ + mʙvᵧʙ untuk kedua massa B. Perhatikan pembulatan.'),
     },
   });
 }

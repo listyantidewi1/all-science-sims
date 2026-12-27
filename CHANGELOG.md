@@ -17,6 +17,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **Learning activities** now prevent empty Digit Span scores and premature 2D Collision results, keep mystery classifications out of Natural Indicators records, and start Stroop timing with the stimulus. Both languages have revised comparisons.
+- **Scientific and quantitative corrections** remove negative trade in Supply and Demand, distinguish expected from observed radioactive decay with exact half-life stepping, omit a beat period at unison and account for ties in the Box Plot median explanation.
+
 - **Blood Types** now distinguishes virtual typing observations from red-cell model predictions in English and Indonesian. A D mismatch no longer shows automatic clumping. Updated the worksheet, quiz, teacher guidance and regression tests.
 
 - **Osmosis & Membrane Transport**: fixed a string-vs-number concentration comparison bug where lexicographical comparison of rounded percentages (e.g., `"9" > "15"`) could point the net-water-flow arrow in the wrong direction.

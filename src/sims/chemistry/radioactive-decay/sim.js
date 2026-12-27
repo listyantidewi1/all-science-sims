@@ -14,7 +14,7 @@ export function mount(rootEl) {
   ctrlPanel.className = 'sim-controls';
   rootEl.appendChild(ctrlPanel);
 
-  const cv = createCanvas(canvasWrap, { aspect: 16 / 9 });
+  const cv = createCanvas(canvasWrap, { aspect: w => w < 470 ? 1.1 : 16 / 9 });
 
   const params = {
     N0: 200,
@@ -22,32 +22,30 @@ export function mount(rootEl) {
     showTheoretical: true,
   };
 
-  let atoms = [];   // {alive: bool}
-  let history = []; // {t, alive}
-  let t = 0;
-  let chartRect = null;
-
-  function reset() {
-    atoms = [];
-    for (let i = 0; i < params.N0; i++) atoms.push({ alive: true });
-    history = [{ t: 0, alive: params.N0 }];
-    t = 0;
+  let atoms, events, t, chartRect;
+  let playing = false;
+  const playLabel = { en: 'Play', id: 'Putar' };
+  function pause() {
+    playing = false;
+    play.label = playLabel;
   }
-  reset();
-
-  function step(dt) {
-    // P(decay in dt) = 1 - exp(-ln2 * dt / halfLife)
-    const p = 1 - Math.exp(-Math.LN2 * dt / params.halfLife);
-    let alive = 0;
-    for (const a of atoms) {
-      if (a.alive) {
-        if (Math.random() < p) a.alive = false;
-        else alive++;
-      }
+  function reset() {
+    pause();
+    t = 0;
+    chartRect = null;
+    // One exponential lifetime per nucleus. Stepping and playing use the same sample.
+    atoms = Array.from({length: params.N0}, () =>
+      -Math.log(Math.max(Number.MIN_VALUE, Math.random())) * params.halfLife / Math.LN2);
+    events = [...atoms].sort((a, b) => a - b);
+  }
+  function remaining(time) {
+    let lo = 0, hi = events.length;
+    while (lo < hi) {
+      const mid = (lo + hi) >> 1;
+      if (events[mid] <= time) lo = mid + 1;
+      else hi = mid;
     }
-    t += dt;
-    history.push({ t, alive });
-    if (history.length > 1500) history.shift();
+    return events.length - lo;
   }
 
   function draw() {
@@ -67,7 +65,7 @@ export function mount(rootEl) {
     for (let i = 0; i < atoms.length; i++) {
       const cx = 30 + (i % cols) * cw + cw / 2;
       const cy = 40 + Math.floor(i / cols) * ch + ch / 2;
-      ctx.fillStyle = atoms[i].alive ? '#fbbf24' : 'rgba(120,130,150,0.2)';
+      ctx.fillStyle = atoms[i] > t ? '#fbbf24' : 'rgba(120,130,150,0.2)';
       ctx.beginPath();
       ctx.arc(cx, cy, r, 0, Math.PI * 2);
       ctx.fill();
@@ -78,10 +76,10 @@ export function mount(rootEl) {
     ctx.strokeStyle = 'rgba(120,130,150,0.4)';
     ctx.strokeRect(gx, gy, gw, gh);
 
-    const maxT = Math.max(20, params.halfLife * 5);
+    const maxT = Math.max(t, params.halfLife * 5);
     const x2 = (tt) => gx + (tt / maxT) * gw;
     const y2 = (n) => gy + gh - (n / params.N0) * gh;
-    chartRect = { x: gx, y: gy, w: gw, h: gh, maxT, x2, y2, history };
+    chartRect = { x: gx, y: gy, w: gw, h: gh, maxT, x2, y2 };
 
     // half-life gridlines
     ctx.strokeStyle = 'rgba(245,158,11,0.3)';
@@ -96,7 +94,7 @@ export function mount(rootEl) {
       ctx.fillStyle = 'rgba(245,158,11,0.7)';
       ctx.font = '10px ui-monospace, Menlo, Consolas, monospace';
       ctx.fillText(`${k}T`, x2(ht) + 2, gy + 10);
-      ctx.fillText(`N₀/${1 << k}`, gx + 4, yy + 4);
+      if (gh > 240 || k < 3) ctx.fillText(`N₀/${1 << k}`, gx + 4, yy + 4);
     }
     ctx.setLineDash([]);
 
@@ -120,11 +118,14 @@ export function mount(rootEl) {
     ctx.strokeStyle = '#10b981';
     ctx.lineWidth = 2;
     ctx.beginPath();
-    for (let i = 0; i < history.length; i++) {
-      const h = history[i];
-      const sx = x2(h.t), sy = y2(h.alive);
-      if (i === 0) ctx.moveTo(sx, sy); else ctx.lineTo(sx, sy);
+    ctx.moveTo(x2(0), y2(params.N0));
+    let n = params.N0;
+    for (const time of events) {
+      if (time > t) break;
+      ctx.lineTo(x2(time), y2(n));
+      ctx.lineTo(x2(time), y2(--n));
     }
+    ctx.lineTo(x2(t), y2(n));
     ctx.stroke();
 
     // axis labels
@@ -134,26 +135,16 @@ export function mount(rootEl) {
     const timeText = tr({ en: 'time (s) →', id: 'waktu (s) →' });
     ctx.fillText(timeText, gx + gw - ctx.measureText(timeText).width, gy + gh + 14);
 
-    const alive = atoms.filter((a) => a.alive).length;
+    const alive = remaining(t);
+    const info = tr({ en: 'Remaining atoms', id: 'Atom tersisa' }) + ' ' + alive + '/' + params.N0 + ' · t=' + plain(t, 1) + ' s';
+    cv.canvas.setAttribute('aria-label', info);
     cv.readout(8, 8, 280, 28);
     ctx.fillStyle = '#fff';
     ctx.font = 'bold 13px system-ui, -apple-system, Roboto, sans-serif';
-    const aliveText = tr({ en: 'alive', id: 'tersisa' });
-    ctx.fillText(`${alive}/${params.N0} ${aliveText}    t=${plain(t, 1)} s`, 16, 28);
+    ctx.fillText(info, 16, 28);
 
     const probe = hover.get();
     if (probe) drawCrosshair(ctx, probe, { bounds: { x: gx, y: gy, w: gw, h: gh }, color: '#fbbf24', label: probe.label });
-  }
-
-  function interpHistory(tt) {
-    if (!history.length) return params.N0;
-    if (tt <= history[0].t) return history[0].alive;
-    if (tt >= history[history.length - 1].t) return history[history.length - 1].alive;
-    let lo = 0, hi = history.length - 1;
-    while (lo < hi - 1) { const m = (lo + hi) >> 1; if (history[m].t <= tt) lo = m; else hi = m; }
-    const a = history[lo], b = history[hi];
-    const u = (tt - a.t) / Math.max(1e-9, b.t - a.t);
-    return a.alive + (b.alive - a.alive) * u;
   }
 
   const hover = hoverProbe(cv.canvas, (sx, sy) => {
@@ -162,14 +153,14 @@ export function mount(rootEl) {
     if (sx < x || sx > x + w || sy < y || sy > y + h) return null;
     const tt = ((sx - x) / w) * maxT;
     const theory = params.N0 * Math.pow(0.5, tt / params.halfLife);
-    const actual = interpHistory(tt);
+    const actual = tt <= t ? plain(remaining(tt), 0) : "–";
     return {
       x: sx,
       y: y2(theory),
       label: [
         `t = ${num(tt, 2)} s`,
         `${tr({ en: 'theoretical', id: 'teoretis' })}: ${plain(theory, 1)}`,
-        `${tr({ en: 'actual', id: 'aktual' })}: ${plain(actual, 0)}`,
+        `${tr({ en: 'actual', id: 'aktual' })}: ${actual}`,
       ],
     };
   });
@@ -178,52 +169,53 @@ export function mount(rootEl) {
   const N0S = slider({ label: { en: 'Starting atoms N₀', id: 'Atom awal N₀' }, min: 20, max: 1000, step: 10, value: params.N0,
     onInput: (v) => { params.N0 = v; reset(); } });
   const hlS = slider({ label: { en: 'Half-life T₁⁄₂ (s)', id: 'Waktu paruh T₁⁄₂ (s)' }, min: 0.5, max: 30, step: 0.1, value: params.halfLife, format: (v) => v.toFixed(1),
-    onInput: (v) => { params.halfLife = v; } });
+    onInput: (v) => { params.halfLife = v; reset(); } });
   const tT = toggle({ label: { en: 'Show theoretical curve', id: 'Tampilkan kurva teoretis' }, value: params.showTheoretical, onChange: (v) => { params.showTheoretical = v; } });
+  const play = button({ label: playLabel, primary: true, onClick: () => {
+    if (playing) pause();
+    else {
+      playing = true;
+      play.label = { en: 'Pause', id: 'Jeda' };
+    }
+  } });
+  const advance = button({ label: { en: '+1 half-life', id: '+1 waktu paruh' }, onClick: () => {
+    pause();
+    t += params.halfLife;
+  } });
+  reset();
   const resetB = button({ label: { en: 'Reset', id: 'Atur ulang' }, primary: true, onClick: reset });
-  ctrlPanel.append(N0S.el, hlS.el, tT.el, row(resetB));
+  ctrlPanel.append(N0S.el, hlS.el, tT.el, row(play, advance, resetB));
 
   // Lab — verify exponential decay and the half-life relationship.
   const lab = labPanel({
     title: { en: 'Radioactive decay lab — half-life', id: 'Lab peluruhan radioaktif: waktu paruh' },
-    filename: 'radioactive-decay-lab.csv',
+    filename: 'radioactive-decay-sample.csv',
     columns: [
       { key: 't',     label: 't (s)',   format: (v) => v.toFixed(1) },
       { key: 'N',     label: { en: 'atoms remaining', id: 'atom tersisa' } },
       { key: 'frac',  label: 'N/N₀',    format: (v) => v.toFixed(3) },
-      { key: 'theory', label: { en: 'predicted', id: 'prediksi' }, format: (v) => v.toFixed(0) },
+      { key: 'theory', label: { en: 'expected count', id: 'nilai harapan' }, format: (v) => v.toFixed(2) },
+      { key: 'N0', label: 'N₀' },
+      { key: 'halfLife', label: 'T₁⁄₂ (s)' },
     ],
     procedure: [
-      {
-        en: 'Set N₀ = 200, T₁/₂ = 4 s. Reset and let it run.',
-        id: 'Atur N₀ = 200, T₁/₂ = 4 s. Tekan Atur ulang dan biarkan berjalan.',
-      },
-      {
-        en: 'Record atoms at t = 0, 4, 8, 12, 16 s — that\'s 0, 1, 2, 3, 4 half-lives.',
-        id: 'Catat jumlah atom pada t = 0, 4, 8, 12, 16 s, yaitu 0, 1, 2, 3, 4 waktu paruh.',
-      },
-      {
-        en: 'After n half-lives, you should see N₀/2ⁿ atoms (statistically).',
-        id: 'Setelah n waktu paruh, kamu seharusnya melihat N₀/2ⁿ atom (secara statistik).',
-      },
-      {
-        en: 'Plot N vs t (semi-log) — should be a straight line with slope −ln(2)/T₁/₂.',
-        id: 'Buat grafik N terhadap t (semi-log). Hasilnya seharusnya garis lurus dengan kemiringan −ln(2)/T₁/₂.',
-      },
-      {
-        en: 'Repeat with different N₀ and T₁/₂ — same scaling law applies.',
-        id: 'Ulangi dengan N₀ dan T₁/₂ yang berbeda. Hukum yang sama tetap berlaku.',
-      },
+      { en: 'Set N₀ to 200 and half-life to 4 s. Reset and record at 0 s.', id: 'Atur N₀ ke 200 dan waktu paruh ke 4 s. Atur ulang lalu catat saat 0 s.' },
+      { en: 'Use +1 half-life four times. Record after each step.', id: 'Tekan +1 waktu paruh empat kali. Catat setelah setiap langkah.' },
+      { en: 'Reset for a new random sample. Repeat with the same settings.', id: 'Atur ulang untuk sampel acak baru. Ulangi dengan pengaturan yang sama.' },
     ],
     predict: {
-      en: 'A 100-mg sample with T₁/₂ = 5 days. How much remains after 15 days? After 25 days?',
-      id: 'Sebuah sampel 100 mg memiliki T₁/₂ = 5 hari. Berapa yang tersisa setelah 15 hari? Setelah 25 hari?',
+      en: 'Start with 200 atoms and a 4 s half-life. How many might remain at 4 s and 8 s? Will two runs agree exactly?',
+      id: 'Mulai dengan 200 atom dan waktu paruh 4 s. Berapa yang mungkin tersisa pada 4 s dan 8 s? Apakah hasil dua percobaan akan sama persis?',
+    },
+    conclude: {
+      en: 'Compare both counts at 8 s with the expected count over many runs. How does chance affect a single sample?',
+      id: 'Bandingkan kedua hasil pada 8 s dengan nilai harapan dari banyak percobaan. Bagaimana keacakan memengaruhi satu sampel?',
     },
     source: () => {
-      const alive = atoms.filter((a) => a.alive).length;
+      const alive = remaining(t);
       const theory = params.N0 * Math.pow(0.5, t / params.halfLife);
       return {
-        t,
+        t, N0: params.N0, halfLife: params.halfLife,
         N: alive,
         frac: alive / params.N0,
         theory,
@@ -232,7 +224,7 @@ export function mount(rootEl) {
   });
   ctrlPanel.appendChild(lab.el);
 
-  const animator = loop((dt) => { step(Math.min(0.1, dt)); draw(); });
+  const animator = loop((dt) => { if (playing) t += Math.min(0.1, dt); draw(); });
   animator.start();
   return () => { animator.stop(); hover.destroy(); cv.destroy(); };
 }

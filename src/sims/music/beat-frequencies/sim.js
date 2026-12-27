@@ -2,6 +2,8 @@ import { createCanvas, loop } from '../../../lib/canvas.js';
 import { slider, button, row } from '../../../lib/controls.js';
 import { labPanel } from '../../../lib/lab.js';
 
+import { tr, num } from '../../../i18n/index.js';
+
 export function mount(rootEl) {
   const canvasWrap = document.createElement('div');
   rootEl.appendChild(canvasWrap);
@@ -9,7 +11,7 @@ export function mount(rootEl) {
   ctrlPanel.className = 'sim-controls';
   rootEl.appendChild(ctrlPanel);
 
-  const cv = createCanvas(canvasWrap, { aspect: 16 / 9 });
+  const cv = createCanvas(canvasWrap, { aspect: w => w < 540 ? 1 : 16 / 9 });
 
   const params = {
     f1: 220,
@@ -32,14 +34,14 @@ export function mount(rootEl) {
     osc1 = audioCtx.createOscillator(); osc1.type = 'sine'; osc1.frequency.value = params.f1; osc1.connect(gain); osc1.start();
     osc2 = audioCtx.createOscillator(); osc2.type = 'sine'; osc2.frequency.value = params.f2; osc2.connect(gain); osc2.start();
     playing = true;
-    playB.label = '⏸ Stop';
+    playB.label = { en: 'Stop', id: 'Hentikan' };
   }
   function stopAudio() {
     if (!playing) return;
     try { osc1.stop(); osc2.stop(); } catch {}
     osc1 = osc2 = gain = null;
     playing = false;
-    playB.label = '▶ Play';
+    playB.label = { en: '▶ Play', id: '▶ Putar' };
   }
 
   function draw() {
@@ -48,13 +50,13 @@ export function mount(rootEl) {
     ctx.fillStyle = '#0b1220';
     ctx.fillRect(0, 0, W, H);
 
-    const padX = 50;
+    const padX = 20;
     const slotH = (H - 80) / 3;
     const slots = [{ y: 30 }, { y: 30 + slotH }, { y: 30 + slotH * 2 }];
-    const labels = [`y₁ = sin(2π·${params.f1.toFixed(1)}·t)`, `y₂ = sin(2π·${params.f2.toFixed(1)}·t)`, `sum y₁ + y₂`];
+    const labels = [`y₁ = sin(2π·${num(params.f1, 1)}·t)`, `y₂ = sin(2π·${num(params.f2, 1)}·t)`, '(y₁ + y₂) / 2'];
     const colors = ['#0ea5e9', '#ec4899', '#10b981'];
 
-    const samples = 800;
+    const samples = Math.max(800, Math.ceil(10 * Math.max(params.f1, params.f2) * params.visualWindow));
     const T = params.visualWindow;
     const beatHz = Math.abs(params.f1 - params.f2);
 
@@ -119,15 +121,13 @@ export function mount(rootEl) {
     cv.readout(W - 240, H - 70, 230, 56);
     ctx.fillStyle = '#fbbf24';
     ctx.font = 'bold 16px system-ui, -apple-system, Roboto, sans-serif';
-    ctx.fillText(`Beat: ${beatHz.toFixed(2)} Hz`, W - 230, H - 48);
+    const rate = tr({ en: 'Beat rate', id: 'Frekuensi layangan' }) + ' = ' + num(beatHz, 2) + ' Hz';
+    const period = beatHz === 0 ? tr({ en: 'No beats', id: 'Tidak ada layangan' })
+      : tr({ en: 'Period', id: 'Periode' }) + ' = ' + num(1 / beatHz, 3) + ' s';
+    ctx.fillText(rate, W - 230, H - 48);
     ctx.fillStyle = '#fff';
-    ctx.font = '11px ui-monospace, Menlo, Consolas, monospace';
-    ctx.fillText(`one beat every ${(beatHz > 0 ? (1 / beatHz) : 0).toFixed(2)} s`, W - 230, H - 28);
-    ctx.fillText(`window: ${params.visualWindow.toFixed(2)} s`, W - 230, H - 14);
-
-    ctx.fillStyle = 'rgba(120,130,150,0.7)';
-    ctx.font = '11px system-ui, -apple-system, Roboto, sans-serif';
-    ctx.fillText('Click Play to hear it · adjust f₂ vs f₁ to change the beat speed', padX, H - 8);
+    ctx.fillText(period, W - 230, H - 28);
+    cv.canvas.setAttribute('aria-label', [labels[0], labels[1], rate, period].join('. '));
   }
 
   // controls
@@ -135,31 +135,30 @@ export function mount(rootEl) {
     onInput: (v) => { params.f1 = v; if (playing) osc1.frequency.value = v; } });
   const f2S = slider({ label: 'f₂ (Hz)', min: 100, max: 880, step: 0.5, value: params.f2, format: (v) => v.toFixed(1),
     onInput: (v) => { params.f2 = v; if (playing) osc2.frequency.value = v; } });
-  const wS = slider({ label: 'Visual window (s)', min: 0.05, max: 4.0, step: 0.05, value: params.visualWindow, format: (v) => v.toFixed(2),
+  const wS = slider({ label: { en: 'Visual window (s)', id: 'Rentang waktu (s)' }, min: 0.05, max: 4.0, step: 0.05, value: params.visualWindow, format: (v) => v.toFixed(2),
     onInput: (v) => { params.visualWindow = v; } });
-  const matchB = button({ label: 'Match f₂ → f₁', onClick: () => { params.f2 = params.f1; f2S.value = params.f1; if (playing) osc2.frequency.value = params.f1; } });
-  const playB = button({ label: '▶ Play', primary: true, onClick: () => { playing ? stopAudio() : startAudio(); } });
+  const matchB = button({ label: { en: 'Match f₂ → f₁', id: 'Samakan f₂ → f₁' }, onClick: () => { params.f2 = params.f1; f2S.value = params.f1; if (playing) osc2.frequency.value = params.f1; } });
+  const playB = button({ label: { en: '▶ Play', id: '▶ Putar' }, primary: true, onClick: () => { playing ? stopAudio() : startAudio(); } });
   ctrlPanel.append(f1S.el, f2S.el, wS.el, row(matchB, playB));
 
   // Lab — two frequencies vs the beat they produce.
   const lab = labPanel({
-    title: 'Beat frequency lab — f_beat = |f₁ − f₂|',
+    title: { en: 'Counting beats', id: 'Menghitung layangan' },
     filename: 'beat-frequencies-lab.csv',
     columns: [
       { key: 'f1',     label: 'f₁ (Hz)', format: (v) => v.toFixed(1) },
       { key: 'f2',     label: 'f₂ (Hz)', format: (v) => v.toFixed(1) },
-      { key: 'beat',   label: 'beat (Hz)', format: (v) => v.toFixed(2) },
-      { key: 'period', label: 'beat period (s)', format: (v) => v.toFixed(3) },
-      { key: 'mean',   label: 'mean pitch (Hz)', format: (v) => v.toFixed(1) },
+      { key: 'beat',   label: { en: 'beat (Hz)', id: 'layangan (Hz)' }, format: (v) => v.toFixed(2) },
+      { key: 'period', label: { en: 'beat period (s)', id: 'periode layangan (s)' }, format: (v) => v.toFixed(3) },
+      { key: 'mean',   label: { en: 'mean frequency (Hz)', id: 'frekuensi rata-rata (Hz)' }, format: (v) => v.toFixed(1) },
     ],
     procedure: [
-      'Set f₁ = 220 Hz and f₂ = 222 Hz with a 1.00 s window. Count the envelope bulges in the sum panel, then record.',
-      'Move f₂ to 224, 226 and 230 Hz, recording each. Does the number of bulges per second match f₂ − f₁?',
-      'Put f₂ below f₁ (e.g. 216 Hz) and record. Does it matter which tone is higher?',
-      'Press "Match f₂ → f₁" and record — the beat should vanish.',
-      'Set f₂ = 221 Hz, click Play and time the wobble with a stopwatch; compare with the beat period column.',
+      { en: 'Use a 1 s window. Keep f₁ at 220 Hz. Set f₂ to 217 Hz.', id: 'Gunakan rentang 1 s. Pertahankan f₁ pada 220 Hz. Atur f₂ ke 217 Hz.' },
+      { en: 'Count full cycles in the dashed outline of the bottom wave. Record. Repeat at 220 and 223 Hz.', id: 'Hitung siklus penuh pada garis putus-putus di gelombang bawah. Catat. Ulangi pada 220 dan 223 Hz.' },
+      { en: 'Try 221 Hz. Compare the period with the spacing between peaks. Listening is optional.', id: 'Coba 221 Hz. Bandingkan periode dengan selang waktu antarpuncak. Kamu juga boleh mendengarkannya.' },
     ],
-    predict: 'If f₂ is 3 Hz above f₁, how many beats per second will you hear? What if it is 3 Hz below?',
+    predict: { en: 'What will change when the second tone moves from 3 Hz below the first to 3 Hz above it?', id: 'Apa yang berubah ketika frekuensi nada kedua bergeser dari 3 Hz di bawah nada pertama menjadi 3 Hz di atasnya?' },
+    conclude: { en: 'Use all three rows to explain when you can measure a beat period.', id: 'Gunakan ketiga baris untuk menjelaskan kapan periode layangan dapat diukur.' },
     source: () => {
       const beat = Math.abs(params.f1 - params.f2);
       return {
@@ -173,7 +172,11 @@ export function mount(rootEl) {
   });
   ctrlPanel.appendChild(lab.el);
 
-  const animator = loop(() => draw());
+  let last;
+  const animator = loop(() => {
+    const key = [params.f1, params.f2, params.visualWindow, cv.resizes].join('/');
+    if (last !== key) { draw(); last = key; }
+  });
   animator.start();
   return () => { stopAudio(); if (audioCtx) { try { audioCtx.close(); } catch {} } animator.stop(); cv.destroy(); };
 }

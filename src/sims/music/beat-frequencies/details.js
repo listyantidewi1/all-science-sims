@@ -3,25 +3,25 @@
 export default {
   objectives: {
     en: [
-      'See that beat frequency = |f₁ − f₂|.',
+      'Investigate how the two tone frequencies affect the beat rate.',
       'Connect the visible envelope to the audible "wow-wow" rhythm.',
       'Why piano tuners listen for "no beats" — they are nulling the difference.',
     ],
     id: [
-      'Melihat bahwa frekuensi layangan = |f₁ − f₂|.',
+      'Menyelidiki pengaruh frekuensi kedua nada terhadap frekuensi layangan.',
       'Menghubungkan amplop visual dengan ritme "wow-wow" yang terdengar.',
       'Mengapa penyetel piano mendengarkan "tanpa layangan" — mereka menihilkan selisih.',
     ],
   },  tryThis: {
     en: [
-      'Set f₁ = f₂ — beats vanish (perfect unison).',
-      'Set f₂ = f₁ + 1 Hz — beat once per second.',
-      'Set f₂ = f₁ + 10 Hz — beats become a buzz (above your detection rate).',
+      'Set both tones to 220 Hz. What shape does the dashed outline have?',
+      'Keep the first tone fixed. Compare 217 Hz and 223 Hz. How many cycles fit in one second?',
+      'Can you find two settings that give a period of half a second?',
     ],
     id: [
-      'Atur f₁ = f₂ — layangan hilang (unison sempurna).',
-      'Atur f₂ = f₁ + 1 Hz — satu layangan per detik.',
-      'Atur f₂ = f₁ + 10 Hz — layangan menjadi dengungan.',
+      'Atur kedua nada ke 220 Hz. Bagaimana bentuk garis putus-putusnya?',
+      'Pertahankan nada pertama. Bandingkan 217 Hz dan 223 Hz. Berapa siklus dalam satu detik?',
+      'Dapatkah kamu menemukan dua pengaturan yang menghasilkan periode setengah detik?',
     ],
   },
 
