@@ -3,8 +3,8 @@ export default {
   subject: 'chemistry',
   title: { en: 'Lewis Structure Builder', id: 'Pembangun Struktur Lewis' },
   description: {
-    en: 'Choose a molecule (H₂O, CO₂, NH₃, CH₄, O₂, N₂, HCl, SO₂, BF₃ or PCl₅) and build its Lewis structure yourself: click between two atoms to add single, double or triple bonds and click an atom to add lone pairs. The sim counts the valence electrons you have used, checks the octet on every atom, computes formal charges, and names the VSEPR shape once the structure is right. A show-answer button rescues you when you get stuck.',
-    id: 'Pilih molekul (H₂O, CO₂, NH₃, CH₄, O₂, N₂, HCl, SO₂, BF₃, atau PCl₅) dan bangun sendiri struktur Lewisnya: klik di antara dua atom untuk menambah ikatan tunggal, rangkap dua, atau rangkap tiga, dan klik sebuah atom untuk menambah pasangan elektron bebas. Simulasi menghitung elektron valensi yang sudah kamu pakai, memeriksa oktet tiap atom, menghitung muatan formal, dan menamai bentuk VSEPR setelah strukturnya benar. Tombol lihat jawaban menolong jika kamu buntu.',
+    en: 'Add up the valence electrons, then draw bonds and lone pairs until everything fits. Only then do you see what was measured for the real molecule: its angle and bond length. Find out what lone pairs do to the shape, and which element hides in XF₃.',
+    id: 'Jumlahkan elektron valensinya, lalu gambar ikatan dan pasangan bebas sampai semuanya cocok. Baru setelah itu terlihat hasil pengukuran molekul sungguhan: sudut dan panjang ikatannya. Cari tahu pengaruh pasangan bebas pada bentuk molekul, dan unsur apa yang tersembunyi dalam XF₃.',
   },
   topics: ['bonding', 'lewis-structures', 'octet-rule', 'vsepr'],
   grade: [11],

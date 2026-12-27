@@ -3,8 +3,8 @@ export default {
   subject: 'biology',
   title: { en: 'How We Breathe', id: 'Cara Kita Bernapas' },
   description: {
-    en: 'A bell-jar lung model with balloons for lungs and a rubber sheet for the diaphragm sits next to a real chest. Pull the diaphragm down and watch the volume rise, the pressure fall and air rush in. Zoom into an alveolus to see oxygen enter the blood and carbon dioxide leave, then switch from resting to running and count the breaths per minute.',
-    id: 'Model paru-paru dari toples kaca dengan balon sebagai paru-paru dan lembar karet sebagai diafragma, berdampingan dengan dada sungguhan. Tarik diafragma ke bawah dan lihat volume naik, tekanan turun, dan udara masuk. Perbesar satu alveolus untuk melihat oksigen masuk ke darah dan karbon dioksida keluar, lalu ganti dari istirahat ke berlari dan hitung napas per menit.',
+    en: 'Pull the rubber sheet of a bell-jar lung with the tube open and closed and read the pressure. Then watch the breathing curve of people who rest, walk and run, count breaths and work out the air per minute. Does patient X, who breathes fast, get enough? Follow a spot of blood along an air sac to see it take up oxygen.',
+    id: 'Tarik lembar karet model paru-paru dari toples dengan pipa terbuka dan tertutup, lalu baca tekanannya. Kemudian amati kurva pernapasan orang yang beristirahat, berjalan, dan berlari, hitung napasnya, dan cari udara per menit. Apakah pasien X yang bernapas cepat mendapat cukup udara? Ikuti setitik darah menyusuri alveolus dan lihat darah mengambil oksigen.',
   },
   topics: ['respiration', 'human-body'],
   grade: [7, 8, 9],

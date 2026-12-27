@@ -3,8 +3,8 @@ export default {
   subject: 'biology',
   title: { en: 'River Health', id: 'Kesehatan Sungai' },
   description: {
-    en: 'A river flows past a village, a farm and a factory. Turn up the sewage, the fertiliser runoff and the factory waste, and watch dissolved oxygen fall, algae bloom and fish disappear downstream. Sample the indicator insects at four stations to judge water quality, then switch on a treatment plant and see how far the river recovers.',
-    id: 'Sebuah sungai mengalir melewati desa, sawah, dan pabrik. Naikkan limbah rumah tangga, pupuk yang terbawa hujan, dan limbah pabrik, lalu amati oksigen terlarut turun, alga meledak, dan ikan menghilang di hilir. Ambil sampel serangga indikator di empat stasiun untuk menilai mutu air, kemudian nyalakan instalasi pengolahan limbah dan lihat sejauh mana sungai pulih.',
+    en: 'Travel down a river of 100 km with an oxygen meter and a net. Let a village, a farm and a factory pollute it and find out where the oxygen is lowest, which animals survive and what a treatment plant can do. Then solve the case of River X, where fish are dying although the factory says it is not to blame.',
+    id: 'Susuri sungai sepanjang 100 km dengan pengukur oksigen dan jaring. Biarkan desa, sawah, dan pabrik mencemarinya, lalu cari di mana oksigen paling rendah, hewan apa yang bertahan, dan apa yang bisa dilakukan instalasi pengolahan. Kemudian pecahkan kasus Sungai X, tempat ikan mati padahal pabrik mengaku tidak bersalah.',
   },
   topics: ['ecosystems', 'water pollution', 'dissolved oxygen', 'eutrophication', 'bioindicators'],
   grade: [7, 8, 9],

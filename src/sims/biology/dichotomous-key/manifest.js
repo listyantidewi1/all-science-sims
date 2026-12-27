@@ -3,8 +3,8 @@ export default {
   subject: 'biology',
   title: { en: 'Classification Key', id: 'Kunci Determinasi' },
   description: {
-    en: 'A mystery organism appears: is it a frog, a shark, a spider or a mango tree? Answer yes/no questions about its backbone, feathers, fur, scales and legs, and watch the twelve candidates shrink to one. Then switch to Build mode and design your own key by choosing which question to ask first.',
-    id: 'Sebuah makhluk misterius muncul: katak, hiu, laba-laba, atau pohon mangga? Jawab pertanyaan ya/tidak tentang tulang belakang, bulu, rambut, sisik, dan kakinya, lalu lihat dua belas kandidat menyusut menjadi satu. Kemudian beralih ke mode Bangun dan rancang kunci determinasimu sendiri dengan memilih pertanyaan mana yang ditanyakan lebih dulu.',
+    en: 'Twelve organisms and one key: answer yes/no questions about a specimen and watch the candidates shrink to one name. What happens with visitor X, for which the key was not made? Then build keys of your own and measure which first question leads to a name fastest.',
+    id: 'Dua belas makhluk dan satu kunci: jawab pertanyaan ya/tidak tentang sebuah spesimen dan lihat kandidat menyusut menjadi satu nama. Apa yang terjadi dengan tamu X, yang tidak termasuk dalam pembuatan kunci? Kemudian buat kuncimu sendiri dan ukur pertanyaan pertama mana yang paling cepat mengantar ke sebuah nama.',
   },
   topics: ['classification', 'dichotomous key', 'living things', 'vertebrates and invertebrates'],
   grade: [7],

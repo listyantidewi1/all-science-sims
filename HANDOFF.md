@@ -530,3 +530,34 @@ Dewi warned that other agents might be working on this repo simultaneously and a
 5. Text corrected: in an alkaline battery the zinc is a powder inside, not the can.
 6. Old links: lithium, gold, the free concentration slider, the calculator of Hess's Law and barriers outside 75 to 100 kJ/mol are gone. The lab tables have new storage names.
 7. Checked in tests/chemistry-measured-labs-5.spec.js. Counts: 178 complete, 120 labs without quiz or notes, 109 without a lab. Chemistry 31, 7, 7.
+
+### Chemistry labs, batch 6: Chemical Bonding, Lewis Structures, Intermolecular Forces, Hydrocarbon Isomers
+
+1. Four more; 3 chemistry labs remain (Beer-Lambert, Buffer pH, Colligative Properties).
+2. All four are rebuilt with model.js and lib/experiment.js.
+3. Faults found. All four labs had tables and procedures in English only. Chemical Bonding printed the bond type and the properties from ΔEN; nothing was tested. Lewis Structures printed the total, a tick at every atom and the name of the shape. Intermolecular Forces printed the boiling point and the kind of force. Hydrocarbon Isomers printed the name and the number of isomers.
+4. New: Chemical Bonding is a melting and conductivity test with two unknown substances (KBr and gallium). Lewis Structures shows measured angles and bond lengths once a drawing fits, and has ozone and an unknown XF₃ (phosphorus). Intermolecular Forces heats one mole at constant pressure, so the flat part of the curve is the heat of vaporisation; ethanol and dimethyl ether are X and Y. Hydrocarbon Isomers gives boiling points instead of verdicts; the name can be shown.
+5. Text corrected: the expanded octet is no longer explained with 3d orbitals; O₂ has two unpaired electrons, which a Lewis drawing does not show.
+6. Old links: free choice of two elements, the hydride chart (still in the figure of the lesson), hydrogen fluoride and the noble gases in Intermolecular Forces, and chains of eight carbons are gone. The lab tables have new storage names.
+7. Melting and boiling points, dipoles and heats of vaporisation were compared with CRC data (Python package chemicals), geometries of SO₂, BF₃, PCl₅, PF₃, NH₃ and CO₂ with NIST CCCBDB; MgO is now 2825 °C, PF₃ 97.7° and 156 pm, PCl₅ 212 pm axial, SO₂ 119.5°. Handbooks disagree on the boiling points of gallium (2204 to 2400 °C) and quartz.
+8. Checked in tests/chemistry-measured-labs-6.spec.js. Counts: 182 complete, 116 labs without quiz or notes, 109 without a lab. Chemistry 35, 3, 7.
+
+### Chemistry labs, batch 7: Beer-Lambert, Buffer pH, Colligative Properties
+
+1. The last three; every chemistry lab now has a quiz and teacher notes. Seven chemistry lessons still have no lab. Biology (22 labs) is next.
+2. All three are rebuilt with model.js and lib/experiment.js.
+3. Faults found. All three labs had tables and procedures in English only. Beer-Lambert gave every substance the same invented absorptivity (5000) and printed it. Buffer pH drew the whole curve before any measurement and ignored the added volume. Colligative Properties printed all four results from the formula with i exactly 2 and 3.
+4. New: Beer-Lambert uses rounded real absorptivities, 0.1% stray light (so nothing reads above 3) and a sports drink with an unknown amount of E133. Buffer pH has a beaker of pure water beside the buffer, bars for both partners, dilution, and an unknown acid (formic). Colligative Properties starts from measured freezing points (rounded handbook values), and X is glucose.
+5. The same effective number of particles is used for boiling and osmosis; the lesson says so. Values were first entered from memory and then compared with sources. Freezing points: CRC Handbook, Concentrative Properties of Aqueous Solutions (three entries corrected). E102 and E133: Regulation (EU) 231/2012. Permanganate 2400 is rounded from 2360 (published values run from 2200 to 2360, one paper has 3340). Copper sulfate 12: only a student report (11.69 at 809 nm) was found. The peak widths are not from a source.
+6. Old links: beta-carotene, chlorophyll and the red dye, the free pKa slider and the presets, molality and temperature sliders and the vapour pressure readout are gone. The lab tables have new storage names.
+7. Checked in tests/chemistry-measured-labs-7.spec.js. Counts: 185 complete, 113 labs without quiz or notes, 109 without a lab. Chemistry 38, 0, 7.
+
+### Biology labs, batch 1: Breathing and Lungs, Double Circulation, River Health, Dichotomous Key
+
+1. The first four of 22 biology labs without a quiz or teacher notes; 18 remain.
+2. All four have a model.js. Three use lib/experiment.js; Dichotomous Key keeps its own sim.js because pupils build a tree (drawings in organisms.js).
+3. Faults found. Controls and lab tables of Double Circulation, River Health and Dichotomous Key were in English only. The breathing lesson gave a pressure change of one percent (it is about 0.1% at rest). Double Circulation printed stroke volume and output and drew blood blue. River Health was 10 km long with zero oxygen 3 km below the village. The key had no case it could not handle.
+4. New: Breathing has a closed tube, a 30-second spirometer film, a patient whose fast breathing brings too little fresh air (150 mL dead space) and an air sac. Circulation has a probe for pressure, oxygen load and flow, running, and a patient with a hole between the ventricles. River Health has a boat, an oxygen meter, a net, and a River X with a hidden pipe at 73 km. The key has a visitor (a bat) it was not made for, and measures keys that pupils build.
+5. Sources. Heart pressures: Merck Manual table; flows and stroke volume: usual reference ranges; alveolar pressure about 1 cmH2O at rest; order of the river animals follows BMWP scores (stonefly 10, shrimp 6, midge larvae 2, worms 1). Oxygen saturation at 26 °C (8.1 mg/L) follows the standard table, of which only the 20 °C value was looked up again. Animal counts and pollution strengths are examples, and the lesson says so.
+6. Old links: activity and automatic breathing, the heart rate slider, the fixed river stations and the random mystery organism are gone. The lab tables have new storage names.
+7. Checked in tests/biology-measured-labs-1.spec.js. Counts: 189 complete, 109 labs without quiz or notes, 109 without a lab. Biology 22, 18, 11.

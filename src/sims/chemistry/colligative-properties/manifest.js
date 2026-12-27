@@ -3,8 +3,8 @@ export default {
   subject: 'chemistry',
   title: { en: 'Colligative Properties', id: 'Sifat Koligatif Larutan' },
   description: {
-    en: 'Dissolve sucrose, ethylene glycol, table salt or calcium chloride in water and read how the boiling point rises, the freezing point falls, the vapour pressure drops and the osmotic pressure builds, all in proportion to i × molality. A sketched phase diagram shows the liquid range widening, and a U-tube with a semipermeable membrane shows osmosis pushing water into the solution. Presets for road salt and antifreeze connect the formulas to everyday numbers.',
-    id: 'Larutkan sukrosa, etilen glikol, garam dapur, atau kalsium klorida dalam air dan baca bagaimana titik didih naik, titik beku turun, tekanan uap turun, dan tekanan osmotik terbentuk, semuanya sebanding dengan i × molalitas. Sketsa diagram fase menunjukkan rentang cair yang melebar, dan pipa U dengan membran semipermeabel memperlihatkan osmosis mendorong air ke dalam larutan. Preset garam jalan dan antibeku menghubungkan rumus dengan angka sehari-hari.',
+    en: 'Dissolve sugar, antifreeze or salts in a kilogram of water, then cool it until ice forms, boil it, or press against osmosis. Find out what really counts, the mass, the kind or the number of particles, and weigh the molecules of an unknown substance with a thermometer.',
+    id: 'Larutkan gula, antibeku, atau garam dalam satu kilogram air, lalu dinginkan sampai terbentuk es, didihkan, atau tekan melawan osmosis. Cari tahu apa yang sebenarnya menentukan, massa, jenis, atau jumlah partikel, dan timbang molekul zat misterius dengan termometer.',
   },
   topics: ['solutions', 'colligative properties', 'phase changes'],
   grade: [12],

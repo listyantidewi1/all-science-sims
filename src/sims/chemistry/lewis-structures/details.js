@@ -2,28 +2,26 @@
 export default {
   objectives: {
     en: [
-      'Count the total valence electrons of a molecule and distribute them as bonding pairs and lone pairs so that every atom satisfies the octet (or duet) rule.',
-      'Compute formal charges (valence − lone electrons − bonds) and use them to choose the best of several valid Lewis structures.',
-      'Recognise the common exceptions, incomplete octet (BF₃) and expanded octet (PCl₅, SO₂), and read the VSEPR shape from the electron domains on the central atom.',
+      'Add up valence electrons and draw a structure that uses exactly this number.',
+      'Choose between two drawings that both fit with the help of formal charges.',
+      'Connect lone pairs on the central atom with measured bond angles.',
     ],
     id: [
-      'Menghitung total elektron valensi suatu molekul dan membagikannya sebagai pasangan ikatan dan pasangan bebas sehingga setiap atom memenuhi kaidah oktet (atau duplet).',
-      'Menghitung muatan formal (valensi − elektron bebas − jumlah ikatan) dan menggunakannya untuk memilih struktur Lewis terbaik dari beberapa yang sah.',
-      'Mengenali pengecualian yang umum, oktet tak lengkap (BF₃) dan oktet berkembang (PCl₅, SO₂), serta membaca bentuk VSEPR dari domain elektron pada atom pusat.',
+      'Menjumlahkan elektron valensi dan menggambar struktur yang memakai tepat jumlah itu.',
+      'Memilih di antara dua gambar yang sama-sama cocok dengan bantuan muatan formal.',
+      'Menghubungkan pasangan bebas pada atom pusat dengan sudut ikatan hasil pengukuran.',
     ],
   },
   tryThis: {
     en: [
-      'Build H₂O with two single bonds and no lone pairs. "Used" reads 4/8 and O shows 4/8. Add lone pairs to O one at a time until both counters turn green.',
-      'Build CO₂ with one single and one triple bond instead of two doubles. The structure is accepted as valid, but pink formal charges appear. Switch to two double bonds and watch them vanish.',
-      'Build SO₂ both ways: S=O and S–O (S has an octet, two atoms carry formal charges) or S=O on both sides (S holds 10 electrons, all charges zero). Read the note under the molecule.',
-      'Build PCl₅ and count the electrons around P. Then try to give P exactly 8: can you still connect all five Cl atoms?',
+      'SO₂: find a drawing that fits with one double bond, and one with two double bonds. What is different on the sulfur atom?',
+      'N₂ with only a double bond: place the right number of electrons. Why does it still not fit?',
+      'Ozone, O₃: draw it. Its two bonds are measured as equally long. Can one drawing show that?',
     ],
     id: [
-      'Bangun H₂O dengan dua ikatan tunggal tanpa pasangan bebas. "Terpakai" menunjukkan 4/8 dan O menunjukkan 4/8. Tambahkan pasangan bebas pada O satu per satu sampai kedua penghitung menjadi hijau.',
-      'Bangun CO₂ dengan satu ikatan tunggal dan satu rangkap tiga, bukan dua rangkap dua. Struktur diterima sebagai sah, tetapi muatan formal merah muda muncul. Ganti ke dua rangkap dua dan lihat muatan itu hilang.',
-      'Bangun SO₂ dengan dua cara: S=O dan S–O (S oktet, dua atom bermuatan formal) atau S=O di kedua sisi (S menampung 10 elektron, semua muatan nol). Baca catatan di bawah molekul.',
-      'Bangun PCl₅ dan hitung elektron di sekitar P. Lalu coba beri P tepat 8: masih bisakah kelima atom Cl terhubung?',
+      'SO₂: cari gambar yang cocok dengan satu ikatan rangkap dua, dan satu lagi dengan dua ikatan rangkap dua. Apa bedanya pada atom belerang?',
+      'N₂ dengan ikatan rangkap dua saja: pasang jumlah elektron yang tepat. Mengapa tetap tidak cocok?',
+      'Ozon, O₃: gambarkan. Kedua ikatannya terukur sama panjang. Bisakah satu gambar menunjukkan itu?',
     ],
   },
 
@@ -31,15 +29,15 @@ export default {
     background: {
       en: [
         'A Lewis structure is a bookkeeping diagram for valence electrons. Each dot is one electron; a line between two atoms is a shared pair (two electrons), and a pair of dots on one atom is a lone pair. The recipe has four steps. (1) Add up the valence electrons: H has 1, B 3, C 4, N 5, O 6, F and Cl 7, S 6, P 5. For H₂O that is 6 + 2×1 = 8; for SO₂ it is 6 + 2×6 = 18. (2) Join the central atom (usually the least electronegative one that is not hydrogen) to each outer atom with a single bond. (3) Give the outer atoms lone pairs until each has 8 electrons (hydrogen stops at 2). (4) Put any leftover electrons on the central atom; if it still has fewer than 8, move a lone pair from an outer atom in to make a double or triple bond.',
-        'The sim does this bookkeeping live. "Used" counts 2 electrons per bond pair and 2 per lone pair and must end exactly at the total; a badge under every atom shows its electron count and turns green when the rule for that atom is met. In CO₂ carbon needs two double bonds (4 bond pairs = 8 electrons) and each oxygen keeps two lone pairs; in N₂ the two atoms share three pairs and keep one lone pair each. Period-2 atoms (B to F) can never hold more than 8 electrons because they have only four orbitals in the valence shell (2s and three 2p).',
-        'Sometimes several structures satisfy the counts. Formal charge decides between them: FC = (valence electrons) − (lone-pair electrons) − (number of bonds). Drawing CO₂ as O≡C–O gives one oxygen +1 and the other −1, while O=C=O gives all zeros, so the second is the better description; the sim marks the first as "valid, but formal charges are not minimal". In SO₂ the structure with S=O and S–O gives S a +1 and one O a −1 (and a second, equivalent structure with the double bond on the other oxygen is a resonance form); the structure with two S=O bonds has no formal charges but puts 10 electrons on sulfur. Both are taught, and the sim accepts both.',
-        'Two kinds of exception are included. Boron in BF₃ is stable with only six electrons (an incomplete octet) because fluorine is too electronegative to share a second pair. Phosphorus in PCl₅ holds ten electrons (an expanded octet), which is allowed for period-3 atoms because they are larger and have 3d orbitals available. Finally, the number of electron domains on the central atom, bonded atoms plus lone pairs, fixes the shape by VSEPR: 4 domains with 0, 1 or 2 lone pairs give tetrahedral CH₄ (109.5°), trigonal pyramidal NH₃ (107°) and bent H₂O (104.5°); 2 domains give linear CO₂ (180°); 3 give trigonal planar BF₃ (120°) or bent SO₂; 5 give trigonal bipyramidal PCl₅.',
+        'In the simulation you do this bookkeeping yourself. It counts the electrons you have drawn, two for each bond line and two for each lone pair, and tells you whether that is too few or too many, but not the correct total. In CO₂ carbon needs four lines around it, and in N₂ the two atoms share three pairs and keep one lone pair each. Atoms of period 2 (B to F) never hold more than 8 electrons, because their valence shell has only four orbitals (2s and three 2p).',
+        'Sometimes several structures satisfy the counts. Formal charge decides between them: FC = (valence electrons) − (lone-pair electrons) − (number of bonds). Drawing CO₂ as O≡C–O gives one oxygen +1 and the other −1, while O=C=O gives all zeros, so the second is the better description. In SO₂ the structure with S=O and S–O gives S a +1 and one O a −1, and there is an equal structure with the double bond on the other oxygen. Measurement shows two equal bonds (143 pm), so neither drawing alone is right: the real molecule lies between them. This is called resonance. The structure with two S=O bonds has no formal charges but puts 10 electrons on sulfur. Both kinds are taught, and the sim accepts both.',
+        'There are two kinds of exception. Boron in BF₃ is stable with only six electrons (an incomplete octet). Phosphorus in PCl₅ is drawn with ten electrons (an expanded octet), which happens only from period 3 on, mainly because these atoms are larger and have room for more neighbours. The number of electron domains on the central atom, bonded atoms plus lone pairs, fixes the shape (VSEPR): 4 domains with 0, 1 or 2 lone pairs give tetrahedral CH₄ (109.5°), trigonal pyramidal NH₃ (107°) and bent H₂O (104.5°); 2 domains give linear CO₂ (180°); 3 give trigonal planar BF₃ (120°) or bent SO₂; 5 give trigonal bipyramidal PCl₅. A Lewis drawing itself is flat and knows nothing of angles, and it cannot show everything: O₂ is drawn with all electrons in pairs, but real oxygen has two unpaired ones.',
       ],
       id: [
         'Struktur Lewis adalah diagram pembukuan elektron valensi. Setiap titik adalah satu elektron; garis antara dua atom adalah pasangan yang dipakai bersama (dua elektron), dan sepasang titik pada satu atom adalah pasangan elektron bebas. Resepnya ada empat langkah. (1) Jumlahkan elektron valensi: H punya 1, B 3, C 4, N 5, O 6, F dan Cl 7, S 6, P 5. Untuk H₂O: 6 + 2×1 = 8; untuk SO₂: 6 + 2×6 = 18. (2) Hubungkan atom pusat (biasanya atom paling tidak elektronegatif selain hidrogen) ke tiap atom luar dengan ikatan tunggal. (3) Beri atom luar pasangan bebas sampai masing-masing memiliki 8 elektron (hidrogen berhenti di 2). (4) Letakkan sisa elektron pada atom pusat; jika masih kurang dari 8, pindahkan satu pasangan bebas dari atom luar untuk membentuk ikatan rangkap dua atau tiga.',
-        'Simulasi melakukan pembukuan ini secara langsung. "Terpakai" menghitung 2 elektron per pasangan ikatan dan 2 per pasangan bebas, dan harus berakhir tepat pada totalnya; lencana di bawah tiap atom menunjukkan jumlah elektronnya dan menjadi hijau jika kaidah untuk atom itu terpenuhi. Dalam CO₂ karbon memerlukan dua ikatan rangkap dua (4 pasangan ikatan = 8 elektron) dan tiap oksigen menyimpan dua pasangan bebas; dalam N₂ kedua atom memakai bersama tiga pasangan dan masing-masing menyimpan satu pasangan bebas. Atom periode 2 (B sampai F) tidak pernah dapat menampung lebih dari 8 elektron karena hanya punya empat orbital di kulit valensi (2s dan tiga 2p).',
-        'Terkadang beberapa struktur memenuhi hitungan. Muatan formal memutuskan di antaranya: MF = (elektron valensi) − (elektron pasangan bebas) − (jumlah ikatan). Menggambar CO₂ sebagai O≡C–O memberi satu oksigen +1 dan yang lain −1, sedangkan O=C=O memberi semua nol, sehingga yang kedua adalah gambaran yang lebih baik; simulasi menandai yang pertama sebagai "sah, tetapi muatan formal belum minimal". Dalam SO₂ struktur dengan S=O dan S–O memberi S muatan +1 dan satu O muatan −1 (dan struktur kedua yang setara dengan ikatan rangkap pada oksigen lainnya adalah bentuk resonansi); struktur dengan dua ikatan S=O tidak bermuatan formal tetapi menempatkan 10 elektron pada belerang. Keduanya diajarkan, dan simulasi menerima keduanya.',
-        'Dua jenis pengecualian disertakan. Boron dalam BF₃ stabil dengan hanya enam elektron (oktet tak lengkap) karena fluorin terlalu elektronegatif untuk membagi pasangan kedua. Fosforus dalam PCl₅ menampung sepuluh elektron (oktet berkembang), yang dimungkinkan bagi atom periode 3 karena ukurannya lebih besar dan memiliki orbital 3d. Akhirnya, jumlah domain elektron pada atom pusat, yaitu atom terikat ditambah pasangan bebas, menentukan bentuk menurut VSEPR: 4 domain dengan 0, 1, atau 2 pasangan bebas memberi CH₄ tetrahedral (109,5°), NH₃ piramida segitiga (107°), dan H₂O bengkok (104,5°); 2 domain memberi CO₂ linear (180°); 3 memberi BF₃ segitiga datar (120°) atau SO₂ bengkok; 5 memberi PCl₅ bipiramida segitiga.',
+        'Dalam simulasi kamu melakukan pembukuan ini sendiri. Simulasi menghitung elektron yang sudah kamu gambar, dua untuk tiap garis ikatan dan dua untuk tiap pasangan bebas, dan memberi tahu apakah jumlahnya kurang atau terlalu banyak, tetapi tidak menyebutkan jumlah yang benar. Dalam CO₂ karbon memerlukan empat garis di sekelilingnya, dan dalam N₂ kedua atom memakai bersama tiga pasangan dan masing-masing menyimpan satu pasangan bebas. Atom periode 2 (B sampai F) tidak pernah menampung lebih dari 8 elektron, karena kulit valensinya hanya punya empat orbital (2s dan tiga 2p).',
+        'Terkadang beberapa struktur memenuhi hitungan. Muatan formal memutuskan di antaranya: MF = (elektron valensi) − (elektron pasangan bebas) − (jumlah ikatan). Menggambar CO₂ sebagai O≡C–O memberi satu oksigen +1 dan yang lain −1, sedangkan O=C=O memberi semua nol, sehingga yang kedua adalah gambaran yang lebih baik. Dalam SO₂ struktur dengan S=O dan S–O memberi S muatan +1 dan satu O muatan −1, dan ada struktur setara dengan ikatan rangkap pada oksigen lainnya. Pengukuran menunjukkan dua ikatan yang sama (143 pm), jadi tidak satu pun gambar itu benar sendirian: molekul sungguhan berada di antaranya. Ini disebut resonansi. Struktur dengan dua ikatan S=O tidak bermuatan formal tetapi menempatkan 10 elektron pada belerang. Keduanya diajarkan, dan simulasi menerima keduanya.',
+        'Ada dua jenis pengecualian. Boron dalam BF₃ stabil dengan hanya enam elektron (oktet tak lengkap). Fosforus dalam PCl₅ digambar dengan sepuluh elektron (oktet berkembang), yang hanya terjadi mulai periode 3, terutama karena atomnya lebih besar dan punya tempat untuk lebih banyak tetangga. Jumlah domain elektron pada atom pusat, yaitu atom terikat ditambah pasangan bebas, menentukan bentuk (VSEPR): 4 domain dengan 0, 1, atau 2 pasangan bebas memberi CH₄ tetrahedral (109,5°), NH₃ piramida segitiga (107°), dan H₂O bengkok (104,5°); 2 domain memberi CO₂ linear (180°); 3 memberi BF₃ segitiga datar (120°) atau SO₂ bengkok; 5 memberi PCl₅ bipiramida segitiga. Gambar Lewis sendiri datar dan tidak tahu apa-apa tentang sudut, dan tidak bisa menunjukkan semuanya: O₂ digambar dengan semua elektron berpasangan, padahal oksigen sungguhan memiliki dua elektron tak berpasangan.',
       ],
     },
     figure: {
@@ -126,13 +124,13 @@ export default {
     misconceptions: {
       en: [
         ['A double bond counts as two electron domains in VSEPR.', 'It counts as one. All the electrons between the same two atoms occupy one region of space, which is why CO₂, with two double bonds and no lone pairs on carbon, is linear.'],
-        ['Every atom in every stable molecule has exactly eight electrons.', 'Hydrogen stops at 2, boron in BF₃ is stable with 6, and period-3 atoms such as P in PCl₅ (10) and S in SF₆ (12) can exceed 8 because they have more orbitals available.'],
+        ['Every atom in every stable molecule has exactly eight electrons.', 'Hydrogen stops at 2, boron in BF₃ is stable with 6, and period-3 atoms such as P in PCl₅ (10) and S in SF₆ (12) can exceed 8, mainly because they are larger and have room for more neighbours.'],
         ['If the electron count works out, the Lewis structure is the right one.', 'The count is necessary but not sufficient. O≡C–O uses 16 electrons and gives every atom an octet, yet O=C=O is the better structure because it has no formal charges.'],
         ['Lone pairs do not affect a molecule\'s shape.', 'They do: they are electron domains that repel the bonding pairs. CH₄, NH₃ and H₂O all have four domains, but the angle shrinks from 109.5° to 107° to 104.5° as lone pairs replace bonds.'],
       ],
       id: [
         ['Ikatan rangkap dua dihitung sebagai dua domain elektron dalam VSEPR.', 'Dihitung sebagai satu. Semua elektron di antara dua atom yang sama menempati satu daerah ruang, sehingga CO₂, dengan dua ikatan rangkap dan tanpa pasangan bebas pada karbon, berbentuk linear.'],
-        ['Setiap atom dalam setiap molekul stabil memiliki tepat delapan elektron.', 'Hidrogen berhenti di 2, boron dalam BF₃ stabil dengan 6, dan atom periode 3 seperti P dalam PCl₅ (10) dan S dalam SF₆ (12) dapat melebihi 8 karena memiliki lebih banyak orbital.'],
+        ['Setiap atom dalam setiap molekul stabil memiliki tepat delapan elektron.', 'Hidrogen berhenti di 2, boron dalam BF₃ stabil dengan 6, dan atom periode 3 seperti P dalam PCl₅ (10) dan S dalam SF₆ (12) dapat melebihi 8, terutama karena atomnya lebih besar dan punya tempat untuk lebih banyak tetangga.'],
         ['Jika hitungan elektronnya cocok, struktur Lewis itu sudah benar.', 'Hitungan itu perlu tetapi tidak cukup. O≡C–O memakai 16 elektron dan memberi setiap atom oktet, namun O=C=O adalah struktur yang lebih baik karena tidak bermuatan formal.'],
         ['Pasangan elektron bebas tidak memengaruhi bentuk molekul.', 'Memengaruhi: pasangan bebas adalah domain elektron yang menolak pasangan ikatan. CH₄, NH₃, dan H₂O semuanya punya empat domain, tetapi sudutnya menyusut dari 109,5° ke 107° ke 104,5° saat pasangan bebas menggantikan ikatan.'],
       ],
@@ -166,6 +164,76 @@ export default {
         { q: 'Dalam SO₂ yang digambar dengan satu ikatan S=O dan satu S–O, hitung muatan formal pada S. Apa pengaruh struktur alternatif dengan dua ikatan S=O terhadap muatan ini, dan apa harganya?', a: 'S memiliki 1 pasangan bebas dan 3 ikatan: MF = 6 − 2 − 3 = +1 (O berikatan tunggal −1). Dengan dua ikatan S=O, S memiliki 4 ikatan dan 1 pasangan bebas: MF = 6 − 2 − 4 = 0, tetapi S kini menampung 10 elektron, oktet berkembang, yang dapat diterima untuk atom periode 3.' },
         { q: 'CH₄, NH₃, dan H₂O semuanya memiliki empat domain elektron pada atom pusat. Mengapa bentuk dan sudut ikatannya berbeda?', a: 'Domainnya tersusun tetrahedral pada ketiganya, tetapi bentuk dinamai hanya dari atomnya. CH₄ memiliki 4 atom terikat (tetrahedral, 109,5°), NH₃ 3 atom + 1 pasangan bebas (piramida segitiga, 107°), H₂O 2 atom + 2 pasangan bebas (bengkok, 104,5°). Pasangan bebas menolak lebih kuat daripada pasangan ikatan, sehingga setiap tambahan pasangan bebas memperkecil sudut H–X–H sedikit.' },
       ],
+    },
+    quiz: {
+      en: [
+        { q: 'In the sim H₂O fits with two bonds and two lone pairs on oxygen. The measured angle is 104.5°, while CO₂ has 180°. What makes the difference?', options: [
+          { text: 'Hydrogen atoms are lighter than oxygen atoms', why: 'Mass does not decide the angle. Compare the central atoms.' },
+          { text: 'The lone pairs in the middle also need space', why: 'Yes. Carbon in CO₂ has none, so its two neighbours move as far apart as possible.', right: true },
+          { text: 'CO₂ has double bonds, and these are always straight', why: 'SO₂ can be drawn with double bonds too, and it is bent (119.5°).' },
+        ] },
+        { q: 'O≡C–O and O=C=O both use 16 electrons, and every atom has eight. Why is the second better?', options: [
+          { text: 'It has more bonds', why: 'Count the lines: four in both.' },
+          { text: 'It looks more regular', why: 'A nice look is no reason, though the charges have to do with it.' },
+          { text: 'All its formal charges are zero', why: 'Yes. The other one needs +1 and −1 on two equal oxygen atoms.', right: true },
+        ] },
+        { q: 'NF₃ has 26 valence electrons. How many lone pairs are on the nitrogen atom, and what shape do you expect?', options: [
+          { text: 'None, flat like BF₃', why: 'That uses only 24 electrons.' },
+          { text: 'One, a low pyramid like NH₃', why: 'Yes. Three bonds and nine pairs on fluorine make 24; the last two sit on nitrogen.', right: true },
+          { text: 'Two, bent like H₂O', why: 'Then nitrogen would have ten electrons around it.' },
+        ] },
+      ],
+      id: [
+        { q: 'Di sim H₂O cocok dengan dua ikatan dan dua pasangan bebas pada oksigen. Sudut terukurnya 104,5°, sedangkan CO₂ 180°. Apa yang membuat perbedaannya?', options: [
+          { text: 'Atom hidrogen lebih ringan daripada atom oksigen', why: 'Massa tidak menentukan sudutnya. Bandingkan atom pusatnya.' },
+          { text: 'Pasangan bebas di tengah juga memerlukan tempat', why: 'Benar. Karbon dalam CO₂ tidak punya, sehingga kedua tetangganya menjauh sejauh mungkin.', right: true },
+          { text: 'CO₂ memiliki ikatan rangkap, dan itu selalu lurus', why: 'SO₂ juga bisa digambar dengan ikatan rangkap, dan bentuknya bengkok (119,5°).' },
+        ] },
+        { q: 'O≡C–O dan O=C=O sama-sama memakai 16 elektron, dan setiap atom memiliki delapan. Mengapa yang kedua lebih baik?', options: [
+          { text: 'Ikatannya lebih banyak', why: 'Hitung garisnya: keduanya empat.' },
+          { text: 'Tampak lebih teratur', why: 'Tampilan bagus bukan alasan, meskipun muatannya memang berkaitan.' },
+          { text: 'Semua muatan formalnya nol', why: 'Benar. Yang satu lagi memerlukan +1 dan −1 pada dua atom oksigen yang sama.', right: true },
+        ] },
+        { q: 'NF₃ memiliki 26 elektron valensi. Berapa pasangan bebas pada atom nitrogen, dan bentuk apa yang kamu duga?', options: [
+          { text: 'Tidak ada, datar seperti BF₃', why: 'Itu hanya memakai 24 elektron.' },
+          { text: 'Satu, piramida rendah seperti NH₃', why: 'Benar. Tiga ikatan dan sembilan pasangan pada fluorin menjadi 24; dua yang terakhir ada pada nitrogen.', right: true },
+          { text: 'Dua, bengkok seperti H₂O', why: 'Maka nitrogen akan dikelilingi sepuluh elektron.' },
+        ] },
+      ],
+    },
+    teacher: {
+      en: {
+        goal: 'Pupils use the drawing to explain a measured angle, instead of only filling octets.',
+        time: '60 minutes',
+        before: 'Write H₂O and CO₂ on the board. Pupils sketch how the atoms lie and give a reason.',
+        during: 'The total must stand on paper before the first slider moves. If the sim says that not every atom fits, let pupils count around each atom aloud.',
+        after: 'Build CH₄, NH₃ and H₂O with balloons or clay. The flat drawing says who is bonded, the model says where.',
+        answers: [
+          'Totals: H₂O, NH₃ and CH₄ 8, CO₂ 16, N₂ 10, O₂ 12, HCl 8, BF₃ 24, SO₂ and O₃ 18, PCl₅ 40.',
+          'Lone pairs in the middle and angle: CH₄ 0, 109.5°; NH₃ 1, 106.7°; H₂O 2, 104.5°; CO₂ 0, 180°.',
+          'N₂: three lines, 110 pm. O₂: two lines, 121 pm.',
+          'X: 26 − 3 × 7 = 5 valence electrons, group 15 (it is phosphorus). Three single bonds and one lone pair, 97.7°. In BF₃ boron has no lone pair.',
+          'Try this 1: with one double bond sulfur has 8 electrons and +1, with two it has 10 and no charge. Try this 2: 10 electrons leave one N with only 6. Try this 3: no; the bonds are both 128 pm, so the real molecule lies between two drawings.',
+        ],
+        listen: '“Water is straight, I can see it in the drawing.” The drawing is flat bookkeeping. Point to the measured angle.',
+        oneDevice: 'Every pupil draws on paper. One gives the slider values, the class says before pressing on whether it will fit.',
+      },
+      id: {
+        goal: 'Siswa memakai gambarnya untuk menjelaskan sudut hasil pengukuran, bukan sekadar mengisi oktet.',
+        time: '60 menit',
+        before: 'Tulis H₂O dan CO₂ di papan. Siswa membuat sketsa letak atomnya dan memberi alasan.',
+        during: 'Jumlahnya harus tertulis di kertas sebelum slider pertama digeser. Jika sim menyatakan belum semua atom cocok, minta siswa menghitung di sekeliling setiap atom dengan suara keras.',
+        after: 'Buat CH₄, NH₃, dan H₂O dengan balon atau plastisin. Gambar datar menunjukkan siapa terikat dengan siapa, modelnya menunjukkan letaknya.',
+        answers: [
+          'Jumlah: H₂O, NH₃, dan CH₄ 8, CO₂ 16, N₂ 10, O₂ 12, HCl 8, BF₃ 24, SO₂ dan O₃ 18, PCl₅ 40.',
+          'Pasangan bebas di tengah dan sudutnya: CH₄ 0, 109,5°; NH₃ 1, 106,7°; H₂O 2, 104,5°; CO₂ 0, 180°.',
+          'N₂: tiga garis, 110 pm. O₂: dua garis, 121 pm.',
+          'X: 26 − 3 × 7 = 5 elektron valensi, golongan 15 (yaitu fosforus). Tiga ikatan tunggal dan satu pasangan bebas, 97,7°. Dalam BF₃ boron tidak memiliki pasangan bebas.',
+          'Coba ini 1: dengan satu ikatan rangkap belerang memiliki 8 elektron dan +1, dengan dua ada 10 tanpa muatan. Coba ini 2: 10 elektron membuat satu N hanya memiliki 6. Coba ini 3: tidak; kedua ikatan 128 pm, jadi molekul sungguhan berada di antara dua gambar.',
+        ],
+        listen: '“Air itu lurus, terlihat di gambarnya.” Gambar itu hanya pembukuan datar. Tunjuk sudut hasil pengukurannya.',
+        oneDevice: 'Setiap siswa menggambar di kertas. Satu siswa menyebutkan nilai slider, dan kelas menebak dulu apakah hasilnya akan cocok.',
+      },
     },
   },
 };

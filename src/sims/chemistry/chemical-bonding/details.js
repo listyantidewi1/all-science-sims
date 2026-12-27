@@ -2,28 +2,26 @@
 export default {
   objectives: {
     en: [
-      'Use the electronegativity difference ΔEN, together with whether a metal is present, to predict ionic, polar covalent, non-polar covalent or metallic bonding.',
-      'Describe what the valence electrons do in each bond type: transfer to form ions, sharing in one or more pairs, or delocalisation into a sea of electrons.',
-      'Link the bond type to measurable properties: melting point class, electrical conductivity in the solid and molten state, and solubility in water.',
+      'Sort substances by melting point and by whether they conduct as a solid and as a liquid.',
+      'Explain each group with its particles: ions, metal atoms in a sea of electrons, molecules, or one giant network.',
+      'Judge how far the electronegativity difference ΔEN can predict the kind of bond.',
     ],
     id: [
-      'Menggunakan selisih keelektronegatifan ΔEN, bersama ada atau tidaknya logam, untuk memprediksi ikatan ion, kovalen polar, kovalen nonpolar, atau logam.',
-      'Menjelaskan apa yang dilakukan elektron valensi pada tiap jenis ikatan: berpindah membentuk ion, dipakai bersama dalam satu atau lebih pasangan, atau terdelokalisasi dalam lautan elektron.',
-      'Mengaitkan jenis ikatan dengan sifat yang dapat diukur: kelas titik leleh, daya hantar listrik dalam keadaan padat dan lelehan, serta kelarutan dalam air.',
+      'Mengelompokkan zat menurut titik leleh dan daya hantarnya saat padat dan saat cair.',
+      'Menjelaskan tiap kelompok dengan partikelnya: ion, atom logam dalam lautan elektron, molekul, atau satu jaringan raksasa.',
+      'Menilai sejauh mana selisih keelektronegatifan ΔEN bisa memprediksi jenis ikatan.',
     ],
   },
   tryThis: {
     en: [
-      'Pick Na then Cl. Watch one electron jump across and count the charges on the ions. Then swap Na for Mg: how many electrons move, and how does the formula change?',
-      'Set Element 2 to F, then use the Element 1 dropdown to pick H, B and Si in turn (a click on the table alternates between the two slots). ΔEN is above 1.7 every time, yet no metal is present. Read the exception note under the properties.',
-      'Click Cl twice (Cl + Cl), then O + O, then N + N. Compare the number of shared pairs in the Lewis diagram.',
-      'Click Al then Cl. ΔEN is only 1.55. Which column of the ΔEN bar does it land in, and what does the note say about AlCl₃?',
+      'Set 20 °C. Which of the known substances are gases?',
+      'Sodium at 200 °C and salt at 900 °C are both liquid and both light the lamp. Show the particles: what carries the current in each?',
+      'At which temperature does quartz melt? Does it conduct then?',
     ],
     id: [
-      'Pilih Na lalu Cl. Lihat satu elektron melompat dan hitung muatan pada ion. Lalu ganti Na dengan Mg: berapa elektron yang berpindah, dan bagaimana rumusnya berubah?',
-      'Atur Unsur 2 = F, lalu pakai menu Unsur 1 untuk memilih H, B, dan Si bergantian (klik pada tabel bergantian mengisi kedua slot). ΔEN selalu di atas 1,7, tetapi tidak ada logam. Baca catatan pengecualian di bawah daftar sifat.',
-      'Klik Cl dua kali (Cl + Cl), lalu O + O, lalu N + N. Bandingkan jumlah pasangan elektron yang dipakai bersama pada diagram Lewis.',
-      'Klik Al lalu Cl. ΔEN hanya 1,55. Di kolom mana batang ΔEN menunjuk, dan apa kata catatan tentang AlCl₃?',
+      'Atur 20 °C. Zat mana saja yang berupa gas?',
+      'Natrium pada 200 °C dan garam pada 900 °C sama-sama cair dan sama-sama menyalakan lampu. Tampilkan partikelnya: apa yang membawa arus pada masing-masing?',
+      'Pada suhu berapa kuarsa meleleh? Apakah saat itu ia menghantar?',
     ],
   },
 
@@ -31,15 +29,15 @@ export default {
     background: {
       en: [
         'Atoms bond because a lower-energy arrangement of their valence electrons is available. How they reach it depends mostly on how strongly each atom pulls on shared electrons, measured by its electronegativity (EN) on the Pauling scale (F = 3.98 at the top, Cs ≈ 0.79 at the bottom). When two atoms differ a lot in EN, the more electronegative one takes the electrons outright: Na (EN 0.93) hands its single 3s electron to Cl (EN 3.16), making Na⁺ and Cl⁻ that pack into a lattice held by electrostatic attraction in every direction. That is an ionic bond. When the EN values are close, neither atom can take the electrons, so they are shared as one or more pairs: a covalent bond. If the two atoms are identical the sharing is equal (non-polar); if they differ moderately the pair sits closer to the more electronegative atom and the bond has a δ+ and a δ− end (polar covalent).',
-        'The difference ΔEN = |EN₁ − EN₂| is a useful guideline. Textbooks often quote ΔEN < 0.4 as non-polar covalent, 0.4–1.7 as polar covalent and > 1.7 as ionic, and the sim colours its ΔEN bar that way. But bonding is a continuum, not three boxes. The sim also checks whether a metal is present: HF has ΔEN 1.78 but is a molecular gas (b.p. 20 °C), while AlCl₃ has ΔEN 1.55 and sublimes at 180 °C with marked covalent character. A combination of metal + non-metal with ΔEN above roughly 1.7 is the safest recipe for an ionic compound.',
+        'The difference ΔEN = |EN₁ − EN₂| is a useful guideline. Textbooks often quote ΔEN < 0.4 as non-polar covalent, 0.4–1.7 as polar covalent and > 1.7 as ionic. But bonding is a continuum, not three boxes, and the properties of the real substance have the last word. HF has ΔEN 1.78 but is a molecular substance (b.p. 20 °C). AlCl₃ contains a metal and has ΔEN 1.55, yet it turns into gas at only 180 °C and never lights the lamp. A combination of metal and non-metal with ΔEN above roughly 1.7 is the safest recipe for an ionic compound.',
         'Metals bond differently again. Their atoms have low EN and only one to three valence electrons, which are weakly held. In a block of metal these electrons leave their parent atoms and move freely among a lattice of cations, the sea of electrons. This explains why metals conduct electricity as solids (mobile electrons), are malleable (the cations can slide while the electron sea keeps holding them) and are shiny.',
-        'Bond type predicts bulk properties. Ionic compounds have high melting points (NaCl 801 °C, MgO 2852 °C) because breaking a lattice means separating many ions; they conduct only when molten or dissolved, when the ions are free to move. Molecular covalent substances have low melting points because only weak forces between molecules must be overcome (Cl₂ −102 °C, H₂O 0 °C); they do not conduct. Covalent networks such as diamond and SiO₂ are the exception: every atom is bonded to its neighbours, so melting points are very high. The sim\'s property card gives these classes and typical values.',
+        'The kind of bond shows in the properties. Ionic compounds have high melting points (NaCl 801 °C, MgO 2825 °C) because melting must loosen the pull between many ions; they conduct only when molten or dissolved, when the ions are free to move. Molecular substances have low melting points because only weak forces between molecules must be overcome (Cl₂ −102 °C, H₂O 0 °C), and they do not conduct. Networks such as diamond and SiO₂ are covalent too, but every atom is bonded to its neighbours, so their melting points are very high. The lamp in the simulation is simple: it is on or off. Very small currents, as in pure water or molten quartz, do not light it. The particle pictures are flat and not to scale.',
       ],
       id: [
         'Atom berikatan karena tersedia susunan elektron valensi yang energinya lebih rendah. Cara mencapainya sangat bergantung pada seberapa kuat tiap atom menarik elektron yang dipakai bersama, yang diukur sebagai keelektronegatifan (EN) pada skala Pauling (F = 3,98 tertinggi, Cs ≈ 0,79 terendah). Jika dua atom sangat berbeda EN-nya, atom yang lebih elektronegatif mengambil elektron sepenuhnya: Na (EN 0,93) menyerahkan satu elektron 3s-nya kepada Cl (EN 3,16), membentuk Na⁺ dan Cl⁻ yang tersusun dalam kisi dan ditahan gaya elektrostatik ke segala arah. Itulah ikatan ion. Jika nilai EN hampir sama, tak satu pun atom bisa merebut elektron, sehingga elektron dipakai bersama sebagai satu atau lebih pasangan: ikatan kovalen. Jika kedua atom identik, pemakaian bersamanya setara (nonpolar); jika berbeda sedang, pasangan elektron lebih dekat ke atom yang lebih elektronegatif dan ikatan memiliki ujung δ+ dan δ− (kovalen polar).',
-        'Selisih ΔEN = |EN₁ − EN₂| adalah pedoman yang berguna. Buku teks sering menyebut ΔEN < 0,4 kovalen nonpolar, 0,4–1,7 kovalen polar, dan > 1,7 ion, dan simulasi mewarnai batang ΔEN-nya seperti itu. Namun ikatan adalah rentang kontinu, bukan tiga kotak. Simulasi juga memeriksa ada atau tidaknya logam: HF memiliki ΔEN 1,78 tetapi berupa gas molekuler (titik didih 20 °C), sedangkan AlCl₃ memiliki ΔEN 1,55 dan menyublim pada 180 °C dengan sifat kovalen yang menonjol. Kombinasi logam + nonlogam dengan ΔEN di atas sekitar 1,7 adalah resep paling aman untuk senyawa ion.',
+        'Selisih ΔEN = |EN₁ − EN₂| adalah pedoman yang berguna. Buku teks sering menyebut ΔEN < 0,4 kovalen nonpolar, 0,4–1,7 kovalen polar, dan > 1,7 ion. Namun ikatan adalah rentang kontinu, bukan tiga kotak, dan sifat zat sungguhanlah yang menentukan. HF memiliki ΔEN 1,78 tetapi merupakan zat molekuler (titik didih 20 °C). AlCl₃ mengandung logam dan memiliki ΔEN 1,55, tetapi sudah menjadi gas pada 180 °C dan tidak pernah menyalakan lampu. Kombinasi logam dan nonlogam dengan ΔEN di atas sekitar 1,7 adalah resep paling aman untuk senyawa ion.',
         'Logam berikatan dengan cara yang berbeda lagi. Atomnya memiliki EN rendah dan hanya satu sampai tiga elektron valensi yang terikat lemah. Dalam sebongkah logam, elektron ini meninggalkan atom asalnya dan bergerak bebas di antara kisi kation, yang disebut lautan elektron. Ini menjelaskan mengapa logam menghantarkan listrik dalam keadaan padat (elektron bergerak), dapat ditempa (kation dapat bergeser sementara lautan elektron tetap menahannya), dan berkilau.',
-        'Jenis ikatan memprediksi sifat zat. Senyawa ion bertitik leleh tinggi (NaCl 801 °C, MgO 2852 °C) karena merusak kisi berarti memisahkan banyak ion; senyawa ion hanya menghantarkan listrik saat meleleh atau larut, ketika ionnya bebas bergerak. Zat kovalen molekuler bertitik leleh rendah karena hanya gaya lemah antarmolekul yang harus diputus (Cl₂ −102 °C, H₂O 0 °C); zat ini tidak menghantarkan listrik. Jaringan kovalen seperti intan dan SiO₂ adalah pengecualian: setiap atom terikat pada tetangganya sehingga titik lelehnya sangat tinggi. Kartu sifat di simulasi memberikan kelas-kelas ini beserta nilai tipikalnya.',
+        'Jenis ikatan terlihat pada sifat zat. Senyawa ion bertitik leleh tinggi (NaCl 801 °C, MgO 2825 °C) karena pelelehan harus melonggarkan tarikan di antara banyak ion; senyawa ion hanya menghantarkan listrik saat meleleh atau larut, ketika ionnya bebas bergerak. Zat molekuler bertitik leleh rendah karena hanya gaya lemah antarmolekul yang harus diatasi (Cl₂ −102 °C, H₂O 0 °C), dan tidak menghantarkan listrik. Jaringan seperti intan dan SiO₂ juga kovalen, tetapi setiap atom terikat pada tetangganya sehingga titik lelehnya sangat tinggi. Lampu dalam simulasi ini sederhana: menyala atau mati. Arus yang sangat kecil, seperti pada air murni atau kuarsa cair, tidak menyalakannya. Gambar partikelnya datar dan tidak sesuai skala.',
       ],
     },
     figure: {
@@ -173,16 +171,86 @@ export default {
     questions: {
       en: [
         { q: 'Mg (EN 1.31) pairs with O (EN 3.44). Calculate ΔEN, predict the bond type, and write the formula with ion charges.', a: 'ΔEN = 3.44 − 1.31 = 2.13 > 1.7 and a metal is present, so the bond is ionic. Mg loses 2 electrons (Mg²⁺) and O gains 2 (O²⁻); charges balance 1:1, so the formula is MgO.' },
-        { q: 'H (2.20) and F (3.98) give ΔEN = 1.78, above the 1.7 line. Why does the sim still call HF polar covalent?', a: 'No metal is present. Both atoms are non-metals that hold their electrons tightly, so they share a pair rather than transfer it. The shared pair sits strongly toward F, making HF a very polar molecule, but it is still molecular: HF boils at 20 °C, whereas ionic solids melt at hundreds of degrees.' },
+        { q: 'H (2.20) and F (3.98) give ΔEN = 1.78, above the 1.7 line. Why is HF still a molecular substance with a polar covalent bond?', a: 'No metal is present. Both atoms are non-metals that hold their electrons tightly, so they share a pair rather than transfer it. The shared pair sits strongly toward F, making HF a very polar molecule, but it is still molecular: HF boils at 20 °C, whereas ionic solids melt at hundreds of degrees.' },
         { q: 'Which of these should conduct electricity when solid: NaCl, Cu, Cl₂, SiO₂? Explain using the bonding model.', a: 'Only Cu. Its delocalised electron sea carries charge. Solid NaCl has ions that cannot move, Cl₂ is a molecular substance with no free charges, and SiO₂ is a covalent network with all electrons locked in bonds.' },
         { q: 'Predict the order of ΔEN for Li–F, Na–F and K–F, and explain the trend from the periodic table.', a: 'K–F (3.16) > Na–F (3.05) > Li–F (3.00). Electronegativity falls down group 1 (Li 0.98, Na 0.93, K 0.82) because the valence electron is farther from the nucleus and better shielded, so the difference from F grows.' },
       ],
       id: [
         { q: 'Mg (EN 1,31) berpasangan dengan O (EN 3,44). Hitung ΔEN, prediksi jenis ikatan, dan tuliskan rumus beserta muatan ionnya.', a: 'ΔEN = 3,44 − 1,31 = 2,13 > 1,7 dan ada logam, sehingga ikatannya ion. Mg melepas 2 elektron (Mg²⁺) dan O menerima 2 (O²⁻); muatan seimbang 1:1, jadi rumusnya MgO.' },
-        { q: 'H (2,20) dan F (3,98) memberi ΔEN = 1,78, di atas garis 1,7. Mengapa simulasi tetap menyebut HF kovalen polar?', a: 'Tidak ada logam. Kedua atom adalah nonlogam yang memegang elektronnya erat, sehingga keduanya memakai bersama satu pasangan, bukan memindahkannya. Pasangan itu sangat condong ke F, membuat HF molekul yang sangat polar, tetapi tetap molekuler: HF mendidih pada 20 °C, sedangkan padatan ion meleleh pada ratusan derajat.' },
+        { q: 'H (2,20) dan F (3,98) memberi ΔEN = 1,78, di atas garis 1,7. Mengapa HF tetap zat molekuler dengan ikatan kovalen polar?', a: 'Tidak ada logam. Kedua atom adalah nonlogam yang memegang elektronnya erat, sehingga keduanya memakai bersama satu pasangan, bukan memindahkannya. Pasangan itu sangat condong ke F, membuat HF molekul yang sangat polar, tetapi tetap molekuler: HF mendidih pada 20 °C, sedangkan padatan ion meleleh pada ratusan derajat.' },
         { q: 'Mana yang menghantarkan listrik saat padat: NaCl, Cu, Cl₂, SiO₂? Jelaskan dengan model ikatan.', a: 'Hanya Cu. Lautan elektron terdelokalisasinya membawa muatan. NaCl padat memiliki ion yang tidak dapat bergerak, Cl₂ zat molekuler tanpa muatan bebas, dan SiO₂ jaringan kovalen dengan semua elektron terkunci dalam ikatan.' },
         { q: 'Prediksi urutan ΔEN untuk Li–F, Na–F, dan K–F, dan jelaskan kecenderungannya dari tabel periodik.', a: 'K–F (3,16) > Na–F (3,05) > Li–F (3,00). Keelektronegatifan turun sepanjang golongan 1 (Li 0,98, Na 0,93, K 0,82) karena elektron valensi makin jauh dari inti dan lebih terperisai, sehingga selisihnya dengan F makin besar.' },
       ],
+    },
+    quiz: {
+      en: [
+        { q: 'Solid salt leaves the lamp dark, molten salt lights it. What has changed?', options: [
+          { text: 'Only now have ions formed', why: 'The solid already consists of ions. Show the particles at 20 °C.' },
+          { text: 'The ions can move past each other', why: 'Yes. The charges were there before, but fixed in place.', right: true },
+          { text: 'The ions have turned into free electrons', why: 'The electrons stay with the ions. Free electrons belong to metals.' },
+        ] },
+        { q: 'HF has ΔEN 1.78, more than 1.7. In the sim it never conducts and is a gas at 20 °C. What follows?', options: [
+          { text: 'HF is ionic, because the number decides', why: 'An ionic substance would be a solid at 20 °C and conduct when molten.' },
+          { text: 'The electronegativities must be wrong', why: 'The values are fine. The limit of 1.7 is only a rough guide.' },
+          { text: 'HF consists of molecules; the 1.7 rule is only a guide', why: 'Yes. The properties decide, not the number.', right: true },
+        ] },
+        { q: 'A grey solid melts at 232 °C and conducts both as a solid and as a liquid. What is it?', options: [
+          { text: 'A salt with a low melting point', why: 'A salt would not conduct as a solid.' },
+          { text: 'A metal', why: 'Yes. It is tin. Only metals pass the test as a solid and as a liquid here.', right: true },
+          { text: 'A molecular substance, because it melts easily', why: 'Easy melting fits, but molecules carry no current.' },
+        ] },
+      ],
+      id: [
+        { q: 'Garam padat membuat lampu tetap mati, garam cair menyalakannya. Apa yang berubah?', options: [
+          { text: 'Baru sekarang ionnya terbentuk', why: 'Padatannya sudah terdiri atas ion. Tampilkan partikelnya pada 20 °C.' },
+          { text: 'Ionnya bisa bergerak melewati satu sama lain', why: 'Benar. Muatannya sudah ada sebelumnya, tetapi terkunci di tempat.', right: true },
+          { text: 'Ionnya berubah menjadi elektron bebas', why: 'Elektronnya tetap pada ion. Elektron bebas dimiliki logam.' },
+        ] },
+        { q: 'HF memiliki ΔEN 1,78, lebih dari 1,7. Di sim ia tidak pernah menghantar dan berupa gas pada 20 °C. Apa kesimpulannya?', options: [
+          { text: 'HF ionik, karena angkanya yang menentukan', why: 'Zat ionik akan berupa padatan pada 20 °C dan menghantar saat meleleh.' },
+          { text: 'Nilai keelektronegatifannya pasti salah', why: 'Nilainya benar. Batas 1,7 hanyalah pedoman kasar.' },
+          { text: 'HF terdiri atas molekul; aturan 1,7 hanya pedoman', why: 'Benar. Sifatnya yang menentukan, bukan angkanya.', right: true },
+        ] },
+        { q: 'Suatu padatan abu-abu meleleh pada 232 °C dan menghantar baik saat padat maupun saat cair. Apa itu?', options: [
+          { text: 'Garam bertitik leleh rendah', why: 'Garam tidak menghantar saat padat.' },
+          { text: 'Logam', why: 'Benar. Itu timah. Di sini hanya logam yang lulus uji saat padat dan saat cair.', right: true },
+          { text: 'Zat molekuler, karena mudah meleleh', why: 'Mudah meleleh memang cocok, tetapi molekul tidak membawa arus.' },
+        ] },
+      ],
+    },
+    teacher: {
+      en: {
+        goal: 'Pupils find four kinds of substances by testing them, and only then explain them with particles.',
+        time: '60 minutes',
+        before: 'Pass round a salt crystal, a piece of copper and a candle. Which would survive a hot oven, and which would work as a wire?',
+        during: 'Leave the particle picture off until the groups have names. Share out the substances so that every group has a metal, a salt and something that is neither.',
+        after: 'Draw a table with two questions: conducts as a solid? conducts as a liquid? Pupils place every substance in it, X and Y too.',
+        answers: [
+          'Conduct as solid and liquid: Cu, Na, Al. Only as a liquid: NaCl, MgO, LiF. Never: H₂O, Cl₂, HCl, HF, AlCl₃, SiO₂.',
+          'ΔEN: NaCl 2.23, MgO 2.13, LiF 3.00, HF 1.78, AlCl₃ 1.55, SiO₂ 1.54, H₂O 1.24, HCl 0.96, metals and Cl₂ 0.',
+          'HF is above 1.7 but molecular. AlCl₃ does not behave like a salt: it turns into gas at 180 °C and never conducts. It is not a liquid at 1 atm.',
+          'X is liquid from 740 °C and conducts only then: ions (it is KBr, 734 °C). Y is liquid from 30 °C and conducts always: a metal (gallium, 29.8 °C).',
+          'Try this 1: Cl₂, HCl and HF. Try this 2: free electrons in sodium, ions in salt. Try this 3: between 1,710 and 1,720 °C (1,713 °C); the lamp stays dark.',
+        ],
+        listen: '“Salt has no ions until it melts.” Go back to the particle picture of the solid.',
+        oneDevice: 'Before every test, pupils hold up a card “on” or “off”. After six substances they must also say why.',
+      },
+      id: {
+        goal: 'Siswa menemukan empat jenis zat dengan mengujinya, baru kemudian menjelaskannya dengan partikel.',
+        time: '60 menit',
+        before: 'Edarkan kristal garam, sepotong tembaga, dan lilin. Mana yang tahan di oven panas, dan mana yang bisa menjadi kabel?',
+        during: 'Jangan tampilkan gambar partikel sebelum kelompoknya diberi nama. Bagi zatnya sehingga setiap kelompok mendapat logam, garam, dan zat yang bukan keduanya.',
+        after: 'Buat tabel dengan dua pertanyaan: menghantar saat padat? menghantar saat cair? Siswa menempatkan semua zat di dalamnya, juga X dan Y.',
+        answers: [
+          'Menghantar saat padat dan cair: Cu, Na, Al. Hanya saat cair: NaCl, MgO, LiF. Tidak pernah: H₂O, Cl₂, HCl, HF, AlCl₃, SiO₂.',
+          'ΔEN: NaCl 2,23, MgO 2,13, LiF 3,00, HF 1,78, AlCl₃ 1,55, SiO₂ 1,54, H₂O 1,24, HCl 0,96, logam dan Cl₂ 0.',
+          'HF di atas 1,7 tetapi molekuler. AlCl₃ tidak berperilaku seperti garam: menjadi gas pada 180 °C dan tidak pernah menghantar. Pada 1 atm tidak ada wujud cairnya.',
+          'X cair mulai 740 °C dan hanya menghantar saat itu: ion (zatnya KBr, 734 °C). Y cair mulai 30 °C dan selalu menghantar: logam (galium, 29,8 °C).',
+          'Coba ini 1: Cl₂, HCl, dan HF. Coba ini 2: elektron bebas dalam natrium, ion dalam garam. Coba ini 3: antara 1.710 dan 1.720 °C (1.713 °C); lampunya tetap mati.',
+        ],
+        listen: '“Garam belum punya ion sebelum meleleh.” Kembali ke gambar partikel padatannya.',
+        oneDevice: 'Sebelum tiap pengujian, siswa mengangkat kartu “menyala” atau “mati”. Setelah enam zat, mereka juga harus menyebutkan alasannya.',
+      },
     },
   },
 };

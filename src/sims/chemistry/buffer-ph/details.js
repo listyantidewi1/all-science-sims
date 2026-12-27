@@ -3,26 +3,26 @@
 export default {
   objectives: {
     en: [
-      'Apply Henderson-Hasselbalch: pH = pKa + log([A⁻]/[HA]).',
-      'See pH ≈ pKa when [A⁻] = [HA] (the half-equivalence point).',
-      'Watch buffer capacity collapse outside the ratio range 0.1–10.',
+      'Compare how pure water and a buffer react to the same acid or base.',
+      'Explain with the amounts of acid and base partner when a buffer breaks down.',
+      'Use the ratio of the partners and the pKa to choose and make a buffer.',
     ],
     id: [
-      'Menerapkan Henderson-Hasselbalch: pH = pKa + log([A⁻]/[HA]).',
-      'Melihat pH ≈ pKa saat [A⁻] = [HA] (titik setengah-ekuivalen).',
-      'Melihat kapasitas penyangga runtuh di luar rasio 0,1–10.',
+      'Membandingkan reaksi air murni dan penyangga terhadap asam atau basa yang sama.',
+      'Menjelaskan dengan jumlah asam dan pasangan basanya kapan penyangga runtuh.',
+      'Memakai perbandingan kedua pasangan dan pKa untuk memilih dan membuat penyangga.',
     ],
   },
   tryThis: {
     en: [
-      'Equal [HA] and [A⁻] — does pH equal pKa?',
-      'Add 0.01 M strong base — how much does pH shift?',
-      'Set ratio to 100:1 — is it still buffering?',
+      'Which pair, with nothing added, can give pH 7.0? Find the share to the nearest 5%.',
+      'Set the share of the base partner to 100% and add 3 mL NaOH, then 3 mL HCl. Against which of the two is there no defence?',
+      '0.5 mol/L acetic acid and acetate, 50%: how many mL of HCl lower the pH by about 1?',
     ],
     id: [
-      '[HA] = [A⁻] — apakah pH = pKa?',
-      'Tambah 0,01 M basa kuat — seberapa besar pH bergeser?',
-      'Atur rasio 100:1 — apakah masih bersifat penyangga?',
+      'Pasangan mana, tanpa tambahan apa pun, yang bisa memberi pH 7,0? Cari bagiannya dengan ketelitian 5%.',
+      'Atur bagian pasangan basa menjadi 100% dan tambahkan 3 mL NaOH, lalu 3 mL HCl. Terhadap yang mana tidak ada pertahanan?',
+      'Asam asetat dan asetat 0,5 mol/L, 50%: berapa mL HCl yang menurunkan pH sekitar 1?',
     ],
   },
 
@@ -32,14 +32,14 @@ export default {
       en: [
         'Add a few drops of strong acid to pure water and the pH plunges by several units. Add the same drops to a buffer and the pH barely moves. A buffer is a solution containing a weak acid HA together with a good supply of its conjugate base A⁻ (for example acetic acid and acetate). The pair works as a sponge for H⁺ and OH⁻: added H⁺ is captured by A⁻ to make more HA, and added OH⁻ is neutralised by HA to make more A⁻ and water. The strong acid or base is converted into weak acid or weak base, which affects the pH far less.',
         'The pH of the mixture follows from the acid-dissociation equilibrium HA ⇌ H⁺ + A⁻ with constant Ka. Rearranging and taking logarithms gives the Henderson–Hasselbalch equation, pH = pKa + log([A⁻]/[HA]), where pKa = −log Ka. The equation says two things: the pKa sets the centre of the buffer, and the ratio of base to acid sets how far above or below that centre the pH sits. When the two concentrations are equal the logarithm is zero and pH = pKa; a ratio of 10:1 gives pH = pKa + 1 and 1:10 gives pKa − 1.',
-        'The sliders feed this chemistry directly. [HA] and [A⁻] set the starting amounts, the pKa slider (or the acetate, phosphate and ammonia presets) moves the whole curve up or down, and the two "added" sliders do the stoichiometry: each mole of strong acid converts one mole of A⁻ into HA, and each mole of strong base does the reverse. The graph on the right plots pH against amount added, so you can see the flat buffer region around pKa and the steep walls where one component runs out. Doubling both concentrations keeps the pH the same but widens the flat region: that is buffer capacity.',
-        'This is a deliberately simplified model. Rather than applying the Henderson–Hasselbalch equation blindly, the sim solves the full acid–base equilibrium (the Ka expression, the charge balance and the self-ionisation of water), so inside the buffer range it reproduces Henderson–Hasselbalch, and once the added strong acid or base exceeds the component it reacts with, the pH is set by the excess strong acid or base and runs smoothly down towards 0 or up towards 14, as in a real beaker. It still ignores the volume of the added solution (no dilution: all amounts are in mol per litre of the same solution), activity effects at high concentration, and the temperature dependence of pKa.',
+        'In the simulation you mix 100 mL of buffer from the acid and its partner: you choose how much there is of both together, and which share is the base partner. Then the same volume of 1 mol/L hydrochloric acid or sodium hydroxide goes into the buffer and into pure water. Each millimole of strong acid turns one millimole of A⁻ into HA, and each millimole of strong base does the reverse; the bars show what is left. As long as both partners are there, the pH moves slowly. When one is used up, it jumps. A buffer with five times the amount has the same pH but can take five times as much: that is buffer capacity.',
+        'The sim does not simply use the Henderson–Hasselbalch equation. It solves the full equilibrium (the Ka expression, the charge balance and the self-ionisation of water) and takes the added volume into account. So it also works when one partner is missing: then the pH is set by a weak acid, a weak base, or the excess of the strong one. It leaves out some things. In real solutions the ions disturb each other, which shifts the pH of a 0.1 mol/L phosphate buffer to about 6.8 instead of 7.2. The pKa changes with temperature, and phosphoric acid has two more steps far from pH 7. Perfectly pure water at pH 7 is hard to have: air makes it slightly acidic.',
       ],
       id: [
         'Teteskan sedikit asam kuat ke air murni, pH-nya anjlok beberapa satuan. Teteskan jumlah yang sama ke larutan penyangga, pH-nya hampir tidak bergeser. Larutan penyangga (bufer) mengandung asam lemah HA bersama persediaan basa konjugatnya A⁻ (misalnya asam asetat dan asetat). Pasangan ini bekerja seperti spons bagi H⁺ dan OH⁻: H⁺ yang ditambahkan ditangkap A⁻ menjadi HA, dan OH⁻ yang ditambahkan dinetralkan HA menjadi A⁻ dan air. Asam atau basa kuat diubah menjadi asam atau basa lemah, yang pengaruhnya terhadap pH jauh lebih kecil.',
         'pH campuran mengikuti kesetimbangan disosiasi asam HA ⇌ H⁺ + A⁻ dengan tetapan Ka. Setelah disusun ulang dan dilogaritmakan, diperoleh persamaan Henderson–Hasselbalch, pH = pKa + log([A⁻]/[HA]), dengan pKa = −log Ka. Persamaan ini menyatakan dua hal: pKa menentukan pusat penyangga, dan rasio basa terhadap asam menentukan seberapa jauh pH berada di atas atau di bawah pusat itu. Ketika kedua konsentrasi sama, logaritmanya nol dan pH = pKa; rasio 10:1 memberi pH = pKa + 1 dan 1:10 memberi pKa − 1.',
-        'Slider-slider di simulasi langsung menggerakkan kimia ini. [HA] dan [A⁻] mengatur jumlah awal, slider pKa (atau tombol asetat, fosfat, dan amonia) menggeser seluruh kurva ke atas atau ke bawah, dan dua slider "added" melakukan stoikiometrinya: setiap mol asam kuat mengubah satu mol A⁻ menjadi HA, dan setiap mol basa kuat melakukan kebalikannya. Grafik di kanan memplot pH terhadap jumlah yang ditambahkan, sehingga kamu bisa melihat daerah datar penyangga di sekitar pKa dan dinding curam saat salah satu komponen habis. Menggandakan kedua konsentrasi tidak mengubah pH tetapi melebarkan daerah datar: itulah kapasitas penyangga.',
-        'Ini model yang sengaja disederhanakan. Alih-alih menerapkan persamaan Henderson–Hasselbalch begitu saja, simulasi menyelesaikan kesetimbangan asam–basa secara lengkap (persamaan Ka, kesetimbangan muatan, dan swa-ionisasi air), sehingga di dalam rentang penyangga hasilnya sama dengan Henderson–Hasselbalch, dan begitu asam atau basa kuat yang ditambahkan melebihi komponen yang bereaksi dengannya, pH ditentukan oleh kelebihan asam atau basa kuat itu dan bergerak mulus turun menuju 0 atau naik menuju 14, seperti di gelas kimia sungguhan. Simulasi masih mengabaikan volume larutan yang ditambahkan (tanpa pengenceran: semua jumlah dalam mol per liter larutan yang sama), efek aktivitas pada konsentrasi tinggi, dan ketergantungan pKa pada suhu.',
+        'Dalam simulasi kamu mencampur 100 mL penyangga dari asam dan pasangannya: kamu memilih jumlah keduanya bersama, dan berapa bagian yang berupa pasangan basa. Lalu asam klorida atau natrium hidroksida 1 mol/L dengan volume yang sama dimasukkan ke penyangga dan ke air murni. Setiap milimol asam kuat mengubah satu milimol A⁻ menjadi HA, dan setiap milimol basa kuat melakukan kebalikannya; batang menunjukkan yang tersisa. Selama kedua pasangan masih ada, pH bergeser pelan. Jika salah satunya habis, pH melompat. Penyangga dengan jumlah lima kali lipat memiliki pH yang sama tetapi bisa menahan lima kali lebih banyak: itulah kapasitas penyangga.',
+        'Simulasi tidak sekadar memakai persamaan Henderson–Hasselbalch. Simulasi menyelesaikan kesetimbangan lengkap (persamaan Ka, kesetimbangan muatan, dan swa-ionisasi air) dan memperhitungkan volume yang ditambahkan. Jadi hasilnya juga benar ketika salah satu pasangan tidak ada: pH-nya ditentukan oleh asam lemah, basa lemah, atau kelebihan asam atau basa kuat. Beberapa hal diabaikan. Dalam larutan sungguhan ion saling mengganggu, sehingga pH penyangga fosfat 0,1 mol/L bergeser menjadi sekitar 6,8, bukan 7,2. pKa berubah dengan suhu, dan asam fosfat memiliki dua tahap lain yang jauh dari pH 7. Air yang benar-benar murni dengan pH 7 sulit diperoleh: udara membuatnya sedikit asam.',
       ],
     },
     figure: {
@@ -146,14 +146,86 @@ export default {
     questions: {
       en: [
         { q: 'An acetate buffer (pKa 4.75) contains 0.10 M acetic acid and 0.10 M acetate. What is its pH, and what does it become after 0.05 M strong base is added?', a: 'Initially the ratio is 1, so pH = pKa = 4.75. The base converts 0.05 M HA into A⁻, giving [A⁻] = 0.15 and [HA] = 0.05, a ratio of 3. pH = 4.75 + log 3 = 4.75 + 0.48 = 5.23. A shift of about 0.5 for a large addition.' },
-        { q: 'You need a buffer at pH 7.0. Which of the three presets (acetate 4.75, phosphate 7.21, ammonia 9.25) should you choose, and roughly what ratio of base to acid do you need?', a: 'Phosphate, because its pKa is within one unit of the target. From 7.0 = 7.21 + log(ratio), log(ratio) = −0.21, so the ratio is about 0.6: a little more acid than base.' },
+        { q: 'You need a buffer at pH 7.0. Which of the three pairs (acetate 4.75, phosphate 7.21, ammonia 9.25) should you choose, and roughly what ratio of base to acid do you need?', a: 'Phosphate, because its pKa is within one unit of the target. From 7.0 = 7.21 + log(ratio), log(ratio) = −0.21, so the ratio is about 0.6: a little more acid than base.' },
         { q: 'Two buffers have the same pKa and the same 1:1 ratio, but one is 0.1 M and the other 1.0 M in each component. Which has the higher pH, and which resists added acid better?', a: 'They have the same pH, because the ratio is the same. The 1.0 M buffer resists better: adding 0.05 M acid changes its ratio from 1 to 0.95/1.05 (pH drops by about 0.04) but changes the 0.1 M buffer\'s ratio to 0.05/0.15 (pH drops by about 0.48).' },
       ],
       id: [
         { q: 'Penyangga asetat (pKa 4,75) berisi asam asetat 0,10 M dan asetat 0,10 M. Berapa pH-nya, dan menjadi berapa setelah ditambahkan basa kuat 0,05 M?', a: 'Awalnya rasionya 1, jadi pH = pKa = 4,75. Basa mengubah 0,05 M HA menjadi A⁻, sehingga [A⁻] = 0,15 dan [HA] = 0,05, rasio 3. pH = 4,75 + log 3 = 4,75 + 0,48 = 5,23. Pergeseran hanya sekitar 0,5 untuk penambahan yang cukup besar.' },
-        { q: 'Kamu memerlukan penyangga pada pH 7,0. Dari tiga preset (asetat 4,75; fosfat 7,21; amonia 9,25), mana yang harus dipilih, dan kira-kira berapa rasio basa terhadap asam yang diperlukan?', a: 'Fosfat, karena pKa-nya berada dalam satu satuan dari pH target. Dari 7,0 = 7,21 + log(rasio), log(rasio) = −0,21, sehingga rasionya sekitar 0,6: asam sedikit lebih banyak daripada basa.' },
+        { q: 'Kamu memerlukan penyangga pada pH 7,0. Dari tiga pasangan (asetat 4,75; fosfat 7,21; amonia 9,25), mana yang harus dipilih, dan kira-kira berapa rasio basa terhadap asam yang diperlukan?', a: 'Fosfat, karena pKa-nya berada dalam satu satuan dari pH target. Dari 7,0 = 7,21 + log(rasio), log(rasio) = −0,21, sehingga rasionya sekitar 0,6: asam sedikit lebih banyak daripada basa.' },
         { q: 'Dua penyangga mempunyai pKa yang sama dan rasio 1:1 yang sama, tetapi yang satu 0,1 M dan yang lain 1,0 M untuk tiap komponen. Mana yang pH-nya lebih tinggi, dan mana yang lebih tahan terhadap asam tambahan?', a: 'pH keduanya sama, karena rasionya sama. Penyangga 1,0 M lebih tahan: penambahan asam 0,05 M mengubah rasionya dari 1 menjadi 0,95/1,05 (pH turun sekitar 0,04), tetapi mengubah rasio penyangga 0,1 M menjadi 0,05/0,15 (pH turun sekitar 0,48).' },
       ],
+    },
+    quiz: {
+      en: [
+        { q: 'Acetic acid and acetate, 0.1 mol/L, 50%: after 4 mL HCl the pH is 3.80, after 6 mL it is 2.02. What happened in between?', options: [
+          { text: 'The acetic acid was used up', why: 'Look at the bars: HCl makes more of it.' },
+          { text: 'The acetate was used up', why: 'Yes. There were 5 mmol, and each mL of HCl takes one.', right: true },
+          { text: 'The buffer became too warm', why: 'Heat plays no part here.' },
+        ] },
+        { q: 'Without additions, buffers of 0.02, 0.1 and 0.5 mol/L (50%) all show pH 4.75. In what do they differ?', options: [
+          { text: 'In nothing; the pH is all that counts', why: 'Add 4 mL HCl to each.' },
+          { text: 'In their pKa', why: 'The pKa belongs to the acid, not to the amount.' },
+          { text: 'In how much acid or base they can take', why: 'Yes. The ratio sets the pH, the amount sets the capacity.', right: true },
+        ] },
+        { q: 'An experiment needs a steady pH near 9. Which acid would you use for the buffer?', options: [
+          { text: 'Boric acid, pKa 9.24', why: 'Yes. Close to its pKa both partners are present in good supply.', right: true },
+          { text: 'Lactic acid, pKa 3.86', why: 'At pH 9 almost no acid partner would be left.' },
+          { text: 'Hydrochloric acid with table salt', why: 'A strong acid and its salt make no buffer.' },
+        ] },
+      ],
+      id: [
+        { q: 'Asam asetat dan asetat, 0,1 mol/L, 50%: setelah 4 mL HCl pH-nya 3,80, setelah 6 mL menjadi 2,02. Apa yang terjadi di antaranya?', options: [
+          { text: 'Asam asetatnya habis', why: 'Lihat batangnya: HCl justru menambahnya.' },
+          { text: 'Asetatnya habis', why: 'Benar. Jumlahnya 5 mmol, dan setiap mL HCl mengambil satu.', right: true },
+          { text: 'Penyangganya menjadi terlalu panas', why: 'Panas tidak berperan di sini.' },
+        ] },
+        { q: 'Tanpa tambahan, penyangga 0,02; 0,1; dan 0,5 mol/L (50%) semuanya menunjukkan pH 4,75. Apa bedanya?', options: [
+          { text: 'Tidak ada; hanya pH yang penting', why: 'Tambahkan 4 mL HCl ke masing-masing.' },
+          { text: 'pKa-nya', why: 'pKa dimiliki asamnya, bukan jumlahnya.' },
+          { text: 'Berapa banyak asam atau basa yang bisa ditahan', why: 'Benar. Perbandingannya menentukan pH, jumlahnya menentukan kapasitas.', right: true },
+        ] },
+        { q: 'Sebuah percobaan memerlukan pH tetap sekitar 9. Asam mana yang kamu pakai untuk penyangganya?', options: [
+          { text: 'Asam borat, pKa 9,24', why: 'Benar. Dekat pKa-nya kedua pasangan tersedia cukup banyak.', right: true },
+          { text: 'Asam laktat, pKa 3,86', why: 'Pada pH 9 hampir tidak ada lagi pasangan asamnya.' },
+          { text: 'Asam klorida dengan garam dapur', why: 'Asam kuat dan garamnya tidak membentuk penyangga.' },
+        ] },
+      ],
+    },
+    teacher: {
+      en: {
+        goal: 'Pupils explain a buffer with two stocks that are used up, not only with a formula.',
+        time: '60 minutes',
+        before: 'Blood stays between pH 7.35 and 7.45, although muscles release acid. Collect ideas on how that can be.',
+        during: 'Before each addition pupils say what happens to the two bars, then to the pH. The formula comes only after the fourth step.',
+        after: 'Derive pH = pKa + log([A⁻]/[HA]) from the table of step four: a share of 90% means a ratio of 9, and log 9 = 0.95.',
+        answers: [
+          'HCl 0 to 6 mL: 4.75, 4.57, 4.38, 4.15, 3.80, 2.89, 2.02. Water: 7, 2.00, 1.71, 1.54, 1.41, 1.32, 1.25. The buffer breaks down at 5 mL, when the acetate is gone.',
+          'NaOH 1 to 6 mL: 4.93, 5.12, 5.35, 5.70, 8.86, 11.97. Now the acetic acid is used up.',
+          '4 mL HCl: 1.54 at 0.02, 3.80 at 0.1 and 4.61 at 0.5 mol/L. All three start at 4.75.',
+          'Shares 10, 25, 50, 75, 90%: 3.80, 4.27, 4.75, 5.23, 5.70. From 50 to 90% the pH rises by 0.95.',
+          'X at 50% gives pH 3.75, the pKa (formic acid).',
+          'Try this 1: phosphate, 40% (7.03). Try this 2: against NaOH, because there is no acid partner. Try this 3: about 20 mL (pH 3.80).',
+        ],
+        listen: '“A buffer keeps the pH constant.” Ask for the second decimal in the table.',
+        oneDevice: 'One half of the class plays the water, the other the buffer. Before each mL both write down their pH and then hold it up.',
+      },
+      id: {
+        goal: 'Siswa menjelaskan penyangga dengan dua persediaan yang bisa habis, bukan hanya dengan rumus.',
+        time: '60 menit',
+        before: 'Darah tetap antara pH 7,35 dan 7,45, padahal otot melepas asam. Kumpulkan gagasan bagaimana itu bisa terjadi.',
+        during: 'Sebelum tiap penambahan, siswa menyebutkan apa yang terjadi pada kedua batang, lalu pada pH. Rumusnya baru muncul setelah langkah keempat.',
+        after: 'Turunkan pH = pKa + log([A⁻]/[HA]) dari tabel langkah keempat: bagian 90% berarti perbandingan 9, dan log 9 = 0,95.',
+        answers: [
+          'HCl 0 sampai 6 mL: 4,75; 4,57; 4,38; 4,15; 3,80; 2,89; 2,02. Air: 7; 2,00; 1,71; 1,54; 1,41; 1,32; 1,25. Penyangga runtuh pada 5 mL, saat asetatnya habis.',
+          'NaOH 1 sampai 6 mL: 4,93; 5,12; 5,35; 5,70; 8,86; 11,97. Sekarang asam asetatnya yang habis.',
+          '4 mL HCl: 1,54 pada 0,02; 3,80 pada 0,1; dan 4,61 pada 0,5 mol/L. Ketiganya mulai dari 4,75.',
+          'Bagian 10, 25, 50, 75, 90%: 3,80; 4,27; 4,75; 5,23; 5,70. Dari 50 ke 90% pH naik 0,95.',
+          'X pada 50% memberi pH 3,75, yaitu pKa-nya (asam format).',
+          'Coba ini 1: fosfat, 40% (7,03). Coba ini 2: terhadap NaOH, karena tidak ada pasangan asam. Coba ini 3: sekitar 20 mL (pH 3,80).',
+        ],
+        listen: '“Penyangga membuat pH tetap.” Tanyakan angka desimal kedua dalam tabel.',
+        oneDevice: 'Separuh kelas menjadi air, separuh lagi penyangga. Sebelum tiap mL, keduanya menuliskan pH-nya lalu mengangkatnya.',
+      },
     },
   },
 };
