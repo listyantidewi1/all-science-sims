@@ -10,6 +10,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Changed
+- **Force, Mass, Acceleration** distinguishes actual friction from its limit, fits the velocity slope only to the current trial and includes a bilingual investigation, feedback and teacher guidance.
+
 
 - **Explore, Investigate and Challenge** keep one live simulation while students move between activities. Investigate links to the existing lab or provides a temporary notebook. Challenge lets students compare their own reasoning with an example in either language.
 
