@@ -10,6 +10,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Changed
+- **Thermal Expansion, Static Electricity, AC Generator and Measurement and Units** now have bilingual quizzes and teacher notes, and let pupils find the result. They read the gap beside a hot rail and name an unknown metal, find out which hanging ball is positive, negative or neutral, charge a sphere without touching it, and read the voltage of a generator at any angle next to an AC voltmeter. The caliper no longer marks the line that gives the answer, and readings can be typed with a decimal comma.
+
 - **Energy Skate Park, Wave Anatomy, Electromagnetic Induction and Eye and Glasses** are now measured instead of read from a formula, fully in English and Indonesian, with quizzes and teacher notes. A skater passes a speed gate on a ramp, on Earth, Mars or the Moon. A wave sets off from its source, so pupils can time it and measure it with a ruler. A recorder keeps both voltage peaks of a magnet that passes a coil. Pupils find glasses for eyes that are too long or too short, and see why older eyes need reading glasses.
 
 - **RLC Resonance, Carnot, Energy Transfers, Electromagnet and Heat Transfer** now have bilingual quizzes and teacher notes, and no longer show the answer before pupils measure. Pupils tune a circuit with an ammeter, measure the heat that goes into and out of a Carnot engine step by step, and work out energy from the height and speed of a cart. Heat Transfer can stop its clock at a set time, so that trials can be compared.

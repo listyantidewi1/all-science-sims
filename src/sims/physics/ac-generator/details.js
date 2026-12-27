@@ -2,28 +2,26 @@
 export default {
   objectives: {
     en: [
-      'Write the flux through a rotating coil as Φ = NBA cos ωt and use Faraday\'s law ε = −dΦ/dt to obtain ε = NBAω sin ωt.',
-      'Predict how the peak EMF ε₀ = NBAω changes with the number of turns, field strength, coil area and rotation frequency, and relate ε_rms = ε₀/√2 to it.',
-      'Explain why the EMF is largest when the flux is zero, and how a commutator converts the alternating output into pulsing direct current.',
+      'Read the voltage at different angles and explain why it is largest when the flux is zero.',
+      'Find by measuring how turns, field, area and speed decide the peak voltage ε₀ = NBAω.',
+      'Compare peak and effective voltage, and explain what a commutator changes.',
     ],
     id: [
-      'Menuliskan fluks melalui kumparan berputar sebagai Φ = NBA cos ωt dan menggunakan hukum Faraday ε = −dΦ/dt untuk memperoleh ε = NBAω sin ωt.',
-      'Memprediksi perubahan GGL puncak ε₀ = NBAω terhadap jumlah lilitan, kuat medan, luas kumparan, dan frekuensi putaran, serta mengaitkan ε_rms = ε₀/√2 dengannya.',
-      'Menjelaskan mengapa GGL terbesar terjadi saat fluks nol, dan bagaimana komutator mengubah keluaran bolak-balik menjadi arus searah berdenyut.',
+      'Membaca tegangan pada berbagai sudut dan menjelaskan mengapa nilainya terbesar ketika fluks nol.',
+      'Menemukan lewat pengukuran bagaimana lilitan, medan, luas, dan kecepatan putar menentukan tegangan puncak ε₀ = NBAω.',
+      'Membandingkan tegangan puncak dan efektif, serta menjelaskan apa yang diubah komutator.',
     ],
   },
   tryThis: {
     en: [
-      'Set N = 100, B = 0.10 T, A = 100 cm², f = 50 Hz. Check that the peak EMF is 31.4 V. Double N: the peak doubles. Double f: the peak doubles AND the wave is squeezed.',
-      'Watch the two graphs together: whenever Φ passes through zero (coil edge-on to the field) the EMF is at its peak, and when Φ is maximum the EMF is zero.',
-      'Lower f to 1 Hz and watch the bulb: it flashes twice per rotation, because brightness depends on |ε|, not on its sign.',
-      'Switch on the commutator. The negative halves of the EMF flip upward: pulsing DC, as in a DC dynamo or a bicycle lamp generator.',
+      'Play the film and count: how often does the lamp light up in one turn? Why not once?',
+      'Take 25 Hz instead of 50 Hz. Change one other setting so that the AC voltmeter shows 22.2 V again. What is still different?',
+      'Find settings at 50 Hz for which the AC voltmeter shows 220 V, as in a wall socket. How high is the peak?',
     ],
     id: [
-      'Atur N = 100, B = 0,10 T, A = 100 cm², f = 50 Hz. Periksa bahwa GGL puncak 31,4 V. Gandakan N: puncaknya dua kali lipat. Gandakan f: puncaknya dua kali lipat DAN gelombangnya memadat.',
-      'Amati kedua grafik bersamaan: setiap kali Φ melewati nol (kumparan sejajar medan) GGL mencapai puncak, dan saat Φ maksimum GGL nol.',
-      'Turunkan f ke 1 Hz dan amati lampu: ia berkedip dua kali per putaran, karena kecerahan bergantung pada |ε|, bukan tandanya.',
-      'Nyalakan komutator. Bagian negatif GGL dibalik ke atas: DC berdenyut, seperti pada dinamo DC atau generator lampu sepeda.',
+      'Putar filmnya dan hitung: berapa kali lampu menyala dalam satu putaran? Mengapa bukan sekali?',
+      'Gunakan 25 Hz, bukan 50 Hz. Ubah satu pengaturan lain agar voltmeter AC kembali menunjukkan 22,2 V. Apa yang tetap berbeda?',
+      'Cari pengaturan pada 50 Hz yang membuat voltmeter AC menunjukkan 220 V, seperti stopkontak. Berapa tinggi puncaknya?',
     ],
   },
 
@@ -31,14 +29,14 @@ export default {
     background: {
       en: [
         'A generator turns mechanical motion into electrical energy using Faraday\'s law of induction: an EMF is induced in a coil whenever the magnetic flux through it changes, ε = −N dΦ/dt. The flux through one turn of a flat coil of area A in a uniform field B is Φ = BA cos θ, where θ is the angle between the field and the normal to the coil. In a generator the coil is rotated at constant angular speed ω = 2πf, so θ = ωt and the flux through N turns oscillates: Φ_total = NBA cos ωt. The maximum flux NBA occurs when the coil face is perpendicular to the field.',
-        'Differentiating gives the induced EMF ε = −dΦ_total/dt = NBAω sin ωt. It is a sine wave with peak value ε₀ = NBAω, so the voltage grows with more turns, a stronger magnet, a bigger coil or faster rotation. Notice the quarter-cycle shift: the EMF is largest when the flux is zero, because that is when the flux is changing fastest, and zero when the flux is maximum, because the flux is momentarily not changing at all. The sim draws Φ(t) and ε(t) one above the other so you can see this phase relation directly.',
-        'The numbers matter. A school coil with N = 100 turns, A = 100 cm² = 0.010 m², B = 0.10 T spun at 50 Hz (ω = 314 rad/s) gives ε₀ = 100 × 0.10 × 0.010 × 314 = 31.4 V. The effective (rms) value, which decides the heating in a resistor, is ε_rms = ε₀/√2 = 22.2 V. Mains electricity in Indonesia is 220 V rms at 50 Hz, so its peak is 311 V. Power-station generators use electromagnets of about 1 T, many turns and large areas, and are driven at exactly 50 rotations per second (or 3000 rpm) to keep the grid frequency fixed.',
+        'Differentiating gives the induced EMF ε = −dΦ_total/dt = NBAω sin ωt. It is a sine wave with peak value ε₀ = NBAω, so the voltage grows with more turns, a stronger magnet, a bigger coil or faster rotation. Notice the quarter-cycle shift: the EMF is largest when the flux is zero, because that is when the flux is changing fastest, and zero when the flux is maximum, because the flux is momentarily not changing at all. Show the flux in the sim and compare the two curves to see this shift.',
+        'The numbers matter. A school coil with N = 100 turns, A = 100 cm² = 0.010 m², B = 0.10 T spun at 50 Hz (ω = 314 rad/s) gives ε₀ = 100 × 0.10 × 0.010 × 314 = 31.4 V. The effective (rms) value, which decides the heating in a resistor, is ε_rms = ε₀/√2 = 22.2 V. Mains electricity in Indonesia is 220 V rms at 50 Hz, so its peak is 311 V. Power-station generators use electromagnets of about 1 T, many turns and large areas, and are kept at a steady speed to hold the grid at 50 Hz: 3000 turns per minute with one pair of poles, and fewer with more pairs.',
         'The rotating coil must be connected to the outside circuit without the wires twisting. Slip rings are two metal rings on the axle, one for each end of the coil, touched by fixed carbon brushes; they deliver the alternating EMF unchanged. A commutator is a single ring split into two halves: every half turn the brushes swap which half they touch, exactly when the EMF changes sign, so the output is always the same polarity, ε_out = |NBAω sin ωt|. This is pulsing DC, used in simple dynamos; smoothing it needs capacitors or many coils at different angles. Reversing the idea, feeding current into a commutator machine makes it a DC motor.',
       ],
       id: [
         'Generator mengubah gerak mekanik menjadi energi listrik berdasarkan hukum induksi Faraday: GGL terinduksi dalam kumparan setiap kali fluks magnet yang menembusnya berubah, ε = −N dΦ/dt. Fluks melalui satu lilitan kumparan datar berluas A dalam medan seragam B adalah Φ = BA cos θ, dengan θ sudut antara medan dan garis normal kumparan. Pada generator, kumparan diputar dengan kecepatan sudut tetap ω = 2πf, sehingga θ = ωt dan fluks melalui N lilitan berosilasi: Φ_total = NBA cos ωt. Fluks maksimum NBA terjadi ketika bidang kumparan tegak lurus medan.',
-        'Menurunkan terhadap waktu memberikan GGL induksi ε = −dΦ_total/dt = NBAω sin ωt. Ini gelombang sinus dengan nilai puncak ε₀ = NBAω, sehingga tegangan bertambah dengan lebih banyak lilitan, magnet lebih kuat, kumparan lebih besar, atau putaran lebih cepat. Perhatikan pergeseran seperempat siklus: GGL terbesar saat fluks nol, karena saat itulah fluks berubah paling cepat, dan nol saat fluks maksimum, karena sesaat fluks tidak berubah. Simulasi menggambar Φ(t) dan ε(t) bersusun agar hubungan fase ini terlihat langsung.',
-        'Angkanya penting. Kumparan sekolah dengan N = 100 lilitan, A = 100 cm² = 0,010 m², B = 0,10 T yang diputar 50 Hz (ω = 314 rad/s) menghasilkan ε₀ = 100 × 0,10 × 0,010 × 314 = 31,4 V. Nilai efektif (rms), yang menentukan pemanasan pada resistor, adalah ε_rms = ε₀/√2 = 22,2 V. Listrik PLN di Indonesia 220 V rms pada 50 Hz, sehingga puncaknya 311 V. Generator pembangkit listrik memakai elektromagnet sekitar 1 T, banyak lilitan dan luas besar, dan diputar tepat 50 putaran per detik (3000 rpm) untuk menjaga frekuensi jaringan tetap.',
+        'Menurunkan terhadap waktu memberikan GGL induksi ε = −dΦ_total/dt = NBAω sin ωt. Ini gelombang sinus dengan nilai puncak ε₀ = NBAω, sehingga tegangan bertambah dengan lebih banyak lilitan, magnet lebih kuat, kumparan lebih besar, atau putaran lebih cepat. Perhatikan pergeseran seperempat siklus: GGL terbesar saat fluks nol, karena saat itulah fluks berubah paling cepat, dan nol saat fluks maksimum, karena sesaat fluks tidak berubah. Tampilkan fluksnya di simulasi dan bandingkan kedua kurva untuk melihat pergeseran ini.',
+        'Angkanya penting. Kumparan sekolah dengan N = 100 lilitan, A = 100 cm² = 0,010 m², B = 0,10 T yang diputar 50 Hz (ω = 314 rad/s) menghasilkan ε₀ = 100 × 0,10 × 0,010 × 314 = 31,4 V. Nilai efektif (rms), yang menentukan pemanasan pada resistor, adalah ε_rms = ε₀/√2 = 22,2 V. Listrik PLN di Indonesia 220 V rms pada 50 Hz, sehingga puncaknya 311 V. Generator pembangkit listrik memakai elektromagnet sekitar 1 T, banyak lilitan dan luas besar, dan dijaga pada kecepatan tetap agar jaringan tetap 50 Hz: 3000 putaran per menit dengan satu pasang kutub, dan lebih lambat dengan lebih banyak pasang.',
         'Kumparan yang berputar harus terhubung ke rangkaian luar tanpa kabel terpilin. Cincin geser adalah dua cincin logam pada poros, satu untuk tiap ujung kumparan, yang disentuh sikat karbon diam; cincin ini menyalurkan GGL bolak-balik tanpa perubahan. Komutator adalah satu cincin yang dibelah dua: setiap setengah putaran sikat bertukar belahan yang disentuhnya, tepat saat GGL berganti tanda, sehingga keluaran selalu berpolaritas sama, ε_out = |NBAω sin ωt|. Inilah DC berdenyut yang dipakai dinamo sederhana; meratakannya memerlukan kapasitor atau banyak kumparan pada sudut berbeda. Jika dibalik, mengalirkan arus ke mesin berkomutator menjadikannya motor DC.',
       ],
     },
@@ -156,6 +154,82 @@ export default {
         { q: 'Pada posisi kumparan yang mana GGL induksi nol, dan mengapa?', a: 'Saat kumparan menghadap medan (θ = 0° atau 180°), fluks berada di maksimum atau minimum dan sesaat tidak berubah, sehingga dΦ/dt = 0 dan ε = 0.' },
         { q: 'Kamu ingin menggandakan tegangan puncak generator tanpa mengubah kumparan atau magnet. Apa yang bisa dilakukan, dan apa lagi yang berubah?', a: 'Gandakan frekuensi putaran. Puncaknya menjadi dua kali karena ε₀ ∝ ω, tetapi frekuensi keluaran juga menjadi dua kali, misalnya dari 50 Hz ke 100 Hz.' },
       ],
+    },
+    quiz: {
+      en: [
+        { q: 'Use 100 turns, 0.1 T, 100 cm² and 50 Hz. At which of these angles is the voltage exactly zero?', options: [
+          { text: '90°', why: 'There the voltage is at its peak, 31.4 V.' },
+          { text: '180°', why: 'Yes. The face of the coil looks along the field, and the flux does not change for a moment.', right: true },
+          { text: '270°', why: 'There the voltage is −31.4 V.' },
+        ] },
+        { q: 'You turn a generator twice as fast. What happens to its voltage?', options: [
+          { text: 'The peak stays the same, but it changes twice as often.', why: 'The flux also changes twice as fast, so the peak grows.' },
+          { text: 'The peak doubles, and it changes twice as often.', why: 'Yes. That is why power stations hold their speed so exactly.', right: true },
+          { text: 'The peak doubles, but it changes just as often as before.', why: 'Each turn gives one full wave. Twice the turns give twice the waves.' },
+        ] },
+        { q: 'A bicycle dynamo has a magnet that turns inside a fixed coil. Does it need slip rings?', options: [
+          { text: 'No, because the wires of the coil do not turn.', why: 'Yes. Only the flux has to change. Most large generators work this way too.', right: true },
+          { text: 'Yes, otherwise there is no voltage.', why: 'The voltage comes from the changing flux, not from the rings.' },
+          { text: 'Yes, otherwise it gives direct current.', why: 'A turning magnet also gives alternating voltage.' },
+        ] },
+      ],
+      id: [
+        { q: 'Gunakan 100 lilitan, 0,1 T, 100 cm², dan 50 Hz. Pada sudut mana tegangannya tepat nol?', options: [
+          { text: '90°', why: 'Di sana tegangannya di puncak, 31,4 V.' },
+          { text: '180°', why: 'Benar. Bidang kumparan menghadap searah medan, dan fluksnya sesaat tidak berubah.', right: true },
+          { text: '270°', why: 'Di sana tegangannya −31,4 V.' },
+        ] },
+        { q: 'Kamu memutar generator dua kali lebih cepat. Apa yang terjadi pada tegangannya?', options: [
+          { text: 'Puncaknya tetap, tetapi berubah dua kali lebih sering.', why: 'Fluksnya juga berubah dua kali lebih cepat, jadi puncaknya membesar.' },
+          { text: 'Puncaknya menjadi dua kali, dan berubah dua kali lebih sering.', why: 'Benar. Itulah sebabnya pembangkit listrik menjaga kecepatannya dengan sangat tepat.', right: true },
+          { text: 'Puncaknya menjadi dua kali, tetapi berubah sesering semula.', why: 'Setiap putaran memberi satu gelombang penuh. Dua kali putaran memberi dua kali gelombang.' },
+        ] },
+        { q: 'Dinamo sepeda memiliki magnet yang berputar di dalam kumparan diam. Apakah dinamo itu memerlukan cincin geser?', options: [
+          { text: 'Tidak, karena kawat kumparannya tidak berputar.', why: 'Benar. Yang perlu berubah hanya fluksnya. Kebanyakan generator besar juga bekerja seperti ini.', right: true },
+          { text: 'Ya, tanpa itu tidak ada tegangan.', why: 'Tegangannya berasal dari fluks yang berubah, bukan dari cincin.' },
+          { text: 'Ya, tanpa itu menghasilkan arus searah.', why: 'Magnet yang berputar juga menghasilkan tegangan bolak-balik.' },
+        ] },
+      ],
+    },
+    teacher: {
+      en: {
+        goal: 'Pupils connect the position of the coil with the voltage and find the four factors of the peak voltage.',
+        time: '45 minutes',
+        before: 'Repeat with one question: when does a coil give a voltage? Then turn a book in the direction of an imagined field and let pupils say when most lines pass through.',
+        during: 'Pupils need the peak for every comparison. Let them stay at 90° (12.5% of the film). The settings can be changed without going back to the start.',
+        after: 'Let pupils sketch the voltage below the flux and mark where the flux is steepest. With older pupils, derive ε₀ = NBAω and check one row.',
+        answers: [
+          '100 turns, 0.1 T, 100 cm², 50 Hz: 0, about 22, 31.4, 0 and −31.4 V at 0°, 45°, 90°, 180° and 270°.',
+          'Twice the turns, field or area: 62.8 V. At 25 Hz: 15.7 V.',
+          'AC voltmeter ÷ peak is 0.707 in every row, which is 1/√2.',
+          'One turn takes 20 ms at 50 Hz and 40 ms at 25 Hz.',
+          'Split ring: +31.4 V at 90° and at 270°.',
+          'Try this 1: twice, because the lamp does not care about the direction of the current.',
+          'Try this 2: 200 turns, or 0.2 T, or 200 cm². A wave still takes 40 ms instead of 20 ms.',
+          'Try this 3: for example 495 turns, 0.2 T and 100 cm². The peak is 311 V.',
+        ],
+        listen: '“Most flux, so most voltage.” Go to 0° together and read the voltmeter. Then ask how fast the flux changes there.',
+        oneDevice: 'Let one pupil turn a sheet of paper as the coil while another moves the film. The class calls out where the voltage must be zero.',
+      },
+      id: {
+        goal: 'Siswa menghubungkan posisi kumparan dengan tegangan dan menemukan empat faktor tegangan puncak.',
+        time: '45 menit',
+        before: 'Ulangi dengan satu pertanyaan: kapan kumparan menghasilkan tegangan? Lalu putar sebuah buku dalam medan yang dibayangkan dan minta siswa menyebutkan kapan paling banyak garis menembusnya.',
+        during: 'Siswa memerlukan puncak untuk setiap perbandingan. Biarkan mereka tetap di 90° (12,5% film). Pengaturan bisa diubah tanpa kembali ke awal.',
+        after: 'Minta siswa membuat sketsa tegangan di bawah fluks dan menandai tempat fluks paling curam. Untuk siswa yang lebih tua, turunkan ε₀ = NBAω dan periksa satu baris.',
+        answers: [
+          '100 lilitan, 0,1 T, 100 cm², 50 Hz: 0; sekitar 22; 31,4; 0; dan −31,4 V pada 0°, 45°, 90°, 180°, dan 270°.',
+          'Dua kali lilitan, medan, atau luas: 62,8 V. Pada 25 Hz: 15,7 V.',
+          'Voltmeter AC ÷ puncak adalah 0,707 di setiap baris, yaitu 1/√2.',
+          'Satu putaran memerlukan 20 ms pada 50 Hz dan 40 ms pada 25 Hz.',
+          'Cincin belah: +31,4 V pada 90° dan 270°.',
+          'Coba ini 1: dua kali, karena bagi lampu arah arus tidak penting.',
+          'Coba ini 2: 200 lilitan, atau 0,2 T, atau 200 cm². Satu gelombang tetap memerlukan 40 ms, bukan 20 ms.',
+          'Coba ini 3: misalnya 495 lilitan, 0,2 T, dan 100 cm². Puncaknya 311 V.',
+        ],
+        listen: '“Fluks terbesar, jadi tegangan terbesar.” Buka 0° bersama-sama dan baca tegangannya. Lalu tanyakan seberapa cepat fluks berubah di sana.',
+        oneDevice: 'Minta satu siswa memutar selembar kertas sebagai kumparan sementara siswa lain menggeser filmnya. Kelas menyebutkan di mana tegangannya harus nol.',
+      },
     },
   },
 };

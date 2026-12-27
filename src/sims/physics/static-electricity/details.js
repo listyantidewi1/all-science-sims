@@ -2,28 +2,26 @@
 export default {
   objectives: {
     en: [
-      'Explain charging by friction as the transfer of electrons, so that one object becomes negative and the other equally positive.',
-      'Predict whether two charged objects attract or repel from the signs of their charges, and explain why a charged object attracts neutral paper.',
-      'Describe how an electroscope detects charge and how a conductor can be charged by induction using a ground connection.',
+      'Measure how the leaves of an electroscope react to the amount of charge and to the distance.',
+      'Find the sign of an unknown charge, and explain why only repulsion proves that a ball is charged.',
+      'Charge a conductor by induction and explain why the order of the steps matters.',
     ],
     id: [
-      'Menjelaskan pemuatan dengan gesekan sebagai perpindahan elektron, sehingga satu benda menjadi negatif dan benda lainnya positif dengan jumlah yang sama.',
-      'Memprediksi apakah dua benda bermuatan saling tarik atau saling tolak dari tanda muatannya, dan menjelaskan mengapa benda bermuatan menarik kertas yang netral.',
-      'Menggambarkan cara elektroskop mendeteksi muatan dan cara konduktor dimuati secara induksi dengan bantuan sambungan ke tanah.',
+      'Mengukur bagaimana daun elektroskop bereaksi terhadap besar muatan dan jarak.',
+      'Menemukan tanda muatan yang tidak diketahui, dan menjelaskan mengapa hanya tolakan yang membuktikan bahwa bola bermuatan.',
+      'Memberi muatan pada konduktor secara induksi dan menjelaskan mengapa urutan langkahnya penting.',
     ],
   },
   tryThis: {
     en: [
-      'Rub the balloon five times, then drag it slowly towards the electroscope. Watch the leaf angle grow as the distance shrinks.',
-      'Switch to the glass rod, rub it and bring it near the hanging ball. Change the ball\'s charge sign: when does it swing away?',
-      'Charge by induction: connect the ground wire, hold the balloon next to the metal sphere, disconnect the wire, then move the balloon away. What charge is left on the sphere?',
-      'Repeat the induction steps but move the balloon away before disconnecting the wire. Why is the sphere neutral this time?',
+      'Electroscope, 5 cm: how many rubs do you need for an angle of at least 60°?',
+      'Start with 3 rubs at 10 cm. What opens the leaves more: twice the rubs, or half the distance?',
+      'Leave a charge of exactly −4.0 units on the metal sphere. Which object, how many rubs, which distance and which order do you need?',
     ],
     id: [
-      'Gosok balon lima kali, lalu geser perlahan ke arah elektroskop. Perhatikan sudut daun membesar saat jaraknya mengecil.',
-      'Ganti ke batang kaca, gosok, dan dekatkan ke bola gantung. Ubah tanda muatan bola: kapan bola berayun menjauh?',
-      'Pemuatan induksi: sambungkan kabel tanah, dekatkan balon ke bola logam, lepaskan kabel, lalu jauhkan balon. Muatan apa yang tersisa di bola?',
-      'Ulangi langkah induksi, tetapi jauhkan balon sebelum kabel dilepas. Mengapa bolanya netral kali ini?',
+      'Elektroskop, 5 cm: berapa gosokan yang diperlukan agar sudutnya paling sedikit 60°?',
+      'Mulai dengan 3 gosokan pada 10 cm. Mana yang membuka daun lebih lebar: dua kali gosokan, atau setengah jarak?',
+      'Tinggalkan muatan tepat −4,0 satuan pada bola logam. Benda mana, berapa gosokan, jarak berapa, dan urutan mana yang kamu perlukan?',
     ],
   },
 
@@ -158,6 +156,80 @@ export default {
         { q: 'Daun elektroskop membuka 30° ketika balon berjarak 10 cm. Kira-kira apa yang terjadi pada sudut itu di jarak 5 cm, dan apakah batang positif dengan muatan yang sama memberi sudut berbeda?', a: 'Sudutnya bertambah besar (gayanya sekitar empat kali lipat ketika jarak menjadi setengah), meskipun sudut daun tidak tepat sebanding dengan gaya. Batang positif dengan muatan sama memberi sudut yang sama karena daun saling tolak apa pun tandanya.' },
         { q: 'Kamu mendekatkan balon negatif ke bola logam yang tersambung ke tanah, lalu menjauhkan balon, dan baru kemudian melepas kabelnya. Berapa muatan bola?', a: 'Nol. Selama kabel tersambung, elektron yang tadinya terdorong ke tanah mengalir kembali begitu balon dijauhkan. Kabel harus dilepas sebelum balon dijauhkan.' },
       ],
+    },
+    quiz: {
+      en: [
+        { q: 'Hanging ball, 10 rubs, 5 cm. The balloon attracts ball C, and the glass rod attracts it too. What is ball C?', options: [
+          { text: 'Positive', why: 'Then the glass rod would repel it.' },
+          { text: 'Negative', why: 'Then the balloon would repel it.' },
+          { text: 'Neutral', why: 'Yes. Its charges shift a little, so either object pulls it, but only weakly.', right: true },
+        ] },
+        { q: 'You charge a metal sphere by induction with a negative balloon. Which order leaves a charge on it?', options: [
+          { text: 'Take off the wire, then take away the balloon.', why: 'Yes. The electrons that left cannot come back, so the sphere stays positive.', right: true },
+          { text: 'Take away the balloon, then take off the wire.', why: 'The electrons flow back through the wire first.' },
+          { text: 'Both give the same result.', why: 'Try steps 4 and 5 with both orders and read the charge.' },
+        ] },
+        { q: 'You pull off a woollen sweater in the dark. It crackles, and your hair stands up. Why do the hairs move apart?', options: [
+          { text: 'The sweater pulls each hair in another direction.', why: 'They still stand up when the sweater is far away.' },
+          { text: 'All hairs have the same kind of charge.', why: 'Yes. They repel each other like the leaves of the electroscope.', right: true },
+          { text: 'Rubbing has created new charge between them.', why: 'Charge is only moved from one thing to the other, never created.' },
+        ] },
+      ],
+      id: [
+        { q: 'Bola gantung, 10 gosokan, 5 cm. Balon menarik bola C, dan batang kaca juga menariknya. Bola C itu apa?', options: [
+          { text: 'Positif', why: 'Kalau begitu batang kaca akan menolaknya.' },
+          { text: 'Negatif', why: 'Kalau begitu balon akan menolaknya.' },
+          { text: 'Netral', why: 'Benar. Muatannya sedikit bergeser, jadi kedua benda menariknya, tetapi hanya lemah.', right: true },
+        ] },
+        { q: 'Kamu memberi muatan pada bola logam secara induksi dengan balon negatif. Urutan mana yang meninggalkan muatan?', options: [
+          { text: 'Lepas kabel, lalu jauhkan balon.', why: 'Benar. Elektron yang sudah pergi tidak bisa kembali, jadi bola logam tetap positif.', right: true },
+          { text: 'Jauhkan balon, lalu lepas kabel.', why: 'Elektronnya lebih dahulu mengalir kembali lewat kabel.' },
+          { text: 'Keduanya memberi hasil yang sama.', why: 'Coba langkah 4 dan 5 dengan kedua urutan dan baca muatannya.' },
+        ] },
+        { q: 'Kamu melepas sweter wol dalam gelap. Terdengar gemeretak, dan rambutmu berdiri. Mengapa helai rambut saling menjauh?', options: [
+          { text: 'Sweter menarik tiap helai ke arah berbeda.', why: 'Rambut tetap berdiri saat sweter sudah jauh.' },
+          { text: 'Semua helai bermuatan sejenis.', why: 'Benar. Mereka saling menolak seperti daun elektroskop.', right: true },
+          { text: 'Gosokan menciptakan muatan baru di antaranya.', why: 'Muatan hanya berpindah dari satu benda ke benda lain, tidak pernah diciptakan.' },
+        ] },
+      ],
+    },
+    teacher: {
+      en: {
+        goal: 'Pupils use attraction and repulsion as evidence, and see that attraction alone does not prove a charge.',
+        time: '45 minutes',
+        before: 'Rub a real balloon and hold it over small bits of paper. Ask whether the paper was charged before. Write down the opinions. This works best in dry or air-conditioned air.',
+        during: 'Keep the charges hidden while pupils test the balls. Ask after each test: which possibilities are left?',
+        after: 'Let pupils tell the induction steps as a story of electrons: who pushes, who leaves, who cannot return. Then come back to the bits of paper.',
+        answers: [
+          'Electroscope at 10 cm: 0°, 26°, 42° and 55° for 0, 3, 6 and 9 rubs. The glass rod gives the same 42° for 6 rubs.',
+          '6 rubs: 57° at 5 cm, 42° at 10 cm, 23° at 20 cm.',
+          'Ball A is positive, B negative, C neutral. A and B swing 38.7° at 5 cm, C only 14.0° and always towards the object.',
+          'Sphere at 8 cm with 10 rubs of the balloon: +5.0 units if the wire goes first, 0 if the balloon goes first.',
+          'Try this 1: 7 rubs (63°).',
+          'Try this 2: twice the rubs, 42° against 36° for half the distance. This holds for this model and these distances.',
+          'Try this 3: the glass rod, for example 10 rubs at 10 cm or 5 rubs at 5 cm, and the wire first.',
+        ],
+        listen: '“It is attracted, so it must have the opposite charge.” Ask how the pupil would explain the paper.',
+        oneDevice: 'Play a detective game: the class may ask for only four tests with the three balls. Agree on the best test before each click.',
+      },
+      id: {
+        goal: 'Siswa memakai tarikan dan tolakan sebagai bukti, dan melihat bahwa tarikan saja tidak membuktikan adanya muatan.',
+        time: '45 menit',
+        before: 'Gosok balon sungguhan dan dekatkan ke potongan kertas kecil. Tanyakan apakah kertasnya sudah bermuatan. Tulis pendapat mereka. Percobaan ini paling berhasil di udara kering atau ber-AC.',
+        during: 'Biarkan muatan tersembunyi saat siswa menguji bola. Setelah setiap uji tanyakan: kemungkinan apa yang tersisa?',
+        after: 'Minta siswa menceritakan langkah induksi sebagai kisah elektron: siapa yang mendorong, siapa yang pergi, siapa yang tidak bisa kembali. Lalu kembali ke potongan kertas.',
+        answers: [
+          'Elektroskop pada 10 cm: 0°, 26°, 42°, dan 55° untuk 0, 3, 6, dan 9 gosokan. Batang kaca memberi sudut sama, 42°, untuk 6 gosokan.',
+          '6 gosokan: 57° pada 5 cm, 42° pada 10 cm, 23° pada 20 cm.',
+          'Bola A positif, B negatif, C netral. A dan B berayun 38,7° pada 5 cm, C hanya 14,0° dan selalu mendekati benda.',
+          'Bola logam pada 8 cm dengan 10 gosokan balon: +5,0 satuan jika kabel dilepas dahulu, 0 jika balon dijauhkan dahulu.',
+          'Coba ini 1: 7 gosokan (63°).',
+          'Coba ini 2: dua kali gosokan, 42° dibandingkan 36° untuk setengah jarak. Ini berlaku untuk model dan jarak ini.',
+          'Coba ini 3: batang kaca, misalnya 10 gosokan pada 10 cm atau 5 gosokan pada 5 cm, dan kabel dilepas dahulu.',
+        ],
+        listen: '“Ia ditarik, jadi pasti muatannya berlawanan.” Tanyakan bagaimana siswa itu menjelaskan kertas tadi.',
+        oneDevice: 'Mainkan permainan detektif: kelas hanya boleh meminta empat uji untuk tiga bola. Sepakati uji terbaik sebelum setiap klik.',
+      },
     },
   },
 };

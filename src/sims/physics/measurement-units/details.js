@@ -14,16 +14,14 @@ export default {
   },
   tryThis: {
     en: [
-      'Measure the same kind of object (the AA battery) with the ruler and then with the caliper. How many digits does each give?',
-      'Type a reading that is 1 mm too big on the ruler. Is it accepted? Now try 1 mm too big on the caliper.',
-      'Press "Use my reading" in the converter and write a 47 mm length as cm and as m. Which number is biggest?',
-      'Turn on "Show answer" for one object, then turn it off and measure five more without it.',
+      'Measure the length of the AA battery with the ruler and its width with the caliper (press New object until it appears). How many digits do you get from each?',
+      'Type a ruler reading that is 1 mm too large. Then type a caliper reading that is 0.1 mm too large. Are they accepted? Why?',
+      'Type 47 mm into the converter and look at the result in m. Did the measurement become more exact?',
     ],
     id: [
-      'Ukur jenis benda yang sama (baterai AA) dengan mistar lalu dengan jangka sorong. Berapa digit yang diberikan masing-masing?',
-      'Ketik bacaan yang 1 mm terlalu besar pada mistar. Diterima? Sekarang coba 1 mm terlalu besar pada jangka sorong.',
-      'Tekan "Pakai bacaanku" di panel konversi dan tulis panjang 47 mm dalam cm dan dalam m. Angka mana yang paling besar?',
-      'Nyalakan "Tampilkan jawaban" untuk satu benda, lalu matikan dan ukur lima benda lagi tanpa bantuan.',
+      'Ukur panjang baterai AA dengan mistar dan lebarnya dengan jangka sorong (tekan Benda baru sampai muncul). Berapa digit yang kamu dapat dari masing-masing?',
+      'Ketik bacaan mistar yang 1 mm terlalu besar. Lalu ketik bacaan jangka sorong yang 0,1 mm terlalu besar. Apakah diterima? Mengapa?',
+      'Ketik 47 mm di konversi dan lihat hasilnya dalam m. Apakah pengukurannya menjadi lebih teliti?',
     ],
   },
 
@@ -165,6 +163,78 @@ export default {
         { q: 'Ubah 14,6 mm ke cm dan ke m. Apakah jumlah angka pentingnya berubah?', a: '1,46 cm dan 0,0146 m. Tidak: ketiganya mempunyai 3 angka penting; nol di depan hanya menempatkan koma desimal.' },
         { q: 'Jarum neraca menunjuk di tengah antara tanda 135 g dan 140 g. Apa yang kamu catat?', a: 'Sekitar 137 atau 138 g dengan ketidakpastian ± 2,5 g, jadi kira-kira (138 ± 2,5) g. Nilai mana pun antara 135 dan 140 g sesuai dengan bacaan itu.' },
       ],
+    },
+    quiz: {
+      en: [
+        { q: 'Measure any object with the caliper until your reading is accepted. Which uncertainty does the sim give?', options: [
+          { text: '± 0.5 mm', why: 'That belongs to the ruler.' },
+          { text: '± 0.05 mm', why: 'Yes. It is half of the smallest division, 0.1 mm.', right: true },
+          { text: '0 mm, because the lines meet exactly', why: 'You cannot see smaller steps than the scale has.' },
+        ] },
+        { q: 'A leaf lies on a ruler from the 3.0 cm mark to the 8.4 cm mark. How long is it?', options: [
+          { text: '8.4 cm', why: 'That is only where it ends.' },
+          { text: '5.4 cm', why: 'Yes. End minus start.', right: true },
+          { text: '11.4 cm', why: 'The two marks must be subtracted, not added.' },
+        ] },
+        { q: 'A recipe needs 0.25 kg of flour. Your balance has divisions of 5 g. Is it good enough?', options: [
+          { text: 'No, because 0.25 is smaller than 5.', why: 'The units are different: 0.25 kg is 250 g.' },
+          { text: 'Yes. The uncertainty is about 1% of the flour.', why: 'Yes. 2.5 g of 250 g does not matter for a cake.', right: true },
+          { text: 'No, a kitchen always needs a caliper.', why: 'A caliper measures lengths, not masses.' },
+        ] },
+      ],
+      id: [
+        { q: 'Ukur benda apa pun dengan jangka sorong sampai bacaanmu diterima. Berapa ketidakpastian yang diberikan simulasi?', options: [
+          { text: '± 0,5 mm', why: 'Itu milik mistar.' },
+          { text: '± 0,05 mm', why: 'Benar. Itu setengah dari skala terkecil, 0,1 mm.', right: true },
+          { text: '0 mm, karena garisnya tepat berimpit', why: 'Kamu tidak bisa melihat langkah yang lebih kecil daripada skalanya.' },
+        ] },
+        { q: 'Sehelai daun terletak di mistar dari tanda 3,0 cm sampai tanda 8,4 cm. Berapa panjangnya?', options: [
+          { text: '8,4 cm', why: 'Itu hanya letak ujungnya.' },
+          { text: '5,4 cm', why: 'Benar. Ujung dikurangi awal.', right: true },
+          { text: '11,4 cm', why: 'Kedua tanda harus dikurangkan, bukan dijumlahkan.' },
+        ] },
+        { q: 'Resep memerlukan 0,25 kg tepung. Neracamu berskala 5 g. Apakah cukup teliti?', options: [
+          { text: 'Tidak, karena 0,25 lebih kecil daripada 5.', why: 'Satuannya berbeda: 0,25 kg adalah 250 g.' },
+          { text: 'Ya. Ketidakpastiannya sekitar 1% dari tepungnya.', why: 'Benar. 2,5 g dari 250 g tidak berpengaruh untuk kue.', right: true },
+          { text: 'Tidak, dapur selalu memerlukan jangka sorong.', why: 'Jangka sorong mengukur panjang, bukan massa.' },
+        ] },
+      ],
+    },
+    teacher: {
+      en: {
+        goal: 'Pupils read three instruments, give an uncertainty with each reading and choose an instrument for a purpose.',
+        time: '45 minutes',
+        before: 'Let everyone measure the same pencil with their own ruler and write the results on the board. They will differ. Ask who is right.',
+        during: 'For the caliper, let pupils first say the whole millimetres aloud and then look for the tenth. The red line that shows the answer appears only after a correct reading.',
+        after: 'Compare the uncertainty in percent. A rough instrument can be good enough for a large object. Return to the pencil and write its length with an uncertainty.',
+        answers: [
+          'The sizes are drawn at random, so every pupil gets other readings. The sim checks each one.',
+          'Uncertainty: ± 0.5 mm for the ruler, ± 0.05 mm for the caliper, ± 2.5 g for the balance.',
+          'In percent, the caliper is usually best (0.2 to 0.8%), then the ruler (0.4 to 1.8%). The balance varies most: about 1.5% for an apple, but 10% or more for an eraser.',
+          'Try this 1: about 50 mm gives 2 digits, about 14 mm gives 3 digits, such as 14.2 mm.',
+          'Try this 2: neither is accepted. Each is off by a whole division, and only half a division is allowed.',
+          'Try this 3: 0.047 m. No, it still has 2 significant figures.',
+        ],
+        listen: '“More decimals means more exact.” Write 47 mm, 4.7 cm and 0.047 m on the board and ask which one was measured with a better ruler.',
+        oneDevice: 'Show one object on the big screen. Everybody writes a reading in secret, then all hold it up. Discuss the differences before you press Check.',
+      },
+      id: {
+        goal: 'Siswa membaca tiga alat ukur, memberi ketidakpastian pada setiap bacaan, dan memilih alat sesuai tujuan.',
+        time: '45 menit',
+        before: 'Minta semua siswa mengukur pensil yang sama dengan mistar masing-masing dan tulis hasilnya di papan. Hasilnya akan berbeda. Tanyakan siapa yang benar.',
+        during: 'Untuk jangka sorong, minta siswa menyebutkan milimeter utuh dahulu, lalu mencari persepuluhannya. Garis merah yang menunjukkan jawabannya baru muncul setelah bacaan benar.',
+        after: 'Bandingkan ketidakpastian dalam persen. Alat yang kasar bisa cukup baik untuk benda besar. Kembali ke pensil dan tulis panjangnya dengan ketidakpastian.',
+        answers: [
+          'Ukurannya diacak, jadi setiap siswa mendapat bacaan lain. Simulasi memeriksa setiap bacaan.',
+          'Ketidakpastian: ± 0,5 mm untuk mistar, ± 0,05 mm untuk jangka sorong, ± 2,5 g untuk neraca.',
+          'Dalam persen, jangka sorong biasanya terbaik (0,2 sampai 0,8%), lalu mistar (0,4 sampai 1,8%). Neraca paling beragam: sekitar 1,5% untuk apel, tetapi 10% atau lebih untuk penghapus.',
+          'Coba ini 1: sekitar 50 mm memberi 2 digit, sekitar 14 mm memberi 3 digit, misalnya 14,2 mm.',
+          'Coba ini 2: keduanya tidak diterima. Masing-masing meleset satu skala penuh, padahal hanya setengah skala yang boleh.',
+          'Coba ini 3: 0,047 m. Tidak, tetap 2 angka penting.',
+        ],
+        listen: '“Makin banyak desimal, makin teliti.” Tulis 47 mm; 4,7 cm; dan 0,047 m di papan, lalu tanyakan mana yang diukur dengan mistar lebih baik.',
+        oneDevice: 'Tampilkan satu benda di layar besar. Semua menulis bacaannya diam-diam, lalu mengangkatnya bersama. Bahas perbedaannya sebelum menekan Periksa.',
+      },
     },
   },
 };

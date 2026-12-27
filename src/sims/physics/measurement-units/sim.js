@@ -1,8 +1,9 @@
 import { createCanvas, loop } from '../../../lib/canvas.js';
 import { button, select, toggle, row } from '../../../lib/controls.js';
 import { labPanel } from '../../../lib/lab.js';
-import { getLocale } from '../../../i18n/index.js';
+import { getLocale, num } from '../../../i18n/index.js';
 
+const L = (en, id) => ({ en, id });
 const T = (en, id) => (getLocale() === 'id' ? id : en);
 const MONO = 'ui-monospace, Menlo, Consolas, monospace';
 const SANS = 'system-ui, -apple-system, Roboto, sans-serif';
@@ -55,7 +56,7 @@ function sigFigs(str) {
 export function mount(rootEl) {
   const canvasWrap = document.createElement('div'); rootEl.appendChild(canvasWrap);
   const ctrlPanel = document.createElement('div'); ctrlPanel.className = 'sim-controls'; rootEl.appendChild(ctrlPanel);
-  const cv = createCanvas(canvasWrap, { aspect: 16 / 9 });
+  const cv = createCanvas(canvasWrap, { aspect: (width) => (width < 640 ? 0.95 : 16 / 9) });
 
   const st = {
     instr: 'ruler',
@@ -70,12 +71,14 @@ export function mount(rootEl) {
   };
   let now = 0;
 
+  const solved = () => st.result === 'ok' || st.showAnswer;
   const rnd = (lo, hi) => lo + Math.random() * (hi - lo);
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 
+  let turn = 0;
   function newObject() {
     const list = OBJECTS[st.instr];
-    const o = list[Math.floor(Math.random() * list.length)];
+    const o = list[turn++ % list.length];   // in a fixed order, so that a certain object can be found again
     const spec = INSTR[st.instr];
     let v = Math.round(rnd(o.lo, o.hi) * 10) / 10;
     // Avoid values that sit exactly on a half-division of the ruler, which would be ambiguous.
@@ -98,15 +101,16 @@ export function mount(rootEl) {
     return Number(v.toFixed(spec.dp));
   }
   function correctString() { return correctReading().toFixed(INSTR[st.instr].dp); }
+  const correctText = () => num(correctReading(), INSTR[st.instr].dp);
 
   function check() {
-    const v = Number(input.value);
+    const v = Number(input.value.trim().replace(',', '.'));
     if (input.value.trim() === '' || !Number.isFinite(v)) {
       feedback.textContent = T('Type the number you read on the instrument first.', 'Ketik dulu angka yang kamu baca pada alat ukur.');
       return;
     }
     const spec = INSTR[st.instr];
-    st.entered = v; st.enteredStr = input.value.trim(); st.tries++;
+    st.entered = v; st.enteredStr = input.value.trim().replace(',', '.'); st.tries++;
     const diff = Math.abs(v - st.obj.trueVal);
     // Accept anything within one uncertainty (half the smallest division). newObject() never
     // generates a value on a half-division, so exactly one scale reading is accepted.
@@ -118,13 +122,13 @@ export function mount(rootEl) {
     if (ok) {
       st.last = { instrument: st.instr, object: T(st.obj.en, st.obj.id), reading: v, unc: spec.unc, unit: spec.unit, sf };
       let msg = T(
-        `Correct! ${correctString()} ${spec.unit} ± ${spec.unc} ${spec.unit} (half of the smallest division, ${spec.div} ${spec.unit}).`,
-        `Benar! ${correctString()} ${spec.unit} ± ${spec.unc} ${spec.unit} (setengah skala terkecil, ${spec.div} ${spec.unit}).`,
+        `Correct! ${correctText()} ${spec.unit} ± ${num(spec.unc)} ${spec.unit} (half of the smallest division, ${num(spec.div)} ${spec.unit}).`,
+        `Benar! ${correctText()} ${spec.unit} ± ${num(spec.unc)} ${spec.unit} (setengah skala terkecil, ${num(spec.div)} ${spec.unit}).`,
       );
       if (sf !== sfWant) {
         msg += ' ' + T(
-          `Significant figures: you wrote ${sf}, but this instrument gives ${sfWant} (write it as ${correctString()}).`,
-          `Angka penting: kamu menulis ${sf}, tetapi alat ini memberi ${sfWant} (tulis sebagai ${correctString()}).`,
+          `Significant figures: you wrote ${sf}, but this instrument gives ${sfWant} (write it as ${correctText()}).`,
+          `Angka penting: kamu menulis ${sf}, tetapi alat ini memberi ${sfWant} (tulis sebagai ${correctText()}).`,
         );
       } else {
         msg += ' ' + T(`${sf} significant figure${sf === 1 ? '' : 's'}: the last digit is the uncertain one.`, `${sf} angka penting: digit terakhir adalah digit yang taksir.`);
@@ -134,8 +138,8 @@ export function mount(rootEl) {
     } else {
       const hint = diff > spec.div * 3
         ? T('Far off: check which mark the edge lines up with, and that you started from the right zero.', 'Jauh meleset: periksa garis mana yang sejajar dengan ujung benda, dan apakah kamu mulai dari nol yang benar.')
-        : T('Close, but outside the uncertainty. Look at the zoomed view and read the last digit again.', 'Hampir, tetapi di luar ketidakpastian. Lihat tampilan perbesaran dan baca lagi digit terakhirnya.');
-      feedback.textContent = T(`Not quite (± ${spec.unc} ${spec.unit} allowed). `, `Belum tepat (toleransi ± ${spec.unc} ${spec.unit}). `) + hint;
+        : T('Close, but not close enough. Look at the scale and read the last digit again.', 'Hampir, tetapi belum cukup dekat. Lihat skalanya dan baca lagi digit terakhirnya.');
+      feedback.textContent = T(`Not quite (± ${num(spec.unc)} ${spec.unit} allowed). `, `Belum tepat (toleransi ± ${num(spec.unc)} ${spec.unit}). `) + hint;
       feedback.style.color = '#dc2626';
     }
   }
@@ -155,10 +159,9 @@ export function mount(rootEl) {
       const x = x0 + mm * pxmm;
       const len = mm % 10 === 0 ? rh * 0.5 : mm % 5 === 0 ? rh * 0.33 : rh * 0.2;
       ctx.fillRect(x - 0.5, ry, 1, len);
-      if (mm % 10 === 0) ctx.fillText(String(mm / 10), x, ry + rh * 0.85);
+      if (mm % 10 === 0) ctx.fillText(mm === spec.max ? 'cm' : String(mm / 10), x, ry + rh * 0.85);
     }
     ctx.textAlign = 'left';
-    ctx.fillText('cm', x0 + 5, ry + rh * 0.85);
     // object
     const ox = x0 + o.start * pxmm, ow = o.trueVal * pxmm, oy = ry - H * 0.14, oh = H * 0.11;
     ctx.fillStyle = o.color;
@@ -173,8 +176,8 @@ export function mount(rootEl) {
     ctx.beginPath(); ctx.moveTo(ox, oy); ctx.lineTo(ox, ry + rh * 0.5); ctx.moveTo(ox + ow, oy); ctx.lineTo(ox + ow, ry + rh * 0.5); ctx.stroke();
     ctx.setLineDash([]);
     // zoom inset around the far end of the object
-    const zoom = 4, zw = W * 0.34, zh = H * 0.2, zx = W * 0.63, zy = W < 640 ? H * 0.24 : H * 0.12;   // lower on narrow canvases, clear of the header
-    drawZoomBox(ctx, zx, zy, zw, zh, W < 640 ? T('zoom ×4', 'perbesaran ×4') : T('zoom ×4 at the far end', 'perbesaran ×4 di ujung benda'));
+    const wide = W >= 640, zoom = wide ? 4 : 8, zw = W * (wide ? 0.34 : 0.9), zh = H * 0.2, zx = W * (wide ? 0.63 : 0.05), zy = W < 640 ? H * 0.24 : H * 0.12;   // lower on narrow canvases, clear of the header
+    drawZoomBox(ctx, zx, zy, zw, zh, !wide ? T('far end, zoom ×8', 'ujung benda, perbesaran ×8') : T('zoom ×4 at the far end', 'perbesaran ×4 di ujung benda'));
     ctx.save(); ctx.beginPath(); ctx.rect(zx, zy, zw, zh); ctx.clip();
     const cxmm = o.start + o.trueVal, zpx = pxmm * zoom;
     const cx = zx + zw / 2, baseY = zy + zh * 0.55;
@@ -200,7 +203,7 @@ export function mount(rootEl) {
   function drawCaliper(ctx, W, H) {
     const o = st.obj, spec = INSTR.caliper;
     const x0 = W * 0.08, pxmm = (W * 0.84) / spec.max;
-    const my = H * 0.56, mh = H * 0.12;      // main scale bar
+    const my = H * (W < 640 ? 0.68 : 0.56), mh = H * 0.12;      // main scale bar
     const jawTop = my - H * 0.16;
     const r = o.trueVal;                     // mm
     // main beam
@@ -240,8 +243,8 @@ export function mount(rootEl) {
     ctx.fillText(T(o.en, o.id), ox + ow / 2, jawTop - 8);
     // zoom inset ×3 of the vernier region
     const narrowZ = W < 640;
-    const zoom = 3, zw = W * 0.5, zh = narrowZ ? H * 0.15 : H * 0.26, zx = W * 0.47, zy = narrowZ ? H * 0.24 : H * 0.1;
-    drawZoomBox(ctx, zx, zy, zw, zh, narrowZ ? T('zoom ×3', 'perbesaran ×3') : T('zoom ×3: main scale above, vernier below', 'perbesaran ×3: skala utama di atas, nonius di bawah'));
+    const zoom = narrowZ ? 5 : 3, zw = W * (narrowZ ? 0.9 : 0.5), zh = narrowZ ? H * 0.22 : H * 0.26, zx = W * (narrowZ ? 0.05 : 0.47), zy = narrowZ ? H * 0.24 : H * 0.1;
+    drawZoomBox(ctx, zx, zy, zw, zh, narrowZ ? T('zoom ×5', 'perbesaran ×5') : T('zoom ×3: main scale above, vernier below', 'perbesaran ×3: skala utama di atas, nonius di bawah'));
     ctx.save(); ctx.beginPath(); ctx.rect(zx, zy, zw, zh); ctx.clip();
     const zpx = pxmm * zoom;
     const leftMM = r - 1.5;                       // mm shown at the left edge of the inset
@@ -263,24 +266,26 @@ export function mount(rootEl) {
       ctx.fillRect(x - 1, midY, 2, k % 5 === 0 ? zh * 0.22 : zh * 0.14);
       if (k % 5 === 0) ctx.fillText(String(k), x, midY + zh * 0.4);
     }
-    // highlight the coincident line
+    // The line that lines up is marked only after a correct reading, or with the answer.
     const tenth = Math.round((r * 10) % 10 + 10) % 10;    // 0..9
     const kx = X(r + tenth * 0.9);
-    ctx.strokeStyle = '#ef4444'; ctx.lineWidth = 2;
-    ctx.beginPath(); ctx.moveTo(kx, midY - zh * 0.2); ctx.lineTo(kx, midY + zh * 0.28); ctx.stroke();
+    if (solved()) {
+      ctx.strokeStyle = '#ef4444'; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(kx, midY - zh * 0.2); ctx.lineTo(kx, midY + zh * 0.28); ctx.stroke();
+    }
     // zero mark of the vernier
     ctx.strokeStyle = '#2563eb'; ctx.lineWidth = 2;
     ctx.beginPath(); ctx.moveTo(X(r), midY - zh * 0.3); ctx.lineTo(X(r), midY + zh * 0.3); ctx.stroke();
     ctx.restore();
     ctx.fillStyle = '#cbd5e1'; ctx.font = `${Math.max(11, H * 0.03)}px ${SANS}`; ctx.textAlign = 'left';
-    ctx.fillText(narrowZ
-      ? T('Blue: whole mm. Red: tenths.', 'Biru: mm bulat. Merah: persepuluhan.')
-      : T('Blue: vernier zero (main scale reading, whole mm). Red: the vernier line that lines up (tenths).', 'Biru: nol nonius (skala utama, mm bulat). Merah: garis nonius yang berimpit (persepuluhan).'), W * 0.05, H * 0.95);
+    ctx.fillText(solved()
+      ? T('Blue: vernier zero. Red: lines that meet.', 'Biru: nol nonius. Merah: garis yang berimpit.')
+      : T('Blue: vernier zero. Which lines meet?', 'Biru: nol nonius. Garis mana yang berimpit?'), W * 0.05, H * 0.97);
   }
 
   function drawBalance(ctx, W, H) {
     const o = st.obj, spec = INSTR.balance;
-    const cx = W * 0.3, cy = H * 0.56, R = Math.min(W * 0.22, H * 0.33);
+    const slim = W < 640, cx = W * (slim ? 0.35 : 0.3), cy = H * 0.56, R = Math.min(W * (slim ? 0.31 : 0.22), H * 0.33);
     // dial
     ctx.fillStyle = '#f8fafc';
     ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.fill();
@@ -309,7 +314,7 @@ export function mount(rootEl) {
     ctx.fillStyle = '#334155'; ctx.beginPath(); ctx.arc(cx, cy, R * 0.06, 0, Math.PI * 2); ctx.fill();
     ctx.textBaseline = 'alphabetic';
     // pan with the object
-    const px = W * 0.72, py = H * 0.62, pw = W * 0.3;
+    const px = W * (slim ? 0.83 : 0.72), py = H * 0.62, pw = W * (slim ? 0.25 : 0.3);
     ctx.fillStyle = '#475569'; ctx.fillRect(px - pw / 2, py, pw, H * 0.03);
     ctx.fillRect(px - 8, py, 16, H * 0.25);
     ctx.fillRect(px - pw * 0.6, py + H * 0.25, pw * 1.2, H * 0.05);
@@ -323,7 +328,7 @@ export function mount(rootEl) {
     ctx.font = `bold ${Math.min(Math.max(11, H * 0.032), (ow * 0.92) / (objName.length * 0.58))}px ${SANS}`; ctx.textAlign = 'center';
     ctx.fillText(objName, px, py - oh / 2 + 4);
     ctx.fillStyle = '#cbd5e1'; ctx.font = `${Math.max(11, H * 0.03)}px ${SANS}`; ctx.textAlign = 'left';
-    if (W >= 640) ctx.fillText(T('Dial: 0–200 g, smallest division 5 g, so the uncertainty is ± 2.5 g.', 'Jarum: 0–200 g, skala terkecil 5 g, jadi ketidakpastian ± 2,5 g.'), W * 0.05, H * 0.95);
+    if (W >= 640) ctx.fillText(T('The dial goes from 0 to 200 g.', 'Skalanya dari 0 sampai 200 g.'), W * 0.05, H * 0.95);
   }
 
   function drawZoomBox(ctx, x, y, w, h, label) {
@@ -345,7 +350,7 @@ export function mount(rootEl) {
     const what = st.instr === 'balance' ? T('mass', 'massa') : st.instr === 'caliper' ? T('width', 'lebar') : T('length', 'panjang');
     ctx.fillText(T(`Read the ${what} of the ${st.obj.en}`, `Bacalah ${what} ${st.obj.id}`), W * 0.05, H * 0.1);
     ctx.fillStyle = '#94a3b8'; ctx.font = `${Math.max(11, H * 0.03)}px ${SANS}`;
-    ctx.fillText(T(`Smallest division ${spec.div} ${spec.unit} → uncertainty ± ${spec.unc} ${spec.unit}`, `Skala terkecil ${spec.div} ${spec.unit} → ketidakpastian ± ${spec.unc} ${spec.unit}`), W * 0.05, H * 0.16);
+    ctx.fillText(T(`Smallest division: ${num(spec.div)} ${spec.unit}`, `Skala terkecil: ${num(spec.div)} ${spec.unit}`), W * 0.05, H * 0.16);
 
     if (st.instr === 'ruler') drawRuler(ctx, W, H);
     else if (st.instr === 'caliper') drawCaliper(ctx, W, H);
@@ -367,8 +372,8 @@ export function mount(rootEl) {
     if (st.showAnswer) {
       ctx.fillStyle = '#fbbf24'; ctx.font = `bold ${Math.max(12, H * 0.04)}px ${MONO}`; ctx.textAlign = 'left';
       // caliper: below the vernier plate, because the zoom inset fills the space right of the stamp
-      if (st.instr === 'caliper') ctx.fillText(`${correctString()} ± ${spec.unc} ${spec.unit}`, W * 0.05, H * 0.87);
-      else ctx.fillText(`${correctString()} ± ${spec.unc} ${spec.unit}`, bx + bw + 12, by + bh * 0.68);
+      if (st.instr === 'caliper') ctx.fillText(`${correctText()} ± ${num(spec.unc)} ${spec.unit}`, W * (W < 640 ? 0.56 : 0.05), H * (W < 640 ? 0.6 : 0.87));
+      else ctx.fillText(`${correctText()} ± ${num(spec.unc)} ${spec.unit}`, bx + bw + 12, by + bh * 0.68);
     }
     ctx.textAlign = 'left';
   }
@@ -392,7 +397,7 @@ export function mount(rootEl) {
   const inLab = document.createElement('label'); inLab.textContent = T('Your reading (number only)', 'Hasil bacaanmu (angka saja)');
   const unitSpan = document.createElement('span'); unitSpan.className = 'value'; unitSpan.textContent = INSTR.ruler.unit;
   const input = document.createElement('input');
-  input.type = 'number'; input.step = 'any'; input.inputMode = 'decimal';
+  input.type = 'text'; input.autocomplete = 'off'; input.inputMode = 'decimal';
   input.placeholder = T('e.g. 47', 'mis. 47');
   input.className = 'btn'; input.style.gridColumn = '1 / -1'; input.style.width = '100%'; input.style.fontFamily = MONO;
   input.setAttribute('aria-label', inLab.textContent);
@@ -418,25 +423,23 @@ export function mount(rootEl) {
   Object.assign(convTitle.style, { margin: '0 0 var(--space-2)', fontSize: 'var(--type-md)', color: 'var(--accent, var(--color-accent))' });
   convTitle.textContent = T('Unit converter', 'Konversi satuan');
   const convRow = document.createElement('div'); convRow.className = 'ctrl-row'; convRow.style.alignItems = 'center';
-  const convIn = document.createElement('input'); convIn.type = 'number'; convIn.step = 'any'; convIn.value = '47'; convIn.className = 'btn'; convIn.style.width = '7em'; convIn.style.fontFamily = MONO;
+  const convIn = document.createElement('input'); convIn.type = 'text'; convIn.inputMode = 'decimal'; convIn.autocomplete = 'off'; convIn.value = '47'; convIn.className = 'btn'; convIn.style.width = '7em'; convIn.style.fontFamily = MONO;
   convIn.setAttribute('aria-label', T('Value to convert', 'Nilai yang dikonversi'));
   const convSel = document.createElement('select'); convSel.className = 'btn';
   convSel.setAttribute('aria-label', T('Unit', 'Satuan'));
   for (const fam of Object.keys(FAMILIES)) for (const [u] of FAMILIES[fam]) { const o = document.createElement('option'); o.value = `${fam}:${u}`; o.textContent = u; convSel.appendChild(o); }
   const useBtn = button({ label: T('Use my reading', 'Pakai bacaanku'), onClick: () => {
-    if (st.last) { convIn.value = String(st.last.reading); convSel.value = `${st.last.unit === 'g' ? 'mass' : 'length'}:${st.last.unit}`; renderConv(); }
+    if (st.last) { convIn.value = num(st.last.reading); convSel.value = `${st.last.unit === 'g' ? 'mass' : 'length'}:${st.last.unit}`; renderConv(); }
   } });
   const convOut = document.createElement('div'); convOut.style.fontFamily = MONO; convOut.style.fontSize = '0.95rem'; convOut.style.lineHeight = '1.6';
   convOut.setAttribute('role', 'status');
   function fmt(v) {
-    if (!Number.isFinite(v)) return '–';
     if (v === 0) return '0';
-    const a = Math.abs(v);
-    if (a >= 1e6 || a < 1e-4) return v.toExponential(3);
-    return String(Number(v.toPrecision(6)));
+    if (Math.abs(v) >= 1e9 || Math.abs(v) < 1e-7) return v.toExponential(3).replace('.', num(0.1).charAt(1));
+    return v.toLocaleString(getLocale() === 'id' ? 'id-ID' : 'en-US', { maximumSignificantDigits: 6 });
   }
   function renderConv() {
-    const v = Number(convIn.value);
+    const v = convIn.value.trim() === '' ? NaN : Number(convIn.value.trim().replace(',', '.'));
     const [fam, u] = convSel.value.split(':');
     const list = FAMILIES[fam];
     const f = list.find((x) => x[0] === u);
@@ -463,26 +466,29 @@ export function mount(rootEl) {
   renderConv();
 
   // ---------- lab ----------
+  const TOOL = { ruler: L('ruler', 'mistar'), caliper: L('caliper', 'jangka sorong'), balance: L('balance', 'neraca') };
   const lab = labPanel({
-    title: 'Measurement lab — reading and uncertainty',
-    filename: 'measurement-units-data.csv',
+    title: L('How exact is a reading?', 'Seberapa teliti sebuah bacaan?'),
+    filename: 'measurement-units.csv',
     columns: [
-      { key: 'instrument', label: 'Instrument' },
-      { key: 'object', label: 'Object' },
-      { key: 'reading', label: 'Reading' },
-      { key: 'unc', label: '± uncertainty' },
-      { key: 'unit', label: 'Unit' },
-      { key: 'sf', label: 'Sig. figs' },
+      { key: 'instrument', label: L('Instrument', 'Alat ukur') },
+      { key: 'object', label: L('Object', 'Benda') },
+      { key: 'reading', label: L('Reading', 'Bacaan') },
+      { key: 'unc', label: L('± uncertainty', '± ketidakpastian') },
+      { key: 'unit', label: L('Unit', 'Satuan') },
+      { key: 'sf', label: L('Significant figures', 'Angka penting') },
+      { key: 'part', label: L('Uncertainty (% of the reading)', 'Ketidakpastian (% dari bacaan)'), format: (v) => v.toFixed(1) },
     ],
     procedure: [
-      'Choose the ruler. Read the length of the object to the nearest mm, type it and press Check.',
-      'When it is correct, press Record. Note the uncertainty (± half the smallest division).',
-      'Switch to the vernier caliper and measure three objects. How many more digits can you read?',
-      'Switch to the balance and record three masses.',
-      'Use the converter to write one reading in cm and one in kg.',
+      L('Choose the ruler. The object does not always start at zero. Read both ends, type the length in mm and press Check.', 'Pilih mistar. Bendanya tidak selalu mulai dari nol. Baca kedua ujungnya, ketik panjangnya dalam mm, lalu tekan Periksa.'),
+      L('When the reading is correct, press Record. Do this for three objects.', 'Jika bacaannya benar, tekan Catat pengukuran. Lakukan untuk tiga benda.'),
+      L('Choose the vernier caliper. Read the whole millimetres at the blue line. Then find the vernier line that meets a line of the main scale: that is the tenth. Record three objects.', 'Pilih jangka sorong. Baca milimeter utuhnya di garis biru. Lalu cari garis nonius yang berimpit dengan garis skala utama: itulah persepuluhannya. Catat tiga benda.'),
+      L('Choose the balance and record three masses.', 'Pilih neraca dan catat tiga massa.'),
+      L('Compare the last column. Which reading is the most exact for its size?', 'Bandingkan kolom terakhir. Bacaan mana yang paling teliti dibandingkan ukurannya?'),
     ],
-    predict: 'Which instrument will give the most significant figures: ruler, caliper or balance? Why?',
-    source: () => (st.last ? { ...st.last } : null),
+    predict: L('You measure something of about 15 mm with a ruler and with a caliper. How many digits can you write down with each?', 'Kamu mengukur benda sekitar 15 mm dengan mistar dan dengan jangka sorong. Berapa digit yang bisa kamu tulis dengan masing-masing alat?'),
+    conclude: L('What decides the uncertainty of a reading? Why is a long object measured more exactly, in percent, than a short one with the same ruler?', 'Apa yang menentukan ketidakpastian bacaan? Mengapa benda panjang terukur lebih teliti, dalam persen, daripada benda pendek dengan mistar yang sama?'),
+    source: () => (st.last ? { ...st.last, instrument: T(TOOL[st.last.instrument].en, TOOL[st.last.instrument].id), part: st.last.unc / st.last.reading * 100 } : null),
   });
   ctrlPanel.appendChild(lab.el);
 
