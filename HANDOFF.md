@@ -480,3 +480,12 @@ Dewi warned that other agents might be working on this repo simultaneously and a
 4. New: scales for an atom and for its parts, and for a reaction before and after; a chain reaction in ten generations with fixed shares of lost neutrons (a teaching model, not a real reactor); a detector to move through the spectrum, a power meter with a filter for visible light, and an unknown star; an unknown whistle; a light gate for the moving rod and counted muons.
 5. Old links: panel=fission and panel=fusion (now panel=reaction with the reaction key), the Sirius preset, visible, area, signal rate log-fs, recon and the pause switch are gone. The lab tables have new storage names.
 6. Checked in tests/physics-measured-labs-8.spec.js. Counts: 158 complete, 140 labs without quiz or notes, 109 without a lab. Physics 71, 0, 0.
+
+### Chemistry labs, batch 1: Density, Particle Model, Separating Mixtures, Physical or Chemical Change
+
+1. Dewi approved the 140 labs of the other subjects on 27 December 2026. Order: Chemistry first, lowest grades first, about four labs per pull request. 23 chemistry labs remain (`node scripts/learning-queue.mjs chemistry`).
+2. All four are rebuilt with model.js and lib/experiment.js.
+3. Faults found. Density: the readout did the division, the unknown block was random, and a question put four fifths of the ice in the water below the oil (it is one fifth). Particle Model: both flat parts of the heating curve lasted equally long, and the Indonesian text gave the wrong number of particles in a glass of water. Separating Mixtures: the text on the screen told whether the choice was right, and distilled alcohol was pure. Physical or Chemical Change: the card named its own signs and showed new substances by a change of colour, so atoms were not conserved; the objectives said that chemical changes cannot be reversed.
+4. New: half blocks and an egg in salt water; heating with a fixed power and rounded real heat values, with an unknown substance; masses after each of up to three separating steps; open and closed weighing, and molecules with conserved atoms.
+5. Old links open the lab, but settings that belonged to the old controls are ignored. The lab tables have new storage names.
+6. Checked in tests/chemistry-measured-labs-1.spec.js. Counts: 162 complete, 136 labs without quiz or notes, 109 without a lab. Chemistry 15, 23, 7.

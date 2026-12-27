@@ -3,8 +3,8 @@ export default {
   subject: 'chemistry',
   title: { en: 'Particle Model of Matter', id: 'Model Partikel Zat' },
   description: {
-    en: 'Particles in a box with a movable piston. Turn up the temperature to see them shake, flow and finally fly free as a solid melts and boils. A thermometer, a pressure gauge that counts wall hits, and a heating curve with flat melting and boiling plateaus for water, ethanol or iron.',
-    id: 'Partikel di dalam kotak dengan piston yang bisa digeser. Naikkan suhu untuk melihat partikel bergetar, mengalir, lalu terbang bebas saat zat padat meleleh dan mendidih. Ada termometer, pengukur tekanan yang menghitung tumbukan ke dinding, dan kurva pemanasan dengan garis datar saat meleleh dan mendidih untuk air, etanol atau besi.',
+    en: 'Heat ice until it is steam and watch the particles shake, flow and fly apart while a graph draws the temperature. Find out why it stops rising twice, name an unknown substance from its graph, and see how a smaller space or a higher temperature changes the pressure of a gas.',
+    id: 'Panaskan es sampai menjadi uap dan amati partikelnya bergetar, mengalir, dan terbang terpisah sementara grafik menggambar suhunya. Cari tahu mengapa suhu dua kali berhenti naik, kenali zat misterius dari grafiknya, dan lihat bagaimana ruang yang lebih sempit atau suhu yang lebih tinggi mengubah tekanan gas.',
   },
   topics: ['states-of-matter', 'kinetic-theory', 'changes-of-state'],
   grade: [7, 8, 9],

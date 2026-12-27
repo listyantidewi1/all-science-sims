@@ -3,8 +3,8 @@ export default {
   subject: 'chemistry',
   title: { en: 'Separating Mixtures', id: 'Memisahkan Campuran' },
   description: {
-    en: 'Choose a mixture such as sand and water, salt and water or ink dyes, then try to separate it by filtering, evaporating, distilling, chromatography, a magnet or decanting. Watch the method in action and find out whether it works and what you end up with.',
-    id: 'Pilih campuran seperti pasir dan air, garam dan air, atau zat warna tinta, lalu coba pisahkan dengan penyaringan, penguapan, distilasi, kromatografi, magnet, atau dekantasi. Lihat caranya bekerja dan cari tahu apakah berhasil dan apa yang kamu dapatkan.',
+    en: 'Get sand, salt, iron, alcohol and dyes back out of their mixtures. Choose up to three steps, such as filtering, evaporating, distilling or using a magnet, and check with a balance what ended up where. Find out why filter paper stops sand but not salt.',
+    id: 'Dapatkan kembali pasir, garam, besi, alkohol, dan zat warna dari campurannya. Pilih sampai tiga langkah, seperti menyaring, menguapkan, menyuling, atau memakai magnet, lalu periksa dengan timbangan apa yang berakhir di mana. Cari tahu mengapa kertas saring menahan pasir tetapi tidak garam.',
   },
   topics: ['mixtures', 'separation-techniques'],
   grade: [7, 8, 9],
