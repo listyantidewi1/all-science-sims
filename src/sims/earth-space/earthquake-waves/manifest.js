@@ -3,8 +3,8 @@ export default {
   subject: 'earth-space',
   title: { en: 'Earthquake Waves', id: 'Gelombang Gempa' },
   description: {
-    en: 'Place an earthquake on a map and watch P and S waves spread out at different speeds. Three seismograph stations record when each wave arrives. Use the S−P time gap to find the distance to each station, draw three circles, and locate the epicentre — or hide it and solve the mystery.',
-    id: 'Letakkan gempa di peta dan lihat gelombang P dan S menyebar dengan kecepatan berbeda. Tiga stasiun seismograf mencatat kapan tiap gelombang tiba. Gunakan selisih waktu S−P untuk mencari jarak ke tiap stasiun, gambar tiga lingkaran, dan temukan episentrum — atau sembunyikan dan pecahkan misterinya.',
+    en: 'Place an earthquake and see when its P and S waves reach three stations. Mark both arrivals on the seismograms, find out how many kilometres each second stands for, and then locate three mystery quakes, one of them deep below the ground.',
+    id: 'Letakkan sebuah gempa dan lihat kapan gelombang P dan S-nya mencapai tiga stasiun. Tandai kedua kedatangan pada seismogram, cari tahu berapa kilometer untuk setiap sekon, lalu temukan letak tiga gempa misteri, salah satunya jauh di bawah tanah.',
   },
   topics: ['earthquakes', 'seismic-waves', 'geology'],
   grade: [7, 8, 9],

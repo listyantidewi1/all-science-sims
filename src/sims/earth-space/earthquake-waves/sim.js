@@ -1,273 +1,85 @@
-import { createCanvas, loop } from '../../../lib/canvas.js';
-import { slider, toggle, button, select, row } from '../../../lib/controls.js';
-import { dragHandle } from '../../../lib/handle.js';
-import { labPanel } from '../../../lib/lab.js';
-import { getLocale } from '../../../i18n/index.js';
+import { P, S, WIDE, HIGH, SECONDS, STATIONS, quake, shake } from './model.js';
+import { experiment, L, T, fmt, range, choice, column, blue, gold, mint, rose, ink, faint, grid } from '../../../lib/experiment.js';
 
-const T = (en, id) => (getLocale() === 'id' ? id : en);
-const MAP_W = 600, MAP_H = 400;          // km
-const V_P = 8, V_S = 4;                  // km/s (simple round numbers)
-const T_MAX = 150;                       // seconds shown on each seismogram
-const STATIONS = [
-  { name: 'A', x: 120, y: 300, color: '#0ea5e9' },
-  { name: 'B', x: 480, y: 320, color: '#10b981' },
-  { name: 'C', x: 300, y: 90, color: '#fbbf24' },
-];
-const FONT = 'ui-monospace, Menlo, Consolas, monospace';
-
-export function mount(rootEl) {
-  const canvasWrap = document.createElement('div');
-  rootEl.appendChild(canvasWrap);
-  const ctrlPanel = document.createElement('div');
-  ctrlPanel.className = 'sim-controls';
-  rootEl.appendChild(ctrlPanel);
-  const cv = createCanvas(canvasWrap, { aspect: 16 / 9 });
-
-  const state = {
-    epi: { x: 330, y: 220 },
-    t: 0, running: false, speed: 10,
-    mystery: false, radii: [0, 0, 0], found: false, labIdx: 0,
-  };
-  let map = null; // { x, y, w, h, s } screen rect and km->px scale
-
-  const dist = (st) => Math.hypot(st.x - state.epi.x, st.y - state.epi.y);
-  const tP = (st) => dist(st) / V_P;
-  const tS = (st) => dist(st) / V_S;
-  const toPx = (kx, ky) => ({ x: map.x + kx * map.s, y: map.y + ky * map.s });
-  const toKm = (px, py) => ({ x: (px - map.x) / map.s, y: (py - map.y) / map.s });
-
-  function resetQuake() { state.t = 0; state.running = false; state.radii = [0, 0, 0]; state.found = false; }
-  function checkFound() {
-    state.found = STATIONS.every((st, i) => Math.abs(state.radii[i] - dist(st)) < 0.06 * dist(st) + 6);
-  }
-
-  function layout() {
-    const W = cv.width, H = cv.height;
-    const w = W * 0.58 - 30, h = H - 50;
-    const s = Math.min(w / MAP_W, h / MAP_H);
-    map = { x: 20, y: 40, w: MAP_W * s, h: MAP_H * s, s };
-  }
-
-  function wiggle(st, t) {
-    const p = tP(st), s = tS(st);
-    let a = 0;
-    if (t > p) a += 5 * Math.sin((t - p) * 4) * Math.exp(-(t - p) / 15);
-    if (t > s) a += 16 * Math.sin((t - s) * 3) * Math.exp(-(t - s) / 25);
-    return a;
-  }
-
-  function draw() {
-    const ctx = cv.ctx, W = cv.width, H = cv.height;
-    if (W <= 0 || H <= 0) return;
-    layout();
-    ctx.fillStyle = '#0b1220';
-    ctx.fillRect(0, 0, W, H);
-
-    // ---- Map ----
-    ctx.fillStyle = '#1e293b';
-    ctx.fillRect(map.x, map.y, map.w, map.h);
-    ctx.strokeStyle = 'rgba(120,130,150,0.25)';
-    ctx.lineWidth = 1;
-    for (let k = 100; k < MAP_W; k += 100) { const p = toPx(k, 0); ctx.beginPath(); ctx.moveTo(p.x, map.y); ctx.lineTo(p.x, map.y + map.h); ctx.stroke(); }
-    for (let k = 100; k < MAP_H; k += 100) { const p = toPx(0, k); ctx.beginPath(); ctx.moveTo(map.x, p.y); ctx.lineTo(map.x + map.w, p.y); ctx.stroke(); }
-    ctx.fillStyle = 'rgba(255,255,255,0.7)';
-    ctx.font = `bold 12px ${FONT}`;
-    ctx.textAlign = 'left';
-    ctx.fillText(T('Map — each square is 100 km', 'Peta — tiap kotak 100 km'), map.x, map.y - 10);
-
-    // Wave rings
-    const e = toPx(state.epi.x, state.epi.y);
-    ctx.save();
-    ctx.beginPath(); ctx.rect(map.x, map.y, map.w, map.h); ctx.clip();
-    if (state.t > 0) {
-      ctx.lineWidth = 3;
-      ctx.strokeStyle = '#f87171';
-      ctx.beginPath(); ctx.arc(e.x, e.y, V_P * state.t * map.s, 0, Math.PI * 2); ctx.stroke();
-      ctx.strokeStyle = '#a855f7';
-      ctx.beginPath(); ctx.arc(e.x, e.y, V_S * state.t * map.s, 0, Math.PI * 2); ctx.stroke();
-      ctx.lineWidth = 1;
-    }
-    // Distance circles
-    STATIONS.forEach((st, i) => {
-      const r = state.radii[i];
-      if (r <= 0) return;
-      const p = toPx(st.x, st.y);
-      ctx.strokeStyle = st.color;
-      ctx.setLineDash([6, 4]);
-      ctx.lineWidth = 2;
-      ctx.beginPath(); ctx.arc(p.x, p.y, r * map.s, 0, Math.PI * 2); ctx.stroke();
-      ctx.setLineDash([]);
-      ctx.fillStyle = st.color;
-      ctx.font = `bold 11px ${FONT}`;
-      ctx.fillText(`r = ${r.toFixed(0)} km`, p.x + r * map.s + 12, p.y - 10);
-    });
-    ctx.restore();
-
-    // Epicentre star
-    if (!state.mystery || state.found) {
-      ctx.fillStyle = '#ef4444';
-      ctx.beginPath();
-      for (let k = 0; k < 10; k++) {
-        const ang = -Math.PI / 2 + k * Math.PI / 5, rr = k % 2 === 0 ? 11 : 5;
-        ctx.lineTo(e.x + rr * Math.cos(ang), e.y + rr * Math.sin(ang));
-      }
-      ctx.closePath(); ctx.fill();
-    }
-    // Stations + handles
-    STATIONS.forEach((st, i) => {
-      const p = toPx(st.x, st.y);
-      ctx.fillStyle = st.color;
-      ctx.beginPath(); ctx.moveTo(p.x, p.y - 9); ctx.lineTo(p.x + 9, p.y + 7); ctx.lineTo(p.x - 9, p.y + 7); ctx.closePath(); ctx.fill();
-      ctx.fillStyle = '#fff';
-      ctx.font = `bold 12px ${FONT}`;
-      ctx.fillText(st.name, p.x + 12, p.y + 4);
-      const hx = p.x + state.radii[i] * map.s;
-      ctx.fillStyle = '#fff';
-      ctx.beginPath(); ctx.arc(hx, p.y, 6, 0, Math.PI * 2); ctx.fill();
-      ctx.strokeStyle = st.color; ctx.lineWidth = 2; ctx.stroke();
-    });
-
-    // Status box
-    ctx.fillStyle = 'rgba(0,0,0,0.6)';
-    ctx.fillRect(map.x, map.y + map.h + 6, map.w, 34);
-    ctx.fillStyle = '#fff';
-    ctx.font = `12px ${FONT}`;
-    const line = state.found
-      ? T('Epicentre found! The three circles cross at one point.', 'Episentrum ditemukan! Tiga lingkaran berpotongan di satu titik.')
-      : state.mystery
-        ? T('Mystery: drag each circle handle until all three cross.', 'Misteri: geser pegangan lingkaran sampai ketiganya berpotongan.')
-        : T('Click the map to move the quake. P wave 8 km/s, S wave 4 km/s.', 'Klik peta untuk memindahkan gempa. Gelombang P 8 km/s, S 4 km/s.');
-    ctx.fillText(line, map.x + 8, map.y + map.h + 20);
-    ctx.fillText(`t = ${state.t.toFixed(0)} s     ${T('distance ≈ 8 km/s × (S − P)', 'jarak ≈ 8 km/s × (S − P)')}`, map.x + 8, map.y + map.h + 34);
-
-    // ---- Seismograms ----
-    const sx = map.x + map.w + 24, sw = W - sx - 16;
-    const rowH = (H - 60) / 3;
-    STATIONS.forEach((st, i) => {
-      const y0 = 40 + i * rowH, mid = y0 + rowH * 0.55;
-      ctx.fillStyle = 'rgba(255,255,255,0.04)';
-      ctx.fillRect(sx, y0, sw, rowH - 8);
-      ctx.fillStyle = st.color;
-      ctx.font = `bold 12px ${FONT}`;
-      ctx.fillText(`${T('Station', 'Stasiun')} ${st.name}`, sx + 6, y0 + 14);
-      const tx = (t) => sx + (t / T_MAX) * sw;
-      ctx.strokeStyle = 'rgba(120,130,150,0.4)';
-      ctx.beginPath(); ctx.moveTo(sx, mid); ctx.lineTo(sx + sw, mid); ctx.stroke();
-      ctx.fillStyle = 'rgba(120,130,150,0.8)';
-      ctx.font = `10px ${FONT}`;
-      for (let t = 0; t <= T_MAX; t += 30) ctx.fillText(`${t}s`, tx(t) - 6, y0 + rowH - 12);
-      ctx.strokeStyle = '#fff';
-      ctx.lineWidth = 1.5;
-      ctx.beginPath();
-      const amp = rowH * 0.018;
-      for (let t = 0; t <= Math.min(state.t, T_MAX); t += 0.25) {
-        const yy = mid - wiggle(st, t) * amp;
-        if (t === 0) ctx.moveTo(tx(t), yy); else ctx.lineTo(tx(t), yy);
-      }
-      ctx.stroke();
-      const marks = [[tP(st), '#f87171', 'P'], [tS(st), '#a855f7', 'S']];
-      for (const [tm, col, lab] of marks) {
-        if (state.t < tm || tm > T_MAX) continue;
-        ctx.strokeStyle = col; ctx.setLineDash([3, 3]);
-        ctx.beginPath(); ctx.moveTo(tx(tm), y0 + 18); ctx.lineTo(tx(tm), y0 + rowH - 22); ctx.stroke();
-        ctx.setLineDash([]);
-        ctx.fillStyle = col; ctx.font = `bold 11px ${FONT}`;
-        ctx.fillText(`${lab} ${tm.toFixed(0)}s`, tx(tm) + 3, y0 + 28 + (lab === 'S' ? 12 : 0));
-      }
-      if (state.t >= tS(st)) {
-        ctx.fillStyle = '#fff'; ctx.font = `11px ${FONT}`;
-        ctx.textAlign = 'right';
-        ctx.fillText(`S − P = ${(tS(st) - tP(st)).toFixed(0)} s`, sx + sw - 6, y0 + 14);
-        ctx.textAlign = 'left';
-      }
-    });
-    ctx.lineWidth = 1;
-  }
-
-  // ---- Dragging: circle handles and the epicentre ----
-  const drag = dragHandle(cv.canvas, {
-    hitTest(px, py) {
-      if (!map) return null;
-      for (let i = 0; i < STATIONS.length; i++) {
-        const p = toPx(STATIONS[i].x, STATIONS[i].y);
-        if (Math.hypot(px - (p.x + state.radii[i] * map.s), py - p.y) < 12) return i;
-      }
-      if (!state.mystery && px >= map.x && px <= map.x + map.w && py >= map.y && py <= map.y + map.h) return 'epi';
-      return null;
-    },
-    onStart(id, px, py) { if (id === 'epi') moveEpi(px, py); },
-    onDrag(id, px, py) {
-      if (id === 'epi') { moveEpi(px, py); return; }
-      const p = toPx(STATIONS[id].x, STATIONS[id].y);
-      state.radii[id] = Math.max(0, Math.min(700, Math.hypot(px - p.x, py - p.y) / map.s));
-      checkFound();
-    },
-    handles: () => (map ? STATIONS.map((st, i) => {
-      const p = toPx(st.x, st.y);
-      return { id: i, x: p.x + state.radii[i] * map.s, y: p.y, label: `${T('Circle radius, station', 'Jari-jari lingkaran, stasiun')} ${st.name}` };
-    }) : []),
-    cursor: 'crosshair', hoverCursor: null,
+const none = '–', one = (v) => fmt(v, 1), own = (s) => s.quake === 'own', NAMES = { a: 'A', b: 'B', c: 'C' };
+const QUAKES = { own: L('one that you place', 'yang kamu letakkan'), one: L('mystery quake 1', 'gempa misteri 1'), two: L('mystery quake 2', 'gempa misteri 2'), three: L('mystery quake 3', 'gempa misteri 3') };
+// Map and seismograms stand side by side on a wide screen and below each other on a phone.
+function places(w, h) {
+  const wide = w > 560, size = wide ? Math.min((w * 0.53 - 30) / WIDE, (h - 50) / HIGH) : Math.min((w - 34) / WIDE, (h * 0.55 - 26) / HIGH);
+  const map = { x: wide ? 28 : (w - WIDE * size) / 2 + 9, y: wide ? (h - HIGH * size) / 2 - 6 : 9, size }, low = map.y + HIGH * size;
+  return { map, low, X: (x) => map.x + x * size, Y: (y) => low - y * size, trace: wide ? { left: w * 0.56, right: w - 10, top: 16, low: h - 34 } : { left: 24, right: w - 8, top: low + 22, low: h - 34 } };
+}
+const time = (trace, t) => trace.left + (trace.right - trace.left) * t / SECONDS;
+function draw({ ctx, w, h, line, dot, label }, s, r) {
+  const { map, low, X, Y, trace } = places(w, h), color = { a: gold, b: mint, c: '#c7a6ff' };
+  ctx.save(); ctx.beginPath(); ctx.rect(map.x, map.y, WIDE * map.size, HIGH * map.size); ctx.fillStyle = '#17324a'; ctx.fill(); ctx.clip();
+  for (let x = 0; x <= WIDE; x += 20) line([[X(x), Y(0)], [X(x), Y(HIGH)]], grid, 1); for (let y = 0; y <= HIGH; y += 20) line([[X(0), Y(y)], [X(WIDE), Y(y)]], grid, 1);
+  if (r.own) for (const [speed, c] of [[P, blue], [S, rose]]) { const path = speed * r.now; if (path > r.depth) dot(X(r.x), Y(r.y), Math.sqrt(path ** 2 - r.depth ** 2) * map.size, null, c, 3); }
+  for (const k of ['a', 'b', 'c']) if (s[k]) dot(X(STATIONS[k][0]), Y(STATIONS[k][1]), s[k] * map.size, null, color[k], 2);
+  ctx.restore();
+  for (const [k, [x, y]] of Object.entries(STATIONS)) { ctx.beginPath(); ctx.moveTo(X(x), Y(y) - 7); ctx.lineTo(X(x) + 7, Y(y) + 6); ctx.lineTo(X(x) - 7, Y(y) + 6); ctx.fillStyle = color[k]; ctx.fill(); label(NAMES[k], X(x) + 14, Y(y) - 2, color[k], 'center', 14); }
+  if (r.own) { dot(X(r.x), Y(r.y), 6, rose, ink, 2); }
+  for (let x = 0; x <= WIDE; x += 40) label(String(x), X(x), low + 9, faint, 'center', 11); for (let y = 40; y <= HIGH; y += 40) label(String(y), map.x - 4, Y(y), faint, 'right', 11);
+  label('km', map.x - 4, Y(0) - 6, faint, 'right', 11);
+  const tall = (trace.low - trace.top) / 3;
+  for (let t = 0; t <= SECONDS; t += 1) line([[time(trace, t), trace.low], [time(trace, t), trace.low + (t % 5 ? 3 : 7)]], faint, 1);
+  for (let t = 0; t <= SECONDS; t += 5) line([[time(trace, t), trace.top], [time(trace, t), trace.low]], t % 10 ? 'rgba(41,65,94,0.5)' : grid, 1);
+  for (let t = 0; t <= SECONDS; t += 10) label(String(t), time(trace, t), trace.low + 15, faint, 'center', 11);
+  label(T('clock (s)', 'jam (s)'), trace.right, trace.low + 27, faint, 'right', 11);
+  Object.keys(STATIONS).forEach((k, i) => {
+    const middle = trace.top + tall * (i + 0.5), points = [], chosen = s.station === k;
+    for (let t = 0; t <= r.now + 1e-9; t += 0.1) points.push([time(trace, t), middle - shake(r.arrivals[k], t) * tall * 0.44]);
+    if (chosen) { ctx.fillStyle = 'rgba(255,255,255,0.05)'; ctx.fillRect(trace.left, trace.top + tall * i, trace.right - trace.left, tall); }
+    if (points.length > 1) line(points, color[k], chosen ? 1.8 : 1.2); label(NAMES[k], trace.left - 11, middle, color[k], 'center', 14);
+    if (chosen) for (const [t, c, name] of [[s.tp, blue, 'P'], [s.ts, rose, 'S']]) { line([[time(trace, t), trace.top + tall * i], [time(trace, t), trace.top + tall * (i + 1)]], c, 2); label(name, time(trace, t) + (name === 'P' ? -7 : 8), trace.top + tall * i + 8, c, 'center', 12); }
   });
-  function moveEpi(px, py) {
-    const k = toKm(px, py);
-    state.epi = { x: Math.max(0, Math.min(MAP_W, k.x)), y: Math.max(0, Math.min(MAP_H, k.y)) };
-    resetQuake();
-  }
+}
+const mark = (key) => ({
+  sideways: true,
+  handle: (s, r, w, h) => { const { trace } = places(w, h), i = 'abc'.indexOf(s.station); return { x: time(trace, s[key]), y: trace.top + (trace.low - trace.top) * (i + (key === 'tp' ? 0.3 : 0.75)) / 3, label: key === 'tp' ? T('P mark', 'Tanda P') : T('S mark', 'Tanda S') }; },
+  move: (x, y, s, w, h) => { const { trace } = places(w, h); return { [key]: (x - trace.left) / (trace.right - trace.left) * SECONDS }; },
+});
+const circle = (k) => ({ ...range(k, L(`Circle around ${NAMES[k]}: radius (km)`, `Lingkaran di sekitar ${NAMES[k]}: jari-jari (km)`), 0, 220, 1, 0), format: String, visible: (s) => s.station === k });
 
-  // ---- Controls ----
-  const quakeBtn = button({ label: T('Quake!', 'Gempa!'), primary: true, onClick: () => { state.t = 0; state.running = true; state.radii = [0, 0, 0]; state.found = false; } });
-  const locateBtn = button({ label: T('Locate (draw circles)', 'Temukan (gambar lingkaran)'), onClick: () => {
-    STATIONS.forEach((st, i) => { if (state.t >= tS(st)) state.radii[i] = 8 * (tS(st) - tP(st)); });
-    checkFound();
-  } });
-  const newBtn = button({ label: T('New mystery quake', 'Gempa misteri baru'), onClick: () => {
-    state.epi = { x: 60 + Math.random() * (MAP_W - 120), y: 50 + Math.random() * (MAP_H - 100) };
-    state.mystery = true; mysteryT.value = true; resetQuake();
-  } });
-  const resetBtn = button({ label: { en: 'Reset', id: 'Atur ulang' }, onClick: resetQuake });
-  const mysteryT = toggle({ label: T('Mystery mode (hide epicentre)', 'Mode misteri (sembunyikan episentrum)'), key: 'mystery', value: false,
-    onChange: (v) => { state.mystery = v; state.found = false; } });
-  const speedS = slider({ label: T('Playback speed (×)', 'Kecepatan putar (×)'), key: 'speed', min: 2, max: 30, step: 1, value: 10,
-    onInput: (v) => { state.speed = v; } });
-  const stationSel = select({ label: T('Station for the lab table', 'Stasiun untuk tabel lab'), key: 'station',
-    options: STATIONS.map((st, i) => ({ value: String(i), label: `${T('Station', 'Stasiun')} ${st.name}` })), value: '0',
-    onChange: (v) => { state.labIdx = Number(v); } });
-  ctrlPanel.append(row(quakeBtn, locateBtn, newBtn, resetBtn), mysteryT.el, speedS.el, stationSel.el);
-
-  const lab = labPanel({
-    title: T('Epicentre lab', 'Lab episentrum'),
-    filename: 'earthquake-waves-lab.csv',
-    columns: [
-      { key: 'station', label: T('station', 'stasiun') },
-      { key: 'tP', label: T('P arrival (s)', 'P tiba (s)'), format: (v) => v.toFixed(0) },
-      { key: 'tS', label: T('S arrival (s)', 'S tiba (s)'), format: (v) => v.toFixed(0) },
-      { key: 'gap', label: 'S − P (s)', format: (v) => v.toFixed(0) },
-      { key: 'd', label: T('distance (km)', 'jarak (km)'), format: (v) => v.toFixed(0) },
+export function mount(root) {
+  return experiment(root, {
+    id: 'earthquake-waves',
+    fields: [
+      choice('quake', L('Earthquake', 'Gempa'), QUAKES),
+      { ...range('x', L('Quake: km from the left edge', 'Gempa: km dari tepi kiri'), 20, 220, 1, 90), format: String, visible: own },
+      { ...range('y', L('Quake: km from the lower edge', 'Gempa: km dari tepi bawah'), 20, 140, 1, 60), format: String, visible: own },
+      { ...range('depth', L('Depth of the quake (km)', 'Kedalaman gempa (km)'), 0, 60, 5, 0), format: String, visible: own },
+      choice('station', L('Station', 'Stasiun'), { a: L('A', 'A'), b: L('B', 'B'), c: L('C', 'C') }),
+      { ...range('tp', L('P mark (s)', 'Tanda P (s)'), 0, SECONDS, 0.2, 3), format: one },
+      { ...range('ts', L('S mark (s)', 'Tanda S (s)'), 0, SECONDS, 0.2, 6), format: one },
+      circle('a'), circle('b'), circle('c'),
     ],
-    procedure: [
-      T('Press Quake! and watch the red P ring race ahead of the purple S ring.', 'Tekan Gempa! dan lihat lingkaran P merah berlari mendahului lingkaran S ungu.'),
-      T('Wait until both waves reach station A. Pick station A and record.', 'Tunggu sampai kedua gelombang tiba di stasiun A. Pilih stasiun A dan rekam.'),
-      T('Repeat for B and C. Estimate distance ≈ 8 km/s × (S − P). Times and distances are rounded separately, so your estimate may differ by a few kilometres.', 'Ulangi untuk B dan C. Taksir jarak ≈ 8 km/s × (S − P). Waktu dan jarak dibulatkan terpisah sehingga hasilmu bisa berbeda beberapa kilometer.'),
-      T('Set the radii for A and B. How many crossing points do you see? Add C to test your choices.', 'Atur jari-jari untuk A dan B. Berapa titik potong yang kamu lihat? Tambahkan C untuk menguji pilihanmu.'),
-      T('Press New mystery quake, then Quake! Find the hidden epicentre.', 'Tekan Gempa misteri baru, lalu Gempa! Temukan episentrum tersembunyi.'),
+    timeline: { seconds: 20, initial: 100, keep: ['quake', 'x', 'y', 'depth', 'station', 'tp', 'ts', 'a', 'b', 'c'], label: L('Time', 'Waktu') },
+    limit: (s, key) => (s.ts >= s.tp ? {} : key === 'tp' ? { ts: s.tp } : { tp: s.ts }),
+    model: quake,
+    draw,
+    drag: [
+      { handle: (s, r, w, h) => (own(s) ? { x: places(w, h).X(s.x), y: places(w, h).Y(s.y), label: T('Earthquake', 'Gempa') } : {}), move: (x, y, s, w, h) => { const { map, low } = places(w, h); return { x: (x - map.x) / map.size, y: (low - y) / map.size }; } },
+      mark('tp'), mark('ts'),
     ],
-    predict: T('If a station is twice as far away, will the S − P gap be twice as long? Why?', 'Jika sebuah stasiun dua kali lebih jauh, apakah selisih S − P menjadi dua kali lebih lama? Mengapa?'),
-    conclude: T('Use your three distances to explain your choice. Can the map tell you the depth of the focus?', 'Gunakan ketiga jarak untuk menjelaskan pilihanmu. Apakah peta menunjukkan kedalaman hiposentrum?'),
-    source: () => {
-      const st = STATIONS[state.labIdx];
-      if (state.t < tS(st)) return null;
-      return { station: st.name, tP: tP(st), tS: tS(st), gap: tS(st) - tP(st), d: dist(st) };
+    describe: (s, r) => [[T('Clock: ', 'Jam: ') + one(r.now) + ' s', ink], [T('Station ', 'Stasiun ') + NAMES[s.station] + ': ' + T('P mark ', 'tanda P ') + one(s.tp) + ' s, ' + T('S mark ', 'tanda S ') + one(s.ts) + ' s', blue]],
+    note: (s) => (own(s) ? L('The clock starts with the quake. Blue ring: P wave. Red ring: S wave. Drag the red dot on the map and put the two marks where the shaking of the chosen station begins and where it suddenly grows.', 'Jam mulai berjalan saat gempa terjadi. Lingkaran biru: gelombang P. Lingkaran merah: gelombang S. Geser titik merah di peta dan letakkan kedua tanda di tempat getaran stasiun pilihanmu mulai dan di tempat getarannya tiba-tiba membesar.')
+      : L('Only the three seismograms are known. The clock was already running when the quake began. Set a circle around each station.', 'Hanya ketiga seismogram yang diketahui. Jam sudah berjalan ketika gempa dimulai. Atur satu lingkaran di sekitar setiap stasiun.')),
+    lab: {
+      title: L('Where was the earthquake?', 'Di mana gempanya?'),
+      predict: L('Thunder comes after lightning. What will change on the seismogram if the quake is twice as far away?', 'Guntur datang setelah kilat. Apa yang berubah pada seismogram jika gempanya dua kali lebih jauh?'),
+      procedure: [
+        L('Your own quake, depth 0: put the P and S marks for station A and record. Do this for five places at different distances.', 'Gempamu sendiri, kedalaman 0: pasang tanda P dan S untuk stasiun A lalu catat. Lakukan untuk lima tempat dengan jarak berbeda.'),
+        L('Look at the graph. How many kilometres belong to each second between P and S? Work out both speeds as well.', 'Lihat grafiknya. Berapa kilometer untuk setiap sekon di antara P dan S? Hitung juga kedua kecepatannya.'),
+        L('Mystery quakes 1 and 2: record A, B and C. Turn each time difference into a distance and set the three circles. Read the place from the map.', 'Gempa misteri 1 dan 2: catat A, B, dan C. Ubah setiap selisih waktu menjadi jarak dan atur ketiga lingkaran. Baca tempatnya di peta.'),
+        L('When did mystery quake 1 begin on the clock?', 'Pada pukul berapa di jam itu gempa misteri 1 dimulai?'),
+        L('Put your own quake right below station A and record depths of 0, 30 and 60 km. What does the time difference really measure?', 'Letakkan gempamu tepat di bawah stasiun A dan catat kedalaman 0, 30, dan 60 km. Apa yang sebenarnya diukur oleh selisih waktu itu?'),
+        L('Mystery quake 3: do the circles meet in one point? What does that tell you?', 'Gempa misteri 3: apakah lingkarannya bertemu di satu titik? Apa artinya?'),
+      ],
+      columns: [['quake', L('Quake', 'Gempa')], ['station', L('Station', 'Stasiun')], ['depth', L('Depth (km)', 'Kedalaman (km)')], ['map', L('Distance on the map (km)', 'Jarak di peta (km)'), (v) => fmt(v, 0)], ['tp', L('P (s)', 'P (s)'), one], ['ts', L('S (s)', 'S (s)'), one], ['gap', L('S − P (s)', 'S − P (s)'), one], ['circle', L('Circle (km)', 'Lingkaran (km)')]].map(([key, name, show = String]) => ({ ...column(key, name), format: (v) => (typeof v === 'number' ? show(v) : v) })),
+      graph: { x: 'gap', y: 'map' },
+      measure: (s, r) => ({ quake: own(s) ? T('own', 'sendiri') : { one: 1, two: 2, three: 3 }[s.quake], station: NAMES[s.station], depth: own(s) ? s.depth : '?', map: own(s) ? r.at.map : '?', tp: s.tp, ts: s.ts, gap: r.gap, circle: s[s.station] || none }),
+      conclude: L('Explain to a friend how three seismograms are enough to find a place nobody has seen. Which of your numbers is the least certain?', 'Jelaskan kepada teman bagaimana tiga seismogram cukup untuk menemukan tempat yang tidak dilihat siapa pun. Angkamu yang mana yang paling tidak pasti?'),
     },
   });
-  ctrlPanel.appendChild(lab.el);
-
-  const animator = loop((dt) => {
-    if (state.running) {
-      state.t += dt * state.speed;
-      if (state.t >= T_MAX) { state.t = T_MAX; state.running = false; }
-    }
-    draw();
-  });
-  animator.start();
-  return () => { animator.stop(); drag.destroy(); cv.destroy(); };
 }
