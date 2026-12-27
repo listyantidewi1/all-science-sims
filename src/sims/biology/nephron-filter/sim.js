@@ -1,336 +1,100 @@
-import { createCanvas, loop } from '../../../lib/canvas.js';
-import { slider, toggle, button, row } from '../../../lib/controls.js';
-import { labPanel } from '../../../lib/lab.js';
-import { getLocale } from '../../../i18n/index.js';
+import { probe, sugar, PLACES, STOPS } from './model.js';
+import { experiment, L, T, fmt, range, choice, column, blue, gold, mint, ink, faint } from '../../../lib/experiment.js';
 
-const T = (en, id) => (getLocale() === 'id' ? id : en);
-const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
-
-// Daily-balance model (both kidneys together).
-const GFR = 180;            // L/day of filtrate
-const TM_GLUCOSE = 1800;    // mmol/day maximum glucose reabsorption (threshold 10 mmol/L)
-const SOLUTE_LOAD = 600;    // mOsm/day of urea + salts that must leave in the urine
-function kidney(intake, glucose, adh) {
-  const filteredGlc = GFR * glucose;
-  const glcOut = Math.max(0, filteredGlc - TM_GLUCOSE);
-  const need = clamp(intake + 0.3 - 0.9, 0.5, 20);      // intake + metabolic water − sweat/breath
-  let V = adh ? need : Math.max(need, GFR * 0.15 * 0.5);  // without ADH half of the distal flow escapes
-  V += glcOut / 300;                                      // osmotic diuresis
-  const osm = clamp((SOLUTE_LOAD + glcOut) / V, 50, 1200);
-  return { V, osm, glcOut, glcConc: glcOut / V, waterReab: 100 * (1 - V / GFR) };
-}
-
-// Tubule path in unit coordinates (x of 0..0.66 is the diagram area).
-const TUBULE = [
-  { to: [0.19, 0.27], tag: 'capsule' },
-  { to: [0.24, 0.31], tag: 'pct' }, { to: [0.28, 0.26], tag: 'pct' }, { to: [0.32, 0.32], tag: 'pct' }, { to: [0.36, 0.27], tag: 'pct' }, { to: [0.40, 0.33], tag: 'pct' },
-  { to: [0.42, 0.40], tag: 'desc' }, { to: [0.42, 0.84], tag: 'desc' },
-  { to: [0.45, 0.88], tag: 'turn' },
-  { to: [0.48, 0.84], tag: 'asc' }, { to: [0.48, 0.40], tag: 'asc' },
-  { to: [0.50, 0.33], tag: 'dct' }, { to: [0.54, 0.28], tag: 'dct' }, { to: [0.58, 0.33], tag: 'dct' }, { to: [0.62, 0.28], tag: 'dct' },
-  { to: [0.64, 0.34], tag: 'cd' }, { to: [0.64, 0.90], tag: 'cd' },
-  { to: [0.64, 0.97], tag: 'urine' },
-];
-const TUBULE_START = [0.19, 0.265];
-// Blood path: afferent arteriole → glomerulus squiggle → efferent → peritubular capillary → vein.
-const BLOOD = [
-  { to: [0.13, 0.20] }, { to: [0.17, 0.19] }, { to: [0.22, 0.24] }, { to: [0.16, 0.24] }, { to: [0.22, 0.19] },
-  { to: [0.26, 0.15] }, { to: [0.31, 0.10] }, { to: [0.56, 0.10] }, { to: [0.56, 0.80] }, { to: [0.60, 0.85] }, { to: [0.66, 0.88] },
-];
-const BLOOD_START = [0.02, 0.20];
-const CAPILLARY = [[0.26, 0.15], [0.31, 0.10], [0.56, 0.10], [0.56, 0.80]]; // where reabsorbed particles go
-const TYPES = {
-  water:   { color: '#60a5fa', r: 1.0, small: true },
-  glucose: { color: '#facc15', r: 1.3, small: true },
-  salt:    { color: '#f1f5f9', r: 0.9, small: true },
-  urea:    { color: '#a16207', r: 1.0, small: true },
-  protein: { color: '#c084fc', r: 1.9, small: false },
-  cell:    { color: '#ef4444', r: 2.6, small: false },
+const say = (v) => T(v.en, v.id), none = '–', whole = (v) => fmt(v, 0), short = (v) => fmt(v, v < 10 ? 1 : 0);
+const NAMES = {
+  blood: L('blood before the filter', 'darah sebelum penyaring'), filtrate: L('fluid behind the filter', 'cairan di balik penyaring'), first: L('end of the first coil', 'ujung lilitan pertama'),
+  bend: L('bend of the loop', 'lekukan lengkung'), loop: L('end of the loop', 'ujung lengkung'), urine: L('urine', 'urine'),
 };
+const PERSONS = { normal: L('healthy, drinks normally', 'sehat, minum seperti biasa'), dry: L('healthy, hot day, hardly drinks', 'sehat, hari panas, hampir tidak minum'), wet: L('healthy, drinks very much', 'sehat, minum sangat banyak'), sugar: L('untreated diabetes', 'diabetes yang tidak diobati'), x: L('patient X, always thirsty', 'pasien X, selalu haus') };
+const SHORT = { normal: L('normal', 'biasa'), dry: L('hot day', 'hari panas'), wet: L('drinks much', 'banyak minum'), sugar: L('diabetes', 'diabetes'), x: 'X' };
 
-function buildPath(start, pts) {
-  const segs = []; let total = 0; let from = start;
-  for (const p of pts) {
-    const len = Math.hypot((p.to[0] - from[0]) * 16, (p.to[1] - from[1]) * 9);
-    segs.push({ from, to: p.to, tag: p.tag || 'blood', start: total, len }); total += len; from = p.to;
-  }
-  return { segs, total };
+// One tubule in units of the picture, from the filter to the end of the duct; `at` gives the place that is reached there.
+const WAY = [
+  [0.03, 0.17], [0.09, 0.15, 'blood'], [0.13, 0.2], [0.17, 0.12], [0.2, 0.2, 'filtrate'], [0.27, 0.22], [0.3, 0.12], [0.35, 0.25], [0.4, 0.12], [0.44, 0.24, 'first'],
+  [0.46, 0.34], [0.46, 0.66], [0.49, 0.71, 'bend'], [0.52, 0.66], [0.52, 0.3, 'loop'], [0.56, 0.16], [0.61, 0.26], [0.66, 0.13], [0.72, 0.22], [0.75, 0.32], [0.75, 0.72, 'urine'],
+];
+const FILTER = 4; // index of the first point behind the filter
+
+function wayPoint(fraction) {
+  const marks = WAY.map(([, , id], i) => [id, i]).filter(([id]) => id).map(([id, i]) => [STOPS[PLACES.indexOf(id)], i]);
+  let k = 0;
+  while (k < marks.length - 2 && fraction > marks[k + 1][0]) k++;
+  const [a, i] = marks[k], [b, j] = marks[k + 1], part = Math.min(1, Math.max(0, (fraction - a) / (b - a)));
+  const long = []; let sum = 0;
+  for (let n = i; n < j; n++) { const d = Math.hypot(WAY[n + 1][0] - WAY[n][0], WAY[n + 1][1] - WAY[n][1]); long.push(d); sum += d; }
+  let rest = part * sum, n = 0;
+  while (n < long.length - 1 && rest > long[n]) rest -= long[n++];
+  const f = long[n] ? rest / long[n] : 0, p = WAY[i + n], q = WAY[i + n + 1];
+  return { x: p[0] + (q[0] - p[0]) * f, y: p[1] + (q[1] - p[1]) * f, index: i + n };
 }
-const TP = buildPath(TUBULE_START, TUBULE), BP = buildPath(BLOOD_START, BLOOD);
-function segIndex(path, s) { const S = path.segs; for (let i = S.length - 1; i >= 0; i--) if (s >= S[i].start) return i; return 0; }
-function tagRange(path, tag) {
-  let a = Infinity, b = -Infinity;
-  for (const sg of path.segs) if (sg.tag === tag) { a = Math.min(a, sg.start); b = Math.max(b, sg.start + sg.len); }
-  return [a, b];
+
+function nephron(g, s, r, fraction) {
+  const { ctx, w, h, line, dot, box, label } = g, high = h * 1.0, P = ([x, y]) => [x * w * 1.16 + w * 0.02, y * high], phone = w < 480, small = phone ? 12 : 14;
+  ctx.fillStyle = 'rgba(150,60,70,0.16)'; ctx.fillRect(0, 0, w, high * 0.36); ctx.fillStyle = 'rgba(150,60,70,0.3)'; ctx.fillRect(0, high * 0.36, w, high * 0.43);
+  // blood vessel: into the knot, out again and around the tubule
+  const vessel = [[0.0, 0.17], [0.09, 0.15], [0.13, 0.2], [0.17, 0.12], [0.13, 0.09], [0.2, 0.04], [0.42, 0.04], [0.57, 0.06], [0.575, 0.5], [0.4, 0.62], [0.4, 0.42]].map(P);
+  line(vessel, '#8f3141', phone ? 7 : 10);
+  const [cx, cy] = P([0.15, 0.155]), R = high * 0.095; ctx.beginPath(); ctx.arc(cx, cy, R, 0.5, Math.PI * 2 - 1.2); ctx.strokeStyle = '#d9b45b'; ctx.lineWidth = 4; ctx.stroke();
+  const tube = WAY.slice(FILTER).map(P); line(tube, '#d9b45b', phone ? 13 : 18); line(tube, '#2b2413', phone ? 8 : 12);
+  const p = wayPoint(fraction), done = [...WAY.slice(FILTER, p.index + 1), [p.x, p.y]].map(P);
+  if (p.index >= FILTER) line(done, '#f1d27a', phone ? 7 : 11);
+  const names = [[T('filter', 'penyaring'), 0.12, 0.3], [T('first coil', 'lilitan pertama'), 0.33, 0.32], [T('loop', 'lengkung'), 0.49, 0.76], [T('duct', 'saluran'), 0.68, 0.6]]; names.forEach(([t, x, y]) => { const [u, v] = P([x, y]); label(t, u, v, ink, 'center', small); });
+  const [x, y] = P([p.x, p.y]); dot(x, y, 9, blue, ink, 3);
+  // magnified drop and the amount that flows here
+  const top = h * 0.81, size = h * 0.17, mid = w * 0.13; box(w * 0.02, top, w * 0.96, h * 0.18, '#10263c', 8);
+  ctx.save(); ctx.beginPath(); ctx.arc(mid, top + size * 0.52, size * 0.47, 0, Math.PI * 2); ctx.fillStyle = r.place === 'blood' ? '#5b2030' : '#2e2a18'; ctx.fill(); ctx.strokeStyle = ink; ctx.lineWidth = 2; ctx.stroke(); ctx.clip();
+  const put = (n, color, radius, seed) => { for (let k = 0; k < n; k++) { const a = 2.4 * (k + seed), d = size * 0.42 * Math.sqrt((k + 0.5 + seed % 1) / Math.max(n, 1)); dot(mid + d * Math.cos(a), top + size * 0.52 + d * Math.sin(a), radius, color); } };
+  if (r.place === 'blood') put(5, '#e2566a', 7, 3.1);
+  put(Math.min(7, Math.round(r.protein / 14)), '#c59bff', 4.5, 1.7); put(Math.min(30, Math.round(r.glucose * 0.8)), gold, 2.6, 0.4); put(Math.min(30, Math.round(Math.sqrt(r.urea) * 1.4)), mint, 2.2, 5.6);
+  ctx.restore();
+  const bx = w * 0.27, bw = w * 0.68; box(bx, top + size * 0.62, bw, size * 0.24, '#1c3a57', 5); box(bx, top + size * 0.62, Math.max(2, bw * r.flow / 180), size * 0.24, blue, 5);
+  const keys = [[T('protein', 'protein'), '#c59bff'], [T('glucose', 'glukosa'), gold], ['urea', mint]]; keys.forEach(([t, c], i) => { const u = bx + 6 + i * bw / 3; dot(u, top + size * 0.24, 4, c); label(t, u + 9, top + size * 0.24, ink, 'left', small); });
+  label(T('fluid per day', 'cairan per hari'), bx, top + size * 0.48, faint, 'left', 12);
 }
-const RANGES = { pct: tagRange(TP, 'pct'), desc: tagRange(TP, 'desc'), asc: tagRange(TP, 'asc'), dct: tagRange(TP, 'dct'), cd: tagRange(TP, 'cd') };
+function jar({ ctx, w, h, line, box, label }, r) {
+  const x = w * 0.12, wide = w * 0.32, top = h * 0.1, bottom = h * 0.9, Y = (v) => bottom - (bottom - top) * v / 8, k = (r.solutes - 380) / 220;
+  ctx.fillStyle = `rgb(${245 - 20 * k},${226 - 34 * k},${150 - 70 * k})`; ctx.fillRect(x, Y(r.litres), wide, bottom - Y(r.litres)); line([[x, top - 8], [x, bottom], [x + wide, bottom], [x + wide, top - 8]], ink, 3);
+  for (let v = 0; v <= 8; v++) { line([[x, Y(v)], [x + (v % 2 ? 7 : 12), Y(v)]], faint, 2); if (v % 2 === 0) label(v + ' L', x - 5, Y(v), faint, 'right', 12); }
+  label(T('urine in 24 hours', 'urine dalam 24 jam'), x + wide / 2, h * 0.955, ink, 'center', 13);
+  // Test strip for glucose: the pad turns from pale green to brown.
+  const u = w * 0.68, v = h * 0.12, colours = ['#a9d8b0', '#93b95c', '#8f8a2e', '#7a5a1e', '#573313'], step = [1, 15, 60, 150, Infinity].findIndex((q) => r.strip < q); box(u, v, w * 0.1, h * 0.72, '#f2f2ea', 4); box(u + w * 0.012, v + h * 0.52, w * 0.076, h * 0.14, colours[step], 3);
+  label(T('glucose strip', 'strip glukosa'), u + w * 0.05, h * 0.89, ink, 'center', 13);
+  colours.forEach((c, i) => { box(w * 0.83, v + i * h * 0.12, w * 0.08, h * 0.09, c, 3); label(String(i), w * 0.925, v + i * h * 0.12 + h * 0.045, i === step ? gold : faint, 'left', 13); });
+}
 
-export function mount(rootEl) {
-  const canvasWrap = document.createElement('div');
-  rootEl.appendChild(canvasWrap);
-  const ctrlPanel = document.createElement('div');
-  ctrlPanel.className = 'sim-controls';
-  rootEl.appendChild(ctrlPanel);
-  const cv = createCanvas(canvasWrap, { aspect: 16 / 9 });
-
-  const params = { intake: 2.0, glucose: 5.0, adh: true };
-  let out = kidney(params.intake, params.glucose, params.adh);
-  const recompute = () => { out = kidney(params.intake, params.glucose, params.adh); };
-  let now = 0;
-
-  // ---- particles ---------------------------------------------------------------
-  const POOL = 520;
-  const P = [];
-  for (let i = 0; i < POOL; i++) P.push({ alive: false, type: 'water', state: 0, s: 0, exitS: 0, x: 0, y: 0, tx: 0, ty: 0, alpha: 1, jit: 0 });
-  let emitAcc = 0;
-  const stats = { urineWater: 0, urineGlc: 0, window: [] };
-
-  function pickType() {
-    const r = Math.random();
-    const gShare = 0.08 + 0.22 * clamp((params.glucose - 3) / 17, 0, 1);
-    if (r < 0.06) return 'cell';
-    if (r < 0.10) return 'protein';
-    if (r < 0.10 + gShare) return 'glucose';
-    if (r < 0.10 + gShare + 0.12) return 'salt';
-    if (r < 0.10 + gShare + 0.20) return 'urea';
-    return 'water';
-  }
-  // Decide where a filtered particle leaves the tubule (or 'urine').
-  function fate(type) {
-    const r = Math.random();
-    const pick = (a, b) => a + Math.random() * (b - a);
-    if (type === 'glucose') {
-      const reabFrac = clamp(TM_GLUCOSE / Math.max(1, GFR * params.glucose), 0, 1);
-      return r < reabFrac ? pick(RANGES.pct[0], RANGES.pct[1]) : -1;
-    }
-    if (type === 'water') {
-      if (r < 0.65) return pick(RANGES.pct[0], RANGES.pct[1]);
-      if (r < 0.80) return pick(RANGES.desc[0], RANGES.desc[1]);
-      const excretedOfRest = clamp((out.V / GFR) / 0.20, 0, 1);
-      return Math.random() < excretedOfRest ? -1 : pick(RANGES.cd[0], RANGES.cd[1]);
-    }
-    if (type === 'salt') {
-      if (r < 0.65) return pick(RANGES.pct[0], RANGES.pct[1]);
-      if (r < 0.90) return pick(RANGES.asc[0], RANGES.asc[1]);
-      if (r < 0.95) return pick(RANGES.dct[0], RANGES.dct[1]);
-      return -1;
-    }
-    if (type === 'urea') return r < 0.5 ? pick(RANGES.pct[0], RANGES.pct[1]) : -1;
-    return -1;
-  }
-  function closestOnCapillary(x, y) {
-    let best = [x, y], bd = Infinity;
-    for (let i = 0; i < CAPILLARY.length - 1; i++) {
-      const [ax, ay] = CAPILLARY[i], [bx, by] = CAPILLARY[i + 1];
-      const dx = (bx - ax) * 16, dy = (by - ay) * 9;
-      const t = clamp((((x - ax) * 16) * dx + ((y - ay) * 9) * dy) / (dx * dx + dy * dy || 1), 0, 1);
-      const px = ax + (bx - ax) * t, py = ay + (by - ay) * t;
-      const d = Math.hypot((px - x) * 16, (py - y) * 9);
-      if (d < bd) { bd = d; best = [px, py]; }
-    }
-    return best;
-  }
-  function posOn(path, s) {
-    const i = segIndex(path, s), sg = path.segs[i], f = clamp((s - sg.start) / sg.len, 0, 1);
-    return [sg.from[0] + (sg.to[0] - sg.from[0]) * f, sg.from[1] + (sg.to[1] - sg.from[1]) * f];
-  }
-  function emit() {
-    const p = P.find((q) => !q.alive);
-    if (!p) return;
-    p.alive = true; p.type = pickType(); p.state = 0; p.s = 0; p.alpha = 1; p.jit = (Math.random() - 0.5) * 2;
-  }
-  const GLOM_S = BP.segs[1].start; // start of the glomerulus squiggle
-  const EFF_S = BP.segs[5].start;  // leaving the glomerulus
-  function step(dt) {
-    emitAcc += dt * 34;
-    while (emitAcc > 1) { emit(); emitAcc -= 1; }
-    const vBlood = 3.2, vTub = 3.0;
-    for (const p of P) {
-      if (!p.alive) continue;
-      if (p.state === 0) {                  // in blood
-        p.s += vBlood * dt;
-        if (TYPES[p.type].small && p.s > GLOM_S && p.s < EFF_S && Math.random() < dt * 2.2) {
-          // filtered: jump into the tubule
-          p.state = 1; p.s = 0; p.exitS = fate(p.type);
-        } else if (p.s >= BP.total) { p.alive = false; }
-      } else if (p.state === 1) {           // in tubule
-        p.s += vTub * dt;
-        if (p.exitS >= 0 && p.s >= p.exitS) {
-          const [x, y] = posOn(TP, p.s); p.x = x; p.y = y;
-          const [tx, ty] = closestOnCapillary(x, y); p.tx = tx; p.ty = ty;
-          p.state = 2;
-        } else if (p.s >= TP.total) {
-          p.alive = false;
-          if (p.type === 'water') stats.urineWater++; else if (p.type === 'glucose') stats.urineGlc++;
-        }
-      } else {                              // reabsorbed: drift to the capillary and fade
-        p.x += (p.tx - p.x) * Math.min(1, dt * 3); p.y += (p.ty - p.y) * Math.min(1, dt * 3);
-        p.alpha -= dt * 1.2;
-        if (p.alpha <= 0) p.alive = false;
-      }
-    }
-  }
-
-  // ---- drawing ------------------------------------------------------------------
-  const font = (px, bold = false) => `${bold ? 'bold ' : ''}${Math.round(px)}px system-ui, -apple-system, Roboto, sans-serif`;
-  function strokePath(ctx, start, pts, W, H) {
-    ctx.beginPath(); ctx.moveTo(start[0] * W, start[1] * H);
-    for (const p of pts) ctx.lineTo(p.to[0] * W, p.to[1] * H);
-    ctx.stroke();
-  }
-  function draw() {
-    const ctx = cv.ctx, W = cv.width, H = cv.height;
-    if (W < 10 || H < 10) return;
-    const fs = Math.max(9, W * 0.015);
-    ctx.fillStyle = '#0b1220'; ctx.fillRect(0, 0, W, H);
-    // cortex / medulla
-    ctx.fillStyle = '#131c33'; ctx.fillRect(0, 0, W * 0.67, H * 0.50);
-    ctx.fillStyle = '#0e1528'; ctx.fillRect(0, H * 0.50, W * 0.67, H * 0.50);
-    ctx.fillStyle = '#64748b'; ctx.font = font(fs * 0.9, true); ctx.textAlign = 'left';
-    ctx.fillText(T('CORTEX', 'KORTEKS'), W * 0.02, H * 0.47);
-    ctx.fillText(T('MEDULLA', 'MEDULA'), W * 0.02, H * 0.56);
-    ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-    // blood vessels
-    ctx.strokeStyle = 'rgba(239,68,68,0.45)'; ctx.lineWidth = Math.max(6, W * 0.018);
-    strokePath(ctx, BLOOD_START, BLOOD, W, H);
-    // glomerulus ball + Bowman's capsule
-    ctx.strokeStyle = 'rgba(239,68,68,0.6)'; ctx.lineWidth = 2;
-    ctx.beginPath(); ctx.arc(W * 0.19, H * 0.215, W * 0.04, 0, Math.PI * 2); ctx.stroke();
-    ctx.strokeStyle = 'rgba(250,204,21,0.7)'; ctx.lineWidth = Math.max(3, W * 0.006);
-    ctx.beginPath(); ctx.arc(W * 0.19, H * 0.215, W * 0.055, Math.PI * 0.15, Math.PI * 1.85, false); ctx.stroke();
-    // tubule
-    ctx.strokeStyle = 'rgba(250,204,21,0.35)'; ctx.lineWidth = Math.max(8, W * 0.022);
-    strokePath(ctx, TUBULE_START, TUBULE, W, H);
-    // ADH water arrows out of the collecting duct
-    if (params.adh) {
-      ctx.strokeStyle = '#60a5fa'; ctx.lineWidth = 2; ctx.fillStyle = '#60a5fa';
-      for (let i = 0; i < 4; i++) {
-        const y = H * (0.45 + i * 0.1), ph = (now * 0.8 + i * 0.25) % 1;
-        const x0 = W * 0.625, x1 = W * (0.625 - 0.035 * ph);
-        ctx.beginPath(); ctx.moveTo(x0, y); ctx.lineTo(x1, y); ctx.stroke();
-        ctx.beginPath(); ctx.arc(x1, y, 2.5, 0, Math.PI * 2); ctx.fill();
-      }
-    }
-    // particles
-    for (const p of P) {
-      if (!p.alive) continue;
-      let x, y;
-      if (p.state === 0) { const q = posOn(BP, p.s); x = q[0]; y = q[1]; }
-      else if (p.state === 1) { const q = posOn(TP, p.s); x = q[0]; y = q[1]; }
-      else { x = p.x; y = p.y; }
-      const t = TYPES[p.type];
-      ctx.globalAlpha = p.alpha;
-      ctx.fillStyle = t.color;
-      const r = Math.max(1.5, W * 0.0035) * t.r;
-      ctx.beginPath(); ctx.arc(x * W + p.jit * r * 1.5, y * H + p.jit * r, r, 0, Math.PI * 2); ctx.fill();
-    }
-    ctx.globalAlpha = 1;
-    // labels
-    ctx.fillStyle = '#e2e8f0'; ctx.font = font(fs * 0.85); ctx.textAlign = 'left';
-    ctx.fillText(T('from renal artery', 'dari arteri renalis'), W * 0.02, H * 0.17);
-    ctx.fillText(T('to renal vein', 'ke vena renalis'), W * 0.53, H * 0.94);
-    ctx.fillStyle = '#fca5a5'; ctx.fillText(T('peritubular capillary (reabsorbed substances return here)', 'kapiler peritubular (zat yang diserap kembali masuk ke sini)'), W * 0.31, H * 0.075);
-    ctx.fillStyle = '#fde68a';
-    ctx.fillText('Glomerulus', W * 0.12, H * 0.33); ctx.fillText(T("+ Bowman's capsule", '+ kapsul Bowman'), W * 0.12, H * 0.33 + fs * 1.1);
-    ctx.fillText(T('proximal tubule', 'tubulus proksimal'), W * 0.25, H * 0.40);
-    ctx.fillStyle = '#93c5fd'; ctx.font = font(fs * 0.75);
-    ctx.fillText(T('65% water, all glucose, salt', '65% air, semua glukosa, garam'), W * 0.25, H * 0.40 + fs * 1.1);
-    ctx.fillStyle = '#fde68a'; ctx.font = font(fs * 0.85);
-    ctx.fillText(T('loop of Henle', 'lengkung Henle'), W * 0.30, H * 0.65);
-    ctx.fillStyle = '#93c5fd'; ctx.font = font(fs * 0.75); ctx.fillText(T('salt + water', 'garam + air'), W * 0.30, H * 0.65 + fs * 1.1);
-    ctx.fillStyle = '#fde68a'; ctx.font = font(fs * 0.85);
-    ctx.fillText(T('distal tubule', 'tubulus distal'), W * 0.50, H * 0.22);
-    ctx.textAlign = 'right';
-    ctx.fillText(T('collecting duct', 'saluran pengumpul'), W * 0.615, H * 0.56);
-    ctx.fillStyle = params.adh ? '#60a5fa' : '#64748b'; ctx.font = font(fs * 0.75);
-    ctx.fillText(params.adh ? T('ADH on: water leaves', 'ADH aktif: air keluar') : T('ADH off: wall waterproof', 'ADH mati: dinding kedap air'), W * 0.615, H * 0.56 + fs * 1.1);
-    ctx.textAlign = 'left'; ctx.fillStyle = '#fde68a'; ctx.font = font(fs * 0.85, true);
-    ctx.fillText('URINE', W * 0.655, H * 0.965);
-    ctx.fillStyle = '#e2e8f0'; ctx.font = font(fs * 0.8);
-    ctx.fillText(T('filtrate 180 L/day', 'filtrat 180 L/hari'), W * 0.02, H * 0.60);
-    ctx.fillText(T('= blood minus cells & proteins', '= darah tanpa sel & protein'), W * 0.02, H * 0.60 + fs * 1.1);
-    // legend
-    const leg = [['water', T('water', 'air')], ['glucose', T('glucose', 'glukosa')], ['salt', T('salt', 'garam')], ['urea', 'urea'], ['protein', 'protein'], ['cell', T('blood cell', 'sel darah')]];
-    let ly = H * 0.70;
-    ctx.font = font(fs * 0.8);
-    for (const [k, l] of leg) { ctx.fillStyle = TYPES[k].color; ctx.beginPath(); ctx.arc(W * 0.03, ly, Math.max(2, W * 0.0035) * TYPES[k].r, 0, Math.PI * 2); ctx.fill(); ctx.fillStyle = '#cbd5e1'; ctx.fillText(l, W * 0.05, ly + fs * 0.35); ly += fs * 1.35; }
-
-    // ---- readout panel ----
-    const px = W * 0.69, pw = W * 0.29;
-    ctx.fillStyle = '#111a2e'; ctx.beginPath(); ctx.roundRect(px, H * 0.04, pw, H * 0.92, 12); ctx.fill();
-    ctx.textAlign = 'left'; ctx.fillStyle = '#f8fafc'; ctx.font = font(fs * 1.05, true);
-    ctx.fillText(T('Daily balance (both kidneys)', 'Neraca harian (kedua ginjal)'), px + 10, H * 0.04 + fs * 1.6);
-    const rows = [
-      [T('Filtrate made', 'Filtrat dibuat'), `${GFR} L/day`],
-      [T('Water reabsorbed', 'Air diserap kembali'), `${out.waterReab.toFixed(1)} %`],
-      [T('Urine volume', 'Volume urine'), `${out.V.toFixed(1)} L/day`],
-      [T('Urine concentration', 'Kepekatan urine'), `${out.osm.toFixed(0)} mOsm/L`],
-      [T('Glucose in urine', 'Glukosa dalam urine'), out.glcOut > 0 ? `${out.glcConc.toFixed(0)} mmol/L` : T('none', 'tidak ada')],
-    ];
-    rows.forEach(([l, v], i) => {
-      const y = H * 0.04 + fs * 3.4 + i * fs * 2.5;
-      ctx.fillStyle = '#94a3b8'; ctx.font = font(fs * 0.75); ctx.fillText(l, px + 10, y);
-      ctx.fillStyle = i === 4 && out.glcOut > 0 ? '#facc15' : '#f8fafc'; ctx.font = font(fs * 1.0, true); ctx.fillText(v, px + 10, y + fs * 1.05);
-    });
-    // beaker: height ∝ volume (scale 0-15 L), colour by concentration
-    const bx = px + pw * 0.62, by = H * 0.50, bw = pw * 0.30, bh = H * 0.32;
-    const fill = clamp(out.V / 15, 0.03, 1);
-    const k = clamp((out.osm - 50) / 1150, 0, 1);
-    const cr = Math.round(253 - 60 * k), cg = Math.round(240 - 110 * k), cb = Math.round(170 - 150 * k);
-    ctx.fillStyle = `rgba(${cr},${cg},${cb},0.9)`; ctx.fillRect(bx, by + bh * (1 - fill), bw, bh * fill);
-    ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(bx, by); ctx.lineTo(bx, by + bh); ctx.lineTo(bx + bw, by + bh); ctx.lineTo(bx + bw, by); ctx.stroke();
-    ctx.fillStyle = '#94a3b8'; ctx.font = font(fs * 0.7); ctx.textAlign = 'center';
-    ctx.fillText(T('urine / day', 'urine / hari'), bx + bw / 2, by + bh + fs * 1.1);
-    ctx.textAlign = 'left';
-    for (const L of [5, 10, 15]) { const y = by + bh * (1 - L / 15); ctx.fillStyle = '#64748b'; ctx.fillRect(bx - 4, y, 4, 1); ctx.fillText(`${L} L`, bx - fs * 1.8, y + fs * 0.35); }
-    // glucose test strip
-    const sx = px + 10, sy = H * 0.86, sw = pw * 0.5, sh = fs * 1.4;
-    ctx.fillStyle = out.glcOut > 0 ? (out.glcConc > 100 ? '#b45309' : '#65a30d') : '#0ea5e9';
-    ctx.beginPath(); ctx.roundRect(sx, sy, sw, sh, 4); ctx.fill();
-    ctx.fillStyle = '#fff'; ctx.font = font(fs * 0.75, true);
-    ctx.fillText(out.glcOut > 0 ? T('glucose test: POSITIVE', 'uji glukosa: POSITIF') : T('glucose test: negative', 'uji glukosa: negatif'), sx + 6, sy + sh * 0.7);
-    ctx.fillStyle = '#94a3b8'; ctx.font = font(fs * 0.7);
-    ctx.fillText(out.glcOut > 0 ? T('blood glucose above the 10 mmol/L threshold', 'glukosa darah di atas ambang 10 mmol/L') : T('all filtered glucose was reabsorbed', 'semua glukosa tersaring diserap kembali'), sx, sy + sh + fs * 1.0);
-    ctx.textAlign = 'left';
-  }
-
-  // ---- controls ---------------------------------------------------------------
-  const waterS = slider({ label: 'Water drunk (L/day)', key: 'water', min: 0.5, max: 5, step: 0.1, value: 2, format: (v) => v.toFixed(1), onInput: (v) => { params.intake = v; recompute(); } });
-  const glcS = slider({ label: 'Blood glucose (mmol/L)', key: 'glucose', min: 3, max: 20, step: 0.5, value: 5, format: (v) => v.toFixed(1), onInput: (v) => { params.glucose = v; recompute(); } });
-  const adhT = toggle({ label: 'ADH released (normal)', key: 'adh', value: true, onChange: (v) => { params.adh = v; recompute(); } });
-  const preset = (w, g, a) => () => { waterS.apply(w); glcS.apply(g); adhT.apply(a); };
-  const presets = row(
-    button({ label: 'Normal', onClick: preset(2, 5, true) }),
-    button({ label: 'Diabetes: glucose in urine', onClick: preset(2, 15, true) }),
-    button({ label: 'Hot day, little water', onClick: preset(0.8, 5, true) }),
-    button({ label: 'Drank a lot', onClick: preset(4, 5, true) }),
-    button({ label: 'No ADH', onClick: preset(2, 5, false) }),
-  );
-  ctrlPanel.append(waterS.el, glcS.el, adhT.el, presets);
-
-  const lab = labPanel({
-    title: 'Urine lab',
-    filename: 'nephron-filter-data.csv',
-    columns: [
-      { key: 'intake', label: 'Water intake (L/day)', format: (v) => v.toFixed(1) },
-      { key: 'glucose', label: 'Blood glucose (mmol/L)', format: (v) => v.toFixed(1) },
-      { key: 'adh', label: 'ADH' },
-      { key: 'volume', label: 'Urine volume (L/day)', format: (v) => v.toFixed(2) },
-      { key: 'osm', label: 'Concentration (mOsm/L)', format: (v) => v.toFixed(0) },
-      { key: 'glcUrine', label: 'Glucose in urine (mmol/L)', format: (v) => v.toFixed(0) },
+export function mount(root) {
+  const is = (part) => (s) => s.part === part; let now = 0;
+  return experiment(root, {
+    id: 'nephron-filter',
+    fields: [
+      choice('part', L('Look at', 'Amati'), { way: L('the way through the kidney', 'perjalanan melalui ginjal'), sugar: L('sugar in blood and urine', 'gula dalam darah dan urine') }),
+      { ...choice('person', L('Person', 'Orang'), PERSONS), visible: is('way') },
+      { ...range('glucose', L('Glucose in the blood (mmol/L)', 'Glukosa dalam darah (mmol/L)'), 4, 24, 1, 5), format: String, visible: is('sugar') },
     ],
-    procedure: [
-      'Record the Normal preset.',
-      'Set water intake to 1, 2, 3 and 4 L/day (ADH on) and record each. Plot urine volume against intake.',
-      'Switch ADH off and record. How does the volume compare with the intake?',
-      'ADH back on. Raise blood glucose in steps of 1 mmol/L from 8 to 14 and record. At what value does glucose first appear in the urine?',
-    ],
-    predict: 'If you drink 2 L more water per day, will your urine volume rise by about 2 L, more, or less? What will happen to its colour?',
-    source: () => ({ intake: params.intake, glucose: params.glucose, adh: params.adh ? 'on' : 'off', volume: out.V, osm: out.osm, glcUrine: out.glcConc }),
+    timeline: { seconds: 18, initial: 0, visible: is('way'), keep: ['person', 'glucose', 'part'], label: L('Way of the fluid', 'Perjalanan cairan') },
+    model: (s, f) => { now = f; return s.part === 'way' ? probe(s.person, f) : sugar(s.glucose); },
+    draw: (g, s, r) => (s.part === 'way' ? nephron(g, s, r, now) : jar(g, r)),
+    describe: (s, r) => (s.part === 'way'
+      ? [[T('Probe: ', 'Alat ukur: ') + say(NAMES[r.place]), ink], [T('Fluid: ', 'Cairan: ') + short(r.flow) + T(' L per day', ' L per hari'), blue], [T('Glucose ', 'Glukosa ') + whole(r.glucose) + ' · urea ' + whole(r.urea) + ' mmol/L', gold], ['Protein ' + whole(r.protein) + ' g/L · ' + T('all solutes ', 'semua zat terlarut ') + whole(r.solutes) + ' mOsm/L', mint]]
+      : [[T('Urine: ', 'Urine: ') + fmt(r.litres, 1) + T(' L per day', ' L per hari'), blue], [T('Glucose in it: ', 'Glukosa di dalamnya: ') + whole(r.grams) + ' g', gold]]),
+    note: (s) => (s.part === 'way'
+      ? L('A probe travels with the fluid through one of about a million tubules in each kidney. The amounts are added up for both kidneys and a whole day. The slider and the film take you from the blood through the filter to the urine. mOsm/L counts all dissolved particles; blood has 290.', 'Alat ukur ikut dengan cairan melalui salah satu dari sekitar satu juta saluran di setiap ginjal. Jumlahnya adalah total kedua ginjal selama sehari penuh. Penggeser dan film membawamu dari darah melalui penyaring sampai ke urine. mOsm/L menghitung semua partikel terlarut; darah mengandung 290.')
+      : L('Every value stands for one person whose blood has kept this glucose level all day. Before breakfast a healthy person has 4 to 6 mmol/L. The strip is dipped into the urine.', 'Setiap nilai mewakili satu orang yang kadar glukosa darahnya bertahan pada nilai itu sepanjang hari. Sebelum sarapan, orang sehat memiliki 4 sampai 6 mmol/L. Strip dicelupkan ke dalam urine.')),
+    lab: {
+      title: L('Following the urine to its source', 'Menelusuri asal urine'),
+      predict: L('How many litres of fluid do your kidneys filter out of the blood in a day, and how many litres leave as urine?', 'Berapa liter cairan yang disaring ginjalmu dari darah dalam sehari, dan berapa liter yang keluar sebagai urine?'),
+      procedure: [
+        L('Healthy person who drinks normally: record all six places, from the blood to the urine. Which substance stays behind at the filter?', 'Orang sehat yang minum seperti biasa: catat keenam tempat, dari darah sampai urine. Zat mana yang tertinggal di penyaring?'),
+        L('How many litres go back into the blood in the first coil, in the loop and in the duct? What share of the filtered water becomes urine?', 'Berapa liter yang kembali ke darah di lilitan pertama, di lengkung, dan di saluran? Berapa bagian air yang disaring menjadi urine?'),
+        L('Record the end of the loop and the urine for a hot day and for much drinking. In which part does the kidney react?', 'Catat ujung lengkung dan urine untuk hari panas dan untuk banyak minum. Di bagian mana ginjal menyesuaikan diri?'),
+        L('Sugar in blood and urine: raise the blood glucose from 5 to 20 mmol/L and record at least six values. From which value on does the urine contain glucose? What happens to the amount of urine?', 'Gula dalam darah dan urine: naikkan glukosa darah dari 5 sampai 20 mmol/L dan catat sedikitnya enam nilai. Mulai nilai berapa urine mengandung glukosa? Apa yang terjadi dengan banyaknya urine?'),
+        L('Patient X drinks a lot, passes a lot of urine and is afraid of having the sugar disease. Compare X with the person with diabetes and with the healthy one, place by place. What is wrong, and where?', 'Pasien X banyak minum, banyak berkemih, dan takut menderita kencing manis. Bandingkan X dengan penderita diabetes dan dengan orang sehat, tempat demi tempat. Apa yang salah, dan di mana?'),
+      ],
+      columns: [{ ...column('name', L('Person', 'Orang')), format: String }, { ...column('place', L('Place', 'Tempat')), format: String }, ...[['blood', L('Glucose in blood (mmol/L)', 'Glukosa darah (mmol/L)'), whole], ['flow', L('Fluid (L/day)', 'Cairan (L/hari)'), short], ['glucose', L('Glucose (mmol/L)', 'Glukosa (mmol/L)'), whole], ['grams', L('Glucose (g/day)', 'Glukosa (g/hari)'), whole], ['protein', L('Protein (g/L)', 'Protein (g/L)'), whole], ['urea', L('Urea (mmol/L)', 'Urea (mmol/L)'), whole], ['solutes', L('Solutes (mOsm/L)', 'Zat terlarut (mOsm/L)'), whole]].map(([key, name, show]) => ({ ...column(key, name), format: (v) => (typeof v === 'number' ? show(v) : v) }))],
+      graph: { x: 'blood', y: 'grams' },
+      measure: (s, r) => (s.part === 'way' ? { name: say(typeof SHORT[s.person] === 'string' ? L('X', 'X') : SHORT[s.person]), place: say(NAMES[r.place]), blood: none, flow: r.flow, glucose: r.glucose, grams: none, protein: r.protein, urea: r.urea, solutes: r.solutes } : { name: none, place: say(NAMES.urine), blood: s.glucose, flow: r.litres, glucose: r.strip, grams: r.grams, protein: 0, urea: none, solutes: r.solutes }),
+      conclude: L('Why does the kidney first filter so much and then take almost all of it back? Use the numbers for water and glucose.', 'Mengapa ginjal mula-mula menyaring begitu banyak lalu mengambil hampir semuanya kembali? Gunakan angka untuk air dan glukosa.'),
+    },
   });
-  ctrlPanel.appendChild(lab.el);
-
-  const animator = loop((dt, t) => { now = t; step(dt); draw(); });
-  animator.start();
-  return () => { animator.stop(); cv.destroy(); };
 }

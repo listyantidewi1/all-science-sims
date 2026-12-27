@@ -2,28 +2,26 @@
 export default {
   objectives: {
     en: [
-      'Use quadrat sampling to estimate species richness and relative abundance in a habitat, and explain why more quadrats give a more reliable estimate.',
-      'Calculate Simpson’s index of diversity D = 1 − Σ n(n−1)/N(N−1) and Shannon’s index H = −Σ p ln p from a table of species counts.',
-      'Compare the biodiversity of a natural forest with a monoculture plantation, and predict how disturbance that removes species changes richness, evenness and both indices.',
+      'Use quadrat sampling to estimate species richness, and explain why squares must be chosen by lot and why more squares give a more reliable estimate.',
+      'Calculate Simpson’s index of diversity D = 1 − Σ n(n−1)/N(N−1) and the evenness J = H / ln S from counts.',
+      'Compare a rainforest with plantations and show that equal numbers of species can hide very unequal diversity.',
     ],
     id: [
-      'Menggunakan sampling kuadrat untuk memperkirakan kekayaan spesies dan kelimpahan relatif di suatu habitat, serta menjelaskan mengapa lebih banyak kuadrat memberi perkiraan yang lebih andal.',
-      'Menghitung indeks keanekaragaman Simpson D = 1 − Σ n(n−1)/N(N−1) dan indeks Shannon H = −Σ p ln p dari tabel jumlah spesies.',
-      'Membandingkan keanekaragaman hayati hutan alami dengan perkebunan monokultur, dan memprediksi bagaimana gangguan yang menghilangkan spesies mengubah kekayaan, kemerataan, dan kedua indeks.',
+      'Menggunakan sampling kuadrat untuk memperkirakan kekayaan spesies, serta menjelaskan mengapa petak harus dipilih dengan undian dan mengapa lebih banyak petak memberi perkiraan yang lebih andal.',
+      'Menghitung indeks keanekaragaman Simpson D = 1 − Σ n(n−1)/N(N−1) dan kemerataan J = H / ln S dari hasil hitungan.',
+      'Membandingkan hutan hujan dengan perkebunan dan menunjukkan bahwa jumlah spesies yang sama bisa menyembunyikan keanekaragaman yang sangat berbeda.',
     ],
   },
   tryThis: {
     en: [
-      'Place one quadrat in the forest and one in the plantation. Then add quadrats one at a time and watch Simpson D: after how many quadrats does it stop changing much?',
-      'Compare 5 quadrats in the forest with 5 in the plantation. Which habitat has the higher richness S, and which has the higher evenness J?',
-      'Set habitat B to Custom with richness 8 and dominance 0. Then raise dominance towards 1. All 8 species are still in the plot, so why do D and H fall? Why might your sample now show fewer than 8 species?',
-      'Move the disturbance slider slowly from 0 to 100 %. Which species disappear first, and which index reacts first: Simpson or Shannon?',
+      'Hill X, draw 1: how many squares do you need until you have found all 8 species?',
+      'Rainforest: count one single square in draws 1 to 5. How many species do you find each time?',
+      'Rainforest: which species grow in the ten squares along the path, and which common trees are missing there?',
     ],
     id: [
-      'Letakkan satu kuadrat di hutan dan satu di perkebunan. Lalu tambahkan kuadrat satu per satu dan amati Simpson D: setelah berapa kuadrat nilainya hampir tidak berubah lagi?',
-      'Bandingkan 5 kuadrat di hutan dengan 5 di perkebunan. Habitat mana yang kekayaan S-nya lebih tinggi, dan mana yang kemerataan J-nya lebih tinggi?',
-      'Atur habitat B ke Custom dengan kekayaan 8 dan dominansi 0. Lalu naikkan dominansi menuju 1. Kedelapan spesies masih ada di petak, jadi mengapa D dan H turun? Mengapa sampelmu kini mungkin menunjukkan kurang dari 8 spesies?',
-      'Geser kontrol gangguan perlahan dari 0 ke 100 %. Spesies mana yang hilang lebih dulu, dan indeks mana yang bereaksi lebih dulu: Simpson atau Shannon?',
+      'Bukit X, undian 1: berapa petak yang kamu perlukan sampai menemukan ke-8 spesies?',
+      'Hutan hujan: hitung satu petak saja pada undian 1 sampai 5. Berapa spesies yang kamu temukan setiap kali?',
+      'Hutan hujan: spesies apa yang tumbuh di sepuluh petak di sepanjang jalan setapak, dan pohon umum mana yang tidak ada di sana?',
     ],
   },
 
@@ -31,15 +29,15 @@ export default {
     background: {
       en: [
         'Biodiversity has two parts: how many species live in a place (species richness, S) and how evenly the individuals are spread among them (evenness). A habitat with 10 species where one of them makes up 95 % of all individuals is less diverse than one with 10 species that are equally common. Diversity indices combine richness and evenness into a single number so habitats can be compared and monitored over time.',
-        'Ecologists rarely count every organism. Instead they sample with quadrats: square frames, often 1 m × 1 m, placed at random positions, inside which every individual is identified and counted. In this simulation each grid cell is one 1 m² quadrat; clicking it adds its contents to the sample for that habitat. Because the sample is random, a single quadrat can be very misleading; the indices settle down only after several quadrats, which is why real surveys use 10 or more.',
+        'Ecologists rarely count every organism. Instead they sample with quadrats: square frames, often 1 m × 1 m, inside which every individual is identified and counted. In this simulation each plot has 60 squares of 1 m². One square can be very misleading; the numbers settle only after several squares. The places must be drawn by lot. Squares along a path are easy to reach, but plants that like light grow there, so they say little about the forest behind.',
         'Simpson’s index of diversity is D = 1 − Σ nᵢ(nᵢ − 1) / [N(N − 1)], where nᵢ is the number of individuals of species i and N is the total. It is the probability that two individuals picked at random belong to different species, so it runs from 0 (one species) towards 1 and is most sensitive to the dominant species. Shannon’s index is H = −Σ pᵢ ln pᵢ with pᵢ = nᵢ/N; it is 0 for one species and reaches ln S when all S species are equally common, so evenness can be reported as J = H / ln S. Tropical rainforest plots typically give H between 3 and 4.5 and D above 0.9; an oil-palm or rubber monoculture gives H below 1 and D often below 0.5.',
-        'The disturbance slider models habitat loss, logging or pollution: rare species vanish first, then populations of the survivors are thinned. Watch how richness drops in steps while the indices fall smoothly, and notice that when only the dominant species remains both indices reach zero even though the habitat may still look “green”.',
+        'The three plots of the sim are examples with small numbers so that they can be counted in a lesson; a real hectare of rainforest can hold more than a hundred tree species. The replanted hill has nearly as many species as the forest, but about four plants in five are acacias. Two plants picked at random are therefore mostly of the same species. If a pest attacks the acacia, most of the hill becomes bare.',
       ],
       id: [
         'Keanekaragaman hayati memiliki dua bagian: berapa banyak spesies yang hidup di suatu tempat (kekayaan spesies, S) dan seberapa merata individu tersebar di antara spesies tersebut (kemerataan). Habitat dengan 10 spesies yang 95 % individunya berasal dari satu spesies kurang beragam dibandingkan habitat dengan 10 spesies yang sama umum. Indeks keanekaragaman menggabungkan kekayaan dan kemerataan menjadi satu angka sehingga habitat dapat dibandingkan dan dipantau dari waktu ke waktu.',
-        'Ahli ekologi jarang menghitung setiap organisme. Mereka mengambil sampel dengan kuadrat: bingkai persegi, sering 1 m × 1 m, yang diletakkan pada posisi acak, dan setiap individu di dalamnya diidentifikasi dan dihitung. Dalam simulasi ini setiap sel grid adalah satu kuadrat 1 m²; mengkliknya menambahkan isinya ke sampel habitat tersebut. Karena sampel bersifat acak, satu kuadrat saja bisa sangat menyesatkan; indeks baru stabil setelah beberapa kuadrat, itulah sebabnya survei nyata memakai 10 kuadrat atau lebih.',
+        'Ahli ekologi jarang menghitung setiap organisme. Mereka mengambil sampel dengan kuadrat: bingkai persegi, sering 1 m × 1 m, dan setiap individu di dalamnya diidentifikasi dan dihitung. Dalam simulasi ini setiap lahan memiliki 60 petak berukuran 1 m². Satu petak saja bisa sangat menyesatkan; angkanya baru stabil setelah beberapa petak. Letaknya harus dipilih dengan undian. Petak di sepanjang jalan setapak mudah dicapai, tetapi di sana tumbuh tumbuhan yang menyukai cahaya, sehingga petak itu sedikit bercerita tentang hutan di belakangnya.',
         'Indeks keanekaragaman Simpson adalah D = 1 − Σ nᵢ(nᵢ − 1) / [N(N − 1)], dengan nᵢ jumlah individu spesies i dan N jumlah total. Nilainya adalah peluang dua individu yang diambil acak berasal dari spesies berbeda, sehingga berkisar dari 0 (satu spesies) menuju 1 dan paling peka terhadap spesies dominan. Indeks Shannon adalah H = −Σ pᵢ ln pᵢ dengan pᵢ = nᵢ/N; nilainya 0 untuk satu spesies dan mencapai ln S ketika semua S spesies sama umum, sehingga kemerataan dapat dilaporkan sebagai J = H / ln S. Petak hutan hujan tropis biasanya memberi H antara 3 dan 4,5 dan D di atas 0,9; monokultur kelapa sawit atau karet memberi H di bawah 1 dan D sering di bawah 0,5.',
-        'Kontrol gangguan memodelkan hilangnya habitat, penebangan, atau pencemaran: spesies langka hilang lebih dulu, lalu populasi yang bertahan menipis. Amati bagaimana kekayaan turun bertahap sementara indeks turun mulus, dan perhatikan bahwa ketika hanya spesies dominan yang tersisa kedua indeks mencapai nol walaupun habitat masih tampak “hijau”.',
+        'Ketiga lahan dalam simulasi adalah contoh dengan angka kecil agar bisa dihitung dalam satu pelajaran; satu hektare hutan hujan sungguhan bisa memiliki lebih dari seratus spesies pohon. Bukit yang ditanami kembali memiliki spesies hampir sebanyak hutan, tetapi sekitar empat dari lima tumbuhannya adalah akasia. Karena itu dua tumbuhan yang diambil acak biasanya sejenis. Jika hama menyerang akasia, sebagian besar bukit menjadi gundul.',
       ],
     },
     figure: {
@@ -120,13 +118,13 @@ export default {
         ['The habitat with more individuals is more biodiverse.', 'Total numbers do not matter. A plantation can hold more individual plants than a forest patch yet score far lower because nearly all of them are the same species.'],
         ['Two habitats with the same number of species are equally diverse.', 'Evenness matters too. In the figure both quadrats have S = 4, but D falls from 0.82 to 0.45 when one species makes up 9 of the 12 individuals.'],
         ['One quadrat is enough if it is placed carefully in a “typical” spot.', 'Choosing the spot introduces bias, and one quadrat misses rare species by chance. Random placement and many quadrats are needed before the indices settle.'],
-        ['A lower Simpson value always means more diversity.', 'It depends which form is used. The sim reports Simpson’s index of diversity D = 1 − Σn(n−1)/N(N−1), which rises with diversity; the raw Simpson dominance Σn(n−1)/N(N−1) falls with diversity. Always check the formula.'],
+        ['A lower Simpson value always means more diversity.', 'It depends which form is used. This lesson uses Simpson’s index of diversity D = 1 − Σn(n−1)/N(N−1), which rises with diversity; the raw Simpson dominance Σn(n−1)/N(N−1) falls with diversity. Always check the formula.'],
       ],
       id: [
         ['Habitat dengan lebih banyak individu lebih beragam.', 'Jumlah total tidak menentukan. Perkebunan bisa memuat lebih banyak individu tumbuhan daripada petak hutan tetapi skornya jauh lebih rendah karena hampir semuanya spesies yang sama.'],
         ['Dua habitat dengan jumlah spesies sama berarti sama beragamnya.', 'Kemerataan juga penting. Pada gambar kedua kuadrat memiliki S = 4, tetapi D turun dari 0,82 ke 0,45 ketika satu spesies menyusun 9 dari 12 individu.'],
         ['Satu kuadrat cukup jika diletakkan dengan cermat di tempat yang “tipikal”.', 'Memilih tempat menimbulkan bias, dan satu kuadrat melewatkan spesies langka secara kebetulan. Penempatan acak dan banyak kuadrat diperlukan sebelum indeks stabil.'],
-        ['Nilai Simpson lebih rendah selalu berarti lebih beragam.', 'Tergantung bentuk rumus yang dipakai. Simulasi melaporkan indeks keanekaragaman Simpson D = 1 − Σn(n−1)/N(N−1), yang naik dengan keanekaragaman; dominansi Simpson mentah Σn(n−1)/N(N−1) turun dengan keanekaragaman. Selalu periksa rumusnya.'],
+        ['Nilai Simpson lebih rendah selalu berarti lebih beragam.', 'Tergantung bentuk rumus yang dipakai. Pelajaran ini memakai indeks keanekaragaman Simpson D = 1 − Σn(n−1)/N(N−1), yang naik dengan keanekaragaman; dominansi Simpson mentah Σn(n−1)/N(N−1) turun dengan keanekaragaman. Selalu periksa rumusnya.'],
       ],
     },
     realWorld: {
@@ -149,15 +147,87 @@ export default {
       en: [
         { q: 'A quadrat sample contains 6 individuals of species A, 3 of species B and 1 of species C. Calculate N, S and Simpson’s index of diversity D.', a: 'N = 10, S = 3. Σ n(n−1) = 6·5 + 3·2 + 1·0 = 36. N(N−1) = 90. D = 1 − 36/90 = 0.60.' },
         { q: 'For the same sample, calculate Shannon’s H and the evenness J. (ln 0.6 = −0.511, ln 0.3 = −1.204, ln 0.1 = −2.303, ln 3 = 1.099)', a: 'H = −(0.6×−0.511 + 0.3×−1.204 + 0.1×−2.303) = 0.307 + 0.361 + 0.230 = 0.898. J = 0.898 / 1.099 = 0.82.' },
-        { q: 'In the sim a single forest quadrat gave D = 0.55, but after 8 quadrats D = 0.88. Which value should be reported, and why?', a: 'The 8-quadrat value. One quadrat is a tiny random sample that happened to miss most species; pooling many random quadrats approaches the true community composition and the estimate stops changing.' },
-        { q: 'The disturbance slider is at 60 %: three rare species have gone but the two commonest species are still present. Explain why Shannon’s H dropped more than Simpson’s D.', a: 'Simpson’s D is governed mainly by the probability of drawing the dominant species twice, which barely changes when rare species vanish. Shannon’s H gives every species a term −p ln p, so losing species, even rare ones, removes those terms and lowers H noticeably.' },
+        { q: 'In the sim a single forest square found 4 species, but 20 squares found 9. Which value should be reported, and why?', a: 'The value from 20 squares, together with the number of squares. One square is a tiny sample that misses most species by chance. With more squares drawn by lot the numbers approach those of the whole plot and stop changing.' },
+        { q: 'A forest loses its three rarest species, while the common ones remain. Explain why Shannon’s H drops more than Simpson’s D.', a: 'Simpson’s D is governed mainly by the chance of drawing two plants of a common species, which hardly changes when rare species vanish. Shannon’s H has a term −p ln p for every species, so each lost species lowers it noticeably.' },
       ],
       id: [
         { q: 'Sebuah sampel kuadrat berisi 6 individu spesies A, 3 spesies B, dan 1 spesies C. Hitung N, S, dan indeks keanekaragaman Simpson D.', a: 'N = 10, S = 3. Σ n(n−1) = 6·5 + 3·2 + 1·0 = 36. N(N−1) = 90. D = 1 − 36/90 = 0,60.' },
         { q: 'Untuk sampel yang sama, hitung Shannon H dan kemerataan J. (ln 0,6 = −0,511; ln 0,3 = −1,204; ln 0,1 = −2,303; ln 3 = 1,099)', a: 'H = −(0,6×−0,511 + 0,3×−1,204 + 0,1×−2,303) = 0,307 + 0,361 + 0,230 = 0,898. J = 0,898 / 1,099 = 0,82.' },
-        { q: 'Dalam simulasi satu kuadrat hutan memberi D = 0,55, tetapi setelah 8 kuadrat D = 0,88. Nilai mana yang harus dilaporkan, dan mengapa?', a: 'Nilai 8 kuadrat. Satu kuadrat adalah sampel acak yang sangat kecil dan kebetulan melewatkan sebagian besar spesies; menggabungkan banyak kuadrat acak mendekati komposisi komunitas sebenarnya dan perkiraan berhenti berubah.' },
-        { q: 'Kontrol gangguan pada 60 %: tiga spesies langka hilang tetapi dua spesies paling umum masih ada. Jelaskan mengapa Shannon H turun lebih banyak daripada Simpson D.', a: 'Simpson D terutama ditentukan oleh peluang mengambil spesies dominan dua kali, yang hampir tidak berubah saat spesies langka hilang. Shannon H memberi setiap spesies suku −p ln p, sehingga hilangnya spesies, walau langka, menghapus suku-suku itu dan menurunkan H secara nyata.' },
+        { q: 'Dalam simulasi satu petak hutan menemukan 4 spesies, tetapi 20 petak menemukan 9. Nilai mana yang harus dilaporkan, dan mengapa?', a: 'Nilai dari 20 petak, beserta jumlah petaknya. Satu petak adalah sampel yang sangat kecil dan secara kebetulan melewatkan sebagian besar spesies. Dengan lebih banyak petak hasil undian, angkanya mendekati keadaan seluruh lahan dan berhenti berubah.' },
+        { q: 'Sebuah hutan kehilangan tiga spesies paling langka, sedangkan yang umum tetap ada. Jelaskan mengapa H Shannon turun lebih banyak daripada D Simpson.', a: 'D Simpson terutama ditentukan oleh peluang mengambil dua tumbuhan dari spesies yang umum, yang hampir tidak berubah saat spesies langka hilang. H Shannon memiliki suku −p ln p untuk setiap spesies, sehingga setiap spesies yang hilang menurunkannya secara nyata.' },
       ],
+    },
+    quiz: {
+      en: [
+        { q: 'Ten squares along the forest path gave 3 species, ten squares drawn by lot gave 8. Why?', options: [
+          { text: 'There were far fewer plants along the path', why: '60 and 63 plants were counted, almost the same.' },
+          { text: 'Beside the path grow only plants that like light', why: 'The sample was convenient, not random. More squares of this kind do not make it better.', right: true },
+          { text: 'Ten squares are never enough', why: 'Drawn by lot, ten squares found 8 of 9 species.' },
+        ] },
+        { q: 'A pond holds 8 frogs and 2 toads, another 5 frogs and 5 toads. What is Simpson’s D for each?', options: [
+          { text: '0.36 and 0.56', why: '1 − (56 + 2)/90 and 1 − (20 + 20)/90. Equal numbers give more diversity.', right: true },
+          { text: '0.64 and 0.44', why: 'This is Σn(n − 1)/[N(N − 1)]. It still has to be taken from 1.' },
+          { text: 'Both the same, because both have 2 species', why: 'The number of species is equal, but not the evenness.' },
+        ] },
+        { q: 'A company replants a mine and reports only: “8 species”. Which further information helps most?', options: [
+          { text: 'How tall the plants are', why: 'That tells their age, not their diversity.' },
+          { text: 'How many plants there are altogether', why: 'A field with a million plants can hold a single species.' },
+          { text: 'How many plants of each species there are', why: 'On hill X four plants in five were acacias. Only the counts show this.', right: true },
+        ] },
+      ],
+      id: [
+        { q: 'Sepuluh petak di sepanjang jalan setapak memberi 3 spesies, sepuluh petak hasil undian memberi 8. Mengapa?', options: [
+          { text: 'Tumbuhan di sepanjang jalan jauh lebih sedikit', why: 'Yang dihitung 60 dan 63 tumbuhan, hampir sama.' },
+          { text: 'Di tepi jalan hanya tumbuh tumbuhan yang menyukai cahaya', why: 'Sampelnya mudah diambil, tetapi tidak acak. Menambah petak seperti itu tidak memperbaikinya.', right: true },
+          { text: 'Sepuluh petak tidak pernah cukup', why: 'Dengan undian, sepuluh petak menemukan 8 dari 9 spesies.' },
+        ] },
+        { q: 'Sebuah kolam berisi 8 katak dan 2 kodok, kolam lain 5 katak dan 5 kodok. Berapa D Simpson masing-masing?', options: [
+          { text: '0,36 dan 0,56', why: '1 − (56 + 2)/90 dan 1 − (20 + 20)/90. Jumlah yang merata memberi keanekaragaman lebih besar.', right: true },
+          { text: '0,64 dan 0,44', why: 'Ini Σn(n − 1)/[N(N − 1)]. Angka itu masih harus dikurangkan dari 1.' },
+          { text: 'Keduanya sama, karena sama-sama punya 2 spesies', why: 'Jumlah spesiesnya sama, tetapi kemerataannya tidak.' },
+        ] },
+        { q: 'Sebuah perusahaan menanami bekas tambang dan hanya melaporkan: “8 spesies”. Informasi tambahan apa yang paling membantu?', options: [
+          { text: 'Setinggi apa tumbuhannya', why: 'Itu menunjukkan umurnya, bukan keanekaragamannya.' },
+          { text: 'Berapa jumlah seluruh tumbuhannya', why: 'Ladang dengan sejuta tumbuhan bisa berisi satu spesies saja.' },
+          { text: 'Berapa banyak tumbuhan dari tiap spesies', why: 'Di bukit X empat dari lima tumbuhan adalah akasia. Hanya hitungan itu yang menunjukkannya.', right: true },
+        ] },
+      ],
+    },
+    teacher: {
+      en: {
+        goal: 'Pupils judge a sample by the way it was taken and use an index to test a claim.',
+        time: '60 to 80 minutes',
+        before: 'Count plants in a frame of string, 1 m by 1 m, in the school yard. Let two groups choose places: one by lot, one where it likes. Mind thorns and ants.',
+        during: 'A calculator is needed. Pupils often divide by N² or forget to subtract from 1. Let them check first with a plot of one species: D must be 0.',
+        after: 'Let pupils write one honest sentence that the company could put on a sign on hill X.',
+        answers: [
+          'Draw 1: 4, 6, 8, 8, 9 and 9 species. After about ten squares hardly anything new appears.',
+          '10 squares: 1 − 526/(63 × 62) = 0.865. 60 squares: 1 − 15880/(360 × 359) = 0.877. A sixth of the plot is enough for a good estimate.',
+          'Path: 60 plants, 3 species, D = 1 − 1484/(60 × 59) = 0.58. By lot: 8 species, D = 0.87. The sample drawn by lot is close to the truth.',
+          'Plantation, 20 squares: S = 3, D = 1 − 9344/(117 × 116) = 0.31, H = 0.58, J = 0.53. Forest, 20 squares: S = 9, D = 0.88, H = 2.10, J = 0.96.',
+          'X, 60 squares: 8 species against 9, so the claim is nearly true. But 282 of 360 plants are acacias: D = 1 − 80778/(360 × 359) = 0.38, J = 0.41, as poor as the plantation.',
+          'Try this 1: 25 squares. Try this 2: 4, 2, 3, 4 and 3 species, so one square is far too few. Try this 3: grass, fern and wild ginger; meranti, fig and jelutung are missing.',
+        ],
+        listen: '“More plants, more diversity.” Forest, plantation and hill all have 360 plants.',
+        oneDevice: 'Five groups take one draw each. Write the five values of S for 10 squares side by side and discuss the spread.',
+      },
+      id: {
+        goal: 'Siswa menilai sampel dari cara mengambilnya dan memakai indeks untuk menguji suatu pernyataan.',
+        time: '60 sampai 80 menit',
+        before: 'Hitung tumbuhan di dalam bingkai tali 1 m kali 1 m di halaman sekolah. Biarkan dua kelompok memilih tempat: satu dengan undian, satu sesukanya. Awas duri dan semut.',
+        during: 'Kalkulator diperlukan. Siswa sering membagi dengan N² atau lupa mengurangkan dari 1. Minta mereka memeriksa dulu dengan lahan yang berisi satu spesies: D harus 0.',
+        after: 'Minta siswa menulis satu kalimat jujur yang bisa dipasang perusahaan pada papan di bukit X.',
+        answers: [
+          'Undian 1: 4, 6, 8, 8, 9, dan 9 spesies. Setelah sekitar sepuluh petak hampir tidak ada yang baru.',
+          '10 petak: 1 − 526/(63 × 62) = 0,865. 60 petak: 1 − 15880/(360 × 359) = 0,877. Seperenam lahan sudah cukup untuk perkiraan yang baik.',
+          'Jalan setapak: 60 tumbuhan, 3 spesies, D = 1 − 1484/(60 × 59) = 0,58. Dengan undian: 8 spesies, D = 0,87. Sampel hasil undian mendekati keadaan sebenarnya.',
+          'Kebun, 20 petak: S = 3, D = 1 − 9344/(117 × 116) = 0,31, H = 0,58, J = 0,53. Hutan, 20 petak: S = 9, D = 0,88, H = 2,10, J = 0,96.',
+          'X, 60 petak: 8 spesies dibandingkan 9, jadi pernyataannya hampir benar. Namun 282 dari 360 tumbuhan adalah akasia: D = 1 − 80778/(360 × 359) = 0,38, J = 0,41, semiskin perkebunan.',
+          'Coba ini 1: 25 petak. Coba ini 2: 4, 2, 3, 4, dan 3 spesies, jadi satu petak terlalu sedikit. Coba ini 3: rumput, pakis, dan jahe hutan; meranti, ara, dan jelutung tidak ada.',
+        ],
+        listen: '“Makin banyak tumbuhan, makin beragam.” Hutan, kebun, dan bukit sama-sama memiliki 360 tumbuhan.',
+        oneDevice: 'Lima kelompok masing-masing mengambil satu undian. Tulis kelima nilai S untuk 10 petak berdampingan dan bahas sebarannya.',
+      },
     },
   },
 };

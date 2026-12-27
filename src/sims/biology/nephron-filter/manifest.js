@@ -3,8 +3,8 @@ export default {
   subject: 'biology',
   title: { en: 'The Kidney Filter', id: 'Penyaring Ginjal' },
   description: {
-    en: 'Follow water, glucose, salt and urea through a single nephron: filtered out of the blood in the glomerulus, reabsorbed along the tubule, and what is left leaves as urine. Change how much water you drink and your blood glucose, switch the hormone ADH on and off, and watch the volume, colour and contents of the urine respond. A preset shows why glucose appears in the urine of an untreated diabetic.',
-    id: 'Ikuti air, glukosa, garam, dan urea melewati satu nefron: disaring keluar dari darah di glomerulus, diserap kembali di sepanjang tubulus, dan sisanya keluar sebagai urine. Ubah banyaknya air yang kamu minum dan kadar glukosa darahmu, nyalakan dan matikan hormon ADH, lalu amati volume, warna, dan isi urine berubah. Sebuah prasetel menunjukkan mengapa glukosa muncul dalam urine penderita diabetes yang tidak diobati.',
+    en: 'Travel with a probe through the kidney, from the blood through the filter to the urine, and measure water, glucose, protein and urea on the way. Compare a hot day with much drinking, find out from which blood sugar on glucose appears in the urine, and find the fault in patient X, who is always thirsty.',
+    id: 'Ikuti alat ukur melewati ginjal, dari darah melalui penyaring sampai ke urine, dan ukur air, glukosa, protein, serta urea di sepanjang jalan. Bandingkan hari panas dengan banyak minum, temukan mulai gula darah berapa glukosa muncul dalam urine, dan cari gangguan pada pasien X yang selalu haus.',
   },
   topics: ['excretory system', 'kidney', 'nephron', 'osmoregulation', 'homeostasis', 'diabetes'],
   grade: [8, 9, 10, 11],
