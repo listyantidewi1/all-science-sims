@@ -67,7 +67,7 @@ export function experiment(root, { id, fields, model, draw, describe, note, lab,
       if (timeline && !timeline.keep?.includes(field.key)) { pause(); seek(timeline.initial ?? 0); }
       dirty=true;
     };
-    return field.options ? select({...field,onChange:update}) : slider({...field,onInput:update});
+    return field.options ? select({...field,onChange:update}) : slider({...field,key:field.paramKey ?? field.key,onInput:update});
   });
   if (timeline) {
     scrub=slider({key:'progress',label:timeline.label ?? L('Progress','Kemajuan'),min:0,max:100,

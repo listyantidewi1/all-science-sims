@@ -30,7 +30,7 @@ function draw({ctx,w,h,label,dot,line,box,arrow},s,{slope,racers,time,omega}) {
     dot(bx,by,r,k===1?'#0d1d31':gradient,color,3);
     const a=distance/radius;
     line([[bx,by],[bx+Math.cos(a)*r,by+Math.sin(a)*r]],k===1?color:'#183247',2);
-    if (time>=finish-1e-8) label('✓',end+21,y+drop-7,color);
+    if (time>=finish) label('✓',end+21,y+drop-7,color);
   });
   box(10,h-108,w-20,98,'#182e45',12);
   const x=65,y=h-59,d=s.arm*41;
@@ -55,7 +55,10 @@ export function mount(root) {
       range('arm',L('Spin radius','Jari-jari putaran'),0.25,1,0.05,0.5,'m'),
     ],
     describe:(s,m)=>[
-      ...m.racers.map((r,i)=>[T(shapes[i][0].en,shapes[i][0].id)+' · '+fmt(r.a)+' m/s² · '+T('finish','waktu tempuh')+' '+fmt(r.finish,3)+' s',shapes[i][1]]),
+      ...m.racers.map((r,i)=>[
+        T(shapes[i][0].en,shapes[i][0].id)+' · '+(m.time>=r.finish
+          ? fmt(r.a)+' m/s² · '+T('finish','waktu tempuh')+' '+fmt(r.finish,3)+' s'
+          : fmt(r.distance)+' / '+fmt(s.length)+' m'), shapes[i][1]]),
       ['I = '+fmt(m.inertia,3)+' kg·m² · ω = '+fmt(m.omega)+' rad/s · L = 1 kg·m²/s'],
     ],
     note:L('Race from rest with enough friction to roll. g = 9.81 m/s². Icons are enlarged and freeze at the finish. The separate rotor has two 1 kg points on a light rod. Compare fixed radii at the same angular momentum.',
@@ -64,12 +67,15 @@ export function mount(root) {
       title:L('A race down the ramp','Lomba di bidang miring'),
       predict:L('Which shape will finish first? Will the order change on a steeper slope?','Bentuk mana yang tiba lebih dulu? Apakah urutannya berubah jika bidang lebih curam?'),
       procedure:[
-        L('Use a 5 m track. Set the angle to 5° and play the race. Record the calculated finish times.','Pakai lintasan 5 m. Atur sudut 5° dan putar lomba. Catat waktu tempuh hasil perhitungan.'),
+        L('Use a 5 m track. Set the angle to 5° and play the race. Record once all three have finished.','Pakai lintasan 5 m. Atur sudut 5° dan putar lomba. Catat setelah ketiganya selesai.'),
         L('Repeat at 10°, 15°, 20° and 25°. Keep the length fixed.','Ulangi pada 10°, 15°, 20° dan 25°. Pertahankan panjang lintasan.'),
       ],
-      columns:[column('angle',L('Incline (°)','Sudut (°)'),0),...shapes.map(([n],i)=>column('t'+i,L(n.en+' (s)',n.id+' (s)'),3))],
+      columns:[column('angle',L('Incline (°)','Sudut (°)'),0),column('length',L('Length (m)','Panjang (m)'),1),...shapes.map(([n],i)=>column('t'+i,L(n.en+' (s)',n.id+' (s)'),3))],
       graph:{x:'angle',y:'t0'},
-      measure:(s,m)=>({angle:s.angle,...Object.fromEntries(m.racers.map((r,i)=>['t'+i,r.finish]))}),
+      measure:(s,m)=>{
+        if (m.racers.some(r=>m.time<r.finish)) throw new Error(T('Finish the race first','Selesaikan lomba dahulu'));
+        return {angle:s.angle,length:s.length,...Object.fromEntries(m.racers.map((r,i)=>['t'+i,r.finish]))};
+      },
       conclude:L('Use two rows to compare the order and time gaps. How does mass distribution help explain them?','Gunakan dua baris untuk membandingkan urutan dan selisih waktu. Bagaimana sebaran massa menjelaskannya?'),
     },
   });

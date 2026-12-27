@@ -1,169 +1,94 @@
-import { createCanvas, loop } from '../../../lib/canvas.js';
-import { slider, button, row } from '../../../lib/controls.js';
-import { labPanel } from '../../../lib/lab.js';
+import { experiment, range, column, L, T, fmt, blue, gold, ink, mint, faint, grid } from '../../../lib/experiment.js';
+import { collision } from './model.js';
 
-export function mount(rootEl) {
-  const canvasWrap = document.createElement('div');
-  rootEl.appendChild(canvasWrap);
-  const ctrlPanel = document.createElement('div');
-  ctrlPanel.className = 'sim-controls';
-  rootEl.appendChild(ctrlPanel);
+function phase(m) {
+  if (!m.approaching) return T('No collision', 'Tidak terjadi tumbukan');
+  return m.hit ? T('After contact', 'Setelah kontak') : T('Before contact', 'Sebelum kontak');
+}
 
-  const cv = createCanvas(canvasWrap, { aspect: 16 / 9 });
-
-  const params = {
-    m1: 1, v1: 4,
-    m2: 1, v2: -2,
-    e: 1.0,    // restitution coefficient
-  };
-
-  let s1 = { x: 0, v: 0, m: 1, r: 30 };
-  let s2 = { x: 0, v: 0, m: 1, r: 30 };
-  let collided = false;
-  let initialKE = 0;
-
-  function reset() {
-    s1 = { x: 100, v: params.v1 * 30, m: params.m1, r: 20 + params.m1 * 6 };
-    s2 = { x: cv.width - 100, v: params.v2 * 30, m: params.m2, r: 20 + params.m2 * 6 };
-    collided = false;
-    initialKE = 0.5 * (s1.m * (s1.v / 30) ** 2 + s2.m * (s2.v / 30) ** 2);
+function draw({ctx, w, h, label, box, line, dot, arrow}, s, m) {
+  label(phase(m), 16, 24, ink, 'left', 15);
+  label(fmt(m.t) + ' s', w-16, 24, mint, 'right');
+  const y = h * 0.46;
+  const r = Math.min(w/20, 24);
+  // The same horizontal scale applies to both balls. Widen for extreme speeds.
+  const scale = (w/2 - 2*r - 12) / Math.max(3, Math.abs(m.x1), Math.abs(m.x2));
+  const centre = w/2;
+  box(8,y+r,w-16,8,grid,4);
+  for (let i = -9; i <= 9; i++) {
+    const x = centre + i*scale;
+    if (x >= 10 && x <= w-10) line([[x,y+r+9],[x,y+r+15]],faint,1);
   }
-  reset();
-
-  function step(dt) {
-    s1.x += s1.v * dt;
-    s2.x += s2.v * dt;
-    // collision
-    if (s2.x - s1.x < s1.r + s2.r && !collided) {
-      const e = params.e;
-      const u1 = s1.v, u2 = s2.v, m1 = s1.m, m2 = s2.m;
-      const v1 = (m1 * u1 + m2 * u2 + m2 * e * (u2 - u1)) / (m1 + m2);
-      const v2 = (m1 * u1 + m2 * u2 + m1 * e * (u1 - u2)) / (m1 + m2);
-      s1.v = v1;
-      s2.v = v2;
-      collided = true;
-      // separate slightly
-      s1.x -= 1; s2.x += 1;
-    }
-    if (s2.x - s1.x > s1.r + s2.r + 5) collided = false;
-    // wall bounces (light)
-    if (s1.x < s1.r) { s1.x = s1.r; s1.v = -s1.v; }
-    if (s2.x > cv.width - s2.r) { s2.x = cv.width - s2.r; s2.v = -s2.v; }
+  label('0 m',centre,y+r+30,faint);
+  const vmax = Math.max(1,Math.abs(m.a),Math.abs(m.b));
+  for (const [name,color,edge,v,side] of [['A',blue,m.x1,m.a,-1],['B',gold,m.x2,m.b,1]]) {
+    const x = centre + edge*scale + side*r;
+    const gradient = ctx.createRadialGradient(x-r/3,y-r/3,1,x,y,r);
+    gradient.addColorStop(0,'#fff');
+    gradient.addColorStop(1,color);
+    dot(x,y,r,gradient,color,1);
+    label(name,x,y,'#102238');
+    const level = y-r-(side < 0 ? 62 : 26);
+    line([[x,level],[x,y-r-4]],color,1,[2,4]);
+    if (Math.abs(v) > 1e-9) {
+      const available = v > 0 ? w-x-8 : x-8;
+      const length = Math.min(available, 12 + (w/6)*Math.abs(v)/vmax);
+      arrow(x,level,x+Math.sign(v)*length,level,color);
+    } else dot(x,level,3,color);
   }
+  label(T('Right is positive →','Arah kanan positif →'), centre,h-69,ink);
+  label(T('One tick = 1 m','Jarak antartanda = 1 m'),centre,h-40,faint, 'center',14);
+}
 
-  function draw() {
-    const ctx = cv.ctx;
-    const W = cv.width, H = cv.height;
-    ctx.fillStyle = '#0b1220';
-    ctx.fillRect(0, 0, W, H);
-
-    // track
-    ctx.strokeStyle = 'rgba(120,130,150,0.6)';
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    ctx.moveTo(0, H * 0.6); ctx.lineTo(W, H * 0.6);
-    ctx.stroke();
-
-    // balls
-    function drawBall(s, color) {
-      ctx.fillStyle = color;
-      ctx.beginPath();
-      ctx.arc(s.x, H * 0.6 - s.r, s.r, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.strokeStyle = '#fff';
-      ctx.lineWidth = 2;
-      ctx.stroke();
-      // velocity arrow
-      const v = s.v;
-      ctx.strokeStyle = color;
-      ctx.lineWidth = 3;
-      ctx.beginPath();
-      ctx.moveTo(s.x, H * 0.6 - s.r);
-      ctx.lineTo(s.x + v * 0.5, H * 0.6 - s.r);
-      ctx.stroke();
-      ctx.fillStyle = '#fff';
-      ctx.font = '11px ui-monospace, Menlo, Consolas, monospace';
-      ctx.fillText(`${s.m}kg ${(v/30).toFixed(2)}m/s`, s.x - 30, H * 0.6 + 16);
-    }
-    drawBall(s1, '#0ea5e9');
-    drawBall(s2, '#ec4899');
-
-    // momentum + KE
-    const p = s1.m * s1.v / 30 + s2.m * s2.v / 30;
-    const ke = 0.5 * (s1.m * (s1.v / 30) ** 2 + s2.m * (s2.v / 30) ** 2);
-    const lost = initialKE - ke;
-    cv.readout(8, 8, 320, 60);
-    ctx.fillStyle = '#fff';
-    ctx.font = 'bold 12px ui-monospace, Menlo, Consolas, monospace';
-    ctx.fillText(`Total momentum: ${p.toFixed(2)} kg·m/s`, 16, 26);
-    ctx.fillText(`Total KE: ${ke.toFixed(2)} J  (initial: ${initialKE.toFixed(2)} J)`, 16, 44);
-    if (Math.abs(lost) > 0.01) {
-      ctx.fillStyle = '#fbbf24';
-      ctx.fillText(`KE lost to heat: ${lost.toFixed(2)} J`, 16, 62);
-    } else {
-      ctx.fillStyle = '#10b981';
-      ctx.fillText(`Elastic — KE conserved`, 16, 62);
-    }
-  }
-
-  // controls
-  const m1S = slider({ label: 'm₁ (kg)', min: 0.5, max: 10, step: 0.1, value: params.m1, format: (v) => v.toFixed(1),
-    onInput: (v) => { params.m1 = v; reset(); } });
-  const v1S = slider({ label: 'v₁ initial (m/s)', min: -8, max: 8, step: 0.1, value: params.v1, format: (v) => v.toFixed(2),
-    onInput: (v) => { params.v1 = v; reset(); } });
-  const m2S = slider({ label: 'm₂ (kg)', min: 0.5, max: 10, step: 0.1, value: params.m2, format: (v) => v.toFixed(1),
-    onInput: (v) => { params.m2 = v; reset(); } });
-  const v2S = slider({ label: 'v₂ initial (m/s)', min: -8, max: 8, step: 0.1, value: params.v2, format: (v) => v.toFixed(2),
-    onInput: (v) => { params.v2 = v; reset(); } });
-  const eS = slider({ label: 'Restitution e (1=elastic, 0=stick)', min: 0, max: 1, step: 0.05, value: params.e, format: (v) => v.toFixed(2),
-    onInput: (v) => { params.e = v; } });
-  const resetB = button({ label: 'Reset', primary: true, onClick: reset });
-  ctrlPanel.append(m1S.el, v1S.el, m2S.el, v2S.el, eS.el, row(resetB));
-
-  // Lab — verify momentum conservation; KE conservation only when e = 1.
-  function postCollisionV() {
-    const { m1, m2, v1, v2, e } = params;
-    const v1f = (m1 * v1 + m2 * v2 - m2 * e * (v1 - v2)) / (m1 + m2);
-    const v2f = (m1 * v1 + m2 * v2 + m1 * e * (v1 - v2)) / (m1 + m2);
-    return { v1f, v2f };
-  }
-  const lab = labPanel({
-    title: '1D collisions lab — momentum & KE conservation',
-    filename: 'collisions-1d-lab.csv',
-    columns: [
-      { key: 'm1', label: 'm₁ (kg)', format: (v) => v.toFixed(2) },
-      { key: 'm2', label: 'm₂ (kg)', format: (v) => v.toFixed(2) },
-      { key: 'v1', label: 'v₁ before', format: (v) => v.toFixed(2) },
-      { key: 'v2', label: 'v₂ before', format: (v) => v.toFixed(2) },
-      { key: 'e',  label: 'restitution e', format: (v) => v.toFixed(2) },
-      { key: 'p_before', label: 'p before', format: (v) => v.toFixed(3) },
-      { key: 'p_after',  label: 'p after',  format: (v) => v.toFixed(3) },
-      { key: 'KE_before', label: 'KE before', format: (v) => v.toFixed(3) },
-      { key: 'KE_after',  label: 'KE after',  format: (v) => v.toFixed(3) },
+export function mount(root) {
+  const velocity = (name, key, value) => range(key,L(name+' initial (m/s)',name+' awal (m/s)'),-8,8,0.1,value,'m/s');
+  return experiment(root, {
+    id: 'collisions-1d', model: collision, draw, timeline: { seconds: 4 },
+    fields: [
+      range('m1',L('Mass A (kg)','Massa A (kg)'),0.5,10,0.1,1,'kg'),
+      velocity('v₁','v1',4),
+      range('m2',L('Mass B (kg)','Massa B (kg)'),0.5,10,0.1,1,'kg'),
+      velocity('v₂','v2',-2),
+      range('e',L('Restitution e','Restitusi e'),0,1,0.05,1),
+    ].map((f,i) => ({...f, paramKey: ['m1-kg','v1-initial-m-s','m2-kg','v2-initial-m-s','restitution-e-1-elastic-0-stick'][i]})),
+    describe: (s,m) => [
+      [phase(m)],
+      ['A · '+fmt(s.m1,1)+' kg · '+fmt(m.a)+' m/s',blue],
+      ['B · '+fmt(s.m2,1)+' kg · '+fmt(m.b)+' m/s',gold],
+      ['Σp = '+fmt(m.p)+' kg·m/s · Eₖ = '+fmt(m.k)+' J'],
+      [m.hit ? T('Converted energy','Energi yang berubah bentuk')+' = '+fmt(m.k0-m.k)+' J'
+        : m.approaching ? T('Contact at 50%','Kontak pada 50%') : T('Try v₁ > v₂','Coba v₁ > v₂'),mint],
     ],
-    procedure: [
-      'Equal masses (1 kg each), v₁ = 4, v₂ = −2, e = 1 (elastic). Record.',
-      'After elastic collision, equal-mass pairs swap velocities. Verify p and KE are conserved.',
-      'Set e = 0 (perfectly inelastic). Both end at the same velocity. Verify p still conserved, KE not.',
-      'Try a heavy ball into a stationary light one (e = 1). The light one shoots off fast.',
-      'For each row, momentum (p) should match before/after; KE only when e = 1.',
-    ],
-    predict: 'Two equal masses, v₁ = 5, v₂ = 0, fully elastic. What are the final velocities?',
-    source: () => {
-      const { v1f, v2f } = postCollisionV();
-      const p_before = params.m1 * params.v1 + params.m2 * params.v2;
-      const p_after = params.m1 * v1f + params.m2 * v2f;
-      const KE_before = 0.5 * params.m1 * params.v1 ** 2 + 0.5 * params.m2 * params.v2 ** 2;
-      const KE_after = 0.5 * params.m1 * v1f ** 2 + 0.5 * params.m2 * v2f ** 2;
-      return {
-        m1: params.m1, m2: params.m2, v1: params.v1, v2: params.v2, e: params.e,
-        p_before, p_after, KE_before, KE_after,
-      };
+    note: L('A starts on the left. No friction or walls. One second plays in four seconds. Balls and arrows are schematic. The scale widens to keep both balls in view.',
+      'A mulai di kiri. Tanpa gesekan atau dinding. Satu detik diputar selama empat detik. Bola dan panah berupa skema. Skala menyesuaikan agar kedua bola tetap terlihat.'),
+    lab: {
+      title: L('Momentum and energy','Momentum dan energi'),
+      predict: L('Two 1 kg balls start at +4 and −2 m/s. For e = 1, what velocities do you expect after contact?',
+        'Dua bola masing-masing 1 kg mulai dengan kecepatan +4 dan −2 m/s. Untuk e = 1, berapa perkiraan kecepatan setelah kontak?'),
+      procedure: [
+        L('Set both masses to 1 kg, v₁ to 4 m/s and v₂ to −2 m/s. Play at e = 1 and record after contact.',
+          'Atur kedua massa ke 1 kg, v₁ ke 4 m/s dan v₂ ke −2 m/s. Putar dengan e = 1 lalu catat setelah kontak.'),
+        L('Change only e. Repeat at 0.75, 0.50, 0.25 and 0. Record both velocities each time.',
+          'Ubah hanya e. Ulangi pada 0,75 lalu 0,50 lalu 0,25 dan 0. Catat kedua kecepatan setiap kali.'),
+        L('Compare total momentum and kinetic energy before and after each collision.',
+          'Bandingkan momentum total dan energi kinetik sebelum dan sesudah setiap tumbukan.'),
+      ],
+      columns: [
+        column('m1','m₁ (kg)',1), column('m2','m₂ (kg)',1),
+        column('v1','v₁ (m/s)'), column('v2','v₂ (m/s)'), column('e','e'),
+        column('a','v₁′ (m/s)'), column('b','v₂′ (m/s)'),
+        column('p0','Σp (kg·m/s)'), column('p','Σp′ (kg·m/s)'),
+        column('k0','Eₖ (J)'), column('k','Eₖ′ (J)'),
+      ],
+      graph: {x:'e',y:'k'},
+      measure: (s,m) => {
+        if (!m.approaching) throw new Error(T('Set v₁ above v₂ first','Atur v₁ lebih besar dari v₂ dahulu'));
+        if (!m.hit) throw new Error(T('Reach contact at 50% first','Capai kontak pada 50% dahulu'));
+        const {a,b,p0,p,k0,k} = m;
+        return {...s,a,b,p0,p,k0,k};
+      },
+      conclude: L('Use two rows. Which totals stayed the same? Where could any decrease in kinetic energy go?',
+        'Gunakan dua baris. Besaran total mana yang tetap sama? Jika energi kinetik berkurang, ke mana energi itu berpindah?'),
     },
   });
-  ctrlPanel.appendChild(lab.el);
-
-  const animator = loop((dt) => { step(Math.min(0.05, dt)); draw(); });
-  animator.start();
-  return () => { animator.stop(); cv.destroy(); };
 }

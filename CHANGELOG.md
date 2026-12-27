@@ -11,6 +11,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- **1D Collisions** uses a single wall-free collision model for playback and recording, with bilingual controls, signed final velocities, a quiz and teaching notes. **Rotational Dynamics** reveals finish times at the line. **Circular Motion** keeps the release visible, drops orbital quantities after release and asks learners to infer the force relationship.
+
 - Added a reproducible bilingual catalog inventory and sampled reviews of learning activities, classroom access and the red-cell model. See [review coverage](docs/review-2026-12-26/README.md).
 
 - **Second batch of six iconic middle/high school sims upgraded to full bilingual EN/ID controls, readouts, virtual labs, quizzes, and teacher notes** (preserving all existing deep-link keys): **Simple Pendulum** (`physics/pendulum`), **Buoyancy & Archimedes' Principle** (`physics/buoyancy`), **Ideal Gas Laws** (`chemistry/gas-laws`), **Osmosis & Membrane Transport** (`biology/osmosis`), **Photosynthesis & Limiting Factors** (`biology/photosynthesis`), and **Pythagorean Theorem** (`mathematics/pythagorean`, adding accessible leg sliders and a new bilingual virtual lab — bringing the catalog to **293 labs**).
