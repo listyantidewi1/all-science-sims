@@ -1,252 +1,65 @@
-import { createCanvas, loop } from '../../../lib/canvas.js';
-import { slider, button, row } from '../../../lib/controls.js';
-import { labPanel } from '../../../lib/lab.js';
+import { SPAN, START, axon } from './model.js';
+import { experiment, L, T, fmt, range, choice, column, blue, gold, mint, rose, ink, faint, grid } from '../../../lib/experiment.js';
 
-export function mount(rootEl) {
-  const canvasWrap = document.createElement('div');
-  rootEl.appendChild(canvasWrap);
-  const ctrlPanel = document.createElement('div');
-  ctrlPanel.className = 'sim-controls';
-  rootEl.appendChild(ctrlPanel);
+const say = (v) => T(v.en, v.id), none = '–', one = (v) => fmt(v, 1), whole = (v) => fmt(v, 0), is = (part) => (s) => s.part === part;
+const minus = (v, d = 0) => fmt(v, d).replace('-', '−');
+const DRUGS = { none: L('none', 'tidak ada'), a: L('substance A', 'zat A'), b: L('substance B', 'zat B') };
+const SECOND = { none: L('no second pulse', 'tanpa pulsa kedua'), same: L('just as strong', 'sama kuat'), double: L('twice as strong', 'dua kali lebih kuat') };
+const NA = '#ffd479', KA = '#b79cf7';
 
-  const cv = createCanvas(canvasWrap, { aspect: 16 / 9 });
-
-  const params = {
-    threshold: -55,
-    pulseStrength: 20,
-    pulseWidth: 1.0,    // ms
+function draw({ ctx, w, h, line, arrow, box, label }, s, r) {
+  const span = SPAN[s.part], left = 46, right = w - 12, top = 26, low = h * 0.66, X = (t) => left + (right - left) * t / span, Y = (v) => low - (low - top) * (v + 90) / 150;
+  for (const v of [-80, -40, 0, 40]) { line([[left, Y(v)], [right, Y(v)]], v ? grid : faint, 1); label(minus(v), left - 6, Y(v), faint, 'right', 12); }
+  for (let t = 0; t <= span; t += span / (w < 420 ? 4 : 5)) if (Math.round(t) === t || w >= 420) label(fmt(t, t % 1 ? 1 : 0), X(t), low + 13, faint, t === span ? 'right' : 'center', 11);
+  label(T('inside compared with outside (mV)', 'bagian dalam dibandingkan luar (mV)'), 8, 11, faint, 'left', 13); label('ms', right, low + 27, faint, 'right', 12);
+  const pulse = (t, strong) => { ctx.fillStyle = 'rgba(255,147,165,0.85)'; ctx.fillRect(X(t), low - 6 - strong * 0.3, Math.max(3, X(0.5) - X(0)), 6 + strong * 0.3); };
+  if (s.part === 'steady') { if (s.steady) { ctx.fillStyle = 'rgba(255,147,165,0.6)'; ctx.fillRect(X(START), low - 3 - s.steady * 0.3, right - X(START), 3 + s.steady * 0.3); } } else { pulse(START, s.strength); if (r.again) pulse(r.at, s.second === 'double' ? 2 * s.strength : s.strength); }
+  line(r.path.slice(0, r.i + 1).map((p) => [X(p.t), Y(p.V)]), mint, 2.6); ctx.beginPath(); ctx.arc(X(r.t), Y(r.V), 5, 0, 7); ctx.fillStyle = mint; ctx.fill();
+  // The membrane below: a sodium gate and a potassium gate, as wide open as they are now.
+  const y = h * 0.86, thick = 16; label(T('outside', 'luar'), 8, y - 33, faint, 'left', 12); label(T('inside', 'dalam'), 8, y + 33, faint, 'left', 12);
+  const gate = (x, share, color, name, sign, blocked) => {
+    const gap = 3 + 0.5 * share; ctx.fillStyle = color; for (const side of [-1, 1]) { ctx.beginPath(); ctx.roundRect(x + side * gap - (side < 0 ? 14 : 0), y - thick, 14, thick * 2, 5); ctx.fill(); }
+    label(name, x + 42, y - 27, color, 'left', 14); if (share > 1.5) arrow(x, y - sign * 30, x, y + sign * 30, color, Math.min(8, 1.5 + share / 5)); if (blocked) { line([[x - 9, y - 9], [x + 9, y + 9]], rose, 4); line([[x + 9, y - 9], [x - 9, y + 9]], rose, 4); }
   };
+  box(0, y - 9, w, 18, '#33506f', 0); const a = w * 0.32, b = w * 0.68; ctx.fillStyle = '#0d1c2e'; for (const x of [a, b]) ctx.fillRect(x - 36, y - 10, 72, 20);
+  const drug = s.part === 'pulse' ? s.drug : 'none'; gate(a, drug === 'a' ? 0 : r.na, NA, 'Na⁺', 1, false); gate(b, r.k, KA, 'K⁺', -1, false);
+}
 
-  // Simplified Hodgkin-Huxley-like model with three currents (leak, Na, K)
-  // Use FitzHugh-Nagumo-style 2-variable for stability:
-  //   V'  = V - V³/3 - W + I(t)
-  //   W'  = (V + a - b W) / tau
-  // Map to mV with: V_mV = V * 38.5 - 28.8, so rest (V ≈ -1.2) ≈ -75 mV and the spike peak (V ≈ 1.8) ≈ +40 mV
-  let V = -1.2;     // dimensionless
-  let Wv = -0.6;
-  let t_ms = 0;
-  let stim = 0;     // current applied
-  let stimUntil = 0;
-  let history = []; // {t, Vmv}
-  const a = 0.7, b = 0.8, tau = 12;
-
-  // Lab bookkeeping: stats of the most recent stimulus pulse (read by the lab panel).
-  let lastPulse = null; // { strength, width, t0, peak, crossT }
-  const MEASURE_WINDOW = 50; // ms after the pulse during which peak / latency are tracked
-
-  function step(dt) {
-    // dt is seconds; convert to ms (and slow down so it's watchable: 1 real second ≈ 60 ms simulated)
-    const dt_ms = dt * 60;
-    const sub = 8;
-    const h = dt_ms / sub;
-    for (let s = 0; s < sub; s++) {
-      const I = (t_ms < stimUntil) ? stim : 0;
-      const dV = (V - V * V * V / 3 - Wv + I) * h;
-      const dW = (V + a - b * Wv) / tau * h;
-      V += dV;
-      Wv += dW;
-      t_ms += h;
-      if (lastPulse && t_ms - lastPulse.t0 <= MEASURE_WINDOW) {
-        const mv = vMv(V);
-        if (mv > lastPulse.peak) lastPulse.peak = mv;
-        if (lastPulse.crossT == null && mv >= params.threshold) lastPulse.crossT = t_ms - lastPulse.t0;
-      }
-    }
-    history.push({ t: t_ms, V });
-    if (history.length > 1000) history.shift();
-  }
-
-  function fire(strength) {
-    stim = strength;
-    stimUntil = t_ms + params.pulseWidth;
-    lastPulse = { strength: strength / 0.05, width: params.pulseWidth, t0: t_ms, peak: vMv(V), crossT: null };
-  }
-
-  function vMv(V) { return V * 38.5 - 28.8; } // convert to mV (rest ≈ -75, peak ≈ +40)
-
-  function draw() {
-    const ctx = cv.ctx;
-    const W = cv.width, H = cv.height;
-    ctx.clearRect(0, 0, W, H);
-
-    // Left third: neuron (axon) visualization
-    drawNeuron(ctx, 30, 30, W * 0.32, H - 60);
-    // Right two-thirds: V vs t graph
-    drawGraph(ctx, W * 0.36, 30, W - W * 0.36 - 30, H - 60);
-
-    cv.readout(8, 8, 280, 28);
-    ctx.fillStyle = '#fff';
-    ctx.font = 'bold 13px system-ui, -apple-system, Roboto, sans-serif';
-    ctx.fillText(`V_m = ${vMv(V).toFixed(1)} mV`, 16, 28);
-
-    ctx.fillStyle = 'rgba(120,130,150,0.7)';
-    ctx.font = '11px system-ui, -apple-system, Roboto, sans-serif';
-    ctx.fillText('Click the neuron to deliver a stimulus.', 12, H - 12);
-  }
-
-  function drawNeuron(ctx, x, y, w, h) {
-    const cx = x + w / 2, cy = y + h * 0.4;
-    // soma
-    ctx.fillStyle = '#1f2937';
-    ctx.beginPath();
-    ctx.arc(cx, cy, 36, 0, Math.PI * 2);
-    ctx.fill();
-    // dendrites
-    ctx.strokeStyle = '#cbd5e1';
-    ctx.lineWidth = 2;
-    for (let i = 0; i < 5; i++) {
-      const ang = -Math.PI / 2 + (i / 4 - 0.5) * 1.2;
-      const lx = cx + Math.cos(ang) * 36;
-      const ly = cy + Math.sin(ang) * 36;
-      const ex = cx + Math.cos(ang) * 80;
-      const ey = cy + Math.sin(ang) * 80;
-      ctx.beginPath();
-      ctx.moveTo(lx, ly); ctx.lineTo(ex, ey);
-      ctx.stroke();
-    }
-    // axon
-    const axonStart = cy + 36;
-    const axonEnd = y + h - 30;
-    ctx.lineWidth = 8;
-    ctx.strokeStyle = '#475569';
-    ctx.beginPath();
-    ctx.moveTo(cx, axonStart);
-    ctx.lineTo(cx, axonEnd);
-    ctx.stroke();
-
-    // Charge color animated based on V
-    const v = vMv(V);
-    const colorVal = Math.max(-100, Math.min(60, v));
-    let glow;
-    if (colorVal > 0) glow = `rgba(239,68,68,${(colorVal/40)})`;
-    else glow = `rgba(59,130,246,${Math.min(0.6, (-colorVal/80))})`;
-    ctx.fillStyle = glow;
-    ctx.beginPath();
-    ctx.arc(cx, cy, 50, 0, Math.PI * 2);
-    ctx.fill();
-
-    // axon hillock label
-    ctx.fillStyle = 'rgba(120,130,150,0.85)';
-    ctx.font = '11px system-ui, -apple-system, Roboto, sans-serif';
-    ctx.fillText('soma', cx - 16, cy + 4);
-    ctx.fillText('axon', cx + 14, cy + 60);
-
-    // click target hint
-    ctx.strokeStyle = 'rgba(251,191,36,0.5)';
-    ctx.lineWidth = 1;
-    ctx.setLineDash([4, 4]);
-    ctx.beginPath();
-    ctx.arc(cx, cy, 60, 0, Math.PI * 2);
-    ctx.stroke();
-    ctx.setLineDash([]);
-  }
-
-  function drawGraph(ctx, x, y, w, h) {
-    ctx.strokeStyle = 'rgba(120,130,150,0.4)';
-    ctx.strokeRect(x, y, w, h);
-    if (history.length < 2) return;
-    const tWindow = 80; // ms shown
-    const tEnd = history[history.length - 1].t;
-    const tStart = Math.max(0, tEnd - tWindow);
-    const Vmin = -100, Vmax = 60;
-    const x2 = (tt) => x + ((tt - tStart) / tWindow) * w;
-    const y2 = (Vmv) => y + h - ((Vmv - Vmin) / (Vmax - Vmin)) * h;
-
-    // gridlines + threshold + resting
-    ctx.strokeStyle = 'rgba(120,130,150,0.2)';
-    for (const v of [-100, -70, params.threshold, 0, 40]) {
-      const yy = y2(v);
-      ctx.beginPath(); ctx.moveTo(x, yy); ctx.lineTo(x + w, yy); ctx.stroke();
-      ctx.fillStyle = 'rgba(120,130,150,0.7)';
-      ctx.font = '10px ui-monospace, Menlo, Consolas, monospace';
-      ctx.fillText(`${v} mV`, x + 6, yy - 2);
-    }
-    // threshold (highlighted)
-    ctx.strokeStyle = '#fbbf24';
-    ctx.setLineDash([4, 4]);
-    ctx.beginPath();
-    ctx.moveTo(x, y2(params.threshold));
-    ctx.lineTo(x + w, y2(params.threshold));
-    ctx.stroke();
-    ctx.setLineDash([]);
-
-    // V curve
-    ctx.strokeStyle = '#10b981';
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    let started = false;
-    for (const p of history) {
-      if (p.t < tStart) continue;
-      const sx = x2(p.t), sy = y2(vMv(p.V));
-      if (!started) { ctx.moveTo(sx, sy); started = true; } else ctx.lineTo(sx, sy);
-    }
-    ctx.stroke();
-
-    ctx.fillStyle = 'rgba(120,130,150,0.85)';
-    ctx.font = 'bold 11px system-ui, -apple-system, Roboto, sans-serif';
-    ctx.fillText('Membrane potential vs time', x + 6, y - 4);
-    ctx.fillText('time (ms) →', x + w - 80, y + h + 14);
-  }
-
-  // Click on neuron triggers pulse
-  cv.canvas.style.cursor = 'pointer';
-  cv.canvas.addEventListener('click', (e) => {
-    const rect = cv.canvas.getBoundingClientRect();
-    const sx = (e.clientX - rect.left) * cv.width / rect.width;
-    const sy = (e.clientY - rect.top) * cv.height / rect.height;
-    const cx = 30 + cv.width * 0.32 / 2;
-    const cy = 30 + (cv.height - 60) * 0.4;
-    if (Math.hypot(sx - cx, sy - cy) < 80) {
-      fire(params.pulseStrength * 0.05);
-    }
-  });
-
-  // controls
-  const strS = slider({ label: 'Pulse strength', min: 0, max: 60, step: 1, value: params.pulseStrength,
-    onInput: (v) => { params.pulseStrength = v; } });
-  const widS = slider({ label: 'Pulse width (ms)', min: 0.2, max: 5, step: 0.1, value: params.pulseWidth, format: (v) => v.toFixed(1),
-    onInput: (v) => { params.pulseWidth = v; } });
-  const fireB = button({ label: 'Fire pulse', primary: true, onClick: () => fire(params.pulseStrength * 0.05) });
-  const subB = button({ label: 'Subthreshold', onClick: () => fire(0.04) });
-  const doubleB = button({ label: 'Double pulse', onClick: () => {
-    fire(params.pulseStrength * 0.05);
-    setTimeout(() => fire(params.pulseStrength * 0.05), 80);
-  } });
-  ctrlPanel.append(strS.el, widS.el, row(fireB, subB, doubleB));
-
-  // Lab — stimulus strength vs all-or-nothing spike (peak voltage, latency to threshold).
-  const lab = labPanel({
-    title: 'Action potential lab — threshold & all-or-nothing',
-    filename: 'action-potential-lab.csv',
-    columns: [
-      { key: 'strength', label: 'pulse strength', format: (v) => v.toFixed(1) },
-      { key: 'width',    label: 'width (ms)',     format: (v) => v.toFixed(1) },
-      { key: 'peak',     label: 'peak V_m (mV)',  format: (v) => v.toFixed(1) },
-      { key: 'spike',    label: 'spike?' },
-      { key: 'latency',  label: 'latency to threshold (ms)', format: (v) => v.toFixed(2) },
+export function mount(root) {
+  return experiment(root, {
+    id: 'action-potential',
+    fields: [
+      choice('part', L('Experiment', 'Percobaan'), { pulse: L('short pulses', 'pulsa singkat'), steady: L('a steady current', 'arus tetap') }),
+      { ...range('strength', L('Strength of the pulse', 'Kekuatan pulsa'), 0, 60, 1, 10), format: String, visible: is('pulse') },
+      { ...choice('second', L('Second pulse', 'Pulsa kedua'), SECOND), visible: is('pulse') },
+      { ...range('gap', L('Second pulse after (ms)', 'Pulsa kedua setelah (ms)'), 4, 25, 1, 10), format: String, visible: (s) => s.part === 'pulse' && s.second !== 'none' },
+      { ...choice('bath', L('Sea water around the axon', 'Air laut di sekitar akson'), { known: L('sodium that you choose', 'natrium yang kamu pilih'), x: L('water X', 'air X') }), visible: is('pulse') },
+      { ...range('sodium', L('Sodium (% of sea water)', 'Natrium (% dari air laut)'), 20, 150, 5, 100), format: String, visible: (s) => s.part === 'pulse' && s.bath === 'known' },
+      { ...choice('drug', L('Added substance', 'Zat yang ditambahkan'), DRUGS), visible: is('pulse') },
+      { ...range('steady', L('Strength of the current', 'Kekuatan arus'), 0, 50, 1, 10), format: String, visible: is('steady') },
     ],
-    procedure: [
-      'Set pulse strength = 2, width = 1.0 ms. Click "Fire pulse", wait for the trace to settle, then Record.',
-      'Repeat at strength 5, 10, 15, 20, 40. Find where "spike?" flips from no to yes — that is the threshold.',
-      'Compare peak V_m for strength 20 vs 40. Does a stronger stimulus give a taller spike?',
-      'Fix strength = 10 and vary width 0.2, 0.5, 1, 2, 5 ms. Can a weak but long pulse still reach threshold?',
-      'Look at latency: as strength increases above threshold, does the spike come sooner?',
-    ],
-    predict: 'If you double the stimulus strength above threshold, will the spike peak double too, or stay the same?',
-    source: () => {
-      if (!lastPulse) throw new Error('Fire a pulse first');
-      return {
-        strength: lastPulse.strength,
-        width: lastPulse.width,
-        peak: lastPulse.peak,
-        spike: lastPulse.peak > 0 ? 'yes' : 'no',
-        latency: lastPulse.crossT,
-      };
+    timeline: { seconds: 12, initial: 0, keep: ['strength', 'second', 'gap', 'bath', 'sodium', 'drug', 'steady'], label: L('Time', 'Waktu') },
+    model: axon,
+    draw,
+    describe: (s, r) => [[T('Time: ', 'Waktu: ') + one(r.t) + ' ms', ink], [T('Inside now: ', 'Bagian dalam sekarang: ') + minus(r.V, 1) + ' mV', mint], [T('Highest so far: ', 'Tertinggi sejauh ini: ') + minus(r.path.slice(0, r.i + 1).reduce((a, p) => Math.max(a, p.V), -99), 1) + ' mV', gold]],
+    note: (s) => (s.part === 'pulse' ? L('The axon of a squid at 6 °C, worked out with the equations of Hodgkin and Huxley. A pulse at 2 ms lasts half a millisecond (red). Strength in µA per cm². The film shows 30 ms.', 'Akson cumi-cumi pada 6 °C, dihitung dengan persamaan Hodgkin dan Huxley. Pulsa pada 2 ms berlangsung setengah milidetik (merah). Kekuatan dalam µA per cm². Film menunjukkan 30 ms.')
+      : L('The same axon. A current flows from 2 ms on and does not stop (red). The film shows 200 ms. Count the peaks yourself.', 'Akson yang sama. Arus mengalir sejak 2 ms dan tidak berhenti (merah). Film menunjukkan 200 ms. Hitung sendiri puncaknya.')),
+    lab: {
+      title: L('The signal of a nerve', 'Sinyal saraf'),
+      predict: L('A pulse of strength 20 makes the axon fire. What will a pulse of strength 40 do to the height of the peak?', 'Pulsa berkekuatan 20 membuat akson menembak. Apa pengaruh pulsa berkekuatan 40 pada tinggi puncaknya?'),
+      procedure: [
+        L('Time 100%: record pulses of strength 5, 10, 20, 40 and 60. Then find the weakest pulse that makes the axon fire.', 'Waktu 100%: catat pulsa berkekuatan 5, 10, 20, 40, dan 60. Lalu cari pulsa terlemah yang membuat akson menembak.'),
+        L('Strength 20: move the time slowly from 0 to 8 ms. When do the sodium gates open, and when the potassium gates?', 'Kekuatan 20: geser waktu perlahan dari 0 sampai 8 ms. Kapan gerbang natrium terbuka, dan kapan gerbang kalium?'),
+        L('Second pulse, just as strong: find the shortest gap after which the axon fires again. Repeat with a second pulse twice as strong.', 'Pulsa kedua, sama kuat: cari jeda terpendek yang membuat akson menembak lagi. Ulangi dengan pulsa kedua yang dua kali lebih kuat.'),
+        L('Strength 40, one pulse: record the peak at 25, 50, 100 and 150% sodium. Then find out how much sodium water X holds.', 'Kekuatan 40, satu pulsa: catat puncak pada natrium 25, 50, 100, dan 150%. Lalu cari tahu berapa natrium di air X.'),
+        L('Back in sea water: add A, then B. What does each one do to the gates?', 'Kembali ke air laut: tambahkan A, lalu B. Apa pengaruh masing-masing pada gerbang?'),
+        L('A steady current: count the peaks in 200 ms at 5, 10, 20 and 40. How does a nerve report a stronger stimulus?', 'Arus tetap: hitung puncak dalam 200 ms pada 5, 10, 20, dan 40. Bagaimana saraf melaporkan rangsangan yang lebih kuat?'),
+      ],
+      columns: [['what', L('Current', 'Arus')], ['strength', L('Strength', 'Kekuatan')], ['gap', L('Second pulse', 'Pulsa kedua')], ['bath', L('Sodium (%)', 'Natrium (%)')], ['drug', L('Substance', 'Zat')], ['time', L('Time (ms)', 'Waktu (ms)'), one], ['first', L('Highest potential (mV)', 'Potensial tertinggi (mV)'), one], ['later', L('Peak after the second pulse (mV)', 'Puncak setelah pulsa kedua (mV)'), one]].map(([key, name, show = String]) => ({ ...column(key, name), format: (v) => (typeof v === 'number' ? show(v) : v) })),
+      graph: { x: 'strength', y: 'first' },
+      measure: (s, r) => (s.part === 'steady' ? { what: T('steady', 'tetap'), strength: s.steady, gap: none, bath: 100, drug: say(DRUGS.none), time: r.t, first: r.first, later: none }
+        : { what: T('pulse', 'pulsa'), strength: s.strength, gap: r.again ? say(SECOND[s.second]) + ', ' + s.gap + ' ms' : none, bath: s.bath === 'known' ? s.sodium : 'X', drug: say(DRUGS[s.drug]), time: r.t, first: r.first, later: r.second ?? none }),
+      conclude: L('Explain with your numbers what decides whether a nerve fires, how high the peak is, and how soon the next one can follow.', 'Jelaskan dengan angkamu apa yang menentukan apakah saraf menembak, seberapa tinggi puncaknya, dan seberapa cepat puncak berikutnya bisa menyusul.'),
     },
   });
-  ctrlPanel.appendChild(lab.el);
-
-  const animator = loop((dt) => { step(dt); draw(); });
-  animator.start();
-  return () => { animator.stop(); cv.destroy(); };
 }

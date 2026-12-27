@@ -1,287 +1,57 @@
-import { createCanvas, loop } from '../../../lib/canvas.js';
-import { slider, select, button, row } from '../../../lib/controls.js';
-import { labPanel } from '../../../lib/lab.js';
+import { PEOPLE, DAYS, ILL, epidemic } from './model.js';
+import { experiment, L, T, fmt, range, choice, column, blue, gold, mint, rose, ink, faint, grid } from '../../../lib/experiment.js';
 
-export function mount(rootEl) {
-  const canvasWrap = document.createElement('div');
-  rootEl.appendChild(canvasWrap);
-  const ctrlPanel = document.createElement('div');
-  ctrlPanel.className = 'sim-controls';
-  rootEl.appendChild(ctrlPanel);
+const say = (v) => T(v.en, v.id), none = '–', one = (v) => fmt(v, 1), is = (part) => (s) => s.part === part;
+const TIES = { mixed: L('by chance', 'secara acak'), near: L('only with near neighbours', 'hanya dengan tetangga dekat'), trips: L('neighbours and a few far away', 'tetangga dan beberapa yang jauh'), stars: L('a few people know very many', 'beberapa orang kenal sangat banyak') };
+const WHO = { luck: L('people chosen by lot', 'orang yang diundi'), friends: L('a friend of each person drawn', 'seorang teman dari tiap orang yang diundi'), hubs: L('those with most contacts', 'yang paling banyak kontaknya') };
 
-  const cv = createCanvas(canvasWrap, { aspect: 16 / 9 });
-
-  const params = {
-    n: 80,
-    avgDeg: 4,
-    pInfect: 0.15,
-    pRecover: 0.05,
-    speed: 6,
-    network: 'small-world',   // 'small-world' (Watts–Strogatz) | 'random' (Erdős–Rényi)
-    rewire: 0.1,              // Watts–Strogatz rewiring probability p
-    vaccN: 0,                 // people immunised when the network is built
-    vaccTarget: 'hubs',       // 'hubs' (highest degree first) | 'random'
-  };
-
-  let nodes = [];   // {x, y, state: 'S'|'I'|'R'|'V'}   V = vaccinated (immune)
-  let edges = [];   // [a, b]
-  let degree = [];  // contacts per node
-  let stats = { steps: 0, peakI: 1, peakStep: 0, vaccinated: 0 }; // outbreak bookkeeping for the lab panel
-
-  // ---- network builders --------------------------------------------------
-  function edgeKey(a, b) { return a < b ? a * params.n + b : b * params.n + a; }
-
-  /** Erdős–Rényi: every pair linked with probability avgDeg / (n − 1). */
-  function buildRandom(n, seen) {
-    const p = params.avgDeg / Math.max(1, n - 1);
-    for (let i = 0; i < n; i++) {
-      for (let j = i + 1; j < n; j++) {
-        if (Math.random() < p) { edges.push([i, j]); seen.add(edgeKey(i, j)); }
-      }
-    }
+function draw({ ctx, w, h, line, dot, label }, s, r) {
+  if (s.part === 'ten') {
+    const left = 40, right = w - 12, top = 30, low = h - 40, X = (d) => left + (right - left) * d / DAYS, Y = (v) => low - (low - top) * v / PEOPLE;
+    for (let v = 0; v <= PEOPLE; v += 50) { line([[left, Y(v)], [right, Y(v)]], grid, 1); label(String(v), left - 6, Y(v), faint, 'right', 12); }
+    for (let d = 0; d <= DAYS; d += 25) label(String(d), X(d), low + 14, faint, d === DAYS ? 'right' : 'center', 12);
+    label(T('people who have caught it', 'orang yang sudah tertular'), left, 13, faint, 'left', 13); label(T('day', 'hari'), right, low + 30, faint, 'right', 12);
+    r.runs.forEach((run, k) => { const c = `hsl(${k * 36} 75% 68%)`; line(run.total.slice(0, r.day + 1).map((v, d) => [X(d), Y(v)]), c, 2); dot(X(r.day), Y(run.total[r.day]), 4, c); }); return;
   }
+  const most = Math.max(...r.ties.map((t) => t.length)), size = Math.min(w, h) / 2 - 12, far = Math.min(w * 0.47, size * 1.5), at = r.ties.map((t, i) => { const a = i / PEOPLE * 2 * Math.PI - Math.PI / 2, q = s.ties === 'near' ? 1 - 0.07 * (i % 2) : 1 - 0.75 * Math.max(0, t.length - 2) / Math.max(1, most - 2); return [w / 2 + far * q * Math.cos(a), h / 2 + size * q * Math.sin(a)]; });
+  ctx.lineWidth = 1; ctx.strokeStyle = 'rgba(142,168,198,0.17)'; ctx.beginPath(); r.ties.forEach((list, i) => list.forEach((j) => { if (j > i) { ctx.moveTo(...at[i]); ctx.lineTo(...at[j]); } })); ctx.stroke();
+  const small = Math.max(2.6, size / 62); r.ties.forEach((list, i) => { const state = r.immune[i] ? gold : r.since[i] > r.day ? blue : r.day < r.since[i] + ILL ? rose : mint; dot(at[i][0], at[i][1], state === rose ? small * 1.5 : small * (0.85 + 0.9 * list.length / most), state); });
+  const key = [[blue, T('can catch it', 'bisa tertular')], [rose, T('ill', 'sakit')], [mint, T('recovered', 'sembuh')], [gold, T('vaccinated', 'divaksin')]]; key.forEach(([c, name], i) => { const x = i % 2 ? w - 8 : 8, y = i < 2 ? 12 : h - 12; dot(i % 2 ? x - 4 : x + 4, y, 5, c); label(name, i % 2 ? x - 14 : x + 14, y, ink, i % 2 ? 'right' : 'left', 12); });
+}
 
-  /**
-   * Watts–Strogatz: ring lattice where each node links to its k/2 nearest
-   * neighbours on each side (k = avg degree rounded to an even number), then
-   * each lattice edge is rewired with probability p to a random node, keeping
-   * the node count and edge count fixed while adding long-range shortcuts.
-   */
-  function buildSmallWorld(n, seen) {
-    const k = Math.max(2, 2 * Math.round(params.avgDeg / 2));
-    const half = Math.min(k / 2, Math.floor((n - 1) / 2));
-    for (let i = 0; i < n; i++) {
-      for (let j = 1; j <= half; j++) {
-        const a = i, b0 = (i + j) % n;
-        if (seen.has(edgeKey(a, b0))) continue;
-        let b = b0;
-        if (Math.random() < params.rewire) {
-          // pick a new partner that is not a and not already linked to a
-          for (let tries = 0; tries < 20; tries++) {
-            const cand = Math.floor(Math.random() * n);
-            if (cand !== a && !seen.has(edgeKey(a, cand))) { b = cand; break; }
-          }
-        }
-        edges.push([a, b]);
-        seen.add(edgeKey(a, b));
-      }
-    }
-  }
-
-  function computeDegree() {
-    degree = new Array(nodes.length).fill(0);
-    for (const [a, b] of edges) { degree[a]++; degree[b]++; }
-  }
-
-  /** Immunise `count` susceptible people: the highest-degree hubs, or random people. */
-  function vaccinate(count) {
-    const candidates = [];
-    for (let i = 0; i < nodes.length; i++) if (nodes[i].state === 'S') candidates.push(i);
-    if (params.vaccTarget === 'hubs') candidates.sort((a, b) => degree[b] - degree[a] || Math.random() - 0.5);
-    else candidates.sort(() => Math.random() - 0.5);
-    const chosen = candidates.slice(0, Math.max(0, Math.min(count, candidates.length)));
-    for (const i of chosen) nodes[i].state = 'V';
-    stats.vaccinated += chosen.length;
-  }
-
-  function buildNetwork() {
-    nodes = [];
-    edges = [];
-    const n = params.n;
-    const ring = params.network === 'small-world';
-    for (let i = 0; i < n; i++) {
-      // small-world networks start on a ring so the lattice structure is visible
-      const ang = (i / n) * Math.PI * 2;
-      nodes.push(ring
-        ? { x: 0.5 + 0.4 * Math.cos(ang), y: 0.5 + 0.4 * Math.sin(ang), state: 'S' }
-        : { x: Math.random(), y: Math.random(), state: 'S' });
-    }
-    const seen = new Set();
-    if (ring) buildSmallWorld(n, seen); else buildRandom(n, seen);
-    computeDegree();
-    stats = { steps: 0, peakI: 1, peakStep: 0, vaccinated: 0 };
-    vaccinate(params.vaccN);
-    // start one infection among the unvaccinated
-    const sus = nodes.map((nd, i) => (nd.state === 'S' ? i : -1)).filter((i) => i >= 0);
-    if (sus.length) nodes[sus[Math.floor(Math.random() * sus.length)]].state = 'I';
-  }
-  buildNetwork();
-
-  function step() {
-    // each I has chance to infect each susceptible neighbor; each I has chance to recover
-    const newStates = nodes.map((n) => n.state);
-    for (const [a, b] of edges) {
-      const A = nodes[a], B = nodes[b];
-      if (A.state === 'I' && B.state === 'S' && Math.random() < params.pInfect) newStates[b] = 'I';
-      if (B.state === 'I' && A.state === 'S' && Math.random() < params.pInfect) newStates[a] = 'I';
-    }
-    for (let i = 0; i < nodes.length; i++) {
-      if (nodes[i].state === 'I' && Math.random() < params.pRecover) newStates[i] = 'R';
-    }
-    for (let i = 0; i < nodes.length; i++) nodes[i].state = newStates[i];
-    stats.steps++;
-    let I = 0;
-    for (const n of nodes) if (n.state === 'I') I++;
-    if (I > stats.peakI) { stats.peakI = I; stats.peakStep = stats.steps; }
-  }
-
-  function relax(dt) {
-    // simple force-directed: repulsion + edge spring
-    for (let i = 0; i < nodes.length; i++) {
-      let fx = 0, fy = 0;
-      for (let j = 0; j < nodes.length; j++) {
-        if (i === j) continue;
-        const dx = nodes[i].x - nodes[j].x;
-        const dy = nodes[i].y - nodes[j].y;
-        const d = Math.hypot(dx, dy) + 0.01;
-        const r = 0.0005 / (d * d);
-        fx += dx / d * r;
-        fy += dy / d * r;
-      }
-      nodes[i].x = Math.max(0.05, Math.min(0.95, nodes[i].x + fx * dt * 30));
-      nodes[i].y = Math.max(0.05, Math.min(0.95, nodes[i].y + fy * dt * 30));
-    }
-    for (const [a, b] of edges) {
-      const dx = nodes[b].x - nodes[a].x;
-      const dy = nodes[b].y - nodes[a].y;
-      const d = Math.hypot(dx, dy) + 0.001;
-      const f = (d - 0.08) * 0.3;
-      nodes[a].x += dx / d * f * dt * 30;
-      nodes[a].y += dy / d * f * dt * 30;
-      nodes[b].x -= dx / d * f * dt * 30;
-      nodes[b].y -= dy / d * f * dt * 30;
-    }
-  }
-
-  const COLOR = { S: '#3b82f6', I: '#ef4444', R: '#10b981', V: '#f59e0b' };
-
-  function draw() {
-    const ctx = cv.ctx;
-    const W = cv.width, H = cv.height;
-    ctx.fillStyle = '#0b1220';
-    ctx.fillRect(0, 0, W, H);
-
-    // edges
-    ctx.strokeStyle = 'rgba(120,130,150,0.18)';
-    for (const [a, b] of edges) {
-      ctx.beginPath();
-      ctx.moveTo(nodes[a].x * W, nodes[a].y * H);
-      ctx.lineTo(nodes[b].x * W, nodes[b].y * H);
-      ctx.stroke();
-    }
-    // nodes (hubs drawn slightly larger)
-    const maxDeg = Math.max(1, ...degree);
-    for (let i = 0; i < nodes.length; i++) {
-      const n = nodes[i];
-      ctx.fillStyle = COLOR[n.state];
-      ctx.beginPath();
-      ctx.arc(n.x * W, n.y * H, 5 + 4 * (degree[i] / maxDeg), 0, Math.PI * 2);
-      ctx.fill();
-    }
-
-    const counts = { S: 0, I: 0, R: 0, V: 0 };
-    for (const n of nodes) counts[n.state]++;
-    const meanDeg = edges.length * 2 / Math.max(1, nodes.length);
-    const netLabel = params.network === 'small-world'
-      ? `small-world  k=${Math.max(2, 2 * Math.round(params.avgDeg / 2))}  p=${params.rewire.toFixed(2)}`
-      : 'random (Erdős–Rényi)';
-    cv.readout(8, 8, 380, 46);
-    ctx.fillStyle = '#fff';
-    ctx.font = 'bold 13px ui-monospace, Menlo, Consolas, monospace';
-    ctx.fillText(`S=${counts.S}    I=${counts.I}    R=${counts.R}    V=${counts.V} (vaccinated)`, 16, 28);
-    ctx.font = '11px ui-monospace, Menlo, Consolas, monospace';
-    ctx.fillStyle = 'rgba(255,255,255,0.8)';
-    ctx.fillText(`${netLabel}   mean degree ${meanDeg.toFixed(1)}   max ${maxDeg}`, 16, 46);
-  }
-
-  // controls
-  const netSel = select({
-    label: 'Network type', key: 'network',
-    options: [
-      { value: 'small-world', label: 'Small-world (Watts–Strogatz ring + rewiring)' },
-      { value: 'random', label: 'Random (Erdős–Rényi)' },
+export function mount(root) {
+  return experiment(root, {
+    id: 'network-epidemic',
+    fields: [
+      choice('part', L('Experiment', 'Percobaan'), { village: L('one village', 'satu desa'), ten: L('ten villages at once', 'sepuluh desa sekaligus') }),
+      choice('ties', L('People meet', 'Orang bertemu'), TIES),
+      choice('illness', L('Illness', 'Penyakit'), { known: L('chance that you choose', 'peluang yang kamu pilih'), x: L('illness X', 'penyakit X') }),
+      { ...range('catch', L('Chance to infect a contact in a day (%)', 'Peluang menulari satu kontak per hari (%)'), 1, 50, 1, 15), format: String, visible: (s) => s.illness === 'known' },
+      { ...range('dose', L('Vaccinated beforehand (%)', 'Sudah divaksin (%)'), 0, 90, 5, 0), format: String },
+      { ...choice('who', L('Who gets the vaccine?', 'Siapa yang divaksin?'), WHO), visible: (s) => s.dose > 0 },
+      { ...range('run', L('Village number', 'Nomor desa'), 1, 10, 1, 2), format: String, visible: is('village') },
     ],
-    value: params.network,
-    onChange: (v) => { params.network = v; buildNetwork(); },
-  });
-  const nS = slider({ label: 'Nodes', min: 20, max: 200, step: 5, value: params.n,
-    onInput: (v) => { params.n = v; } });
-  const dS = slider({ label: 'Avg degree', min: 1, max: 10, step: 0.5, value: params.avgDeg, format: (v) => v.toFixed(1),
-    onInput: (v) => { params.avgDeg = v; } });
-  const rwS = slider({ label: 'Rewiring prob. p (small-world)', key: 'rewiring-p', min: 0, max: 1, step: 0.01, value: params.rewire, format: (v) => v.toFixed(2),
-    onInput: (v) => { params.rewire = v; } });
-  const pIS = slider({ label: 'Infection prob.', min: 0, max: 1, step: 0.01, value: params.pInfect, format: (v) => v.toFixed(2),
-    onInput: (v) => { params.pInfect = v; } });
-  const pRS = slider({ label: 'Recovery prob.', min: 0, max: 1, step: 0.01, value: params.pRecover, format: (v) => v.toFixed(2),
-    onInput: (v) => { params.pRecover = v; } });
-  const vacS = slider({ label: 'Vaccinate (people, on rebuild)', key: 'vaccinate', min: 0, max: 60, step: 1, value: params.vaccN,
-    onInput: (v) => { params.vaccN = v; } });
-  const vacSel = select({
-    label: 'Vaccination target', key: 'vaccination-target',
-    options: [
-      { value: 'hubs', label: 'Top-degree hubs first' },
-      { value: 'random', label: 'Random people' },
-    ],
-    value: params.vaccTarget,
-    onChange: (v) => { params.vaccTarget = v; },
-  });
-  const speedS = slider({ label: 'Steps / sec', min: 1, max: 30, step: 1, value: params.speed,
-    onInput: (v) => { params.speed = v; } });
-  const resetB = button({ label: 'Rebuild network', primary: true, onClick: buildNetwork });
-  const vacB = button({ label: 'Vaccinate now', onClick: () => vaccinate(params.vaccN) });
-  ctrlPanel.append(netSel.el, nS.el, dS.el, rwS.el, pIS.el, pRS.el, vacS.el, vacSel.el, speedS.el, row(resetB, vacB));
-
-  // Lab — network / transmission parameters vs peak infected and final outbreak size.
-  const lab = labPanel({
-    title: 'Network epidemic lab — peak and final size',
-    filename: 'network-epidemic-lab.csv',
-    columns: [
-      { key: 'network',  label: 'network' },
-      { key: 'n',        label: 'nodes' },
-      { key: 'deg',      label: 'avg degree',   format: (v) => v.toFixed(1) },
-      { key: 'rewire',   label: 'rewire p',     format: (v) => v.toFixed(2) },
-      { key: 'pInfect',  label: 'p_infect',     format: (v) => v.toFixed(2) },
-      { key: 'pRecover', label: 'p_recover',    format: (v) => v.toFixed(2) },
-      { key: 'vacc',     label: 'vaccinated' },
-      { key: 'peakI',    label: 'peak infected' },
-      { key: 'finalR',   label: 'final size (R)' },
-    ],
-    procedure: [
-      'Keep nodes = 80, avg degree = 4, p_recover = 0.05, vaccinate = 0. Set p_infect = 0.05, click "Rebuild network".',
-      'Wait until I = 0 (the outbreak is over), then Record. Rebuild and repeat 2-3 times — note the spread.',
-      'Repeat for p_infect = 0.10, 0.20, 0.40, 0.80. How do peak infected and final size change?',
-      'Fix p_infect = 0.15 and vary avg degree 2, 4, 8 (rebuild each time). Is there a degree below which outbreaks fizzle?',
-      'Small-world: with p_infect = 0.15, compare rewiring p = 0, 0.05, 0.3. Does a handful of shortcuts change the peak?',
-      'Vaccinate 10 people, hubs vs random (rebuild, 3 runs each). Which target cuts the final size more?',
-      'Plot final size vs p_infect. Is it a smooth curve or a sharp threshold?',
-    ],
-    predict: 'Doubling p_infect from 0.1 to 0.2 — will the final outbreak size roughly double, or saturate?',
-    source: () => {
-      const counts = { S: 0, I: 0, R: 0, V: 0 };
-      for (const n of nodes) counts[n.state]++;
-      if (counts.I > 0) throw new Error('Wait until I = 0 (outbreak over)');
-      return {
-        network: params.network === 'small-world' ? `small-world/${params.vaccTarget}` : `random/${params.vaccTarget}`,
-        n: nodes.length,
-        deg: params.avgDeg,
-        rewire: params.network === 'small-world' ? params.rewire : 0,
-        pInfect: params.pInfect,
-        pRecover: params.pRecover,
-        vacc: counts.V,
-        peakI: stats.peakI,
-        finalR: counts.R,
-      };
+    timeline: { seconds: 12, initial: 0, keep: ['part', 'ties', 'illness', 'catch', 'dose', 'who', 'run'], label: L('Days', 'Hari') },
+    model: epidemic,
+    draw,
+    describe: (s, r) => (s.part === 'ten' ? [[T('Day: ', 'Hari: ') + r.day, ink], [T('Caught it, mean of ten villages: ', 'Tertular, rata-rata sepuluh desa: ') + one(r.mean), gold], [T('Villages with 20 or more: ', 'Desa dengan 20 orang atau lebih: ') + r.big, rose]]
+      : [[T('Day: ', 'Hari: ') + r.day, ink], [T('Ill now: ', 'Sakit sekarang: ') + r.now + T(' · most so far: ', ' · terbanyak: ') + r.peak, rose], [T('Caught it so far: ', 'Sudah tertular: ') + r.sofar + T(' of ', ' dari ') + PEOPLE, gold]]),
+    note: L('Each village has 200 people with four contacts on average (grey lines). One person brings the illness. Who catches it is ill for five days and immune afterwards. Large dots and dots near the middle have many contacts.', 'Setiap desa berisi 200 orang dengan rata-rata empat kontak (garis abu-abu). Satu orang membawa penyakit. Yang tertular sakit lima hari lalu kebal. Titik besar dan titik di dekat tengah punya banyak kontak.'),
+    lab: {
+      title: L('How an illness finds its way', 'Cara penyakit menemukan jalannya'),
+      predict: L('Doses are enough for one person in five. Does it matter who gets them?', 'Dosisnya hanya cukup untuk satu dari lima orang. Apakah penting siapa yang mendapatkannya?'),
+      procedure: [
+        L('One village, day 100, 15%: record villages 1 to 5. Why do equal villages end so differently?', 'Satu desa, hari ke-100, 15%: catat desa 1 sampai 5. Mengapa desa yang serupa berakhir sangat berbeda?'),
+        L('Ten villages, people meet by chance, day 100: record a chance of 2, 5, 10, 15, 20 and 40%. Where does it change most?', 'Sepuluh desa, orang bertemu secara acak, hari ke-100: catat peluang 2, 5, 10, 15, 20, dan 40%. Di mana perubahannya paling besar?'),
+        L('Illness X in the same ten villages: record it and find its chance.', 'Penyakit X di sepuluh desa yang sama: catat dan tentukan peluangnya.'),
+        L('15%: compare contacts only with near neighbours and with a few far away. The number of contacts is the same. What do the few long ties do?', '15%: bandingkan kontak hanya dengan tetangga dekat dan dengan beberapa yang jauh. Jumlah kontaknya sama. Apa pengaruh beberapa ikatan jauh itu?'),
+        L('A few people know very many, 20%: vaccinate 20% by lot, then those with most contacts, then a friend of each person drawn.', 'Beberapa orang kenal sangat banyak, 20%: vaksin 20% lewat undian, lalu yang paling banyak kontaknya, lalu seorang teman dari tiap orang yang diundi.'),
+        L('People meet by chance, 20%, by lot: record 0, 20, 40, 60 and 80% vaccinated. Are people without the vaccine safer too?', 'Orang bertemu secara acak, 20%, lewat undian: catat 0, 20, 40, 60, dan 80% divaksin. Apakah orang yang tidak divaksin juga lebih aman?'),
+      ],
+      columns: [['ties', L('People meet', 'Orang bertemu')], ['catch', L('Chance (%)', 'Peluang (%)')], ['dose', L('Vaccinated (%)', 'Divaksin (%)')], ['who', L('Who', 'Siapa')], ['run', L('Village', 'Desa')], ['day', L('Day', 'Hari')], ['peak', L('Most ill at once', 'Sakit terbanyak')], ['total', L('Caught it', 'Tertular'), one], ['big', L('Villages with 20 or more', 'Desa dengan 20 atau lebih')]].map(([key, name, show = String]) => ({ ...column(key, name), format: (v) => (typeof v === 'number' ? show(v) : v) })),
+      graph: { x: 'catch', y: 'total' },
+      measure: (s, r) => ({ ties: say(TIES[s.ties]), catch: s.illness === 'known' ? s.catch : 'X', dose: s.dose, who: s.dose ? say(WHO[s.who]) : none, day: r.day, ...(s.part === 'ten' ? { run: '1–10', peak: none, total: r.mean, big: r.big } : { run: s.run, peak: r.peak, total: r.sofar, big: none }) }),
+      conclude: L('Write advice for a village council with few doses. Support it with numbers from your table.', 'Tulis saran untuk dewan desa yang hanya punya sedikit dosis. Dukung dengan angka dari tabelmu.'),
     },
   });
-  ctrlPanel.appendChild(lab.el);
-
-  let acc = 0;
-  const animator = loop((dt) => {
-    relax(Math.min(0.05, dt));
-    acc += dt * params.speed;
-    while (acc >= 1) { step(); acc -= 1; }
-    draw();
-  });
-  animator.start();
-  return () => { animator.stop(); cv.destroy(); };
 }
