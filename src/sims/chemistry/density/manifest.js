@@ -3,8 +3,8 @@ export default {
   subject: 'chemistry',
   title: { en: 'Density Lab', id: 'Lab Massa Jenis' },
   description: {
-    en: 'Drag blocks of wood, ice, plastic, aluminium, iron, gold, cork and a mystery material onto a balance to read their mass, then into a measuring cylinder to find their volume from the water that rises. The sim works out density = mass ÷ volume, and a column of oil, water and honey shows where each block settles.',
-    id: 'Seret balok kayu, es, plastik, aluminium, besi, emas, gabus dan bahan misteri ke timbangan untuk membaca massanya, lalu ke gelas ukur untuk mencari volumenya dari kenaikan air. Simulasi menghitung massa jenis = massa ÷ volume, dan kolom minyak, air dan madu menunjukkan di mana setiap balok berhenti.',
+    en: 'Weigh blocks of wood, metal and ice, lower them into water and read how far the water rises. Work out how heavy one cubic centimetre is, name two unknown materials, and predict where each block stops in oil, water and honey. Then add salt to water until an egg floats.',
+    id: 'Timbang balok kayu, logam, dan es, masukkan ke air, lalu baca seberapa tinggi airnya naik. Hitung massa satu sentimeter kubiknya, kenali dua bahan misterius, dan ramalkan di mana setiap balok berhenti di minyak, air, dan madu. Lalu tambahkan garam ke air sampai telur terapung.',
   },
   topics: ['density', 'matter', 'measurement'],
   grade: [7, 8, 9],

@@ -3,25 +3,25 @@ export default {
   objectives: {
     en: [
       'Describe how particles are arranged and move in a solid, a liquid and a gas.',
-      'Explain that temperature is a measure of how fast particles move.',
-      'Read a heating curve and explain why the temperature stays flat while a substance melts or boils.',
+      'Read melting and boiling points from a heating curve and explain why the temperature stays the same there.',
+      'Explain with particles why the pressure of a gas rises when it is squeezed or heated.',
     ],
     id: [
-      'Menjelaskan susunan dan gerak partikel pada zat padat, cair dan gas.',
-      'Menjelaskan bahwa suhu adalah ukuran seberapa cepat partikel bergerak.',
-      'Membaca kurva pemanasan dan menjelaskan mengapa suhu tetap datar saat zat meleleh atau mendidih.',
+      'Menjelaskan susunan dan gerak partikel pada zat padat, cair, dan gas.',
+      'Membaca titik leleh dan titik didih dari kurva pemanasan dan menjelaskan mengapa suhunya tetap di sana.',
+      'Menjelaskan dengan partikel mengapa tekanan gas naik saat ditekan atau dipanaskan.',
     ],
   },
   tryThis: {
     en: [
-      'Push the piston in while the substance is a gas. What happens to the pressure reading?',
-      'Press Heat and watch the heating curve. Where does the line go flat, and what is happening to the particles then?',
-      'Switch to iron. How much hotter does it need to be before it melts compared with water?',
+      'Heat water. After how many minutes has the last ice melted, and how warm is the water then?',
+      'Compare water and iron. Which one is still solid at 1000 °C?',
+      'Find two different ways to double the pressure of 30 particles at 1000 cm³ and 20 °C without adding particles.',
     ],
     id: [
-      'Dorong piston ke dalam saat zat berwujud gas. Apa yang terjadi pada angka tekanan?',
-      'Tekan Panaskan dan amati kurva pemanasan. Di mana garisnya mendatar, dan apa yang terjadi pada partikel saat itu?',
-      'Ganti ke besi. Seberapa lebih panas yang diperlukan agar besi meleleh dibanding air?',
+      'Panaskan air. Setelah berapa menit es terakhir meleleh, dan berapa suhu airnya saat itu?',
+      'Bandingkan air dan besi. Mana yang masih padat pada 1000 °C?',
+      'Temukan dua cara berbeda untuk menggandakan tekanan 30 partikel pada 1000 cm³ dan 20 °C tanpa menambah partikel.',
     ],
   },
 
@@ -30,15 +30,15 @@ export default {
     background: {
       en: [
         'Everything is made of particles far too small to see, and they never stop moving. Temperature is a measure of how fast they move on average. In a solid the particles are packed in a regular pattern and held by attractions to their neighbours, so they can only vibrate on the spot; that is why a solid keeps its shape. Warm it enough and the vibrations become strong enough to break the pattern: the particles stay touching but slide past one another, and the substance is a liquid that flows and takes the shape of its container. Heat it further and particles escape their neighbours altogether, flying in straight lines until they hit something. That is a gas, which spreads to fill any space it is given.',
-        'The sim puts up to sixty particles in a box with a piston you can drag. Choose water, ethanol or iron and the sim uses that substance\'s real melting and boiling points: 0 °C and 100 °C for water, −114 °C and 78 °C for ethanol, 1538 °C and 2862 °C for iron. Dragging the temperature slider sets the temperature and the state instantly. Pressing Heat instead adds energy steadily and plots the heating curve, temperature against time. Watch the line: it climbs, then goes flat at the melting point while the solid turns to liquid, climbs again, and goes flat a second time at the boiling point. During the flat parts the energy you add is being used to pull particles away from their neighbours, not to speed them up, so the thermometer does not move until the change of state is complete.',
-        'The pressure gauge counts how many times per second gas particles hit the walls, because that is what gas pressure is: countless tiny collisions. Push the piston in and the same particles have less room, so they reach a wall more often and the reading rises; this is Boyle\'s law in action, where halving the volume roughly doubles the pressure. Heating the gas makes the particles faster, so they hit more often and harder, and the reading rises too. Adding particles with the slider raises it for the same reason. Particle speed in the sim grows with the square root of the temperature measured from absolute zero, which is why the change from 100 °C to 200 °C is smaller than it might look.',
-        'This is a cartoon of the real thing. Real matter has around a million million million million particles in a glass of water, moving in three dimensions and constantly colliding with each other; here a few dozen move in two dimensions and pass straight through one another. The sim has no attractive forces, so the liquid is simply confined to the bottom of the box rather than held together. Both flat parts of the heating curve last the same four seconds, whereas for real water boiling needs almost seven times as much energy as melting, so its plateau would be far longer. Pressure is in hits per second rather than pascals, and the particles look identical for all three substances even though an iron atom and a water molecule are very different.',
+        'The sim heats 100 g of a substance with a heater of 500 W and draws the heating curve, temperature against time. Watch the line: it climbs, then goes flat at the melting point while the solid turns to liquid, climbs again, and goes flat a second time at the boiling point. During the flat parts the energy that you add is used to pull particles away from their neighbours, not to speed them up, so the thermometer does not move until the change of state is complete. For water the second flat part is almost seven times as long as the first, because in a liquid the particles still touch, and boiling has to separate them completely.',
+        'The gauge in the second experiment shows the pressure of a gas: the push of countless tiny hits against the walls. Push the piston in and the same particles have less room, so they reach a wall more often and the pressure rises; halving the volume doubles the pressure, which is Boyle\'s law. Heating the gas makes the particles faster, so they hit more often and harder. Here the number of degrees Celsius can mislead you: 40 °C is not twice as hot as 20 °C. Count from absolute zero, −273 °C, instead: 20 °C is 293 degrees above it, and only at 313 °C, 586 degrees above it, has the pressure doubled.',
+        'This is a cartoon of the real thing. A glass of water holds about eight million million million million particles, moving in three dimensions and constantly bumping into each other; here a few dozen move in a flat picture and fly through one another. They are drawn far too large and look alike for all substances. The picture lets the solid lie at the bottom, as most solids do, but real ice floats on water. The heat values are rounded averages, no heat is lost to the room, and the vessel is open, so that the substance always boils at normal air pressure.',
       ],
       id: [
         'Segala sesuatu terbuat dari partikel yang terlalu kecil untuk dilihat, dan partikel itu tidak pernah berhenti bergerak. Suhu adalah ukuran seberapa cepat rata-rata geraknya. Pada zat padat, partikel terkemas dalam pola teratur dan ditahan oleh tarikan tetangganya, sehingga hanya bisa bergetar di tempat; itulah sebabnya zat padat mempertahankan bentuknya. Panaskan cukup kuat dan getarannya menjadi cukup besar untuk merusak pola itu: partikel tetap bersentuhan tetapi saling bergeser, dan zat menjadi cair yang mengalir dan mengikuti bentuk wadahnya. Panaskan lebih lanjut dan partikel lepas sama sekali dari tetangganya, melesat lurus sampai menabrak sesuatu. Itulah gas, yang menyebar mengisi ruang apa pun yang tersedia.',
-        'Sim ini menempatkan sampai enam puluh partikel dalam kotak dengan piston yang bisa kamu seret. Pilih air, etanol, atau besi dan sim memakai titik leleh dan titik didih zat itu yang sebenarnya: 0 °C dan 100 °C untuk air, −114 °C dan 78 °C untuk etanol, 1538 °C dan 2862 °C untuk besi. Menggeser slider suhu mengatur suhu dan wujud seketika. Menekan Panaskan justru menambahkan energi secara bertahap dan menggambar kurva pemanasan, suhu terhadap waktu. Perhatikan garisnya: naik, lalu mendatar di titik leleh saat padatan menjadi cairan, naik lagi, dan mendatar untuk kedua kalinya di titik didih. Selama bagian datar, energi yang kamu tambahkan dipakai untuk melepaskan partikel dari tetangganya, bukan untuk mempercepatnya, sehingga termometer tidak bergerak sampai perubahan wujud selesai.',
-        'Pengukur tekanan menghitung berapa kali per sekon partikel gas menumbuk dinding, karena itulah tekanan gas: tumbukan kecil yang tak terhitung jumlahnya. Dorong piston ke dalam dan partikel yang sama punya ruang lebih sempit, sehingga lebih sering mencapai dinding dan angkanya naik; inilah hukum Boyle dalam praktik, di mana mengurangi volume menjadi setengah kira-kira menggandakan tekanan. Memanaskan gas membuat partikel lebih cepat, sehingga menumbuk lebih sering dan lebih keras, dan angkanya naik juga. Menambah partikel dengan slider menaikkannya karena alasan yang sama. Kecepatan partikel di sim bertambah mengikuti akar kuadrat suhu yang diukur dari nol mutlak, itulah sebabnya perubahan dari 100 °C ke 200 °C lebih kecil daripada yang terlihat.',
-        'Ini adalah kartun dari kenyataan. Materi sungguhan punya sekitar sejuta triliun triliun partikel dalam segelas air, bergerak dalam tiga dimensi dan terus saling bertumbukan; di sini hanya beberapa lusin bergerak dalam dua dimensi dan saling menembus. Sim ini tidak punya gaya tarik, sehingga cairannya hanya dibatasi di dasar kotak, bukan saling mengikat. Kedua bagian datar kurva pemanasan berlangsung empat detik yang sama, padahal untuk air sungguhan mendidih membutuhkan energi hampir tujuh kali lebih banyak daripada meleleh, sehingga bagian datarnya akan jauh lebih panjang. Tekanan dinyatakan dalam tumbukan per sekon, bukan pascal, dan partikelnya tampak sama untuk ketiga zat walau atom besi dan molekul air sangat berbeda.',
+        'Sim ini memanaskan 100 g zat dengan pemanas 500 W dan menggambar kurva pemanasan, suhu terhadap waktu. Perhatikan garisnya: naik, lalu mendatar di titik leleh saat padatan menjadi cairan, naik lagi, dan mendatar untuk kedua kalinya di titik didih. Selama bagian datar, energi yang kamu tambahkan dipakai untuk melepaskan partikel dari tetangganya, bukan untuk mempercepatnya, sehingga termometer tidak bergerak sampai perubahan wujud selesai. Untuk air, bagian datar kedua hampir tujuh kali lebih panjang daripada yang pertama, karena dalam cairan partikel masih bersentuhan, dan pendidihan harus memisahkannya sepenuhnya.',
+        'Alat ukur di percobaan kedua menunjukkan tekanan gas: dorongan dari tumbukan kecil yang tak terhitung jumlahnya pada dinding. Dorong piston ke dalam dan partikel yang sama punya ruang lebih sempit, sehingga lebih sering mencapai dinding dan tekanannya naik; volume setengah berarti tekanan dua kali, itulah hukum Boyle. Memanaskan gas membuat partikel lebih cepat, sehingga menumbuk lebih sering dan lebih keras. Di sini angka derajat Celsius bisa menyesatkan: 40 °C tidak dua kali lebih panas daripada 20 °C. Hitunglah dari nol mutlak, −273 °C: 20 °C berada 293 derajat di atasnya, dan baru pada 313 °C, 586 derajat di atasnya, tekanannya menjadi dua kali.',
+        'Ini adalah kartun dari kenyataan. Segelas air berisi sekitar delapan juta juta juta juta partikel, yang bergerak dalam tiga dimensi dan terus saling bertumbukan; di sini hanya beberapa lusin bergerak di gambar datar dan saling menembus. Partikelnya digambar jauh terlalu besar dan tampak sama untuk semua zat. Gambar menempatkan padatan di dasar, seperti kebanyakan zat padat, padahal es sungguhan terapung di air. Nilai kalornya adalah rata-rata yang dibulatkan, tidak ada kalor yang hilang ke ruangan, dan wadahnya terbuka, sehingga zat selalu mendidih pada tekanan udara normal.',
       ],
     },
     figure: {
@@ -103,7 +103,7 @@ export default {
         ['Boiling point', 'The temperature at which a liquid turns to gas throughout, not just at its surface.'],
         ['Heating curve', 'A graph of temperature against time for a substance being heated steadily; flat parts mark changes of state.'],
         ['Latent heat', 'The energy taken in during melting or boiling that separates particles without raising the temperature.'],
-        ['Pressure', 'The push of a gas on its container, caused by its particles hitting the walls; measured in the sim as hits per second.'],
+        ['Pressure', 'The push of a gas on its container, caused by its particles hitting the walls; measured in kilopascals (kPa). The air around us has about 100 kPa.'],
         ['Absolute zero', 'The lowest possible temperature, −273 °C, at which particles would have the least possible motion.'],
       ],
       id: [
@@ -112,19 +112,19 @@ export default {
         ['Titik didih', 'Suhu saat cairan berubah menjadi gas di seluruh bagiannya, bukan hanya di permukaan.'],
         ['Kurva pemanasan', 'Grafik suhu terhadap waktu untuk zat yang dipanaskan secara tetap; bagian datar menandai perubahan wujud.'],
         ['Kalor laten', 'Energi yang diserap selama meleleh atau mendidih untuk memisahkan partikel tanpa menaikkan suhu.'],
-        ['Tekanan', 'Dorongan gas pada wadahnya, disebabkan partikel yang menumbuk dinding; di sim diukur sebagai tumbukan per sekon.'],
+        ['Tekanan', 'Dorongan gas pada wadahnya, disebabkan partikel yang menumbuk dinding; diukur dalam kilopascal (kPa). Udara di sekitar kita sekitar 100 kPa.'],
         ['Nol mutlak', 'Suhu terendah yang mungkin, −273 °C, saat gerak partikel sekecil mungkin.'],
       ],
     },
     misconceptions: {
       en: [
-        ['Particles in a solid do not move.', 'They vibrate constantly around fixed positions, and the warmer the solid the harder they shake. Turn up the temperature slider below the melting point and watch the lattice jiggle more.'],
+        ['Particles in a solid do not move.', 'They vibrate constantly around fixed positions, and the warmer the solid the harder they shake. Play the start of the heating film and watch the pattern jiggle.'],
         ['When a substance is heated its particles get bigger or hotter.', 'The particles themselves do not change size or carry a temperature. They move faster and, in a liquid or gas, spread further apart. Temperature is a property of the whole crowd, not of one particle.'],
         ['The temperature keeps rising the whole time you heat water.', 'Once the water boils it stays at 100 °C until all of it has become steam. The heating curve shows the flat line; every joule is going into separating particles.'],
         ['Gas particles rise because they are light, and that is what fills the box.', 'Gas particles fly in every direction at hundreds of metres per second and fill the box because nothing holds them together. In the sim they bounce off the floor and ceiling equally.'],
       ],
       id: [
-        ['Partikel pada zat padat tidak bergerak.', 'Partikel terus bergetar di sekitar posisi tetapnya, dan semakin hangat padatannya semakin kuat getarannya. Naikkan slider suhu di bawah titik leleh dan lihat kisi-kisinya bergetar lebih kuat.'],
+        ['Partikel pada zat padat tidak bergerak.', 'Partikel terus bergetar di sekitar posisi tetapnya, dan semakin hangat padatannya semakin kuat getarannya. Putar awal film pemanasan dan lihat polanya bergetar.'],
         ['Saat zat dipanaskan, partikelnya membesar atau menjadi panas.', 'Partikel sendiri tidak berubah ukuran dan tidak menyimpan suhu. Partikel bergerak lebih cepat dan, pada cairan atau gas, menyebar lebih jauh. Suhu adalah sifat keseluruhan kerumunan, bukan sifat satu partikel.'],
         ['Suhu terus naik sepanjang air dipanaskan.', 'Begitu air mendidih, suhunya tetap 100 °C sampai semua air menjadi uap. Kurva pemanasan menunjukkan garis datarnya; setiap joule dipakai untuk memisahkan partikel.'],
         ['Partikel gas naik karena ringan, dan itulah yang mengisi kotak.', 'Partikel gas terbang ke segala arah dengan kecepatan ratusan meter per sekon dan mengisi kotak karena tidak ada yang mengikatnya. Di sim, partikel memantul dari lantai dan atap kotak sama banyaknya.'],
@@ -133,28 +133,104 @@ export default {
     realWorld: {
       en: [
         'A pressure cooker traps the steam, so the pressure climbs and water boils at about 120 °C instead of 100 °C, cooking food faster.',
-        'Pumping a bicycle tyre pushes more particles into the same space; the gauge rises for the same reason as the sim\'s hits-per-second counter.',
+        'Pumping a bicycle tyre pushes more particles into the same space; the gauge rises for the same reason as in the sim.',
         'Aerosol cans warn against heat because warming the gas inside makes its particles hit the walls harder and more often, and the can may burst.',
         'Blast furnaces run above 1538 °C to melt iron, while ethanol thermometers are used in polar regions because ethanol stays liquid down to −114 °C.',
       ],
       id: [
         'Panci presto mengurung uapnya, sehingga tekanan naik dan air mendidih pada sekitar 120 °C, bukan 100 °C, dan makanan matang lebih cepat.',
-        'Memompa ban sepeda mendorong lebih banyak partikel ke ruang yang sama; alat ukurnya naik karena alasan yang sama dengan penghitung tumbukan per sekon di sim.',
+        'Memompa ban sepeda mendorong lebih banyak partikel ke ruang yang sama; alat ukurnya naik karena alasan yang sama seperti di sim.',
         'Kaleng aerosol mencantumkan peringatan terhadap panas karena memanaskan gas di dalamnya membuat partikel menumbuk dinding lebih keras dan lebih sering, dan kaleng bisa meledak.',
         'Tanur tinggi bekerja di atas 1538 °C untuk melelehkan besi, sedangkan termometer etanol dipakai di daerah kutub karena etanol tetap cair sampai −114 °C.',
       ],
     },
     questions: {
       en: [
-        { q: 'With the substance as a gas, push the piston from 1000 cm³ to 500 cm³. What happens to the hits-per-second reading, and why?', a: 'It roughly doubles. The same number of particles at the same speed now have half the distance to cross between walls, so each one hits a wall about twice as often. Halving the volume doubles the pressure: Boyle\'s law.' },
-        { q: 'Press Heat for water and watch the thermometer stop at 0 °C for a few seconds while the curve goes flat. Where is the energy going?', a: 'Into breaking the particles out of their fixed pattern. Until every particle has been freed from the solid, the added energy separates particles instead of making them faster, so the average speed, and therefore the temperature, does not change.' },
+        { q: 'Push the piston of the gas from 1000 cm³ to 500 cm³. What happens to the pressure, and why?', a: 'It doubles. The same number of particles at the same speed now have half the distance to cross between walls, so each one hits a wall about twice as often. Halving the volume doubles the pressure: Boyle\'s law.' },
+        { q: 'Heat water and watch the thermometer stop at 0 °C while the curve goes flat. Where is the energy going?', a: 'Into breaking the particles out of their fixed pattern. Until every particle has been freed from the solid, the added energy separates particles instead of making them faster, so the average speed, and therefore the temperature, does not change.' },
         { q: 'Water melts at 0 °C and iron at 1538 °C. The particles look the same in the sim, so what is really different about iron?', a: 'The attractions between iron atoms are far stronger than those between water molecules, so the atoms need far more energy, and a much higher temperature, before they can shake free. The sim does not model those forces; it simply uses each substance\'s real melting and boiling points.' },
       ],
       id: [
-        { q: 'Saat zat berwujud gas, dorong piston dari 1000 cm³ ke 500 cm³. Apa yang terjadi pada angka tumbukan per sekon, dan mengapa?', a: 'Angkanya kira-kira menjadi dua kali lipat. Jumlah partikel yang sama dengan kecepatan yang sama kini hanya perlu menempuh setengah jarak antar dinding, sehingga tiap partikel menumbuk dinding sekitar dua kali lebih sering. Mengurangi volume menjadi setengah menggandakan tekanan: hukum Boyle.' },
-        { q: 'Tekan Panaskan untuk air dan perhatikan termometer berhenti di 0 °C selama beberapa detik sementara kurvanya mendatar. Ke mana energinya pergi?', a: 'Untuk melepaskan partikel dari pola tetapnya. Sampai semua partikel terbebas dari padatan, energi yang ditambahkan memisahkan partikel, bukan mempercepatnya, sehingga kecepatan rata-rata, dan karena itu suhu, tidak berubah.' },
+        { q: 'Dorong piston gas dari 1000 cm³ ke 500 cm³. Apa yang terjadi pada tekanannya, dan mengapa?', a: 'Tekanannya menjadi dua kali lipat. Jumlah partikel yang sama dengan kecepatan yang sama kini hanya perlu menempuh setengah jarak antar dinding, sehingga tiap partikel menumbuk dinding sekitar dua kali lebih sering. Mengurangi volume menjadi setengah menggandakan tekanan: hukum Boyle.' },
+        { q: 'Panaskan air dan perhatikan termometer berhenti di 0 °C sementara kurvanya mendatar. Ke mana energinya pergi?', a: 'Untuk melepaskan partikel dari pola tetapnya. Sampai semua partikel terbebas dari padatan, energi yang ditambahkan memisahkan partikel, bukan mempercepatnya, sehingga kecepatan rata-rata, dan karena itu suhu, tidak berubah.' },
         { q: 'Air meleleh pada 0 °C dan besi pada 1538 °C. Partikelnya tampak sama di sim, jadi apa yang sebenarnya berbeda pada besi?', a: 'Tarikan antar atom besi jauh lebih kuat daripada tarikan antar molekul air, sehingga atom-atomnya butuh energi jauh lebih besar, dan suhu jauh lebih tinggi, sebelum bisa lepas. Sim tidak memodelkan gaya-gaya itu; sim hanya memakai titik leleh dan titik didih sebenarnya dari tiap zat.' },
       ],
+    },
+    quiz: {
+      en: [
+        { q: 'Heat substance X. What is it?', options: [
+          { text: 'Ethanol', why: 'Ethanol melts at −114 °C and boils at 78 °C. Read the two flat parts again.' },
+          { text: 'Methanol', why: 'The melting points are close, but methanol boils at 65 °C.' },
+          { text: 'Acetone', why: 'Yes. It melts at −95 °C and boils at 56 °C.', right: true },
+        ] },
+        { q: 'Water boils at 100 °C and the heater stays on. Where does the energy go?', options: [
+          { text: 'It separates the particles from each other', why: 'Yes. They do not get faster until all of them are free.', right: true },
+          { text: 'It makes the particles faster', why: 'Then the temperature would rise.' },
+          { text: 'Nowhere, the heater does nothing now', why: 'Look at the picture: more and more particles leave the liquid.' },
+        ] },
+        { q: 'A closed empty spray can lies in the sun and gets hot. What happens to the gas inside?', options: [
+          { text: 'The particles grow and need more room', why: 'Particles keep their size. They move faster.' },
+          { text: 'The particles hit the walls faster and more often, so the pressure rises', why: 'Yes. That is why such cans must not get hot.', right: true },
+          { text: 'More particles form, so the pressure rises', why: 'The can is closed. The number of particles stays the same.' },
+        ] },
+      ],
+      id: [
+        { q: 'Panaskan zat X. Zat apakah itu?', options: [
+          { text: 'Etanol', why: 'Etanol meleleh pada −114 °C dan mendidih pada 78 °C. Baca lagi dua bagian datarnya.' },
+          { text: 'Metanol', why: 'Titik lelehnya berdekatan, tetapi metanol mendidih pada 65 °C.' },
+          { text: 'Aseton', why: 'Benar. Zat ini meleleh pada −95 °C dan mendidih pada 56 °C.', right: true },
+        ] },
+        { q: 'Air mendidih pada 100 °C dan pemanas tetap menyala. Ke mana energinya pergi?', options: [
+          { text: 'Memisahkan partikel satu dari yang lain', why: 'Benar. Partikel tidak menjadi lebih cepat sampai semuanya bebas.', right: true },
+          { text: 'Membuat partikel lebih cepat', why: 'Maka suhunya akan naik.' },
+          { text: 'Tidak ke mana-mana, pemanasnya tidak berguna lagi', why: 'Lihat gambarnya: makin banyak partikel meninggalkan cairan.' },
+        ] },
+        { q: 'Kaleng semprot kosong yang tertutup terkena sinar matahari dan menjadi panas. Apa yang terjadi pada gas di dalamnya?', options: [
+          { text: 'Partikelnya membesar dan perlu lebih banyak ruang', why: 'Ukuran partikel tetap. Geraknya yang lebih cepat.' },
+          { text: 'Partikel menumbuk dinding lebih cepat dan lebih sering, jadi tekanannya naik', why: 'Benar. Itulah sebabnya kaleng seperti ini tidak boleh panas.', right: true },
+          { text: 'Terbentuk lebih banyak partikel, jadi tekanannya naik', why: 'Kalengnya tertutup. Jumlah partikelnya tetap.' },
+        ] },
+      ],
+    },
+    teacher: {
+      en: {
+        goal: 'Pupils connect what they measure, temperature and pressure, with what the particles do.',
+        time: '60 minutes, or two lessons: heating first, gas second',
+        before: 'Let pupils act it out: stand in rows and shake (solid), walk around shoulder to shoulder (liquid), run freely (gas). Ask what a heater does in each case.',
+        during: 'Pupils often draw one straight rising line as their prediction. Let them keep it beside the graph and write down where it differs.',
+        after: 'Ask why a burn from steam is worse than one from boiling water: the energy of the long flat part comes back when the steam condenses on the skin.',
+        answers: [
+          'Water: melting from 0.4 to 1.5 min at 0 °C, boiling from 2.9 to 10.4 min at 100 °C. So about 1.1 min and 7.5 min.',
+          'In the flat parts the heater separates the particles.',
+          'X: flat at −95 °C and at 56 °C, so acetone.',
+          'Gas at 20 °C: 100, 200 and 400 kPa at 1000, 500 and 250 cm³.',
+          'At 1000 cm³: 100 kPa at 20 °C, 107 kPa at 40 °C, 200 kPa at 313 °C. Twice the degrees Celsius is not twice the pressure.',
+          'Try this 1: after about 1.5 min. The water is still at 0 °C.',
+          'Try this 2: iron. It melts only at 1538 °C.',
+          'Try this 3: 500 cm³ at 20 °C, or 313 °C at 1000 cm³.',
+        ],
+        listen: '“The particles melt.” Ask the pupil to point at one particle and follow it: it keeps its size and shape, only its place changes.',
+        oneDevice: 'Stop the film at some points and hide the text. The class says solid, liquid, gas or two at once, and guesses the temperature.',
+      },
+      id: {
+        goal: 'Siswa menghubungkan apa yang mereka ukur, suhu dan tekanan, dengan apa yang dilakukan partikel.',
+        time: '60 menit, atau dua pertemuan: pemanasan dulu, lalu gas',
+        before: 'Minta siswa memperagakannya: berdiri berbaris sambil bergetar (padat), berjalan berdesakan (cair), berlari bebas (gas). Tanyakan apa yang dilakukan pemanas pada tiap keadaan.',
+        during: 'Siswa sering menggambar satu garis lurus naik sebagai ramalan. Biarkan mereka meletakkannya di samping grafik dan menuliskan di mana bedanya.',
+        after: 'Tanyakan mengapa luka bakar karena uap lebih parah daripada karena air mendidih: energi dari bagian datar yang panjang itu keluar kembali saat uap mengembun di kulit.',
+        answers: [
+          'Air: meleleh dari 0,4 sampai 1,5 menit pada 0 °C, mendidih dari 2,9 sampai 10,4 menit pada 100 °C. Jadi sekitar 1,1 menit dan 7,5 menit.',
+          'Di bagian datar, pemanas memisahkan partikel.',
+          'X: mendatar pada −95 °C dan 56 °C, jadi aseton.',
+          'Gas pada 20 °C: 100, 200, dan 400 kPa pada 1000, 500, dan 250 cm³.',
+          'Pada 1000 cm³: 100 kPa pada 20 °C, 107 kPa pada 40 °C, 200 kPa pada 313 °C. Derajat Celsius dua kali bukan tekanan dua kali.',
+          'Coba ini 1: setelah sekitar 1,5 menit. Airnya masih 0 °C.',
+          'Coba ini 2: besi. Besi baru meleleh pada 1538 °C.',
+          'Coba ini 3: 500 cm³ pada 20 °C, atau 313 °C pada 1000 cm³.',
+        ],
+        listen: '“Partikelnya meleleh.” Minta siswa menunjuk satu partikel dan mengikutinya: ukuran dan bentuknya tetap, hanya tempatnya yang berubah.',
+        oneDevice: 'Hentikan film di beberapa titik dan tutupi teksnya. Kelas menyebut padat, cair, gas, atau dua sekaligus, dan menebak suhunya.',
+      },
     },
   },
 };

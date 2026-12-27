@@ -3,8 +3,8 @@ export default {
   subject: 'chemistry',
   title: { en: 'Physical or Chemical Change?', id: 'Perubahan Fisika atau Kimia?' },
   description: {
-    en: 'Sort ten everyday changes, from ice melting to paper burning, into physical or chemical. Each card plays a before-and-after animation and a particle view that shows whether the particles are only rearranged or turned into new ones. Spot the signs of a chemical change: gas, colour, heat or light, and a new substance.',
-    id: 'Pilah sepuluh perubahan sehari-hari, dari es mencair sampai kertas terbakar, menjadi perubahan fisika atau kimia. Setiap kartu memutar animasi sebelum-sesudah dan tampilan partikel yang menunjukkan apakah partikel hanya tersusun ulang atau berubah jadi partikel baru. Kenali tanda perubahan kimia: gas, warna, panas atau cahaya, dan zat baru.',
+    en: 'Ice melts, paper burns, iron rusts, a cake rises. Test ten everyday changes: look for signs, try to get the old substance back, weigh them in an open dish and in a closed jar, and compare the particles. Decide each time whether something new has formed.',
+    id: 'Es mencair, kertas terbakar, besi berkarat, kue mengembang. Uji sepuluh perubahan sehari-hari: cari tandanya, coba kembalikan zat semula, timbang di wadah terbuka dan di stoples tertutup, dan bandingkan partikelnya. Putuskan setiap kali apakah terbentuk sesuatu yang baru.',
   },
   topics: ['matter', 'chemical-reactions'],
   grade: [7, 8, 9],

@@ -2,26 +2,26 @@
 export default {
   objectives: {
     en: [
-      'Measure mass with a balance and volume by water displacement.',
-      'Calculate density using density = mass ÷ volume.',
-      'Predict whether an object floats or sinks by comparing its density to the liquid.',
+      'Measure mass with a balance and volume with the rise of water, and calculate density = mass ÷ volume.',
+      'Show that cutting a block changes its mass and volume but not its density.',
+      'Predict whether an object floats or sinks by comparing its density with the density of the liquid.',
     ],
     id: [
-      'Mengukur massa dengan timbangan dan volume dengan cara pemindahan air.',
-      'Menghitung massa jenis dengan rumus massa jenis = massa ÷ volume.',
-      'Memprediksi benda terapung atau tenggelam dengan membandingkan massa jenisnya dengan cairan.',
+      'Mengukur massa dengan timbangan dan volume dengan kenaikan air, lalu menghitung massa jenis = massa ÷ volume.',
+      'Menunjukkan bahwa memotong balok mengubah massa dan volumenya, tetapi tidak massa jenisnya.',
+      'Memprediksi benda terapung atau tenggelam dengan membandingkan massa jenisnya dengan massa jenis cairan.',
     ],
   },
   tryThis: {
     en: [
-      'Measure the iron and the aluminium block. Which has more mass? Which has the higher density?',
-      'Drop the ice block into the column. Why does it float on water but sink in oil?',
-      'Find the density of the mystery block, then guess what it is made of before pressing Reveal.',
+      'Which has more mass: half the gold block or the whole iron block? Which has the higher density?',
+      'Find a block that floats on water but sinks in oil. Are there two of them?',
+      'How much salt does 100 g of water need before the egg floats?',
     ],
     id: [
-      'Ukur balok besi dan aluminium. Mana yang massanya lebih besar? Mana yang massa jenisnya lebih tinggi?',
-      'Jatuhkan balok es ke kolom. Mengapa es terapung di air tetapi tenggelam di minyak?',
-      'Cari massa jenis balok misteri, lalu tebak bahannya sebelum menekan Ungkap.',
+      'Mana yang massanya lebih besar: setengah balok emas atau balok besi utuh? Mana yang massa jenisnya lebih tinggi?',
+      'Cari balok yang terapung di air tetapi tenggelam di minyak. Apakah ada dua?',
+      'Berapa banyak garam yang diperlukan 100 g air sampai telur terapung?',
     ],
   },
 
@@ -30,13 +30,13 @@ export default {
     background: {
       en: [
         'Pick up a block of iron and a block of aluminium of the same size and the iron feels about three times heavier. The difference is density: how much mass is packed into each cubic centimetre. Density equals mass divided by volume, and it is a property of the material, not of the piece. A gold ring and a gold bar both have a density of 19.3 g/cm³. Water is the handy reference at 1.00 g/cm³. Any object less dense than the liquid it is placed in floats, because it can push aside its own weight of liquid before it is fully under; anything denser sinks.',
-        'The sim gives you eight blocks and the two tools a chemist would use. Drag a block onto the balance and it reads the mass in grams. Drag it into the measuring cylinder, which starts with 50 cm³ of water, and the level rises by exactly the block\'s volume, so volume equals the new reading minus 50. Blocks that would float are held under the water by a thin rod so the whole block counts. Once both numbers are known the readout does the division and tells you whether the block will float or sink in water. The mystery block is copper, glass, rubber or wax, chosen at random each time you reset.',
+        'The sim gives you a balance and a measuring cylinder. The cylinder starts with 50 cm³ of water. Lower a block into it and the level rises by exactly the volume of the block, so volume equals the new reading minus 50. A thin wire keeps floating blocks under the water, so that the whole block counts. Now divide mass by volume. A piece of the same material that is only half as large has half the mass and half the volume, so the result stays the same. That is why density can tell you what an unknown block is made of.',
         'The density column holds three liquids that do not mix: oil at 0.90 g/cm³ on top, water at 1.00 below it and honey at 1.42 at the bottom. A block drops through any liquid less dense than itself and stops at the first liquid that is denser, floating at the boundary with part of it in each layer. The sim works that out exactly: ice at 0.92 sinks through the oil and floats on the water with about a fifth of it below the boundary, plastic at 1.20 sinks through the water and rests on the honey, and iron and gold go straight to the bottom. Cork at 0.24 floats on the oil itself with only about a quarter of it under.',
         'Everything here is idealised. The blocks are perfect cubes of one pure material, the balance is exact to 0.1 g and the cylinder reads the volume perfectly, while a real cylinder is read to the nearest 1 cm³ at the bottom of the curved water surface. Temperature is ignored, so the ice never melts and the water never changes density. The three liquids are treated as never mixing, although honey slowly dissolves in water. The very small upward push of the air on each block is ignored too.',
       ],
       id: [
         'Angkat sebuah balok besi dan sebuah balok aluminium berukuran sama, dan besi terasa sekitar tiga kali lebih berat. Perbedaannya ada pada massa jenis: berapa banyak massa yang terkemas dalam tiap sentimeter kubik. Massa jenis sama dengan massa dibagi volume, dan ini adalah sifat bahan, bukan sifat potongannya. Cincin emas dan batangan emas sama-sama bermassa jenis 19,3 g/cm³. Air menjadi acuan yang praktis pada 1,00 g/cm³. Benda apa pun yang massa jenisnya lebih kecil daripada cairan tempatnya berada akan terapung, karena ia bisa menyingkirkan cairan seberat dirinya sebelum tenggelam sepenuhnya; yang lebih padat akan tenggelam.',
-        'Sim ini memberimu delapan balok dan dua alat yang dipakai ahli kimia. Seret balok ke timbangan dan massanya terbaca dalam gram. Seret ke gelas ukur, yang awalnya berisi 50 cm³ air, dan permukaannya naik tepat sebesar volume balok, sehingga volume sama dengan bacaan baru dikurangi 50. Balok yang seharusnya terapung ditahan di bawah air oleh batang tipis supaya seluruh baloknya terhitung. Setelah kedua angka diketahui, panel bacaan melakukan pembagian dan memberitahu apakah balok akan terapung atau tenggelam di air. Balok misteri adalah tembaga, kaca, karet, atau lilin, dipilih acak tiap kali kamu mengatur ulang.',
+        'Sim ini memberimu timbangan dan gelas ukur. Gelas ukur awalnya berisi 50 cm³ air. Masukkan sebuah balok dan permukaan airnya naik tepat sebesar volume balok, sehingga volume sama dengan bacaan baru dikurangi 50. Kawat tipis menahan balok yang terapung di bawah air supaya seluruh baloknya terhitung. Sekarang bagi massa dengan volume. Potongan bahan yang sama yang hanya setengah besarnya memiliki setengah massa dan setengah volume, jadi hasilnya tetap. Itulah sebabnya massa jenis bisa menunjukkan bahan sebuah balok yang belum dikenal.',
         'Kolom massa jenis berisi tiga cairan yang tidak bercampur: minyak 0,90 g/cm³ di atas, air 1,00 di bawahnya, dan madu 1,42 di dasar. Balok turun melewati cairan apa pun yang massa jenisnya lebih kecil daripada dirinya dan berhenti pada cairan pertama yang lebih padat, terapung di batas dengan sebagian di tiap lapisan. Sim menghitungnya dengan tepat: es 0,92 tenggelam melewati minyak dan terapung di air dengan sekitar seperlima bagian di bawah batas, plastik 1,20 tenggelam melewati air dan bertumpu di madu, sedangkan besi dan emas langsung ke dasar. Gabus 0,24 terapung di minyak dengan hanya sekitar seperempat bagian terendam.',
         'Semua di sini diidealkan. Baloknya kubus sempurna dari satu bahan murni, timbangannya tepat sampai 0,1 g, dan gelas ukur membaca volume dengan sempurna, padahal gelas ukur sungguhan dibaca ke 1 cm³ terdekat di dasar permukaan air yang melengkung. Suhu diabaikan, sehingga es tidak pernah mencair dan massa jenis air tidak pernah berubah. Ketiga cairan dianggap tidak pernah bercampur, walau madu perlahan larut dalam air. Dorongan ke atas yang sangat kecil dari udara pada tiap balok juga diabaikan.',
       ],
@@ -150,14 +150,90 @@ export default {
     questions: {
       en: [
         { q: 'The iron and aluminium blocks both have a volume of 20 cm³. What masses does the balance show, and what does that tell you about their densities?', a: 'Iron reads 158.0 g and aluminium 54.0 g. Same volume, so the heavier block is the denser one: 158 ÷ 20 = 7.90 g/cm³ for iron against 54 ÷ 20 = 2.70 g/cm³ for aluminium, almost three times denser.' },
-        { q: 'The ice block has a mass of 46.0 g and a volume of 50 cm³. Where will it stop in the column, and why?', a: 'Its density is 46 ÷ 50 = 0.92 g/cm³. That is more than oil (0.90), so it sinks through the oil, but less than water (1.00), so it floats at the oil–water boundary with about four fifths of it in the water.' },
-        { q: 'The mystery block reads 75.0 g on the balance and raises the water from 50 to 80 cm³. What is it, and where will it settle in the column?', a: 'Density = 75 ÷ 30 = 2.50 g/cm³, which matches glass (copper would be 8.96, rubber 1.10, wax 0.95). At 2.50 it is denser than honey (1.42), so it sinks to the very bottom.' },
+        { q: 'The ice block has a mass of 46.0 g and a volume of 50 cm³. Where will it stop in the column, and why?', a: 'Its density is 46 ÷ 50 = 0.92 g/cm³. That is more than oil (0.90), so it sinks through the oil, but less than water (1.00), so it floats at the oil–water boundary. Only about one fifth of it is in the water, because the oil also carries part of its weight.' },
+        { q: 'Another block reads 33.0 g on the balance and raises the water from 50 to 80 cm³. What is it, and where will it settle in the column?', a: 'Density = 33 ÷ 30 = 1.10 g/cm³, which matches rubber (copper would be 8.96, glass 2.50, wax 0.95). At 1.10 it is denser than water but less dense than honey (1.42), so it rests on the honey.' },
       ],
       id: [
         { q: 'Balok besi dan aluminium sama-sama bervolume 20 cm³. Berapa massa yang ditunjukkan timbangan, dan apa artinya bagi massa jenis keduanya?', a: 'Besi terbaca 158,0 g dan aluminium 54,0 g. Volumenya sama, jadi balok yang lebih berat adalah yang lebih padat: 158 ÷ 20 = 7,90 g/cm³ untuk besi berbanding 54 ÷ 20 = 2,70 g/cm³ untuk aluminium, hampir tiga kali lebih padat.' },
-        { q: 'Balok es bermassa 46,0 g dan bervolume 50 cm³. Di mana ia akan berhenti di kolom, dan mengapa?', a: 'Massa jenisnya 46 ÷ 50 = 0,92 g/cm³. Itu lebih besar daripada minyak (0,90), jadi es tenggelam melewati minyak, tetapi lebih kecil daripada air (1,00), jadi es terapung di batas minyak–air dengan sekitar empat perlima bagian di dalam air.' },
-        { q: 'Balok misteri terbaca 75,0 g di timbangan dan menaikkan air dari 50 ke 80 cm³. Bahan apa itu, dan di mana ia akan berhenti di kolom?', a: 'Massa jenis = 75 ÷ 30 = 2,50 g/cm³, yang cocok dengan kaca (tembaga 8,96, karet 1,10, lilin 0,95). Pada 2,50 ia lebih padat daripada madu (1,42), jadi tenggelam sampai ke dasar.' },
+        { q: 'Balok es bermassa 46,0 g dan bervolume 50 cm³. Di mana ia akan berhenti di kolom, dan mengapa?', a: 'Massa jenisnya 46 ÷ 50 = 0,92 g/cm³. Itu lebih besar daripada minyak (0,90), jadi es tenggelam melewati minyak, tetapi lebih kecil daripada air (1,00), jadi es terapung di batas minyak–air. Hanya sekitar seperlima bagiannya di dalam air, karena minyak juga menopang sebagian beratnya.' },
+        { q: 'Balok lain terbaca 33,0 g di timbangan dan menaikkan air dari 50 ke 80 cm³. Bahan apa itu, dan di mana ia akan berhenti di kolom?', a: 'Massa jenis = 33 ÷ 30 = 1,10 g/cm³, yang cocok dengan karet (tembaga 8,96, kaca 2,50, lilin 0,95). Pada 1,10 ia lebih padat daripada air tetapi kurang padat daripada madu (1,42), jadi berhenti di atas madu.' },
       ],
+    },
+    quiz: {
+      en: [
+        { q: 'Measure block X. What is it made of?', options: [
+          { text: 'Copper, because it is heavy', why: 'Copper has 8.96 g in each cm³. Divide the mass by the volume.' },
+          { text: 'Glass', why: 'Yes. 75.0 g ÷ 30 cm³ = 2.50 g/cm³.', right: true },
+          { text: 'Wax, because 75 ÷ 80 is about 0.95', why: '80 cm³ is the water level. Take away the 50 cm³ that were there before.' },
+        ] },
+        { q: 'Cut the ice block in half and drop one half into the three liquids. Where does it stop?', options: [
+          { text: 'It floats on the oil, because it is lighter now', why: 'Its volume is half as large too. Try it.' },
+          { text: 'It sinks to the bottom', why: 'Ice has 0.92 g/cm³, less than water.' },
+          { text: 'Between oil and water, like the whole block', why: 'Yes. The density has not changed.', right: true },
+        ] },
+        { q: 'A ship of steel floats, although a steel nail sinks. Why?', options: [
+          { text: 'The ship is mostly filled with air, so ship and air together are less dense than water', why: 'Yes. If water fills the ship, it sinks.', right: true },
+          { text: 'The ship is so large that the sea can carry it', why: 'Size alone does not help: a large solid block of steel sinks.' },
+          { text: 'Steel becomes lighter in water', why: 'The steel has the same mass and density as before.' },
+        ] },
+      ],
+      id: [
+        { q: 'Ukur balok X. Terbuat dari apa?', options: [
+          { text: 'Tembaga, karena berat', why: 'Tembaga memiliki 8,96 g di setiap cm³. Bagi massanya dengan volumenya.' },
+          { text: 'Kaca', why: 'Benar. 75,0 g ÷ 30 cm³ = 2,50 g/cm³.', right: true },
+          { text: 'Lilin, karena 75 ÷ 80 sekitar 0,95', why: '80 cm³ adalah tinggi airnya. Kurangi dengan 50 cm³ yang sudah ada sebelumnya.' },
+        ] },
+        { q: 'Potong balok es menjadi setengah dan jatuhkan satu potongan ke tiga cairan. Di mana ia berhenti?', options: [
+          { text: 'Terapung di minyak, karena sekarang lebih ringan', why: 'Volumenya juga tinggal setengah. Cobalah.' },
+          { text: 'Tenggelam sampai dasar', why: 'Es memiliki 0,92 g/cm³, lebih kecil daripada air.' },
+          { text: 'Di antara minyak dan air, seperti balok utuh', why: 'Benar. Massa jenisnya tidak berubah.', right: true },
+        ] },
+        { q: 'Kapal baja terapung, padahal paku baja tenggelam. Mengapa?', options: [
+          { text: 'Sebagian besar isi kapal adalah udara, jadi kapal dan udaranya bersama kurang padat daripada air', why: 'Benar. Jika air memenuhi kapal, kapal itu tenggelam.', right: true },
+          { text: 'Kapalnya sangat besar sehingga laut mampu menopangnya', why: 'Ukuran saja tidak membantu: balok baja padat yang besar pun tenggelam.' },
+          { text: 'Baja menjadi lebih ringan di air', why: 'Massa dan massa jenis bajanya tetap sama.' },
+        ] },
+      ],
+    },
+    teacher: {
+      en: {
+        goal: 'Pupils discover that mass ÷ volume belongs to the material and decides about floating.',
+        time: '45 minutes',
+        before: 'Put a large candle and a small coin beside a bowl of water. Let pupils vote which one sinks, and why. Then try it.',
+        during: 'Many pupils divide by the water level instead of the volume. Ask: how much water was there before?',
+        after: 'Let pupils put all blocks and liquids in one list, from low to high density, and use it to explain every stop in the column. If you have eggs and salt, repeat the last step for real.',
+        answers: [
+          'Wood: 15.0 g, level 80, 0.50 g/cm³. Aluminium: 54.0 g, level 70, 2.70 g/cm³. Iron: 158.0 g, level 70, 7.90 g/cm³.',
+          'Half blocks: half the mass, half the volume, the same density.',
+          'X: 75.0 g, level 80, 2.50 g/cm³, glass. Y: 38.0 g, level 90, 0.95 g/cm³, wax.',
+          'Cork and wood float on the oil. Ice and wax stop between oil and water. Plastic (1.20) stops between water and honey. The metals and glass go to the bottom.',
+          'The egg floats from 13 g of salt. Then 100 cm³ of the water weigh 108.2 g.',
+          'Try this 1: iron has more mass (158.0 g against 96.5 g), gold has the higher density (19.3 against 7.9).',
+          'Try this 2: yes, ice and block Y.',
+          'Try this 3: 13 g.',
+        ],
+        listen: '“Heavy things sink.” Let the pupil compare the ice block (46.0 g, floats on water) with half the plastic block (12.0 g, sinks in water).',
+        oneDevice: 'Show a block on the balance and in the water. Groups calculate the density and hold up a card with the place where it will stop. Then drop it.',
+      },
+      id: {
+        goal: 'Siswa menemukan bahwa massa ÷ volume adalah sifat bahan dan menentukan terapung atau tidaknya benda.',
+        time: '45 menit',
+        before: 'Letakkan sebuah lilin besar dan sebuah koin kecil di samping semangkuk air. Minta siswa memilih mana yang tenggelam dan mengapa. Lalu coba.',
+        during: 'Banyak siswa membagi dengan tinggi air, bukan volumenya. Tanyakan: berapa airnya sebelum balok masuk?',
+        after: 'Minta siswa mengurutkan semua balok dan cairan dalam satu daftar, dari massa jenis rendah ke tinggi, dan memakainya untuk menjelaskan setiap tempat berhenti. Jika ada telur dan garam, lakukan langkah terakhir secara nyata.',
+        answers: [
+          'Kayu: 15,0 g, tinggi air 80, 0,50 g/cm³. Aluminium: 54,0 g, tinggi air 70, 2,70 g/cm³. Besi: 158,0 g, tinggi air 70, 7,90 g/cm³.',
+          'Setengah balok: setengah massa, setengah volume, massa jenis sama.',
+          'X: 75,0 g, tinggi air 80, 2,50 g/cm³, kaca. Y: 38,0 g, tinggi air 90, 0,95 g/cm³, lilin.',
+          'Gabus dan kayu terapung di minyak. Es dan lilin berhenti di antara minyak dan air. Plastik (1,20) berhenti di antara air dan madu. Logam dan kaca sampai ke dasar.',
+          'Telur terapung mulai 13 g garam. Saat itu 100 cm³ airnya bermassa 108,2 g.',
+          'Coba ini 1: massa besi lebih besar (158,0 g dibanding 96,5 g), massa jenis emas lebih tinggi (19,3 dibanding 7,9).',
+          'Coba ini 2: ya, es dan balok Y.',
+          'Coba ini 3: 13 g.',
+        ],
+        listen: '“Benda berat tenggelam.” Minta siswa membandingkan balok es (46,0 g, terapung di air) dengan setengah balok plastik (12,0 g, tenggelam di air).',
+        oneDevice: 'Tampilkan sebuah balok di timbangan dan di air. Kelompok menghitung massa jenisnya dan mengangkat kartu berisi tempat berhentinya. Lalu jatuhkan baloknya.',
+      },
     },
   },
 };

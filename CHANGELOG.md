@@ -10,6 +10,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Changed
+- **Density, Particle Model, Separating Mixtures and Physical or Chemical Change** now have bilingual quizzes and teacher notes, and let pupils find the result. They name two unknown blocks with a balance and a measuring cylinder and float an egg in salt water, identify a substance from its heating curve and squeeze a gas, plan up to three steps to get salt out of sand, and test ten everyday changes before they compare the particles. Older links to these labs open the lab, but some of their settings no longer apply.
+
+- **Fission and Fusion, Blackbody Radiation, Analog to Digital and Special Relativity** now have bilingual quizzes and teacher notes, so every physics lesson has a lab, a quiz and teacher notes. Pupils weigh an atom against its separate parts to find the missing mass, search for the peak of a glowing oven and take the temperature of an unknown star, find the true tone of a whistle that was sampled too rarely, and measure slow clocks, short rods and falling muons.
+
 - **Coulomb's Law, Parallel-Plate Capacitor, Charge in a Magnetic Field and Standing Waves** now have bilingual quizzes and teacher notes, and the formulas with their results are gone from the pictures. Pupils find an unknown charge from its force, take the battery off a capacitor before they change it, time a proton on its half circle and find out how heavy an unknown ion is, and search for the notes of a pipe with a loudspeaker.
 
 - **Thermal Expansion, Static Electricity, AC Generator and Measurement and Units** now have bilingual quizzes and teacher notes, and let pupils find the result. They read the gap beside a hot rail and name an unknown metal, find out which hanging ball is positive, negative or neutral, charge a sphere without touching it, and read the voltage of a generator at any angle next to an AC voltmeter. The caliper no longer marks the line that gives the answer, and readings can be typed with a decimal comma.

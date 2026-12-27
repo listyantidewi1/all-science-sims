@@ -3,26 +3,26 @@
 export default {
   objectives: {
     en: [
-      'Match a separation method to the kind of mixture it works on.',
-      'Explain why filtering catches sand but not dissolved salt.',
-      'Describe what distillation and chromatography are used for.',
+      'Choose a separation method from the property in which the parts of a mixture differ.',
+      'Show with a balance that dissolved salt passes through filter paper.',
+      'Plan several steps to separate sand from salt.',
     ],
     id: [
-      'Memasangkan metode pemisahan dengan jenis campuran yang cocok.',
-      'Menjelaskan mengapa penyaringan menahan pasir tetapi tidak garam yang terlarut.',
-      'Menjelaskan kegunaan distilasi dan kromatografi.',
+      'Memilih metode pemisahan berdasarkan sifat yang membedakan bagian-bagian campuran.',
+      'Menunjukkan dengan timbangan bahwa garam yang larut lolos dari kertas saring.',
+      'Merencanakan beberapa langkah untuk memisahkan pasir dari garam.',
     ],
   },
   tryThis: {
     en: [
-      'Try to filter salt water. Why does the salt go straight through the paper?',
-      'Find two different methods that can get the sand out of sand and water.',
-      'Which is the only method that separates the colours in ink? Why does it work?',
+      'Which single step gives completely dry sand from sand and water? What do you lose?',
+      'Alcohol and water: boil and cool the vapour. How much do you collect, and does it burn?',
+      'Iron filings and sand: can you separate them without a magnet?',
     ],
     id: [
-      'Coba saring air garam. Mengapa garam langsung lolos dari kertas saring?',
-      'Temukan dua metode berbeda yang bisa memisahkan pasir dari air.',
-      'Metode apa satu-satunya yang memisahkan warna dalam tinta? Mengapa bisa?',
+      'Langkah tunggal mana yang memberi pasir benar-benar kering dari pasir dan air? Apa yang hilang?',
+      'Alkohol dan air: didihkan dan dinginkan uapnya. Berapa banyak yang tertampung, dan apakah bisa terbakar?',
+      'Serbuk besi dan pasir: bisakah kamu memisahkannya tanpa magnet?',
     ],
   },
 
@@ -31,15 +31,15 @@ export default {
     background: {
       en: [
         'A mixture is two or more substances jumbled together without being chemically joined, so each one keeps its own properties. Sand in water is still sand and water; salt dissolved in water is still salt and water, even though you cannot see the salt. That is the secret of separating mixtures: find a property in which the parts differ, then use it. Sand grains are big and salt particles are tiny, water boils at a lower temperature than salt, iron is magnetic and sand is not, and different dyes cling to paper by different amounts. Every method in this sim exploits one such difference.',
-        'Choose one of six mixtures and one of six methods, then press Run and watch. Sand and water is an insoluble solid in a liquid. Salt water and sugar water are dissolved solids, with particles far too small to see or to catch. Ink is a mixture of dissolved dyes. Alcohol and water are two liquids mixed completely. Iron filings and sand are two dry solids. When the animation finishes, the panel says whether the method worked, what you end up with, and why. Many combinations give "nothing useful", and those failures are as instructive as the successes: they show you which property the method depends on.',
+        'Choose one of seven mixtures and a method, then play the film. Afterwards the balance shows how much is in each vessel, and the text says what you can see. It does not say what is dissolved, because you cannot see that. Use the balance instead: if 20 g of salt and 100 g of water go into the filter and 120 g arrive in the beaker, the salt must be in there too. You can go on with either vessel, up to three steps in all. Many choices separate nothing, and those failures are as useful as the successes: they show you which property the method depends on.',
         'Filtration pours the mixture through paper with tiny holes; sand grains cannot fit through but water and anything dissolved in it pass straight through. Evaporation heats the mixture so the liquid turns to vapour and escapes, leaving a dissolved solid behind, but the liquid itself is lost. Distillation also boils the liquid, then cools the vapour in a condenser so it drips out as pure liquid and is kept; with two liquids, the one with the lower boiling point (alcohol at 78 °C) comes off before water at 100 °C. Chromatography puts a spot of ink on paper and lets water climb; each dye dissolves and sticks to the paper differently, so each travels a different distance and the colours spread apart. A magnet pulls out only magnetic iron. Decanting lets a solid settle and then pours the liquid off the top, a quick but imperfect method.',
-        'The sim shows each method at its tidiest. Real filtration takes time, and very fine particles can slip through. Simple distillation of alcohol and water does not give pure alcohol: the two boil together to some extent, so the liquid that comes off is alcohol-rich but still contains water, and repeated or fractional distillation is needed to do better. Decanting always leaves some water with the sand, as the result text admits. The three ink dyes and the distances they travel are made up to illustrate the idea, and the animation always takes the same four seconds whatever the method.',
+        'The sim shows each method at its tidiest. Real filtration takes time, and very fine particles can slip through. Some liquid always stays in the wet sand on the paper, and a little salt with it, so chemists rinse the sand with clean water. Simple distillation of alcohol and water does not give pure alcohol: the liquid that comes off first is rich in alcohol but still contains water, and repeated or fractional distillation does better. The masses that stay behind in the sim are typical examples, and the three dyes of the ink and the distances they travel are made up.',
       ],
       id: [
         'Campuran adalah dua zat atau lebih yang bercampur tanpa bergabung secara kimia, sehingga masing-masing mempertahankan sifatnya sendiri. Pasir di dalam air tetap pasir dan air; garam yang larut dalam air tetap garam dan air, walau garamnya tidak terlihat. Itulah rahasia memisahkan campuran: cari sifat yang membedakan bagian-bagiannya, lalu manfaatkan. Butiran pasir besar dan partikel garam sangat kecil, air mendidih pada suhu lebih rendah daripada garam, besi magnetis dan pasir tidak, dan zat warna yang berbeda menempel pada kertas dengan kekuatan berbeda. Setiap metode di sim ini memanfaatkan satu perbedaan semacam itu.',
-        'Pilih satu dari enam campuran dan satu dari enam metode, lalu tekan Jalankan dan amati. Pasir dan air adalah padatan tak larut dalam cairan. Air garam dan air gula adalah padatan terlarut, dengan partikel yang terlalu kecil untuk dilihat atau ditangkap. Tinta adalah campuran zat warna terlarut. Alkohol dan air adalah dua cairan yang bercampur sempurna. Serbuk besi dan pasir adalah dua padatan kering. Saat animasi selesai, panel memberitahu apakah metodenya berhasil, apa yang kamu dapatkan, dan mengapa. Banyak kombinasi memberi "tidak ada", dan kegagalan itu sama bermanfaatnya dengan keberhasilan: ia menunjukkan sifat apa yang diandalkan metode tersebut.',
+        'Pilih satu dari tujuh campuran dan sebuah metode, lalu putar filmnya. Setelah itu timbangan menunjukkan berapa banyak isi setiap wadah, dan teksnya menyebutkan apa yang bisa kamu lihat. Teks itu tidak menyebutkan apa yang larut, karena itu tidak terlihat. Gunakan timbangan: jika 20 g garam dan 100 g air masuk ke saringan dan 120 g sampai di gelas, garamnya pasti ada di sana juga. Kamu bisa melanjutkan dengan salah satu wadah, sampai tiga langkah. Banyak pilihan tidak memisahkan apa pun, dan kegagalan itu sama bergunanya dengan keberhasilan: ia menunjukkan sifat apa yang diandalkan metode tersebut.',
         'Penyaringan menuangkan campuran melalui kertas berlubang sangat kecil; butiran pasir tidak bisa lolos tetapi air dan apa pun yang larut di dalamnya langsung menembus. Penguapan memanaskan campuran sehingga cairan menjadi uap dan lepas, meninggalkan padatan terlarut, tetapi cairannya hilang. Distilasi juga mendidihkan cairan, lalu mendinginkan uapnya di kondensor sehingga menetes keluar sebagai cairan murni dan tersimpan; dengan dua cairan, yang titik didihnya lebih rendah (alkohol pada 78 °C) keluar lebih dulu sebelum air pada 100 °C. Kromatografi menaruh setitik tinta pada kertas dan membiarkan air merambat naik; tiap zat warna larut dan menempel pada kertas secara berbeda, sehingga menempuh jarak yang berbeda dan warna-warnanya memisah. Magnet hanya menarik besi yang magnetis. Dekantasi membiarkan padatan mengendap lalu menuang cairan di atasnya, metode yang cepat tetapi tidak sempurna.',
-        'Sim ini menampilkan tiap metode dalam versi paling rapinya. Penyaringan sungguhan butuh waktu, dan partikel yang sangat halus bisa lolos. Distilasi sederhana alkohol dan air tidak menghasilkan alkohol murni: keduanya ikut mendidih sampai taraf tertentu, sehingga cairan yang keluar kaya alkohol tetapi masih mengandung air, dan diperlukan distilasi berulang atau bertingkat untuk hasil lebih baik. Dekantasi selalu menyisakan sedikit air bersama pasir, seperti yang diakui teks hasilnya. Ketiga zat warna tinta dan jarak tempuhnya dibuat-buat untuk menggambarkan gagasannya, dan animasi selalu memakan empat detik yang sama apa pun metodenya.',
+        'Sim ini menampilkan tiap metode dalam versi paling rapinya. Penyaringan sungguhan butuh waktu, dan partikel yang sangat halus bisa lolos. Sedikit cairan selalu tertinggal di pasir basah di kertas, bersama sedikit garam, jadi ahli kimia membilas pasirnya dengan air bersih. Distilasi sederhana alkohol dan air tidak menghasilkan alkohol murni: cairan yang keluar lebih dulu kaya alkohol tetapi masih mengandung air, dan distilasi berulang atau bertingkat memberi hasil lebih baik. Massa yang tertinggal di sim adalah contoh yang lazim, dan ketiga zat warna tinta serta jarak tempuhnya dibuat-buat.',
       ],
     },
     figure: {
@@ -156,13 +156,89 @@ export default {
       en: [
         { q: 'Filtration separates sand from water but fails for salt water. What is different about the two mixtures?', a: 'Sand is insoluble: its grains stay whole and are far bigger than the holes in the paper, so they are trapped. Salt dissolves into particles far smaller than the holes, so they ride through with the water and the filtrate is still salty.' },
         { q: 'You want to get clean water back from salt water, not the salt. Which method do you choose, and why not evaporation?', a: 'Distillation. Both methods boil the water, but evaporation lets the vapour escape into the air, so you end with salt crystals and no water. Distillation cools the vapour in a condenser and collects it as pure liquid water, leaving the salt in the flask.' },
-        { q: 'Alcohol and water cannot be filtered, evaporated or decanted apart. Which method works, what property does it use, and what does the sim leave out?', a: 'Distillation, using their different boiling points: alcohol boils at 78 °C and comes off before water at 100 °C. The sim shows a clean separation, but a real simple distillation gives alcohol that still contains some water, because the two boil together to some extent.' },
+        { q: 'Alcohol and water cannot be filtered, evaporated or decanted apart. Which method works, what property does it use, and how pure is the result?', a: 'Distillation, using their different boiling points: alcohol boils at 78 °C and comes off before water at 100 °C. The first 40 g that you collect hold 34 g of alcohol and 6 g of water in the sim, because some water always boils off as well.' },
       ],
       id: [
         { q: 'Penyaringan memisahkan pasir dari air tetapi gagal untuk air garam. Apa yang berbeda pada kedua campuran itu?', a: 'Pasir tidak larut: butirannya tetap utuh dan jauh lebih besar daripada lubang kertas, sehingga tertahan. Garam larut menjadi partikel yang jauh lebih kecil daripada lubang, sehingga ikut lolos bersama air dan filtratnya tetap asin.' },
         { q: 'Kamu ingin mendapatkan kembali air bersih dari air garam, bukan garamnya. Metode mana yang kamu pilih, dan mengapa bukan penguapan?', a: 'Distilasi. Kedua metode mendidihkan air, tetapi penguapan membiarkan uap lepas ke udara, sehingga kamu hanya mendapat kristal garam tanpa air. Distilasi mendinginkan uap di kondensor dan menampungnya sebagai air cair murni, meninggalkan garam di labu.' },
-        { q: 'Alkohol dan air tidak bisa dipisahkan dengan penyaringan, penguapan, atau dekantasi. Metode mana yang berhasil, sifat apa yang dipakai, dan apa yang diabaikan sim?', a: 'Distilasi, memakai titik didih yang berbeda: alkohol mendidih pada 78 °C dan keluar sebelum air pada 100 °C. Sim menunjukkan pemisahan yang bersih, tetapi distilasi sederhana sungguhan menghasilkan alkohol yang masih mengandung sedikit air, karena keduanya ikut mendidih sampai taraf tertentu.' },
+        { q: 'Alkohol dan air tidak bisa dipisahkan dengan penyaringan, penguapan, atau dekantasi. Metode mana yang berhasil, sifat apa yang dipakai, dan seberapa murni hasilnya?', a: 'Distilasi, memakai titik didih yang berbeda: alkohol mendidih pada 78 °C dan keluar sebelum air pada 100 °C. Dari 40 g pertama yang tertampung di sim, 34 g adalah alkohol dan 6 g air, karena sebagian air selalu ikut menguap.' },
       ],
+    },
+    quiz: {
+      en: [
+        { q: 'Filter the salt water. The beaker holds clear liquid. Where is the salt?', options: [
+          { text: 'On the paper, only too fine to see', why: 'Weigh the paper: 0 g.' },
+          { text: 'In the beaker: it holds 120 g, but there were only 100 g of water', why: 'Yes. Dissolved salt passes through the paper with the water.', right: true },
+          { text: 'It is gone, because it has dissolved', why: 'Dissolved things keep their mass. Compare the masses.' },
+        ] },
+        { q: 'Sand and dry salt: which three steps give you the salt without sand?', options: [
+          { text: 'Filter, add water, evaporate', why: 'Without water nothing passes the paper, so sand and salt stay together.' },
+          { text: 'Add water, evaporate, filter', why: 'After the evaporation sand and salt are dry and mixed again.' },
+          { text: 'Add water, filter, evaporate what ran through', why: 'Yes. Only the salt dissolves, passes the paper and is left in the dish.', right: true },
+        ] },
+        { q: 'On an island there is only sea water. How can people get drinking water from it?', options: [
+          { text: 'Let it evaporate and catch the vapour on something cold', why: 'Yes. The salt does not evaporate, so the water drops are fresh.', right: true },
+          { text: 'Pour it through several layers of cloth', why: 'Cloth holds sand and leaves back, but not dissolved salt.' },
+          { text: 'Let it stand until the salt has settled', why: 'Dissolved salt never settles.' },
+        ] },
+      ],
+      id: [
+        { q: 'Saring air garam. Gelasnya berisi cairan jernih. Di mana garamnya?', options: [
+          { text: 'Di kertas, hanya terlalu halus untuk dilihat', why: 'Timbang kertasnya: 0 g.' },
+          { text: 'Di gelas: isinya 120 g, padahal airnya hanya 100 g', why: 'Benar. Garam yang larut lolos dari kertas bersama air.', right: true },
+          { text: 'Hilang, karena sudah larut', why: 'Zat yang larut tetap memiliki massa. Bandingkan massanya.' },
+        ] },
+        { q: 'Pasir dan garam kering: tiga langkah mana yang memberimu garam tanpa pasir?', options: [
+          { text: 'Saring, tambah air, uapkan', why: 'Tanpa air tidak ada yang lolos dari kertas, jadi pasir dan garam tetap bersama.' },
+          { text: 'Tambah air, uapkan, saring', why: 'Setelah penguapan, pasir dan garam kembali kering dan tercampur.' },
+          { text: 'Tambah air, saring, uapkan yang lolos', why: 'Benar. Hanya garam yang larut, lolos dari kertas, dan tertinggal di cawan.', right: true },
+        ] },
+        { q: 'Di sebuah pulau hanya ada air laut. Bagaimana orang bisa mendapatkan air minum darinya?', options: [
+          { text: 'Biarkan menguap dan tangkap uapnya pada benda yang dingin', why: 'Benar. Garam tidak menguap, jadi tetes airnya tawar.', right: true },
+          { text: 'Tuang lewat beberapa lapis kain', why: 'Kain menahan pasir dan daun, tetapi tidak garam yang larut.' },
+          { text: 'Diamkan sampai garamnya mengendap', why: 'Garam yang larut tidak pernah mengendap.' },
+        ] },
+      ],
+    },
+    teacher: {
+      en: {
+        goal: 'Pupils choose a method from a property, and use the balance to find what they cannot see.',
+        time: '45 minutes',
+        before: 'Mix rice and iron nails, then sugar and water. Ask how pupils would get each part back, and which of the two is harder.',
+        during: 'Let pupils name the property before they choose the method: “I use … because … is … and … is not.”',
+        after: 'Salt farmers let sea water dry in the sun. Discuss which method that is, and what they would have to change to sell the water instead.',
+        answers: [
+          'Sand and water: filtering leaves 25.0 g of wet sand and gives 95.0 g of water; pouring off leaves 35.0 g and gives 85.0 g. Filtering gives the drier sand.',
+          'Salt water, filtered: nothing on the paper, 120.0 g in the beaker. The salt has passed through.',
+          'Open dish: 20.0 g of salt, the water is lost. Boiling and cooling: 95.0 g of water, and the salt stays wet in the flask.',
+          'Ink, when the water has climbed 10 cm: red 3.5 cm, blue 6.0 cm, yellow 8.5 cm.',
+          'Sand and salt: add water, filter, then evaporate what was separated off. This gives 9.5 g of salt. The other 0.5 g stays in the wet sand.',
+          'Try this 1: heating in an open dish gives 20.0 g. The water is lost.',
+          'Try this 2: 40.0 g, and it burns.',
+          'Try this 3: not with the methods here. Neither dissolves, melts easily or passes the paper.',
+        ],
+        listen: '“Clear water is clean water.” Let the pupil evaporate the clear liquid from the filter and look at the dish.',
+        oneDevice: 'Name a mixture. Each group writes its steps on a card, then play the plans one after another and compare the masses.',
+      },
+      id: {
+        goal: 'Siswa memilih metode berdasarkan sifat, dan memakai timbangan untuk menemukan yang tidak terlihat.',
+        time: '45 menit',
+        before: 'Campurkan beras dan paku besi, lalu gula dan air. Tanyakan bagaimana siswa mendapatkan kembali tiap bagian, dan mana yang lebih sulit.',
+        during: 'Minta siswa menyebutkan sifatnya sebelum memilih metode: “Aku memakai … karena … itu … sedangkan … tidak.”',
+        after: 'Petani garam mengeringkan air laut di bawah matahari. Diskusikan metode apa itu, dan apa yang harus mereka ubah jika ingin menjual airnya.',
+        answers: [
+          'Pasir dan air: penyaringan menyisakan 25,0 g pasir basah dan memberi 95,0 g air; penuangan menyisakan 35,0 g dan memberi 85,0 g. Penyaringan memberi pasir lebih kering.',
+          'Air garam, disaring: tidak ada apa-apa di kertas, 120,0 g di gelas. Garamnya ikut lolos.',
+          'Cawan terbuka: 20,0 g garam, airnya hilang. Dididihkan dan didinginkan: 95,0 g air, dan garamnya tetap basah di labu.',
+          'Tinta, saat air sudah naik 10 cm: merah 3,5 cm, biru 6,0 cm, kuning 8,5 cm.',
+          'Pasir dan garam: tambah air, saring, lalu uapkan yang dipisahkan. Hasilnya 9,5 g garam. Sisanya 0,5 g tertinggal di pasir basah.',
+          'Coba ini 1: pemanasan di cawan terbuka memberi 20,0 g. Airnya hilang.',
+          'Coba ini 2: 40,0 g, dan bisa terbakar.',
+          'Coba ini 3: tidak dengan metode di sini. Keduanya tidak larut, tidak mudah meleleh, dan tidak lolos dari kertas.',
+        ],
+        listen: '“Air jernih adalah air bersih.” Minta siswa menguapkan cairan jernih dari saringan dan melihat cawannya.',
+        oneDevice: 'Sebutkan sebuah campuran. Setiap kelompok menulis langkahnya di kartu, lalu putar rencananya satu per satu dan bandingkan massanya.',
+      },
     },
   },
 };

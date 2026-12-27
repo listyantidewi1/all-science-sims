@@ -2,28 +2,26 @@
 export default {
   objectives: {
     en: [
-      'Derive time dilation Δt = γΔt₀ from a light clock using only the constancy of c and Pythagoras, and compute γ = 1/√(1 − v²/c²) for given speeds.',
-      'Apply length contraction L = L₀/γ along the direction of motion and recognise that proper time and proper length are measured in the object\'s own rest frame.',
-      'Use the muon experiment (10 km altitude, τ₀ = 2.2 μs) to show that time dilation in the ground frame and length contraction in the muon frame are two descriptions of the same fact.',
+      'Measure how much longer one tick of a moving clock lasts on the ground, and explain it with the path of the light.',
+      'Find the length of a moving rod from its speed and the time it takes to pass a gate.',
+      'Use the count of muons at the ground as evidence that moving clocks run slow.',
     ],
     id: [
-      'Menurunkan dilatasi waktu Δt = γΔt₀ dari jam cahaya hanya dengan ketetapan c dan teorema Pythagoras, serta menghitung γ = 1/√(1 − v²/c²) untuk kecepatan tertentu.',
-      'Menerapkan kontraksi panjang L = L₀/γ searah gerak dan mengenali bahwa waktu sejati dan panjang sejati diukur dalam kerangka diam benda itu sendiri.',
-      'Menggunakan percobaan muon (ketinggian 10 km, τ₀ = 2,2 μs) untuk menunjukkan bahwa dilatasi waktu dalam kerangka tanah dan kontraksi panjang dalam kerangka muon adalah dua deskripsi dari fakta yang sama.',
+      'Mengukur berapa kali lebih lama satu detak jam yang bergerak menurut tanah, dan menjelaskannya dengan lintasan cahaya.',
+      'Menentukan panjang batang yang bergerak dari kelajuannya dan waktu yang diperlukan untuk melewati gerbang.',
+      'Memakai jumlah muon di tanah sebagai bukti bahwa jam yang bergerak berjalan lambat.',
     ],
   },
   tryThis: {
     en: [
-      'Set v = 0.60c. γ should read exactly 1.25: one tick of the ship clock (10 ns of ship time) takes 12.5 ns of ground time, and the 10 m rod shrinks to 8.0 m.',
-      'Slide v from 0 to 0.5c and watch how little γ changes (1.00 to 1.15). Then slide from 0.9c to 0.99c and watch it leap from 2.3 to 7.1.',
-      'In the muon scenario at v = 0.99c, compare the two survival bars: about 11% of muons arrive with relativity, essentially none without.',
-      'Find the speed at which the rod is contracted to half its proper length. It should be v = 0.866c, where γ = 2.',
+      'Clock on a ship: at which speed does one tick last twice as long on the ground as on the ship?',
+      'Take a rod of 5.0 m. At which speed is it 3.0 m long for people on the ground?',
+      'Muons at 0.99 c and 0.95 c, both from 10 km up. How many arrive at each speed?',
     ],
     id: [
-      'Atur v = 0,60c. γ seharusnya tepat 1,25: satu detak jam pesawat (10 ns waktu pesawat) memakan 12,5 ns waktu tanah, dan batang 10 m menyusut menjadi 8,0 m.',
-      'Geser v dari 0 ke 0,5c dan perhatikan betapa sedikit γ berubah (1,00 ke 1,15). Lalu geser dari 0,9c ke 0,99c dan lihat lonjakannya dari 2,3 ke 7,1.',
-      'Pada skenario muon di v = 0,99c, bandingkan dua batang kelangsungan hidup: sekitar 11% muon sampai dengan relativitas, hampir tidak ada tanpa relativitas.',
-      'Cari kecepatan saat batang terkontraksi menjadi setengah panjang sejatinya. Seharusnya v = 0,866c, ketika γ = 2.',
+      'Jam di pesawat: pada kelajuan berapa satu detak berlangsung dua kali lebih lama di tanah daripada di pesawat?',
+      'Gunakan batang 5,0 m. Pada kelajuan berapa panjangnya 3,0 m bagi orang di tanah?',
+      'Muon pada 0,99 c dan 0,95 c, keduanya dari ketinggian 10 km. Berapa yang sampai pada setiap kelajuan?',
     ],
   },
 
@@ -33,13 +31,13 @@ export default {
         'Einstein\'s special relativity rests on two postulates: the laws of physics are the same in every inertial frame, and the speed of light in vacuum, c = 3.00 × 10⁸ m/s, is the same for every observer regardless of how the source or observer moves. The second postulate seems harmless, but it forces time and length to depend on the observer. A light clock makes the consequence visible. Two mirrors a distance h apart face each other and a light pulse bounces between them; in the frame where the clock is at rest one tick, up and back, takes Δt₀ = 2h/c. With h = 1.5 m that is 10 ns.',
         'Now watch the same clock from the ground while it flies past at speed v. During one tick the clock moves a distance vΔt, so the light must travel along two diagonals, each of length √(h² + (vΔt/2)²), but still at speed c. Setting cΔt = 2√(h² + (vΔt/2)²) and solving gives Δt = Δt₀/√(1 − v²/c²) = γΔt₀. The Lorentz factor γ is always at least 1: at 0.1c it is 1.005, at 0.6c it is 1.25, at 0.866c it is 2, and at 0.99c it is 7.09. The moving clock really does tick more slowly as judged from the ground, and the effect is symmetric: the ship sees ground clocks run slow by the same factor. The time between two events measured in the frame where they happen at the same place is called the proper time Δt₀; every other frame measures a longer interval.',
         'Lengths along the direction of motion contract by the same factor: a rod of proper length L₀ (its length in its own rest frame) is measured to be L = L₀/γ by an observer it passes. A 10 m rod at 0.6c measures 8 m; at 0.99c only 1.41 m. Lengths perpendicular to the motion are unchanged, which is why the height h of the light clock could be used safely in the derivation. Everyday speeds give γ − 1 of about 10⁻¹² or less, so relativity hides from us, but GPS satellite clocks at 3.9 km/s must be corrected for it or positions would drift by kilometres per day.',
-        'Cosmic rays striking the upper atmosphere create muons about 10 km up, moving at roughly 0.99c. A muon at rest decays with a mean lifetime of τ₀ = 2.2 μs, so without relativity it would travel only vτ₀ ≈ 650 m on average and about e⁻¹⁵ ≈ 10⁻⁷ of them would reach sea level. In fact a large fraction arrive. From the ground frame the explanation is time dilation: the muon\'s lifetime is stretched to γτ₀ ≈ 15.6 μs, long enough to cover 4.6 km on average, and the survival fraction is exp(−t/γτ₀) ≈ 11%. From the muon\'s frame the explanation is length contraction: the muon is at rest and the 10 km of atmosphere rushes past, contracted to 10 km/γ ≈ 1.4 km, which takes only 4.7 μs of the muon\'s own time. Both frames agree on what is observed, which is the whole point.',
+        'Cosmic rays striking the upper atmosphere create muons about 10 km up, moving at roughly 0.99c. A muon at rest decays with a mean lifetime of τ₀ = 2.2 μs, so without relativity it would travel only vτ₀ ≈ 650 m on average and about e⁻¹⁵ ≈ 10⁻⁷ of them would reach sea level. In fact about one in nine arrives. From the ground frame the explanation is time dilation: the muon\'s lifetime is stretched to γτ₀ ≈ 15.6 μs, long enough to cover 4.6 km on average, and the survival fraction is exp(−t/γτ₀) ≈ 11%. From the muon\'s frame the explanation is length contraction: the muon is at rest and the 10 km of atmosphere rushes past, contracted to 10 km/γ ≈ 1.4 km, which takes only 4.7 μs of the muon\'s own time. Both frames agree on what is observed, which is the whole point.',
       ],
       id: [
         'Relativitas khusus Einstein bertumpu pada dua postulat: hukum fisika sama dalam setiap kerangka inersial, dan laju cahaya di ruang hampa, c = 3,00 × 10⁸ m/s, sama bagi setiap pengamat tanpa peduli bagaimana sumber atau pengamat bergerak. Postulat kedua tampak tidak berbahaya, tetapi memaksa waktu dan panjang bergantung pada pengamat. Jam cahaya membuat akibatnya terlihat. Dua cermin berjarak h saling berhadapan dan sebuah pulsa cahaya memantul di antaranya; dalam kerangka tempat jam itu diam, satu detak, naik dan kembali, memerlukan Δt₀ = 2h/c. Dengan h = 1,5 m, itu sama dengan 10 ns.',
         'Sekarang amati jam yang sama dari tanah ketika ia melintas dengan kecepatan v. Selama satu detak, jam bergerak sejauh vΔt, sehingga cahaya harus menempuh dua diagonal, masing-masing sepanjang √(h² + (vΔt/2)²), tetapi tetap dengan laju c. Dengan menetapkan cΔt = 2√(h² + (vΔt/2)²) dan menyelesaikannya diperoleh Δt = Δt₀/√(1 − v²/c²) = γΔt₀. Faktor Lorentz γ selalu paling sedikit 1: pada 0,1c nilainya 1,005, pada 0,6c 1,25, pada 0,866c 2, dan pada 0,99c 7,09. Jam yang bergerak benar-benar berdetak lebih lambat menurut penilaian dari tanah, dan efeknya simetris: pesawat melihat jam di tanah berjalan lambat dengan faktor yang sama. Selang waktu antara dua peristiwa yang diukur dalam kerangka tempat keduanya terjadi di tempat yang sama disebut waktu sejati Δt₀; setiap kerangka lain mengukur selang yang lebih panjang.',
         'Panjang searah gerak menyusut dengan faktor yang sama: batang dengan panjang sejati L₀ (panjangnya dalam kerangka diamnya sendiri) diukur sebagai L = L₀/γ oleh pengamat yang dilewatinya. Batang 10 m pada 0,6c terukur 8 m; pada 0,99c hanya 1,41 m. Panjang tegak lurus gerak tidak berubah, itulah sebabnya tinggi h jam cahaya boleh dipakai dengan aman dalam penurunan tadi. Kecepatan sehari-hari memberi γ − 1 sekitar 10⁻¹² atau kurang, sehingga relativitas tersembunyi dari kita, tetapi jam satelit GPS pada 3,9 km/s harus dikoreksi karenanya atau posisi akan melenceng berkilometer per hari.',
-        'Sinar kosmik yang menabrak atmosfer atas menciptakan muon pada ketinggian sekitar 10 km, bergerak dengan laju kira-kira 0,99c. Muon yang diam meluruh dengan umur rata-rata τ₀ = 2,2 μs, sehingga tanpa relativitas ia hanya akan menempuh vτ₀ ≈ 650 m rata-rata dan hanya sekitar e⁻¹⁵ ≈ 10⁻⁷ bagian yang akan mencapai permukaan laut. Kenyataannya sebagian besar sampai. Dari kerangka tanah penjelasannya adalah dilatasi waktu: umur muon memanjang menjadi γτ₀ ≈ 15,6 μs, cukup untuk menempuh 4,6 km rata-rata, dan fraksi yang bertahan adalah exp(−t/γτ₀) ≈ 11%. Dari kerangka muon penjelasannya adalah kontraksi panjang: muon diam dan 10 km atmosfer melesat melewatinya, terkontraksi menjadi 10 km/γ ≈ 1,4 km, yang hanya memerlukan 4,7 μs waktu muon sendiri. Kedua kerangka sepakat tentang apa yang diamati, dan itulah intinya.',
+        'Sinar kosmik yang menabrak atmosfer atas menciptakan muon pada ketinggian sekitar 10 km, bergerak dengan laju kira-kira 0,99c. Muon yang diam meluruh dengan umur rata-rata τ₀ = 2,2 μs, sehingga tanpa relativitas ia hanya akan menempuh vτ₀ ≈ 650 m rata-rata dan hanya sekitar e⁻¹⁵ ≈ 10⁻⁷ bagian yang akan mencapai permukaan laut. Kenyataannya sekitar satu dari sembilan sampai. Dari kerangka tanah penjelasannya adalah dilatasi waktu: umur muon memanjang menjadi γτ₀ ≈ 15,6 μs, cukup untuk menempuh 4,6 km rata-rata, dan fraksi yang bertahan adalah exp(−t/γτ₀) ≈ 11%. Dari kerangka muon penjelasannya adalah kontraksi panjang: muon diam dan 10 km atmosfer melesat melewatinya, terkontraksi menjadi 10 km/γ ≈ 1,4 km, yang hanya memerlukan 4,7 μs waktu muon sendiri. Kedua kerangka sepakat tentang apa yang diamati, dan itulah intinya.',
       ],
     },
     figure: {
@@ -159,6 +157,82 @@ export default {
         { q: 'Pada kecepatan berapa jam berjalan tepat sepertiga laju diamnya?', a: 'γ = 3, sehingga 1 − v²/c² = 1/9, v²/c² = 8/9 dan v = 0,943c.' },
         { q: 'Jelaskan hasil muon dari kerangka muon sendiri, ketika umurnya hanya 2,2 μs.', a: 'Dalam kerangka muon, atmosfer bergerak melewatinya pada 0,99c dan terkontraksi menjadi 10 km/7,09 = 1,41 km. Menempuh 1,41 km pada 0,99c memerlukan 4,7 μs, hanya sekitar 2 kali umur, sehingga e⁻²·¹ ≈ 11% bertahan, fraksi yang sama dengan prediksi kerangka tanah.' },
       ],
+    },
+    quiz: {
+      en: [
+        { q: 'Let the ship pass at 0.80 c. One tick is 10 ns on board. How long is it for the ground clocks?', options: [
+          { text: '6.0 ns', why: 'Then the light would have to be faster than c on its longer way.' },
+          { text: '10 ns', why: 'Let the film run to the end and read both clocks.' },
+          { text: '16.7 ns', why: 'Yes. Seen from the ground the light goes a longer way at the same speed.', right: true },
+        ] },
+        { q: 'A rod of 10 m flies through the gate at 0.60 c, that is 0.18 m in each ns. The beam is blocked for 44.4 ns. How long is the rod for the ground?', options: [
+          { text: '8.0 m', why: 'Yes. 0.18 × 44.4 = 8.0.', right: true },
+          { text: '10 m', why: 'A rod of 10 m would block the beam for 55.6 ns.' },
+          { text: '12.5 m', why: 'Multiply the speed by the time that the gate shows.' },
+        ] },
+        { q: 'An astronaut flies at 0.60 c to a star and back at the same speed. On Earth 10 years pass. How much older is the astronaut?', options: [
+          { text: '12.5 years', why: 'The travelling clock shows less time, not more.' },
+          { text: '8 years', why: 'Yes. The clock on the ship shows 10 for every 12.5 on Earth, so 8 for every 10.', right: true },
+          { text: '10 years, only the clocks are affected', why: 'Everything on board slows down together: clocks, hearts and muons.' },
+        ] },
+      ],
+      id: [
+        { q: 'Biarkan pesawat melintas dengan 0,80 c. Satu detak adalah 10 ns di dalam pesawat. Berapa lama menurut jam di tanah?', options: [
+          { text: '6,0 ns', why: 'Maka cahaya harus lebih cepat dari c pada lintasannya yang lebih panjang.' },
+          { text: '10 ns', why: 'Jalankan film sampai selesai dan baca kedua jam.' },
+          { text: '16,7 ns', why: 'Benar. Dilihat dari tanah, cahaya menempuh jalan lebih panjang dengan laju yang sama.', right: true },
+        ] },
+        { q: 'Batang 10 m melewati gerbang dengan 0,60 c, yaitu 0,18 m setiap ns. Berkas terhalang selama 44,4 ns. Berapa panjang batang bagi tanah?', options: [
+          { text: '8,0 m', why: 'Benar. 0,18 × 44,4 = 8,0.', right: true },
+          { text: '10 m', why: 'Batang 10 m akan menghalangi berkas selama 55,6 ns.' },
+          { text: '12,5 m', why: 'Kalikan kelajuan dengan waktu yang ditunjukkan gerbang.' },
+        ] },
+        { q: 'Seorang astronaut terbang dengan 0,60 c ke sebuah bintang dan kembali dengan kelajuan sama. Di Bumi berlalu 10 tahun. Berapa bertambah usia astronaut itu?', options: [
+          { text: '12,5 tahun', why: 'Jam yang bepergian menunjukkan waktu lebih sedikit, bukan lebih banyak.' },
+          { text: '8 tahun', why: 'Benar. Jam di pesawat menunjukkan 10 untuk setiap 12,5 di Bumi, jadi 8 untuk setiap 10.', right: true },
+          { text: '10 tahun, hanya jamnya yang terpengaruh', why: 'Segala sesuatu di dalam pesawat melambat bersama: jam, jantung, dan muon.' },
+        ] },
+      ],
+    },
+    teacher: {
+      en: {
+        goal: 'Pupils measure slow clocks and short rods themselves, and use muons as evidence from nature.',
+        time: '60 minutes',
+        before: 'Throw a ball straight up while you walk. Ask what path you see and what path the class sees. Then ask: what if the ball had to have the same speed for everyone?',
+        during: 'Pupils often look at how fast the film runs. Tell them to read the clocks: the film is stretched to the same length each time.',
+        after: 'Let pupils calculate the path of the light from the picture with Pythagoras. Then ask what the crew sees: for them the ground clocks are the slow ones, and the rod still has its full length.',
+        answers: [
+          'Clock: 10.0, 10.5, 12.5, 16.7 and 70.9 ns at 0, 0.30, 0.60, 0.80 and 0.99 c. Divided by 10 ns this is 1.00, 1.05, 1.25, 1.67 and 7.09.',
+          'Rod: 331.66, 44.44, 25.00 and 4.75 ns at 0.10, 0.60, 0.80 and 0.99 c, so 9.95, 8.0, 6.0 and 1.41 m.',
+          'Muons at 0.99 c: 1,154 of 10,000 reach the ground. Half are left after 3.2 km, in 10.8 μs.',
+          '10.8 μs is 7.1 times 1.5 μs: the same factor as for the clock at 0.99 c.',
+          'Without slow clocks only about 0.002 of 10,000 muons would arrive.',
+          'Try this 1: about 0.87 c.',
+          'Try this 2: 0.80 c. The gate shows 12.50 ns.',
+          'Try this 3: 1,154 and 69. A small change in speed matters a lot close to c.',
+        ],
+        listen: '“The clock only looks slow because its light needs time to reach us.” Point to the muons: they are counted at the ground, and nobody looks at them from far away.',
+        oneDevice: 'Let each group take one speed, calculate the ground time with Pythagoras first, and then check it on the screen.',
+      },
+      id: {
+        goal: 'Siswa sendiri mengukur jam yang lambat dan batang yang pendek, serta memakai muon sebagai bukti dari alam.',
+        time: '60 menit',
+        before: 'Lempar bola lurus ke atas sambil berjalan. Tanyakan lintasan apa yang kamu lihat dan yang dilihat kelas. Lalu tanyakan: bagaimana jika bola harus punya laju yang sama bagi semua orang?',
+        during: 'Siswa sering melihat seberapa cepat filmnya berjalan. Minta mereka membaca jamnya: film selalu direntangkan ke durasi yang sama.',
+        after: 'Minta siswa menghitung lintasan cahaya dari gambar dengan Pythagoras. Lalu tanyakan apa yang dilihat awak: bagi mereka jam di tanahlah yang lambat, dan batangnya tetap sepanjang aslinya.',
+        answers: [
+          'Jam: 10,0; 10,5; 12,5; 16,7; dan 70,9 ns pada 0; 0,30; 0,60; 0,80; dan 0,99 c. Dibagi 10 ns hasilnya 1,00; 1,05; 1,25; 1,67; dan 7,09.',
+          'Batang: 331,66; 44,44; 25,00; dan 4,75 ns pada 0,10; 0,60; 0,80; dan 0,99 c, jadi 9,95; 8,0; 6,0; dan 1,41 m.',
+          'Muon pada 0,99 c: 1.154 dari 10.000 mencapai tanah. Separuhnya tersisa setelah 3,2 km, dalam 10,8 μs.',
+          '10,8 μs adalah 7,1 kali 1,5 μs: faktor yang sama seperti untuk jam pada 0,99 c.',
+          'Tanpa jam yang lambat, hanya sekitar 0,002 dari 10.000 muon yang akan sampai.',
+          'Coba ini 1: sekitar 0,87 c.',
+          'Coba ini 2: 0,80 c. Gerbang menunjukkan 12,50 ns.',
+          'Coba ini 3: 1.154 dan 69. Perubahan kecil pada kelajuan sangat berpengaruh di dekat c.',
+        ],
+        listen: '“Jam itu hanya tampak lambat karena cahayanya perlu waktu untuk sampai.” Tunjuk muon: mereka dihitung di tanah, dan tidak ada yang melihatnya dari jauh.',
+        oneDevice: 'Biarkan setiap kelompok mengambil satu kelajuan, menghitung dahulu waktu di tanah dengan Pythagoras, lalu memeriksanya di layar.',
+      },
     },
   },
 };
