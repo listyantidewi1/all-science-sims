@@ -78,3 +78,77 @@ test('cart stops and reaches the track endpoint at analytically predicted times'
     expect(v).toBeCloseTo(Math.sqrt(24*F/m),8);
   }
 });
+
+for (const locale of ['en','id']) {
+  test(locale + ' lens distinguishes equal size, parallel rays and virtual images', async ({page}) => {
+    const {controls, record, rows, screen, output, advance} = await open(page, locale, 'lenses', '&focal-length-f=4&object-position=-8');
+    const id = locale === 'id';
+    const position = controls.locator('input[type=range]').nth(1);
+    await record();
+    await expect(rows.last()).toContainText(id ? 'sama besar' : 'same size');
+    await position.fill('-4');
+    await advance(0.1);
+    await record();
+    await expect(output).toContainText(id ? 'sejajar' : 'parallel');
+    await expect(rows.last()).toContainText(id ? 'sejajar' : 'parallel');
+    await expect(rows.last().locator('td').nth(4)).toHaveText('–');
+    await position.fill('-2');
+    await record();
+    await expect(rows.last()).toContainText(id ? 'Maya' : 'Virtual');
+    await expect(rows.last().locator('td').nth(4)).toHaveText(id ? '-4,00' : '-4.00');
+    await controls.locator('select').first().selectOption('diverging');
+    await record();
+    await expect(rows.last().locator('td').nth(4)).toHaveText(id ? '-1,33' : '-1.33');
+    await screen();
+  });
+}
+
+test('three incident heights produce consistent rays through and around the focal plane', async () => {
+  const {image,refractedSlope} = await import('../src/sims/physics/lenses/model.js');
+  for (const f of [-12,-4,-1,1,4,12]) for (const d of [0.3,1,2,4,8,12,15]) {
+    const {di,m} = image(f,d);
+    if (d===f) expect(di).toBeNull();
+    for(const y of [2,0,-1]) {
+      const slope=refractedSlope(f,d,2,y);
+      if (di===null) expect(slope).toBeCloseTo(-2/d,9);
+      else expect(y+di*slope).toBeCloseTo(m*2,9);
+    }
+  }
+});
+
+test('wave response uses a common sampling interval at different frame rates', async () => {
+  const {stringTrial}=await import('../src/sims/physics/waves-on-string/model.js');
+  for (const rightEnd of ['free','fixed']) for(const [speed,freq,damping] of [[20,.1,0],[80,.4,.001],[80,.8,.001],[200,10,.02]]) {
+    const p={speed,freq,damping,rightEnd};
+    const trial=stringTrial(p), continuous=stringTrial(p);
+    expect(trial.mode).toBeGreaterThan(0);
+    trial.advanceTo(5.9);
+    expect(trial.rms).toBeNull();
+    trial.advanceTo(6);
+    for(let frame=1;frame<=120;frame++) continuous.advanceTo(frame/20);
+    expect(trial.rms).toBe(continuous.rms);
+    expect(trial.rms).toBeGreaterThan(0);
+    expect(trial.peak).toBeLessThan(100);
+    if (rightEnd==='fixed') expect(trial.envelope.at(-1)).toBe(0);
+    expect(trial.fundamental).toBeCloseTo(speed*.02/(rightEnd==='fixed'?2:4));
+  }
+});
+for(const locale of ['en','id']) test(locale + ' string records only complete, comparable measurements',async ({page})=>{
+  const {record,rows,controls,click,screen}=await open(page,locale,'waves-on-string','&drive-frequency-hz=0.8');
+  const finish=controls.getByRole('button',{name:/6 s/});
+  const measure=async value=>{
+    await record();
+    const count=await rows.count();
+    await click(finish);
+    await record();
+    await expect(rows).toHaveCount(count+1);
+    await expect(rows.last().locator('td').nth(5)).toHaveText(locale==='id'?value.replace('.',','):value);
+  };
+  await measure('3.077');
+  await controls.locator('select').first().selectOption('free');
+  await measure('0.572');
+  await controls.locator('input[type=range]').first().fill('0.4');
+  await measure('2.878');
+  await expect(rows).toHaveCount(3);
+  await screen();
+});

@@ -31,13 +31,13 @@ export default {
     background: {
       en: [
         'Light slows down when it enters glass, and a ray that hits the surface at an angle bends; this is refraction. A lens is a piece of glass shaped so that this bending is useful. A converging lens is thicker in the middle and bends parallel rays inward so they meet at the focal point, a distance f behind the lens. A diverging lens is thinner in the middle and spreads parallel rays outward as if they came from a focal point in front of it. The focal length f depends on how strongly the surfaces curve and on the glass; it is the single number that characterises the lens.',
-        'To find where a lens forms an image, you only need to trace three rays from the top of the object. A ray parallel to the axis bends through the far focal point. A ray through the centre of the lens passes straight on. A ray through the near focal point leaves parallel to the axis. Where the three cross, the image of the object\'s tip appears. If the rays really cross on the far side, the image is real: light actually arrives there and could be caught on a screen. If they only appear to come from a point on the object\'s side, the image is virtual: you can see it by looking through the lens, but no light is there.',
+        "Trace rays from the object tip. The central ray goes straight. The parallel ray bends towards the far focus for a converging lens, or away from the near focus for a diverging lens. A third ray checks the intersection. Where outgoing rays meet, a screen can capture a real image. If only their backward extensions meet, the image is virtual.",
         'The same geometry gives the thin-lens equation, 1/f = 1/do + 1/di, where do is the object distance and di the image distance. The magnification is m = −di/do: a negative m means the image is inverted, and |m| above 1 means it is enlarged. In the sim, f is positive for a converging lens and negative for a diverging one, and a negative di means a virtual image on the object\'s side, drawn dashed. Dragging the object or the sliders lets you check the three classic cases: object beyond 2f gives a small, inverted, real image; between f and 2f gives an enlarged, inverted, real image; inside f gives an enlarged, upright, virtual image, which is how a magnifying glass works. A diverging lens always gives a smaller, upright, virtual image.',
         'The sim uses the thin-lens approximation: the lens is treated as a single plane where rays bend once, rather than two curved surfaces where Snell\'s law applies twice. Distances are in arbitrary units, rays are assumed to stay close to the axis, and the lens has no colour or shape defects. Real lenses have thickness, focus different colours at slightly different points (chromatic aberration), and blur rays far from the axis (spherical aberration), which is why cameras combine several lens elements.',
       ],
       id: [
         'Cahaya melambat ketika memasuki kaca, dan sinar yang mengenai permukaan secara miring akan dibelokkan; inilah pembiasan. Lensa adalah kepingan kaca yang dibentuk agar pembelokan ini berguna. Lensa konvergen (cembung) lebih tebal di tengah dan membelokkan sinar-sinar sejajar ke dalam sehingga bertemu di titik fokus, sejauh f di belakang lensa. Lensa divergen (cekung) lebih tipis di tengah dan menyebarkan sinar sejajar ke luar seolah berasal dari titik fokus di depannya. Panjang fokus f bergantung pada kelengkungan permukaan dan jenis kacanya; inilah satu angka yang mencirikan sebuah lensa.',
-        'Untuk menemukan tempat lensa membentuk bayangan, cukup menelusuri tiga sinar dari puncak benda. Sinar yang sejajar sumbu dibelokkan melalui titik fokus di sisi jauh. Sinar yang melalui pusat lensa diteruskan lurus. Sinar yang melalui titik fokus dekat keluar sejajar sumbu. Di tempat ketiganya berpotongan, muncul bayangan puncak benda. Jika sinar-sinar benar-benar berpotongan di sisi jauh, bayangannya nyata: cahaya sungguh tiba di sana dan dapat ditangkap layar. Jika sinar hanya tampak berasal dari satu titik di sisi benda, bayangannya maya: dapat dilihat dengan menatap lewat lensa, tetapi tidak ada cahaya di sana.',
+        "Telusuri sinar dari ujung benda. Sinar melalui pusat diteruskan lurus. Sinar sejajar sumbu dibelokkan menuju fokus jauh oleh lensa cembung atau menjauhi fokus dekat oleh lensa cekung. Sinar ketiga memeriksa titik potong. Jika sinar keluar bertemu, layar dapat menangkap bayangan nyata. Jika hanya perpanjangannya bertemu, bayangannya maya.",
         'Geometri yang sama menghasilkan persamaan lensa tipis, 1/f = 1/so + 1/si, dengan so jarak benda dan si jarak bayangan. Perbesarannya m = −si/so: m negatif berarti bayangan terbalik, dan |m| lebih dari 1 berarti diperbesar. Di simulasi, f positif untuk lensa konvergen dan negatif untuk lensa divergen, dan si negatif berarti bayangan maya di sisi benda, yang digambar putus-putus. Dengan menyeret benda atau slider kamu dapat memeriksa tiga kasus klasik: benda di luar 2f menghasilkan bayangan nyata, terbalik, diperkecil; antara f dan 2f menghasilkan bayangan nyata, terbalik, diperbesar; di dalam f menghasilkan bayangan maya, tegak, diperbesar, yang menjadi prinsip kerja kaca pembesar. Lensa divergen selalu menghasilkan bayangan maya, tegak, dan diperkecil.',
         'Simulasi memakai pendekatan lensa tipis: lensa dianggap sebagai satu bidang tempat sinar dibelokkan sekali, bukan dua permukaan lengkung tempat hukum Snellius berlaku dua kali. Jarak dalam satuan sembarang, sinar dianggap tetap dekat sumbu, dan lensa tidak punya cacat warna maupun bentuk. Lensa sungguhan punya ketebalan, memfokuskan warna berbeda di titik yang sedikit berbeda (aberasi kromatik), dan mengaburkan sinar yang jauh dari sumbu (aberasi sferis), itulah sebabnya kamera menggabungkan beberapa elemen lensa.',
       ],
@@ -162,6 +162,70 @@ export default {
         { q: 'Tetap dengan f = 6, geser benda ke 4 satuan dari lensa. Gambarkan bayangannya memakai persamaan lensa tipis.', a: '1/si = 1/6 − 1/4 = −1/12, sehingga si = −12. Tanda negatif berarti bayangan maya 12 satuan dari lensa di sisi benda. m = −(−12)/4 = +3: tegak dan tiga kali lebih besar. Inilah kasus kaca pembesar.' },
         { q: 'Beralih ke lensa divergen dengan f = −6 dan letakkan benda 12 satuan darinya. Mengapa bayangannya tidak pernah nyata?', a: '1/si = −1/6 − 1/12 = −1/4, sehingga si = −4 dan m = +1/3: bayangan maya, tegak, lebih kecil, 4 satuan di depan lensa. Karena f negatif dan 1/so selalu positif, 1/si selalu negatif untuk benda nyata, sehingga satu lensa divergen tidak pernah membentuk bayangan nyata.' },
       ],
+    },
+    quiz: {
+      en: [
+        { q: "Set f = 4 and position −8. Which magnification do you read?", options: [
+          { text: "+1", why: "Check the orientation of the arrow. A positive value means upright." },
+          { text: "−1", why: "The image has equal height and points down.", right: true },
+          { text: "−2", why: "Measure both heights. The image distance equals the object distance here." },
+        ] },
+        { q: "What could you project onto a nearby screen when the object is exactly at the focus?", options: [
+          { text: "No sharp image", why: "Rays from one point emerge parallel and never converge at a finite distance.", right: true },
+          { text: "A sharp upright image", why: "Check where the two outgoing rays cross. They have equal slopes." },
+          { text: "An image at the other focus", why: "Parallel incident rays would focus there. Here the outgoing rays are parallel." },
+        ] },
+        { q: "A magnifier has f = 5 cm. A stamp is 3 cm away. What will you see?", options: [
+          { text: "An inverted stamp", why: "An inverted real image requires the object to be beyond the focus." },
+          { text: "A smaller upright stamp", why: "A diverging lens gives this result for a real object." },
+          { text: "A larger upright stamp", why: "The virtual image is 7.5 cm from the lens on the object side. M = +2.5.", right: true },
+        ] },
+      ],
+      id: [
+        { q: "Atur f = 4 dan posisi −8. Berapa perbesaran yang kamu baca?", options: [
+          { text: "+1", why: "Periksa arah panah. Nilai positif berarti tegak." },
+          { text: "−1", why: "Bayangan sama tinggi dan mengarah ke bawah.", right: true },
+          { text: "−2", why: "Ukur kedua tinggi. Jarak bayangan di sini sama dengan jarak benda." },
+        ] },
+        { q: "Apa yang dapat kamu tangkap pada layar di dekat lensa jika benda tepat di fokus?", options: [
+          { text: "Tidak ada bayangan tajam", why: "Sinar dari satu titik keluar sejajar dan tidak bertemu pada jarak berhingga.", right: true },
+          { text: "Bayangan tajam dan tegak", why: "Periksa perpotongan kedua sinar keluar. Kemiringannya sama." },
+          { text: "Bayangan di fokus seberang", why: "Sinar datang sejajar akan bertemu di sana. Di sini sinar keluarnya yang sejajar." },
+        ] },
+        { q: "Lup memiliki f = 5 cm. Sebuah prangko berjarak 3 cm. Apa yang kamu lihat?", options: [
+          { text: "Prangko terbalik", why: "Bayangan nyata terbalik memerlukan benda di luar fokus." },
+          { text: "Prangko tegak lebih kecil", why: "Lensa cekung memberikan hasil ini untuk benda nyata." },
+          { text: "Prangko tegak lebih besar", why: "Bayangan maya berada 7,5 cm dari lensa di sisi benda. M = +2,5.", right: true },
+        ] },
+      ],
+    },
+    teacher: {
+      en: {
+        goal: "Use ray paths and signs to distinguish real, virtual and absent finite images.",
+        time: "15 minutes",
+        before: "Ask learners to sketch where they would place a screen for each setting.",
+        during: "Have one learner trace real rays and another trace dashed extensions. Check the focal row.",
+        after: "Use the stamp question to transfer the reasoning to a magnifier.",
+        answers: [
+          "For f = 4 and distances 12, 8 and 6, image distances are 6, 8 and 12. Magnifications are −0.5, −1 and −2. All three images are real and inverted.",
+          "At 4 there is no finite image. At 2 the image distance is −4 and M = +2. With f = −4 at 2 the distance is about −1.33 and M about +0.67. Both images are virtual and upright.",
+        ],
+        listen: "If a student calls a dashed crossing real, ask whether light actually travels along those extensions.",
+        oneDevice: "Project the diagram. Each pair indicates the side and orientation of the predicted image before a move.",
+      },
+      id: {
+        goal: "Gunakan jalur sinar dan tanda untuk membedakan bayangan nyata, maya dan kondisi tanpa bayangan pada jarak berhingga.",
+        time: "15 menit",
+        before: "Minta siswa menggambar letak layar yang mereka pilih untuk tiap posisi.",
+        during: "Satu siswa menelusuri sinar sebenarnya dan siswa lain menelusuri perpanjangan putus-putus. Periksa baris saat benda di fokus.",
+        after: "Gunakan soal prangko untuk menerapkan penalaran pada lup.",
+        answers: [
+          "Untuk f = 4 dan jarak 12, 8 dan 6, jarak bayangan adalah 6, 8 dan 12. Perbesarannya −0,5 lalu −1 dan −2. Ketiganya nyata dan terbalik.",
+          "Pada jarak 4 tidak ada bayangan berhingga. Pada jarak 2 jarak bayangan −4 dan M = +2. Dengan f = −4 pada jarak 2, jarak bayangan sekitar −1,33 dan M sekitar +0,67. Keduanya maya dan tegak.",
+        ],
+        listen: "Jika perpotongan garis putus-putus dianggap nyata, tanyakan apakah cahaya betul-betul melalui perpanjangan itu.",
+        oneDevice: "Tampilkan diagram. Setiap pasangan menebak sisi dan arah bayangan sebelum benda digeser.",
+      },
     },
   },
 };
