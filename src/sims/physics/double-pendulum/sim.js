@@ -168,6 +168,8 @@ export function mount(root) {
   const ghost = toggle({ label: { en: 'Show the copy', id: 'Tampilkan salinan' }, key: 'ghost-perturbed-copy', value: p.ghost, onChange: (v) => { p.ghost = v; draw(); } });
   const trail = toggle({ label: { en: 'Show trail', id: 'Tampilkan jejak' }, value: p.trail, onChange: (v) => { p.trail = v; draw(); } });
 
+  for (const t of [ghost, trail]) t.el.style.minHeight = '44px'; // two checkboxes in a row, for a finger
+
   const handle = dragHandle(cv.canvas, {
     hitTest(x, y) {
       const at = place(trial.a);
