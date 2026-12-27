@@ -163,10 +163,10 @@ export default {
           { text: '9.0 s', why: 'That is the mean, rounded. The one slow run pulls it up.' },
         ] },
         { q: 'A box plot shows how long people waited at a clinic. The right half of the box is three times as long as the left half. What does that mean?', options: [
-          { text: 'Three times as many people are in the right half.', why: 'Both halves of the box hold about a quarter of the people.' },
-          { text: 'Most people waited longer than the median.', why: 'Half of the people waited longer than the median, whatever the box looks like.' },
+          { text: 'Three times as many people are in the right half.', why: 'The length measures a difference in waiting times. It cannot tell you how many people had the same waiting time.' },
+          { text: 'Most people waited longer than the median.', why: 'At most half can wait longer than the median. Try 2, 3, 3, 3, 6 minutes. The median is 3. Only 6 is greater than 3.' },
           { text: 'Somebody made a mistake with the clock.', why: 'Boxes like this are common. Waiting times often have a long side.' },
-          { text: 'In the right half the waiting times lie further apart.', why: 'Right. The number of people is about the same, but their times are more spread out.', right: true },
+          { text: 'In the right half the waiting times lie further apart.', why: 'Right. The gap from the median to Q3 is three times the gap from Q1 to the median.', right: true },
         ] },
         { q: 'Nine players scored 4, 5, 7, 8, 10, 11, 13, 14 and 20 points. What is Q1, by the way of this sim?', options: [
           { text: '6 points', why: 'Right. The median 10 is left out. The lower half is 4, 5, 7, 8, and its middle is (5 + 7) ÷ 2 = 6.', right: true },
@@ -186,10 +186,10 @@ export default {
           { text: '9,0 detik', why: 'Itu rata-ratanya setelah dibulatkan. Satu pelari yang lambat menariknya ke atas.' },
         ] },
         { q: 'Sebuah diagram kotak garis menunjukkan lama orang menunggu di klinik. Separuh kanan kotaknya tiga kali lebih panjang daripada separuh kirinya. Apa artinya?', options: [
-          { text: 'Di separuh kanan ada tiga kali lebih banyak orang.', why: 'Kedua separuh kotak itu masing-masing memuat kira-kira seperempat dari semua orang.' },
-          { text: 'Sebagian besar orang menunggu lebih lama daripada median.', why: 'Separuh dari semua orang menunggu lebih lama daripada median, seperti apa pun bentuk kotaknya.' },
+          { text: 'Di separuh kanan ada tiga kali lebih banyak orang.', why: 'Panjang bagian kotak menunjukkan selisih waktu tunggu. Dari panjangnya saja kamu tidak bisa tahu berapa orang yang menunggu sama lama.' },
+          { text: 'Sebagian besar orang menunggu lebih lama daripada median.', why: 'Paling banyak separuh orang menunggu lebih lama daripada median. Coba data 2, 3, 3, 3, 6 menit. Mediannya 3. Hanya 6 yang lebih besar dari 3.' },
           { text: 'Ada yang salah membaca jam.', why: 'Kotak seperti ini biasa. Waktu tunggu sering mempunyai satu sisi yang panjang.' },
-          { text: 'Di separuh kanan, lama menunggunya lebih berjauhan.', why: 'Benar. Banyak orangnya kira-kira sama, tetapi waktunya lebih menyebar.', right: true },
+          { text: 'Di separuh kanan, lama menunggunya lebih berjauhan.', why: 'Benar. Jarak dari median ke Q3 tiga kali jarak dari Q1 ke median.', right: true },
         ] },
         { q: 'Sembilan pemain mendapat 4, 5, 7, 8, 10, 11, 13, 14, dan 20 poin. Berapa Q1 menurut cara simulasi ini?', options: [
           { text: '6 poin', why: 'Benar. Median 10 tidak diikutkan. Bagian bawahnya 4, 5, 7, 8, dan nilai tengahnya (5 + 7) : 2 = 6.', right: true },

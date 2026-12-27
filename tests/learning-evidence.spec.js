@@ -198,3 +198,21 @@ for (const id of [false, true]) {
     await stage.getByRole('button',{name:id ? 'Atur ulang' : 'Reset', exact:true}).click();
   });
 }
+
+for (const id of [false, true]) {
+  test('box length does not count waits above the median ' + (id ? 'ID' : 'EN'), async ({page}) => {
+    const { summary } = await import('../src/sims/data-science/box-plot/model.js');
+    const waits = [2, 3, 3, 3, 6];
+    const { q1, med, q3 } = summary(waits);
+    expect(q3.value - med.value).toBe(3 * (med.value - q1.value));
+    expect(waits.filter(v => v > med.value)).toEqual([6]);
+
+    await page.goto((id ? '/id' : '') + '/data-science/box-plot/?autostart=1');
+    await page.locator('.learn__section').filter({ has: page.locator('.quiz') }).locator('summary').click();
+    const option = page.locator('.quiz__option').filter({hasText: id ? 'Sebagian besar orang' : 'Most people waited'});
+    await option.click();
+    await expect(option).toHaveClass(/is-wrong/);
+    await expect(option.locator('.quiz__why')).toContainText(waits.join(', '));
+    await expect(option.locator('.quiz__why')).toContainText(id ? 'Hanya 6' : 'Only 6');
+  });
+}

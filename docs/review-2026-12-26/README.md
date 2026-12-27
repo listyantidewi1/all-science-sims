@@ -10,7 +10,7 @@
 
 ## Follow-up on the review branch
 
-The reports and CSV above preserve the initial findings. The following corrections came later. Run `npm test -- tests/learning-evidence.spec.js` to exercise the interactive cases in both languages at 360 px. The Box Plot change is an explanation in Learn. The model and textbook comparison are separate checks.
+The reports and CSV above preserve the initial findings. The following corrections came later. Run `npm test -- tests/learning-evidence.spec.js` to exercise the interactive cases in both languages at 360 px. The Box Plot quiz test checks the explanation against a computed example. The textbook comparison remains open.
 
 | Lesson | What to check on the revised branch |
 |---|---|

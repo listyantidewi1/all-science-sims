@@ -20,7 +20,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Earthquake Waves** explains why estimates from rounded arrival times may differ from the displayed distance. Students compare the first two circles with the third.
 - **Linear Regression** now supports exact keyboard entry, editing and removal of points in both languages. Hiding the fitted line also hides its equation and measurements. The graph flags equal x values where the slope is not unique.
 - **Learning activities** now prevent empty Digit Span scores and premature 2D Collision results, keep mystery classifications out of Natural Indicators records, and start Stroop timing with the stimulus. Both languages have revised comparisons.
-- **Scientific and quantitative corrections** remove negative trade in Supply and Demand, distinguish expected from observed radioactive decay with exact half-life stepping, omit a beat period at unison and account for ties in the Box Plot median explanation.
+- **Scientific and quantitative corrections** remove negative trade in Supply and Demand, distinguish expected from observed radioactive decay with exact half-life stepping, omit a beat period at unison and account for ties in the Box Plot lesson and quiz feedback.
 
 - **Blood Types** now distinguishes virtual typing observations from red-cell model predictions in English and Indonesian. A D mismatch no longer shows automatic clumping. Updated the worksheet, quiz, teacher guidance and regression tests.
 
