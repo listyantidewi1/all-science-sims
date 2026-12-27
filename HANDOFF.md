@@ -510,3 +510,13 @@ Dewi warned that other agents might be working on this repo simultaneously and a
 6. src/lib/params.js applies `progress` last, because every other control rewinds the film. Copied links lost the film position before.
 7. Old links: ammonia, rust and the free half-life are gone. The lab tables have new storage names.
 8. Checked in tests/chemistry-measured-labs-3.spec.js; the decay test in tests/learning-evidence.spec.js follows the new controls. Counts: 170 complete, 128 labs without quiz or notes, 109 without a lab. Chemistry 23, 15, 7.
+
+### Chemistry labs, batch 4: Limiting Reagent, Molarity and Dilution, Titration, Le Chatelier
+
+1. Four more; 11 chemistry labs remain.
+2. All four are rebuilt with model.js and lib/experiment.js.
+3. Faults found. All four labs had tables and procedures in English only. Limiting Reagent printed the limiting reagent and every calculation. Molarity took solubility per litre of water as if it were per litre of solution (6.16 instead of about 5.4 mol/L for saturated salt) and printed every step. Titration drew the whole curve before any measurement and wrote "equivalence" in the table. Le Chatelier used invented constants with relative temperature and pressure, printed K, and cut amounts off at a limit, so atoms were lost.
+4. New: Limiting Reagent has an unknown recipe and a product that must be weighed; Molarity a meter that reads only up to 0.200 mol/L and an unknown stock solution; Titration vinegar and an unknown weak acid, and with an indicator only a colour; Le Chatelier three real reactions and an unknown one, with a change halfway through a film. The time in that film is a rough scale only.
+5. lib/experiment.js: a movable part can have `sideways: true`, which leaves up and down swipes to the page. Titration uses it for the point on the curve.
+6. Old links: the yield slider, free acid and base concentrations, the Ka slider and the relative temperature and pressure are gone. The lab tables have new storage names.
+7. Checked in tests/chemistry-measured-labs-4.spec.js. Counts: 174 complete, 124 labs without quiz or notes, 109 without a lab. Chemistry 27, 11, 7.

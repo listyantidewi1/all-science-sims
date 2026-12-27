@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Changed
+- **Limiting Reagent, Molarity and Dilution, Titration and Le Chatelier's Principle** now have bilingual quizzes and teacher notes, and let pupils find the result. They find out what stops a reaction from what is left over, dilute a bottle that is too strong for the meter, follow a pH curve that is drawn only as far as they have measured, and record a gas mixture before and after it is disturbed. Each lab has an unknown to work out. Saturated salt solution now has its real strength of 5.4 mol/L, and Le Chatelier uses realistic equilibrium constants and keeps the number of atoms. Some settings in older links no longer apply.
 - **Collision Theory, Radioactive Decay, Stoichiometry and Electrolysis** now have bilingual quizzes and teacher notes, and let pupils find the result. They count collisions and successful reactions, measure half-lives of real isotopes, weigh what is left after burning a metal, and count electrons by the gas or metal they make. Each lab has an unknown to name. Collision Theory now follows the Arrhenius rule: before, nearly every collision led to a reaction, whatever the temperature or barrier. Some settings in older links no longer apply.
 - A copied link to a lab with a film now keeps the position of the film together with the other settings.
 

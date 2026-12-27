@@ -3,26 +3,26 @@
 export default {
   objectives: {
     en: [
-      'Identify the equivalence point on a titration curve.',
-      'Distinguish strong-acid vs weak-acid curve shapes.',
-      'Choose an indicator whose pH range matches the equivalence point.',
+      'Find the equivalence point from your own measurements.',
+      'Calculate the concentration of an acid from the volume of base.',
+      'Choose an indicator that suits the acid, and find the pKa of a weak acid.',
     ],
     id: [
-      'Mengenali titik ekuivalen pada kurva titrasi.',
-      'Membedakan bentuk kurva asam kuat vs asam lemah.',
-      'Memilih indikator yang rentang pH-nya cocok dengan titik ekuivalen.',
+      'Menemukan titik ekuivalen dari pengukuranmu sendiri.',
+      'Menghitung konsentrasi asam dari volume basa.',
+      'Memilih indikator yang cocok untuk asamnya, dan mencari pKa asam lemah.',
     ],
   },
   tryThis: {
     en: [
-      'Titrate a weak acid (Ka small) — find the half-equivalence buffering plateau.',
-      'Compare phenolphthalein and methyl orange on the same titration.',
-      'Add titrant slowly near the equivalence point — what jumps?',
+      'Hydrochloric acid with the pH meter: how many mL raise the pH from 1 to 2, and how many from below 4 to above 10?',
+      'Acetic acid: at which volume is the pH closest to 4.76? How does that volume compare with 25 mL?',
+      'Use methyl orange with hydrochloric acid and with acetic acid. When is it fully yellow each time?',
     ],
     id: [
-      'Titrasi asam lemah (Ka kecil) — cari plato buffer di setengah-ekuivalen.',
-      'Bandingkan fenolftalein dan metil oranye pada titrasi yang sama.',
-      'Tambahkan titran perlahan dekat titik ekuivalen — apa yang melonjak?',
+      'Asam klorida dengan pH meter: berapa mL menaikkan pH dari 1 ke 2, dan berapa mL dari bawah 4 ke atas 10?',
+      'Asam asetat: pada volume berapa pH paling dekat dengan 4,76? Bagaimana volume itu dibandingkan dengan 25 mL?',
+      'Pakai metil oranye dengan asam klorida dan dengan asam asetat. Kapan warnanya sepenuhnya kuning pada tiap asam?',
     ],
   },
 
@@ -32,13 +32,13 @@ export default {
       en: [
         'A titration is a way of measuring how much acid is in a solution by neutralising it with a base of known concentration. The base (the titrant, here NaOH) is added from a burette into the flask of acid (the analyte) while the pH is followed. H⁺ from the acid and OH⁻ from the base combine to form water, so each millilitre of base removes a known number of moles of acid. The equivalence point is the moment when the moles of base added exactly equal the moles of acid that were present: V_eq = Ca·Va / Cb.',
         'The simulation calculates the pH from the moles in the flask at each volume. For a strong acid, the acid is fully dissociated, so before equivalence the pH comes from the H⁺ left over and after equivalence from the OH⁻ in excess; at equivalence only water and a neutral salt remain, so pH = 7 (at 25 °C). For a weak acid the sim solves the full acid–base equilibrium from Ka: the starting pH follows from Ka and the concentration, the middle of the curve is a buffer where pH = pKa + log([A⁻]/[HA]) (Henderson–Hasselbalch), and at equivalence the conjugate base A⁻ reacts slightly with water to make OH⁻, so the equivalence pH is above 7.',
-        'The acid and base concentrations and the acid volume set where the equivalence point sits along the volume axis, but not the shape of the curve. The Ka slider matters only for the weak acid: a smaller Ka (larger pKa) lifts the whole buffer plateau and the equivalence pH. At half-equivalence [A⁻] = [HA], so the pH there equals the pKa, which is how chemists measure Ka in the lab. The indicator menu paints the pH range over which that dye changes colour as a band on the graph; a good indicator has its band inside the steep vertical part of the curve, so one drop makes it flip.',
+        'The pH meter draws only the part of the curve that you have measured. How far you must go depends on how much acid is in the flask, not on whether it is strong or weak. A weaker acid (larger pKa) has its flat middle part and its equivalence point at a higher pH. At half-equivalence [A⁻] = [HA], so the pH there equals the pKa, which is how chemists measure Ka in the lab. With an indicator you see only a colour, which changes over a certain pH range. A good indicator changes inside the steep part of the curve, so that one or two drops make it flip.',
         'The model is simplified. It assumes 25 °C (Kw = 1.0 × 10⁻¹⁴), a monoprotic acid, and ideal behaviour. Real titrations are also affected by dissolved CO₂, the temperature of the room, and how well the flask is mixed. The pH you see jumps by several units within a few tenths of a millilitre near equivalence, which is why real titrations are finished drop by drop.',
       ],
       id: [
         'Titrasi adalah cara mengukur banyaknya asam dalam suatu larutan dengan menetralkannya memakai basa yang konsentrasinya diketahui. Basa (titran, di sini NaOH) ditambahkan dari buret ke dalam labu berisi asam (analit) sambil pH-nya dipantau. H⁺ dari asam dan OH⁻ dari basa bergabung membentuk air, sehingga setiap mililiter basa menghabiskan sejumlah mol asam yang pasti. Titik ekuivalen adalah saat mol basa yang ditambahkan tepat sama dengan mol asam semula: V_ek = Ca·Va / Cb.',
         'Simulasi ini menghitung pH dari jumlah mol di dalam labu pada setiap volume. Untuk asam kuat, asam terionisasi sempurna, sehingga sebelum ekuivalen pH ditentukan oleh sisa H⁺ dan setelah ekuivalen oleh kelebihan OH⁻; pada titik ekuivalen hanya ada air dan garam netral, jadi pH = 7 (pada 25 °C). Untuk asam lemah simulasi menyelesaikan kesetimbangan asam–basa secara lengkap dari Ka: pH awal dihitung dari Ka dan konsentrasi, bagian tengah kurva adalah daerah penyangga dengan pH = pKa + log([A⁻]/[HA]) (Henderson–Hasselbalch), dan pada titik ekuivalen basa konjugat A⁻ bereaksi sedikit dengan air menghasilkan OH⁻, sehingga pH ekuivalennya di atas 7.',
-        'Konsentrasi asam dan basa serta volume asam menentukan letak titik ekuivalen pada sumbu volume, tetapi tidak mengubah bentuk kurva. Slider Ka hanya berpengaruh pada asam lemah: Ka yang lebih kecil (pKa lebih besar) mengangkat seluruh plato penyangga dan pH ekuivalen. Pada setengah ekuivalen [A⁻] = [HA], sehingga pH di titik itu sama dengan pKa; inilah cara kimiawan mengukur Ka di laboratorium. Menu indikator melukis rentang pH tempat zat warna itu berubah warna sebagai pita pada grafik; indikator yang baik pitanya berada di bagian kurva yang curam, sehingga satu tetes saja sudah membalik warnanya.',
+        'pH meter hanya menggambar bagian kurva yang sudah kamu ukur. Seberapa jauh kamu harus menambahkan basa bergantung pada banyaknya asam di labu, bukan pada kuat atau lemahnya. Asam yang lebih lemah (pKa lebih besar) memiliki bagian tengah yang datar dan titik ekuivalen pada pH lebih tinggi. Pada setengah ekuivalen [A⁻] = [HA], sehingga pH di titik itu sama dengan pKa; inilah cara kimiawan mengukur Ka di laboratorium. Dengan indikator kamu hanya melihat warna, yang berubah dalam rentang pH tertentu. Indikator yang baik berubah di dalam bagian kurva yang curam, sehingga satu atau dua tetes saja sudah membalik warnanya.',
         'Modelnya disederhanakan. Simulasi mengasumsikan suhu 25 °C (Kw = 1,0 × 10⁻¹⁴), asam monoprotik, dan perilaku ideal. Titrasi sungguhan juga dipengaruhi CO₂ terlarut, suhu ruangan, dan seberapa baik labu diaduk. pH yang kamu lihat melonjak beberapa satuan hanya dalam beberapa persepuluh mililiter di dekat ekuivalen; itulah sebabnya titrasi sungguhan diselesaikan tetes demi tetes.',
       ],
     },
@@ -153,6 +153,78 @@ export default {
         { q: 'Mengapa pH ekuivalen asam lemah berada di atas 7, padahal semua asam sudah dinetralkan?', a: 'Pada titik ekuivalen labu berisi basa konjugat A⁻. Ia basa lemah dan bereaksi sedikit dengan air (A⁻ + H₂O ⇌ HA + OH⁻) menghasilkan OH⁻. Semakin kecil Ka asamnya, semakin kuat basa konjugatnya dan semakin tinggi pH ekuivalennya.' },
         { q: 'Untuk asam lemah dengan Ka = 1,8 × 10⁻⁵, indikator mana di simulasi yang cocok dan mana yang tidak? Jelaskan dengan kurva.', a: 'Fenolftalein (8,2–10,0) cocok: pitanya berada di dalam lonjakan curam di sekitar ekuivalen, sehingga berubah dalam satu tetes. Metil oranye (3,1–4,4) tidak cocok: pH 3–4 sudah tercapai saat larutan masih berupa penyangga, beberapa mililiter sebelum ekuivalen, jadi sinyalnya terlalu awal. Bromotimol biru (6,0–7,6) kurang pas di sini karena pH ekuivalennya sekitar 8,7.' },
       ],
+    },
+    quiz: {
+      en: [
+        { q: 'Titrate acetic acid with methyl orange. It is fully yellow at about 7.6 mL. What does that tell you?', options: [
+          { text: 'All the acid has reacted at 7.6 mL', why: 'The pH meter shows the jump only near 25 mL.' },
+          { text: 'Methyl orange changes long before the equivalence point of this acid', why: 'Yes. It changes between pH 3.1 and 4.4, and a weak acid passes that early.', right: true },
+          { text: 'A weak acid needs less base', why: 'Compare with the pH meter: both acids need 25 mL.' },
+        ] },
+        { q: 'Hydrochloric and acetic acid, both 0.100 mol/L, need the same 25 mL of NaOH. Why?', options: [
+          { text: 'Both start at the same pH', why: 'Look at 0 mL: 1.00 and 2.88.' },
+          { text: 'There are equally many acid molecules, and in the end each one gives up its H⁺', why: 'Yes. Weak means that only a few do so at any one moment.', right: true },
+          { text: 'NaOH turns acetic acid into hydrochloric acid', why: 'There is no chlorine in NaOH or acetic acid.' },
+        ] },
+        { q: '10.0 mL of another strong acid (one H⁺ per molecule) needs 30.0 mL of 0.100 mol/L NaOH. How strong is the acid?', options: [
+          { text: '0.033 mol/L', why: 'You divided the wrong way round. The acid took less space for the same number of moles.' },
+          { text: '0.100 mol/L', why: 'That would need equal volumes.' },
+          { text: '0.300 mol/L', why: 'Yes. The same 0.00300 mol was in a third of the volume.', right: true },
+        ] },
+      ],
+      id: [
+        { q: 'Titrasi asam asetat dengan metil oranye. Warnanya sepenuhnya kuning pada sekitar 7,6 mL. Apa artinya?', options: [
+          { text: 'Semua asam sudah bereaksi pada 7,6 mL', why: 'pH meter menunjukkan lonjakannya baru di dekat 25 mL.' },
+          { text: 'Metil oranye berubah jauh sebelum titik ekuivalen asam ini', why: 'Benar. Warnanya berubah antara pH 3,1 dan 4,4, dan asam lemah melewatinya sejak awal.', right: true },
+          { text: 'Asam lemah memerlukan lebih sedikit basa', why: 'Bandingkan dengan pH meter: kedua asam memerlukan 25 mL.' },
+        ] },
+        { q: 'Asam klorida dan asam asetat, sama-sama 0,100 mol/L, memerlukan 25 mL NaOH yang sama. Mengapa?', options: [
+          { text: 'Keduanya mulai dari pH yang sama', why: 'Lihat pada 0 mL: 1,00 dan 2,88.' },
+          { text: 'Jumlah molekul asamnya sama, dan akhirnya masing-masing melepas H⁺', why: 'Benar. Lemah berarti hanya sedikit yang melakukannya pada suatu saat.', right: true },
+          { text: 'NaOH mengubah asam asetat menjadi asam klorida', why: 'Tidak ada klorin dalam NaOH maupun asam asetat.' },
+        ] },
+        { q: '10,0 mL asam kuat lain (satu H⁺ per molekul) memerlukan 30,0 mL NaOH 0,100 mol/L. Berapa konsentrasi asamnya?', options: [
+          { text: '0,033 mol/L', why: 'Pembagiannya terbalik. Asamnya memuat jumlah mol yang sama dalam volume lebih kecil.' },
+          { text: '0,100 mol/L', why: 'Itu berarti volumenya harus sama.' },
+          { text: '0,300 mol/L', why: 'Benar. 0,00300 mol yang sama berada dalam sepertiga volumenya.', right: true },
+        ] },
+      ],
+    },
+    teacher: {
+      en: {
+        goal: 'Pupils read the equivalence point from measurements and see that it depends on the amount of acid, not on its strength.',
+        time: '60 minutes, or two lessons of 40',
+        before: 'Let every pupil sketch the pH curve they expect. Most draw a straight line; keep the sketches.',
+        during: 'Remind groups to take small steps near the jump. Whoever goes too far moves the slider back, which a real burette does not allow.',
+        after: 'Compare the sketches with the measured curve. Then ask which indicator each acid needs, and why.',
+        answers: [
+          'Hydrochloric acid: pH 1.00 at 0 mL, 3.70 at 24.9, 7.00 at 25.0 and 10.30 at 25.1 mL.',
+          'Acetic acid: pH 2.88 at 0 mL, 4.76 at 12.5, 8.73 at 25.0 and 10.30 at 25.1 mL.',
+          'Acetic acid: methyl orange changes from 0.4 to 7.6 mL, bromothymol blue from 23.7 to 25.0 mL, phenolphthalein within the last tenth, 25.0 to 25.1 mL. Phenolphthalein fits.',
+          'Vinegar: 21.0 mL, so 0.00210 mol in 25 mL, 0.084 mol/L diluted and 0.84 mol/L undiluted. That is about 50 g of acetic acid per litre.',
+          'X: equivalence at 30.0 mL (0.120 mol/L), pH 3.75 at 15.0 mL. X is formic acid, the acid of ants.',
+          'Try this 1: about 20.5 mL, then only 0.2 mL. Try this 2: 12.5 mL, half of 25. Try this 3: at 25.0 mL and at 7.6 mL.',
+        ],
+        listen: '“It is neutral when the acid is used up.” Let these pupils compare the pH at 25.0 mL for both acids.',
+        oneDevice: 'The class calls out the next volume to add. Before each step everybody writes the pH they expect; the closest guess chooses the next step.',
+      },
+      id: {
+        goal: 'Siswa membaca titik ekuivalen dari pengukuran dan melihat bahwa letaknya bergantung pada jumlah asam, bukan pada kekuatannya.',
+        time: '60 menit, atau dua pertemuan 40 menit',
+        before: 'Minta setiap siswa membuat sketsa kurva pH dugaannya. Kebanyakan menggambar garis lurus; simpan sketsanya.',
+        during: 'Ingatkan kelompok untuk melangkah kecil di dekat lonjakan. Yang kelewatan bisa menggeser balik, hal yang tidak mungkin dengan buret sungguhan.',
+        after: 'Bandingkan sketsa dengan kurva hasil pengukuran. Lalu tanyakan indikator mana yang diperlukan tiap asam, dan mengapa.',
+        answers: [
+          'Asam klorida: pH 1,00 pada 0 mL; 3,70 pada 24,9; 7,00 pada 25,0; dan 10,30 pada 25,1 mL.',
+          'Asam asetat: pH 2,88 pada 0 mL; 4,76 pada 12,5; 8,73 pada 25,0; dan 10,30 pada 25,1 mL.',
+          'Asam asetat: metil oranye berubah dari 0,4 sampai 7,6 mL, bromotimol biru dari 23,7 sampai 25,0 mL, fenolftalein dalam sepersepuluh terakhir, 25,0 sampai 25,1 mL. Yang cocok fenolftalein.',
+          'Cuka: 21,0 mL, jadi 0,00210 mol dalam 25 mL, 0,084 mol/L setelah diencerkan dan 0,84 mol/L aslinya. Itu sekitar 50 g asam asetat per liter.',
+          'X: ekuivalen pada 30,0 mL (0,120 mol/L), pH 3,75 pada 15,0 mL. X adalah asam format, asam semut.',
+          'Coba ini 1: sekitar 20,5 mL, lalu hanya 0,2 mL. Coba ini 2: 12,5 mL, separuh dari 25. Coba ini 3: pada 25,0 mL dan pada 7,6 mL.',
+        ],
+        listen: '“Larutannya netral saat asamnya habis.” Minta siswa ini membandingkan pH pada 25,0 mL untuk kedua asam.',
+        oneDevice: 'Kelas menyebutkan volume berikutnya. Sebelum tiap langkah semua menuliskan pH dugaannya; tebakan terdekat memilih langkah selanjutnya.',
+      },
     },
   },
 };

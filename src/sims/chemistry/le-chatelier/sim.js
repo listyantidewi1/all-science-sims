@@ -1,244 +1,58 @@
-import { createCanvas, loop } from '../../../lib/canvas.js';
-import { slider, select, button, row } from '../../../lib/controls.js';
-import { labPanel } from '../../../lib/lab.js';
+import { shift, REACTIONS, SPAN, MOMENT } from './model.js';
+import { experiment, L, T, fmt, choice, column, blue, gold, mint, rose, ink, faint, grid } from '../../../lib/experiment.js';
 
-// Generic reversible reaction: aA + bB ⇌ cC + dD
-// We numerically relax concentrations toward equilibrium where Q = K.
-// Effects:
-//  - Adding A or B pushes Q below K → shift right
-//  - Heating endothermic increases K
-//  - Pressure: if total moles differ, scale concentrations and shift to side with fewer moles when pressure rises
-
-const REACTIONS = {
-  haber: {
-    name: 'N₂ + 3 H₂ ⇌ 2 NH₃',
-    a: 1, b: 3, c: 2, d: 0,
-    species: ['N₂', 'H₂', 'NH₃', ''],
-    initial: [1.0, 3.0, 0.5, 0.0],
-    K0: 0.5,
-    endothermic: false,
-  },
-  contact: {
-    name: '2 SO₂ + O₂ ⇌ 2 SO₃',
-    a: 2, b: 1, c: 2, d: 0,
-    species: ['SO₂', 'O₂', 'SO₃', ''],
-    initial: [1.0, 1.0, 0.3, 0.0],
-    K0: 1.5,
-    endothermic: false,
-  },
-  general: {
-    name: 'A + B ⇌ C',
-    a: 1, b: 1, c: 1, d: 0,
-    species: ['A', 'B', 'C', ''],
-    initial: [1.0, 1.0, 0.3, 0.0],
-    K0: 2.0,
-    endothermic: true,
-  },
+const EQUATION = { no2: 'N₂O₄ ⇌ 2 NO₂', haber: 'N₂ + 3 H₂ ⇌ 2 NH₃', hi: 'H₂ + I₂ ⇌ 2 HI', x: '? R ⇌ ? P' };
+const COLOUR = { no2: ['#8fb7e8', '#e08a3c'], haber: [blue, '#eef4fb', mint], hi: ['#eef4fb', '#b58bff', mint], x: [blue, gold] };
+const CHANGE = {
+  reactant: L('Add half as much again of the first reactant', 'Tambah pereaksi pertama setengahnya lagi'), product: L('Add half as much again of the product', 'Tambah produk setengahnya lagi'),
+  squeeze: L('Push the piston in: half the volume', 'Dorong piston: volume setengahnya'), expand: L('Pull the piston out: twice the volume', 'Tarik piston: volume dua kali'),
+  warm: L('Warm it', 'Hangatkan'), cool: L('Cool it', 'Dinginkan'), argon: L('Add argon, same volume', 'Tambah argon, volume tetap'), catalyst: L('Add a catalyst', 'Tambah katalis'),
 };
+const scale = (s) => s.rxn === 'haber' ? 1 : 1000, unit = (s) => s.rxn === 'haber' ? 'mol/L' : 'mmol/L';
 
-export function mount(rootEl) {
-  const canvasWrap = document.createElement('div');
-  rootEl.appendChild(canvasWrap);
-  const ctrlPanel = document.createElement('div');
-  ctrlPanel.className = 'sim-controls';
-  rootEl.appendChild(ctrlPanel);
+function draw({ w, h, line, dot, box, label }, s, r) {
+  const l = 14, t = h * 0.1, b = h * 0.42, full = w - 74, e = l + full * r.volume / 2, colours = COLOUR[s.rxn];
+  label(EQUATION[s.rxn], w / 2, h * 0.045, ink, 'center', 17);
+  box(l, t, e - l, b - t, '#0b1a2c', 0);
+  // Nitrogen dioxide is brown and iodine vapour violet; the more in each litre, the darker.
+  const tint = s.rxn === 'no2' ? ['190,95,25', r.now[1] / 0.012] : s.rxn === 'hi' ? ['140,80,220', r.now[1] / 0.006] : null; if (tint) box(l, t, e - l, b - t, `rgba(${tint[0]},${(0.85 * (1 - Math.exp(-tint[1]))).toFixed(3)})`, 0);
+  const whole = r.before.reduce((a, v) => a + v), each = r.now.map((v) => Math.round(54 * v * r.volume / whole)); let k = 0;
+  each.forEach((n, i) => { for (let j = 0; j < n; j++, k++) dot(l + 8 + (e - l - 24) * ((k * 0.754878 + 0.2) % 1), t + 8 + (b - t - 16) * ((k * 0.56984 + 0.1) % 1), 4.5, colours[i], 'rgba(0,0,0,.5)', 1); });
+  if (s.change === 'argon' && r.started) for (let j = 0; j < 18; j++, k++) dot(l + 8 + (e - l - 24) * ((k * 0.754878 + 0.2) % 1), t + 8 + (b - t - 16) * ((k * 0.56984 + 0.1) % 1), 4, null, faint, 1.8);
+  line([[l + full + 4, t], [l, t], [l, b], [l + full + 4, b]], '#c9d6e4', 3); box(e - 7, t + 2, 12, b - t - 4, '#93a5ba', 3); line([[e + 5, (t + b) / 2], [Math.min(w - 4, e + 60), (t + b) / 2]], '#93a5ba', 6);
+  if (r.T !== REACTIONS[s.rxn].T) label(r.T > REACTIONS[s.rxn].T ? T('warmer', 'lebih hangat') : T('cooler', 'lebih dingin'), w - 14, b + 14, r.T > REACTIONS[s.rxn].T ? rose : blue, 'right', 14);
+  const g0 = 44, g1 = w - 56, y0 = h * 0.53, y1 = h * 0.88, all = [r.before, r.jump, r.after].flat().map((v) => v * scale(s)), most = Math.max(...all) * 1.08, step = [0.5, 1, 2, 5, 10, 20].find((v) => most / v <= 5) ?? 50, X = (v) => g0 + (g1 - g0) * v / SPAN, Y = (v) => y1 - (y1 - y0) * v / most;
+  for (let v = 0; v <= most; v += step) { line([[g0, Y(v)], [g1, Y(v)]], grid, 1); label(fmt(v, step < 1 ? 1 : 0), g0 - 6, Y(v), faint, 'right', 13); }
+  line([[X(MOMENT), y0 - 4], [X(MOMENT), y1]], faint, 1.5, [4, 4]); label(unit(s), 6, y0 - 16, faint, 'left', 13); label(T('time', 'waktu'), g1, y1 + 15, faint, 'right', 13);
+  const last = [];
+  r.now.map((v, i) => [Y(v * scale(s)), i]).sort((a, c) => a[0] - c[0]).forEach(([y, i]) => { const free = Math.max(y, (last.at(-1) ?? -99) + 15); last.push(free); label(r.names[i], X(r.t) + 9, free, colours[i], 'left', 14); });
+  r.names.forEach((_, i) => { const path = [[X(0), Y(r.before[i] * scale(s))]]; if (!r.started) path.push([X(r.t), path[0][1]]); else { path.push([X(MOMENT), path[0][1]]); for (let q = 0; q <= 120; q++) path.push([X(MOMENT + (r.t - MOMENT) * q / 120), Y(r.at(MOMENT + (r.t - MOMENT) * q / 120)[i] * scale(s))]); } line(path, colours[i], 2.5); dot(...path.at(-1), 4, colours[i]); });
+}
 
-  const cv = createCanvas(canvasWrap, { aspect: 16 / 9 });
-
-  const params = { rxn: 'haber', T: 1.0, P: 1.0 }; // T, P relative
-  let conc = [...REACTIONS.haber.initial];
-  let history = [];
-
-  function reset() {
-    conc = [...REACTIONS[params.rxn].initial];
-    history = [];
-  }
-
-  function K() {
-    const r = REACTIONS[params.rxn];
-    // Effective K: temperature shifts K (van't Hoff-like sketch)
-    const dT = params.T - 1.0;
-    const factor = r.endothermic ? Math.exp(2 * dT) : Math.exp(-2 * dT);
-    return r.K0 * factor;
-  }
-
-  function step(dt) {
-    const r = REACTIONS[params.rxn];
-    const Keq = K();
-    // Q = [C]^c [D]^d / [A]^a [B]^b  (skip d if 0)
-    const A = Math.max(1e-6, conc[0]);
-    const B = Math.max(1e-6, conc[1]);
-    const C = Math.max(1e-6, conc[2]);
-    const D = Math.max(1e-6, conc[3]);
-    const num = Math.pow(C, r.c) * Math.pow(D, r.d);
-    const den = Math.pow(A, r.a) * Math.pow(B, r.b);
-    const Q = num / den;
-    // Direction of shift: Q < K => forward (consume reactants, produce products); Q > K => reverse
-    const drive = (Math.sign(Keq - Q)) * Math.min(0.5, Math.abs(Math.log10((Keq + 1e-6) / (Q + 1e-6)))) * dt * 0.6;
-    conc[0] = Math.max(0, conc[0] - r.a * drive);
-    conc[1] = Math.max(0, conc[1] - r.b * drive);
-    conc[2] = Math.max(0, conc[2] + r.c * drive);
-    conc[3] = Math.max(0, conc[3] + r.d * drive);
-    // Pressure (gas-phase): scale all gas concentrations equally
-    // Already accounted for by user pressing the pressure slider (we re-scale at slider event).
-
-    history.push({ t: (history.length ? history[history.length - 1].t : 0) + dt, c: [...conc] });
-    if (history.length > 600) history.shift();
-  }
-
-  function draw() {
-    const ctx = cv.ctx;
-    const W = cv.width, H = cv.height;
-    ctx.clearRect(0, 0, W, H);
-
-    const r = REACTIONS[params.rxn];
-
-    // bars
-    const padX = 30, padY = 60;
-    const barAreaW = W * 0.4;
-    const barW = (barAreaW - padX * 2) / r.species.filter(Boolean).length;
-    const barMaxH = H - padY - 30;
-    const labels = r.species.filter(Boolean);
-    const colors = ['#ef4444', '#f59e0b', '#10b981', '#3b82f6'];
-
-    ctx.fillStyle = 'rgba(120,130,150,0.95)';
-    ctx.font = 'bold 14px system-ui, -apple-system, Roboto, sans-serif';
-    ctx.fillText(r.name, padX, 30);
-    ctx.font = '12px system-ui, -apple-system, Roboto, sans-serif';
-    ctx.fillText(`K(T) = ${K().toFixed(2)}`, padX, 50);
-
-    for (let i = 0; i < labels.length; i++) {
-      const x = padX + i * barW;
-      const v = conc[i];
-      const h = Math.min(barMaxH, v * barMaxH / 4);
-      ctx.fillStyle = colors[i];
-      ctx.fillRect(x, padY + barMaxH - h, barW * 0.7, h);
-      ctx.fillStyle = '#fff';
-      ctx.font = 'bold 12px system-ui, -apple-system, Roboto, sans-serif';
-      ctx.fillText(labels[i], x + 6, padY + barMaxH + 16);
-      ctx.fillStyle = 'rgba(255,255,255,0.85)';
-      ctx.font = '11px ui-monospace, Menlo, Consolas, monospace';
-      ctx.fillText(v.toFixed(2), x + 6, padY + barMaxH - h - 4);
-    }
-
-    // time series (right)
-    drawHistory(ctx, padX + barAreaW + 20, padY, W - barAreaW - padX * 2 - 20, barMaxH);
-
-    ctx.fillStyle = 'rgba(120,130,150,0.7)';
-    ctx.font = '11px system-ui, -apple-system, Roboto, sans-serif';
-    ctx.fillText('Concentrations vs. time', padX + barAreaW + 20, padY - 6);
-  }
-
-  function drawHistory(ctx, x, y, w, h) {
-    ctx.strokeStyle = 'rgba(120,130,150,0.4)';
-    ctx.strokeRect(x, y, w, h);
-    if (history.length < 2) return;
-    const r = REACTIONS[params.rxn];
-    const labels = r.species.map((s, i) => s ? i : -1).filter((i) => i >= 0);
-    const colors = ['#ef4444', '#f59e0b', '#10b981', '#3b82f6'];
-    const max = Math.max(...history.flatMap((p) => p.c), 1);
-    const tEnd = history[history.length - 1].t;
-    const tStart = Math.max(0, tEnd - 30);
-    const x2 = (tt) => x + ((tt - tStart) / 30) * w;
-    const y2 = (cc) => y + h - (cc / max) * (h - 8);
-    ctx.lineWidth = 2;
-    for (const i of labels) {
-      ctx.strokeStyle = colors[i];
-      ctx.beginPath();
-      let started = false;
-      for (const p of history) {
-        if (p.t < tStart) continue;
-        const sx = x2(p.t), sy = y2(p.c[i]);
-        if (!started) { ctx.moveTo(sx, sy); started = true; } else ctx.lineTo(sx, sy);
-      }
-      ctx.stroke();
-    }
-  }
-
-  // controls
-  const rxnSel = select({
-    label: 'Reaction',
-    options: Object.entries(REACTIONS).map(([k, v]) => ({ value: k, label: v.name + (v.endothermic ? ' (endo)' : ' (exo)') })),
-    value: params.rxn,
-    onChange: (v) => { params.rxn = v; reset(); },
-  });
-  const tS = slider({
-    label: 'Temperature (relative)', min: 0.5, max: 2.0, step: 0.01, value: params.T, format: (v) => v.toFixed(2),
-    onInput: (v) => { params.T = v; },
-  });
-  const pS = slider({
-    label: 'Pressure (relative)', min: 0.5, max: 2.0, step: 0.01, value: params.P, format: (v) => v.toFixed(2),
-    onInput: (v) => {
-      const ratio = v / params.P;
-      // increasing pressure compresses gas — scale all concentrations
-      for (let i = 0; i < conc.length; i++) conc[i] *= ratio;
-      params.P = v;
+export function mount(root) {
+  const amount = (s, v) => fmt(v * scale(s), 2), state = (r) => r.stage === 'before' ? T('Before', 'Sebelum') : T('After', 'Sesudah');
+  return experiment(root, {
+    id: 'le-chatelier', model: shift, draw,
+    fields: [choice('rxn', L('Reaction', 'Reaksi'), { no2: L('N₂O₄ ⇌ 2 NO₂ (brown)', 'N₂O₄ ⇌ 2 NO₂ (cokelat)'), haber: EQUATION.haber, hi: L('H₂ + I₂ (violet) ⇌ 2 HI', 'H₂ + I₂ (ungu) ⇌ 2 HI'), x: L('Unknown reaction X', 'Reaksi X yang belum dikenal') }), choice('change', L('What you do', 'Yang kamu lakukan'), CHANGE)],
+    timeline: { seconds: 10, initial: 0 },
+    describe: (s, r) => [[r.stage ? state(r) + ':' : r.started ? T('The mixture is changing', 'Campuran sedang berubah') : T('Balanced; the change comes at the dashed line', 'Setimbang; perubahan terjadi di garis putus-putus'), ink], [r.names.map((n, i) => n + ' ' + amount(s, r.now[i])).join(' · ') + ' ' + unit(s), gold]],
+    note: (s) => s.rxn === 'x' ? L('All substances are colourless gases. Find out which side has more gas particles and whether R → P gives off heat or takes it in.', 'Semua zatnya gas tak berwarna. Cari tahu sisi mana yang memiliki lebih banyak partikel gas dan apakah R → P melepas atau menyerap kalor.')
+      : { en: `The film starts in equilibrium at ${REACTIONS[s.rxn].T - 273} °C; warming and cooling change this by ${REACTIONS[s.rxn].dT} °C. ${s.rxn === 'haber' ? 'N₂ + 3 H₂ → 2 NH₃ gives off heat.' : s.rxn === 'hi' ? 'H₂ + I₂ → 2 HI gives off a little heat.' : 'N₂O₄ → 2 NO₂ takes in heat.'} The time is only a rough scale: real reactions can take a blink or many hours.`, id: `Film dimulai dalam kesetimbangan pada ${REACTIONS[s.rxn].T - 273} °C; pemanasan dan pendinginan mengubahnya ${REACTIONS[s.rxn].dT} °C. ${s.rxn === 'haber' ? 'N₂ + 3 H₂ → 2 NH₃ melepas kalor.' : s.rxn === 'hi' ? 'H₂ + I₂ → 2 HI melepas sedikit kalor.' : 'N₂O₄ → 2 NO₂ menyerap kalor.'} Waktunya hanya skala kasar: reaksi sungguhan bisa sekejap atau berjam-jam.` },
+    lab: {
+      title: L('What does a balanced mixture do when you disturb it?', 'Apa yang dilakukan campuran setimbang saat kamu ganggu?'),
+      predict: L('A syringe holds brown NO₂ and colourless N₂O₄ in balance. You push the piston in to half the volume. What will the colour do, right away and a little later?', 'Sebuah alat suntik berisi NO₂ cokelat dan N₂O₄ tak berwarna dalam kesetimbangan. Kamu mendorong piston sampai volumenya setengah. Bagaimana warnanya, seketika dan sesaat kemudian?'),
+      procedure: [
+        L('N₂O₄ ⇌ 2 NO₂: record before (film at 0%). Push the piston in, play to the end and record again. How dark is the gas right after the push?', 'N₂O₄ ⇌ 2 NO₂: catat keadaan sebelum (film di 0%). Dorong piston, putar sampai selesai, dan catat lagi. Segelap apa gasnya tepat setelah didorong?'),
+        L('Half the volume alone would double every number. Which substance ended above double, and which below? So which way did the reaction go?', 'Volume setengah saja akan menggandakan semua angka. Zat mana yang berakhir di atas dua kali, dan mana yang di bawah? Jadi ke arah mana reaksinya?'),
+        L('Warm it, then cool it. Compare with what the note says about heat.', 'Hangatkan, lalu dinginkan. Bandingkan dengan keterangan tentang kalor.'),
+        L('H₂ + I₂ ⇌ 2 HI: push the piston in. Then add hydrogen, argon and a catalyst. What changes the balance and what does not?', 'H₂ + I₂ ⇌ 2 HI: dorong piston. Lalu tambah hidrogen, argon, dan katalis. Apa yang mengubah kesetimbangan dan apa yang tidak?'),
+        L('Calculate K = [HI]² ÷ ([H₂] × [I₂]) before, after adding hydrogen and after warming. When does K change?', 'Hitung K = [HI]² ÷ ([H₂] × [I₂]) sebelum, setelah menambah hidrogen, dan setelah dihangatkan. Kapan K berubah?'),
+        L('Reaction X: push the piston in and warm it. Which side has more gas particles? Does R → P give off heat?', 'Reaksi X: dorong piston dan hangatkan. Sisi mana yang memiliki lebih banyak partikel gas? Apakah R → P melepas kalor?'),
+      ],
+      columns: [{ ...column('what', L('Reaction', 'Reaksi')), format: String }, { ...column('change', L('What you did', 'Yang kamu lakukan')), format: String }, { ...column('when', L('When', 'Kapan')), format: String }, column('a', L('First substance', 'Zat pertama'), 2), column('b', L('Second', 'Kedua'), 2), column('c', L('Third', 'Ketiga'), 2), { ...column('unit', L('Unit', 'Satuan')), format: String }],
+      graph: { x: 'a', y: 'b' },
+      measure: (s, r) => !r.stage ? null : { what: EQUATION[s.rxn], change: r.stage === 'before' ? '–' : T(CHANGE[s.change].en, CHANGE[s.change].id), when: state(r), a: r.now[0] * scale(s), b: r.now[1] * scale(s), c: r.now[2] === undefined ? null : r.now[2] * scale(s), unit: unit(s) },
+      conclude: L('Write a rule for each change: more of a substance, less volume, more heat. What do argon and a catalyst do?', 'Tulis aturan untuk setiap perubahan: zat ditambah, volume diperkecil, dipanaskan. Apa yang dilakukan argon dan katalis?'),
     },
   });
-  const addRow = document.createElement('div');
-  addRow.className = 'ctrl-row';
-  for (let i = 0; i < 3; i++) {
-    const idx = i;
-    const b = button({ label: `+ ${REACTIONS.haber.species[idx]}`, onClick: () => {
-      const sp = REACTIONS[params.rxn].species[idx];
-      if (sp) conc[idx] += 0.5;
-    } });
-    // Update the button label when reaction changes
-    b.el.dataset.idx = idx;
-    addRow.appendChild(b.el);
-  }
-  function refreshAddButtons() {
-    [...addRow.children].forEach((btn, i) => {
-      const sp = REACTIONS[params.rxn].species[i];
-      btn.textContent = sp ? `+ ${sp}` : '—';
-      btn.disabled = !sp;
-    });
-  }
-  refreshAddButtons();
-  rxnSel.el.addEventListener('change', () => setTimeout(refreshAddButtons, 0));
-
-  const resetB = button({ label: 'Reset to initial', primary: true, onClick: reset });
-  ctrlPanel.append(rxnSel.el, tS.el, pS.el, addRow, row(resetB));
-
-  // Lab — record concentrations after each stress, observe Le Chatelier shifts.
-  const lab = labPanel({
-    title: "Le Chatelier lab — predict the shift",
-    filename: 'le-chatelier-lab.csv',
-    columns: [
-      { key: 'reaction', label: 'reaction' },
-      { key: 'T',  label: 'T (rel)', format: (v) => v.toFixed(2) },
-      { key: 'P',  label: 'P (rel)', format: (v) => v.toFixed(2) },
-      { key: 's0', label: 'sp 1', format: (v) => v.toFixed(3) },
-      { key: 's1', label: 'sp 2', format: (v) => v.toFixed(3) },
-      { key: 's2', label: 'sp 3', format: (v) => v.toFixed(3) },
-      { key: 'Q',  label: 'Q', format: (v) => v.toFixed(3) },
-    ],
-    procedure: [
-      'Pick the Haber reaction. Wait for equilibrium, then record.',
-      'Add some N₂ — equilibrium shifts right (more NH₃). Record after settling.',
-      'Compress (P = 1.5) — shifts toward side with fewer moles (right, since 4 → 2). Record.',
-      'Heat (T = 1.5) for an exothermic reaction — shifts left. Record.',
-      'For each row, compare Q to K0 — Q approaches K, but Le Chatelier shifts the equilibrium itself.',
-    ],
-    predict: 'In the Haber process for ammonia, you can shift right by: (a) adding N₂, (b) high P, (c) low T (it\'s exothermic). Why is industrial ammonia made at high T anyway? (Hint: kinetics.)',
-    source: () => {
-      const r = REACTIONS[params.rxn];
-      const Q = (Math.pow(conc[2] || 1e-9, r.c) * Math.pow(conc[3] || 1, r.d)) /
-                (Math.pow(conc[0] || 1e-9, r.a) * Math.pow(conc[1] || 1, r.b));
-      return {
-        reaction: r.name,
-        T: params.T,
-        P: params.P,
-        s0: conc[0],
-        s1: conc[1],
-        s2: conc[2],
-        Q,
-      };
-    },
-  });
-  ctrlPanel.appendChild(lab.el);
-
-  const animator = loop((dt) => { step(dt); draw(); });
-  animator.start();
-  return () => { animator.stop(); cv.destroy(); };
 }
