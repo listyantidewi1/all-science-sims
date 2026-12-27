@@ -170,7 +170,7 @@ export default {
         { q: 'In the sim H₂O fits with two bonds and two lone pairs on oxygen. The measured angle is 104.5°, while CO₂ has 180°. What makes the difference?', options: [
           { text: 'Hydrogen atoms are lighter than oxygen atoms', why: 'Mass does not decide the angle. Compare the central atoms.' },
           { text: 'The lone pairs in the middle also need space', why: 'Yes. Carbon in CO₂ has none, so its two neighbours move as far apart as possible.', right: true },
-          { text: 'CO₂ has double bonds, and these are always straight', why: 'SO₂ can be drawn with double bonds too, and it is bent (119°).' },
+          { text: 'CO₂ has double bonds, and these are always straight', why: 'SO₂ can be drawn with double bonds too, and it is bent (119.5°).' },
         ] },
         { q: 'O≡C–O and O=C=O both use 16 electrons, and every atom has eight. Why is the second better?', options: [
           { text: 'It has more bonds', why: 'Count the lines: four in both.' },
@@ -187,7 +187,7 @@ export default {
         { q: 'Di sim H₂O cocok dengan dua ikatan dan dua pasangan bebas pada oksigen. Sudut terukurnya 104,5°, sedangkan CO₂ 180°. Apa yang membuat perbedaannya?', options: [
           { text: 'Atom hidrogen lebih ringan daripada atom oksigen', why: 'Massa tidak menentukan sudutnya. Bandingkan atom pusatnya.' },
           { text: 'Pasangan bebas di tengah juga memerlukan tempat', why: 'Benar. Karbon dalam CO₂ tidak punya, sehingga kedua tetangganya menjauh sejauh mungkin.', right: true },
-          { text: 'CO₂ memiliki ikatan rangkap, dan itu selalu lurus', why: 'SO₂ juga bisa digambar dengan ikatan rangkap, dan bentuknya bengkok (119°).' },
+          { text: 'CO₂ memiliki ikatan rangkap, dan itu selalu lurus', why: 'SO₂ juga bisa digambar dengan ikatan rangkap, dan bentuknya bengkok (119,5°).' },
         ] },
         { q: 'O≡C–O dan O=C=O sama-sama memakai 16 elektron, dan setiap atom memiliki delapan. Mengapa yang kedua lebih baik?', options: [
           { text: 'Ikatannya lebih banyak', why: 'Hitung garisnya: keduanya empat.' },
@@ -212,7 +212,7 @@ export default {
           'Totals: H₂O, NH₃ and CH₄ 8, CO₂ 16, N₂ 10, O₂ 12, HCl 8, BF₃ 24, SO₂ and O₃ 18, PCl₅ 40.',
           'Lone pairs in the middle and angle: CH₄ 0, 109.5°; NH₃ 1, 106.7°; H₂O 2, 104.5°; CO₂ 0, 180°.',
           'N₂: three lines, 110 pm. O₂: two lines, 121 pm.',
-          'X: 26 − 3 × 7 = 5 valence electrons, group 15 (it is phosphorus). Three single bonds and one lone pair, 97.8°. In BF₃ boron has no lone pair.',
+          'X: 26 − 3 × 7 = 5 valence electrons, group 15 (it is phosphorus). Three single bonds and one lone pair, 97.7°. In BF₃ boron has no lone pair.',
           'Try this 1: with one double bond sulfur has 8 electrons and +1, with two it has 10 and no charge. Try this 2: 10 electrons leave one N with only 6. Try this 3: no; the bonds are both 128 pm, so the real molecule lies between two drawings.',
         ],
         listen: '“Water is straight, I can see it in the drawing.” The drawing is flat bookkeeping. Point to the measured angle.',
@@ -228,7 +228,7 @@ export default {
           'Jumlah: H₂O, NH₃, dan CH₄ 8, CO₂ 16, N₂ 10, O₂ 12, HCl 8, BF₃ 24, SO₂ dan O₃ 18, PCl₅ 40.',
           'Pasangan bebas di tengah dan sudutnya: CH₄ 0, 109,5°; NH₃ 1, 106,7°; H₂O 2, 104,5°; CO₂ 0, 180°.',
           'N₂: tiga garis, 110 pm. O₂: dua garis, 121 pm.',
-          'X: 26 − 3 × 7 = 5 elektron valensi, golongan 15 (yaitu fosforus). Tiga ikatan tunggal dan satu pasangan bebas, 97,8°. Dalam BF₃ boron tidak memiliki pasangan bebas.',
+          'X: 26 − 3 × 7 = 5 elektron valensi, golongan 15 (yaitu fosforus). Tiga ikatan tunggal dan satu pasangan bebas, 97,7°. Dalam BF₃ boron tidak memiliki pasangan bebas.',
           'Coba ini 1: dengan satu ikatan rangkap belerang memiliki 8 elektron dan +1, dengan dua ada 10 tanpa muatan. Coba ini 2: 10 elektron membuat satu N hanya memiliki 6. Coba ini 3: tidak; kedua ikatan 128 pm, jadi molekul sungguhan berada di antara dua gambar.',
         ],
         listen: '“Air itu lurus, terlihat di gambarnya.” Gambar itu hanya pembukuan datar. Tunjuk sudut hasil pengukurannya.',

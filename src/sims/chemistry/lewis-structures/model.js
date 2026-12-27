@@ -3,8 +3,8 @@ export const VALENCE = { H: 1, B: 3, C: 4, N: 5, O: 6, F: 7, P: 5, S: 6, Cl: 7 }
 const molecule = (centre, groups, angle, length, more) => ({ centre, groups, angle, length, ...more });
 export const MOLECULES = {
   h2o: molecule('O', [['H', 2]], 104.5, 96), nh3: molecule('N', [['H', 3]], 106.7, 101), ch4: molecule('C', [['H', 4]], 109.5, 109), o2: molecule('O', [['O', 1]], null, 121), n2: molecule('N', [['N', 1]], null, 110), hcl: molecule('Cl', [['H', 1]], null, 127),
-  co2: molecule('C', [['O', 1], ['O', 1]], 180, 116), bf3: molecule('B', [['F', 1], ['F', 2]], 120, 131), pcl5: molecule('P', [['Cl', 5]], '90 / 120', '202 / 214'), so2: molecule('S', [['O', 1], ['O', 1]], 119, 143), o3: molecule('O', [['O', 1], ['O', 1]], 117, 128),
-  x: molecule('X', [['F', 3]], 97.8, 157, { total: 26 }),
+  co2: molecule('C', [['O', 1], ['O', 1]], 180, 116), bf3: molecule('B', [['F', 1], ['F', 2]], 120, 131), pcl5: molecule('P', [['Cl', 5]], '90 / 120', '202 / 212'), so2: molecule('S', [['O', 1], ['O', 1]], 119.5, 143), o3: molecule('O', [['O', 1], ['O', 1]], 117, 128),
+  x: molecule('X', [['F', 3]], 97.7, 156, { total: 26 }),
 };
 // Electrons that an atom may have around it. Boron is content with six; only atoms from the third period on hold more than eight.
 const ROOM = { H: [2], B: [6, 8], P: [8, 10], S: [8, 10], X: [8, 10] };
