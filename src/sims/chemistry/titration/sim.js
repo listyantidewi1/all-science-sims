@@ -1,372 +1,58 @@
-import { createCanvas, loop } from '../../../lib/canvas.js';
-import { slider, select, button, row } from '../../../lib/controls.js';
-import { hoverProbe, drawCrosshair } from '../../../lib/chart.js';
-import { dragHandle } from '../../../lib/handle.js';
-import { labPanel } from '../../../lib/lab.js';
+import { titrate, pH, FLASK } from './model.js';
+import { experiment, L, T, fmt, range, choice, column, blue, gold, mint, ink, faint, grid } from '../../../lib/experiment.js';
 
-// Approximate titration of an acid (mono-protic) with a strong base (NaOH).
-// We treat strong acid as Ka → ∞ for charge balance.
-function pHAt(volBaseAdded_mL, params) {
-  // Initial moles of acid and added base
-  const Va = params.acidVol; // mL
-  const Ca = params.acidConc; // M
-  const Cb = params.baseConc; // M
-  const moleA = (Va / 1000) * Ca;
-  const moleB = (volBaseAdded_mL / 1000) * Cb;
-  const Vtot = (Va + volBaseAdded_mL) / 1000; // L
+const ACID = { hcl: L('Hydrochloric acid, 0.100 mol/L', 'Asam klorida, 0,100 mol/L'), acetic: L('Acetic acid, 0.100 mol/L', 'Asam asetat, 0,100 mol/L'), vinegar: L('Vinegar, diluted 10 times', 'Cuka, diencerkan 10 kali'), x: L('Unknown weak acid X', 'Asam lemah X yang belum dikenal') };
+const DYE = {
+  phenolphthalein: { from: [205, 222, 240, 0.22], to: [236, 64, 154, 0.85], words: [L('colourless', 'tak berwarna'), L('turning pink', 'mulai merah muda'), L('deep pink', 'merah muda tua')] },
+  bromothymol: { from: [240, 206, 40, 0.85], to: [44, 130, 235, 0.85], words: [L('yellow', 'kuning'), L('greenish', 'kehijauan'), L('blue', 'biru')] },
+  orange: { from: [226, 60, 48, 0.85], to: [246, 190, 50, 0.85], words: [L('red', 'merah'), L('orange', 'jingga'), L('yellow', 'kuning')] },
+};
+const colour = (s, r) => { const d = DYE[s.tool]; return d ? `rgba(${d.from.map((v, i) => { const n = v + (d.to[i] - v) * r.shade; return i < 3 ? Math.round(n) : n.toFixed(2); }).join()})` : 'rgba(150,195,240,.3)'; };
+const word = (s, r) => { const [a, b, c] = DYE[s.tool].words, q = r.shade <= 0 ? a : r.shade >= 1 ? c : b; return T(q.en, q.id); };
+const frame = (w, h) => ({ g0: w * 0.44 + 8, g1: w - 14, y0: h * 0.1, y1: h * 0.84 });
 
-  if (params.acidType === 'strong') {
-    if (moleA > moleB + 1e-12) {
-      // excess acid
-      const Hplus = (moleA - moleB) / Vtot;
-      return -Math.log10(Math.max(Hplus, 1e-14));
-    }
-    if (moleB > moleA + 1e-12) {
-      const OHm = (moleB - moleA) / Vtot;
-      return 14 + Math.log10(Math.max(OHm, 1e-14));
-    }
-    // equivalence point — pure water
-    return 7;
-  }
-
-  // Weak acid: exact solution of the charge balance for HA (total C_T) + NaOH (Na⁺):
-  //   [Na⁺] + [H⁺] = [A⁻] + [OH⁻],  [A⁻] = C_T·Ka/(Ka + [H⁺]),  [OH⁻] = Kw/[H⁺]
-  // Solved by bisection in pH (the residual is monotonic in [H⁺]). This covers the
-  // pure weak acid, the buffer region (where it reduces to Henderson–Hasselbalch),
-  // the equivalence point (hydrolysis of A⁻) and the excess-base region in one formula.
-  const Ka = params.Ka;
-  const CT = moleA / Vtot;
-  const Na = moleB / Vtot;
-  const f = (h) => Na + h - CT * Ka / (Ka + h) - 1e-14 / h;
-  let lo = -1, hi = 15;
-  for (let i = 0; i < 60; i++) {
-    const mid = (lo + hi) / 2;
-    if (f(Math.pow(10, -mid)) > 0) lo = mid; else hi = mid;
-  }
-  return (lo + hi) / 2;
+function draw({ ctx, w, h, line, dot, box, label }, s, r) {
+  const meter = s.tool === 'meter', x = meter ? w * 0.18 : w * 0.45, b0 = h * 0.07, b1 = h * 0.5, half = 9, Y = (v) => b0 + (b1 - b0) * v / 50;
+  box(x - half, Y(s.added), 2 * half, b1 - Y(s.added), 'rgba(110,190,255,.55)', 0); line([[x - half, b0 - 6], [x - half, b1], [x - 2, b1 + 14], [x - 2, b1 + 30]], '#dbe6f2', 2); line([[x + half, b0 - 6], [x + half, b1], [x + 2, b1 + 14], [x + 2, b1 + 30]], '#dbe6f2', 2); line([[x - 13, b1 + 12], [x + 13, b1 + 12]], '#93a5ba', 5);
+  for (let v = 0; v <= 50; v += 5) { line([[x + half - (v % 10 ? 5 : 9), Y(v)], [x + half, Y(v)]], ink, 1.2); if (v % 10 === 0) label(String(v), x + half + 6, Y(v), faint, 'left', 13); } label('NaOH', x - half - 6, h * 0.27, blue, 'right', 13);
+  const f0 = b1 + 24, f1 = h * 0.9, W = Math.min(w * (meter ? 0.16 : 0.24), h * 0.24), neck = 14, full = f1 - (f1 - f0) * (0.28 + 0.4 * s.added / 50), at = (y) => neck + (W - neck) * Math.max(0, (y - f0 - 18) / (f1 - f0 - 18));
+  ctx.fillStyle = colour(s, r); ctx.beginPath(); ctx.moveTo(x - at(full), full); ctx.lineTo(x - W, f1); ctx.lineTo(x + W, f1); ctx.lineTo(x + at(full), full); ctx.fill();
+  line([[x - neck, f0], [x - neck, f0 + 18], [x - W, f1], [x + W, f1], [x + neck, f0 + 18], [x + neck, f0]], '#dbe6f2', 2.5); label(FLASK + ' mL ' + T('acid', 'asam'), x, h * 0.95, faint, 'center', 13);
+  if (!meter) { box(w * 0.74, h * 0.5, w * 0.2, h * 0.16, colour(s, r), 8); ctx.strokeStyle = faint; ctx.lineWidth = 1.5; ctx.strokeRect(w * 0.74, h * 0.5, w * 0.2, h * 0.16); label(T('colour', 'warna'), w * 0.84, h * 0.45, faint, 'center', 14); return; }
+  const { g0, g1, y0, y1 } = frame(w, h), X = (v) => g0 + (g1 - g0) * v / 50, P = (v) => y1 - (y1 - y0) * v / 14;
+  for (let v = 0; v <= 14; v += 2) { line([[g0, P(v)], [g1, P(v)]], grid, 1); label(String(v), g0 - 6, P(v), faint, 'right', 13); }
+  for (let v = 0; v <= 50; v += 10) { line([[X(v), y1], [X(v), y1 + 5]], faint, 1.5); label(String(v), X(v), y1 + 15, faint, 'center', 13); }
+  label('pH', g0 - 6, y0 - 16, faint, 'right', 13); label(T('NaOH added (mL)', 'NaOH ditambahkan (mL)'), g1, y1 + 32, faint, 'right', 13);
+  const n = Math.round(s.added * 10); if (n) line(Array.from({ length: n + 1 }, (_, i) => [X(i / 10), P(pH(s.acid, i / 10))]), mint, 2.5); dot(X(s.added), P(r.pH), 6, gold);
 }
 
-const INDICATORS = {
-  none:            { label: 'No indicator', range: null, colors: ['#cbd5e1', '#cbd5e1'] },
-  phenolphthalein: { label: 'Phenolphthalein (8.2 – 10.0)', range: [8.2, 10.0], colors: ['#f4f4f4', '#d8329b'] },
-  methylOrange:    { label: 'Methyl orange (3.1 – 4.4)',    range: [3.1, 4.4],  colors: ['#d33b2c', '#e6a52d'] },
-  bromothymol:     { label: 'Bromothymol blue (6.0 – 7.6)', range: [6.0, 7.6],  colors: ['#e6c92a', '#2d8ce0'] },
-};
-
-export function mount(rootEl) {
-  const canvasWrap = document.createElement('div');
-  rootEl.appendChild(canvasWrap);
-  const ctrlPanel = document.createElement('div');
-  ctrlPanel.className = 'sim-controls';
-  rootEl.appendChild(ctrlPanel);
-
-  const cv = createCanvas(canvasWrap, { aspect: 16 / 9 });
-
-  const params = {
-    acidType: 'strong',  // 'strong' | 'weak'
-    acidConc: 0.10,      // M
-    acidVol: 25,         // mL
-    baseConc: 0.10,      // M
-    Ka: 1.8e-5,          // acetic acid
-    indicator: 'phenolphthalein',
-    titrantAdded: 0,     // mL
-  };
-
-  let pumping = 0; // 0 stop, 1 slow, 2 fast
-  let curve = []; // [{vol, pH}]
-  let chartRect = null; // { x, y, w, h, x2(vol), y2(pH), s2v(sx) } — populated each frame
-
-  function recompute() {
-    curve = [];
-    const max = 50;
-    for (let v = 0; v <= max; v += 0.1) curve.push({ vol: v, pH: pHAt(v, params) });
-  }
-  recompute();
-
-  function indicatorColor(ph) {
-    const ind = INDICATORS[params.indicator];
-    if (!ind || !ind.range) return null;
-    if (ph <= ind.range[0]) return ind.colors[0];
-    if (ph >= ind.range[1]) return ind.colors[1];
-    const t = (ph - ind.range[0]) / (ind.range[1] - ind.range[0]);
-    return lerpColor(ind.colors[0], ind.colors[1], t);
-  }
-
-  function lerpColor(c1, c2, t) {
-    const a = hexRGB(c1), b = hexRGB(c2);
-    return `rgb(${Math.round(a[0] + (b[0]-a[0])*t)},${Math.round(a[1] + (b[1]-a[1])*t)},${Math.round(a[2] + (b[2]-a[2])*t)})`;
-  }
-  function hexRGB(h) {
-    const n = h.replace('#', '');
-    return [parseInt(n.slice(0,2),16), parseInt(n.slice(2,4),16), parseInt(n.slice(4,6),16)];
-  }
-
-  function step(dt) {
-    if (pumping > 0) {
-      const rate = pumping === 1 ? 1.0 : 5.0; // mL/sec
-      params.titrantAdded = Math.min(50, params.titrantAdded + rate * dt);
-    }
-  }
-
-  function draw() {
-    const ctx = cv.ctx;
-    const W = cv.width, H = cv.height;
-    ctx.clearRect(0, 0, W, H);
-
-    // Layout: left third = burette + flask, right two-thirds = pH curve
-    const leftW = Math.min(220, W / 3);
-
-    // Burette
-    const buX = 60, buY = 30, buW = 24, buH = H * 0.35;
-    ctx.strokeStyle = 'rgba(120,130,150,0.7)';
-    ctx.lineWidth = 2;
-    ctx.strokeRect(buX, buY, buW, buH);
-    const fillFrac = Math.max(0, 1 - params.titrantAdded / 50);
-    ctx.fillStyle = 'rgba(59,130,246,0.55)';
-    ctx.fillRect(buX + 1, buY + buH - fillFrac * (buH - 2), buW - 2, fillFrac * (buH - 2));
-    // tick marks
-    ctx.fillStyle = 'rgba(120,130,150,0.8)';
-    ctx.font = '10px ui-monospace, Menlo, Consolas, monospace';
-    for (let m = 0; m <= 50; m += 10) {
-      const ty = buY + (m / 50) * buH;
-      ctx.fillRect(buX + buW + 1, ty - 0.5, 4, 1);
-      ctx.fillText(`${m}`, buX + buW + 8, ty + 3);
-    }
-
-    // Drip line + drop
-    const dripX = buX + buW / 2;
-    ctx.strokeStyle = 'rgba(59,130,246,0.7)';
-    ctx.lineWidth = 1.5;
-    ctx.beginPath();
-    ctx.moveTo(dripX, buY + buH);
-    ctx.lineTo(dripX, buY + buH + 30);
-    ctx.stroke();
-    if (pumping > 0) {
-      ctx.fillStyle = '#3b82f6';
-      ctx.beginPath();
-      const dt = (Date.now() % 600) / 600;
-      ctx.arc(dripX, buY + buH + 30 + dt * 30, 3, 0, Math.PI * 2);
-      ctx.fill();
-    }
-
-    // Flask
-    const flX = 30, flY = buY + buH + 60, flW = leftW - 50, flH = H - flY - 30;
-    ctx.strokeStyle = 'rgba(120,130,150,0.7)';
-    ctx.lineWidth = 2.5;
-    ctx.beginPath();
-    ctx.moveTo(flX + flW * 0.3, flY);
-    ctx.lineTo(flX + flW * 0.3, flY + 12);
-    ctx.lineTo(flX, flY + flH);
-    ctx.lineTo(flX + flW, flY + flH);
-    ctx.lineTo(flX + flW * 0.7, flY + 12);
-    ctx.lineTo(flX + flW * 0.7, flY);
-    ctx.stroke();
-
-    const ph = pHAt(params.titrantAdded, params);
-    const color = indicatorColor(ph);
-    ctx.fillStyle = color || `hsl(${200 + Math.min(50, ph * 5)} 50% 65% / 0.7)`;
-    ctx.beginPath();
-    ctx.moveTo(flX + 4, flY + flH - 4);
-    ctx.lineTo(flX + flW * 0.3 + 2, flY + 16);
-    ctx.lineTo(flX + flW * 0.7 - 2, flY + 16);
-    ctx.lineTo(flX + flW - 4, flY + flH - 4);
-    ctx.closePath();
-    ctx.fill();
-
-    // Labels
-    ctx.fillStyle = 'rgba(120,130,150,0.95)';
-    ctx.font = 'bold 12px system-ui, -apple-system, Roboto, sans-serif';
-    ctx.fillText('Burette: NaOH', buX, buY - 6);
-    ctx.fillText('Flask: acid', flX, flY - 6);
-
-    // pH curve
-    drawCurve(ctx, leftW + 30, 30, W - leftW - 50, H - 60);
-
-    // Hover crosshair on the curve
-    const probe = hover.get();
-    if (probe && chartRect) {
-      drawCrosshair(ctx, probe, {
-        bounds: { x: chartRect.x, y: chartRect.y, w: chartRect.w, h: chartRect.h },
-        color: '#fbbf24',
-        label: probe.label,
-      });
-    }
-
-    // Big readout
-    cv.readout(leftW + 40, 40, 220, 56);
-    ctx.fillStyle = '#fff';
-    ctx.font = 'bold 22px system-ui, -apple-system, Roboto, sans-serif';
-    ctx.fillText(`pH = ${ph.toFixed(2)}`, leftW + 50, 68);
-    ctx.font = '12px system-ui, -apple-system, Roboto, sans-serif';
-    ctx.fillText(`Titrant: ${params.titrantAdded.toFixed(1)} mL`, leftW + 50, 88);
-  }
-
-  function drawCurve(ctx, x, y, w, h) {
-    ctx.strokeStyle = 'rgba(120,130,150,0.4)';
-    ctx.lineWidth = 1;
-    ctx.strokeRect(x, y, w, h);
-
-    // y: pH 0..14, x: vol 0..50
-    const x2 = (vol) => x + (vol / 50) * w;
-    const y2 = (pH)  => y + h - (pH / 14) * h;
-    chartRect = { x, y, w, h, x2, y2, s2v: (sx) => Math.max(0, Math.min(50, ((sx - x) / w) * 50)) };
-
-    // gridlines
-    ctx.strokeStyle = 'rgba(120,130,150,0.2)';
-    for (let p = 0; p <= 14; p += 2) {
-      ctx.beginPath();
-      ctx.moveTo(x, y2(p)); ctx.lineTo(x + w, y2(p));
-      ctx.stroke();
-    }
-    // indicator band
-    const ind = INDICATORS[params.indicator];
-    if (ind && ind.range) {
-      ctx.fillStyle = 'rgba(245,158,11,0.18)';
-      ctx.fillRect(x, y2(ind.range[1]), w, y2(ind.range[0]) - y2(ind.range[1]));
-    }
-
-    // curve
-    ctx.strokeStyle = '#10b981';
-    ctx.lineWidth = 2.5;
-    ctx.beginPath();
-    for (let i = 0; i < curve.length; i++) {
-      const px = x2(curve[i].vol), py = y2(curve[i].pH);
-      if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
-    }
-    ctx.stroke();
-
-    // dot at current
-    const cph = pHAt(params.titrantAdded, params);
-    ctx.fillStyle = '#ef4444';
-    ctx.beginPath();
-    ctx.arc(x2(params.titrantAdded), y2(cph), 6, 0, Math.PI * 2);
-    ctx.fill();
-
-    // axis labels
-    ctx.fillStyle = 'rgba(120,130,150,0.9)';
-    ctx.font = '11px system-ui, -apple-system, Roboto, sans-serif';
-    ctx.fillText('pH', x - 18, y + 12);
-    ctx.fillText('mL titrant', x + w - 60, y + h + 14);
-    for (let p = 0; p <= 14; p += 2) ctx.fillText(String(p), x - 16, y2(p) + 3);
-    for (let v = 0; v <= 50; v += 10) ctx.fillText(String(v), x2(v) - 5, y + h + 14);
-  }
-
-  // controls
-  const acidSel = select({
-    label: 'Acid',
-    options: [
-      { value: 'strong', label: 'Strong acid (HCl-like)' },
-      { value: 'weak',   label: 'Weak acid (Ka adjustable)' },
+export function mount(root) {
+  const name = (s) => T(ACID[s.acid].en, ACID[s.acid].id);
+  return experiment(root, {
+    id: 'titration', model: titrate, draw,
+    fields: [
+      choice('acid', L('Acid in the flask (25 mL)', 'Asam di labu (25 mL)'), ACID),
+      { ...range('added', L('NaOH added (mL), 0.100 mol/L', 'NaOH ditambahkan (mL), 0,100 mol/L'), 0, 50, 0.1, 0), format: (v) => fmt(v, 1) + ' mL' },
+      choice('tool', L('How you follow it', 'Cara mengikutinya'), { meter: L('pH meter', 'pH meter'), phenolphthalein: L('Phenolphthalein', 'Fenolftalein'), bromothymol: L('Bromothymol blue', 'Bromotimol biru'), orange: L('Methyl orange', 'Metil oranye') }),
     ],
-    value: params.acidType,
-    onChange: (v) => { params.acidType = v; recompute(); },
-  });
-  const acidConcS = slider({
-    label: 'Acid concentration (M)', min: 0.01, max: 1.0, step: 0.01, value: params.acidConc, format: (v) => v.toFixed(2),
-    onInput: (v) => { params.acidConc = v; recompute(); },
-  });
-  const acidVolS = slider({
-    label: 'Acid volume (mL)', min: 5, max: 50, step: 1, value: params.acidVol,
-    onInput: (v) => { params.acidVol = v; recompute(); },
-  });
-  const baseConcS = slider({
-    label: 'Base concentration (M)', min: 0.01, max: 1.0, step: 0.01, value: params.baseConc, format: (v) => v.toFixed(2),
-    onInput: (v) => { params.baseConc = v; recompute(); },
-  });
-  const KaS = slider({
-    label: 'Ka (weak acid)', min: 1e-7, max: 1e-1, step: 1e-7, value: params.Ka, format: (v) => v.toExponential(1),
-    onInput: (v) => { params.Ka = v; recompute(); },
-  });
-  const indSel = select({
-    label: 'Indicator',
-    options: Object.entries(INDICATORS).map(([k, v]) => ({ value: k, label: v.label })),
-    value: params.indicator,
-    onChange: (v) => { params.indicator = v; },
-  });
-  const titS = slider({
-    label: 'Titrant added (mL)', min: 0, max: 50, step: 0.1, value: params.titrantAdded, format: (v) => v.toFixed(1),
-    onInput: (v) => { params.titrantAdded = v; },
-  });
-  const slowB = button({ label: '▼ Drip', onClick: () => { pumping = pumping === 1 ? 0 : 1; } });
-  const fastB = button({ label: '▼▼ Pour', primary: true, onClick: () => { pumping = pumping === 2 ? 0 : 2; } });
-  const stopB = button({ label: 'Stop', onClick: () => { pumping = 0; } });
-  const resetB = button({ label: 'Reset flask', onClick: () => { params.titrantAdded = 0; pumping = 0; titS.value = 0; } });
-
-  ctrlPanel.append(acidSel.el, acidConcS.el, acidVolS.el, baseConcS.el, KaS.el, indSel.el, titS.el, row(slowB, fastB, stopB, resetB));
-
-  // Lab — record titration-curve points and find the equivalence volume.
-  function equivalenceVol() {
-    // Strong vs strong: V_eq = C_a · V_a / C_b ; weak-acid case is the same for V_eq.
-    return params.acidConc * params.acidVol / params.baseConc;
-  }
-  const lab = labPanel({
-    title: 'Titration lab — find the equivalence point',
-    filename: 'titration-lab.csv',
-    columns: [
-      { key: 'V',    label: 'V titrant (mL)', format: (v) => v.toFixed(2) },
-      { key: 'pH',   label: 'pH',             format: (v) => v.toFixed(2) },
-      { key: 'note', label: 'note',           format: (v) => v ?? '' },
-    ],
-    procedure: [
-      'Set acid type, concentration, and volume from your problem.',
-      'Drip slowly. Click "Record" every 2 mL: 0, 2, 4, 6, 8, 10 mL.',
-      'Near the steep midpoint (the equivalence point), record every 0.5 mL.',
-      'Past equivalence, take a few more readings.',
-      'Plot pH vs volume. The midpoint of the steep rise is the equivalence point.',
-    ],
-    predict: 'For a strong acid + strong base, what should the equivalence pH be? What about for a weak acid + strong base?',
-    source: () => {
-      const V = params.titrantAdded;
-      const pH = pHAt(V, params);
-      const Veq = equivalenceVol();
-      const note =
-        Math.abs(V - Veq) < 0.4 ? 'equivalence' :
-        Math.abs(V - Veq / 2) < 0.4 && params.acidType === 'weak' ? 'half-equiv (pH ≈ pKa)' : '';
-      return { V, pH, note };
+    drag: { sideways: true, handle: (s, r, w, h) => { if (s.tool !== 'meter') return {}; const { g0, g1, y0, y1 } = frame(w, h); return { x: g0 + (g1 - g0) * s.added / 50, y: y1 - (y1 - y0) * r.pH / 14, label: T('NaOH added', 'NaOH ditambahkan') }; }, move: (x, y, s, w, h) => { const { g0, g1 } = frame(w, h); return { added: Math.max(0, Math.min(50, 50 * (x - g0) / (g1 - g0))) }; } },
+    describe: (s, r) => [[name(s), ink], [T('Added: ', 'Ditambahkan: ') + fmt(s.added, 1) + ' mL', blue], s.tool === 'meter' ? ['pH ' + fmt(r.pH, 2), gold] : [T('Colour: ', 'Warna: ') + word(s, r), gold]],
+    note: (s) => s.acid === 'x' ? L('Halfway to the equivalence point the pH is equal to the pKa. X is one of these: chloroacetic acid 2.87, formic acid 3.75, acetic acid 4.76, hypochlorous acid 7.5.', 'Di tengah jalan menuju titik ekuivalen, pH sama dengan pKa. X adalah salah satu dari ini: asam kloroasetat 2,87; asam format 3,75; asam asetat 4,76; asam hipoklorit 7,5.')
+      : L('At the equivalence point exactly as many moles of NaOH have been added as there were moles of acid. Values are for 25 °C. Real NaOH burns skin and eyes: wear goggles.', 'Pada titik ekuivalen, mol NaOH yang ditambahkan tepat sama dengan mol asam semula. Nilainya untuk 25 °C. NaOH sungguhan melukai kulit dan mata: pakai kacamata pelindung.'),
+    lab: {
+      title: L('How much acid is in the flask?', 'Berapa banyak asam di dalam labu?'),
+      predict: L('You add 0.100 mol/L NaOH to 25 mL of 0.100 mol/L hydrochloric acid, 1 mL at a time. Draw how the pH will change. Does it rise evenly?', 'Kamu menambahkan NaOH 0,100 mol/L ke 25 mL asam klorida 0,100 mol/L, 1 mL demi 1 mL. Gambarlah perubahan pH-nya. Apakah naiknya merata?'),
+      procedure: [
+        L('Hydrochloric acid with the pH meter: record at 0, 10, 20 and 24 mL, then every 0.2 mL up to 26 mL, then at 30 and 40 mL.', 'Asam klorida dengan pH meter: catat pada 0, 10, 20, dan 24 mL, lalu setiap 0,2 mL sampai 26 mL, lalu pada 30 dan 40 mL.'),
+        L('Do the same with acetic acid. What is different before, at and after 25 mL?', 'Lakukan hal yang sama dengan asam asetat. Apa bedanya sebelum, pada, dan setelah 25 mL?'),
+        L('Acetic acid: at which volume does each indicator begin to change, and when has it finished? Which one shows the equivalence point?', 'Asam asetat: pada volume berapa tiap indikator mulai berubah, dan kapan selesai? Mana yang menunjukkan titik ekuivalen?'),
+        L('Vinegar, diluted 10 times: find the equivalence point. How many moles of acid were in 25 mL? How strong is the vinegar itself?', 'Cuka yang diencerkan 10 kali: cari titik ekuivalennya. Berapa mol asam di dalam 25 mL? Seberapa pekat cuka aslinya?'),
+        L('Acid X: find the equivalence point, then read the pH at half that volume. Which acid is X?', 'Asam X: cari titik ekuivalennya, lalu baca pH pada separuh volume itu. Asam apakah X?'),
+      ],
+      columns: [{ ...column('what', L('Acid', 'Asam')), format: String }, column('v', L('NaOH added (mL)', 'NaOH ditambahkan (mL)'), 1), column('pH', 'pH', 2), { ...column('colour', L('Colour', 'Warna')), format: String }],
+      graph: { x: 'v', y: 'pH' },
+      measure: (s, r) => ({ what: name(s), v: s.added, pH: s.tool === 'meter' ? r.pH : null, colour: s.tool === 'meter' ? null : word(s, r) }),
+      conclude: L('How do you recognise the equivalence point? Do a strong and a weak acid of the same concentration need the same amount of base, and why?', 'Bagaimana kamu mengenali titik ekuivalen? Apakah asam kuat dan asam lemah dengan konsentrasi sama memerlukan basa sama banyak, dan mengapa?'),
     },
   });
-  ctrlPanel.appendChild(lab.el);
-
-  // Drag the red dot along the curve to scrub volume; hover anywhere on the
-  // chart for a (volume, pH) readout. Both stop the pump while interacting.
-  const hover = hoverProbe(cv.canvas, (sx, sy) => {
-    if (!chartRect) return null;
-    const { x, y, w, h, x2, y2 } = chartRect;
-    if (sx < x || sx > x + w || sy < y || sy > y + h) return null;
-    const v = chartRect.s2v(sx);
-    const p = pHAt(v, params);
-    return { x: x2(v), y: y2(p), label: [`Vol = ${v.toFixed(1)} mL`, `pH = ${p.toFixed(2)}`] };
-  });
-  const drag = dragHandle(cv.canvas, {
-    sideways: true,
-    hitTest(sx, sy) {
-      if (!chartRect) return null;
-      // Hit anywhere inside the chart rect counts as a scrub start.
-      const { x, y, w, h } = chartRect;
-      if (sx >= x && sx <= x + w && sy >= y && sy <= y + h) return 'scrub';
-      return null;
-    },
-    handles: () => {
-      if (!chartRect) return [];
-      const { x, y, w, h, x2, y2 } = chartRect;
-      const py = Math.max(y, Math.min(y + h, y2(pHAt(params.titrantAdded, params))));
-      return [{ id: 'scrub', x: Math.max(x, Math.min(x + w, x2(params.titrantAdded))), y: py, label: 'Titrant volume marker' }];
-    },
-    onStart() { pumping = 0; },
-    onDrag(_id, sx) {
-      params.titrantAdded = chartRect.s2v(sx);
-      titS.value = params.titrantAdded;
-    },
-    cursor: 'crosshair',
-    hoverCursor: 'ew-resize',
-  });
-
-  const animator = loop((dt) => {
-    step(dt);
-    titS.value = params.titrantAdded;
-    draw();
-  });
-  animator.start();
-
-  return () => { animator.stop(); hover.destroy(); drag.destroy(); cv.destroy(); };
 }

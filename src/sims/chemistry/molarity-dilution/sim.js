@@ -1,358 +1,55 @@
-import { createCanvas, loop } from '../../../lib/canvas.js';
-import { slider, button, select, row } from '../../../lib/controls.js';
-import { labPanel } from '../../../lib/lab.js';
-import { getLocale } from '../../../i18n/index.js';
+import { solution } from './model.js';
+import { experiment, L, T, fmt, range, choice, column, gold, mint, rose, ink, faint } from '../../../lib/experiment.js';
 
-const T = (en, id) => (getLocale() === 'id' ? id : en);
+const SOLUTE = { nacl: L('Table salt, NaCl', 'Garam dapur, NaCl'), glucose: L('Glucose, C₆H₁₂O₆', 'Glukosa, C₆H₁₂O₆'), cuso4: L('Copper sulfate, CuSO₄', 'Tembaga sulfat, CuSO₄'), x: L('Bottle X, blue and unlabelled', 'Botol X, biru tanpa label') };
+const list = (...items) => Object.fromEntries(items.map((v) => [v, v + ' mL']));
 
-// Molar masses in g/mol; solubility in g per litre of water at ~20 °C.
-const SOLUTES = {
-  nacl:    { name: 'NaCl',     label: ['NaCl (table salt)', 'NaCl (garam dapur)'],          Mr: 58.44,  tint: null,           dot: '#e2e8f0', solubility: 360 },
-  glucose: { name: 'C₆H₁₂O₆',  label: ['Glucose C₆H₁₂O₆', 'Glukosa C₆H₁₂O₆'],            Mr: 180.16, tint: null,           dot: '#fde68a', solubility: 900 },
-  cuso4:   { name: 'CuSO₄',    label: ['CuSO₄ (copper(II) sulfate)', 'CuSO₄ (tembaga(II) sulfat)'], Mr: 159.61, tint: [37, 110, 235], dot: '#93c5fd', solubility: 200 },
-};
-const VOLUMES = [100, 250, 500, 1000];
-const PHASES = { idle: 0, draw: 1.1, move: 1.1, release: 1.1, fill: 1.6, done: 0 };
+function flask({ ctx, w, h, line, dot, label }, s, x, volume, M, name, solid) {
+  const R = Math.min(w * 0.19, h * 0.2) * Math.cbrt(volume / 1000), base = h * 0.6, cy = base - R * 0.9, half = R * 0.2, top = cy - R - R * 0.95, mark = cy - R - R * 0.45, a = Math.asin(half / R), floor = Math.asin(0.9);
+  const outline = () => { ctx.beginPath(); ctx.moveTo(x - half, top); ctx.arc(x, cy, R, -Math.PI / 2 - a, Math.PI - floor, true); ctx.arc(x, cy, R, floor, -Math.PI / 2 + a, true); ctx.lineTo(x + half, top); };
+  ctx.save(); outline(); ctx.closePath(); ctx.clip();
+  const blue = s.solute === 'cuso4' || s.solute === 'x'; ctx.fillStyle = blue ? `rgba(30,120,245,${(0.12 + 0.85 * (1 - Math.exp(-3 * M))).toFixed(3)})` : 'rgba(150,195,240,.25)'; ctx.fillRect(x - R, mark, 2 * R, base - mark);
+  if (!blue) { const n = Math.min(420, Math.round(500 * Math.min(1, M) * (R / (h * 0.2)) ** 2) + (M > 0 ? 2 : 0)); for (let i = 0; i < n; i++) dot(x - R + 2 * R * ((i * 0.754878) % 1), mark + (base - mark) * ((i * 0.56984 + 0.3) % 1), 2, s.solute === 'nacl' ? '#eef4fb' : '#ffe08a'); }
+  if (solid > 0.05) for (let i = 0; i < Math.min(60, 6 + solid * 2); i++) dot(x - R * 0.42 + R * 0.84 * ((i * 0.618) % 1), base - 3 - 5 * ((i * 0.37) % 1), 3.5, blue ? '#2f7df0' : '#f4f8ff');
+  ctx.restore(); ctx.strokeStyle = '#dbe6f2'; ctx.lineWidth = 2.5; outline(); ctx.stroke(); line([[x - Math.cos(floor) * R, base], [x + Math.cos(floor) * R, base]], '#dbe6f2', 2.5);
+  line([[x - half - 6, mark], [x + half + 6, mark]], gold, 2); label(volume + ' mL', x + half + 11, mark, gold, 'left', 14); label(name, x, base + 18, ink, 'center', 15);
+  return { x, base, cy };
+}
+function draw(d, s, r) {
+  const { w, h, line, box, dot, label } = d, own = s.solute !== 'x';
+  const from = flask(d, s, w * 0.24, own ? Number(s.v) : 500, r.stock, T('stock solution', 'larutan induk'), r.solid), to = flask(d, s, w * 0.76, Number(s.v2), r.diluted, T('diluted', 'larutan encer'), 0);
+  const y = h * 0.1; line([[w * 0.36, y], [w * 0.62, y]], faint, 2); line([[w * 0.62 - 8, y - 5], [w * 0.62, y], [w * 0.62 - 8, y + 5]], faint, 2); label(s.v1 + ' mL', w * 0.49, y - 14, ink, 'center', 15); label(T('+ water', '+ air'), w * 0.49, y + 15, faint, 'center', 13);
+  const at = s.probe === 'stock' ? from : to, my = h * 0.8; line([[w / 2, my], [w / 2, h * 0.7], [at.x, h * 0.7], [at.x, at.cy]], mint, 2.5); box(at.x - 4, at.cy - 14, 8, 28, '#0c2b20', 3); dot(at.x, at.cy + 14, 4, mint);
+  box(w / 2 - 92, my, 184, 42, '#062617', 6); label(r.over ? T('too strong', 'terlalu pekat') : fmt(r.value, 4) + ' mol/L', w / 2, my + 21, r.over ? rose : mint, 'center', 18); label(T('the meter reads up to 0.2 mol/L', 'alat ukur membaca sampai 0,2 mol/L'), w / 2, my + 58, faint, 'center', 13);
+}
 
-// Fixed pseudo-random points (unit square) reused every frame for the particle view.
-const DOTS = (() => {
-  const out = [];
-  let seed = 12345;
-  const rnd = () => { seed = (seed * 1664525 + 1013904223) % 4294967296; return seed / 4294967296; };
-  for (let i = 0; i < 600; i++) out.push({ x: rnd(), y: rnd() });
-  return out;
-})();
-
-export function mount(rootEl) {
-  const canvasWrap = document.createElement('div');
-  rootEl.appendChild(canvasWrap);
-  const ctrlPanel = document.createElement('div');
-  ctrlPanel.className = 'sim-controls';
-  rootEl.appendChild(ctrlPanel);
-
-  const cv = createCanvas(canvasWrap, { aspect: 16 / 9 });
-
-  const p = { solute: 'nacl', mass: 5.85, V: 1000, V1: 25, V2: 250 };
-  const anim = { phase: 'idle', t: 0 };
-  let M2 = null; // result of the last completed dilution (mol/L)
-
-  const sol = () => SOLUTES[p.solute];
-  const massMax = () => sol().solubility * p.V / 1000;          // g that can dissolve
-  const dissolved = () => Math.min(p.mass, massMax());
-  const nStock = () => dissolved() / sol().Mr;                    // mol
-  const M1 = () => nStock() / (p.V / 1000);                       // mol/L
-  const M2theory = () => (M1() * p.V1) / p.V2;
-
-  function resetDilution() { anim.phase = 'idle'; anim.t = 0; M2 = null; }
-
-  function step(dt) {
-    if (anim.phase === 'idle' || anim.phase === 'done') return;
-    anim.t += dt;
-    const dur = PHASES[anim.phase];
-    if (anim.t >= dur) {
-      anim.t = 0;
-      const order = ['draw', 'move', 'release', 'fill', 'done'];
-      anim.phase = order[order.indexOf(anim.phase) + 1];
-      if (anim.phase === 'done') M2 = M2theory();
-    }
-  }
-  const prog = () => (PHASES[anim.phase] ? Math.min(1, anim.t / PHASES[anim.phase]) : 1);
-  const ease = (x) => x * x * (3 - 2 * x);
-
-  // ---- colour model --------------------------------------------------------
-  function liquidColor(M) {
-    const t = sol().tint;
-    if (!t) return 'rgba(140,190,240,0.30)';
-    const a = 1 - Math.exp(-Math.max(0, M) * 2.2);           // 0.1 M → 0.20, 1 M → 0.89
-    return `rgba(${t[0]},${t[1]},${t[2]},${(0.22 + 0.78 * a).toFixed(3)})`;
-  }
-
-  // ---- geometry ------------------------------------------------------------
-  function flaskGeom(cx, V) {
-    const W = cv.width, H = cv.height;
-    const sMax = Math.min(H * 0.17, W * 0.11);
-    const s = sMax * Math.cbrt(V / 1000);
-    const floor = H * 0.9;
-    const bc = floor - s * 0.88;             // bulb centre
-    const neckW = s * 0.42;
-    const a = neckW / 2;
-    const dy = Math.sqrt(Math.max(1, s * s - a * a));
-    const joinY = bc - dy;
-    const neckH = s * 1.35;
-    const neckTop = joinY - neckH;
-    const markY = neckTop + neckH * 0.35;
-    return { cx, s, bc, floor, neckW, a, dy, joinY, neckTop, markY, V };
-  }
-  function flaskPath(ctx, g) {
-    const { cx, s, bc, a, dy, neckTop } = g;
-    const leftJoin = Math.atan2(-dy, -a);
-    const rightJoin = Math.atan2(-dy, a);
-    const fl = Math.asin(0.88);
-    ctx.beginPath();
-    ctx.moveTo(cx - a, neckTop);
-    ctx.lineTo(cx - a, bc - dy);
-    ctx.arc(cx, bc, s, leftJoin, Math.PI - fl, true);
-    ctx.lineTo(cx + s * Math.cos(fl), bc + s * 0.88);
-    ctx.arc(cx, bc, s, fl, rightJoin, true);
-    ctx.lineTo(cx + a, neckTop);
-    ctx.closePath();
-  }
-  // Liquid surface height for a fraction f (0..1) of the flask's nominal volume.
-  const levelY = (g, f) => g.floor - Math.max(0, Math.min(1, f)) * (g.floor - g.markY);
-
-  function drawFlask(ctx, g, fillFrac, color, M, label) {
-    const { cx, s, floor, neckW, neckTop, markY } = g;
-    // liquid
-    if (fillFrac > 0) {
-      ctx.save();
-      flaskPath(ctx, g); ctx.clip();
-      const ly = levelY(g, fillFrac);
-      ctx.fillStyle = color;
-      ctx.fillRect(cx - s - 2, ly, 2 * s + 4, floor - ly + 2);
-      // particle view for every solute: dot density ∝ molarity
-      const sMax = Math.min(cv.height * 0.17, cv.width * 0.11);
-      const n = Math.min(DOTS.length, Math.round(260 * Math.min(M, 2) * (s / sMax) * (s / sMax)));
-      ctx.fillStyle = sol().dot;
-      const r = Math.max(1.2, s * 0.035);
-      for (let i = 0; i < n; i++) {
-        const d = DOTS[i];
-        const x = cx - s + d.x * 2 * s;
-        const y = ly + d.y * (floor - ly);
-        ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
-      }
-      // surface highlight
-      ctx.fillStyle = 'rgba(255,255,255,0.18)';
-      ctx.fillRect(cx - s - 2, ly, 2 * s + 4, 2);
-      ctx.restore();
-    }
-    // glass
-    flaskPath(ctx, g);
-    ctx.strokeStyle = 'rgba(226,232,240,0.85)';
-    ctx.lineWidth = 2;
-    ctx.stroke();
-    // calibration mark
-    ctx.strokeStyle = '#f8fafc';
-    ctx.beginPath(); ctx.moveTo(cx - neckW / 2 - 6, markY); ctx.lineTo(cx + neckW / 2 + 6, markY); ctx.stroke();
-    const fs = Math.max(10, Math.min(14, cv.width / 48));
-    ctx.font = `${fs}px system-ui, sans-serif`;
-    ctx.fillStyle = '#cbd5e1';
-    ctx.textAlign = 'left';
-    ctx.fillText(`${g.V} mL`, cx + neckW / 2 + 9, markY + fs * 0.35);
-    ctx.textAlign = 'center';
-    ctx.fillStyle = '#e2e8f0';
-    ctx.fillText(label, cx, floor + fs * 1.4);
-    ctx.fillStyle = '#94a3b8';
-    ctx.fillText(T('stopper', 'tutup'), cx, neckTop - 4);
-  }
-
-  function drawPipette(ctx, x, tipY, len, fillFrac, color) {
-    const w = Math.max(6, cv.width * 0.014);
-    const top = tipY - len;
-    // bulb
-    ctx.fillStyle = '#334155';
-    ctx.beginPath(); ctx.arc(x, top - w * 1.3, w * 1.5, 0, Math.PI * 2); ctx.fill();
-    // tube
-    ctx.fillStyle = 'rgba(226,232,240,0.18)';
-    ctx.fillRect(x - w / 2, top, w, len);
-    if (fillFrac > 0) {
-      const h = len * 0.75 * fillFrac;
-      ctx.fillStyle = color;
-      ctx.fillRect(x - w / 2 + 1, tipY - h, w - 2, h);
-    }
-    ctx.strokeStyle = 'rgba(226,232,240,0.9)';
-    ctx.lineWidth = 1.5;
-    ctx.strokeRect(x - w / 2, top, w, len);
-    // graduation line
-    ctx.beginPath(); ctx.moveTo(x - w, tipY - len * 0.75); ctx.lineTo(x + w, tipY - len * 0.75); ctx.stroke();
-  }
-
-  function draw() {
-    const ctx = cv.ctx;
-    const W = cv.width, H = cv.height;
-    ctx.fillStyle = '#0b1220';
-    ctx.fillRect(0, 0, W, H);
-    ctx.textBaseline = 'alphabetic';
-
-    const gS = flaskGeom(W * 0.2, p.V);
-    const gD = flaskGeom(W * 0.8, p.V2);
-    const s = sol();
-    const m1 = M1();
-    const ph = anim.phase;
-    const pr = ease(prog());
-
-    // ---- stock flask (fraction of liquid removed by pipette is tiny; keep it full) ----
-    const undissolved = p.mass > massMax() + 1e-9;
-    drawFlask(ctx, gS, 1, liquidColor(m1), m1, T('stock solution', 'larutan induk'));
-    if (undissolved) {
-      // solid heap at the bottom
-      ctx.fillStyle = s.tint ? '#3b82f6' : '#f1f5f9';
-      ctx.beginPath();
-      ctx.ellipse(gS.cx, gS.floor - 3, gS.s * 0.45, gS.s * 0.12, 0, 0, Math.PI * 2);
-      ctx.fill();
-    }
-
-    // ---- dilution flask ----
-    let dFrac = 0, dColor = liquidColor(0), dM = 0;
-    const v1 = p.V1 / p.V2; // fraction of V2 that is the stock aliquot
-    if (ph === 'release') { dFrac = v1 * pr; dM = m1; dColor = liquidColor(m1); }
-    else if (ph === 'fill') {
-      dFrac = v1 + (1 - v1) * pr;
-      const volNow = dFrac * p.V2;                     // mL now in the flask
-      dM = (m1 * p.V1) / Math.max(volNow, 1e-6);        // moles fixed, volume growing
-      dColor = liquidColor(dM);
-    } else if (ph === 'done') { dFrac = 1; dM = M2theory(); dColor = liquidColor(dM); }
-    drawFlask(ctx, gD, dFrac, dColor, dM, T('diluted solution', 'larutan encer'));
-
-    // water stream during fill
-    if (ph === 'fill') {
-      ctx.fillStyle = 'rgba(147,197,253,0.6)';
-      const ly = levelY(gD, dFrac);
-      ctx.fillRect(gD.cx - 2, gD.neckTop - H * 0.08, 4, ly - gD.neckTop + H * 0.08);
-    }
-
-    // ---- pipette ----
-    const len = H * 0.34;
-    if (ph === 'draw') drawPipette(ctx, gS.cx, gS.markY + gS.s * 0.3, len, pr, liquidColor(m1));
-    else if (ph === 'move') {
-      const x = gS.cx + (gD.cx - gS.cx) * pr;
-      const lift = Math.sin(pr * Math.PI) * H * 0.12;
-      drawPipette(ctx, x, gS.neckTop - 6 - lift, len, 1, liquidColor(m1));
-    } else if (ph === 'release') drawPipette(ctx, gD.cx, gD.neckTop - 6, len, 1 - pr, liquidColor(m1));
-    else if (ph === 'idle') {
-      // hint arrow
-      ctx.strokeStyle = 'rgba(148,163,184,0.5)';
-      ctx.lineWidth = 2;
-      ctx.setLineDash([6, 6]);
-      ctx.beginPath(); ctx.moveTo(W * 0.33, H * 0.42); ctx.lineTo(W * 0.66, H * 0.42); ctx.stroke();
-      ctx.setLineDash([]);
-      ctx.fillStyle = 'rgba(148,163,184,0.5)';
-      ctx.beginPath(); ctx.moveTo(W * 0.68, H * 0.42); ctx.lineTo(W * 0.66, H * 0.40); ctx.lineTo(W * 0.66, H * 0.44); ctx.fill();
-    }
-
-    // ---- readouts ----
-    const fs = Math.max(10, Math.min(15, W / 44));
-    ctx.font = `${fs}px system-ui, sans-serif`;
-    ctx.textAlign = 'left';
-    const lx = W * 0.03;
-    let y = fs * 1.5;
-    const half = W * 0.46;
-    ctx.fillStyle = '#f8fafc';
-    fitText(ctx, `${s.name}: Mr = ${s.Mr} g/mol`, lx, y, half); y += fs * 1.4;
-    ctx.fillStyle = '#e2e8f0';
-    fitText(ctx, `n = m / Mr = ${dissolved().toFixed(2)} g / ${s.Mr} = ${fmt(nStock())} mol`, lx, y, half); y += fs * 1.4;
-    ctx.fillStyle = '#fbbf24';
-    fitText(ctx, `M₁ = n / V = ${fmt(nStock())} / ${(p.V / 1000).toFixed(3)} L = ${fmt(m1)} mol/L`, lx, y, half); y += fs * 1.4;
-    if (undissolved) {
-      ctx.fillStyle = '#f87171';
-      fitText(ctx, T(`Saturated: only ${massMax().toFixed(1)} g dissolves in ${p.V} mL`, `Jenuh: hanya ${massMax().toFixed(1)} g larut dalam ${p.V} mL`), lx, y, half);
-      y += fs * 1.4;
-    }
-
-    // right-hand block: dilution
-    const rx = W * 0.97;
-    ctx.textAlign = 'right';
-    y = fs * 1.5;
-    ctx.fillStyle = '#f8fafc';
-    fitText(ctx, T('Dilution', 'Pengenceran') + `: V₁ = ${p.V1} mL → V₂ = ${p.V2} mL`, rx, y, half); y += fs * 1.4;
-    ctx.fillStyle = '#e2e8f0';
-    fitText(ctx, `${T('moles taken', 'mol yang dipipet')} = M₁V₁ = ${fmt(m1 * p.V1 / 1000)} mol`, rx, y, half); y += fs * 1.4;
-    if (ph === 'done') {
-      ctx.fillStyle = '#34d399';
-      fitText(ctx, `M₂ = M₁V₁ / V₂ = ${fmt(m1)} × ${p.V1} / ${p.V2} = ${fmt(M2)} mol/L`, rx, y, half); y += fs * 1.4;
-      ctx.fillStyle = '#94a3b8';
-      ctx.fillText(T(`diluted ${(p.V2 / p.V1).toFixed(1)}×`, `diencerkan ${(p.V2 / p.V1).toFixed(1)}×`), rx, y);
-    } else if (ph === 'fill') {
-      ctx.fillStyle = '#34d399';
-      ctx.fillText(`M = ${fmt(dM)} mol/L ${T('(water being added)', '(air ditambahkan)')}`, rx, y);
-    } else {
-      ctx.fillStyle = '#64748b';
-      ctx.fillText(T('press "Pipette & dilute"', 'tekan "Pipet & encerkan"'), rx, y);
-    }
-    ctx.textAlign = 'left';
-  }
-  // Draw text, squeezing it horizontally if it would be wider than maxW (right-aligned text squeezes toward x).
-  function fitText(ctx, txt, x, y, maxW) {
-    const w = ctx.measureText(txt).width;
-    if (w > maxW && maxW > 0) { ctx.save(); ctx.translate(x, y); ctx.scale(maxW / w, 1); ctx.fillText(txt, 0, 0); ctx.restore(); }
-    else ctx.fillText(txt, x, y);
-  }
-  function fmt(x) {
-    if (!Number.isFinite(x)) return '—';
-    if (x === 0) return '0';
-    if (x < 0.01) return x.toExponential(2);
-    return x.toFixed(x < 1 ? 4 : 3);
-  }
-
-  // ---- controls --------------------------------------------------------------
-  const soluteSel = select({
-    label: T('Solute', 'Zat terlarut'), key: 'solute',
-    options: Object.entries(SOLUTES).map(([value, s]) => ({ value, label: s.label[getLocale() === 'id' ? 1 : 0] })),
-    value: p.solute,
-    onChange: (v) => { p.solute = v; resetDilution(); },
-  });
-  const massS = slider({
-    label: T('Mass of solute (g)', 'Massa zat terlarut (g)'), key: 'mass', min: 0.5, max: 120, step: 0.05, value: p.mass,
-    format: (v) => v.toFixed(2),
-    onInput: (v) => { p.mass = v; resetDilution(); },
-  });
-  const volSel = select({
-    label: T('Volumetric flask V (mL)', 'Labu ukur V (mL)'), key: 'v',
-    options: VOLUMES.map((v) => ({ value: String(v), label: `${v} mL` })),
-    value: String(p.V),
-    onChange: (v) => { p.V = Number(v); resetDilution(); },
-  });
-  const v1S = slider({
-    label: T('Pipette V₁ (mL)', 'Pipet V₁ (mL)'), key: 'v1', min: 1, max: 100, step: 1, value: p.V1,
-    onInput: (v) => { p.V1 = v; resetDilution(); },
-  });
-  const v2Sel = select({
-    label: T('Dilution flask V₂ (mL)', 'Labu pengenceran V₂ (mL)'), key: 'v2',
-    options: VOLUMES.map((v) => ({ value: String(v), label: `${v} mL` })),
-    value: String(p.V2),
-    onChange: (v) => { p.V2 = Number(v); resetDilution(); },
-  });
-  const goB = button({
-    label: T('Pipette & dilute', 'Pipet & encerkan'), primary: true,
-    onClick: () => { if (anim.phase === 'idle' || anim.phase === 'done') { M2 = null; anim.phase = 'draw'; anim.t = 0; } },
-  });
-  const resetB = button({ label: T('Reset dilution', 'Atur ulang pengenceran'), onClick: resetDilution });
-  ctrlPanel.append(soluteSel.el, massS.el, volSel.el, v1S.el, v2Sel.el, row(goB, resetB));
-
-  const lab = labPanel({
-    title: 'Molarity lab — making and diluting a standard solution',
-    filename: 'molarity-dilution-data.csv',
-    columns: [
-      { key: 'solute', label: 'Solute' },
-      { key: 'mass',   label: 'm (g)',       format: (v) => v.toFixed(2) },
-      { key: 'n',      label: 'n (mol)',     format: (v) => v.toFixed(4) },
-      { key: 'V',      label: 'V (mL)',      format: (v) => v.toFixed(0) },
-      { key: 'M1',     label: 'M₁ (mol/L)',  format: (v) => v.toFixed(4) },
-      { key: 'V1',     label: 'V₁ (mL)',     format: (v) => v.toFixed(0) },
-      { key: 'V2',     label: 'V₂ (mL)',     format: (v) => v.toFixed(0) },
-      { key: 'M2',     label: 'M₂ (mol/L)',  format: (v) => v == null ? '–' : v.toFixed(4) },
+export function mount(root) {
+  const own = { visible: (s) => s.solute !== 'x' }, name = (s) => T(SOLUTE[s.solute].en, SOLUTE[s.solute].id);
+  return experiment(root, {
+    id: 'molarity-dilution', model: solution, draw,
+    fields: [
+      choice('solute', L('Solute', 'Zat terlarut'), SOLUTE),
+      { ...range('mass', L('Mass weighed out (g)', 'Massa yang ditimbang (g)'), 0.1, 50, 0.1, 5.8), format: (v) => fmt(v, 1) + ' g', ...own },
+      { ...choice('v', L('Flask for the stock solution', 'Labu untuk larutan induk'), list('100', '250', '500', '1000')), value: '1000', ...own },
+      { ...choice('v1', L('Pipette', 'Pipet'), list('5', '10', '20', '25', '50')), value: '25' }, { ...choice('v2', L('Flask for the diluted solution', 'Labu untuk larutan encer'), list('100', '250', '500', '1000')), value: '250' },
+      choice('probe', L('Meter stands in', 'Alat ukur berada di'), { stock: L('the stock solution', 'larutan induk'), diluted: L('the diluted solution', 'larutan encer') }),
     ],
-    procedure: [
-      'Choose NaCl, 1000 mL flask. Set the mass to 5.85 g: M₁ should read 0.100 mol/L. Record.',
-      'Keep the mass, switch to the 250 mL flask. Predict M₁ before you look, then record.',
-      'Switch to CuSO₄ and set 0.10, 0.50 and 1.00 mol/L in a 500 mL flask (compute the mass first). Record each; note how the colour deepens.',
-      'Pipette V₁ = 25 mL of a 1.00 mol/L stock into a 250 mL flask. Press "Pipette & dilute", wait for the fill, record M₂.',
-      'Repeat with V₁ = 50 mL and V₂ = 1000 mL. Check M₁V₁ = M₂V₂ for every row.',
-    ],
-    predict: 'If you take 25 mL of a 1.0 mol/L solution and dilute it to 250 mL, what will the new molarity be? Does the number of moles change?',
-    source: () => ({
-      solute: sol().name,
-      mass: dissolved(),
-      n: nStock(),
-      V: p.V,
-      M1: M1(),
-      V1: p.V1,
-      V2: p.V2,
-      M2: anim.phase === 'done' ? M2 : null,
-    }),
+    describe: (s, r) => [[name(s), ink], [s.solute === 'x' ? T('Nobody has written down how strong it is', 'Tidak ada yang mencatat seberapa pekat') : fmt(s.mass, 1) + ' g' + T(' in ', ' dalam ') + s.v + ' mL', gold], [T('Meter: ', 'Alat ukur: ') + (r.over ? T('too strong', 'terlalu pekat') : fmt(r.value, 4) + ' mol/L'), r.over ? rose : mint], ...(r.solid > 0.05 ? [[T('Some of the solid has not dissolved', 'Sebagian zat padat tidak larut'), rose]] : [])],
+    note: L('Molar masses in g/mol: NaCl 58.4, glucose 180.2, CuSO₄ 159.6 (white powder without water). Water is filled up to the yellow mark, so the volume is that of the whole solution. The depth of the blue and the number of dots show how strong it is.', 'Massa molar dalam g/mol: NaCl 58,4; glukosa 180,2; CuSO₄ 159,6 (serbuk putih tanpa air). Air diisi sampai tanda kuning, jadi volumenya adalah volume seluruh larutan. Pekatnya warna biru dan banyaknya titik menunjukkan kepekatan larutan.'),
+    lab: {
+      title: L('How strong is this solution?', 'Seberapa pekat larutan ini?'),
+      predict: L('5.8 g of table salt in 1000 mL gives a certain reading. What happens to the reading if you put the same mass into the 500 mL flask?', '5,8 g garam dapur dalam 1000 mL memberi bacaan tertentu. Apa yang terjadi pada bacaannya jika massa yang sama dimasukkan ke labu 500 mL?'),
+      procedure: [
+        L('5.8 g of table salt in 1000 mL. Record the reading. Then the same mass in 500 mL.', '5,8 g garam dapur dalam 1000 mL. Catat bacaannya. Lalu massa yang sama dalam 500 mL.'),
+        L('Now 5.8 g of glucose in 1000 mL. Why is the reading so different although the mass is the same?', 'Sekarang 5,8 g glukosa dalam 1000 mL. Mengapa bacaannya sangat berbeda padahal massanya sama?'),
+        L('Calculate how many grams of copper sulfate you need for 500 mL with 0.100 mol/L. Test your answer with the meter.', 'Hitung berapa gram tembaga sulfat yang kamu perlukan untuk 500 mL dengan 0,100 mol/L. Uji jawabanmu dengan alat ukur.'),
+        L('Pipette 25 mL of that solution into the 250 mL flask and fill it up. Predict the reading, move the meter and record.', 'Pipet 25 mL larutan itu ke labu 250 mL dan isi sampai tanda. Ramalkan bacaannya, pindahkan alat ukur, dan catat.'),
+        L('Bottle X is too strong for the meter. Dilute it until you can measure it, and calculate back how strong X is.', 'Botol X terlalu pekat untuk alat ukur. Encerkan sampai bisa diukur, lalu hitung balik seberapa pekat X.'),
+      ],
+      columns: [{ ...column('what', L('Solute', 'Zat terlarut')), format: String }, column('mass', L('Mass (g)', 'Massa (g)'), 1), column('v', L('Stock flask (mL)', 'Labu induk (mL)'), 0), column('v1', L('Pipette (mL)', 'Pipet (mL)'), 0), column('v2', L('Dilution flask (mL)', 'Labu pengenceran (mL)'), 0), { ...column('where', L('Meter in', 'Alat ukur di')), format: String }, column('M', L('Reading (mol/L)', 'Bacaan (mol/L)'), 4)],
+      graph: { x: 'mass', y: 'M' },
+      measure: (s, r) => { const x = s.solute === 'x', diluted = s.probe === 'diluted'; return { what: name(s), mass: x ? null : s.mass, v: x ? null : Number(s.v), v1: diluted ? Number(s.v1) : null, v2: diluted ? Number(s.v2) : null, where: diluted ? T('diluted', 'encer') : T('stock', 'induk'), M: r.over ? T('too strong', 'terlalu pekat') : r.value }; },
+      conclude: L('What stays the same when you dilute, and what changes? How did you find the strength of X with a meter that cannot measure it directly?', 'Apa yang tetap sama saat kamu mengencerkan, dan apa yang berubah? Bagaimana kamu menemukan kepekatan X dengan alat ukur yang tidak bisa mengukurnya langsung?'),
+    },
   });
-  ctrlPanel.appendChild(lab.el);
-
-  const animator = loop((dt) => { step(dt); draw(); });
-  animator.start();
-  return () => { animator.stop(); cv.destroy(); };
 }

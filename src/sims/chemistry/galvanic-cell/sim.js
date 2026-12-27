@@ -1,220 +1,54 @@
-import { createCanvas, loop } from '../../../lib/canvas.js';
-import { select, button, row } from '../../../lib/controls.js';
-import { labPanel } from '../../../lib/lab.js';
+import { cell, NEEDS, HOURS } from './model.js';
+import { experiment, L, T, fmt, choice, column, blue, gold, mint, rose, ink, faint } from '../../../lib/experiment.js';
 
-const METALS = {
-  Li: { name: 'Lithium', E: -3.04, color: '#fef3c7' },
-  Mg: { name: 'Magnesium', E: -2.37, color: '#94a3b8' },
-  Al: { name: 'Aluminium', E: -1.66, color: '#cbd5e1' },
-  Zn: { name: 'Zinc', E: -0.76, color: '#a5b4fc' },
-  Fe: { name: 'Iron', E: -0.44, color: '#a78bfa' },
-  Pb: { name: 'Lead', E: -0.13, color: '#71717a' },
-  Cu: { name: 'Copper', E: 0.34, color: '#fb923c' },
-  Ag: { name: 'Silver', E: 0.80, color: '#e5e7eb' },
-  Au: { name: 'Gold', E: 1.50, color: '#fbbf24' },
-};
+const NAME = { mg: L('Magnesium', 'Magnesium'), al: L('Aluminium', 'Aluminium'), zn: L('Zinc', 'Seng'), fe: L('Iron', 'Besi'), pb: L('Lead', 'Timbal'), cu: L('Copper', 'Tembaga'), ag: L('Silver', 'Perak'), x: L('Metal X', 'Logam X') };
+const LOOK = { mg: ['#c9d0d8', '#9fb7d2'], al: ['#dfe5ea', '#9fb7d2'], zn: ['#9aa9ba', '#9fb7d2'], fe: ['#737a83', '#9fd2a8'], pb: ['#5f6875', '#9fb7d2'], cu: ['#d9783a', '#3f8ff5'], ag: ['#f3f6f9', '#9fb7d2'], x: ['#b3ab93', '#9fb7d2'] };
+const STRENGTH = { 1: L('1 mol/L', '1 mol/L'), 0.1: L('0.1 mol/L', '0,1 mol/L'), 0.01: L('0.01 mol/L', '0,01 mol/L'), 0.001: L('0.001 mol/L', '0,001 mol/L') };
+const signed = (v) => (Math.abs(v) < 0.0005 ? '' : v > 0 ? '+' : '−') + fmt(Math.abs(v), 3);
 
-export function mount(rootEl) {
-  const canvasWrap = document.createElement('div');
-  rootEl.appendChild(canvasWrap);
-  const ctrlPanel = document.createElement('div');
-  ctrlPanel.className = 'sim-controls';
-  rootEl.appendChild(ctrlPanel);
-
-  const cv = createCanvas(canvasWrap, { aspect: 16 / 9 });
-
-  const params = { left: 'Zn', right: 'Cu' };
-
-  function voltage() {
-    const Eleft = METALS[params.left].E;
-    const Eright = METALS[params.right].E;
-    return Math.abs(Eright - Eleft);
+function draw({ w, h, line, dot, box, label }, s, r) {
+  const W = w * 0.34, t = h * 0.4, b = h * 0.84, xl = w * 0.06, xr = w - xl - W, ml = xl + W / 2, mr = xr + W / 2, top = h * 0.12;
+  line([[ml, h * 0.34], [ml, top], [mr, top], [mr, h * 0.34]], '#c3cfdc', 2.5);
+  for (const [x, m, metal, c] of [[xl, ml, s.left, s.cl], [xr, mr, s.right, s.cr]]) {
+    box(x, t + 16, W, b - t - 16, LOOK[metal][1] + (metal === 'cu' ? ['28', '40', '70', 'a0'][3 + Math.log10(Number(c))] ?? '40' : '33'), 0); box(m - 13, h * 0.32, 26, h * 0.44, LOOK[metal][0], 3); line([[x, t], [x, b], [x + W, b], [x + W, t]], '#dbe6f2', 3);
+    label(T(NAME[metal].en, NAME[metal].id), m, h * 0.89, ink, 'center', 15); label(T(STRENGTH[c].en, STRENGTH[c].id), m, h * 0.955, faint, 'center', 13);
   }
-  function anodeIsLeft() {
-    // anode = lower E (gives up electrons)
-    return METALS[params.left].E < METALS[params.right].E;
-  }
+  line([[xl + W - 16, h * 0.68], [xl + W - 16, h * 0.32], [xr + 16, h * 0.32], [xr + 16, h * 0.68]], '#c9a8ff', 9); label(T('salt bridge', 'jembatan garam'), w / 2, h * 0.26, '#c9a8ff', 'center', 13);
+  if (s.wire === 'meter') { box(w / 2 - 56, top - 20, 112, 40, '#062617', 8); label(signed(r.volts) + ' V', w / 2, top, mint, 'center', 18); label('−', w / 2 - 68, top - 12, blue, 'center', 18); label('+', w / 2 + 68, top - 12, rose, 'center', 18); return; }
+  dot(w / 2, top, 18, r.runs ? '#3c5a78' : '#22344a', '#dbe6f2', 2); const turn = r.runs ? r.hours * 5 : 0.4; line([-1, 1].map((q) => [w / 2 + q * 14 * Math.cos(turn), top + q * 14 * Math.sin(turn)]), gold, 4); label('M', w / 2, top, ink, 'center', 13);
+  if (r.runs && r.hours > 0) for (let i = 0; i < 8; i++) { const u = ((i + r.hours * 2) / 8) % 1, x = r.toRight ? ml + (mr - ml) * u : mr - (mr - ml) * u; if (Math.abs(x - w / 2) > 22) dot(x, top, 4, blue); }
+  for (const [m, g] of [[ml, r.left], [mr, r.right]]) { box(m - 38, h * 0.55, 76, 26, '#0b1a2c', 6); label(r.done || r.hours === 0 ? fmt(g, 2) + ' g' : '…', m, h * 0.55 + 13, gold, 'center', 15); }
+}
 
-  let t = 0;
-
-  function draw() {
-    const ctx = cv.ctx;
-    const W = cv.width, H = cv.height;
-    ctx.fillStyle = '#0b1220';
-    ctx.fillRect(0, 0, W, H);
-
-    const cy = H / 2;
-    const beakerW = 180, beakerH = 220;
-    const leftX = W * 0.25 - beakerW / 2, rightX = W * 0.75 - beakerW / 2;
-    const beakerY = cy - beakerH / 2 + 20;
-
-    // Beakers
-    function drawBeaker(x, metalKey, label) {
-      const m = METALS[metalKey];
-      ctx.strokeStyle = 'rgba(120,130,150,0.7)';
-      ctx.lineWidth = 3;
-      ctx.beginPath();
-      ctx.moveTo(x, beakerY);
-      ctx.lineTo(x, beakerY + beakerH);
-      ctx.lineTo(x + beakerW, beakerY + beakerH);
-      ctx.lineTo(x + beakerW, beakerY);
-      ctx.stroke();
-      // solution
-      ctx.fillStyle = m.color + '88';
-      ctx.fillRect(x + 2, beakerY + 30, beakerW - 4, beakerH - 32);
-      // electrode
-      ctx.fillStyle = m.color;
-      ctx.fillRect(x + beakerW / 2 - 10, beakerY + 10, 20, beakerH - 30);
-      ctx.strokeStyle = '#000';
-      ctx.lineWidth = 1;
-      ctx.strokeRect(x + beakerW / 2 - 10, beakerY + 10, 20, beakerH - 30);
-      // label
-      ctx.fillStyle = 'rgba(120,130,150,0.95)';
-      ctx.font = 'bold 13px system-ui, -apple-system, Roboto, sans-serif';
-      ctx.fillText(`${m.name} (${metalKey})`, x + 10, beakerY + beakerH + 18);
-      ctx.font = '11px ui-monospace, Menlo, Consolas, monospace';
-      ctx.fillText(`E° = ${m.E >= 0 ? '+' : ''}${m.E.toFixed(2)} V`, x + 10, beakerY + beakerH + 34);
-      ctx.fillStyle = '#fbbf24';
-      ctx.font = 'bold 12px system-ui, -apple-system, Roboto, sans-serif';
-      ctx.fillText(label, x + beakerW / 2 - 18, beakerY - 6);
-    }
-    const left = anodeIsLeft() ? '— Anode' : '+ Cathode';
-    const right = anodeIsLeft() ? '+ Cathode' : '— Anode';
-    drawBeaker(leftX, params.left, left);
-    drawBeaker(rightX, params.right, right);
-
-    // wires & LED
-    const e1x = leftX + beakerW / 2, e1y = beakerY;
-    const e2x = rightX + beakerW / 2, e2y = beakerY;
-    const topY = beakerY - 60;
-    ctx.strokeStyle = '#cbd5e1';
-    ctx.lineWidth = 2.5;
-    ctx.beginPath();
-    ctx.moveTo(e1x, e1y); ctx.lineTo(e1x, topY); ctx.lineTo(e2x, topY); ctx.lineTo(e2x, e2y);
-    ctx.stroke();
-
-    // LED in middle
-    const ledX = (e1x + e2x) / 2, ledY = topY;
-    const v = voltage();
-    ctx.fillStyle = v > 0 ? `rgba(245,158,11,${Math.min(1, v / 2)})` : '#1f2937';
-    ctx.beginPath();
-    ctx.arc(ledX, ledY, 14, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.strokeStyle = '#fbbf24';
-    ctx.lineWidth = 2;
-    ctx.stroke();
-
-    // electron flow animation
-    if (v > 0.01) {
-      const electronSpeed = v * 60;
-      const flowDir = anodeIsLeft() ? 1 : -1;  // electrons leave anode
-      const dots = 12;
-      // From anode up the wire, across the top, down to cathode
-      for (let i = 0; i < dots; i++) {
-        const u = ((i / dots) + (t * electronSpeed * 0.01) % 1) % 1;
-        let x, y;
-        if (u < 0.25) {
-          // up wire from left anode (or right anode)
-          const startX = anodeIsLeft() ? e1x : e2x;
-          x = startX;
-          y = e1y + (topY - e1y) * (u / 0.25);
-        } else if (u < 0.75) {
-          // across top
-          const u2 = (u - 0.25) / 0.5;
-          x = anodeIsLeft() ? e1x + (e2x - e1x) * u2 : e2x + (e1x - e2x) * u2;
-          y = topY;
-        } else {
-          // down to cathode
-          const u2 = (u - 0.75) / 0.25;
-          const endX = anodeIsLeft() ? e2x : e1x;
-          x = endX;
-          y = topY + (e2y - topY) * u2;
-        }
-        ctx.fillStyle = '#3b82f6';
-        ctx.beginPath();
-        ctx.arc(x, y, 3, 0, Math.PI * 2);
-        ctx.fill();
-      }
-      // arrow direction label
-      ctx.fillStyle = '#3b82f6';
-      ctx.font = 'bold 11px ui-monospace, Menlo, Consolas, monospace';
-      ctx.fillText(`e⁻ →`, ledX + 22, topY - 8);
-    }
-
-    // salt bridge
-    ctx.strokeStyle = '#a78bfa';
-    ctx.lineWidth = 6;
-    ctx.beginPath();
-    ctx.moveTo(leftX + beakerW, beakerY + 70);
-    ctx.lineTo(rightX, beakerY + 70);
-    ctx.stroke();
-    ctx.fillStyle = '#a78bfa';
-    ctx.font = '11px ui-monospace, Menlo, Consolas, monospace';
-    ctx.fillText('salt bridge', (leftX + beakerW + rightX) / 2 - 30, beakerY + 60);
-
-    // Voltage display
-    cv.readout(8, 8, 240, 36);
-    ctx.fillStyle = '#fbbf24';
-    ctx.font = 'bold 18px ui-monospace, Menlo, Consolas, monospace';
-    ctx.fillText(`E°_cell = ${v.toFixed(2)} V`, 16, 32);
-  }
-
-  // controls
-  const lSel = select({
-    label: 'Left half-cell',
-    options: Object.entries(METALS).map(([k, v]) => ({ value: k, label: `${v.name} (${k})` })),
-    value: params.left,
-    onChange: (v) => { params.left = v; },
-  });
-  const rSel = select({
-    label: 'Right half-cell',
-    options: Object.entries(METALS).map(([k, v]) => ({ value: k, label: `${v.name} (${k})` })),
-    value: params.right,
-    onChange: (v) => { params.right = v; },
-  });
-  const presetRow = document.createElement('div');
-  presetRow.className = 'ctrl-row';
-  for (const [name, l, r] of [['Daniell (Zn|Cu)', 'Zn', 'Cu'], ['Magnesium-silver', 'Mg', 'Ag'], ['Iron-copper', 'Fe', 'Cu'], ['Same metal', 'Cu', 'Cu']]) {
-    const b = button({ label: name, onClick: () => { params.left = l; params.right = r; lSel.value = l; rSel.value = r; } });
-    presetRow.appendChild(b.el);
-  }
-  ctrlPanel.append(lSel.el, rSel.el, presetRow);
-
-  // Lab — predict cell voltage E°_cell = E°_cathode − E°_anode for various pairs.
-  const lab = labPanel({
-    title: 'Galvanic cell lab — standard cell potentials',
-    filename: 'galvanic-cell-lab.csv',
-    columns: [
-      { key: 'left',     label: 'left' },
-      { key: 'leftE',    label: 'E°_L (V)', format: (v) => v.toFixed(2) },
-      { key: 'right',    label: 'right' },
-      { key: 'rightE',   label: 'E°_R (V)', format: (v) => v.toFixed(2) },
-      { key: 'cellE',    label: 'E°_cell (V)', format: (v) => v.toFixed(3) },
-      { key: 'spontaneous', label: 'spontaneous?' },
+export function mount(root) {
+  const name = (m) => T(NAME[m].en, NAME[m].id), strength = (c) => T(STRENGTH[c].en, STRENGTH[c].id);
+  return experiment(root, {
+    id: 'galvanic-cell', model: cell, draw,
+    fields: [
+      { ...choice('left', L('Metal on the left', 'Logam di kiri'), NAME), value: 'zn' }, { ...choice('right', L('Metal on the right', 'Logam di kanan'), NAME), value: 'cu' },
+      { ...choice('cl', L('Its ions on the left', 'Ionnya di kiri'), STRENGTH), value: '1' }, { ...choice('cr', L('Its ions on the right', 'Ionnya di kanan'), STRENGTH), value: '1' },
+      choice('wire', L('Between the metals', 'Di antara logam'), { meter: L('Voltmeter', 'Voltmeter'), motor: L('Small motor, 10 hours', 'Motor kecil, 10 jam') }),
     ],
-    procedure: [
-      'Daniell cell: Zn (anode, −0.76) || Cu (cathode, +0.34). Predict E°_cell = 0.34 − (−0.76) = 1.10 V.',
-      'Set Zn / Cu and verify. Record.',
-      'Try Mg / Cu — E°_cell = 0.34 − (−2.37) = 2.71 V (a much more powerful cell).',
-      'Try Ag / Cu (Ag at right) — E°_cell = 0.80 − 0.34 = 0.46 V.',
-      'Try Cu / Zn (reversed) — E°_cell = −1.10 V (non-spontaneous; would need external power = electrolysis).',
-    ],
-    predict: 'You want a 2 V cell. Pick metals from the list and predict the pair.',
-    source: () => {
-      const E = METALS[params.right].E - METALS[params.left].E;
-      return {
-        left: METALS[params.left].name,
-        leftE: METALS[params.left].E,
-        right: METALS[params.right].name,
-        rightE: METALS[params.right].E,
-        cellE: E,
-        spontaneous: E > 0 ? 'yes' : 'no (would need external V)',
-      };
+    timeline: { seconds: 8, initial: 0, visible: (s) => s.wire === 'motor' },
+    describe: (s, r) => [[name(s.left) + ' | ' + name(s.right), ink], s.wire === 'meter' ? [T('Voltmeter: ', 'Voltmeter: ') + signed(r.volts) + ' V', mint] : !r.runs ? [T('The motor does not turn', 'Motornya tidak berputar'), rose] : [T('Motor: ', 'Motor: ') + fmt(r.hours, 1) + T(' of ', ' dari ') + HOURS + T(' h', ' jam'), gold]],
+    note: (s) => s.wire === 'motor' ? { en: `Each strip weighs 20.00 g at the start. The motor takes 0.1 A and needs at least ${NEEDS.toFixed(1)} V. The strips are weighed again after ${HOURS} hours. Blue dots: electrons in the wire.`, id: `Setiap lempeng mula-mula 20,00 g. Motor memakai 0,1 A dan memerlukan paling sedikit ${NEEDS.toFixed(1).replace('.', ',')} V. Lempengnya ditimbang lagi setelah ${HOURS} jam. Titik biru: elektron di kabel.` }
+      : [s.left, s.right].includes('x') ? L('Against hydrogen, copper is at +0.34 V. X is one of these: cadmium −0.40 V, nickel −0.26 V, tin −0.14 V.', 'Terhadap hidrogen, tembaga berada di +0,34 V. X adalah salah satu dari ini: kadmium −0,40 V, nikel −0,26 V, timah −0,14 V.')
+      : L('Each metal stands in a solution of its own ions. The minus lead of the voltmeter is on the left metal, the plus lead on the right one. 25 °C, clean metals. Real magnesium and aluminium give less, because of their oxide skin.', 'Setiap logam berdiri dalam larutan ionnya sendiri. Kabel minus voltmeter ada di logam kiri, kabel plus di logam kanan. 25 °C, logam bersih. Magnesium dan aluminium sungguhan memberi lebih kecil karena lapisan oksidanya.'),
+    lab: {
+      title: L('Metals in line', 'Mengurutkan logam'),
+      predict: L('Zinc and copper give a voltage. Copper and silver give another. Can you say from these two what zinc and silver will give?', 'Seng dan tembaga memberi suatu tegangan. Tembaga dan perak memberi tegangan lain. Bisakah kamu menentukan dari keduanya berapa tegangan seng dan perak?'),
+      procedure: [
+        L('Measure zinc | copper and copper | silver. Predict zinc | silver, then measure it.', 'Ukur seng | tembaga dan tembaga | perak. Ramalkan seng | perak, lalu ukur.'),
+        L('Keep copper on the right and try every other metal on the left. Put all metals in order of their voltage. What does a minus sign mean?', 'Biarkan tembaga di kanan dan coba semua logam lain di kiri. Urutkan semua logam menurut tegangannya. Apa arti tanda minus?'),
+        L('Which two metals give about 2 V? Predict from your list and test.', 'Dua logam mana yang memberi sekitar 2 V? Ramalkan dari daftarmu dan uji.'),
+        L('Zinc | copper with the motor: which strip gets lighter, which heavier? Then swap the metals.', 'Seng | tembaga dengan motor: lempeng mana yang menjadi lebih ringan, mana yang lebih berat? Lalu tukar logamnya.'),
+        L('Metal X against copper: which metal is it?', 'Logam X dengan tembaga: logam apakah itu?'),
+        L('Copper on both sides. Then make the solution on the left ten times weaker, and again. What do you find?', 'Tembaga di kedua sisi. Lalu buat larutan di kiri sepuluh kali lebih encer, dan sekali lagi. Apa yang kamu temukan?'),
+      ],
+      columns: [{ ...column('left', L('Left', 'Kiri')), format: String }, { ...column('right', L('Right', 'Kanan')), format: String }, { ...column('V', L('Voltage (V)', 'Tegangan (V)')), format: signed }, column('gl', L('Left after 10 h (g)', 'Kiri setelah 10 jam (g)'), 2), column('gr', L('Right after 10 h (g)', 'Kanan setelah 10 jam (g)'), 2)],
+      graph: false,
+      measure: (s, r) => s.wire === 'motor' && !(r.runs && r.done) ? null : { left: name(s.left) + ', ' + strength(s.cl), right: name(s.right) + ', ' + strength(s.cr), V: s.wire === 'meter' ? r.volts : null, gl: s.wire === 'motor' ? r.left : null, gr: s.wire === 'motor' ? r.right : null },
+      conclude: L('How can you work out the voltage of any two metals from your list? Which metal loses mass, and where do its electrons go?', 'Bagaimana kamu menentukan tegangan dua logam mana pun dari daftarmu? Logam mana yang massanya berkurang, dan ke mana elektronnya pergi?'),
     },
   });
-  ctrlPanel.appendChild(lab.el);
-
-  const animator = loop((dt) => { t += dt; draw(); });
-  animator.start();
-  return () => { animator.stop(); cv.destroy(); };
 }

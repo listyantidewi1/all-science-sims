@@ -3,8 +3,8 @@ export default {
   subject: 'chemistry',
   title: { en: 'Electrolysis of Water', id: 'Elektrolisis Air' },
   description: {
-    en: 'Pass electric current through water and watch hydrogen bubble up at the cathode and oxygen at the anode in a 2:1 volume ratio. Faraday\'s laws connect total charge to moles of gas produced. Crank the current and you see the bubbles speed up; the math always agrees.',
-    id: 'Alirkan arus listrik melalui air dan amati hidrogen menggelembung di katoda dan oksigen di anoda dalam rasio volume 2:1. Hukum Faraday menghubungkan muatan total dengan mol gas. Naikkan arus dan gelembung mempercepat; matematika selalu cocok.',
+    en: 'Pass a current through water, read how much gas collects at each pole and test it with a burning stick. Then coat a plate with copper or silver, count electrons for each atom, and name an unknown metal from what the plate gains.',
+    id: 'Alirkan arus melalui air, baca berapa gas yang terkumpul di tiap kutub, dan uji dengan lidi menyala. Lalu lapisi pelat dengan tembaga atau perak, hitung elektron untuk tiap atom, dan kenali logam misterius dari pertambahan massa pelat.',
   },
   details: () => import('./details.js'),
   topics: ['electrochemistry'],

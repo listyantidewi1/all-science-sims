@@ -111,17 +111,17 @@ for (const id of [false, true]) {
     });
     test('decay can be sampled at zero and at exact half-lives', async ({page}) => {
       const stage = await open(page,'chemistry/radioactive-decay');
-      await setRange(stage,0,210);
+      // The ranges are: time passed (0 to 50 hours), nuclei at the start, sample number.
+      await setRange(stage,1,1000);
+      await setRange(stage,0,0);
       await record(stage);
-      const step = stage.getByRole('button',{name:/\+1/});
-      await expect(step).toBeVisible({timeout:1000});
-      await expect(table(stage).locator('td').nth(2)).toHaveText('210');
+      await expect(table(stage).locator('td').nth(6)).toHaveText('1000');
       for (let i=1; i<=4; i++) {
-        await step.click();
+        await setRange(stage,0,i*12);
         await record(stage);
         const cells = table(stage).locator('tr').last().locator('td');
-        await expect(cells.nth(1)).toHaveText(i*4 + local('.0',',0'));
-        expect(Number((await cells.nth(4).innerText()).replace(',','.'))).toBeCloseTo(210 / 2**i, 0);
+        await expect(cells.nth(3)).toHaveText(i*6 + local('.00',',00'));
+        expect(Math.abs(Number(await cells.nth(6).innerText()) - 1000 / 2**i)).toBeLessThan(60);
       }
     });
     test('memory accepts exactly one full answer per trial and separates directions', async ({page}) => {

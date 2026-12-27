@@ -1,28 +1,26 @@
 export default {
   objectives: {
     en: [
-      'Classify solutions as strong electrolytes, weak electrolytes or non-electrolytes from the brightness of a bulb and the current measured.',
-      'Relate conductivity to the concentration of free ions and explain why molecular solutes such as sugar and ethanol do not conduct.',
-      'Calculate the degree of ionisation α of a weak acid or base from its equilibrium constant and show that it rises as the solution is diluted.',
+      'Sort solutions by how well they conduct and explain the groups with particles.',
+      'Tell apart a weak electrolyte and a dilute one.',
+      'Estimate which share of an acid is split into ions.',
     ],
     id: [
-      'Menggolongkan larutan sebagai elektrolit kuat, elektrolit lemah, atau nonelektrolit dari nyala lampu dan arus yang terukur.',
-      'Menghubungkan daya hantar dengan konsentrasi ion bebas dan menjelaskan mengapa zat terlarut molekuler seperti gula dan etanol tidak menghantar.',
-      'Menghitung derajat ionisasi α asam atau basa lemah dari tetapan kesetimbangannya dan menunjukkan bahwa α naik ketika larutan diencerkan.',
+      'Mengelompokkan larutan menurut daya hantarnya dan menjelaskan kelompoknya dengan partikel.',
+      'Membedakan elektrolit lemah dari larutan encer.',
+      'Memperkirakan bagian asam yang terurai menjadi ion.',
     ],
   },
   tryThis: {
     en: [
-      'Keep c = 0.1 mol/L and step through all eight solutions. Which light the bulb brightly, which only dimly, and which not at all?',
-      'Compare HCl and acetic acid at the same concentration. Both are acids: why is the current about 80 times smaller for acetic acid?',
-      'For acetic acid, slide the concentration down from 1 to 0.001 mol/L and watch α. Does more ionisation mean more current?',
-      'Switch to pure water and read the ammeter. Why does tap water in a real bathroom still conduct dangerously well?',
+      'Which gives more current: acetic acid with 1 mol/L or hydrochloric acid with 0.001 mol/L? Which of them is the strong acid?',
+      'How many times better does tap water conduct than pure water?',
+      'Ammonia with the dissolved particles shown: how many of the 80 units are split at 0.001, 0.01 and 0.1 mol/L?',
     ],
     id: [
-      'Pertahankan c = 0,1 mol/L dan coba kedelapan larutan. Mana yang menyalakan lampu dengan terang, mana yang redup, dan mana yang tidak menyala?',
-      'Bandingkan HCl dan asam asetat pada konsentrasi yang sama. Keduanya asam: mengapa arus pada asam asetat sekitar 80 kali lebih kecil?',
-      'Untuk asam asetat, geser konsentrasi dari 1 ke 0,001 mol/L dan amati α. Apakah ionisasi yang lebih besar berarti arus lebih besar?',
-      'Pilih air murni dan baca amperemeter. Mengapa air keran di kamar mandi sungguhan tetap menghantar listrik dengan berbahaya?',
+      'Mana yang arusnya lebih besar: asam asetat 1 mol/L atau asam klorida 0,001 mol/L? Mana yang asam kuat?',
+      'Berapa kali lebih baik air keran menghantar dibandingkan air murni?',
+      'Amonia dengan partikel terlarut ditampilkan: berapa dari 80 satuan yang terurai pada 0,001; 0,01; dan 0,1 mol/L?',
     ],
   },
 
@@ -31,14 +29,14 @@ export default {
       en: [
         'A solid metal conducts because its electrons are free to move. A liquid conducts only if it contains charged particles that can move: ions. When a conductivity tester is dipped into a solution, cations drift towards the negative electrode and anions towards the positive one, and this movement of charge is the current that lights the bulb. Pure water contains only about 10⁻⁷ mol/L of H⁺ and OH⁻ from its own autoionisation, so it is a very poor conductor (κ ≈ 5.5 × 10⁻⁸ S/cm).',
         'Ionic compounds such as NaCl, and strong acids and bases such as HCl and NaOH, separate completely into ions when they dissolve: the degree of ionisation α is 1 and they are strong electrolytes. Weak acids and bases such as acetic acid and ammonia reach an equilibrium in which only a small fraction of molecules is ionised; for CH₃COOH with K_a = 1.8 × 10⁻⁵ at 0.1 mol/L, α is only 0.013. They are weak electrolytes and give a dim glow. Molecular compounds such as sucrose and ethanol dissolve as whole neutral molecules, produce no ions, and are non-electrolytes: the bulb stays dark however concentrated the solution.',
-        'The simulation models conductivity as κ = Λ°·α·c, where Λ° is the limiting molar conductivity of the dissolved ions (in S·cm²/mol) and c is the concentration in mol/cm³. The current through electrodes of area A at a separation d under a voltage V is I = κ·(A/d)·V. Doubling the concentration of a strong electrolyte roughly doubles the current. For a weak electrolyte the relationship is weaker: as c falls, α rises (Ostwald’s dilution law, K = cα²/(1 − α)), so the ion concentration α·c falls more slowly than c. In real solutions the molar conductivity also decreases slightly at high concentration because the ions hinder each other, an effect the simulation leaves out.',
-        'Not all ions are equally good at carrying current. Λ° depends on how fast an ion moves in the electric field: H⁺ (350 S·cm²/mol) and OH⁻ (198) are far faster than Na⁺ (50) or Cl⁻ (76) because they hop between water molecules rather than pushing through them. This is why 1 mol/L HCl gives a bigger current than 1 mol/L NaCl even though both are fully ionised. The ammeter in the simulation uses a logarithmic scale so that the nanoamps of pure water and the amps of concentrated acid fit on one dial.',
+        'The conductivity of a solution is κ = Λ·c, where Λ is the molar conductivity (in S·cm²/mol) and c the concentration in mol/cm³. The current through electrodes of area A at a distance d under a voltage V is I = κ·(A/d)·V; in the simulation A/d is 1 cm and V is 3 V. For salt, hydrochloric acid and sodium hydroxide the sim uses measured values. Ten times the concentration gives almost ten times the current, a little less, because crowded ions hinder each other. For a weak electrolyte the current grows much more slowly: as c falls, α rises (Ostwald’s dilution law, K = cα²/(1 − α)), so the ion concentration α·c falls more slowly than c.',
+        'Not all ions are equally good at carrying current. Λ° depends on how fast an ion moves in the electric field: H⁺ (350 S·cm²/mol) and OH⁻ (198) are far faster than Na⁺ (50) or Cl⁻ (76) because they hop between water molecules rather than pushing through them. This is why 1 mol/L HCl gives a bigger current than 1 mol/L NaCl even though both are fully ionised. In the simulation the currents range from less than a thousandth of a milliampere for pure water to about one ampere for strong acid.',
       ],
       id: [
         'Logam padat menghantar karena elektronnya bebas bergerak. Cairan hanya menghantar jika mengandung partikel bermuatan yang dapat bergerak: ion. Ketika alat uji daya hantar dicelupkan ke dalam larutan, kation bergerak menuju elektrode negatif dan anion menuju elektrode positif, dan perpindahan muatan inilah arus yang menyalakan lampu. Air murni hanya mengandung sekitar 10⁻⁷ mol/L H⁺ dan OH⁻ dari autoionisasinya, sehingga menjadi penghantar yang sangat buruk (κ ≈ 5,5 × 10⁻⁸ S/cm).',
         'Senyawa ion seperti NaCl, serta asam dan basa kuat seperti HCl dan NaOH, terurai sempurna menjadi ion ketika melarut: derajat ionisasi α = 1 dan semuanya elektrolit kuat. Asam dan basa lemah seperti asam asetat dan amonia mencapai kesetimbangan dengan hanya sebagian kecil molekul yang terionisasi; untuk CH₃COOH dengan K_a = 1,8 × 10⁻⁵ pada 0,1 mol/L, α hanya 0,013. Keduanya elektrolit lemah dan memberikan nyala redup. Senyawa molekuler seperti sukrosa dan etanol melarut sebagai molekul netral utuh, tidak menghasilkan ion, dan merupakan nonelektrolit: lampu tetap mati seberapa pun pekat larutannya.',
-        'Simulasi memodelkan daya hantar sebagai κ = Λ°·α·c, dengan Λ° hantaran molar batas ion-ion terlarut (dalam S·cm²/mol) dan c konsentrasi dalam mol/cm³. Arus melalui elektrode berluas A pada jarak d dengan tegangan V adalah I = κ·(A/d)·V. Menggandakan konsentrasi elektrolit kuat kira-kira menggandakan arus. Untuk elektrolit lemah hubungannya lebih lemah: saat c turun, α naik (hukum pengenceran Ostwald, K = cα²/(1 − α)), sehingga konsentrasi ion α·c turun lebih lambat daripada c. Dalam larutan nyata hantaran molar juga sedikit turun pada konsentrasi tinggi karena ion-ion saling menghambat, efek yang tidak dimasukkan dalam simulasi.',
-        'Tidak semua ion sama baiknya dalam membawa arus. Λ° bergantung pada seberapa cepat ion bergerak dalam medan listrik: H⁺ (350 S·cm²/mol) dan OH⁻ (198) jauh lebih cepat daripada Na⁺ (50) atau Cl⁻ (76) karena keduanya melompat antarmolekul air, bukan mendesak di antaranya. Itulah sebabnya HCl 1 mol/L memberikan arus lebih besar daripada NaCl 1 mol/L meskipun keduanya terionisasi sempurna. Amperemeter dalam simulasi memakai skala logaritmik agar nanoampere air murni dan ampere asam pekat muat dalam satu dial.',
+        'Daya hantar larutan adalah κ = Λ·c, dengan Λ hantaran molar (dalam S·cm²/mol) dan c konsentrasi dalam mol/cm³. Arus melalui elektrode seluas A pada jarak d dengan tegangan V adalah I = κ·(A/d)·V; dalam simulasi A/d sebesar 1 cm dan V 3 V. Untuk garam, asam klorida, dan natrium hidroksida, sim memakai nilai hasil pengukuran. Konsentrasi sepuluh kali lipat memberi arus hampir sepuluh kali lipat, sedikit kurang, karena ion yang berdesakan saling menghambat. Pada elektrolit lemah arusnya bertambah jauh lebih lambat: saat c turun, α naik (hukum pengenceran Ostwald, K = cα²/(1 − α)), sehingga konsentrasi ion α·c turun lebih lambat daripada c.',
+        'Tidak semua ion sama baiknya dalam membawa arus. Λ° bergantung pada seberapa cepat ion bergerak dalam medan listrik: H⁺ (350 S·cm²/mol) dan OH⁻ (198) jauh lebih cepat daripada Na⁺ (50) atau Cl⁻ (76) karena keduanya melompat antarmolekul air, bukan mendesak di antaranya. Itulah sebabnya HCl 1 mol/L memberikan arus lebih besar daripada NaCl 1 mol/L meskipun keduanya terionisasi sempurna. Dalam simulasi arusnya berkisar dari kurang dari seperseribu miliampere untuk air murni sampai sekitar satu ampere untuk asam kuat.',
       ],
     },
     figure: {
@@ -145,16 +143,88 @@ export default {
     questions: {
       en: [
         { q: 'A 0.10 mol/L solution of acetic acid (K_a = 1.8 × 10⁻⁵) is tested. Estimate α and the H⁺ concentration.', a: 'Using K = cα² for small α: α = √(1.8 × 10⁻⁵ / 0.10) = 0.0134, so [H⁺] = α·c ≈ 1.3 × 10⁻³ mol/L. Only about 1 molecule in 75 is ionised.' },
-        { q: '1.0 mol/L HCl and 1.0 mol/L NaCl both have α = 1. Why does HCl give roughly three times the current?', a: 'The current depends on ion mobility as well as number. H⁺ (Λ° ≈ 350 S·cm²/mol) moves about seven times faster than Na⁺ (≈50), so Λ° is 426 for HCl but only 126 for NaCl.' },
+        { q: '1.0 mol/L HCl and 1.0 mol/L NaCl both have α = 1. Why does HCl give almost four times the current?', a: 'The current depends on ion mobility as well as number. H⁺ (Λ° ≈ 350 S·cm²/mol) moves about seven times faster than Na⁺ (≈50), while Cl⁻ is in both. At 1 mol/L, Λ is 333 for HCl but only 86 for NaCl.' },
         { q: 'Sugar solution and salt solution look identical. Describe a quick test to tell them apart and explain the result at the particle level.', a: 'Dip a conductivity tester in each. The salt solution lights the bulb because NaCl separates into mobile Na⁺ and Cl⁻ ions; the sugar solution does not, because sucrose dissolves as neutral molecules that carry no charge.' },
         { q: 'When acetic acid is diluted tenfold, α increases about threefold. Does the current increase or decrease?', a: 'It decreases. The ion concentration is α·c: c drops by 10 while α rises only by about √10 ≈ 3.2, so α·c falls by a factor of about 3.' },
       ],
       id: [
         { q: 'Larutan asam asetat 0,10 mol/L (K_a = 1,8 × 10⁻⁵) diuji. Perkirakan α dan konsentrasi H⁺.', a: 'Dengan K = cα² untuk α kecil: α = √(1,8 × 10⁻⁵ / 0,10) = 0,0134, sehingga [H⁺] = α·c ≈ 1,3 × 10⁻³ mol/L. Hanya sekitar 1 dari 75 molekul yang terionisasi.' },
-        { q: 'HCl 1,0 mol/L dan NaCl 1,0 mol/L keduanya memiliki α = 1. Mengapa HCl memberikan arus sekitar tiga kali lebih besar?', a: 'Arus bergantung pada mobilitas ion, bukan hanya jumlahnya. H⁺ (Λ° ≈ 350 S·cm²/mol) bergerak sekitar tujuh kali lebih cepat daripada Na⁺ (≈50), sehingga Λ° HCl 426 sedangkan NaCl hanya 126.' },
+        { q: 'HCl 1,0 mol/L dan NaCl 1,0 mol/L keduanya memiliki α = 1. Mengapa HCl memberikan arus hampir empat kali lebih besar?', a: 'Arus bergantung pada mobilitas ion, bukan hanya jumlahnya. H⁺ (Λ° ≈ 350 S·cm²/mol) bergerak sekitar tujuh kali lebih cepat daripada Na⁺ (≈50), sedangkan Cl⁻ ada di keduanya. Pada 1 mol/L, Λ HCl 333 sedangkan NaCl hanya 86.' },
         { q: 'Larutan gula dan larutan garam tampak sama. Jelaskan uji cepat untuk membedakannya dan terangkan hasilnya pada tingkat partikel.', a: 'Celupkan alat uji daya hantar ke masing-masing. Larutan garam menyalakan lampu karena NaCl terurai menjadi ion Na⁺ dan Cl⁻ yang bergerak; larutan gula tidak, karena sukrosa melarut sebagai molekul netral yang tidak membawa muatan.' },
         { q: 'Ketika asam asetat diencerkan sepuluh kali, α naik sekitar tiga kali. Apakah arus naik atau turun?', a: 'Turun. Konsentrasi ion adalah α·c: c turun 10 kali sedangkan α hanya naik sekitar √10 ≈ 3,2 kali, sehingga α·c turun sekitar 3 kali.' },
       ],
+    },
+    quiz: {
+      en: [
+        { q: 'You dilute acetic acid from 0.1 to 0.01 mol/L. The current falls only to about a third, not to a tenth. Why?', options: [
+          { text: 'A larger share of the molecules is split', why: 'Yes. The share rises from about 1.3% to about 4%.', right: true },
+          { text: 'The water added carries the rest of the current', why: 'Test pure water: it carries almost nothing.' },
+          { text: 'The acid has become a strong acid', why: 'Most molecules are still whole. Show the particles.' },
+        ] },
+        { q: 'Sugar dissolves completely, even at 1 mol/L, but the lamp stays dark. Why?', options: [
+          { text: 'There is not enough sugar', why: 'Change the concentration: the current does not move.' },
+          { text: 'Its particles are whole molecules without charge', why: 'Yes. Without charged particles nothing carries the current.', right: true },
+          { text: 'Sugar blocks the electrons that swim through the water', why: 'No electrons swim through water, not even in salt solution.' },
+        ] },
+        { q: 'The conductivity of a river suddenly doubles. What can you say from this one measurement?', options: [
+          { text: 'Somebody has poured in a lot of sugar', why: 'Sugar would not show up at all.' },
+          { text: 'There are more ions in the water, but not which ones', why: 'Yes. For that you need another test.', right: true },
+          { text: 'The water has become acidic', why: 'It may be, but salt from a mine or fertiliser would do the same.' },
+        ] },
+      ],
+      id: [
+        { q: 'Kamu mengencerkan asam asetat dari 0,1 menjadi 0,01 mol/L. Arusnya hanya turun menjadi sekitar sepertiga, bukan sepersepuluh. Mengapa?', options: [
+          { text: 'Bagian molekul yang terurai menjadi lebih besar', why: 'Benar. Bagiannya naik dari sekitar 1,3% menjadi sekitar 4%.', right: true },
+          { text: 'Air yang ditambahkan menghantarkan sisa arusnya', why: 'Uji air murni: hampir tidak menghantar.' },
+          { text: 'Asamnya telah menjadi asam kuat', why: 'Kebanyakan molekulnya masih utuh. Tampilkan partikelnya.' },
+        ] },
+        { q: 'Gula larut sempurna, bahkan pada 1 mol/L, tetapi lampunya tetap gelap. Mengapa?', options: [
+          { text: 'Gulanya kurang banyak', why: 'Ubah konsentrasinya: arusnya tidak bergerak.' },
+          { text: 'Partikelnya molekul utuh tanpa muatan', why: 'Benar. Tanpa partikel bermuatan tidak ada yang membawa arus.', right: true },
+          { text: 'Gula menghalangi elektron yang berenang di air', why: 'Tidak ada elektron yang berenang di air, bahkan dalam larutan garam.' },
+        ] },
+        { q: 'Daya hantar sebuah sungai tiba-tiba menjadi dua kali lipat. Apa yang bisa kamu simpulkan dari satu pengukuran ini?', options: [
+          { text: 'Seseorang menuangkan banyak gula', why: 'Gula sama sekali tidak akan terlihat.' },
+          { text: 'Ada lebih banyak ion dalam air, tetapi belum tahu ion apa', why: 'Benar. Untuk itu diperlukan uji lain.', right: true },
+          { text: 'Airnya menjadi asam', why: 'Mungkin saja, tetapi garam dari tambang atau pupuk memberi hasil yang sama.' },
+        ] },
+      ],
+    },
+    teacher: {
+      en: {
+        goal: 'Pupils link the current to charged particles and keep “weak” apart from “dilute”.',
+        time: '45 to 60 minutes',
+        before: 'Dissolve salt in one glass and sugar in another. They look the same. Collect ideas for telling them apart without tasting.',
+        during: 'Keep the particle picture for the second step. First pupils sort by lamp and current and name the groups themselves.',
+        after: 'Put on the board: strong or weak, concentrated or dilute. Pupils find a solution from the lab for each of the four corners.',
+        answers: [
+          'Pure water 0.00016 mA, tap water 0.75 mA.',
+          'At 0.1 mol/L: hydrochloric acid 117, sodium hydroxide 66.3, table salt 32.0, acetic acid 1.56 and ammonia 1.09 mA. Sugar and alcohol: as pure water.',
+          'Table salt: 0.37, 3.55, 32.0 and 257 mA, so slightly less than ten times for each step.',
+          'Acetic acid: 0.15, 0.49, 1.56 and 4.96 mA, about three times for each step. About 10, 3, 1 and 0 of the 80 units are split.',
+          'X at 0.01 mol/L: 1.52 mA against 12.4 mA for hydrochloric acid, so about one molecule in eight is split. X is a weak acid (formic acid).',
+          'Try this 1: acetic acid (4.96 against 1.26 mA), but hydrochloric acid is the strong one. Try this 2: about 4,500 times. Try this 3: 10, 3 and 1.',
+        ],
+        listen: '“The electrons go through the salt water.” Ask what the red and green particles in the picture are, and which way each of them moves.',
+        oneDevice: 'Before each test the class shows with the hands: lamp dark, dim or bright. One pupil keeps the table on the board.',
+      },
+      id: {
+        goal: 'Siswa menghubungkan arus dengan partikel bermuatan dan membedakan “lemah” dari “encer”.',
+        time: '45 sampai 60 menit',
+        before: 'Larutkan garam di satu gelas dan gula di gelas lain. Keduanya tampak sama. Kumpulkan ide untuk membedakannya tanpa mencicipi.',
+        during: 'Simpan gambar partikel untuk langkah kedua. Mula-mula siswa mengelompokkan menurut lampu dan arus dan memberi nama kelompoknya sendiri.',
+        after: 'Tulis di papan: kuat atau lemah, pekat atau encer. Siswa mencari satu larutan dari lab untuk setiap pojok dari empat pojok itu.',
+        answers: [
+          'Air murni 0,00016 mA, air keran 0,75 mA.',
+          'Pada 0,1 mol/L: asam klorida 117, natrium hidroksida 66,3, garam dapur 32,0, asam asetat 1,56, dan amonia 1,09 mA. Gula dan alkohol: seperti air murni.',
+          'Garam dapur: 0,37; 3,55; 32,0; dan 257 mA, jadi sedikit kurang dari sepuluh kali setiap langkah.',
+          'Asam asetat: 0,15; 0,49; 1,56; dan 4,96 mA, sekitar tiga kali setiap langkah. Sekitar 10, 3, 1, dan 0 dari 80 satuan terurai.',
+          'X pada 0,01 mol/L: 1,52 mA dibanding 12,4 mA pada asam klorida, jadi sekitar satu dari delapan molekul terurai. X asam lemah (asam format).',
+          'Coba ini 1: asam asetat (4,96 dibanding 1,26 mA), tetapi asam kloridalah yang kuat. Coba ini 2: sekitar 4.500 kali. Coba ini 3: 10, 3, dan 1.',
+        ],
+        listen: '“Elektronnya lewat air garam.” Tanyakan apa partikel merah dan hijau di gambar, dan ke arah mana masing-masing bergerak.',
+        oneDevice: 'Sebelum tiap uji kelas menunjukkan dengan tangan: lampu gelap, redup, atau terang. Seorang siswa mengisi tabel di papan tulis.',
+      },
     },
   },
 };

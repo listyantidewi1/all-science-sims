@@ -499,3 +499,34 @@ Dewi warned that other agents might be working on this repo simultaneously and a
 5. Sources: published solubility tables, CRC ionisation energies, EFSA for benzoate, aspartame and caffeine. Amounts in the products are typical values.
 6. Old links: copper sulfate, mercury, ethanol and air are gone, as are the orbit animation and the card on addictive substances (its content is in the text). The lab tables have new storage names.
 7. Checked in tests/chemistry-measured-labs-2.spec.js. Counts: 166 complete, 132 labs without quiz or notes, 109 without a lab. Chemistry 19, 19, 7.
+
+### Chemistry labs, batch 3: Collision Theory, Radioactive Decay, Stoichiometry, Electrolysis
+
+1. Four more; 15 chemistry labs remain.
+2. All four are rebuilt with model.js and lib/experiment.js.
+3. Faults found. Collision Theory: the barrier went up to 200 while a typical collision had about 4,800 in the same units, so nearly every collision reacted and temperature, barrier and catalyst changed almost nothing; it was in English only. Radioactive Decay: pupils set the half-life themselves and the table printed the expected count. Stoichiometry: the sim marked the limiting reagent and did all calculations. Electrolysis: English only, a run of 90 s took 90 s, and the ratio was printed.
+4. New: collisions are elastic between hard disks with walls at temperature T, and the share of successful ones follows exp(−Eₐ/RT) within a few percent (ten runs together). Random numbers are rounded so that every browser shows the same run and the teacher answers hold. Radioactive Decay has four real isotopes and an unknown; Stoichiometry an unknown metal and bars in grams or moles; Electrolysis also deposits copper, silver and an unknown metal.
+5. Stoichiometry works from weighed masses; Limiting Reagent stays the lab that starts from moles and percent yield.
+6. src/lib/params.js applies `progress` last, because every other control rewinds the film. Copied links lost the film position before.
+7. Old links: ammonia, rust and the free half-life are gone. The lab tables have new storage names.
+8. Checked in tests/chemistry-measured-labs-3.spec.js; the decay test in tests/learning-evidence.spec.js follows the new controls. Counts: 170 complete, 128 labs without quiz or notes, 109 without a lab. Chemistry 23, 15, 7.
+
+### Chemistry labs, batch 4: Limiting Reagent, Molarity and Dilution, Titration, Le Chatelier
+
+1. Four more; 11 chemistry labs remain.
+2. All four are rebuilt with model.js and lib/experiment.js.
+3. Faults found. All four labs had tables and procedures in English only. Limiting Reagent printed the limiting reagent and every calculation. Molarity took solubility per litre of water as if it were per litre of solution (6.16 instead of about 5.4 mol/L for saturated salt) and printed every step. Titration drew the whole curve before any measurement and wrote "equivalence" in the table. Le Chatelier used invented constants with relative temperature and pressure, printed K, and cut amounts off at a limit, so atoms were lost.
+4. New: Limiting Reagent has an unknown recipe and a product that must be weighed; Molarity a meter that reads only up to 0.200 mol/L and an unknown stock solution; Titration vinegar and an unknown weak acid, and with an indicator only a colour; Le Chatelier three real reactions and an unknown one, with a change halfway through a film. The time in that film is a rough scale only.
+5. lib/experiment.js: a movable part can have `sideways: true`, which leaves up and down swipes to the page. Titration uses it for the point on the curve.
+6. Old links: the yield slider, free acid and base concentrations, the Ka slider and the relative temperature and pressure are gone. The lab tables have new storage names.
+7. Checked in tests/chemistry-measured-labs-4.spec.js. Counts: 174 complete, 124 labs without quiz or notes, 109 without a lab. Chemistry 27, 11, 7.
+
+### Chemistry labs, batch 5: Activation Energy, Electrolyte Conductivity, Hess's Law, Galvanic Cell
+
+1. Four more; 7 chemistry labs remain.
+2. All four are rebuilt with model.js and lib/experiment.js.
+3. Faults found. All four labs had tables and procedures in English only. Activation Energy printed the rate constant and had nothing to time. Electrolyte Conductivity named each solution strong or weak and printed the degree of ionisation and the formula with numbers. Hess's Law printed the wanted ΔH and had a button with the solution. Galvanic Cell printed every potential and the calculation, always showed a positive voltage in the picture but a sign in the table, and was in English only.
+4. New: Activation Energy times two flasks and has a hidden barrier; the ln(1/t) graph gives it. Electrolyte Conductivity uses measured molar conductivities for the strong ones and K for the weak ones, tap water, and an unlabelled weak acid. Hess's Law has a slider for each step (times 1 to 3, or reversed) and two more reactions, burning alcohol and graphite to diamond. Galvanic Cell has weaker solutions (Nernst), a motor that changes the masses, and nickel as metal X.
+5. Text corrected: in an alkaline battery the zinc is a powder inside, not the can.
+6. Old links: lithium, gold, the free concentration slider, the calculator of Hess's Law and barriers outside 75 to 100 kJ/mol are gone. The lab tables have new storage names.
+7. Checked in tests/chemistry-measured-labs-5.spec.js. Counts: 178 complete, 120 labs without quiz or notes, 109 without a lab. Chemistry 31, 7, 7.

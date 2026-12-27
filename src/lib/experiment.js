@@ -56,7 +56,7 @@ function drawing(ctx, w, h) {
 // `timeline.visible(state)` hides the film controls in a part of the lab where nothing moves.
 // `drag` makes a part of the picture movable: `handle(state, result, w, h)` gives { x, y, label } or nothing, and
 // `move(x, y, state, w, h)` the new values. They go through the controls, so the range and step stay the same.
-// A list of such objects gives several movable parts.
+// A list of such objects gives several movable parts. `sideways: true` leaves a finger that moves up or down to the page.
 // `live: true` is for a flow that never ends: `draw` gets the seconds that have passed as its fourth argument, and there is a
 // Pause button. With reduced motion it starts as a still picture.
 export function experiment(root, { id, fields, model, draw, describe, note, lab, timeline, live, limit, drag }) {
@@ -111,6 +111,7 @@ export function experiment(root, { id, fields, model, draw, describe, note, lab,
       return grips().filter(at=>far(at)<26).sort((a,b)=>far(a)-far(b))[0]?.id ?? null;
     },
     handles:grips,
+    sideways:parts.some(part=>part.sideways),
     onDrag(id,x,y) {
       const changes=parts[Number(id.slice(4))].move(x,y,state,cv.width,cv.height);
       fields.forEach((f,i)=>{ if (f.key in changes) inputs[i].apply(changes[f.key]); });

@@ -3,26 +3,26 @@
 export default {
   objectives: {
     en: [
-      'Convert grams ↔ moles using molar mass.',
-      'Identify the limiting reagent: the one with smallest "moles ÷ coefficient".',
-      'Compute theoretical yield in grams of product.',
+      'Find from masses how much of one substance reacts with another.',
+      'Turn grams into moles and compare them with the numbers in the equation.',
+      'Predict what runs out first and how much product forms.',
     ],
     id: [
-      'Mengonversi gram ↔ mol dengan massa molar.',
-      'Mengidentifikasi pereaksi pembatas: yang "mol ÷ koefisien" terkecil.',
-      'Menghitung hasil teoretis produk dalam gram.',
+      'Mencari dari massa berapa banyak suatu zat bereaksi dengan zat lain.',
+      'Mengubah gram menjadi mol dan membandingkannya dengan angka dalam persamaan reaksi.',
+      'Meramalkan mana yang habis lebih dulu dan berapa produk yang terbentuk.',
     ],
   },
   tryThis: {
     en: [
-      'Equal stoichiometric amounts — both run out together, no leftover.',
-      'One reactant in excess — the other limits the yield.',
-      'Try the burning-magnesium reaction (2 Mg + O₂ → 2 MgO).',
+      'How much oxygen burns 8 g of methane so that almost nothing is left over?',
+      'Burn 20 g of magnesium, of aluminium and of X, each with 60 g of oxygen. Which one takes up the most oxygen?',
+      'Make about 40 g of magnesium oxide with nothing left over. Which masses do you need?',
     ],
     id: [
-      'Jumlah stoikiometrik sama — kedua habis bersama, tanpa sisa.',
-      'Salah satu pereaksi berlebih — yang lain membatasi hasil.',
-      'Coba reaksi pembakaran magnesium (2 Mg + O₂ → 2 MgO).',
+      'Berapa oksigen yang membakar 8 g metana sehingga hampir tidak ada yang tersisa?',
+      'Bakar 20 g magnesium, aluminium, dan X, masing-masing dengan 60 g oksigen. Mana yang mengambil oksigen paling banyak?',
+      'Buat sekitar 40 g magnesium oksida tanpa sisa. Massa berapa yang kamu perlukan?',
     ],
   },
 
@@ -32,20 +32,20 @@ export default {
       en: [
         'A balanced chemical equation is a recipe that counts particles, not grams. CH₄ + 2 O₂ → CO₂ + 2 H₂O says that one molecule of methane reacts with two molecules of oxygen. Because molecules cannot be counted one by one, chemists count them in moles: one mole is 6.022 × 10²³ particles, and the molar mass M (in g/mol) tells you how many grams one mole of a substance weighs. Dividing a mass by the molar mass, n = m / M, converts a quantity you can weigh into a number of particles you can compare with the equation.',
         'When the amounts you have do not match the recipe, one reactant runs out first. If you have ten slices of bread and three slices of cheese, you can only make three sandwiches: the cheese limits. In chemistry the test is to divide the moles of each reactant by its coefficient in the equation; the reactant with the smallest result is the limiting reagent. Every other reactant is in excess, and some of it is still there when the reaction stops. The amount of product is fixed entirely by the limiting reagent.',
-        'The simulation does exactly this calculation. Choose a reaction and set the mass of each reactant with the sliders. The sim converts each mass to moles, computes moles ÷ coefficient, and marks the smallest value in red as the limiting reagent. Product moles are that smallest ratio multiplied by each product\'s coefficient, and product grams are moles × molar mass; this is the theoretical yield. The bar on each reactant card shows what fraction is consumed and what fraction is left over.',
-        'The sim assumes the reaction goes to completion and nothing is lost, which is why it reports a theoretical yield. Real reactions may stop at equilibrium (the Haber process does), lose product during separation, or follow side reactions, so the actual yield is lower; chemists report percent yield = actual ÷ theoretical × 100%. The sim also ignores impurities, reaction speed, temperature and pressure: it tells you only the maximum mass of product the atoms allow.',
+        'In the simulation you burn a metal or methane in a closed jar and weigh everything afterwards. The dashed outlines show what you put in, the filled bars what is there now. The mass of the whole jar never changes, because nothing gets in or out. The table tells you what is left over, so you can find out what was used up: mass before − mass after. Turn that into moles and the numbers of the equation appear. With the bars set to moles you can check your calculation: the bars then shrink in step with the coefficients.',
+        'The sim assumes that the reaction runs until one substance is completely used up and that nothing is lost. This is a good picture of a burning metal. Other reactions stop earlier at equilibrium (as in the Haber process), lose product during separation or have side reactions, so the actual yield is lower; chemists report percent yield = actual ÷ theoretical × 100%. Real magnesium burnt in air also reacts a little with nitrogen; the jar here holds only oxygen. Reaction speed, heat and pressure are left out. A metal burning in pure oxygen is dangerous and should only be shown by a teacher with very small amounts.',
       ],
       id: [
         'Persamaan reaksi yang setara adalah resep yang menghitung partikel, bukan gram. CH₄ + 2 O₂ → CO₂ + 2 H₂O berarti satu molekul metana bereaksi dengan dua molekul oksigen. Karena molekul tidak bisa dihitung satu per satu, kimiawan menghitungnya dalam mol: satu mol berisi 6,022 × 10²³ partikel, dan massa molar M (dalam g/mol) menyatakan berapa gram massa satu mol zat. Membagi massa dengan massa molar, n = m / M, mengubah jumlah yang bisa ditimbang menjadi jumlah partikel yang bisa dibandingkan dengan persamaan reaksi.',
         'Jika jumlah yang kamu miliki tidak sesuai resep, salah satu pereaksi akan habis lebih dulu. Dengan sepuluh lembar roti dan tiga lembar keju, kamu hanya bisa membuat tiga roti isi: kejunya yang membatasi. Dalam kimia, caranya adalah membagi mol tiap pereaksi dengan koefisiennya dalam persamaan; pereaksi dengan hasil bagi terkecil adalah pereaksi pembatas. Pereaksi lainnya berlebih, dan sebagian masih tersisa ketika reaksi berhenti. Jumlah produk sepenuhnya ditentukan oleh pereaksi pembatas.',
-        'Simulasi ini melakukan perhitungan tersebut. Pilih reaksi, lalu atur massa tiap pereaksi dengan slider. Simulasi mengubah tiap massa menjadi mol, menghitung mol ÷ koefisien, dan menandai nilai terkecil dengan warna merah sebagai pereaksi pembatas. Mol produk adalah rasio terkecil itu dikalikan koefisien tiap produk, dan gram produk adalah mol × massa molar; inilah hasil teoretis. Batang pada tiap kartu pereaksi menunjukkan bagian yang terpakai dan bagian yang tersisa.',
-        'Simulasi menganggap reaksi berlangsung tuntas tanpa kehilangan apa pun, sehingga yang dilaporkan adalah hasil teoretis. Reaksi nyata bisa berhenti pada kesetimbangan (seperti proses Haber), kehilangan produk saat pemisahan, atau mengalami reaksi samping, sehingga hasil nyatanya lebih rendah; kimiawan melaporkan persen hasil = hasil nyata ÷ hasil teoretis × 100%. Simulasi juga mengabaikan kemurnian zat, laju reaksi, suhu, dan tekanan: ia hanya memberi tahu massa produk maksimum yang dimungkinkan oleh atom-atom yang ada.',
+        'Di simulasi kamu membakar logam atau metana di wadah tertutup dan menimbang semuanya sesudahnya. Garis putus-putus menunjukkan yang kamu masukkan, batang berwarna menunjukkan yang ada sekarang. Massa seluruh wadah tidak pernah berubah, karena tidak ada yang masuk atau keluar. Tabel memberi tahu yang tersisa, sehingga kamu bisa mencari yang terpakai: massa sebelum − massa sesudah. Ubah menjadi mol, dan angka-angka dalam persamaan reaksi pun muncul. Jika batang diatur ke mol, kamu bisa memeriksa hitunganmu: batangnya menyusut sesuai koefisien.',
+        'Simulasi menganggap reaksi berjalan sampai salah satu zat habis dan tidak ada yang hilang. Ini gambaran yang baik untuk logam yang terbakar. Reaksi lain berhenti lebih awal pada kesetimbangan (seperti proses Haber), kehilangan produk saat pemisahan, atau memiliki reaksi samping, sehingga hasil nyatanya lebih rendah; kimiawan melaporkan persen hasil = hasil nyata ÷ hasil teoretis × 100%. Magnesium sungguhan yang dibakar di udara juga sedikit bereaksi dengan nitrogen; wadah di sini hanya berisi oksigen. Kecepatan reaksi, panas, dan tekanan diabaikan. Logam yang terbakar dalam oksigen murni berbahaya dan hanya boleh ditunjukkan guru dengan jumlah sangat kecil.',
       ],
     },
     figure: {
       caption: {
-        en: 'Worked example for the default setting: 10 g CH₄ and 30 g O₂. Each mass is converted to moles, divided by its coefficient, and the smaller value (O₂) sets the yield. Mass is conserved: 10 + 30 = 20.6 + 16.9 + 2.5.',
-        id: 'Contoh untuk pengaturan awal: 10 g CH₄ dan 30 g O₂. Tiap massa diubah ke mol, dibagi koefisiennya, dan nilai yang lebih kecil (O₂) menentukan hasil. Massa kekal: 10 + 30 = 20,6 + 16,9 + 2,5.',
+        en: 'Worked example: 10 g CH₄ and 30 g O₂. Each mass is converted to moles, divided by its coefficient, and the smaller value (O₂) sets the yield. Mass is conserved: 10 + 30 = 20.6 + 16.9 + 2.5.',
+        id: 'Contoh perhitungan: 10 g CH₄ dan 30 g O₂. Tiap massa diubah ke mol, dibagi koefisiennya, dan nilai yang lebih kecil (O₂) menentukan hasil. Massa kekal: 10 + 30 = 20,6 + 16,9 + 2,5.',
       },
       svg: (lang) => {
         const L = (en, id) => (lang === 'id' ? id : en);
@@ -123,13 +123,13 @@ export default {
     },
     misconceptions: {
       en: [
-        ['The reactant with the smaller mass is the limiting reagent.', 'Mass alone says nothing. In the default setting 30 g of O₂ is three times the mass of 10 g of CH₄, yet O₂ is limiting, because each CH₄ needs two O₂ and O₂ molecules are twice as heavy.'],
+        ['The reactant with the smaller mass is the limiting reagent.', 'Mass alone says nothing. With 10 g of CH₄ and 30 g of O₂, the oxygen has three times the mass of 10 g of CH₄, yet O₂ is limiting, because each CH₄ needs two O₂ and O₂ molecules are twice as heavy.'],
         ['The reactant with fewer moles is the limiting reagent.', 'You must divide by the coefficient first. In N₂ + 3 H₂ → 2 NH₃, 1 mol N₂ with 2 mol H₂ has more moles of H₂, but 2 ÷ 3 is smaller than 1 ÷ 1, so H₂ limits.'],
         ['The mass of product equals the total mass of reactants you put in.', 'Mass is conserved, but part of the excess reactant is left over unreacted. Product mass equals the mass of reactants actually consumed.'],
         ['Coefficients tell you how many grams to mix.', 'They give mole ratios. 2 Mg + O₂ needs 2 mol Mg (48.6 g) for 1 mol O₂ (32.0 g), nothing like a 2:1 ratio by mass.'],
       ],
       id: [
-        ['Pereaksi dengan massa lebih kecil adalah pereaksi pembatas.', 'Massa saja tidak menentukan. Pada pengaturan awal, 30 g O₂ tiga kali massa 10 g CH₄, tetapi O₂ justru pembatas, karena tiap CH₄ membutuhkan dua O₂ dan molekul O₂ dua kali lebih berat.'],
+        ['Pereaksi dengan massa lebih kecil adalah pereaksi pembatas.', 'Massa saja tidak menentukan. Jika 10 g CH₄ dibakar dengan 30 g O₂, massa oksigennya tiga kali massa CH₄, tetapi O₂ justru pembatas, karena tiap CH₄ membutuhkan dua O₂ dan molekul O₂ dua kali lebih berat.'],
         ['Pereaksi dengan mol lebih sedikit adalah pereaksi pembatas.', 'Harus dibagi koefisien dulu. Pada N₂ + 3 H₂ → 2 NH₃, 1 mol N₂ dengan 2 mol H₂ memiliki mol H₂ lebih banyak, tetapi 2 ÷ 3 lebih kecil daripada 1 ÷ 1, sehingga H₂ yang membatasi.'],
         ['Massa produk sama dengan total massa pereaksi yang dimasukkan.', 'Massa memang kekal, tetapi sebagian pereaksi berlebih tersisa tanpa bereaksi. Massa produk sama dengan massa pereaksi yang benar-benar terpakai.'],
         ['Koefisien menyatakan berapa gram yang harus dicampur.', 'Koefisien menyatakan perbandingan mol. 2 Mg + O₂ membutuhkan 2 mol Mg (48,6 g) untuk 1 mol O₂ (32,0 g), sama sekali bukan perbandingan massa 2:1.'],
@@ -160,6 +160,78 @@ export default {
         { q: 'Pada reaksi magnesium kamu membakar 24,3 g Mg (1,00 mol) dalam 32,0 g O₂ (1,00 mol). Mana yang membatasi, berapa MgO yang terbentuk, dan apa yang tersisa?', a: 'Mg: 1,00 ÷ 2 = 0,50; O₂: 1,00 ÷ 1 = 1,00, jadi Mg yang membatasi walaupun molnya sama. MgO = 2 × 0,50 = 1,00 mol = 40,3 g. Hanya 0,50 mol O₂ (16,0 g) yang terpakai, sehingga 16,0 g O₂ tersisa. Cek: 24,3 + 16,0 = 40,3 g.' },
         { q: 'Pertahankan CH₄ pada 10 g dan geser O₂ dari 10 g sampai 60 g. Mengapa hasil CO₂ berhenti naik pada titik tertentu, dan di mana titik itu?', a: 'Selama O₂ menjadi pembatas, lebih banyak O₂ berarti lebih banyak produk. Setelah O₂ cukup untuk semua CH₄, CH₄ menjadi pembatas dan O₂ tambahan hanya menambah sisa. Itu terjadi pada 0,623 mol CH₄ × 2 × 32,00 g/mol ≈ 39,9 g O₂, ketika hasil mendatar di 0,623 × 44,01 ≈ 27,4 g CO₂.' },
       ],
+    },
+    quiz: {
+      en: [
+        { q: 'Burn 24 g of magnesium with 32 g of oxygen. How much oxygen is used up?', options: [
+          { text: '15.8 g', why: 'Yes. 32 g − 16.2 g that is left over.', right: true },
+          { text: '16.2 g', why: 'That is what is left over.' },
+          { text: '12 g, because the equation says 2 to 1', why: 'The numbers count particles, not grams.' },
+        ] },
+        { q: '20 g of methane burns with 20 g of oxygen. What runs out first?', options: [
+          { text: 'Both together, because the masses are equal', why: 'Try it: 15 g of one of them are left.' },
+          { text: 'Methane, because it is the fuel', why: 'Being the fuel does not decide this. Divide moles by the coefficient.' },
+          { text: 'Oxygen', why: 'Yes. 20 g of methane would need 80 g.', right: true },
+        ] },
+        { q: 'Steel wool is weighed, burnt in air and weighed again. The scale shows more. Why?', options: [
+          { text: 'Fire adds mass', why: 'What was added is a substance, not fire.' },
+          { text: 'Oxygen from the air has joined the iron', why: 'Yes. In a closed jar the total would not change.', right: true },
+          { text: 'Hot iron is heavier', why: 'It weighs the same hot or cold.' },
+        ] },
+      ],
+      id: [
+        { q: 'Bakar 24 g magnesium dengan 32 g oksigen. Berapa oksigen yang terpakai?', options: [
+          { text: '15,8 g', why: 'Benar. 32 g − 16,2 g yang tersisa.', right: true },
+          { text: '16,2 g', why: 'Itu yang tersisa.' },
+          { text: '12 g, karena persamaannya berkata 2 banding 1', why: 'Angkanya menghitung partikel, bukan gram.' },
+        ] },
+        { q: '20 g metana dibakar dengan 20 g oksigen. Mana yang habis lebih dulu?', options: [
+          { text: 'Keduanya bersamaan, karena massanya sama', why: 'Cobalah: 15 g dari salah satunya tersisa.' },
+          { text: 'Metana, karena metana bahan bakarnya', why: 'Bukan itu yang menentukan. Bagi mol dengan koefisiennya.' },
+          { text: 'Oksigen', why: 'Benar. 20 g metana memerlukan 80 g.', right: true },
+        ] },
+        { q: 'Sabut baja ditimbang, dibakar di udara, lalu ditimbang lagi. Timbangan menunjukkan lebih besar. Mengapa?', options: [
+          { text: 'Api menambah massa', why: 'Yang ditambahkan adalah zat, bukan api.' },
+          { text: 'Oksigen dari udara bergabung dengan besi', why: 'Benar. Di wadah tertutup massa totalnya tidak akan berubah.', right: true },
+          { text: 'Besi panas lebih berat', why: 'Panas atau dingin massanya sama.' },
+        ] },
+      ],
+    },
+    teacher: {
+      en: {
+        goal: 'Pupils meet the mole as the tool that turns weighed masses into the numbers of the equation.',
+        time: '60 minutes',
+        before: 'Make pairs of one bolt and two nuts from a box. Let pupils weigh what they need for ten pairs instead of counting.',
+        during: 'Watch for pupils who read 2 : 1 as grams. Send them to their own table: did 24 g of magnesium take 12 g of oxygen?',
+        after: 'Go on with the lab “Limiting Reagent”, which starts from moles and adds percent yield.',
+        answers: [
+          '24 g of magnesium with 32 g of oxygen: 16.2 g of oxygen left, 39.8 g of magnesium oxide. 15.8 g of oxygen were used.',
+          'With 8 g of oxygen: 20.2 g of product and 11.8 g of magnesium left. With 16, 24 and 40 g the product stays at 39.8 g.',
+          '24 ÷ 24.3 = 0.99 mol of magnesium and 15.8 ÷ 32.0 = 0.49 mol of oxygen: 2 to 1.',
+          '54 g of aluminium is 2 mol, which needs 1.5 mol of oxygen: 48 g. It makes 102.0 g.',
+          'X: 7.3 g of oxygen used, 0.229 mol, so 0.459 mol of X; 30 ÷ 0.459 = 65 g/mol. X is zinc.',
+          'Try this 1: 32 g (0.1 g is left). Try this 2: aluminium, 17.8 g; magnesium 13.2 g, X 4.9 g. Try this 3: 24 g of magnesium and 16 g of oxygen.',
+        ],
+        listen: '“The smaller mass runs out first.” Ask for a test: 20 g of magnesium with 16 g of oxygen.',
+        oneDevice: 'Each group calculates the oxygen for a different mass of aluminium. Test the answers one by one; the group with the least left over wins.',
+      },
+      id: {
+        goal: 'Siswa mengenal mol sebagai alat yang mengubah massa hasil timbangan menjadi angka dalam persamaan reaksi.',
+        time: '60 menit',
+        before: 'Buat pasangan satu baut dan dua mur dari sebuah kotak. Minta siswa menimbang kebutuhan untuk sepuluh pasang, bukan menghitungnya.',
+        during: 'Perhatikan siswa yang membaca 2 : 1 sebagai gram. Arahkan ke tabel mereka sendiri: apakah 24 g magnesium mengambil 12 g oksigen?',
+        after: 'Lanjutkan dengan lab “Pereaksi Pembatas”, yang mulai dari mol dan menambahkan persen hasil.',
+        answers: [
+          '24 g magnesium dengan 32 g oksigen: tersisa 16,2 g oksigen, terbentuk 39,8 g magnesium oksida. Oksigen yang terpakai 15,8 g.',
+          'Dengan 8 g oksigen: 20,2 g produk dan 11,8 g magnesium tersisa. Dengan 16, 24, dan 40 g produknya tetap 39,8 g.',
+          '24 ÷ 24,3 = 0,99 mol magnesium dan 15,8 ÷ 32,0 = 0,49 mol oksigen: 2 banding 1.',
+          '54 g aluminium adalah 2 mol, yang memerlukan 1,5 mol oksigen: 48 g. Terbentuk 102,0 g.',
+          'X: oksigen terpakai 7,3 g, 0,229 mol, jadi X 0,459 mol; 30 ÷ 0,459 = 65 g/mol. X adalah seng.',
+          'Coba ini 1: 32 g (tersisa 0,1 g). Coba ini 2: aluminium, 17,8 g; magnesium 13,2 g, X 4,9 g. Coba ini 3: 24 g magnesium dan 16 g oksigen.',
+        ],
+        listen: '“Yang massanya lebih kecil habis lebih dulu.” Minta mereka mengujinya: 20 g magnesium dengan 16 g oksigen.',
+        oneDevice: 'Setiap kelompok menghitung oksigen untuk massa aluminium yang berbeda. Uji jawabannya satu per satu; kelompok dengan sisa paling sedikit menang.',
+      },
     },
   },
 };

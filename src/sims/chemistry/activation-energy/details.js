@@ -3,25 +3,26 @@
 export default {
   objectives: {
     en: [
-      'Apply Arrhenius: k = A exp(−Eₐ/RT).',
-      'See that catalysts lower Eₐ but leave ΔH alone.',
-      'Doubling temperature roughly multiplies rate by ~2 per 10°C.',
+      'Measure how strongly temperature changes the speed of a reaction.',
+      'Show that the speed depends on the barrier and not on the heat of reaction.',
+      'Find an activation energy from the slope of ln(1/t) against 1/T.',
     ],
     id: [
-      'Menerapkan Arrhenius: k = A exp(−Eₐ/RT).',
-      'Melihat katalis menurunkan Eₐ tetapi tidak mengubah ΔH.',
-      'Naikkan suhu — laju kira-kira ×2 per 10°C.',
+      'Mengukur seberapa kuat suhu mengubah kelajuan reaksi.',
+      'Menunjukkan bahwa kelajuan bergantung pada penghalang, bukan pada kalor reaksi.',
+      'Mencari energi aktivasi dari kemiringan ln(1/t) terhadap 1/T.',
     ],
-  },  tryThis: {
+  },
+  tryThis: {
     en: [
-      'High Eₐ — slow rate. Add catalyst → rate jumps an order of magnitude.',
-      'Crank temperature — Arrhenius rate climbs steeply.',
-      'Endothermic ΔH — products higher than reactants; barrier still applies.',
+      '35 °C without catalyst: compare a barrier of 75 with one of 100 kJ/mol. How long does each take?',
+      'Barrier 100 kJ/mol with the catalyst at 35 °C: which barrier without the catalyst gives the same time?',
+      'Reaction X at 35 °C: how many times faster is it with the catalyst?',
     ],
     id: [
-      'Eₐ tinggi — laju lambat. Tambah katalis → laju naik satu orde.',
-      'Naikkan suhu — laju Arrhenius naik tajam.',
-      'ΔH endotermik — produk lebih tinggi dari pereaksi; penghalang tetap berlaku.',
+      '35 °C tanpa katalis: bandingkan penghalang 75 dengan 100 kJ/mol. Berapa lama masing-masing?',
+      'Penghalang 100 kJ/mol dengan katalis pada 35 °C: penghalang berapa tanpa katalis yang memberi waktu sama?',
+      'Reaksi X pada 35 °C: berapa kali lebih cepat dengan katalis?',
     ],
   },
 
@@ -30,15 +31,15 @@ export default {
     background: {
       en: [
         'For a chemical reaction to happen, molecules must collide with enough energy to stretch and break existing bonds before new ones can form. The minimum energy needed is the activation energy, Eₐ, and the strained, half-rearranged arrangement at the top of the energy hill is the transition state. At any temperature, molecular energies are spread out, and only a small fraction of collisions carry at least Eₐ. That fraction is given by the Boltzmann factor exp(−Eₐ/RT), which is why the rate constant follows the Arrhenius equation k = A exp(−Eₐ/RT), where R = 8.314 J/(mol·K), T is the absolute temperature and A (the pre-exponential factor) counts how often collisions happen in the right orientation.',
-        'The simulation draws the energy profile of a one-step reaction: a reactant plateau on the left, a peak, and a product plateau on the right. Drag the peak, or move the Eₐ slider (10 to 200 kJ/mol), to raise or lower the barrier. Drag the product plateau, or move the ΔH slider (−80 to +80 kJ/mol), to set the enthalpy change: products below reactants means an exothermic reaction (ΔH negative, heat released), products above means endothermic. The temperature slider runs from 200 to 800 K, and the header reports k with A fixed at 10¹⁰ s⁻¹. Notice that ΔH does not appear in the Arrhenius equation at all: how fast a reaction goes depends on the height of the hill, not on where it ends.',
-        'Switching on the catalyst lowers the effective Eₐ by 30 kJ/mol in this model (never below 5 kJ/mol), and a dashed grey curve keeps the original barrier for comparison. A catalyst provides a different pathway, with a lower transition state, that the reactants can take; it is consumed in one step and regenerated in another, so it is not used up. Because the reactant and product energies are untouched, ΔH stays exactly the same, and the reverse reaction is speeded up by the same factor as the forward one. The effect is huge: at 298 K, lowering Eₐ by 30 kJ/mol multiplies k by exp(30000/(8.314 × 298)) ≈ 1.8 × 10⁵. The familiar rule that a rise of 10 °C roughly doubles the rate holds for Eₐ near 50 kJ/mol around room temperature.',
-        'The model is deliberately simple. It treats the reaction as a single elementary step with a fixed A, although A actually varies slowly with temperature and the catalyst would normally change it too. It reports a rate constant, not a rate: the actual rate also depends on concentrations, which the sim does not include. There is no reverse reaction or equilibrium, no entropy or Gibbs energy, and the smooth hill is just a drawn curve, not a calculated reaction coordinate. The 30 kJ/mol catalyst saving is a representative number, not a property of any particular catalyst.',
+        'The simulation shows the energy of a one-step reaction on the left: the start, the hill and the product. On the right two flasks with the same violet solution fade while the reaction runs. One stays at 25 °C without a catalyst, the other is yours. A clock measures the time t until half of the violet substance has reacted. A short time means a large rate constant, k = ln 2 ÷ t. The pre-exponential factor A is 10¹² s⁻¹ for every reaction in the sim. Notice that ΔH does not appear in the Arrhenius equation at all: how fast a reaction goes depends on the height of the hill, not on where it ends.',
+        'The catalyst in this model lowers Eₐ by 15 kJ/mol, and a dashed grey curve keeps the original hill for comparison. A catalyst provides a different pathway, with a lower transition state, that the reactants can take; it is consumed in one step and regenerated in another, so it is not used up. Because the energies at the start and at the end are untouched, ΔH stays exactly the same, and the reverse reaction is speeded up by the same factor as the forward one. The effect is large: at 298 K, lowering Eₐ by 15 kJ/mol multiplies k by exp(15000/(8.314 × 298)) ≈ 430. The familiar rule that a rise of 10 °C roughly doubles the rate holds for Eₐ near 50 kJ/mol. With 85 kJ/mol the factor is about three.',
+        'Taking logarithms turns the Arrhenius equation into a straight line: ln k = ln A − (Eₐ/R)·(1/T). Because k and 1/t differ only by the fixed factor ln 2, ln(1/t) against 1/T has the same slope, −Eₐ/R. That is how chemists find the barrier of a real reaction. The model is simple. It treats every reaction as a single step in which the half-time does not depend on the starting concentration, there is no reverse reaction, and A does not change with temperature or with the catalyst. The smooth hill is only a drawing, and the reactions are made up.',
       ],
       id: [
         'Agar reaksi kimia berlangsung, molekul harus bertumbukan dengan energi yang cukup untuk meregangkan dan memutus ikatan lama sebelum ikatan baru terbentuk. Energi minimum yang dibutuhkan disebut energi aktivasi, Eₐ, dan susunan tegang setengah-terbentuk di puncak bukit energi disebut keadaan transisi. Pada suhu berapa pun, energi molekul tersebar, dan hanya sebagian kecil tumbukan yang membawa energi sekurang-kurangnya Eₐ. Fraksi itu diberikan oleh faktor Boltzmann exp(−Eₐ/RT), sehingga tetapan laju mengikuti persamaan Arrhenius k = A exp(−Eₐ/RT), dengan R = 8,314 J/(mol·K), T suhu mutlak, dan A (faktor pra-eksponensial) menyatakan seberapa sering tumbukan terjadi dengan orientasi yang tepat.',
-        'Simulasi menggambar profil energi reaksi satu tahap: dataran pereaksi di kiri, puncak, dan dataran produk di kanan. Seret puncaknya, atau geser slider Eₐ (10 sampai 200 kJ/mol), untuk menaikkan atau menurunkan penghalang. Seret dataran produk, atau geser slider ΔH (−80 sampai +80 kJ/mol), untuk mengatur perubahan entalpi: produk di bawah pereaksi berarti reaksi eksotermik (ΔH negatif, melepas kalor), produk di atas berarti endotermik. Slider suhu berjalan dari 200 sampai 800 K, dan panel atas menampilkan k dengan A ditetapkan 10¹⁰ s⁻¹. Perhatikan bahwa ΔH sama sekali tidak muncul dalam persamaan Arrhenius: seberapa cepat reaksi berjalan bergantung pada tinggi bukitnya, bukan pada tempat berakhirnya.',
-        'Mengaktifkan katalis menurunkan Eₐ efektif sebesar 30 kJ/mol dalam model ini (tidak pernah di bawah 5 kJ/mol), dan kurva abu-abu putus-putus mempertahankan penghalang semula sebagai pembanding. Katalis menyediakan jalur lain dengan keadaan transisi yang lebih rendah; katalis dipakai pada satu tahap dan dihasilkan kembali pada tahap lain, sehingga tidak habis. Karena energi pereaksi dan produk tidak tersentuh, ΔH tetap sama persis, dan reaksi balik dipercepat dengan faktor yang sama seperti reaksi maju. Pengaruhnya sangat besar: pada 298 K, menurunkan Eₐ sebesar 30 kJ/mol melipatgandakan k sebesar exp(30000/(8,314 × 298)) ≈ 1,8 × 10⁵. Aturan praktis bahwa kenaikan 10 °C kira-kira menggandakan laju berlaku untuk Eₐ sekitar 50 kJ/mol di sekitar suhu kamar.',
-        'Modelnya sengaja dibuat sederhana. Reaksi dianggap satu tahap elementer dengan A tetap, padahal A sebenarnya berubah perlahan terhadap suhu dan biasanya juga diubah oleh katalis. Yang dilaporkan adalah tetapan laju, bukan laju: laju sesungguhnya juga bergantung pada konsentrasi, yang tidak ada dalam simulasi. Tidak ada reaksi balik atau kesetimbangan, tidak ada entropi atau energi Gibbs, dan bukit mulus itu hanya kurva gambar, bukan koordinat reaksi hasil perhitungan. Penurunan 30 kJ/mol oleh katalis hanyalah angka perwakilan, bukan sifat katalis tertentu.',
+        'Simulasi menunjukkan energi reaksi satu tahap di sebelah kiri: keadaan awal, bukit, dan produk. Di kanan, dua labu dengan larutan ungu yang sama memudar selama reaksi berjalan. Satu labu tetap pada 25 °C tanpa katalis, yang lain milikmu. Jam mengukur waktu t sampai separuh zat ungu bereaksi. Waktu yang singkat berarti tetapan laju yang besar, k = ln 2 ÷ t. Faktor pra-eksponensial A adalah 10¹² s⁻¹ untuk semua reaksi di sim ini. Perhatikan bahwa ΔH sama sekali tidak muncul dalam persamaan Arrhenius: seberapa cepat reaksi berjalan bergantung pada tinggi bukitnya, bukan pada tempat berakhirnya.',
+        'Katalis dalam model ini menurunkan Eₐ sebesar 15 kJ/mol, dan kurva putus-putus abu-abu menunjukkan bukit semula sebagai pembanding. Katalis menyediakan jalur lain dengan keadaan transisi yang lebih rendah; ia terpakai pada satu tahap dan terbentuk kembali pada tahap lain, sehingga tidak habis. Karena energi awal dan akhirnya tidak tersentuh, ΔH tetap sama persis, dan reaksi balik dipercepat dengan faktor yang sama seperti reaksi maju. Pengaruhnya besar: pada 298 K, menurunkan Eₐ sebesar 15 kJ/mol melipatgandakan k sebesar exp(15000/(8,314 × 298)) ≈ 430. Aturan praktis bahwa kenaikan 10 °C kira-kira menggandakan laju berlaku untuk Eₐ sekitar 50 kJ/mol. Dengan 85 kJ/mol faktornya sekitar tiga.',
+        'Dengan logaritma, persamaan Arrhenius menjadi garis lurus: ln k = ln A − (Eₐ/R)·(1/T). Karena k dan 1/t hanya berbeda faktor tetap ln 2, ln(1/t) terhadap 1/T memiliki kemiringan yang sama, −Eₐ/R. Begitulah kimiawan mencari penghalang reaksi sungguhan. Modelnya sederhana. Setiap reaksi dianggap satu tahap dengan waktu paruh yang tidak bergantung pada konsentrasi awal, tidak ada reaksi balik, dan A tidak berubah oleh suhu maupun katalis. Bukit mulus itu hanya gambar, dan reaksinya rekaan.',
       ],
     },
     figure: {
@@ -145,15 +146,85 @@ export default {
     },
     questions: {
       en: [
-        { q: 'With Eₐ = 50 kJ/mol, by what factor does k change when T rises from 298 K to 308 K?', a: 'k₂/k₁ = exp[(Eₐ/R)(1/T₁ − 1/T₂)] = exp[(50000/8.314)(1/298 − 1/308)] = exp(6014 × 1.09 × 10⁻⁴) = exp(0.655) ≈ 1.9. That is the "doubling per 10 °C" rule of thumb, and you can confirm it by reading k off the sim at both temperatures.' },
-        { q: 'A reaction has Eₐ = 60 kJ/mol and ΔH = +40 kJ/mol (endothermic). What is the activation energy of the reverse reaction?', a: 'The reverse reaction starts at the product level and must climb to the same transition state, so Eₐ(reverse) = Eₐ(forward) − ΔH = 60 − 40 = 20 kJ/mol. For an endothermic reaction the reverse barrier is always smaller. Set these values in the sim and read the two heights off the diagram.' },
-        { q: 'You turn on the catalyst. Does the displayed ΔH change, and should it?', a: 'No, and it should not. ΔH is the difference between the product and reactant energy levels, which the catalyst does not touch; it only lowers the peak between them. The dashed curve shows the old barrier and the new green curve ends at exactly the same product level.' },
+        { q: 'With Eₐ = 50 kJ/mol, by what factor does k change when T rises from 298 K to 308 K?', a: 'k₂/k₁ = exp[(Eₐ/R)(1/T₁ − 1/T₂)] = exp[(50000/8.314)(1/298 − 1/308)] = exp(6014 × 1.09 × 10⁻⁴) = exp(0.655) ≈ 1.9. That is the "doubling per 10 °C" rule of thumb. The barriers in the sim are higher, so there you find larger factors.' },
+        { q: 'A reaction has Eₐ = 60 kJ/mol and ΔH = +40 kJ/mol (endothermic). What is the activation energy of the reverse reaction?', a: 'The reverse reaction starts at the product level and must climb to the same transition state, so Eₐ(reverse) = Eₐ(forward) − ΔH = 60 − 40 = 20 kJ/mol. For an endothermic reaction the reverse barrier is always smaller.' },
+        { q: 'You add the catalyst. Does ΔH change, and should it?', a: 'No, and it should not. ΔH is the difference between the product and reactant energy levels, which the catalyst does not touch; it only lowers the peak between them. The dashed curve shows the old barrier and the new green curve ends at exactly the same product level.' },
       ],
       id: [
-        { q: 'Dengan Eₐ = 50 kJ/mol, berapa kali k berubah ketika T naik dari 298 K ke 308 K?', a: 'k₂/k₁ = exp[(Eₐ/R)(1/T₁ − 1/T₂)] = exp[(50000/8,314)(1/298 − 1/308)] = exp(6014 × 1,09 × 10⁻⁴) = exp(0,655) ≈ 1,9. Itulah aturan praktis "menggandakan tiap 10 °C", dan kamu bisa memastikannya dengan membaca k di simulasi pada kedua suhu.' },
-        { q: 'Suatu reaksi memiliki Eₐ = 60 kJ/mol dan ΔH = +40 kJ/mol (endotermik). Berapa energi aktivasi reaksi baliknya?', a: 'Reaksi balik berangkat dari tingkat produk dan harus mendaki ke keadaan transisi yang sama, jadi Eₐ(balik) = Eₐ(maju) − ΔH = 60 − 40 = 20 kJ/mol. Untuk reaksi endotermik, penghalang baliknya selalu lebih kecil. Atur nilai ini di simulasi dan bacalah kedua tingginya pada diagram.' },
-        { q: 'Kamu mengaktifkan katalis. Apakah ΔH yang ditampilkan berubah, dan haruskah berubah?', a: 'Tidak, dan memang tidak seharusnya. ΔH adalah selisih tingkat energi produk dan pereaksi, yang tidak disentuh katalis; katalis hanya menurunkan puncak di antara keduanya. Kurva putus-putus menunjukkan penghalang lama dan kurva hijau yang baru berakhir tepat di tingkat produk yang sama.' },
+        { q: 'Dengan Eₐ = 50 kJ/mol, berapa kali k berubah ketika T naik dari 298 K ke 308 K?', a: 'k₂/k₁ = exp[(Eₐ/R)(1/T₁ − 1/T₂)] = exp[(50000/8,314)(1/298 − 1/308)] = exp(6014 × 1,09 × 10⁻⁴) = exp(0,655) ≈ 1,9. Itulah aturan praktis "menggandakan tiap 10 °C". Penghalang di sim lebih tinggi, jadi di sana faktornya lebih besar.' },
+        { q: 'Suatu reaksi memiliki Eₐ = 60 kJ/mol dan ΔH = +40 kJ/mol (endotermik). Berapa energi aktivasi reaksi baliknya?', a: 'Reaksi balik berangkat dari tingkat produk dan harus mendaki ke keadaan transisi yang sama, jadi Eₐ(balik) = Eₐ(maju) − ΔH = 60 − 40 = 20 kJ/mol. Untuk reaksi endotermik, penghalang baliknya selalu lebih kecil.' },
+        { q: 'Kamu menambahkan katalis. Apakah ΔH berubah, dan haruskah berubah?', a: 'Tidak, dan memang tidak seharusnya. ΔH adalah selisih tingkat energi produk dan pereaksi, yang tidak disentuh katalis; katalis hanya menurunkan puncak di antara keduanya. Kurva putus-putus menunjukkan penghalang lama dan kurva hijau yang baru berakhir tepat di tingkat produk yang sama.' },
       ],
+    },
+    quiz: {
+      en: [
+        { q: 'Barrier 85 kJ/mol, 35 °C: change ΔH from −60 to +40 kJ/mol. What happens to the time?', options: [
+          { text: 'It gets longer, because no heat is given off', why: 'Play both films. The clock stops at the same moment.' },
+          { text: 'It stays the same, about 3 minutes', why: 'Yes. The particles must get over the hill; what comes after it does not matter.', right: true },
+          { text: 'It gets shorter, because the product lies higher', why: 'The top of the hill has not moved.' },
+        ] },
+        { q: 'With the catalyst at 35 °C the time falls from about 181 s to about 0.5 s. What did the catalyst change?', options: [
+          { text: 'It made the solution hotter', why: 'The temperature is still 35 °C.' },
+          { text: 'It lowered the energy of the product', why: 'Compare the ends of the dashed and the green curve.' },
+          { text: 'It opened a way with a lower barrier', why: 'Yes. Start and product stay where they are.', right: true },
+        ] },
+        { q: 'A reaction gets three times faster for every 10 °C. At 25 °C it takes 90 minutes. How long at 5 °C?', options: [
+          { text: '10 minutes', why: 'In the cold it takes longer, not shorter.' },
+          { text: '270 minutes', why: 'That is right for 15 °C. There is another step of ten degrees.' },
+          { text: '810 minutes', why: 'Yes. Two steps of ten degrees: 90 × 3 × 3.', right: true },
+        ] },
+      ],
+      id: [
+        { q: 'Penghalang 85 kJ/mol, 35 °C: ubah ΔH dari −60 menjadi +40 kJ/mol. Apa yang terjadi pada waktunya?', options: [
+          { text: 'Menjadi lebih lama, karena tidak ada kalor yang dilepas', why: 'Putar kedua filmnya. Jamnya berhenti pada saat yang sama.' },
+          { text: 'Tetap sama, sekitar 3 menit', why: 'Benar. Partikel harus melewati bukitnya; apa yang ada sesudahnya tidak berpengaruh.', right: true },
+          { text: 'Menjadi lebih singkat, karena produknya lebih tinggi', why: 'Puncak bukitnya tidak bergeser.' },
+        ] },
+        { q: 'Dengan katalis pada 35 °C waktunya turun dari sekitar 181 s menjadi sekitar 0,5 s. Apa yang diubah katalis?', options: [
+          { text: 'Membuat larutannya lebih panas', why: 'Suhunya tetap 35 °C.' },
+          { text: 'Menurunkan energi produknya', why: 'Bandingkan ujung kurva putus-putus dan kurva hijau.' },
+          { text: 'Membuka jalan dengan penghalang lebih rendah', why: 'Benar. Keadaan awal dan produknya tetap di tempatnya.', right: true },
+        ] },
+        { q: 'Suatu reaksi menjadi tiga kali lebih cepat setiap 10 °C. Pada 25 °C perlu 90 menit. Berapa lama pada 5 °C?', options: [
+          { text: '10 menit', why: 'Dalam keadaan dingin waktunya lebih lama, bukan lebih singkat.' },
+          { text: '270 menit', why: 'Itu benar untuk 15 °C. Masih ada satu langkah sepuluh derajat lagi.' },
+          { text: '810 menit', why: 'Benar. Dua langkah sepuluh derajat: 90 × 3 × 3.', right: true },
+        ] },
+      ],
+    },
+    teacher: {
+      en: {
+        goal: 'Pupils find that the height of the barrier and the temperature decide the speed, while the heat of reaction does not.',
+        time: '60 minutes',
+        before: 'Show a match. It gives off much heat when it burns, but it lies in the box for years. Ask what it is waiting for.',
+        during: 'Every group changes one thing at a time and writes down a guess before the film. For reaction X, share out the temperatures and collect the points.',
+        after: 'Return to the match. Where is it on the hill, and what does striking it do?',
+        answers: [
+          'Barrier 85 kJ/mol: 550 s at 25 °C (9.2 min), 181 s at 35, 63.6 s at 45 and 23.9 s at 55 °C. The factor is 3.0, then 2.8, then 2.7.',
+          'Changing ΔH does not change the time.',
+          'Catalyst at 35 °C: 0.516 s, 350 times faster. Without it, 75 °C gives 3.98 s, still slower.',
+          'X: 33,700 s at 15 °C, 2,780 s at 35, 311 s at 55 and 44.8 s at 75 °C. The slope is about −11.1 thousand kelvin, so Eₐ is about 92 kJ/mol.',
+          'Try this 1: 3.6 s and 63,200 s (almost 18 hours). Try this 2: 85 kJ/mol. Try this 3: 350 times (7.9 s instead of 2,780 s).',
+        ],
+        listen: '“It gives off a lot of heat, so it is fast.” Ask these pupils to test it with the second step of the lab.',
+        oneDevice: 'Treat it as a race. Before each film, pupils stand left or right for the flask that will fade first, and call out how many times faster it will be.',
+      },
+      id: {
+        goal: 'Siswa menemukan bahwa tinggi penghalang dan suhu menentukan kelajuan, sedangkan kalor reaksi tidak.',
+        time: '60 menit',
+        before: 'Tunjukkan korek api. Saat terbakar ia melepas banyak kalor, tetapi bisa bertahun-tahun di kotaknya. Tanyakan apa yang ditunggunya.',
+        during: 'Setiap kelompok mengubah satu hal saja dan menuliskan dugaan sebelum film. Untuk reaksi X, bagi suhunya dan kumpulkan titik-titiknya.',
+        after: 'Kembali ke korek api. Di mana posisinya pada bukit, dan apa yang dilakukan saat digesek?',
+        answers: [
+          'Penghalang 85 kJ/mol: 550 s pada 25 °C (9,2 menit), 181 s pada 35, 63,6 s pada 45, dan 23,9 s pada 55 °C. Faktornya 3,0, lalu 2,8, lalu 2,7.',
+          'Mengubah ΔH tidak mengubah waktunya.',
+          'Katalis pada 35 °C: 0,516 s, 350 kali lebih cepat. Tanpa katalis, 75 °C memberi 3,98 s, masih lebih lambat.',
+          'X: 33.700 s pada 15 °C, 2.780 s pada 35, 311 s pada 55, dan 44,8 s pada 75 °C. Kemiringannya sekitar −11,1 ribu kelvin, jadi Eₐ sekitar 92 kJ/mol.',
+          'Coba ini 1: 3,6 s dan 63.200 s (hampir 18 jam). Coba ini 2: 85 kJ/mol. Coba ini 3: 350 kali (7,9 s, bukan 2.780 s).',
+        ],
+        listen: '“Kalornya banyak, jadi cepat.” Minta siswa ini mengujinya dengan langkah kedua lab.',
+        oneDevice: 'Jadikan balapan. Sebelum tiap film, siswa berdiri di kiri atau kanan sesuai labu yang akan memudar lebih dulu, lalu menyebutkan berapa kali lebih cepat.',
+      },
     },
   },
 };

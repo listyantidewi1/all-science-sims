@@ -1,28 +1,26 @@
 export default {
   objectives: {
     en: [
-      'Calculate molarity from mass, molar mass and volume using n = m/Mr and M = n/V.',
-      'Predict how the molarity changes when the same mass is dissolved in a different volume.',
-      'Use M₁V₁ = M₂V₂ to plan a dilution and explain why the number of moles stays the same.',
+      'Calculate the mass needed for a solution of a given molarity.',
+      'Predict the molarity after a dilution.',
+      'Find the strength of a solution that is too strong to be measured directly.',
     ],
     id: [
-      'Menghitung molaritas dari massa, massa molar, dan volume dengan n = m/Mr dan M = n/V.',
-      'Memprediksi perubahan molaritas jika massa yang sama dilarutkan dalam volume yang berbeda.',
-      'Menggunakan M₁V₁ = M₂V₂ untuk merancang pengenceran dan menjelaskan mengapa jumlah mol tidak berubah.',
+      'Menghitung massa yang diperlukan untuk larutan dengan molaritas tertentu.',
+      'Meramalkan molaritas setelah pengenceran.',
+      'Menemukan kepekatan larutan yang terlalu pekat untuk diukur langsung.',
     ],
   },
   tryThis: {
     en: [
-      'Set 5.85 g of NaCl in 1000 mL. What is M? Now keep the mass and pick the 250 mL flask — M should be exactly 4× bigger.',
-      'Switch to CuSO₄ and raise the mass slowly. At what molarity does the blue become hard to see through?',
-      'Make a 1.00 mol/L CuSO₄ stock (how many grams in 500 mL?). Pipette 25 mL into 250 mL and compare the colour of the two flasks.',
-      'Pick the 100 mL flask and keep piling on NaCl until the "Saturated" warning appears (above 36 g). Why does M stop rising?',
+      'Table salt in the 250 mL flask: which mass brings the reading closest to 0.100 mol/L?',
+      'Put 50 g of table salt into the 100 mL flask and look at the bottom. Then try the 250 mL flask.',
+      'Dissolve 8.0 g of copper sulfate in 500 mL and dilute it to 0.0050 mol/L. Find two different ways.',
     ],
     id: [
-      'Atur 5,85 g NaCl dalam 1000 mL. Berapa M? Pertahankan massa dan pilih labu 250 mL — M seharusnya tepat 4× lebih besar.',
-      'Ganti ke CuSO₄ dan naikkan massa perlahan. Pada molaritas berapa warna biru mulai sulit ditembus pandang?',
-      'Buat larutan induk CuSO₄ 1,00 mol/L (berapa gram dalam 500 mL?). Pipet 25 mL ke labu 250 mL dan bandingkan warna kedua labu.',
-      'Pilih labu 100 mL dan terus tambah NaCl sampai peringatan "Jenuh" muncul (di atas 36 g). Mengapa M berhenti naik?',
+      'Garam dapur di labu 250 mL: massa berapa yang membuat bacaan paling dekat dengan 0,100 mol/L?',
+      'Masukkan 50 g garam dapur ke labu 100 mL dan lihat dasarnya. Lalu coba labu 250 mL.',
+      'Larutkan 8,0 g tembaga sulfat dalam 500 mL dan encerkan menjadi 0,0050 mol/L. Cari dua cara yang berbeda.',
     ],
   },
 
@@ -30,15 +28,15 @@ export default {
     background: {
       en: [
         'Chemists need a way to say how much substance is in a given amount of solution, because reactions happen between particles, not between grams or millilitres. Molarity (symbol M, unit mol/L or mol dm⁻³) is the number of moles of solute dissolved in one litre of solution: M = n/V. The moles come from the mass you weigh out and the molar mass from the periodic table, n = m/Mr. For example 5.85 g of NaCl (Mr = 58.44 g/mol) is 0.100 mol; dissolved and made up to 1.000 L it gives a 0.100 mol/L solution.',
-        'A volumetric flask is the tool for this. It has a single calibration mark on its narrow neck, so filling exactly to the mark gives a known total volume (100, 250, 500 or 1000 mL in this simulation) with a precision of about 0.1%. Notice that V is the volume of the whole solution, not the volume of water you add: the solute itself takes up a little space, which is why you dissolve first and then top up to the mark.',
-        'Diluting means adding solvent to a measured portion of a stock solution. A pipette removes V₁ of stock containing n = M₁V₁ moles of solute; those moles are then spread through a larger volume V₂, so the new molarity is M₂ = M₁V₁/V₂. The product MV is simply the number of moles, so the rule is often written as M₁V₁ = M₂V₂. The simulation tracks the molarity continuously as water is added, and you can see the colour of a copper(II) sulfate solution fade exactly as the formula predicts.',
-        'Colour intensity is a real, measurable sign of concentration: the Beer–Lambert law says absorbance is proportional to molarity, which is how a colorimeter measures unknown concentrations. For colourless solutes such as NaCl or glucose the simulation shows the dissolved particles as dots whose density is proportional to M. There is also an upper limit: at 20 °C only about 360 g of NaCl or 200 g of CuSO₄ dissolve per litre of water, and beyond that the solution is saturated and extra solid simply sits on the bottom.',
+        'A volumetric flask is the tool for this. It has a single calibration mark on its narrow neck, so filling exactly to the mark gives a known total volume (100, 250, 500 or 1000 mL in this simulation) with a precision of about 0.1%. Notice that V is the volume of the whole solution, not the volume of water you add: the solute itself takes up a little space, which is why you dissolve first and then top up to the mark. The masses in the simulation are for copper sulfate without water, a white powder with 159.6 g/mol. The usual blue crystals, CuSO₄·5H₂O, contain water and have 249.7 g/mol, so you would need more of them.',
+        'Diluting means adding solvent to a measured portion of a stock solution. A pipette removes V₁ of stock containing n = M₁V₁ moles of solute; those moles are then spread through a larger volume V₂, so the new molarity is M₂ = M₁V₁/V₂. The product MV is simply the number of moles, so the rule is often written as M₁V₁ = M₂V₂. The meter in the simulation reads only up to 0.200 mol/L. A stronger solution must be diluted first; from the reading and the two volumes you calculate back to the strong one. Real laboratories do the same.',
+        'Colour intensity is a real, measurable sign of concentration: the Beer–Lambert law says absorbance is proportional to molarity, which is how a colorimeter measures unknown concentrations. For colourless solutes such as NaCl or glucose the simulation shows the dissolved particles as dots whose density is proportional to M. There is also an upper limit: at 20 °C only about 360 g of NaCl or 200 g of CuSO₄ dissolve per litre of water. The salt takes up space too, so a litre of saturated salt solution contains only about 317 g of NaCl, or 5.4 mol. Beyond that, extra solid simply sits on the bottom.',
       ],
       id: [
         'Kimiawan perlu cara menyatakan berapa banyak zat dalam sejumlah larutan, karena reaksi terjadi antarpartikel, bukan antargram atau antarmililiter. Molaritas (lambang M, satuan mol/L atau mol dm⁻³) adalah jumlah mol zat terlarut dalam satu liter larutan: M = n/V. Jumlah mol diperoleh dari massa yang ditimbang dan massa molar dari tabel periodik, n = m/Mr. Contoh: 5,85 g NaCl (Mr = 58,44 g/mol) adalah 0,100 mol; jika dilarutkan dan ditepatkan sampai 1,000 L, diperoleh larutan 0,100 mol/L.',
-        'Labu ukur adalah alat untuk itu. Labu ini memiliki satu tanda batas pada lehernya yang sempit, sehingga mengisi tepat sampai tanda memberikan volume total yang pasti (100, 250, 500, atau 1000 mL dalam simulasi ini) dengan ketelitian sekitar 0,1%. Perhatikan bahwa V adalah volume seluruh larutan, bukan volume air yang ditambahkan: zat terlarut juga menempati ruang, karena itu zat dilarutkan dulu baru ditepatkan sampai tanda batas.',
-        'Mengencerkan berarti menambahkan pelarut ke sebagian larutan induk yang telah diukur. Pipet mengambil V₁ larutan induk yang mengandung n = M₁V₁ mol zat terlarut; mol itu lalu tersebar dalam volume yang lebih besar V₂, sehingga molaritas baru adalah M₂ = M₁V₁/V₂. Hasil kali MV adalah jumlah mol, sehingga aturan ini sering ditulis M₁V₁ = M₂V₂. Simulasi menghitung molaritas terus-menerus saat air ditambahkan, dan kamu dapat melihat warna larutan tembaga(II) sulfat memudar tepat seperti prediksi rumus.',
-        'Kepekatan warna adalah tanda konsentrasi yang nyata dan terukur: hukum Beer–Lambert menyatakan absorbansi sebanding dengan molaritas, dan itulah cara kolorimeter mengukur konsentrasi yang belum diketahui. Untuk zat terlarut tak berwarna seperti NaCl atau glukosa, simulasi menampilkan partikel terlarut sebagai titik dengan kerapatan yang sebanding dengan M. Ada juga batas atas: pada 20 °C hanya sekitar 360 g NaCl atau 200 g CuSO₄ yang larut per liter air; lebih dari itu larutan jenuh dan padatan sisa mengendap di dasar.',
+        'Labu ukur adalah alat untuk itu. Labu ini memiliki satu tanda batas pada lehernya yang sempit, sehingga mengisi tepat sampai tanda memberikan volume total yang pasti (100, 250, 500, atau 1000 mL dalam simulasi ini) dengan ketelitian sekitar 0,1%. Perhatikan bahwa V adalah volume seluruh larutan, bukan volume air yang ditambahkan: zat terlarut juga menempati ruang, karena itu zat dilarutkan dulu baru ditepatkan sampai tanda batas. Massa dalam simulasi berlaku untuk tembaga sulfat tanpa air, serbuk putih dengan 159,6 g/mol. Kristal biru yang biasa, CuSO₄·5H₂O, mengandung air dan massanya 249,7 g/mol, jadi kamu memerlukan lebih banyak.',
+        'Mengencerkan berarti menambahkan pelarut ke sebagian larutan induk yang telah diukur. Pipet mengambil V₁ larutan induk yang mengandung n = M₁V₁ mol zat terlarut; mol itu lalu tersebar dalam volume yang lebih besar V₂, sehingga molaritas baru adalah M₂ = M₁V₁/V₂. Hasil kali MV adalah jumlah mol, sehingga aturan ini sering ditulis M₁V₁ = M₂V₂. Alat ukur dalam simulasi hanya membaca sampai 0,200 mol/L. Larutan yang lebih pekat harus diencerkan dulu; dari bacaan dan kedua volume, kamu menghitung balik larutan pekatnya. Laboratorium sungguhan melakukan hal yang sama.',
+        'Kepekatan warna adalah tanda konsentrasi yang nyata dan terukur: hukum Beer–Lambert menyatakan absorbansi sebanding dengan molaritas, dan itulah cara kolorimeter mengukur konsentrasi yang belum diketahui. Untuk zat terlarut tak berwarna seperti NaCl atau glukosa, simulasi menampilkan partikel terlarut sebagai titik dengan kerapatan yang sebanding dengan M. Ada juga batas atas: pada 20 °C hanya sekitar 360 g NaCl atau 200 g CuSO₄ yang larut per liter air. Garamnya juga menempati ruang, jadi satu liter larutan garam jenuh hanya mengandung sekitar 317 g NaCl, atau 5,4 mol. Lebih dari itu, padatan sisanya mengendap di dasar.',
       ],
     },
     figure: {
@@ -153,14 +151,86 @@ export default {
         { q: 'What mass of CuSO₄ (Mr = 159.61 g/mol) is needed to make 500 mL of a 0.200 mol/L solution?', a: 'n = M × V = 0.200 × 0.500 = 0.100 mol; m = n × Mr = 0.100 × 159.61 = 15.96 g.' },
         { q: 'You pipette 20 mL of 2.0 mol/L NaCl into a 250 mL volumetric flask and fill to the mark. What is M₂, and how many moles are in the flask?', a: 'M₂ = M₁V₁/V₂ = 2.0 × 20/250 = 0.16 mol/L. Moles = 2.0 × 0.020 = 0.040 mol, the same before and after dilution.' },
         { q: 'Two flasks hold 0.10 mol/L CuSO₄; one is 100 mL and one is 1000 mL. Which is a deeper blue?', a: 'Neither: they have the same molarity, so the same colour intensity per centimetre of liquid. The larger flask simply contains ten times as many moles.' },
-        { q: 'Why does the simulation stop increasing M once the mass of NaCl exceeds 360 g per litre?', a: 'The solution is saturated. Water at 20 °C can dissolve only about 360 g of NaCl per litre; extra salt stays as solid and does not add to the concentration of dissolved ions.' },
+        { q: 'Up to 360 g of NaCl dissolves in one litre of water. Why does one litre of the saturated solution contain only about 317 g?', a: 'The dissolved salt takes up space. One litre of water with 360 g of NaCl gives about 1.13 L of solution, so each litre of solution holds 360 ÷ 1.13 ≈ 317 g. That is 5.4 mol/L.' },
       ],
       id: [
         { q: 'Berapa massa CuSO₄ (Mr = 159,61 g/mol) yang diperlukan untuk membuat 500 mL larutan 0,200 mol/L?', a: 'n = M × V = 0,200 × 0,500 = 0,100 mol; m = n × Mr = 0,100 × 159,61 = 15,96 g.' },
         { q: 'Kamu memipet 20 mL NaCl 2,0 mol/L ke labu ukur 250 mL dan mengisinya sampai tanda batas. Berapa M₂, dan berapa mol dalam labu?', a: 'M₂ = M₁V₁/V₂ = 2,0 × 20/250 = 0,16 mol/L. Jumlah mol = 2,0 × 0,020 = 0,040 mol, sama sebelum dan sesudah pengenceran.' },
         { q: 'Dua labu berisi CuSO₄ 0,10 mol/L; satu 100 mL dan satu 1000 mL. Mana yang birunya lebih pekat?', a: 'Tidak ada yang lebih pekat: molaritasnya sama, sehingga kepekatan warna per sentimeter cairan juga sama. Labu yang lebih besar hanya mengandung sepuluh kali lebih banyak mol.' },
-        { q: 'Mengapa simulasi berhenti menaikkan M setelah massa NaCl melebihi 360 g per liter?', a: 'Larutannya jenuh. Air pada 20 °C hanya dapat melarutkan sekitar 360 g NaCl per liter; garam tambahan tetap padat dan tidak menambah konsentrasi ion terlarut.' },
+        { q: 'Sampai 360 g NaCl larut dalam satu liter air. Mengapa satu liter larutan jenuhnya hanya mengandung sekitar 317 g?', a: 'Garam yang larut menempati ruang. Satu liter air dengan 360 g NaCl menjadi sekitar 1,13 L larutan, jadi setiap liter larutan mengandung 360 ÷ 1,13 ≈ 317 g. Itu 5,4 mol/L.' },
       ],
+    },
+    quiz: {
+      en: [
+        { q: '5.8 g of table salt in 1000 mL gives about 0.099 mol/L, 5.8 g of glucose only about 0.032 mol/L. Why?', options: [
+          { text: 'Part of the glucose did not dissolve', why: 'There is no solid at the bottom. Glucose dissolves very well.' },
+          { text: 'A mole of glucose is heavier, so 5.8 g holds fewer moles', why: 'Yes. 180 g/mol against 58 g/mol: about three times fewer.', right: true },
+          { text: 'Glucose takes up more of the volume', why: 'The flask is filled to the same mark, so the volume is the same.' },
+        ] },
+        { q: 'Pipette 10 mL of bottle X into the 250 mL flask and read the meter. How strong is X itself?', options: [
+          { text: '0.034 mol/L', why: 'That is the reading of the diluted solution.' },
+          { text: '0.34 mol/L', why: '10 mL was taken, but the solution became 25 times weaker, not 10 times.' },
+          { text: '0.85 mol/L', why: 'Yes. 0.034 × 250 ÷ 10 = 0.85.', right: true },
+        ] },
+        { q: 'A litre of syrup drink holds 0.40 mol of sugar. You drink half of it and fill the bottle up to one litre with water. How strong is it now?', options: [
+          { text: '0.40 mol/L, because the bottle is full again', why: 'Water brought no sugar with it.' },
+          { text: '0.20 mol/L', why: 'Yes. 0.20 mol of sugar is left, in one litre again.', right: true },
+          { text: '0.10 mol/L', why: 'You halved it twice. Drinking takes away sugar but does not make the rest weaker.' },
+        ] },
+      ],
+      id: [
+        { q: '5,8 g garam dapur dalam 1000 mL memberi sekitar 0,099 mol/L, 5,8 g glukosa hanya sekitar 0,032 mol/L. Mengapa?', options: [
+          { text: 'Sebagian glukosa tidak larut', why: 'Tidak ada zat padat di dasar. Glukosa sangat mudah larut.' },
+          { text: 'Satu mol glukosa lebih berat, jadi 5,8 g berisi lebih sedikit mol', why: 'Benar. 180 g/mol dibanding 58 g/mol: sekitar tiga kali lebih sedikit.', right: true },
+          { text: 'Glukosa menempati lebih banyak volume', why: 'Labu diisi sampai tanda yang sama, jadi volumenya sama.' },
+        ] },
+        { q: 'Pipet 10 mL dari botol X ke labu 250 mL dan baca alat ukurnya. Seberapa pekat X sendiri?', options: [
+          { text: '0,034 mol/L', why: 'Itu bacaan larutan yang sudah diencerkan.' },
+          { text: '0,34 mol/L', why: 'Yang diambil memang 10 mL, tetapi larutannya menjadi 25 kali lebih encer, bukan 10 kali.' },
+          { text: '0,85 mol/L', why: 'Benar. 0,034 × 250 ÷ 10 = 0,85.', right: true },
+        ] },
+        { q: 'Satu liter minuman sirop mengandung 0,40 mol gula. Kamu meminum separuhnya lalu mengisi botol dengan air sampai satu liter lagi. Seberapa pekat sekarang?', options: [
+          { text: '0,40 mol/L, karena botolnya penuh lagi', why: 'Airnya tidak membawa gula.' },
+          { text: '0,20 mol/L', why: 'Benar. Tersisa 0,20 mol gula, kembali dalam satu liter.', right: true },
+          { text: '0,10 mol/L', why: 'Kamu membaginya dua kali. Meminumnya mengurangi gula, tetapi sisanya tidak menjadi lebih encer.' },
+        ] },
+      ],
+    },
+    teacher: {
+      en: {
+        goal: 'Pupils separate the amount of a substance from its concentration: diluting changes the second and not the first.',
+        time: '45 to 60 minutes',
+        before: 'Show two glasses with the same spoonful of syrup and different amounts of water. Ask in which there is more sugar and which tastes sweeter.',
+        during: 'Pupils write the calculation before they set the mass. A reading that does not fit is a reason to look at the units: mL or litres?',
+        after: 'Compare the ways in which groups diluted X. Why do they all lead to the same result, although the readings differ?',
+        answers: [
+          '5.8 g of NaCl: 0.0992 mol/L in 1000 mL and 0.1985 mol/L in 500 mL. 5.8 g of glucose in 1000 mL: 0.0322 mol/L.',
+          '500 mL with 0.100 mol/L of CuSO₄ needs 0.050 mol, so 8.0 g. The meter shows 0.1002 mol/L.',
+          '25 mL of it in 250 mL: 0.0100 mol/L.',
+          'X: 10 mL in 100 mL reads 0.0850 mol/L, so X has 0.85 mol/L.',
+          'Try this 1: 1.5 g (0.1027 mol/L). Try this 2: about 18 g stays at the bottom of 100 mL; in 250 mL everything dissolves.',
+          'Try this 3: a dilution of 20 times, for example 5 mL into 100 mL, 25 mL into 500 mL or 50 mL into 1000 mL.',
+        ],
+        listen: '“After diluting there is less salt.” Ask where the salt that was in the pipette has gone.',
+        oneDevice: 'One group chooses mass and flask, the next calculates the reading, a third sets the meter. Swap the roles after each solution.',
+      },
+      id: {
+        goal: 'Siswa membedakan jumlah zat dari konsentrasinya: pengenceran mengubah yang kedua, bukan yang pertama.',
+        time: '45 sampai 60 menit',
+        before: 'Tunjukkan dua gelas dengan satu sendok sirop yang sama dan air yang berbeda banyaknya. Tanyakan gelas mana yang gulanya lebih banyak dan mana yang lebih manis.',
+        during: 'Siswa menuliskan hitungannya sebelum mengatur massa. Bacaan yang tidak cocok menjadi alasan untuk memeriksa satuan: mL atau liter?',
+        after: 'Bandingkan cara kelompok mengencerkan X. Mengapa semuanya memberi hasil yang sama, padahal bacaannya berbeda?',
+        answers: [
+          '5,8 g NaCl: 0,0992 mol/L dalam 1000 mL dan 0,1985 mol/L dalam 500 mL. 5,8 g glukosa dalam 1000 mL: 0,0322 mol/L.',
+          '500 mL CuSO₄ 0,100 mol/L memerlukan 0,050 mol, jadi 8,0 g. Alat ukur menunjukkan 0,1002 mol/L.',
+          '25 mL darinya dalam 250 mL: 0,0100 mol/L.',
+          'X: 10 mL dalam 100 mL terbaca 0,0850 mol/L, jadi X 0,85 mol/L.',
+          'Coba ini 1: 1,5 g (0,1027 mol/L). Coba ini 2: sekitar 18 g tersisa di dasar labu 100 mL; dalam 250 mL semuanya larut.',
+          'Coba ini 3: pengenceran 20 kali, misalnya 5 mL ke 100 mL, 25 mL ke 500 mL, atau 50 mL ke 1000 mL.',
+        ],
+        listen: '“Setelah diencerkan garamnya berkurang.” Tanyakan ke mana garam yang tadi ada di pipet.',
+        oneDevice: 'Satu kelompok memilih massa dan labu, kelompok berikutnya menghitung bacaannya, kelompok ketiga memasang alat ukur. Tukar peran setelah setiap larutan.',
+      },
     },
   },
 };

@@ -1,28 +1,26 @@
 export default {
   objectives: {
     en: [
-      'Identify the limiting reagent by comparing moles ÷ coefficient for each reactant.',
-      'Calculate the moles and mass of product from the limiting reagent and the balanced equation.',
-      'Distinguish theoretical yield, actual yield and percent yield.',
+      'Find out before a reaction which reactant will run out first.',
+      'Calculate how much product forms and what is left over.',
+      'Compare the calculated mass of a product with the mass that was collected.',
     ],
     id: [
-      'Menentukan pereaksi pembatas dengan membandingkan mol ÷ koefisien tiap pereaksi.',
-      'Menghitung mol dan massa produk dari pereaksi pembatas dan persamaan reaksi setara.',
-      'Membedakan hasil teoretis, hasil nyata, dan persen hasil.',
+      'Menentukan sebelum reaksi pereaksi mana yang akan habis lebih dulu.',
+      'Menghitung berapa produk yang terbentuk dan apa yang tersisa.',
+      'Membandingkan massa produk hasil hitungan dengan massa yang terkumpul.',
     ],
   },
   tryThis: {
     en: [
-      'Start with 3.0 mol H₂ and 1.0 mol O₂. Which bar is shorter? Press React and count the leftover particles.',
-      'Find the exact mole ratio for each reaction so that nothing is left over (the bars become equal).',
-      'In N₂ + 3H₂ → 2NH₃ keep N₂ fixed and sweep H₂ from 0 to 6 mol. Where does the product stop increasing?',
-      'Set the yield slider to 70% and work out how many grams of product were "lost".',
+      'Burn 1.0 mol of CH₄ so that neither gas is left over. How much O₂ do you need?',
+      'Make exactly 1.0 mol of NH₃ and leave exactly 0.5 mol of N₂ over.',
+      'Collect and weigh the product of the water reaction and of the magnesium reaction. Where do you lose the larger share?',
     ],
     id: [
-      'Mulai dengan 3,0 mol H₂ dan 1,0 mol O₂. Batang mana yang lebih pendek? Tekan Reaksikan dan hitung partikel yang tersisa.',
-      'Temukan perbandingan mol yang tepat untuk tiap reaksi sehingga tidak ada yang tersisa (batang menjadi sama).',
-      'Pada N₂ + 3H₂ → 2NH₃, pertahankan N₂ dan geser H₂ dari 0 sampai 6 mol. Di mana produk berhenti bertambah?',
-      'Atur slider hasil ke 70% dan hitung berapa gram produk yang "hilang".',
+      'Bakar 1,0 mol CH₄ sehingga tidak ada gas yang tersisa. Berapa O₂ yang kamu perlukan?',
+      'Buat tepat 1,0 mol NH₃ dan sisakan tepat 0,5 mol N₂.',
+      'Kumpulkan dan timbang produk reaksi air dan reaksi magnesium. Di mana bagian yang hilang lebih besar?',
     ],
   },
 
@@ -31,14 +29,14 @@ export default {
       en: [
         'A balanced equation is a recipe. 2H₂ + O₂ → 2H₂O says that two moles of hydrogen react with exactly one mole of oxygen to give two moles of water. In a real flask the reactants are rarely mixed in that perfect ratio, so one of them is used up first and the reaction stops. That reactant is the limiting reagent; the other is in excess and some of it is left over, unreacted, at the end.',
         'To find the limiting reagent, divide the moles of each reactant by its coefficient in the balanced equation. The smallest quotient belongs to the limiting reagent, and that quotient is the number of "moles of reaction" that can occur. With 3.0 mol H₂ and 1.0 mol O₂: 3.0/2 = 1.5 for hydrogen but 1.0/1 = 1.0 for oxygen, so oxygen limits. One mole of reaction forms 2 × 1.0 = 2.0 mol H₂O and consumes 2 × 1.0 = 2.0 mol H₂, leaving 1.0 mol H₂ in excess.',
-        'The theoretical yield is the mass of product predicted this way: moles of product × molar mass. For the example, 2.0 mol × 18.015 g/mol = 36.0 g of water. In the laboratory the actual yield is almost always smaller, because of side reactions, incomplete reaction, and product lost during filtering or transfer. The percent yield = actual ÷ theoretical × 100% describes how efficient the process was; the slider in the simulation lets you see how a 70% yield changes the grams collected without changing the stoichiometry.',
-        'The simulation draws one particle for every 0.1 mol. When you press React, reactant particles disappear in the ratio of the coefficients and product particles appear in the right-hand box together with the excess. The two bars underneath show moles ÷ coefficient for each reactant; the shorter bar is always the limiting reagent, and when the bars are equal the mixture is stoichiometric and nothing is left over.',
+        'The theoretical yield is the mass of product predicted this way: moles of product × molar mass. For the example, 2.0 mol × 18.015 g/mol = 36.0 g of water. In the laboratory the actual yield is almost always smaller, because of side reactions, incomplete reaction, and product lost during filtering or transfer. The percent yield = actual ÷ theoretical × 100% describes how efficient the process was. In the simulation you can collect the product and weigh it; compare that mass with the one you calculated.',
+        'The simulation draws one particle for every 0.1 mol. While the film runs, reactant particles disappear in the ratio of the equation and product particles take the free places. At the end you read what is left and what was made; the sim does not tell you which reactant was the limiting one, you see it from what is gone. Reaction X hides the numbers in its equation. You can find them, because the amounts of A and B that disappear are always in the same ratio.',
       ],
       id: [
         'Persamaan reaksi setara adalah sebuah resep. 2H₂ + O₂ → 2H₂O menyatakan bahwa dua mol hidrogen bereaksi dengan tepat satu mol oksigen menghasilkan dua mol air. Dalam labu nyata, pereaksi jarang dicampur dalam perbandingan sempurna itu, sehingga salah satunya habis lebih dulu dan reaksi berhenti. Pereaksi itulah pereaksi pembatas; pereaksi lainnya berlebih dan sebagian tersisa, tidak bereaksi, pada akhir reaksi.',
         'Untuk menentukan pereaksi pembatas, bagilah mol tiap pereaksi dengan koefisiennya dalam persamaan setara. Hasil bagi terkecil milik pereaksi pembatas, dan hasil bagi itu adalah jumlah "mol reaksi" yang dapat berlangsung. Dengan 3,0 mol H₂ dan 1,0 mol O₂: 3,0/2 = 1,5 untuk hidrogen tetapi 1,0/1 = 1,0 untuk oksigen, sehingga oksigen menjadi pembatas. Satu mol reaksi membentuk 2 × 1,0 = 2,0 mol H₂O dan menghabiskan 2 × 1,0 = 2,0 mol H₂, menyisakan 1,0 mol H₂ berlebih.',
-        'Hasil teoretis adalah massa produk yang diprediksi dengan cara ini: mol produk × massa molar. Untuk contoh di atas, 2,0 mol × 18,015 g/mol = 36,0 g air. Di laboratorium hasil nyata hampir selalu lebih kecil, karena reaksi samping, reaksi tidak tuntas, dan produk yang hilang saat penyaringan atau pemindahan. Persen hasil = nyata ÷ teoretis × 100% menggambarkan efisiensi proses; slider pada simulasi memperlihatkan bagaimana hasil 70% mengubah gram yang terkumpul tanpa mengubah stoikiometrinya.',
-        'Simulasi menggambar satu partikel untuk setiap 0,1 mol. Saat kamu menekan Reaksikan, partikel pereaksi hilang sesuai perbandingan koefisien dan partikel produk muncul di kotak kanan bersama sisa pereaksi. Dua batang di bawahnya menunjukkan mol ÷ koefisien tiap pereaksi; batang yang lebih pendek selalu pereaksi pembatas, dan ketika kedua batang sama panjang, campurannya stoikiometris dan tidak ada yang tersisa.',
+        'Hasil teoretis adalah massa produk yang diprediksi dengan cara ini: mol produk × massa molar. Untuk contoh di atas, 2,0 mol × 18,015 g/mol = 36,0 g air. Di laboratorium hasil nyata hampir selalu lebih kecil, karena reaksi samping, reaksi tidak tuntas, dan produk yang hilang saat penyaringan atau pemindahan. Persen hasil = nyata ÷ teoretis × 100% menggambarkan efisiensi proses. Dalam simulasi kamu bisa mengumpulkan produk dan menimbangnya; bandingkan massa itu dengan hasil hitunganmu.',
+        'Simulasi menggambar satu partikel untuk setiap 0,1 mol. Selama film berjalan, partikel pereaksi hilang sesuai perbandingan dalam persamaan dan partikel produk menempati tempat yang kosong. Di akhir kamu membaca apa yang tersisa dan apa yang terbentuk; sim tidak memberi tahu mana pereaksi pembatasnya, kamu melihatnya dari yang habis. Reaksi X menyembunyikan angka dalam persamaannya. Kamu bisa menemukannya, karena jumlah A dan B yang hilang selalu berbanding sama.',
       ],
     },
     figure: {
@@ -120,13 +118,13 @@ export default {
     },
     realWorld: {
       en: [
-        'Car engines run slightly fuel-lean so that oxygen is in excess and the fuel is the limiting reagent, which keeps unburnt hydrocarbons out of the exhaust.',
+        'Diesel engines take in more air than the fuel needs, so oxygen is in excess and the fuel is the limiting reagent. Petrol cars with a catalytic converter keep close to the exact ratio instead.',
         'In the Haber process for ammonia, N₂ + 3H₂ → 2NH₃, unreacted gases are recycled because a single pass converts only about 15% of the mixture.',
         'Pharmaceutical factories use the most expensive reactant as the limiting reagent and cheaper ones in excess, so none of the costly material is wasted.',
         'Bakers face the same arithmetic: with 10 eggs and a recipe needing 2 eggs and 300 g flour per cake, the eggs limit you to 5 cakes no matter how much flour you have.',
       ],
       id: [
-        'Mesin mobil dijalankan sedikit miskin bahan bakar sehingga oksigen berlebih dan bahan bakar menjadi pereaksi pembatas; ini mengurangi hidrokarbon tak terbakar di gas buang.',
+        'Mesin diesel menghisap lebih banyak udara daripada yang diperlukan bahan bakarnya, sehingga oksigen berlebih dan bahan bakar menjadi pereaksi pembatas. Mobil bensin dengan katalisator justru dijaga dekat dengan perbandingan yang tepat.',
         'Pada proses Haber untuk amonia, N₂ + 3H₂ → 2NH₃, gas yang belum bereaksi didaur ulang karena satu lintasan hanya mengubah sekitar 15% campuran.',
         'Pabrik farmasi menjadikan pereaksi termahal sebagai pereaksi pembatas dan yang lebih murah berlebih, sehingga bahan mahal tidak terbuang.',
         'Pembuat kue menghadapi hitungan yang sama: dengan 10 telur dan resep yang butuh 2 telur dan 300 g tepung per kue, telur membatasi kamu pada 5 kue berapa pun tepung yang tersedia.',
@@ -135,14 +133,86 @@ export default {
     questions: {
       en: [
         { q: '4.0 mol N₂ and 9.0 mol H₂ react to form ammonia. Which is limiting, how many moles of NH₃ form, and how much N₂ is left?', a: 'N₂: 4.0/1 = 4.0; H₂: 9.0/3 = 3.0, so H₂ limits. NH₃ = 3.0 × 2 = 6.0 mol (102 g). N₂ used = 3.0 mol, so 1.0 mol N₂ is left.' },
-        { q: '48.6 g of Mg (2.0 mol) burns in excess oxygen. What is the theoretical yield of MgO, and the percent yield if 68.5 g is collected?', a: '2Mg + O₂ → 2MgO gives 2.0 mol MgO = 2.0 × 40.30 = 80.6 g. Percent yield = 68.5/80.6 × 100% = 85%.' },
+        { q: '24.3 g of Mg (1.0 mol) burns in excess oxygen. What is the theoretical yield of MgO, and the percent yield if 30.2 g is collected?', a: '2Mg + O₂ → 2MgO gives 1.0 mol MgO = 40.3 g. Percent yield = 30.2/40.3 × 100% = 75%.' },
         { q: '1.0 mol CH₄ burns with 1.5 mol O₂. Why is the mass of CO₂ produced less than 44 g?', a: 'CH₄ needs 2 mol O₂ per mol; only 1.5 mol is available, so O₂ limits: 1.5/2 = 0.75 mol of reaction, giving 0.75 mol CO₂ = 33 g, with 0.25 mol CH₄ left unburnt.' },
       ],
       id: [
         { q: '4,0 mol N₂ dan 9,0 mol H₂ bereaksi membentuk amonia. Mana yang pembatas, berapa mol NH₃ terbentuk, dan berapa N₂ yang tersisa?', a: 'N₂: 4,0/1 = 4,0; H₂: 9,0/3 = 3,0, sehingga H₂ pembatas. NH₃ = 3,0 × 2 = 6,0 mol (102 g). N₂ terpakai = 3,0 mol, sehingga 1,0 mol N₂ tersisa.' },
-        { q: '48,6 g Mg (2,0 mol) dibakar dalam oksigen berlebih. Berapa hasil teoretis MgO, dan berapa persen hasil jika terkumpul 68,5 g?', a: '2Mg + O₂ → 2MgO menghasilkan 2,0 mol MgO = 2,0 × 40,30 = 80,6 g. Persen hasil = 68,5/80,6 × 100% = 85%.' },
+        { q: '24,3 g Mg (1,0 mol) dibakar dalam oksigen berlebih. Berapa hasil teoretis MgO, dan berapa persen hasil jika terkumpul 30,2 g?', a: '2Mg + O₂ → 2MgO menghasilkan 1,0 mol MgO = 40,3 g. Persen hasil = 30,2/40,3 × 100% = 75%.' },
         { q: '1,0 mol CH₄ dibakar dengan 1,5 mol O₂. Mengapa massa CO₂ yang terbentuk kurang dari 44 g?', a: 'CH₄ membutuhkan 2 mol O₂ per mol; hanya tersedia 1,5 mol, sehingga O₂ pembatas: 1,5/2 = 0,75 mol reaksi, menghasilkan 0,75 mol CO₂ = 33 g, dengan 0,25 mol CH₄ tidak terbakar.' },
       ],
+    },
+    quiz: {
+      en: [
+        { q: 'In the sim, let 1.0 mol of N₂ react with 2.4 mol of H₂. What do you find at the end?', options: [
+          { text: '2.0 mol of NH₃ and 1.4 mol of H₂ left', why: 'That would use one H₂ for each N₂. The equation needs three.' },
+          { text: '1.6 mol of NH₃ and 0.2 mol of N₂ left', why: 'Yes. 2.4 ÷ 3 = 0.8, so only 0.8 mol of N₂ finds enough hydrogen.', right: true },
+          { text: '3.4 mol of NH₃ and nothing left', why: 'Amounts in moles do not simply add up. Look at the equation.' },
+        ] },
+        { q: 'Water: 2.4 mol of H₂ with 1.2 mol of O₂. Now you raise O₂ to 2.4 mol. What happens to the amount of water?', options: [
+          { text: 'It doubles', why: 'There is no hydrogen for the extra oxygen.' },
+          { text: 'It stays at 2.4 mol and the extra O₂ is left over', why: 'Yes. The hydrogen decides how much water there is.', right: true },
+          { text: 'It falls, because the oxygen is in the way', why: 'The extra oxygen does not take part, and it does not undo the reaction.' },
+        ] },
+        { q: 'A balloon holds 4 g of hydrogen and 4 g of oxygen (H₂ 2 g/mol, O₂ 32 g/mol). It is lit. What is used up first?', options: [
+          { text: 'The oxygen', why: 'Yes. 4 g is only 0.125 mol of O₂, enough for 0.25 mol of the 2 mol of H₂.', right: true },
+          { text: 'The hydrogen, because two H₂ are needed for each O₂', why: 'True about the equation, but there are sixteen times as many moles of H₂.' },
+          { text: 'Both at the same time, because the masses are equal', why: 'Equal masses are not equal numbers of molecules.' },
+        ] },
+      ],
+      id: [
+        { q: 'Di sim, reaksikan 1,0 mol N₂ dengan 2,4 mol H₂. Apa yang kamu temukan di akhir?', options: [
+          { text: '2,0 mol NH₃ dan sisa 1,4 mol H₂', why: 'Itu berarti satu H₂ untuk setiap N₂. Persamaannya memerlukan tiga.' },
+          { text: '1,6 mol NH₃ dan sisa 0,2 mol N₂', why: 'Benar. 2,4 ÷ 3 = 0,8, jadi hanya 0,8 mol N₂ yang mendapat cukup hidrogen.', right: true },
+          { text: '3,4 mol NH₃ dan tidak ada sisa', why: 'Jumlah mol tidak begitu saja dijumlahkan. Lihat persamaannya.' },
+        ] },
+        { q: 'Air: 2,4 mol H₂ dengan 1,2 mol O₂. Sekarang O₂ dinaikkan menjadi 2,4 mol. Apa yang terjadi pada jumlah airnya?', options: [
+          { text: 'Menjadi dua kali lipat', why: 'Tidak ada hidrogen untuk oksigen tambahan itu.' },
+          { text: 'Tetap 2,4 mol dan O₂ tambahannya tersisa', why: 'Benar. Hidrogennya yang menentukan banyaknya air.', right: true },
+          { text: 'Berkurang, karena oksigennya menghalangi', why: 'Oksigen tambahan tidak ikut bereaksi dan tidak membatalkan reaksinya.' },
+        ] },
+        { q: 'Sebuah balon berisi 4 g hidrogen dan 4 g oksigen (H₂ 2 g/mol, O₂ 32 g/mol), lalu dinyalakan. Apa yang habis lebih dulu?', options: [
+          { text: 'Oksigennya', why: 'Benar. 4 g hanya 0,125 mol O₂, cukup untuk 0,25 mol dari 2 mol H₂.', right: true },
+          { text: 'Hidrogennya, karena setiap O₂ memerlukan dua H₂', why: 'Persamaannya memang begitu, tetapi mol H₂-nya enam belas kali lebih banyak.' },
+          { text: 'Keduanya bersamaan, karena massanya sama', why: 'Massa yang sama bukan berarti jumlah molekulnya sama.' },
+        ] },
+      ],
+    },
+    teacher: {
+      en: {
+        goal: 'Pupils find that neither the smaller mass nor the smaller number of moles decides, but the number of moles divided by the number in the equation.',
+        time: '45 minutes',
+        before: 'Build sandwiches from paper: two slices of bread and one slice of cheese each. Hand out 9 slices of bread and 6 slices of cheese. How many sandwiches, and what is left?',
+        during: 'Before each film, every pupil writes down the leftover. Do not give the rule; ask groups to test their own rule on another reaction.',
+        after: 'Collect the rules from the groups and test them on ammonia with 2.0 mol of N₂ and 3.0 mol of H₂.',
+        answers: [
+          '2.4 mol of H₂ and 0.8 mol of O₂: 0.8 mol of H₂ is left, 1.6 mol of water forms.',
+          'With 0.4, 1.2, 1.6 and 2.4 mol of O₂: 0.8, 2.4, 2.4 and 2.4 mol of water. From 1.2 mol on, more O₂ does not help.',
+          '2.0 mol of N₂ and 3.0 mol of H₂: H₂ is used up, 1.0 mol of N₂ is left, 2.0 mol of NH₃ forms.',
+          '2.0 mol of Mg and 2.0 mol of O₂: calculated 80.6 g, collected 68.5 g, so 85%.',
+          'Reaction X: 2 A + 3 B → P. The smallest amounts without a rest are 0.2 mol of A and 0.3 mol of B.',
+          'Try this 1: 2.0 mol. Try this 2: 1.0 mol of N₂ and 1.5 mol of H₂. Try this 3: with magnesium (15% lost, water 10%).',
+        ],
+        listen: '“There is less of it, so it runs out first.” Let these pupils predict the reaction with 2.4 mol of H₂ and 1.6 mol of O₂.',
+        oneDevice: 'Stop the film in the middle. The class says what the picture will show at the end, and two pupils draw it on the board before you go on.',
+      },
+      id: {
+        goal: 'Siswa menemukan bahwa yang menentukan bukan massa atau mol yang lebih kecil, melainkan jumlah mol dibagi angka dalam persamaan.',
+        time: '45 menit',
+        before: 'Buat roti lapis dari kertas: masing-masing dua lembar roti dan satu lembar keju. Bagikan 9 lembar roti dan 6 lembar keju. Berapa roti lapis, dan apa yang tersisa?',
+        during: 'Sebelum setiap film, setiap siswa menuliskan sisanya. Jangan berikan aturannya; minta kelompok menguji aturan mereka sendiri pada reaksi lain.',
+        after: 'Kumpulkan aturan dari tiap kelompok dan uji pada amonia dengan 2,0 mol N₂ dan 3,0 mol H₂.',
+        answers: [
+          '2,4 mol H₂ dan 0,8 mol O₂: tersisa 0,8 mol H₂, terbentuk 1,6 mol air.',
+          'Dengan 0,4; 1,2; 1,6; dan 2,4 mol O₂: 0,8; 2,4; 2,4; dan 2,4 mol air. Mulai 1,2 mol, tambahan O₂ tidak membantu.',
+          '2,0 mol N₂ dan 3,0 mol H₂: H₂ habis, tersisa 1,0 mol N₂, terbentuk 2,0 mol NH₃.',
+          '2,0 mol Mg dan 2,0 mol O₂: hasil hitungan 80,6 g, terkumpul 68,5 g, jadi 85%.',
+          'Reaksi X: 2 A + 3 B → P. Jumlah terkecil tanpa sisa adalah 0,2 mol A dan 0,3 mol B.',
+          'Coba ini 1: 2,0 mol. Coba ini 2: 1,0 mol N₂ dan 1,5 mol H₂. Coba ini 3: pada magnesium (hilang 15%, air 10%).',
+        ],
+        listen: '“Jumlahnya lebih sedikit, jadi habis lebih dulu.” Minta siswa ini meramalkan reaksi dengan 2,4 mol H₂ dan 1,6 mol O₂.',
+        oneDevice: 'Hentikan film di tengah. Kelas menyebutkan apa yang akan terlihat di akhir, dan dua siswa menggambarnya di papan tulis sebelum kamu melanjutkan.',
+      },
     },
   },
 };

@@ -3,8 +3,8 @@ export default {
   subject: 'chemistry',
   title: { en: "Le Chatelier's Principle", id: 'Asas Le Chatelier' },
   description: {
-    en: 'Adjust temperature, pressure, or reagent amounts in a reversible reaction and watch the equilibrium shift. Bars track concentrations as the system finds a new balance.',
-    id: 'Atur suhu, tekanan, atau jumlah pereaksi pada reaksi bolak-balik, lalu amati pergeseran kesetimbangan. Batang menampilkan konsentrasi saat sistem mencari keseimbangan baru.',
+    en: 'Disturb a gas mixture that is in balance: push the piston, warm it, or add something. Record the amounts before and after, watch brown gas darken and fade, and find out what an unknown reaction does.',
+    id: 'Ganggu campuran gas yang setimbang: dorong piston, hangatkan, atau tambahkan sesuatu. Catat kadarnya sebelum dan sesudah, amati gas cokelat menggelap dan memudar, dan cari tahu apa yang dilakukan reaksi misterius.',
   },
   details: () => import('./details.js'),
   topics: ['equilibrium', 'kinetics'],

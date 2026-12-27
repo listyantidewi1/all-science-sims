@@ -3,26 +3,26 @@
 export default {
   objectives: {
     en: [
-      'Connect kinetic energy distribution to fraction able to react.',
-      'Apply rate ∝ [A][B] · exp(−Eₐ/RT).',
-      'Predict effects of catalysts (lower Eₐ).',
+      'Count collisions and reactions separately and compare them.',
+      'Explain why warming speeds up a reaction far more than it adds collisions.',
+      'Explain what a catalyst changes and what it leaves the same.',
     ],
     id: [
-      'Mengaitkan distribusi energi kinetik dengan fraksi yang mampu bereaksi.',
-      'Menerapkan laju ∝ [A][B] · exp(−Eₐ/RT).',
-      'Memprediksi efek katalis (menurunkan Eₐ).',
+      'Menghitung tumbukan dan reaksi secara terpisah lalu membandingkannya.',
+      'Menjelaskan mengapa pemanasan mempercepat reaksi jauh lebih besar daripada penambahan tumbukannya.',
+      'Menjelaskan apa yang diubah katalis dan apa yang tetap sama.',
     ],
   },
   tryThis: {
     en: [
-      'Double temperature — does the rate jump much more than 2x?',
-      'Halve concentration — does rate roughly halve?',
-      'Click "catalyst" to lower Eₐ — see rate spike.',
+      'Set the barrier to 0. How many of the collisions lead to a reaction now?',
+      'Barrier 15 kJ/mol at 300 K: in how many of the ten runs does anything react?',
+      'Barrier 5 kJ/mol at 300 K: about one collision in seven succeeds. At which temperature does a barrier of 10 kJ/mol give the same share?',
     ],
     id: [
-      'Gandakan suhu — apakah laju melonjak jauh lebih dari 2x?',
-      'Setengahkan konsentrasi — apakah laju kira-kira jadi setengah?',
-      'Klik "katalis" untuk menurunkan Eₐ — amati laju melonjak.',
+      'Atur penghalang ke 0. Berapa dari tumbukannya yang kini menghasilkan reaksi?',
+      'Penghalang 15 kJ/mol pada 300 K: pada berapa dari sepuluh percobaan ada yang bereaksi?',
+      'Penghalang 5 kJ/mol pada 300 K: sekitar satu dari tujuh tumbukan berhasil. Pada suhu berapa penghalang 10 kJ/mol memberi bagian yang sama?',
     ],
   },
 
@@ -31,15 +31,15 @@ export default {
     background: {
       en: [
         'For two molecules to react they must first meet, and meeting is not enough: the collision must be hard enough to break or rearrange existing bonds. Collision theory says the rate of a reaction equals the number of collisions per second multiplied by the fraction of those collisions that carry at least the activation energy Eₐ (and, for real molecules, that hit in the right orientation). Because molecular speeds are spread over a wide range, the Maxwell–Boltzmann distribution, only the fast tail of the population has enough energy, and that fraction is roughly exp(−Eₐ/RT). The Arrhenius equation k = A·exp(−Eₐ/RT) packages this: the pre-factor A counts collisions and the exponential counts the successful ones.',
-        'The simulation builds a reaction from the particles up. Blue A and red B particles bounce around a two-dimensional box; their speeds are scaled so that the average kinetic energy is proportional to the temperature you set. Whenever an A touches a B, the sim compares the kinetic energy of their relative motion with Eₐ. If it is large enough the pair disappears and a green C particle is created at the meeting point; otherwise they simply bounce apart. The panel counts collisions and reactions and shows a running rate in reactions per second. To keep that rate readable, the sim quietly replaces each consumed A and B so their numbers stay at the slider values, like a reactor that is continuously fed with fresh reactants.',
-        'The sliders map onto the factors in the rate law. Raising the number of A or B particles raises the collision frequency in proportion, so the rate is proportional to [A]·[B]: double both and the rate roughly quadruples. Raising the temperature does two things: the particles collide a little more often because they move faster, and, much more importantly, a far larger share of collisions clears the Eₐ threshold. That is why the rate climbs steeply with T rather than doubling when T doubles. The Eₐ slider sets the threshold directly, and the catalyst button halves it: a catalyst provides a different pathway with a lower barrier, so more of the same collisions succeed, without heating anything.',
-        'The model is a cartoon of real kinetics. It is two-dimensional, uses a few dozen particles so the rate is noisy, and measures Eₐ in its own arbitrary energy units rather than kJ/mol. The speeds are set by rescaling rather than by a true Maxwell–Boltzmann distribution, so trends are right but a plot of ln(rate) against 1/T will not give an exact straight line. There is no orientation requirement, no reverse reaction, and the C particles are inert spectators. Even so, the central lesson is faithful: most collisions fail, temperature works mainly through the energetic tail, and a catalyst speeds things up by lowering the hurdle rather than by adding energy.',
+        'The simulation follows blue A and red B particles in a flat box whose walls are kept at the temperature you choose. The speeds are spread out as in a real gas: some particles are slow, a few are very fast. Whenever an A touches a B, the sim works out the energy with which they hit each other head-on. If it is at least as large as the barrier, the pair reacts and a green ring appears; otherwise they only bounce. The bars below the box collect the energies of all collisions, and the dashed line shows the barrier. A pair that has reacted is replaced at once by a new pair, so the numbers of A and B stay the same and one run can be compared with another.',
+        'Each control changes one factor. With twice as many A there are about twice as many collisions, and also twice as many reactions. Doubling both A and B gives about four times as many. Temperature does two things. The particles move faster and collide more often, but going from 300 K to 600 K gives only about 1.4 times as many collisions. Much more important is that the whole spread of energies moves up, so a far larger share of the collisions gets over the barrier. A lower barrier, as a catalyst offers, leaves the collisions exactly as they were and lets more of them succeed. The share of successful collisions follows the rule exp(−Eₐ/RT).',
+        'The model leaves things out. It is flat, with a few dozen particles, so chance makes the counts differ from run to run; that is why you should average several runs. Real molecules must also hit each other the right way round, and here every direction will do. There is no reaction back from the product. The barriers in the sim are low, up to 15 kJ/mol, so that you can see something happen. For most reactions the barrier is about 50 kJ/mol or more, and at room temperature fewer than one collision in a hundred million has that much energy. Such reactions still go on, because in a gas every molecule collides billions of times each second.',
       ],
       id: [
         'Agar dua molekul bereaksi, keduanya harus bertemu dulu, dan bertemu saja tidak cukup: tumbukannya harus cukup keras untuk memutus atau menata ulang ikatan yang ada. Teori tumbukan menyatakan laju reaksi sama dengan jumlah tumbukan per detik dikalikan fraksi tumbukan yang membawa energi setidaknya sebesar energi aktivasi Eₐ (dan, untuk molekul nyata, yang menumbuk dengan orientasi yang tepat). Karena kelajuan molekul tersebar dalam rentang lebar, yaitu distribusi Maxwell–Boltzmann, hanya ekor cepat dari populasi yang berenergi cukup, dan fraksi itu kira-kira exp(−Eₐ/RT). Persamaan Arrhenius k = A·exp(−Eₐ/RT) merangkumnya: faktor A menghitung tumbukan dan eksponensialnya menghitung tumbukan yang berhasil.',
-        'Simulasi membangun reaksi dari partikel-partikelnya. Partikel A biru dan B merah memantul dalam kotak dua dimensi; kelajuannya diskalakan agar energi kinetik rata-rata sebanding dengan suhu yang kamu atur. Setiap kali A menyentuh B, simulasi membandingkan energi kinetik gerak relatif keduanya dengan Eₐ. Jika cukup besar, pasangan itu hilang dan partikel C hijau tercipta di titik pertemuan; jika tidak, keduanya hanya memantul. Panel menghitung tumbukan dan reaksi serta menampilkan laju berjalan dalam reaksi per detik. Agar laju itu mudah dibaca, simulasi diam-diam mengganti setiap A dan B yang terpakai sehingga jumlahnya tetap pada nilai slider, seperti reaktor yang terus diberi pereaksi segar.',
-        'Slider-slider sesuai dengan faktor-faktor dalam hukum laju. Menambah jumlah partikel A atau B menaikkan frekuensi tumbukan secara proporsional, sehingga laju sebanding dengan [A]·[B]: gandakan keduanya dan laju kira-kira menjadi empat kali. Menaikkan suhu melakukan dua hal: partikel bertumbukan sedikit lebih sering karena bergerak lebih cepat, dan, jauh lebih penting, bagian tumbukan yang melampaui ambang Eₐ menjadi jauh lebih besar. Itulah sebabnya laju menanjak tajam terhadap T, bukan hanya berlipat dua saat T berlipat dua. Slider Eₐ mengatur ambang secara langsung, dan tombol katalis menyetengahkannya: katalis menyediakan jalur lain dengan penghalang lebih rendah, sehingga lebih banyak tumbukan yang sama berhasil, tanpa memanaskan apa pun.',
-        'Model ini adalah kartun dari kinetika nyata. Ia dua dimensi, memakai beberapa puluh partikel sehingga lajunya berderau, dan mengukur Eₐ dalam satuan energi sembarang miliknya sendiri, bukan kJ/mol. Kelajuan diatur dengan penskalaan ulang, bukan distribusi Maxwell–Boltzmann sejati, sehingga kecenderungannya benar tetapi grafik ln(laju) terhadap 1/T tidak akan memberi garis lurus yang persis. Tidak ada syarat orientasi, tidak ada reaksi balik, dan partikel C hanya penonton yang inert. Meski demikian, pelajaran intinya tetap setia: sebagian besar tumbukan gagal, suhu bekerja terutama lewat ekor berenergi tinggi, dan katalis mempercepat reaksi dengan merendahkan rintangan, bukan dengan menambah energi.',
+        'Simulasi mengikuti partikel A biru dan B merah dalam kotak datar yang dindingnya dijaga pada suhu pilihanmu. Kelajuannya tersebar seperti pada gas sungguhan: ada partikel yang lambat, sedikit yang sangat cepat. Setiap kali A menyentuh B, sim menghitung energi hantaman langsung di antara keduanya. Jika energinya paling sedikit sebesar penghalang, pasangan itu bereaksi dan muncul cincin hijau; jika tidak, keduanya hanya memantul. Batang di bawah kotak mengumpulkan energi semua tumbukan, dan garis putus-putus menunjukkan penghalangnya. Pasangan yang sudah bereaksi langsung diganti dengan pasangan baru, sehingga jumlah A dan B tetap dan satu percobaan bisa dibandingkan dengan yang lain.',
+        'Setiap pengatur mengubah satu faktor. Dengan A dua kali lebih banyak, tumbukannya sekitar dua kali lebih banyak, begitu juga reaksinya. Menggandakan A dan B sekaligus memberi sekitar empat kali lipat. Suhu melakukan dua hal. Partikel bergerak lebih cepat dan lebih sering bertumbukan, tetapi dari 300 K ke 600 K tumbukannya hanya menjadi sekitar 1,4 kali. Yang jauh lebih penting, seluruh sebaran energinya bergeser naik, sehingga bagian tumbukan yang melewati penghalang menjadi jauh lebih besar. Penghalang yang lebih rendah, seperti yang ditawarkan katalis, membiarkan tumbukan persis seperti semula dan membuat lebih banyak yang berhasil. Bagian tumbukan yang berhasil mengikuti aturan exp(−Eₐ/RT).',
+        'Model ini mengabaikan beberapa hal. Kotaknya datar dan partikelnya hanya beberapa puluh, sehingga karena kebetulan hasil hitungan berbeda dari satu percobaan ke percobaan lain; karena itu sebaiknya kamu merata-ratakan beberapa percobaan. Molekul sungguhan juga harus bertumbukan dengan arah yang tepat, sedangkan di sini semua arah boleh. Tidak ada reaksi balik dari produknya. Penghalang di sim ini rendah, paling tinggi 15 kJ/mol, supaya ada yang bisa kamu lihat. Untuk kebanyakan reaksi penghalangnya sekitar 50 kJ/mol atau lebih, dan pada suhu ruang kurang dari satu dari seratus juta tumbukan memiliki energi sebesar itu. Reaksi seperti itu tetap berjalan, karena dalam gas setiap molekul bertumbukan miliaran kali per detik.',
       ],
     },
     figure: {
@@ -80,14 +80,14 @@ export default {
         'Rate is proportional to the collision frequency, which is proportional to [A]·[B] for a two-particle reaction.',
         'Temperature works mainly through the fraction of energetic collisions, exp(−Eₐ/RT), so the rate rises steeply with T.',
         'A catalyst lowers Eₐ by offering a different pathway; it is not consumed and does not add energy.',
-        'Only a small fraction of collisions react; most particles simply bounce off each other.',
+        'In most reactions only a tiny fraction of the collisions succeeds; the other particles simply bounce off each other.',
       ],
       id: [
         'Reaksi terjadi hanya ketika partikel bertumbukan dengan energi setidaknya sebesar energi aktivasi Eₐ (dan, untuk molekul nyata, dengan orientasi yang tepat).',
         'Laju sebanding dengan frekuensi tumbukan, yang sebanding dengan [A]·[B] untuk reaksi dua partikel.',
         'Suhu bekerja terutama melalui fraksi tumbukan berenergi tinggi, exp(−Eₐ/RT), sehingga laju naik tajam terhadap T.',
         'Katalis merendahkan Eₐ dengan menawarkan jalur lain; katalis tidak habis terpakai dan tidak menambah energi.',
-        'Hanya sebagian kecil tumbukan yang bereaksi; kebanyakan partikel hanya saling memantul.',
+        'Pada kebanyakan reaksi hanya sebagian sangat kecil tumbukan yang berhasil; partikel lainnya hanya saling memantul.',
       ],
     },
     vocabulary: {
@@ -142,13 +142,85 @@ export default {
       en: [
         { q: 'You double both the number of A particles and the number of B particles at the same temperature. By roughly what factor does the reaction rate change, and why?', a: 'About four times. Each A now meets twice as many B, and there are twice as many A doing the meeting, so the collision frequency, and with it the rate, is proportional to [A]·[B] = 2 × 2 = 4 times the original.' },
         { q: 'For a reaction with Eₐ = 50 kJ/mol, by what factor does exp(−Eₐ/RT) grow when the temperature rises from 300 K to 310 K? Average kinetic energy rises by only about 3%.', a: 'Ratio = exp[(Eₐ/R)(1/300 − 1/310)] = exp[(50 000 / 8.314) × 1.075 × 10⁻⁴] = exp(0.65) ≈ 1.9. The rate nearly doubles even though the average energy barely changes, because the number of particles in the high-energy tail is very sensitive to temperature.' },
-        { q: 'When you press the catalyst button the rate jumps, but the collision counter keeps increasing at the same pace as before. Explain.', a: 'The catalyst halves Eₐ without changing temperature or concentration, so the particles move exactly as before and collide just as often. What changes is the fraction of those collisions that clear the lower threshold: more of the same collisions now react. That is what a catalyst does in real chemistry too.' },
+        { q: 'When you lower the barrier there are more reactions, but the number of collisions stays exactly the same. Explain.', a: 'A lower Eₐ does not change temperature or concentration, so the particles move exactly as before and collide just as often. What changes is the fraction of those collisions that clear the lower threshold: more of the same collisions now react. That is what a catalyst does in real chemistry too.' },
       ],
       id: [
         { q: 'Kamu menggandakan jumlah partikel A dan jumlah partikel B pada suhu yang sama. Kira-kira berapa kali laju reaksi berubah, dan mengapa?', a: 'Sekitar empat kali. Setiap A kini bertemu dua kali lebih banyak B, dan jumlah A yang bertemu juga dua kali lipat, sehingga frekuensi tumbukan, dan dengannya laju, sebanding dengan [A]·[B] = 2 × 2 = 4 kali semula.' },
         { q: 'Untuk reaksi dengan Eₐ = 50 kJ/mol, berapa kali exp(−Eₐ/RT) bertambah ketika suhu naik dari 300 K ke 310 K? Energi kinetik rata-rata hanya naik sekitar 3%.', a: 'Rasio = exp[(Eₐ/R)(1/300 − 1/310)] = exp[(50.000 / 8,314) × 1,075 × 10⁻⁴] = exp(0,65) ≈ 1,9. Laju hampir berlipat dua walaupun energi rata-rata hampir tidak berubah, karena jumlah partikel di ekor berenergi tinggi sangat peka terhadap suhu.' },
-        { q: 'Saat tombol katalis ditekan laju melonjak, tetapi penghitung tumbukan tetap bertambah dengan kecepatan yang sama seperti sebelumnya. Jelaskan.', a: 'Katalis menyetengahkan Eₐ tanpa mengubah suhu atau konsentrasi, sehingga partikel bergerak persis seperti sebelumnya dan bertumbukan sama seringnya. Yang berubah adalah fraksi tumbukan yang melampaui ambang yang lebih rendah: lebih banyak tumbukan yang sama kini bereaksi. Itulah yang dilakukan katalis dalam kimia nyata.' },
+        { q: 'Saat penghalang diturunkan reaksinya bertambah, tetapi jumlah tumbukannya tetap persis sama. Jelaskan.', a: 'Eₐ yang lebih rendah tidak mengubah suhu atau konsentrasi, sehingga partikel bergerak persis seperti sebelumnya dan bertumbukan sama seringnya. Yang berubah adalah fraksi tumbukan yang melampaui ambang yang lebih rendah: lebih banyak tumbukan yang sama kini bereaksi. Itulah yang dilakukan katalis dalam kimia nyata.' },
       ],
+    },
+    quiz: {
+      en: [
+        { q: 'Compare 300 K and 600 K with 20 A, 20 B and a barrier of 5 kJ/mol, run 1. What grows more?', options: [
+          { text: 'Collisions and reactions grow by the same factor', why: 'Divide each number at 600 K by the one at 300 K.' },
+          { text: 'The reactions: from 47 to 107, while collisions go only from 263 to 338', why: 'Yes. A larger share of the collisions gets over the barrier.', right: true },
+          { text: 'The collisions, because everything is twice as fast', why: 'Twice the temperature gives only about 1.4 times the speed.' },
+        ] },
+        { q: 'What is the barrier of reaction X? Use 600 K, 40 A and 40 B and compare with barriers of your own.', options: [
+          { text: '4 kJ/mol', why: 'Then almost half of the collisions would succeed.' },
+          { text: '7 kJ/mol', why: 'Yes. About one collision in four succeeds.', right: true },
+          { text: '11 kJ/mol', why: 'Then only about one in nine would succeed.' },
+        ] },
+        { q: 'Tempeh keeps for days in the fridge but only a short time on the table. What does the cold change most?', options: [
+          { text: 'The molecules no longer collide', why: 'They still collide almost as often.' },
+          { text: 'The barrier of the spoiling reactions gets higher', why: 'The barrier stays the same. Only a catalyst offers a lower one.' },
+          { text: 'Fewer collisions have enough energy', why: 'Yes. A few degrees less already make a large difference.', right: true },
+        ] },
+      ],
+      id: [
+        { q: 'Bandingkan 300 K dan 600 K dengan 20 A, 20 B, dan penghalang 5 kJ/mol, percobaan 1. Mana yang bertambah lebih banyak?', options: [
+          { text: 'Tumbukan dan reaksi bertambah dengan faktor yang sama', why: 'Bagi setiap angka pada 600 K dengan angka pada 300 K.' },
+          { text: 'Reaksinya: dari 47 menjadi 107, sedangkan tumbukan hanya dari 263 menjadi 338', why: 'Benar. Bagian tumbukan yang melewati penghalang menjadi lebih besar.', right: true },
+          { text: 'Tumbukannya, karena semuanya dua kali lebih cepat', why: 'Suhu dua kali lipat hanya memberi kelajuan sekitar 1,4 kali.' },
+        ] },
+        { q: 'Berapa penghalang reaksi X? Pakai 600 K, 40 A dan 40 B, lalu bandingkan dengan penghalang buatanmu.', options: [
+          { text: '4 kJ/mol', why: 'Maka hampir separuh tumbukan akan berhasil.' },
+          { text: '7 kJ/mol', why: 'Benar. Sekitar satu dari empat tumbukan berhasil.', right: true },
+          { text: '11 kJ/mol', why: 'Maka hanya sekitar satu dari sembilan yang berhasil.' },
+        ] },
+        { q: 'Tempe tahan berhari-hari di kulkas tetapi hanya sebentar di meja. Apa yang paling diubah oleh suhu dingin?', options: [
+          { text: 'Molekulnya tidak lagi bertumbukan', why: 'Molekulnya masih bertumbukan hampir sama seringnya.' },
+          { text: 'Penghalang reaksi pembusukan menjadi lebih tinggi', why: 'Penghalangnya tetap. Hanya katalis yang menawarkan penghalang lebih rendah.' },
+          { text: 'Lebih sedikit tumbukan yang energinya cukup', why: 'Benar. Turun beberapa derajat saja sudah membuat perbedaan besar.', right: true },
+        ] },
+      ],
+    },
+    teacher: {
+      en: {
+        goal: 'Pupils separate two effects: how often particles meet, and how many meetings succeed.',
+        time: '45 minutes',
+        before: 'Dissolve an effervescent tablet in cold and in warm water. Collect reasons for the difference and keep them on the board.',
+        during: 'Let every group take other run numbers and pool the results. Ask for the share: reactions divided by collisions.',
+        after: 'Return to the reasons on the board. Which of them speak about more collisions, and which about more successful ones?',
+        answers: [
+          '20 A, 20 B, 300 K, barrier 5, runs 1 to 3: 263, 249 and 239 collisions with 47, 31 and 37 reactions. Averages 250 and 38.',
+          '40 A and 20 B: averages 472 and 63. 40 A and 40 B: 957 and 142.',
+          '600 K: averages 339 and 120, so 1.4 times the collisions and about three times the reactions.',
+          'Barrier from 10 to 5 at 300 K: collisions stay the same (263 in run 1), reactions rise from 10 to 47.',
+          'X: 351 of 1362 in run 1, about 0.26. The barrier is 7 kJ/mol.',
+          'Try this 1: all of them. Try this 2: in seven of the ten (not in runs 4, 8 and 9). Try this 3: at 600 K.',
+        ],
+        listen: '“The catalyst gives the particles energy.” Let pupils compare the grey and green bars before and after: the bars stay, only the line moves.',
+        oneDevice: 'Half of the class counts the green rings aloud while the other half watches the bars. Before each change, everybody shows with fingers how many times more reactions they expect.',
+      },
+      id: {
+        goal: 'Siswa membedakan dua pengaruh: seberapa sering partikel bertemu, dan berapa pertemuan yang berhasil.',
+        time: '45 menit',
+        before: 'Larutkan tablet effervescent dalam air dingin dan air hangat. Kumpulkan alasan perbedaannya dan biarkan di papan tulis.',
+        during: 'Minta tiap kelompok memakai nomor percobaan berbeda dan gabungkan hasilnya. Tanyakan bagiannya: reaksi dibagi tumbukan.',
+        after: 'Kembali ke alasan di papan tulis. Mana yang berbicara tentang lebih banyak tumbukan, dan mana tentang lebih banyak yang berhasil?',
+        answers: [
+          '20 A, 20 B, 300 K, penghalang 5, percobaan 1 sampai 3: 263, 249, dan 239 tumbukan dengan 47, 31, dan 37 reaksi. Rata-rata 250 dan 38.',
+          '40 A dan 20 B: rata-rata 472 dan 63. 40 A dan 40 B: 957 dan 142.',
+          '600 K: rata-rata 339 dan 120, jadi tumbukannya 1,4 kali dan reaksinya sekitar tiga kali.',
+          'Penghalang dari 10 ke 5 pada 300 K: tumbukan tetap (263 pada percobaan 1), reaksi naik dari 10 menjadi 47.',
+          'X: 351 dari 1362 pada percobaan 1, sekitar 0,26. Penghalangnya 7 kJ/mol.',
+          'Coba ini 1: semuanya. Coba ini 2: pada tujuh dari sepuluh (tidak pada percobaan 4, 8, dan 9). Coba ini 3: pada 600 K.',
+        ],
+        listen: '“Katalis memberi energi pada partikel.” Minta siswa membandingkan batang abu-abu dan hijau sebelum dan sesudahnya: batangnya tetap, hanya garisnya yang bergeser.',
+        oneDevice: 'Separuh kelas menghitung cincin hijau dengan suara keras sementara separuh lainnya mengamati batang. Sebelum tiap perubahan, semua menunjukkan dengan jari berapa kali lipat reaksi yang mereka duga.',
+      },
     },
   },
 };

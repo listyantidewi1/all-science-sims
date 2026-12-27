@@ -1,223 +1,56 @@
-import { createCanvas, loop } from '../../../lib/canvas.js';
-import { slider, button, row, toggle } from '../../../lib/controls.js';
-import { dragHandle } from '../../../lib/handle.js';
-import { labPanel } from '../../../lib/lab.js';
+import { race, barrier, CATALYST, REFERENCE } from './model.js';
+import { experiment, L, T, fmt, range, choice, column, blue, gold, mint, rose, ink, faint } from '../../../lib/experiment.js';
 
-const R = 8.314; // J/(mol·K)
+const UNITS = [[31557600, 'years', 'tahun'], [86400, 'days', 'hari'], [3600, 'h', 'jam'], [60, 'min', 'menit'], [1, 's', 's'], [0.001, 'ms', 'ms']];
+const digits = (v) => v >= 100 ? 0 : v >= 10 ? 1 : 2;
+const time = (v) => { if (v === 0) return '0 s'; const [size, en, id] = UNITS.find(([u]) => v >= 2 * u) ?? UNITS.at(-1); return fmt(v / size, digits(v / size)) + ' ' + T(en, id); };
+const seconds = (v) => fmt(v, v >= 100 ? 0 : v >= 10 ? 1 : v >= 1 ? 2 : v >= 0.1 ? 3 : 5);
 
-export function mount(rootEl) {
-  const canvasWrap = document.createElement('div');
-  rootEl.appendChild(canvasWrap);
-  const ctrlPanel = document.createElement('div');
-  ctrlPanel.className = 'sim-controls';
-  rootEl.appendChild(ctrlPanel);
-
-  const cv = createCanvas(canvasWrap, { aspect: 16 / 9 });
-
-  const params = {
-    Ea: 50,        // kJ/mol
-    deltaH: -30,   // kJ/mol (negative = exothermic)
-    T: 298,        // K
-    A: 1e10,       // 1/s prefactor
-    catalyst: false,
-    catReduction: 30, // kJ/mol reduction when catalyst present
+function draw({ ctx, w, h, line, arrow, label }, s, r) {
+  const known = s.reaction === 'own', x0 = w * 0.05, x1 = w * 0.5, base = h * 0.62, scale = h * 0.0047, X = (v) => x0 + (x1 - x0) * v, end = s.heat;
+  const hill = (Ea) => Array.from({ length: 101 }, (_, i) => { const v = i / 100, up = v < 0.2 ? 0 : v < 0.5 ? (1 - Math.cos((v - 0.2) / 0.3 * Math.PI)) / 2 * Ea : v < 0.8 ? end + (Ea - end) * (1 + Math.cos((v - 0.5) / 0.3 * Math.PI)) / 2 : end; return [X(v), base - up * scale]; });
+  label(T('energy', 'energi'), x0, h * 0.06, faint, 'left', 14);
+  if (known) {
+    const Ea = barrier(s); if (s.catalyst === 'yes') line(hill(s.barrier), faint, 1.5, [4, 4]); line(hill(Ea), mint, 3);
+    arrow(X(0.12), base, X(0.12), base - Ea * scale, gold, 2); line([[X(0.12), base - Ea * scale], [X(0.5), base - Ea * scale]], gold, 1, [3, 4]); label(Ea + ' kJ/mol', X(0.12) + 7, base - Ea * scale - 12, gold, 'left', 14);
+    label(T('start', 'awal'), X(0.02), base + 14, ink, 'left', 14); label(T('product', 'produk'), X(1), base - end * scale + 14, ink, 'right', 14);
+  } else { line([[X(0), base], [X(0.2), base]], mint, 3); label(T('start', 'awal'), X(0.02), base + 14, ink, 'left', 14); label('?', X(0.5), h * 0.36, gold, 'center', 46); }
+  const flask = (x, left, name, half) => {
+    const R = Math.min(w * 0.095, h * 0.13), cy = h * 0.4, neck = R * 0.35, a = Math.asin(0.35), mouth = cy - R * 1.9;
+    ctx.save(); ctx.beginPath(); ctx.arc(x, cy, R, 0, 2 * Math.PI); ctx.clip(); ctx.fillStyle = `rgba(190,70,230,${(0.05 + 0.85 * left).toFixed(3)})`; ctx.fillRect(x - R, cy - R * 0.45, 2 * R, 2 * R); ctx.restore();
+    ctx.strokeStyle = '#dbe6f2'; ctx.lineWidth = 2.5; ctx.beginPath(); ctx.moveTo(x - neck, mouth); ctx.arc(x, cy, R, -Math.PI / 2 - a, Math.PI * 1.5 + a - 2 * Math.PI, true); ctx.lineTo(x + neck, mouth); ctx.stroke();
+    label(name, x, cy + R + 18, ink, 'center', 14); label(left <= 0.5 ? time(half) : '…', x, cy + R + 40, gold, 'center', 14);
   };
+  flask(w * 0.64, r.leftReference, REFERENCE + ' °C', r.reference); flask(w * 0.87, r.left, s.temp + ' °C' + (s.catalyst === 'yes' ? ' + ' + T('cat.', 'kat.') : ''), r.half);
+  label('⏱ ' + time(r.clock), w * 0.755, h * 0.09, blue, 'center', 16); label(T('time until half has reacted', 'waktu sampai separuh bereaksi'), w - 8, h * 0.78, faint, 'right', 13);
+}
 
-  function effEa() { return Math.max(5, params.Ea - (params.catalyst ? params.catReduction : 0)); }
-  function rate() {
-    return params.A * Math.exp(-effEa() * 1000 / (R * params.T));
-  }
-
-  let chartRect = null;
-
-  function draw() {
-    const ctx = cv.ctx;
-    const W = cv.width, H = cv.height;
-    ctx.fillStyle = '#0b1220';
-    ctx.fillRect(0, 0, W, H);
-
-    const padX = 60, padY = 50;
-    const w = W - padX - 30, h = H - padY - 80;
-    chartRect = { x: padX, y: padY, w, h };
-    ctx.strokeStyle = 'rgba(120,130,150,0.3)';
-    ctx.strokeRect(padX, padY, w, h);
-
-    // Energy axis: y, with 0 at reactant level
-    const Ymin = -80, Ymax = 120;
-    const x2 = (xx) => padX + xx * w;     // 0..1 horizontal extent
-    const y2 = (E) => padY + h - ((E - Ymin) / (Ymax - Ymin)) * h;
-
-    // Reactant plateau, peak (transition state), product plateau
-    const xR = 0.15, xT = 0.5, xP = 0.85;
-    const yR = 0;
-    const yT = effEa();
-    const yP = params.deltaH;
-
-    // Reactant→peak→product curve
-    function curve(x) {
-      if (x < xR) return yR;
-      if (x < xT) {
-        const t = (x - xR) / (xT - xR);
-        return yR + (yT - yR) * (1 - Math.cos(t * Math.PI)) / 2;
-      }
-      if (x < xP) {
-        const t = (x - xT) / (xP - xT);
-        return yT + (yP - yT) * (1 - Math.cos(t * Math.PI)) / 2;
-      }
-      return yP;
-    }
-
-    // No-catalyst reference
-    if (params.catalyst) {
-      ctx.strokeStyle = 'rgba(120,130,150,0.5)';
-      ctx.setLineDash([3, 3]);
-      ctx.lineWidth = 1.5;
-      ctx.beginPath();
-      for (let i = 0; i <= 200; i++) {
-        const x = i / 200;
-        let yT2 = params.Ea;
-        let yE;
-        if (x < xR) yE = yR;
-        else if (x < xT) { const t = (x - xR) / (xT - xR); yE = yR + (yT2 - yR) * (1 - Math.cos(t * Math.PI)) / 2; }
-        else if (x < xP) { const t = (x - xT) / (xP - xT); yE = yT2 + (yP - yT2) * (1 - Math.cos(t * Math.PI)) / 2; }
-        else yE = yP;
-        const sx = x2(x), sy = y2(yE);
-        if (i === 0) ctx.moveTo(sx, sy); else ctx.lineTo(sx, sy);
-      }
-      ctx.stroke();
-      ctx.setLineDash([]);
-    }
-
-    // Catalyzed (or original) curve
-    ctx.strokeStyle = '#10b981';
-    ctx.lineWidth = 3;
-    ctx.beginPath();
-    for (let i = 0; i <= 200; i++) {
-      const x = i / 200;
-      const sx = x2(x), sy = y2(curve(x));
-      if (i === 0) ctx.moveTo(sx, sy); else ctx.lineTo(sx, sy);
-    }
-    ctx.stroke();
-
-    // Annotations
-    ctx.fillStyle = '#0ea5e9';
-    ctx.font = 'bold 12px ui-monospace, Menlo, Consolas, monospace';
-    ctx.fillText('Reactants', x2(xR) - 30, y2(yR) - 8);
-    ctx.fillText('Products', x2(xP) - 30, y2(yP) - 8);
-    ctx.fillStyle = '#fbbf24';
-    ctx.fillText('Transition state', x2(xT) - 50, y2(yT) - 10);
-
-    // Eₐ arrow
-    const cx = x2(0.32);
-    ctx.strokeStyle = '#fbbf24';
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    ctx.moveTo(cx, y2(yR)); ctx.lineTo(cx, y2(yT));
-    ctx.stroke();
-    ctx.fillStyle = '#fbbf24';
-    ctx.font = 'bold 11px ui-monospace, Menlo, Consolas, monospace';
-    ctx.fillText(`Eₐ = ${effEa().toFixed(1)} kJ/mol`, cx + 6, (y2(yR) + y2(yT)) / 2);
-    // ΔH arrow
-    const dhX = x2(0.7);
-    ctx.strokeStyle = '#a855f7';
-    ctx.beginPath();
-    ctx.moveTo(dhX, y2(yR)); ctx.lineTo(dhX, y2(yP));
-    ctx.stroke();
-    ctx.fillStyle = '#a855f7';
-    ctx.fillText(`ΔH = ${params.deltaH.toFixed(1)} kJ/mol`, dhX + 6, (y2(yR) + y2(yP)) / 2);
-
-    // Header
-    cv.readout(8, 8, 380, 70);
-    ctx.fillStyle = '#fff';
-    ctx.font = 'bold 13px ui-monospace, Menlo, Consolas, monospace';
-    ctx.fillText(`Reaction rate k = A·exp(−Eₐ/RT) = ${rate().toExponential(2)} s⁻¹`, 16, 28);
-    ctx.fillStyle = params.catalyst ? '#10b981' : 'rgba(120,130,150,0.85)';
-    ctx.font = '11px ui-monospace, Menlo, Consolas, monospace';
-    ctx.fillText(`T = ${params.T} K   Eₐ_eff = ${effEa().toFixed(1)} kJ/mol${params.catalyst ? ' (catalyzed)' : ''}`, 16, 48);
-    ctx.fillStyle = params.deltaH > 0 ? '#ef4444' : '#10b981';
-    ctx.fillText(params.deltaH > 0 ? 'endothermic' : 'exothermic', 16, 64);
-  }
-
-  // Drag the peak to set Ea
-  const drag = dragHandle(cv.canvas, {
-    hitTest(sx, sy) {
-      if (!chartRect) return null;
-      const x2 = (xx) => chartRect.x + xx * chartRect.w;
-      const y2 = (E) => chartRect.y + chartRect.h - ((E - (-80)) / 200) * chartRect.h;
-      if (Math.hypot(sx - x2(0.5), sy - y2(effEa())) < 18) return 'peak';
-      // also drag the products plateau (right side) for ΔH
-      if (sx > x2(0.8) && sx < x2(0.95)) return 'product';
-      return null;
-    },
-    handles: () => {
-      if (!chartRect) return [];
-      const x2 = (xx) => chartRect.x + xx * chartRect.w;
-      const y2 = (E) => chartRect.y + chartRect.h - ((E - (-80)) / 200) * chartRect.h;
-      return [
-        { id: 'peak', x: x2(0.5), y: y2(effEa()), label: 'Transition state peak (activation energy)' },
-        { id: 'product', x: x2(0.875), y: y2(params.deltaH), label: 'Products plateau (enthalpy change)' },
-      ];
-    },
-    onDrag(id, _sx, sy) {
-      const Eval = -80 + ((chartRect.y + chartRect.h - sy) / chartRect.h) * 200;
-      if (id === 'peak') {
-        const newEa = Math.max(5, Eval) + (params.catalyst ? params.catReduction : 0);
-        params.Ea = Math.max(5, newEa);
-        eaS.value = params.Ea;
-      } else if (id === 'product') {
-        params.deltaH = Math.max(-80, Math.min(80, Eval));
-        dhS.value = params.deltaH;
-      }
-    },
-    cursor: 'grab',
-    hoverCursor: 'grab',
-  });
-
-  // controls
-  const eaS = slider({ label: 'Activation energy Eₐ (kJ/mol)', min: 10, max: 200, step: 1, value: params.Ea,
-    onInput: (v) => { params.Ea = v; } });
-  const dhS = slider({ label: 'ΔH (kJ/mol)', min: -80, max: 80, step: 1, value: params.deltaH,
-    onInput: (v) => { params.deltaH = v; } });
-  const tS = slider({ label: 'Temperature T (K)', min: 200, max: 800, step: 5, value: params.T,
-    onInput: (v) => { params.T = v; } });
-  const catT = toggle({ label: 'Catalyst (lowers Eₐ)', value: params.catalyst, onChange: (v) => { params.catalyst = v; } });
-
-  ctrlPanel.append(eaS.el, dhS.el, tS.el, catT.el);
-
-  // Lab — Arrhenius equation: rate vs T and effect of catalyst.
-  const lab = labPanel({
-    title: 'Arrhenius lab — activation energy and catalysis',
-    filename: 'activation-energy-lab.csv',
-    columns: [
-      { key: 'Ea',     label: 'Eₐ (kJ/mol)', format: (v) => v.toFixed(0) },
-      { key: 'T',      label: 'T (K)' },
-      { key: 'cat',    label: 'catalyst' },
-      { key: 'Ea_eff', label: 'Eₐ_eff (kJ/mol)', format: (v) => v.toFixed(1) },
-      { key: 'k',      label: 'rate k (1/s)', format: (v) => v.toExponential(2) },
+export function mount(root) {
+  const own = { visible: (s) => s.reaction === 'own' }, reaction = (s) => s.reaction === 'x' ? 'X' : fmt(s.barrier, 0) + ' kJ/mol';
+  return experiment(root, {
+    id: 'activation-energy', model: race, draw,
+    fields: [
+      choice('reaction', L('Reaction', 'Reaksi'), { own: L('I choose the barrier', 'Aku memilih penghalangnya'), x: L('Unknown reaction X', 'Reaksi X yang belum dikenal') }),
+      { ...range('barrier', L('Energy barrier Eₐ (kJ/mol)', 'Penghalang energi Eₐ (kJ/mol)'), 75, 100, 5, 85), ...own }, { ...range('heat', L('Energy of the product, ΔH (kJ/mol)', 'Energi produk, ΔH (kJ/mol)'), -60, 40, 10, -30), ...own },
+      { ...range('temp', L('Temperature of your flask (°C)', 'Suhu labumu (°C)'), 5, 75, 5, 35), format: (v) => v + ' °C' }, choice('catalyst', L('Catalyst in your flask', 'Katalis di labumu'), { no: L('No', 'Tidak'), yes: L('Yes', 'Ya') }),
     ],
-    procedure: [
-      'Set Eₐ = 50 kJ/mol, T = 298 K, no catalyst. Record k.',
-      'Increase T to 308 K (only +10 K). Record. Rate jumps by ~2× (rule of thumb).',
-      'Sweep T = 298, 318, 348, 398, 498. Record each. Plot ln(k) vs 1/T (Arrhenius plot).',
-      'Now turn on the catalyst. Eₐ_eff drops; k jumps an order of magnitude.',
-      'Slope of ln(k) vs 1/T = −Eₐ/R. Verify from your data.',
-    ],
-    predict: 'For Eₐ = 75 kJ/mol, what factor does the rate change by going from 25 °C to 35 °C?',
-    source: () => {
-      const Ea_eff = Math.max(5, params.Ea - (params.catalyst ? params.catReduction : 0));
-      const k = params.A * Math.exp(-Ea_eff * 1000 / (R * params.T));
-      return {
-        Ea: params.Ea,
-        T: params.T,
-        cat: params.catalyst ? 'yes' : 'no',
-        Ea_eff,
-        k,
-      };
+    timeline: { seconds: 5, initial: 0 },
+    describe: (s, r) => r.done ? [[T('Half has reacted after:', 'Separuhnya bereaksi setelah:'), ink], [REFERENCE + ' °C: ' + time(r.reference), faint], [T('your flask: ', 'labumu: ') + time(r.half), gold]] : [[T('Both flasks start with the same violet solution', 'Kedua labu mulai dengan larutan ungu yang sama'), ink], [T('Which one fades first?', 'Mana yang memudar lebih dulu?'), rose]],
+    note: (s) => s.reaction === 'x' ? L('The slope of ln(1/t) against 1000/T is −Eₐ ÷ R, with Eₐ in kJ/mol and R = 8.314 J/(mol·K).', 'Kemiringan ln(1/t) terhadap 1000/T adalah −Eₐ ÷ R, dengan Eₐ dalam kJ/mol dan R = 8,314 J/(mol·K).')
+      : { en: `The left flask always stays at ${REFERENCE} °C without a catalyst. The catalyst in this sim lowers the barrier by ${CATALYST} kJ/mol. The reactions are made up, with times such as real ones have.`, id: `Labu kiri selalu ${REFERENCE} °C tanpa katalis. Katalis di sim ini menurunkan penghalang sebesar ${CATALYST} kJ/mol. Reaksinya rekaan, dengan waktu seperti pada reaksi sungguhan.` },
+    lab: {
+      title: L('How high is the barrier?', 'Seberapa tinggi penghalangnya?'),
+      predict: L('A solution at 25 °C needs about ten minutes until half of it has faded. How long does it take at 35 °C? And at 45 °C?', 'Suatu larutan pada 25 °C memerlukan sekitar sepuluh menit sampai separuhnya memudar. Berapa lama pada 35 °C? Dan pada 45 °C?'),
+      procedure: [
+        L('Barrier 85 kJ/mol: play the film at 35, 45 and 55 °C and record. By which factor does the time change for every 10 degrees?', 'Penghalang 85 kJ/mol: putar film pada 35, 45, dan 55 °C dan catat. Dengan faktor berapa waktunya berubah setiap 10 derajat?'),
+        L('Stay at 35 °C and change only the energy of the product. Record twice. What happens to the time?', 'Tetap pada 35 °C dan ubah hanya energi produknya. Catat dua kali. Apa yang terjadi pada waktunya?'),
+        L('Still at 35 °C: add the catalyst. How many times faster is the reaction? Would 75 °C do as well without the catalyst?', 'Masih pada 35 °C: tambahkan katalis. Berapa kali lebih cepat reaksinya? Apakah 75 °C tanpa katalis bisa menyamainya?'),
+        L('Reaction X without catalyst: record at 15, 35, 55 and 75 °C. The points in the graph lie on a line. Work out its slope and from it the barrier.', 'Reaksi X tanpa katalis: catat pada 15, 35, 55, dan 75 °C. Titik-titik di grafik terletak pada satu garis. Hitung kemiringannya dan dari situ penghalangnya.'),
+      ],
+      columns: [{ ...column('what', L('Reaction', 'Reaksi')), format: String }, { ...column('cat', L('Catalyst', 'Katalis')), format: String }, column('heat', 'ΔH (kJ/mol)', 0), column('T', 'T (K)', 0), { ...column('t', L('Time t for half (s)', 'Waktu t separuhnya (s)')), format: seconds }, column('inverse', '1000/T (1/K)', 3), column('log', 'ln(1/t)', 2)],
+      graph: { x: 'inverse', y: 'log' },
+      measure: (s, r) => !r.done ? null : { what: reaction(s), cat: s.catalyst === 'yes' ? T('yes', 'ya') : T('no', 'tidak'), heat: s.reaction === 'x' ? null : s.heat, T: r.T, t: r.half, inverse: 1000 / r.T, log: -Math.log(r.half) },
+      conclude: L('What makes a reaction fast: a low barrier, a high temperature, or much heat given off? Use your numbers.', 'Apa yang membuat reaksi cepat: penghalang rendah, suhu tinggi, atau banyak kalor yang dilepas? Pakai angkamu.'),
     },
   });
-  ctrlPanel.appendChild(lab.el);
-
-  const animator = loop(() => draw());
-  animator.start();
-  return () => { animator.stop(); drag.destroy(); cv.destroy(); };
 }

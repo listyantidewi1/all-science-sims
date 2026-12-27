@@ -3,8 +3,8 @@ export default {
   subject: 'chemistry',
   title: { en: 'Collision Theory & Reaction Rates', id: 'Teori Tumbukan & Laju Reaksi' },
   description: {
-    en: 'Two species of particles bounce around. They only react when they collide above an activation energy. Tune temperature, concentration, and Eₐ — and watch the reaction rate rise or grind to a halt.',
-    id: 'Dua jenis partikel memantul. Mereka bereaksi hanya bila bertumbukan di atas energi aktivasi. Atur suhu, konsentrasi, dan Eₐ — lalu amati laju reaksi naik atau berhenti.',
+    en: 'Watch two kinds of particles collide and count how many pairs react. Change temperature, numbers and energy barrier, compare the share of successful collisions, and find the hidden barrier of reaction X.',
+    id: 'Amati dua jenis partikel bertumbukan dan hitung berapa pasangan yang bereaksi. Ubah suhu, jumlah partikel, dan penghalang energi, bandingkan bagian tumbukan yang berhasil, dan cari penghalang tersembunyi reaksi X.',
   },
   details: () => import('./details.js'),
   topics: ['kinetics', 'reactions'],
