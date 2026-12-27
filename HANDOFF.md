@@ -530,3 +530,13 @@ Dewi warned that other agents might be working on this repo simultaneously and a
 5. Text corrected: in an alkaline battery the zinc is a powder inside, not the can.
 6. Old links: lithium, gold, the free concentration slider, the calculator of Hess's Law and barriers outside 75 to 100 kJ/mol are gone. The lab tables have new storage names.
 7. Checked in tests/chemistry-measured-labs-5.spec.js. Counts: 178 complete, 120 labs without quiz or notes, 109 without a lab. Chemistry 31, 7, 7.
+
+### Chemistry labs, batch 6: Chemical Bonding, Lewis Structures, Intermolecular Forces, Hydrocarbon Isomers
+
+1. Four more; 3 chemistry labs remain (Beer-Lambert, Buffer pH, Colligative Properties).
+2. All four are rebuilt with model.js and lib/experiment.js.
+3. Faults found. All four labs had tables and procedures in English only. Chemical Bonding printed the bond type and the properties from ΔEN; nothing was tested. Lewis Structures printed the total, a tick at every atom and the name of the shape. Intermolecular Forces printed the boiling point and the kind of force. Hydrocarbon Isomers printed the name and the number of isomers.
+4. New: Chemical Bonding is a melting and conductivity test with two unknown substances (KBr and gallium). Lewis Structures shows measured angles and bond lengths once a drawing fits, and has ozone and an unknown XF₃ (phosphorus). Intermolecular Forces heats one mole at constant pressure, so the flat part of the curve is the heat of vaporisation; ethanol and dimethyl ether are X and Y. Hydrocarbon Isomers gives boiling points instead of verdicts; the name can be shown.
+5. Text corrected: the expanded octet is no longer explained with 3d orbitals; O₂ has two unpaired electrons, which a Lewis drawing does not show.
+6. Old links: free choice of two elements, the hydride chart (still in the figure of the lesson), hydrogen fluoride and the noble gases in Intermolecular Forces, and chains of eight carbons are gone. The lab tables have new storage names.
+7. Checked in tests/chemistry-measured-labs-6.spec.js. Counts: 182 complete, 116 labs without quiz or notes, 109 without a lab. Chemistry 35, 3, 7.
