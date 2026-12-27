@@ -48,7 +48,7 @@ test('biology/blood-types mystery patients and donor-recipient compatibility beh
   await page.getByLabel('Donor RBC type', { exact: true }).selectOption('O+');
   await page.getByLabel('Recipient blood type', { exact: true }).selectOption('O-');
   await page.locator('.lab-record').click();
-  await expect(page.locator('.sim-stage table tbody tr').nth(1)).toContainText('Agglutination!');
+  await expect(page.locator('.sim-stage table tbody tr').nth(1)).toContainText('Mismatch · D');
   expect(errors).toEqual([]);
 });
 

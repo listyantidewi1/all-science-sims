@@ -11,9 +11,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Added a reproducible bilingual catalog inventory and sampled reviews of learning activities, classroom access and the red-cell model. See [review coverage](docs/review-2026-12-26/README.md).
+
 - **Second batch of six iconic middle/high school sims upgraded to full bilingual EN/ID controls, readouts, virtual labs, quizzes, and teacher notes** (preserving all existing deep-link keys): **Simple Pendulum** (`physics/pendulum`), **Buoyancy & Archimedes' Principle** (`physics/buoyancy`), **Ideal Gas Laws** (`chemistry/gas-laws`), **Osmosis & Membrane Transport** (`biology/osmosis`), **Photosynthesis & Limiting Factors** (`biology/photosynthesis`), and **Pythagorean Theorem** (`mathematics/pythagorean`, adding accessible leg sliders and a new bilingual virtual lab — bringing the catalog to **293 labs**).
 
 ### Fixed
+
+- **Blood Types** now distinguishes virtual typing observations from red-cell model predictions in English and Indonesian. A D mismatch no longer shows automatic clumping. Updated the worksheet, quiz, teacher guidance and regression tests.
 
 - **Osmosis & Membrane Transport**: fixed a string-vs-number concentration comparison bug where lexicographical comparison of rounded percentages (e.g., `"9" > "15"`) could point the net-water-flow arrow in the wrong direction.
 
