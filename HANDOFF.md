@@ -595,12 +595,24 @@ Dewi warned that other agents might be working on this repo simultaneously and a
 8. Checked in tests/biology-measured-labs-4.spec.js. Counts: 201 complete, 97 labs without quiz or notes, 109 without a lab. Biology 34, 6, 11.
 9. Result: `npx vite build`, then the shared, numbers and lab tests for biology (142 passed) and every other spec file (479 passed), 621 in all, none failed. `node scripts/validate-learn.mjs` says all good. `node scripts/audit-phone.mjs` on the four labs: no sideways scrolling at 360 px in either language.
 
+### Biology labs, batch 5: Neuron Action Potential, Epidemic on a Network
+
+1. Two more; the only biology labs left without a quiz or teacher notes are the four on hold.
+2. Both are rebuilt with model.js and lib/experiment.js.
+3. Faults found. Both were in English only. Action Potential used FitzHugh-Nagumo with a voltage scale laid over it, so nothing about sodium or potassium could be tested, and its lab wrote “spike: yes or no”. The epidemic was random, so no run could be repeated or compared; the lesson described a slider for the average number of contacts and gave a formula that pupils could not check.
+4. New: Action Potential solves the four Hodgkin-Huxley equations at 6.3 °C (Runge-Kutta, step 0.01 ms, 60 ms of rest first): pulse strength, second pulse, sodium outside, water X (70 %), substances A (no sodium gates) and B (potassium gates stay as at rest), and a steady current for 200 ms. The epidemic has villages of 200 people with about 400 ties in four patterns, five days of illness, vaccine by lot, by most contacts or to a friend of each person drawn, illness X (12 %), and ten villages at once.
+5. Sources. Parameters: neurowiki.case.edu (Hodgkin-Huxley model parameters); the form of the rate equations is the standard one, not printed on that page. Sodium: Hodgkin and Katz 1949, tables 3 and 4, read through an automatic summary of the PDF at static.physoc.org: peak about 40 mV in sea water, 19 with 50 %, 31 with 71.5 %, 49 with 156 %. The model gives 41, 25, 32 (70 %) and 50 (150 %). Vaccinating a friend: Cohen, Havlin and ben-Avraham, arXiv cond-mat/0207387.
+6. Chosen examples, not measured values: the villages, the illness, its five days and illness X. The threshold of 14 µA/cm² belongs to a pulse of 0.5 ms in the model. In the model a nerve at 6.3 °C needs 15 ms before an equal second pulse works at strength 20; warm nerves are much faster, which the lesson says.
+7. Old links: pulse width, the buttons, network type, degree, rewiring and recovery are gone. The lab tables have new storage names.
+8. Checked in tests/biology-measured-labs-5.spec.js. Counts: 203 complete, 95 labs without quiz or notes, 109 without a lab. Biology 36, 4, 11.
+9. Result: `npx vite build`, then the shared, numbers and lab tests for biology (142 passed) and every other spec file (485 passed), 627 in all, none failed. validate-learn says all good; no sideways scrolling at 360 px in either language. First run of the new spec: 4 lab tests failed because changing the experiment set the film back to 0; the epidemic now keeps the day, and the action potential test sets the time.
+
 ## Current state and next action • 28 December 2026 WIB
 
 Replace this section when the state changes; keep the batch entries above.
 
 1. **Merged**: pull requests 21 to 31. Biology batch 4 is on main.
-2. **In progress**: biology batch 5, Neuron Action Potential and Epidemic on a Network, on claude/project-thread-y0zzgo; its pull request follows when the tests pass. Action potential moves to the Hodgkin-Huxley equations at 6.3 °C (threshold, second pulse, sodium outside, two substances, steady current). The epidemic moves to numbered, repeatable villages of 200 people with four patterns of contact and three ways to share out vaccine.
+2. **Open**: the pull request for biology batch 5 (Neuron Action Potential, Epidemic on a Network), from claude/project-thread-y0zzgo to main, waiting for Dewi's review. **Next**: Earth and space, not started.
 3. **On hold**: Immune Response, Menstrual Cycle, Blood Glucose, Reflex Arc. The assistant's safety filter stopped the work on them without giving a reason. The labs on the site are unchanged. Unfinished draft models exist outside the repository, in the project files (`patches/bio-batch-4-models-wip.patch`). Do not try to get around the filter; ask Dewi how to go on.
 4. **Next, in this order** (approved by Dewi on 27 December): Earth and space 7, Computer science 18, Data science 12, Social science 6, Mathematics 13, Finance 8, Engineering 8, Music 2, Climate 6, Psychology 6, Cognitive science 5. Lowest grades first, about four labs per pull request. `node scripts/learning-queue.mjs <subject>` lists them. After that, investigations for the 109 lessons without a lab.
 5. **How a batch is done**: read the old lab and lesson; check the science against published sources; rebuild with `model.js` and `src/lib/experiment.js`; add an unknown to find, three tasks, a quiz of three questions and teacher notes in English and Indonesian; write a spec such as `tests/biology-measured-labs-4.spec.js`; update CHANGELOG, this file and the roadmap counts.

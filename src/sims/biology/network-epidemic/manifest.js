@@ -3,8 +3,8 @@ export default {
   subject: 'biology',
   title: { en: 'Epidemic on a Network', id: 'Epidemi pada Jaringan' },
   description: {
-    en: 'Build a small-world social network and watch a virus spread along its edges. Compare to the well-mixed SIR model — networks let infections die in clusters, super-spreaders matter, and herd-immunity thresholds shift.',
-    id: 'Bangun jaringan sosial small-world dan amati virus menyebar lewat tepinya. Bandingkan dengan model SIR campur-merata — pada jaringan, infeksi bisa mati di klaster, super-spreader penting, dan ambang kekebalan kelompok bergeser.',
+    en: 'Follow an illness through villages of 200 people, contact by contact. Change how people meet, find out why some outbreaks die at once, and decide who should get the few doses of vaccine. Ten villages at once show what is chance and what is not.',
+    id: 'Ikuti penyakit melalui desa berisi 200 orang, dari kontak ke kontak. Ubah cara orang bertemu, cari tahu mengapa sebagian wabah langsung padam, dan tentukan siapa yang mendapat sedikit dosis vaksin yang ada. Sepuluh desa sekaligus menunjukkan mana yang kebetulan dan mana yang bukan.',
   },
   details: () => import('./details.js'),
   topics: ['epidemiology', 'networks'],
