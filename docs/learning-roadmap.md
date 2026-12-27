@@ -29,13 +29,13 @@ Rate each item 0 (observed problem), 1 (partly meets) or 2 (meets with evidence)
 
 Keep human observations anonymous. The owner decides what to merge or publish. Continue the existing plain JavaScript, Vite and browser-only workflow. No licensing or hosting changes.
 
-## Review checkpoint for draft #20
+## Review checkpoint
 
-This branch follows #19. Use the review reports as a historical baseline. The following counts come from the lesson files on this branch. A lab, quiz and teacher block can still contain an error. A notebook or Challenge question alone does not qualify as a dedicated lab or quiz.
+Counts updated after the Newton's Cradle, Double Pendulum and Orbital Mechanics investigations. Use the review reports as a historical baseline. The following counts come from the lesson files on this branch. A lab, quiz and teacher block can still contain an error. A notebook or Challenge question alone does not qualify as a dedicated lab or quiz.
 
 | Subject | Lab, quiz and teacher notes | Lab needing quiz or notes | No dedicated lab |
 |---|---:|---:|---:|
-| Physics | 27 | 39 | 5 |
+| Physics | 35 | 36 | 0 |
 | Chemistry | 11 | 27 | 7 |
 | Biology | 18 | 22 | 11 |
 | Earth and space | 14 | 7 | 8 |
@@ -49,7 +49,7 @@ This branch follows #19. Use the review reports as a historical baseline. The fo
 | Climate | 3 | 6 | 5 |
 | Psychology | 0 | 6 | 4 |
 | Cognitive science | 1 | 5 | 4 |
-| **Total** | **114** | **179** | **114** |
+| **Total** | **122** | **176** | **109** |
 
 Rebuild the work list from the current checkout. Each row carries the path, grades, next structural task, coverage flags and question counts. The two languages currently have 1,249 Challenge questions each. Count parity does not establish translation quality.
 
@@ -73,6 +73,6 @@ node scripts/audit-catalog.mjs /tmp/learning-phones.jsonl > /tmp/learning-catalo
 
 ### Next evidence to collect
 
-1. Continue with Newton’s Second Law. Inspect the English-only worksheet and the difference between a calculated acceleration and a measured slope. Check how the model handles friction when the cart is at rest. Add tests before claiming a defect.
-2. Check Waves on a String and Lenses against the rubric. For lessons without a native lab, start with Electric Field. Preserve signed quantities and ask for one comparison at fixed distance.
+1. Every physics lesson has a dedicated lab. The 36 physics labs without a quiz or teacher notes come next. Run `node scripts/learning-queue.mjs physics` for the list, and start with Springs, Doppler and Snell. Check the science before writing the quiz: the last six lessons each had an error in the model or the text.
+2. After physics, the largest groups without a dedicated lab are Mathematics, Computer Science and Social Science.
 3. Ask an independent teacher to try an unfamiliar transfer question in each language. Follow the [human review protocol](review-2026-12-26/README.md) for real phones, pupils, specialist review and consent. Keep the blood lesson's clinical sign-off, sound listening, tuning and school textbook checks open.

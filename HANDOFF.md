@@ -1,6 +1,6 @@
 # All-Science Sims — working hand-off
 
-> **Start here, 27 December 2026 WIB** — Draft [PR #20](https://github.com/listyantidewi1/all-science-sims/pull/20) on feat/investigation-and-physics is stacked on draft PR #19 at 9005ed9. Check both heads and the latest log before resuming. The earlier catalog and clinical follow-ups remain separate. Dewi approved [the full roadmap](docs/learning-roadmap.md). Read the latest entries at the end and verify live refs before editing. Do not merge or publish.
+> **Start here, 27 December 2026 WIB** — The work of drafts #19 and #20 continues on claude/project-thread-y0zzgo, in one pull request to main that contains both. Continue there, not on the older branches. Read the last entries of this file and [the roadmap](docs/learning-roadmap.md), and check the live refs before editing. Do not merge or publish without Dewi.
 
 This is the living hand-off for Dewi (project owner) and any assistant who takes over. Update it **on the working branch after each small task, test attempt, discovered blocker, and change of direction**. Include the branch/base, files changed, actual commands and results (including failed attempts), decisions, and the next concrete action. Preserve older entries; do not assert an unrun test passed. If a task is interrupted, leave the current work and a clear stopping point here.
 
@@ -405,3 +405,12 @@ Dewi warned that other agents might be working on this repo simultaneously and a
 19. Updated Magnetic Field around a Wire with fixed metre scale, direction and magnitude readouts, no arrows or field direction at zero current, external-probe limits, drag, tap and keyboard support. Added bilingual lab and metadata. Removed old pixel scale and misleading description about arrow density. node --check passed.
 20. Added right-hand-rule diagnostic items, transfer and teacher answers. Added EN/ID wire checks for three distances, maximum current, direction and no current. Updated Unreleased. Starting 14-case dev regression and queue check.
 21. All 14 development checks passed (23.1 s), including both wire locales. Checked both Learn files and whitespace. Queue confirms 32 physics lessons with all three components, 36 awaiting notes and quizzes, 3 awaiting investigations. Committing both fields together.
+
+## Continuation by Claude • 27 December 2026 WIB
+
+1. Dewi asked to inspect the work that stopped on a usage limit and to continue it. Took #20 at f3b69f0 (which contains #19 at 9005ed9) into claude/project-thread-y0zzgo by fast-forward. The complete suite had not been run on that head: it passed, 1,353 tests.
+2. Rebuilt the three physics lessons that had no investigation, with a tested model.js each. Newton's Cradle: touching balls were pushed apart, which added energy, and "Lift left 2" released the balls from different angles. Its lesson also said that momentum and energy conservation allow only one outcome, which is false for three or more balls. Double Pendulum: the time step followed the frame rate and the separation was in pixels. Orbital Mechanics: the force was softened near the star, so ellipses turned, and all values were in screen units.
+3. Existing link keys are kept. The key gm-sun-mass-g still takes 5000 to 80000, where 25000 is one Sun.
+4. Added bilingual labs, quizzes and teacher notes. The numbers in them were computed with the models and compared with exact results in tests/physics-investigations.spec.js. Corrected a leftover "50 pixels" in the Magnetic Field self-check.
+5. Counts are now 122 lessons with lab, quiz and teacher notes, 176 labs without quiz or notes, and 109 without a dedicated lab. Physics has 35, 36 and 0.
+6. Still open, as before: review by a teacher and a health professional, real phones, trials with pupils, and GitHub Actions, which stop at the account's billing lock.

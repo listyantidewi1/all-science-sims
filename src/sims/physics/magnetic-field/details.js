@@ -153,12 +153,12 @@ export default {
     },
     questions: {
       en: [
-        { q: 'A long straight wire carries 10 A. What is the magnetic field 0.5 m away?', a: 'B = μ₀I/(2πr) = (4π × 10⁻⁷ × 10)/(2π × 0.5) = 4 × 10⁻⁶ T = 4 µT. In the sim, set I = 10 A and hold the probe 50 pixels from the wire to check.' },
+        { q: 'A long straight wire carries 10 A. What is the magnetic field 0.5 m away?', a: 'B = μ₀I/(2πr) = (4π × 10⁻⁷ × 10)/(2π × 0.5) = 4 × 10⁻⁶ T = 4 µT. In the sim, set I = 10 A and set the probe distance to 0.50 m to check.' },
         { q: 'At one point the field is 2 µT. Where would you find a field of 0.5 µT with the same current?', a: 'At four times the distance. B falls as 1/r, so quartering B requires multiplying r by 4. Doubling the distance would only halve the field, to 1 µT.' },
         { q: 'Looking at the sim with the current coming toward you, which way should the field arrows circulate on the right-hand side of the wire, and why?', a: 'Upward on screen, part of a counterclockwise loop. Point your right thumb toward yourself: your fingers curl counterclockwise. Reasoning from the vector rule, with current toward you and the position to the right, the field is perpendicular to both, pointing up.' },
       ],
       id: [
-        { q: 'Kawat lurus panjang mengalirkan arus 10 A. Berapa medan magnet pada jarak 0,5 m?', a: 'B = μ₀I/(2πr) = (4π × 10⁻⁷ × 10)/(2π × 0,5) = 4 × 10⁻⁶ T = 4 µT. Di simulasi, atur I = 10 A dan letakkan probe 50 piksel dari kawat untuk memeriksanya.' },
+        { q: 'Kawat lurus panjang mengalirkan arus 10 A. Berapa medan magnet pada jarak 0,5 m?', a: 'B = μ₀I/(2πr) = (4π × 10⁻⁷ × 10)/(2π × 0,5) = 4 × 10⁻⁶ T = 4 µT. Di simulasi, atur I = 10 A dan atur jarak sensor 0,50 m untuk memeriksanya.' },
         { q: 'Di suatu titik medannya 2 µT. Di mana kamu akan menemukan medan 0,5 µT dengan arus yang sama?', a: 'Pada jarak empat kali lipat. B turun sebagai 1/r, sehingga memperempat B membutuhkan r dikali 4. Menggandakan jarak hanya akan membuat medan setengahnya, menjadi 1 µT.' },
         { q: 'Melihat simulasi dengan arus mendekati kita, ke arah mana panah medan di sisi kanan kawat seharusnya berputar, dan mengapa?', a: 'Ke atas pada layar, bagian dari putaran berlawanan arah jarum jam. Arahkan ibu jari kanan ke arahmu: jari-jari menggenggam berlawanan arah jarum jam. Dari aturan vektor, dengan arus mendekati kita dan posisi di sebelah kanan, medan tegak lurus keduanya dan mengarah ke atas.' },
       ],

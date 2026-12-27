@@ -3,26 +3,26 @@
 export default {
   objectives: {
     en: [
-      'Apply Kepler\'s 1st law: orbits are ellipses with the sun at a focus.',
-      'See Kepler\'s 2nd law: equal areas swept in equal time.',
-      'Connect total energy sign to bound vs unbound trajectories.',
+      'Relate the launch speed to the shape of the orbit.',
+      'Compare the areas swept in equal times near the star and far from it.',
+      'Use measured orbits to connect the period with the size of the orbit.',
     ],
     id: [
-      'Menerapkan hukum Kepler 1: orbit adalah elips dengan matahari di salah satu fokus.',
-      'Melihat hukum Kepler 2: luas yang disapu sama dalam waktu sama.',
-      'Mengaitkan tanda energi total dengan lintasan terikat vs tak terikat.',
+      'Menghubungkan laju peluncuran dengan bentuk orbit.',
+      'Membandingkan luas yang disapu dalam waktu yang sama di dekat dan di jauh bintang.',
+      'Menggunakan orbit hasil pengukuran untuk menghubungkan periode dengan ukuran orbit.',
     ],
   },
   tryThis: {
     en: [
-      'Aim a perpendicular launch at just the right speed — does it circle?',
-      'Slightly faster — does the orbit get more elongated?',
-      'Faster than escape velocity — does it leave forever?',
+      'Launch at 25 km/s from 1 AU and run one full trial. Where is the planet fastest, and what do the two shaded areas have in common?',
+      'Launch at 29.8 km/s in the directions 90°, 60° and 45°. What changes, and what stays the same?',
+      'Double the mass of the star and keep 1 AU. By how much must you raise the launch speed to get a circle again?',
     ],
     id: [
-      'Bidik peluncuran tegak lurus pada kecepatan tepat — apakah menjadi lingkaran?',
-      'Sedikit lebih cepat — apakah orbit memanjang?',
-      'Lebih cepat dari kecepatan lepas — apakah benda pergi selamanya?',
+      'Luncurkan pada 25 km/s dari 1 AU dan jalankan satu percobaan penuh. Di mana planet paling cepat, dan apa persamaan kedua daerah berwarna?',
+      'Luncurkan pada 29,8 km/s dengan arah 90°, 60°, dan 45°. Apa yang berubah dan apa yang tetap?',
+      'Gandakan massa bintang dan pertahankan 1 AU. Berapa kenaikan laju peluncuran agar lintasannya kembali berbentuk lingkaran?',
     ],
   },
 
@@ -31,15 +31,15 @@ export default {
     background: {
       en: [
         'A planet does not orbit because something pushes it sideways. It orbits because it is falling. Gravity pulls it straight toward the sun with a force F = GMm/r², but the planet already has sideways velocity, so instead of hitting the sun it keeps curving around it. Newton showed that this one inverse-square force produces exactly the paths Kepler had measured: closed orbits are ellipses with the sun at one focus (first law), a planet sweeps out equal areas in equal times, so it moves fastest when closest to the sun (second law), and the square of the period is proportional to the cube of the orbit\'s semi-major axis (third law).',
-        'The simulation fixes the sun at the centre and treats the planet as a point whose mass is tiny compared with the sun, so only the planet moves. Each small time step it computes the acceleration a = GM/r² toward the sun, updates the velocity, then updates the position. You place the planet with a click, then drag to set the launch velocity: the length of the green line is the speed. The GM slider sets how strongly the sun pulls; its units are screen units, not SI, so the numbers cannot be compared with the real solar system. The Speed slider only changes playback speed, not the physics.',
-        'The energy readout is the energy per unit mass, E = v²/2 − GM/r. Its sign decides the fate of the planet: negative means it can never get infinitely far away, so the path is a bound ellipse (or circle); zero gives a parabola; positive means it escapes along a hyperbola, which the sim labels UNBOUND. Launching perpendicular to the sun at exactly v = √(GM/r) gives a circle. Launch a little faster and the start point becomes the closest point of an ellipse (perihelion); a little slower and it becomes the farthest point (aphelion). At v = √(2GM/r), about 1.41 times circular speed, the energy reaches zero and the planet escapes.',
-        'Real orbits are messier. The sun also moves slightly, other planets tug on each other, and the orbit of Mercury even shows a tiny effect of general relativity. The simulation ignores all of this, stops the planet if it comes within a small radius of the sun, and keeps only the last 800 trail points. Because the force is updated in finite steps, very close, fast passes near the sun are also slightly less accurate than wide, gentle orbits.',
+        'The simulation keeps the star in the middle and treats the planet as a point with almost no mass, so only the planet moves. Distances are in astronomical units (1 AU is the distance from Earth to the Sun), times in years and speeds in km/s, so you can compare the numbers with the real solar system. In each small step it works out the acceleration GM/r² towards the star and then the new velocity and position. You choose the starting distance, the launch speed and direction, and the mass of the star. The playback speed changes only how fast you see the motion.',
+        'The energy under the picture is the energy per kilogram of planet, E = v²/2 − GM/r. Its sign decides what happens to the planet. A negative value means that it can never get infinitely far away, so the path is an ellipse or a circle. Zero gives a parabola. With a positive value the planet leaves along a hyperbola. A sideways launch at exactly v = √(GM/r) gives a circle. A little faster, and the starting point becomes the nearest point of an ellipse (perihelion). A little slower, and it becomes the farthest point (aphelion). At v = √(2GM/r), about 1.41 times the circle speed, the energy is zero and the planet escapes.',
+        'Real orbits are less simple. The Sun also moves a little, the planets pull on each other, and the orbit of Mercury shows a tiny effect of general relativity. The simulation leaves all of this out. It ends a trial when the planet has gone round once, when it comes within 0.05 AU of the star, or when it has enough energy to escape and is 12 AU away. After one full turn it shades the area that the line from star to planet sweeps in one twelfth of the period, around the nearest and around the farthest point.',
       ],
       id: [
         'Planet tidak mengorbit karena ada yang mendorongnya ke samping. Planet mengorbit karena ia sedang jatuh. Gravitasi menariknya lurus ke arah matahari dengan gaya F = GMm/r², tetapi planet sudah memiliki kecepatan menyamping, sehingga alih-alih menabrak matahari ia terus melengkung mengitarinya. Newton menunjukkan bahwa satu gaya kuadrat terbalik ini menghasilkan tepat lintasan yang diukur Kepler: orbit tertutup berbentuk elips dengan matahari di salah satu fokus (hukum pertama), planet menyapu luas yang sama dalam waktu yang sama sehingga bergerak paling cepat saat paling dekat dengan matahari (hukum kedua), dan kuadrat periode sebanding dengan pangkat tiga sumbu semimayor orbit (hukum ketiga).',
-        'Simulasi ini menahan matahari diam di pusat dan memperlakukan planet sebagai titik bermassa sangat kecil dibanding matahari, sehingga hanya planet yang bergerak. Pada tiap langkah waktu kecil, simulasi menghitung percepatan a = GM/r² ke arah matahari, memperbarui kecepatan, lalu memperbarui posisi. Kamu meletakkan planet dengan klik, lalu menyeret untuk mengatur kecepatan awal: panjang garis hijau adalah lajunya. Slider GM mengatur seberapa kuat tarikan matahari; satuannya adalah satuan layar, bukan SI, jadi angkanya tidak bisa dibandingkan dengan tata surya sungguhan. Slider Speed hanya mengubah kecepatan pemutaran, bukan fisikanya.',
-        'Angka energi yang ditampilkan adalah energi per satuan massa, E = v²/2 − GM/r. Tandanya menentukan nasib planet: negatif berarti planet tidak pernah bisa menjauh tanpa batas, sehingga lintasannya elips terikat (atau lingkaran); nol menghasilkan parabola; positif berarti planet lepas sepanjang hiperbola, yang diberi label UNBOUND oleh simulasi. Peluncuran tegak lurus arah matahari dengan laju tepat v = √(GM/r) menghasilkan lingkaran. Sedikit lebih cepat, titik awal menjadi titik terdekat elips (perihelion); sedikit lebih lambat, titik awal menjadi titik terjauh (aphelion). Pada v = √(2GM/r), sekitar 1,41 kali laju lingkaran, energi mencapai nol dan planet lepas.',
-        'Orbit sungguhan lebih rumit. Matahari juga ikut bergerak sedikit, planet-planet saling menarik, dan orbit Merkurius bahkan memperlihatkan efek kecil relativitas umum. Simulasi mengabaikan semua itu, menghentikan planet jika masuk ke radius kecil di sekitar matahari, dan hanya menyimpan 800 titik jejak terakhir. Karena gaya diperbarui dalam langkah-langkah berhingga, lintasan yang sangat dekat dan cepat di sekitar matahari juga sedikit kurang akurat dibanding orbit lebar yang tenang.',
+        'Simulasi menahan bintang di tengah dan memperlakukan planet sebagai titik yang hampir tak bermassa, sehingga hanya planet yang bergerak. Jarak dinyatakan dalam satuan astronomi (1 AU adalah jarak Bumi ke Matahari), waktu dalam tahun, dan laju dalam km/s, sehingga angkanya bisa kamu bandingkan dengan tata surya sungguhan. Pada tiap langkah kecil, simulasi menghitung percepatan GM/r² ke arah bintang, lalu kecepatan dan posisi yang baru. Kamu memilih jarak awal, laju dan arah peluncuran, serta massa bintang. Kecepatan putar hanya mengubah seberapa cepat gerak ditampilkan.',
+        'Energi di bawah gambar adalah energi per kilogram planet, E = v²/2 − GM/r. Tandanya menentukan nasib planet. Nilai negatif berarti planet tidak pernah bisa menjauh tanpa batas, sehingga lintasannya elips atau lingkaran. Nol menghasilkan parabola. Dengan nilai positif, planet lepas sepanjang hiperbola. Peluncuran menyamping dengan laju tepat v = √(GM/r) menghasilkan lingkaran. Sedikit lebih cepat, titik awal menjadi titik terdekat elips (perihelion). Sedikit lebih lambat, titik awal menjadi titik terjauh (aphelion). Pada v = √(2GM/r), sekitar 1,41 kali laju lingkaran, energinya nol dan planet lepas.',
+        'Orbit sungguhan tidak sesederhana ini. Matahari juga bergerak sedikit, planet-planet saling menarik, dan orbit Merkurius memperlihatkan efek kecil relativitas umum. Simulasi mengabaikan semua itu. Percobaan berakhir ketika planet sudah berputar satu kali, ketika jaraknya kurang dari 0,05 AU dari bintang, atau ketika energinya cukup untuk lepas dan jaraknya sudah 12 AU. Setelah satu putaran penuh, simulasi mewarnai daerah yang disapu garis dari bintang ke planet dalam seperdua belas periode, di sekitar titik terdekat dan titik terjauh.',
       ],
     },
     figure: {
@@ -152,6 +152,76 @@ export default {
         { q: 'Kamu meluncurkan planet tegak lurus arah matahari, sedikit lebih cepat dari laju lingkaran. Apakah titik peluncuran menjadi titik terdekat atau terjauh dari elips yang terbentuk? Mengapa?', a: 'Titik terdekat (perihelion). Dengan laju ekstra, planet menjauh dari matahari sambil melambat, mencapai titik terjauh di sisi seberang, lalu jatuh kembali. Titik peluncuran adalah tempat planet paling rendah dan paling cepat.' },
         { q: 'Di simulasi, planet jelas makin cepat di dekat matahari dan melambat saat jauh. Jelaskan dengan konsep energi.', a: 'E = v²/2 − GM/r bernilai tetap. Di dekat matahari r kecil, sehingga −GM/r sangat negatif dan v²/2 harus besar untuk mengimbanginya. Saat jauh, −GM/r mendekati nol, sehingga v lebih kecil. Dengan kata lain, gravitasi melakukan kerja positif saat planet mendekat dan kerja negatif saat planet menjauh.' },
       ],
+    },
+    quiz: {
+      en: [
+        { q: 'Use 1 Sun, 1 AU and 90°. Launch at 35 km/s and run one full trial. How far away does the planet get?', options: [
+          { text: '1.00 AU', why: 'That is the nearest point, where the planet started.' },
+          { text: '2.05 AU', why: 'That number is the period in years. Look for the farthest distance.' },
+          { text: '2.23 AU', why: 'Yes. The planet climbs to 2.23 AU on the other side, and then comes back.', right: true },
+        ] },
+        { q: 'The two shaded areas are swept in equal times. Near the star the shape is short and wide, far away it is long and narrow. What does that tell you?', options: [
+          { text: 'The planet moves faster when it is near the star.', why: 'Yes. The areas are equal, so a shorter line has to turn through a larger angle.', right: true },
+          { text: 'The planet moves at the same speed everywhere.', why: 'Then the two pieces of the path would be equally long. Compare them in the picture.' },
+          { text: 'The planet moves faster when it is far away.', why: 'Look at the piece of the path at the far side: in the same time it is shorter.' },
+        ] },
+        { q: 'A dwarf planet moves around the Sun in a circle of 4 AU. How long is its year?', options: [
+          { text: '4 Earth years', why: 'That would hold if T grew in step with a. The path is four times longer, but the planet is also slower.' },
+          { text: '8 Earth years', why: 'Yes. T² = a³ = 64, so T = 8.', right: true },
+          { text: '64 Earth years', why: 'That is T². Take the square root.' },
+        ] },
+      ],
+      id: [
+        { q: 'Gunakan bintang 1 kali Matahari, 1 AU, dan 90°. Luncurkan pada 35 km/s dan jalankan satu percobaan penuh. Seberapa jauh planet itu pergi?', options: [
+          { text: '1,00 AU', why: 'Itu titik terdekat, tempat planet mulai.' },
+          { text: '2,05 AU', why: 'Angka itu adalah periode dalam tahun. Cari jarak terjauh.' },
+          { text: '2,23 AU', why: 'Benar. Planet menjauh sampai 2,23 AU di sisi seberang, lalu kembali.', right: true },
+        ] },
+        { q: 'Kedua daerah berwarna disapu dalam waktu yang sama. Di dekat bintang bentuknya pendek dan lebar, di tempat jauh bentuknya panjang dan sempit. Apa artinya?', options: [
+          { text: 'Planet bergerak lebih cepat saat dekat dengan bintang.', why: 'Benar. Luasnya sama, jadi garis yang lebih pendek harus berputar dengan sudut lebih besar.', right: true },
+          { text: 'Planet bergerak dengan laju yang sama di mana-mana.', why: 'Kalau begitu kedua potongan lintasan akan sama panjang. Bandingkan di gambar.' },
+          { text: 'Planet bergerak lebih cepat saat jauh.', why: 'Lihat potongan lintasan di sisi jauh: dalam waktu yang sama potongan itu lebih pendek.' },
+        ] },
+        { q: 'Sebuah planet katai mengelilingi Matahari dalam lingkaran berjari-jari 4 AU. Berapa lama satu tahunnya?', options: [
+          { text: '4 tahun Bumi', why: 'Itu berlaku jika T sebanding dengan a. Lintasannya empat kali lebih panjang, tetapi planetnya juga lebih lambat.' },
+          { text: '8 tahun Bumi', why: 'Benar. T² = a³ = 64, jadi T = 8.', right: true },
+          { text: '64 tahun Bumi', why: 'Itu nilai T². Ambil akar kuadratnya.' },
+        ] },
+      ],
+    },
+    teacher: {
+      en: {
+        goal: 'Pupils find out by measuring how launch speed decides the orbit, and how period and size belong together.',
+        time: '35 minutes',
+        before: 'Ask what would happen to Earth if it suddenly stopped, and what would happen if gravity stopped. Do not give the circle speed: finding it is the first step.',
+        during: 'Pupils who search for the escape speed can halve the interval each time: 35 returns, 50 leaves, so try 42. Just below the limit the farthest distance becomes very large. For the lab graph, choose a³ and T².',
+        after: 'Let pupils place Venus (0.72 AU, 0.62 yr) and Mars (1.52 AU, 1.88 yr) in the same graph. Do they fit the line?',
+        answers: [
+          'Circle at 1 AU: 29.8 km/s, period 1.00 yr. At 25 km/s the nearest distance is 0.54 AU and the period 0.68 yr. At 35 km/s the farthest distance is 2.23 AU and the period 2.05 yr.',
+          'The planet first leaves for good at 42.2 km/s. 42.2 ÷ 29.8 is about 1.42, close to √2.',
+          'Circle at 0.5 AU: 42.1 km/s, period 0.35 yr. At 2 AU: 21.1 km/s, period 2.84 yr. With steps of 0.1 km/s the distances may differ by 0.01 AU.',
+          'Around a star of 1 Sun T² equals a³ in every row that came back, also for the ellipses.',
+          'Try this: at 29.8 km/s the period stays at 1.00 yr in every direction, while the ellipse gets narrower: at 60° it reaches from 0.50 to 1.50 AU, at 45° from 0.29 to 1.71 AU. Around a star of 2 Suns the circle at 1 AU needs 42.1 km/s, √2 times as much.',
+        ],
+        listen: '“The planet needs a push to keep going.” Ask which forces act after the launch: only the pull towards the star.',
+        oneDevice: 'Play it as a search game: the class calls “faster” or “slower” until the path is a circle, and later until the planet leaves.',
+      },
+      id: {
+        goal: 'Siswa menemukan lewat pengukuran bagaimana laju peluncuran menentukan orbit, dan bagaimana periode berkaitan dengan ukuran orbit.',
+        time: '35 menit',
+        before: 'Tanyakan apa yang terjadi jika Bumi tiba-tiba berhenti, dan apa yang terjadi jika gravitasi lenyap. Jangan berikan laju lingkaran: menemukannya adalah langkah pertama.',
+        during: 'Siswa yang mencari laju lepas bisa membagi dua selangnya setiap kali: 35 kembali, 50 pergi, jadi coba 42. Tepat di bawah batas, jarak terjauh menjadi sangat besar. Untuk grafik lab, pilih a³ dan T².',
+        after: 'Minta siswa meletakkan Venus (0,72 AU; 0,62 tahun) dan Mars (1,52 AU; 1,88 tahun) pada grafik yang sama. Apakah keduanya cocok dengan garisnya?',
+        answers: [
+          'Lingkaran pada 1 AU: 29,8 km/s, periode 1,00 tahun. Pada 25 km/s jarak terdekatnya 0,54 AU dan periodenya 0,68 tahun. Pada 35 km/s jarak terjauhnya 2,23 AU dan periodenya 2,05 tahun.',
+          'Planet pertama kali pergi selamanya pada 42,2 km/s. 42,2 ÷ 29,8 kira-kira 1,42, dekat dengan √2.',
+          'Lingkaran pada 0,5 AU: 42,1 km/s, periode 0,35 tahun. Pada 2 AU: 21,1 km/s, periode 2,84 tahun. Dengan langkah 0,1 km/s, jaraknya bisa berbeda 0,01 AU.',
+          'Pada bintang 1 kali Matahari, T² sama dengan a³ di setiap baris yang kembali, juga untuk elips.',
+          'Coba ini: pada 29,8 km/s periodenya tetap 1,00 tahun ke arah mana pun, sedangkan elipsnya makin sempit: pada 60° dari 0,50 sampai 1,50 AU, pada 45° dari 0,29 sampai 1,71 AU. Pada bintang 2 kali Matahari, lingkaran pada 1 AU memerlukan 42,1 km/s, yaitu √2 kali lebih besar.',
+        ],
+        listen: '“Planet butuh dorongan agar terus bergerak.” Tanyakan gaya apa yang bekerja setelah peluncuran: hanya tarikan ke arah bintang.',
+        oneDevice: 'Mainkan sebagai permainan mencari: kelas berseru “lebih cepat” atau “lebih lambat” sampai lintasannya lingkaran, lalu sampai planet pergi.',
+      },
     },
   },
 };

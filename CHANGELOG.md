@@ -10,6 +10,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Changed
+- **Newton's Cradle, Double Pendulum and Orbital Mechanics** now have bilingual investigations, quizzes and teacher notes, so every physics lesson has a dedicated lab. The cradle measures speed, momentum and energy before and after the impact. The double pendulum measures how long two almost equal starts stay together, with a graph of their separation. Orbits use AU, years, km/s and Sun masses, and show the areas swept in equal times. Existing links keep working.
+
 - **Electric Field and Magnetic Field around a Wire** now have dedicated bilingual investigations with fixed probes, numeric measurements, keyboard controls, quizzes and worked teacher notes.
 
 - **Lenses and Waves on a String** now trace parallel rays at the focal point, distinguish equal-size images and measure a fixed six-second string response. Both include bilingual lab instructions, diagnostic quizzes and worked teacher guidance.
@@ -31,6 +33,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **Orbital Mechanics** no longer weakens gravity near the star, which made ellipses turn. **Newton's Cradle** no longer adds energy by pushing touching balls apart, and its lesson no longer claims that the conservation laws alone allow just one outcome. **Magnetic Field** gives the probe distance in metres in its self-check.
 - **Earthquake Waves** explains why estimates from rounded arrival times may differ from the displayed distance. Students compare the first two circles with the third.
 - **Linear Regression** now supports exact keyboard entry, editing and removal of points in both languages. Hiding the fitted line also hides its equation and measurements. The graph flags equal x values where the slope is not unique.
 - **Learning activities** now prevent empty Digit Span scores and premature 2D Collision results, keep mystery classifications out of Natural Indicators records, and start Stroop timing with the stimulus. Both languages have revised comparisons.
