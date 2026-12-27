@@ -1,3 +1,4 @@
+import { buildLearningModes } from '../components/learning-modes.js';
 import { t, tr } from '../i18n/index.js';
 import { findSim } from '../catalog/index.js';
 import { buildSimShell, buildEmbedShell } from '../components/sim-shell.js';
@@ -54,6 +55,7 @@ export async function renderSim(main, subjectId, simId, { query = new URLSearchP
         placeLab(stageEl);
         describePictures(stageEl, sim);
         applyParams(query);
+        if (!embed) stageEl.before(buildLearningModes(sim, stageEl));
         stageEl.dispatchEvent(new CustomEvent('sim:started', { bubbles: true }));
       }
     } catch (err) {

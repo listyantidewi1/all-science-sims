@@ -41,6 +41,21 @@ async function worker() {
         return { overflow: document.documentElement.scrollWidth - innerWidth, labels, close, unnamedCanvas,
           lab: !!stage.querySelector('.lab-panel'), errorBanner: !!stage.querySelector('.sim-error') };
       }));
+      if (process.env.AUDIT_MODES === '1') {
+        const bar = page.locator('.learning-switch button');
+        const widths = [];
+        for (const index of [1, 2, 0]) {
+          await bar.nth(index).evaluate(el => el.click());
+          if (index) {
+            const selector = index === 2 ? '.learning-challenge textarea'
+              : row.lab ? '.learning-guide button' : '.learning-notebook textarea';
+            await page.locator(selector).first().waitFor({ state: 'visible' });
+          }
+          widths.push(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth));
+        }
+        row.modeOverflow = Math.max(...widths);
+        if (row.modeOverflow > 1) process.exitCode = 1;
+      }
     } catch (error) {
       row.error = error.message.slice(0, 180);
       process.exitCode = 1;
