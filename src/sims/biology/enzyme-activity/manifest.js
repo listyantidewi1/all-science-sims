@@ -3,8 +3,8 @@ export default {
   subject: 'biology',
   title: { en: 'Enzyme Activity', id: 'Aktivitas Enzim' },
   description: {
-    en: 'Tune temperature and pH on a generic enzyme and watch its catalytic rate rise to a peak then crash as the protein denatures. Compare a few common enzymes at once.',
-    id: 'Atur suhu dan pH pada enzim dan amati laju katalitiknya naik ke puncak lalu jatuh ketika protein terdenaturasi. Bandingkan beberapa enzim umum sekaligus.',
+    en: 'Let enzymes from the stomach, the intestine and saliva digest cloudy food in a test tube. Find the best temperature after one minute and after ten, see what ice and boiling do to an enzyme, find out where enzyme X comes from, and discover which of two inhibitors can be beaten.',
+    id: 'Biarkan enzim dari lambung, usus, dan air liur mencerna makanan keruh di tabung reaksi. Temukan suhu terbaik setelah satu menit dan setelah sepuluh menit, lihat pengaruh es dan perebusan, cari tahu asal enzim X, dan temukan inhibitor mana yang dapat dikalahkan.',
   },
   details: () => import('./details.js'),
   topics: ['enzymes', 'biochemistry'],

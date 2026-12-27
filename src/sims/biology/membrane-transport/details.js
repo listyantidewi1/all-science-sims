@@ -2,28 +2,26 @@
 export default {
   objectives: {
     en: [
-      'Distinguish simple diffusion, facilitated diffusion through channel and carrier proteins, and active transport by the Na⁺/K⁺ pump, in terms of the direction relative to the concentration gradient and the need for ATP.',
-      'Explain why O₂ crosses the lipid bilayer directly while glucose and ions need membrane proteins, using size, polarity and charge.',
-      'Use particle counts and concentrations to predict net flow direction, recognise equilibrium, and quantify the pump’s 3 Na⁺ : 2 K⁺ : 1 ATP stoichiometry.',
+      'Tell simple diffusion, transport through a carrier and active transport apart by three signs: a limit of speed, the direction, and the need for ATP.',
+      'Explain why oxygen crosses the fat layer directly while glucose and ions need proteins.',
+      'Determine from measurements that the pump moves 3 sodium and 2 potassium ions for each ATP, and explain what happens without ATP.',
     ],
     id: [
-      'Membedakan difusi sederhana, difusi terfasilitasi melalui protein kanal dan pembawa, serta transpor aktif oleh pompa Na⁺/K⁺, berdasarkan arah relatif terhadap gradien konsentrasi dan kebutuhan ATP.',
-      'Menjelaskan mengapa O₂ menembus lapisan ganda lipid secara langsung sedangkan glukosa dan ion memerlukan protein membran, berdasarkan ukuran, polaritas, dan muatan.',
-      'Menggunakan jumlah partikel dan konsentrasi untuk memprediksi arah aliran neto, mengenali kesetimbangan, dan mengukur stoikiometri pompa 3 Na⁺ : 2 K⁺ : 1 ATP.',
+      'Membedakan difusi sederhana, transpor lewat pembawa, dan transpor aktif dari tiga tanda: batas kecepatan, arah, dan kebutuhan ATP.',
+      'Menjelaskan mengapa oksigen langsung menembus lapisan lemak sedangkan glukosa dan ion membutuhkan protein.',
+      'Menentukan dari pengukuran bahwa pompa memindahkan 3 ion natrium dan 2 ion kalium untuk setiap ATP, serta menjelaskan apa yang terjadi tanpa ATP.',
     ],
   },
   tryThis: {
     en: [
-      'With ATP off, watch the O₂ bars. How long until inside and outside are about equal? Does O₂ stop crossing at equilibrium, or just stop having a net flow?',
-      'Press "+10 glucose outside" three times. Glucose crosses only at the carrier protein: does the rate keep rising with every press, or does it level off (saturation)?',
-      'Open the Na⁺ channel with ATP off and watch Na⁺ pour in. Then switch ATP on. Which way does the net Na⁺ flow point now, and how many ATP does it cost per minute?',
-      'Close the K⁺ channel and switch ATP on. After one cycle the pump reports "no substrate": the two K⁺ outside have been pumped in and there is nothing left to carry. Open the K⁺ channel so K⁺ can leak out again and find the point where leak and pump balance.',
+      'Glucose, 20 mmol/L: compare the speed going in at 0% and at 100%. Which of the two speeds has changed, and why?',
+      'Substance X, 1 mmol/L outside: how many times as much is inside after one minute?',
+      'Sodium and potassium, poisoned at minute 10: at which minute has the sodium inside passed 40 mmol/L?',
     ],
     id: [
-      'Dengan ATP mati, amati batang O₂. Berapa lama hingga dalam dan luar hampir sama? Apakah O₂ berhenti menyeberang saat kesetimbangan, atau hanya berhenti punya aliran neto?',
-      'Tekan "+10 glucose outside" tiga kali. Glukosa hanya menyeberang di protein pembawa: apakah lajunya terus naik tiap kali ditekan, atau mendatar (jenuh)?',
-      'Buka kanal Na⁺ dengan ATP mati dan amati Na⁺ membanjir masuk. Lalu nyalakan ATP. Ke mana arah aliran neto Na⁺ sekarang, dan berapa ATP yang dipakai per menit?',
-      'Tutup kanal K⁺ lalu nyalakan ATP. Setelah satu siklus pompa menampilkan "tak ada substrat": dua K⁺ di luar sudah dipompa masuk dan tidak ada lagi yang bisa diangkut. Buka kanal K⁺ agar K⁺ bisa bocor keluar lagi dan temukan titik ketika kebocoran dan pompa seimbang.',
+      'Glukosa, 20 mmol/L: bandingkan kecepatan masuk pada 0% dan 100%. Kecepatan mana yang berubah, dan mengapa?',
+      'Zat X, 1 mmol/L di luar: berapa kali lipat jumlahnya di dalam setelah satu menit?',
+      'Natrium dan kalium, diracuni pada menit 10: pada menit berapa natrium di dalam melewati 40 mmol/L?',
     ],
   },
 
@@ -31,15 +29,15 @@ export default {
     background: {
       en: [
         'The cell membrane is a phospholipid bilayer about 7–8 nm thick: hydrophilic phosphate heads face the water on both sides and hydrophobic fatty-acid tails fill the middle. Small, non-polar molecules such as O₂, CO₂ and steroid hormones dissolve in the tails and cross by simple diffusion, driven only by random thermal motion. Net movement is always from high to low concentration, and at equilibrium particles still cross in both directions at equal rates. Fick’s law says the net rate is proportional to the concentration difference and the membrane area, and inversely proportional to the thickness, so cells that exchange a lot of gas, like alveolar cells, are very thin and very spread out.',
-        'Polar molecules and ions cannot dissolve in the oily core. Glucose (180 g/mol, many –OH groups) crosses through carrier proteins such as GLUT1 that bind one molecule, change shape and release it on the other side: this is facilitated diffusion, still passive and still down the gradient, but it saturates because a carrier can only flip a few hundred times per second. Ions such as Na⁺ and K⁺ are charged and surrounded by water molecules, so they pass only through channel proteins with a selective pore. In the simulation glucose can cross only at the carrier and the ions only at their channels, so you can see the rate level off when the carrier is busy and see a channel act as an on/off gate.',
-        'Active transport moves a substance against its gradient using energy from ATP. The Na⁺/K⁺-ATPase, present in almost every animal cell, binds 3 Na⁺ from inside, is phosphorylated by one ATP, flips and releases them outside, then binds 2 K⁺ from outside and returns them inside. Typical concentrations are Na⁺ 145 mmol/L outside versus 12 inside, and K⁺ 4 outside versus 140 inside; the pump maintains these gradients and uses roughly a third of a resting cell’s ATP (two thirds in neurons). In the sim each particle stands for about 4 mmol/L; switch the ATP supply off and the gradients collapse through the leak channels, exactly as happens in a cell poisoned with cyanide.',
-        'Very large cargo never crosses the bilayer molecule by molecule. In endocytosis the membrane folds inward around food particles, fluid or receptor-bound hormones and pinches off as a vesicle; in exocytosis a vesicle fuses with the membrane and releases its contents, which is how neurotransmitters, insulin and digestive enzymes are secreted. Both are active processes that use ATP for the cytoskeleton. Press the Endocytosis and Exocytosis buttons to see the two bulk-transport movements.',
+        'Polar molecules and ions cannot dissolve in the oily core. Glucose (180 g/mol, many –OH groups) crosses through carrier proteins such as GLUT1 that bind one molecule, change shape and release it on the other side: this is facilitated diffusion, still passive and still down the gradient, but it saturates because a carrier can only flip a few hundred times per second. Ions such as Na⁺ and K⁺ are charged and surrounded by water molecules, so they pass only through channel proteins with a selective pore. The glucose carrier of our red blood cells works at half of its top speed with only 1.5 mmol/L of glucose. Blood holds about 5, so the carrier is always nearly busy.',
+        'Active transport moves a substance against its gradient using energy from ATP. The Na⁺/K⁺-ATPase, present in almost every animal cell, binds 3 Na⁺ from inside, is phosphorylated by one ATP, flips and releases them outside, then binds 2 K⁺ from outside and returns them inside. Typical concentrations are Na⁺ 145 mmol/L outside versus 12 inside, and K⁺ 4 outside versus 140 inside; the pump maintains these gradients and uses between a fifth and almost half of the ATP of a resting body, and in nerve cells about two thirds. Without ATP the differences slowly disappear, because both ions leak through their channels, as in a cell poisoned with cyanide. The speeds in the sim are examples: in some real cells this takes minutes, in red blood cells many hours. The sim also leaves out the electric voltage of the membrane and the swelling of the cell.',
+        'Very large cargo never crosses the bilayer molecule by molecule. In endocytosis the membrane folds inward around food particles, fluid or receptor-bound hormones and pinches off as a vesicle; in exocytosis a vesicle fuses with the membrane and releases its contents, which is how neurotransmitters, insulin and digestive enzymes are secreted. Both are active processes that use ATP for the cytoskeleton.',
       ],
       id: [
         'Membran sel adalah lapisan ganda fosfolipid setebal sekitar 7–8 nm: kepala fosfat hidrofilik menghadap air di kedua sisi dan ekor asam lemak hidrofobik mengisi bagian tengah. Molekul kecil nonpolar seperti O₂, CO₂, dan hormon steroid larut dalam ekor dan menyeberang melalui difusi sederhana, hanya didorong gerak termal acak. Pergerakan neto selalu dari konsentrasi tinggi ke rendah, dan pada kesetimbangan partikel tetap menyeberang ke dua arah dengan laju sama. Hukum Fick menyatakan laju neto sebanding dengan selisih konsentrasi dan luas membran, serta berbanding terbalik dengan ketebalan, sehingga sel yang banyak bertukar gas, seperti sel alveolus, sangat tipis dan sangat melebar.',
-        'Molekul polar dan ion tidak dapat larut dalam inti berminyak. Glukosa (180 g/mol, banyak gugus –OH) menyeberang lewat protein pembawa seperti GLUT1 yang mengikat satu molekul, berubah bentuk, dan melepaskannya di sisi lain: inilah difusi terfasilitasi, tetap pasif dan tetap menuruni gradien, tetapi mengalami kejenuhan karena satu pembawa hanya dapat membalik beberapa ratus kali per detik. Ion seperti Na⁺ dan K⁺ bermuatan dan dikelilingi molekul air, sehingga hanya lewat protein kanal dengan pori selektif. Dalam simulasi glukosa hanya dapat menyeberang di pembawa dan ion hanya di kanalnya, sehingga kamu dapat melihat laju mendatar saat pembawa sibuk dan melihat kanal bertindak sebagai gerbang buka/tutup.',
-        'Transpor aktif memindahkan zat melawan gradiennya menggunakan energi dari ATP. Na⁺/K⁺-ATPase, yang ada di hampir setiap sel hewan, mengikat 3 Na⁺ dari dalam, difosforilasi oleh satu ATP, membalik dan melepaskannya di luar, lalu mengikat 2 K⁺ dari luar dan mengembalikannya ke dalam. Konsentrasi tipikal adalah Na⁺ 145 mmol/L di luar versus 12 di dalam, dan K⁺ 4 di luar versus 140 di dalam; pompa mempertahankan gradien ini dan memakai kira-kira sepertiga ATP sel istirahat (dua pertiga pada neuron). Dalam simulasi setiap partikel mewakili sekitar 4 mmol/L; matikan pasokan ATP dan gradien runtuh melalui kanal bocor, persis seperti yang terjadi pada sel yang diracuni sianida.',
-        'Muatan yang sangat besar tidak pernah menembus lapisan ganda molekul demi molekul. Pada endositosis membran melipat ke dalam mengelilingi partikel makanan, cairan, atau hormon yang terikat reseptor dan melepaskan diri sebagai vesikel; pada eksositosis vesikel berfusi dengan membran dan melepaskan isinya, itulah cara neurotransmiter, insulin, dan enzim pencernaan disekresikan. Keduanya proses aktif yang memakai ATP untuk sitoskeleton. Tekan tombol Endocytosis dan Exocytosis untuk melihat kedua gerakan transpor massal ini.',
+        'Molekul polar dan ion tidak dapat larut dalam inti berminyak. Glukosa (180 g/mol, banyak gugus –OH) menyeberang lewat protein pembawa seperti GLUT1 yang mengikat satu molekul, berubah bentuk, dan melepaskannya di sisi lain: inilah difusi terfasilitasi, tetap pasif dan tetap menuruni gradien, tetapi mengalami kejenuhan karena satu pembawa hanya dapat membalik beberapa ratus kali per detik. Ion seperti Na⁺ dan K⁺ bermuatan dan dikelilingi molekul air, sehingga hanya lewat protein kanal dengan pori selektif. Pembawa glukosa pada sel darah merah kita sudah bekerja dengan separuh kecepatan tertingginya pada 1,5 mmol/L glukosa. Darah mengandung sekitar 5, sehingga pembawa itu selalu hampir sibuk.',
+        'Transpor aktif memindahkan zat melawan gradiennya menggunakan energi dari ATP. Na⁺/K⁺-ATPase, yang ada di hampir setiap sel hewan, mengikat 3 Na⁺ dari dalam, difosforilasi oleh satu ATP, membalik dan melepaskannya di luar, lalu mengikat 2 K⁺ dari luar dan mengembalikannya ke dalam. Konsentrasi tipikal adalah Na⁺ 145 mmol/L di luar versus 12 di dalam, dan K⁺ 4 di luar versus 140 di dalam; pompa mempertahankan gradien ini dan memakai antara seperlima dan hampir separuh ATP tubuh yang beristirahat, dan pada sel saraf sekitar dua pertiga. Tanpa ATP perbedaannya perlahan hilang karena kedua ion merembes lewat kanalnya, seperti pada sel yang diracuni sianida. Kecepatan dalam simulasi hanyalah contoh: pada sebagian sel sungguhan ini berlangsung beberapa menit, pada sel darah merah berjam-jam. Simulasi juga tidak menyertakan tegangan listrik membran dan pembengkakan sel.',
+        'Muatan yang sangat besar tidak pernah menembus lapisan ganda molekul demi molekul. Pada endositosis membran melipat ke dalam mengelilingi partikel makanan, cairan, atau hormon yang terikat reseptor dan melepaskan diri sebagai vesikel; pada eksositosis vesikel berfusi dengan membran dan melepaskan isinya, itulah cara neurotransmiter, insulin, dan enzim pencernaan disekresikan. Keduanya proses aktif yang memakai ATP untuk sitoskeleton.',
       ],
     },
     figure: {
@@ -95,7 +93,7 @@ export default {
         'Small non-polar molecules (O₂, CO₂) cross the lipid bilayer directly; polar molecules (glucose) need carrier proteins and ions (Na⁺, K⁺) need channel proteins because the hydrophobic core excludes them.',
         'Equilibrium is dynamic: at equal concentrations particles still cross in both directions, but the net flow is zero.',
         'Carrier-mediated transport saturates: once every carrier is occupied, adding more substrate no longer raises the rate.',
-        'The Na⁺/K⁺ pump moves 3 Na⁺ out and 2 K⁺ in per ATP, maintaining about 145/12 mmol/L Na⁺ and 4/140 mmol/L K⁺ across the membrane and consuming up to a third of the cell’s ATP.',
+        'The Na⁺/K⁺ pump moves 3 Na⁺ out and 2 K⁺ in per ATP, maintaining about 145/12 mmol/L Na⁺ and 4/140 mmol/L K⁺ across the membrane and using a large part of the cell’s ATP.',
         'Bulk transport (endocytosis, exocytosis) moves large particles and volumes by reshaping the membrane into vesicles; it is active and ATP-dependent.',
       ],
       id: [
@@ -103,7 +101,7 @@ export default {
         'Molekul kecil nonpolar (O₂, CO₂) menembus lapisan ganda lipid langsung; molekul polar (glukosa) perlu protein pembawa dan ion (Na⁺, K⁺) perlu protein kanal karena inti hidrofobik menolaknya.',
         'Kesetimbangan bersifat dinamis: pada konsentrasi sama partikel tetap menyeberang ke dua arah, tetapi aliran netonya nol.',
         'Transpor berpembawa mengalami kejenuhan: setelah semua pembawa terisi, menambah substrat tidak lagi menaikkan laju.',
-        'Pompa Na⁺/K⁺ memindahkan 3 Na⁺ keluar dan 2 K⁺ masuk per ATP, mempertahankan sekitar 145/12 mmol/L Na⁺ dan 4/140 mmol/L K⁺ melintasi membran dan memakai hingga sepertiga ATP sel.',
+        'Pompa Na⁺/K⁺ memindahkan 3 Na⁺ keluar dan 2 K⁺ masuk per ATP, mempertahankan sekitar 145/12 mmol/L Na⁺ dan 4/140 mmol/L K⁺ melintasi membran dan memakai banyak ATP sel.',
         'Transpor massal (endositosis, eksositosis) memindahkan partikel besar dan volume dengan membentuk ulang membran menjadi vesikel; prosesnya aktif dan bergantung ATP.',
       ],
     },
@@ -131,13 +129,13 @@ export default {
     },
     misconceptions: {
       en: [
-        ['At equilibrium particles stop moving across the membrane.', 'They keep crossing in both directions at equal rates; only the net flow is zero. Watch the O₂ particles: they still pass through the bilayer after the bars become equal.'],
+        ['At equilibrium particles stop moving across the membrane.', 'They keep crossing in both directions at equal rates; only the net flow is zero. Oxygen after one minute in the sim: 1.00 mmol/L per second goes in and 1.00 goes out.'],
         ['Facilitated diffusion needs energy because a protein is involved.', 'The carrier or channel only provides a route. The driving force is still the concentration gradient and no ATP is used; the rate simply saturates when the proteins are busy.'],
         ['The Na⁺/K⁺ pump exchanges one Na⁺ for one K⁺.', 'It moves 3 Na⁺ out and 2 K⁺ in per ATP, so each cycle also moves one net positive charge out of the cell, which contributes to the resting membrane potential.'],
         ['Glucose is small enough to slip between the lipids like oxygen.', 'Glucose is polar, with five –OH groups that form hydrogen bonds with water, so it cannot dissolve in the hydrophobic tails. Without GLUT carriers almost no glucose would enter the cell.'],
       ],
       id: [
-        ['Pada kesetimbangan partikel berhenti bergerak melintasi membran.', 'Partikel tetap menyeberang ke dua arah dengan laju sama; hanya aliran netonya yang nol. Amati partikel O₂: mereka tetap menembus lapisan ganda setelah batang menjadi sama.'],
+        ['Pada kesetimbangan partikel berhenti bergerak melintasi membran.', 'Partikel tetap menyeberang ke dua arah dengan laju sama; hanya aliran netonya yang nol. Oksigen setelah satu menit dalam simulasi: 1,00 mmol/L per detik masuk dan 1,00 keluar.'],
         ['Difusi terfasilitasi memerlukan energi karena melibatkan protein.', 'Pembawa atau kanal hanya menyediakan jalur. Gaya pendorongnya tetap gradien konsentrasi dan tidak ada ATP yang dipakai; lajunya hanya jenuh ketika protein sibuk.'],
         ['Pompa Na⁺/K⁺ menukar satu Na⁺ dengan satu K⁺.', 'Pompa memindahkan 3 Na⁺ keluar dan 2 K⁺ masuk per ATP, sehingga setiap siklus juga memindahkan satu muatan positif neto keluar sel, yang berkontribusi pada potensial membran istirahat.'],
         ['Glukosa cukup kecil untuk menyelinap di antara lipid seperti oksigen.', 'Glukosa bersifat polar, dengan lima gugus –OH yang membentuk ikatan hidrogen dengan air, sehingga tidak dapat larut dalam ekor hidrofobik. Tanpa pembawa GLUT hampir tidak ada glukosa yang masuk sel.'],
@@ -161,17 +159,91 @@ export default {
     },
     questions: {
       en: [
-        { q: 'The sim shows Na⁺ at 36 particles outside and 3 inside (≈ 145 and 12 mmol/L). With ATP off and the Na⁺ channel open, which way is the net flow, by what process, and what happens to the gradient over time?', a: 'Net flow is inward (outside → inside) by facilitated diffusion through the channel. No energy is used; the gradient decays until the two sides are nearly equal and the net flow falls to zero.' },
-        { q: 'With ATP on, the pump completes 12 cycles in one minute. How many Na⁺ and K⁺ were moved, how many ATP were used, and what net charge left the cell?', a: '12 cycles × 3 Na⁺ = 36 Na⁺ out, 12 × 2 K⁺ = 24 K⁺ in, 12 ATP hydrolysed. Each cycle moves one net positive charge out, so 12 positive charges left the cell.' },
-        { q: 'You add glucose outside three times but the crossing rate at the carrier stops increasing. Explain, and name the same phenomenon in enzyme kinetics.', a: 'Each carrier can bind, flip and release only a limited number of molecules per second. When glucose is abundant every carrier is occupied all the time, so the rate reaches a maximum (Vmax). This is saturation, exactly as an enzyme saturates with substrate.' },
-        { q: 'Why can O₂ cross anywhere along the membrane in the sim while K⁺ crosses only at one point?', a: 'O₂ is small and non-polar, so it dissolves in the hydrophobic lipid tails and diffuses straight through. K⁺ is charged and hydrated; the lipid core repels it, so it can only pass through the selective pore of a K⁺ channel protein.' },
+        { q: 'A cell is poisoned at minute 10 of the experiment. Which way do sodium and potassium move afterwards, by what process, and when would it end?', a: 'Sodium goes in and potassium goes out, each through its channel from the side with more to the side with less. This is facilitated diffusion and needs no energy. In the sim it ends when the concentrations inside equal those outside.' },
+        { q: 'In 20 minutes a healthy cell uses 20 mmol/L of ATP for its pump. How much sodium and potassium was moved, and how much positive charge left the cell in total?', a: '20 × 3 = 60 mmol/L of sodium went out and 20 × 2 = 40 mmol/L of potassium came in. So 20 mmol/L of positive charge left the cell, one for each ATP.' },
+        { q: 'The speed of glucose rises from 1.74 to only 1.86 mmol/L per second when the outside concentration doubles. Explain, and name the same behaviour of enzymes.', a: 'Each carrier can bind, flip and release only a limited number of molecules per second. When glucose is plentiful nearly every carrier is occupied, so the speed comes to a maximum (here 2). This is saturation, exactly as with an enzyme and its substrate.' },
+        { q: 'Why can O₂ cross anywhere along the membrane while K⁺ crosses only at its channels?', a: 'O₂ is small and non-polar, so it dissolves in the fatty tails and diffuses straight through. K⁺ is charged and surrounded by water; the fatty core repels it, so it can only pass through the pore of a potassium channel or with the pump.' },
       ],
       id: [
-        { q: 'Simulasi menunjukkan Na⁺ 36 partikel di luar dan 3 di dalam (≈ 145 dan 12 mmol/L). Dengan ATP mati dan kanal Na⁺ terbuka, ke mana arah aliran neto, melalui proses apa, dan apa yang terjadi pada gradien seiring waktu?', a: 'Aliran neto ke dalam (luar → dalam) melalui difusi terfasilitasi lewat kanal. Tidak ada energi yang dipakai; gradien menurun sampai kedua sisi hampir sama dan aliran neto turun menjadi nol.' },
-        { q: 'Dengan ATP menyala, pompa menyelesaikan 12 siklus dalam satu menit. Berapa Na⁺ dan K⁺ yang dipindahkan, berapa ATP dipakai, dan berapa muatan neto yang keluar sel?', a: '12 siklus × 3 Na⁺ = 36 Na⁺ keluar, 12 × 2 K⁺ = 24 K⁺ masuk, 12 ATP dihidrolisis. Setiap siklus memindahkan satu muatan positif neto keluar, sehingga 12 muatan positif meninggalkan sel.' },
-        { q: 'Kamu menambah glukosa di luar tiga kali tetapi laju penyeberangan di pembawa berhenti naik. Jelaskan, dan sebutkan fenomena yang sama dalam kinetika enzim.', a: 'Setiap pembawa hanya dapat mengikat, membalik, dan melepaskan sejumlah terbatas molekul per detik. Ketika glukosa melimpah setiap pembawa terisi sepanjang waktu, sehingga laju mencapai maksimum (Vmaks). Inilah kejenuhan, persis seperti enzim jenuh oleh substrat.' },
-        { q: 'Mengapa O₂ dapat menyeberang di mana saja sepanjang membran dalam simulasi sedangkan K⁺ hanya di satu titik?', a: 'O₂ kecil dan nonpolar, sehingga larut dalam ekor lipid hidrofobik dan berdifusi langsung menembus. K⁺ bermuatan dan terhidrasi; inti lipid menolaknya, sehingga hanya dapat lewat pori selektif protein kanal K⁺.' },
+        { q: 'Sebuah sel diracuni pada menit 10 percobaan. Ke arah mana natrium dan kalium bergerak setelah itu, melalui proses apa, dan kapan berakhir?', a: 'Natrium masuk dan kalium keluar, masing-masing lewat kanalnya dari sisi yang lebih banyak ke sisi yang lebih sedikit. Ini difusi terfasilitasi dan tidak memerlukan energi. Dalam simulasi, gerakan berakhir ketika konsentrasi di dalam sama dengan di luar.' },
+        { q: 'Dalam 20 menit sel sehat memakai 20 mmol/L ATP untuk pompanya. Berapa natrium dan kalium yang dipindahkan, dan berapa muatan positif yang keluar dari sel secara keseluruhan?', a: '20 × 3 = 60 mmol/L natrium keluar dan 20 × 2 = 40 mmol/L kalium masuk. Jadi 20 mmol/L muatan positif keluar dari sel, satu untuk setiap ATP.' },
+        { q: 'Kecepatan glukosa hanya naik dari 1,74 menjadi 1,86 mmol/L per detik ketika konsentrasi luar digandakan. Jelaskan, dan sebutkan perilaku yang sama pada enzim.', a: 'Setiap pembawa hanya dapat mengikat, membalik, dan melepaskan sejumlah terbatas molekul per detik. Jika glukosa melimpah, hampir setiap pembawa terisi, sehingga kecepatannya mendekati maksimum (di sini 2). Inilah kejenuhan, persis seperti enzim dan substratnya.' },
+        { q: 'Mengapa O₂ dapat menyeberang di mana saja sepanjang membran sedangkan K⁺ hanya di kanalnya?', a: 'O₂ kecil dan nonpolar, sehingga larut dalam ekor lemak dan berdifusi langsung menembus. K⁺ bermuatan dan dikelilingi air; inti lemak menolaknya, sehingga hanya dapat lewat pori kanal kalium atau bersama pompa.' },
       ],
+    },
+    quiz: {
+      en: [
+        { q: 'Doubling the outside concentration from 10 to 20 mmol/L doubled the speed of oxygen but hardly changed that of glucose. Why?', options: [
+          { text: 'Glucose is used up', why: 'The outside concentration stays the same in this experiment.' },
+          { text: 'Glucose needs ATP', why: 'It also enters a poisoned cell.' },
+          { text: 'Nearly all carriers are already busy', why: 'Oxygen needs no carrier and passes everywhere through the fat layer.', right: true },
+        ] },
+        { q: 'Roots hold 100 times as much potassium as the water in the soil, and still take in more. When the soil has no air, this stops. What does it show?', options: [
+          { text: 'Potassium diffuses through the fat layer', why: 'Diffusion never leads to the side with more.' },
+          { text: 'Potassium is pumped in, and the ATP for it needs oxygen', why: 'Against the difference and dependent on energy: the same signs as substance X.', right: true },
+          { text: 'A carrier without energy brings it in', why: 'A carrier alone would stop when both sides are equal.' },
+        ] },
+        { q: 'Nerve cells pump out 600 sodium ions. How many ATP does this take, and how many potassium ions come in?', options: [
+          { text: '200 ATP and 400 potassium ions', why: '3 sodium out and 2 potassium in for each ATP.', right: true },
+          { text: '600 ATP and 600 potassium ions', why: 'One ATP moves more than one ion.' },
+          { text: '300 ATP and 900 potassium ions', why: 'Fewer potassium ions come in than sodium ions go out.' },
+        ] },
+      ],
+      id: [
+        { q: 'Menggandakan konsentrasi luar dari 10 ke 20 mmol/L menggandakan kecepatan oksigen tetapi hampir tidak mengubah kecepatan glukosa. Mengapa?', options: [
+          { text: 'Glukosanya habis', why: 'Konsentrasi luar tetap sama dalam percobaan ini.' },
+          { text: 'Glukosa membutuhkan ATP', why: 'Glukosa juga masuk ke sel yang diracuni.' },
+          { text: 'Hampir semua pembawa sudah sibuk', why: 'Oksigen tidak perlu pembawa dan menembus lapisan lemak di mana saja.', right: true },
+        ] },
+        { q: 'Akar mengandung kalium 100 kali lebih banyak daripada air tanah, dan tetap menyerapnya. Jika tanah tidak berudara, penyerapan berhenti. Apa artinya?', options: [
+          { text: 'Kalium berdifusi menembus lapisan lemak', why: 'Difusi tidak pernah menuju sisi yang lebih banyak.' },
+          { text: 'Kalium dipompa masuk, dan ATP untuk itu membutuhkan oksigen', why: 'Melawan perbedaan dan bergantung pada energi: tanda yang sama dengan zat X.', right: true },
+          { text: 'Pembawa tanpa energi yang memasukkannya', why: 'Pembawa saja akan berhenti ketika kedua sisi sama.' },
+        ] },
+        { q: 'Sel saraf memompa keluar 600 ion natrium. Berapa ATP yang diperlukan, dan berapa ion kalium yang masuk?', options: [
+          { text: '200 ATP dan 400 ion kalium', why: '3 natrium keluar dan 2 kalium masuk untuk setiap ATP.', right: true },
+          { text: '600 ATP dan 600 ion kalium', why: 'Satu ATP memindahkan lebih dari satu ion.' },
+          { text: '300 ATP dan 900 ion kalium', why: 'Ion kalium yang masuk lebih sedikit daripada natrium yang keluar.' },
+        ] },
+      ],
+    },
+    teacher: {
+      en: {
+        goal: 'Pupils infer an invisible way through the membrane from measured speeds and amounts.',
+        time: '60 to 80 minutes',
+        before: 'Play a door game: 20 pupils cross the room, first along a wide gap, then through one door with a doorkeeper. When does a longer queue no longer help?',
+        during: 'Pupils should draw speed against concentration by hand: a straight line for oxygen and Y, a curve that flattens for glucose and X. Only the last two signs, direction and poison, separate glucose from X.',
+        after: 'Sort examples: alcohol into the blood, salt out of the gills of a sea fish, sugar into a muscle. Pupils defend their choice with one of the signs.',
+        answers: [
+          'Oxygen at 1, 5, 10, 20 mmol/L: 0.20, 1.00, 2.00, 4.00 mmol/L per second. Glucose: 0.80, 1.54, 1.74, 1.86. Glucose comes to a limit of 2, because the carriers are busy.',
+          'Both speeds are 1.00. The movement goes on in both directions, only the amount no longer changes.',
+          'X at 5, 10, 20: 0.71, 0.83, 0.91; inside after one minute 34.0 mmol/L, more than outside. Y: 0.30, 0.60, 1.20; inside 4.9.',
+          'Poisoned: oxygen 5.0, glucose 5.0, Y 4.9, X 0.0 mmol/L. X is pumped with ATP. Y passes straight through the fat layer, more slowly than oxygen.',
+          '30 minutes: 90 sodium, 60 potassium, 30 ATP. 60 minutes: 180, 120, 60. So 3 sodium out and 2 potassium in for one ATP.',
+          'Poisoned: sodium inside 12, 60, 102; potassium 140, 105, 69 mmol/L. After recovery 45 instead of 30 mmol/L of ATP are used from minute 30 to 60: the pump works harder until the difference is restored.',
+          'Try this 1: going in stays 1.86; going out has risen from 0 to 1.78, because glucose is now also inside. Try this 2: about 16 times. Try this 3: between minute 20 and 21.',
+        ],
+        listen: '“When both sides are equal, nothing moves any more.” Ask for the two speeds.',
+        oneDevice: 'Four groups each stand for one substance and guess its next value before it is shown. The class sorts the four curves drawn on the board.',
+      },
+      id: {
+        goal: 'Siswa menyimpulkan jalan yang tak terlihat melalui membran dari kecepatan dan jumlah yang diukur.',
+        time: '60 sampai 80 menit',
+        before: 'Mainkan permainan pintu: 20 siswa menyeberangi ruangan, mula-mula lewat celah lebar, lalu lewat satu pintu dengan penjaga. Kapan antrean yang lebih panjang tidak lagi mempercepat?',
+        during: 'Siswa sebaiknya menggambar kecepatan terhadap konsentrasi dengan tangan: garis lurus untuk oksigen dan Y, kurva yang mendatar untuk glukosa dan X. Hanya dua tanda terakhir, arah dan racun, yang membedakan glukosa dari X.',
+        after: 'Kelompokkan contoh: alkohol masuk ke darah, garam keluar dari insang ikan laut, gula masuk ke otot. Siswa membela pilihannya dengan salah satu tanda.',
+        answers: [
+          'Oksigen pada 1, 5, 10, 20 mmol/L: 0,20; 1,00; 2,00; 4,00 mmol/L per detik. Glukosa: 0,80; 1,54; 1,74; 1,86. Glukosa mendekati batas 2 karena pembawanya sibuk.',
+          'Kedua kecepatan 1,00. Gerakan terus berlangsung ke dua arah, hanya jumlahnya yang tidak berubah lagi.',
+          'X pada 5, 10, 20: 0,71; 0,83; 0,91; di dalam setelah satu menit 34,0 mmol/L, lebih banyak daripada di luar. Y: 0,30; 0,60; 1,20; di dalam 4,9.',
+          'Diracuni: oksigen 5,0; glukosa 5,0; Y 4,9; X 0,0 mmol/L. X dipompa dengan ATP. Y langsung menembus lapisan lemak, lebih lambat daripada oksigen.',
+          '30 menit: 90 natrium, 60 kalium, 30 ATP. 60 menit: 180, 120, 60. Jadi 3 natrium keluar dan 2 kalium masuk untuk satu ATP.',
+          'Diracuni: natrium di dalam 12, 60, 102; kalium 140, 105, 69 mmol/L. Setelah pulih, dari menit 30 sampai 60 dipakai 45, bukan 30 mmol/L ATP: pompa bekerja lebih keras sampai perbedaannya kembali.',
+          'Coba ini 1: kecepatan masuk tetap 1,86; kecepatan keluar naik dari 0 menjadi 1,78 karena glukosa kini juga ada di dalam. Coba ini 2: sekitar 16 kali. Coba ini 3: antara menit 20 dan 21.',
+        ],
+        listen: '“Jika kedua sisi sama, tidak ada lagi yang bergerak.” Tanyakan kedua kecepatannya.',
+        oneDevice: 'Empat kelompok masing-masing mewakili satu zat dan menebak nilai berikutnya sebelum ditampilkan. Kelas mengelompokkan keempat kurva di papan tulis.',
+      },
     },
   },
 };

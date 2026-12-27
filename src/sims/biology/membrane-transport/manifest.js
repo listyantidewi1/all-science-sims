@@ -3,8 +3,8 @@ export default {
   subject: 'biology',
   title: { en: 'Active and Passive Transport', id: 'Transpor Aktif dan Pasif' },
   description: {
-    en: 'Watch O₂, glucose, Na⁺ and K⁺ particles jostle on either side of a phospholipid bilayer fitted with channel proteins, a glucose carrier and a Na⁺/K⁺ pump. Passive transport runs down the concentration gradient on its own; switch on the ATP supply and the pump drives 3 Na⁺ out and 2 K⁺ in against their gradients for every ATP used. Live concentration bars, net-flow arrows and an endocytosis/exocytosis animation complete the picture.',
-    id: 'Amati partikel O₂, glukosa, Na⁺, dan K⁺ berdesakan di kedua sisi lapisan ganda fosfolipid yang dilengkapi protein kanal, pembawa glukosa, dan pompa Na⁺/K⁺. Transpor pasif berjalan sendiri menuruni gradien konsentrasi; nyalakan pasokan ATP dan pompa mendorong 3 Na⁺ keluar dan 2 K⁺ masuk melawan gradiennya untuk setiap ATP yang dipakai. Batang konsentrasi langsung, panah aliran neto, dan animasi endositosis/eksositosis melengkapi gambaran.',
+    en: 'Put a cell into solutions of oxygen, glucose and two unknown substances and measure how fast they go in and out. Find the substance that needs ATP, count the ions that the sodium-potassium pump moves with one ATP, and see what happens to a cell when a poison stops its energy.',
+    id: 'Masukkan sel ke dalam larutan oksigen, glukosa, dan dua zat yang tidak dikenal, lalu ukur seberapa cepat zat itu masuk dan keluar. Temukan zat yang membutuhkan ATP, hitung ion yang dipindahkan pompa natrium-kalium dengan satu ATP, dan lihat apa yang terjadi pada sel ketika racun menghentikan energinya.',
   },
   topics: ['cell membrane', 'diffusion', 'facilitated diffusion', 'active transport', 'sodium-potassium pump', 'endocytosis'],
   grade: [11],

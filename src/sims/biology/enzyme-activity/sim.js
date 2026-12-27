@@ -1,246 +1,78 @@
-import { createCanvas, loop } from '../../../lib/canvas.js';
-import { slider, select, button, row, toggle } from '../../../lib/controls.js';
-import { hoverProbe, drawCrosshair } from '../../../lib/chart.js';
-import { dragHandle } from '../../../lib/handle.js';
-import { labPanel } from '../../../lib/lab.js';
+import { tube, minute } from './model.js';
+import { experiment, L, T, fmt, range, choice, column, gold, rose, ink, faint } from '../../../lib/experiment.js';
 
-const ENZYMES = {
-  pepsin:    { name: 'Pepsin (stomach)',         optT: 37, optPH: 2.0, sigPH: 1.0, color: '#ef4444' },
-  trypsin:   { name: 'Trypsin (small intestine)',optT: 37, optPH: 8.0, sigPH: 1.0, color: '#3b82f6' },
-  amylase:   { name: 'Salivary amylase',         optT: 37, optPH: 7.0, sigPH: 0.8, color: '#10b981' },
-  catalase:  { name: 'Catalase (liver)',         optT: 37, optPH: 7.4, sigPH: 0.6, color: '#f59e0b' },
-};
+const say = (v) => T(v.en, v.id), none = '–', whole = (v) => fmt(v, 0), tenth = (v) => fmt(v, 1), is = (part) => (s) => s.part === part;
+const NAMES = { pepsin: L('pepsin (stomach juice)', 'pepsin (getah lambung)'), trypsin: L('trypsin (small intestine)', 'tripsin (usus halus)'), amylase: L('amylase (saliva)', 'amilase (air liur)'), x: L('enzyme X', 'enzim X') };
+const SHORT = { pepsin: L('pepsin', 'pepsin'), trypsin: L('trypsin', 'tripsin'), amylase: L('amylase', 'amilase'), x: L('enzyme X', 'enzim X') };
+const EARLIER = { fresh: L('nothing', 'tidak ada'), ice: L('10 min in ice water', '10 menit di air es'), hot: L('10 min at 60 °C', '10 menit pada 60 °C'), boiled: L('10 min in boiling water', '10 menit di air mendidih') };
+const POISONS = { none: L('none', 'tidak ada'), a: L('inhibitor A', 'inhibitor A'), b: L('inhibitor B', 'inhibitor B') };
+const spot = (k, seed = 0) => [(k * 0.618034 + seed) % 1, (k * 0.7548777 + seed * 1.7 + (k * k * 0.137) % 1) % 1];
 
-// Temperature response: a gradual, reversible kinetic rise below the optimum
-// (rate doubles every 10 °C, Q10 = 2) multiplied by a steep, sigmoidal loss of
-// folded enzyme above it. Denaturation is half complete DENAT_OFFSET degrees
-// above the optimum and essentially total ~20 °C above it, so the curve is
-// skewed: slow on the cold side, a cliff on the hot side.
-const DENAT_OFFSET = 9;   // °C above the optimum where half the enzyme is denatured
-const DENAT_WIDTH = 3;    // °C; steepness of the denaturation step
-const sigmoid = (x) => 1 / (1 + Math.exp(-x));
-
-function temperatureFactor(enz, T) {
-  const kinetic = Math.min(1, Math.pow(2, (T - enz.optT) / 10));
-  const folded = (t) => 1 - sigmoid((t - (enz.optT + DENAT_OFFSET)) / DENAT_WIDTH);
-  return kinetic * folded(T) / folded(enz.optT);   // normalised so the optimum reads 100 %
-}
-
-function activity(enz, T, pH, inhibitor = 0) {
-  const tFactor = temperatureFactor(enz, T);
-  const pFactor = Math.exp(-Math.pow((pH - enz.optPH) / enz.sigPH, 2));
-  return tFactor * pFactor * (1 - inhibitor);
-}
-
-export function mount(rootEl) {
-  const canvasWrap = document.createElement('div');
-  rootEl.appendChild(canvasWrap);
-  const ctrlPanel = document.createElement('div');
-  ctrlPanel.className = 'sim-controls';
-  rootEl.appendChild(ctrlPanel);
-
-  const cv = createCanvas(canvasWrap, { aspect: 16 / 9 });
-
-  // Charts populated each frame so hover/drag can hit-test against them.
-  const charts = { T: null, pH: null };
-
-  const params = {
-    enzyme: 'pepsin',
-    T: 37, pH: 7.0,
-    inhibitor: 0,
-    compareAll: true,
+function draw({ ctx, w, h, line, dot, label }, s, r) {
+  const enzyme = (x, y, q, turn, folded, full, foe) => { // a folded enzyme has a pocket; a destroyed one is a loose thread
+    ctx.save(); ctx.translate(x, y); ctx.rotate(turn);
+    if (folded) {
+      ctx.fillStyle = '#6fb1ff'; ctx.beginPath(); ctx.arc(0, 0, q, 0.62, Math.PI * 2 - 0.62); ctx.lineTo(-q * 0.05, 0); ctx.closePath(); ctx.fill();
+      if (full) { ctx.fillStyle = foe ? rose : gold; ctx.beginPath(); ctx.moveTo(q * 0.02, 0); ctx.lineTo(q * 0.95, -q * 0.5); ctx.lineTo(q * 0.95, q * 0.5); ctx.closePath(); ctx.fill(); }
+    } else { ctx.strokeStyle = '#6fb1ff'; ctx.lineWidth = 3; ctx.beginPath(); for (let i = 0; i <= 30; i++) { const a = i / 30 * 9, u = -q * 1.2 + 2.4 * q * i / 30, v = Math.sin(a) * q * 0.55 + Math.sin(a * 2.3) * q * 0.25; if (i) ctx.lineTo(u, v); else ctx.moveTo(u, v); } ctx.stroke(); }
+    ctx.restore();
   };
-
-  function draw() {
-    const ctx = cv.ctx;
-    const W = cv.width, H = cv.height;
-    ctx.clearRect(0, 0, W, H);
-
-    const halfW = W / 2;
-
-    // Temperature curve
-    charts.T = { x: 30, y: 30, w: halfW - 50, h: H - 60, min: 0, max: 100 };
-    drawCurve(ctx, 30, 30, halfW - 50, H - 60, 'T (°C)', 0, 100, params.T,
-      (T) => activity(ENZYMES[params.enzyme], T, params.pH, params.inhibitor),
-      (enz, T) => activity(enz, T, params.pH, params.inhibitor));
-
-    // pH curve
-    charts.pH = { x: halfW + 20, y: 30, w: halfW - 50, h: H - 60, min: 0, max: 14 };
-    drawCurve(ctx, halfW + 20, 30, halfW - 50, H - 60, 'pH', 0, 14, params.pH,
-      (pH) => activity(ENZYMES[params.enzyme], params.T, pH, params.inhibitor),
-      (enz, pH) => activity(enz, params.T, pH, params.inhibitor));
-
-    const probe = hover.get();
-    if (probe) {
-      const c = probe.kind === 'T' ? charts.T : charts.pH;
-      drawCrosshair(ctx, probe, { bounds: c, color: '#fbbf24', label: probe.label });
-    }
-
-    // Big readout
-    const act = activity(ENZYMES[params.enzyme], params.T, params.pH, params.inhibitor);
-    cv.readout(8, 8, 220, 38);
-    ctx.fillStyle = '#fff';
-    ctx.font = 'bold 14px system-ui, -apple-system, Roboto, sans-serif';
-    ctx.fillText(`${ENZYMES[params.enzyme].name}: ${(act * 100).toFixed(0)}%`, 16, 30);
+  if (s.part === 'where') {
+    const tx = w * 0.12, t0 = h * 0.12, t1 = h * 0.82, Y = (t) => t1 - (t1 - t0) * t / 100; line([[tx, t0 - 6], [tx, t1]], '#dce8f5', 14); line([[tx, Y(s.temp)], [tx, t1]], '#e2566a', 6); dot(tx, t1 + 6, 12, '#e2566a', '#dce8f5', 3);
+    for (let t = 0; t <= 100; t += 20) { line([[tx + 10, Y(t)], [tx + 16, Y(t)]], faint, 2); label(String(t), tx + 20, Y(t), faint, 'left', 12); }
+    // the tube: the food makes the water cloudy
+    const cx = w * 0.42, half = Math.min(w * 0.1, 46), top = h * 0.1, low = h * 0.9, cloud = 1 - r.share / 100; ctx.beginPath(); ctx.moveTo(cx - half, top); ctx.lineTo(cx - half, low - half); ctx.arc(cx, low - half, half, Math.PI, 0, true); ctx.lineTo(cx + half, top);
+    ctx.save(); ctx.clip(); label('E', cx, h * 0.58, '#2b4a6b', 'center', 54); ctx.fillStyle = `rgba(236,240,244,${0.04 + 0.94 * cloud})`; ctx.fillRect(cx - half, h * 0.24, half * 2, h); ctx.restore(); line([[cx - half, h * 0.24], [cx + half, h * 0.24]], '#9fb6cd', 2);
+    ctx.beginPath(); ctx.moveTo(cx - half, top); ctx.lineTo(cx - half, low - half); ctx.arc(cx, low - half, half, Math.PI, 0, true); ctx.lineTo(cx + half, top); ctx.strokeStyle = ink; ctx.lineWidth = 3; ctx.stroke();
+    // magnified: ten enzymes
+    const mx = w * 0.77, my = h * 0.45, R = Math.min(w * 0.2, h * 0.36); dot(mx, my, R, '#0c1a2c', '#7f9cbb', 3); line([[cx + half * 0.5, h * 0.5], [mx - R, my]], '#4d6886', 2, [4, 4]);
+    const spots = [[-0.55, -0.45], [0, -0.68], [0.52, -0.45], [-0.72, 0.05], [-0.24, -0.12], [0.24, -0.12], [0.72, 0.05], [-0.45, 0.5], [0.02, 0.38], [0.48, 0.52]], order = [4, 8, 1, 6, 3, 9, 0, 5, 7, 2], good = Math.round(10 * r.folded);
+    spots.forEach(([u, v], i) => enzyme(mx + u * R, my + v * R, R * 0.15, i * 2.1, order.indexOf(i) < good)); label(T('enzyme, enlarged', 'enzim, diperbesar'), mx, my + R + 14, faint, 'center', 12);
+  } else {
+    const mx = w * 0.5, my = h * 0.5, R = Math.min(w * 0.44, h * 0.46); dot(mx, my, R, '#0c1a2c', '#7f9cbb', 3); ctx.save(); ctx.beginPath(); ctx.arc(mx, my, R - 2, 0, Math.PI * 2); ctx.clip();
+    for (let k = 0; k < s.food * 3; k++) { const [u, v] = spot(k, 0.13), a = u * Math.PI * 2, d = Math.sqrt(v) * R * 0.97; dot(mx + d * Math.cos(a), my + d * Math.sin(a), 4, gold); }
+    if (s.poison !== 'none') for (let k = 0; k < 22; k++) { const [u, v] = spot(k, 0.47), a = u * Math.PI * 2, d = Math.sqrt(v) * R * 0.95; dot(mx + d * Math.cos(a), my + d * Math.sin(a), 5, rose); }
+    const q = R * 0.13, places = [[-0.5, -0.5], [0.05, -0.62], [0.55, -0.42], [-0.72, 0], [-0.15, -0.08], [0.42, 0.08], [-0.48, 0.5], [0.05, 0.5], [0.52, 0.55], [0.82, -0.02]];
+    const foe = s.poison === 'none' ? 0 : s.poison === 'b' ? 6 : Math.round(10 * 12 / (16 + s.food)), busy = s.poison === 'a' ? Math.round(10 * s.food / (16 + s.food)) : Math.round(10 * r.busy);
+    places.forEach(([u, v], i) => { const x = mx + u * R, y = my + v * R; dot(x, y, q * 1.25, '#0c1a2c'); if (s.poison === 'a') enzyme(x, y, q, i * 2.1, true, i < busy || i >= 10 - foe, i >= 10 - foe && i >= busy ? 'a' : ''); else { enzyme(x, y, q, i * 2.1, true, (i * 7) % 10 < busy, ''); if (i < foe) dot(x - q * Math.cos(i * 2.1), y - q * Math.sin(i * 2.1), q * 0.36, rose); } });
+    ctx.restore();
+    dot(w * 0.05, h * 0.04, 5, gold); label(T('food', 'makanan'), w * 0.05 + 10, h * 0.04, gold, 'left', 12); if (s.poison !== 'none') { dot(w * 0.05, h * 0.09, 5, rose); label(T('inhibitor', 'inhibitor'), w * 0.05 + 10, h * 0.09, rose, 'left', 12); }
   }
+}
 
-  function drawCurve(ctx, x, y, w, h, axisLabel, min, max, current, fnSelected, fnAll) {
-    ctx.strokeStyle = 'rgba(120,130,150,0.4)';
-    ctx.strokeRect(x, y, w, h);
-    const x2 = (v) => x + ((v - min) / (max - min)) * w;
-    const y2 = (act) => y + h - act * (h - 10) - 4;
-
-    // gridlines
-    ctx.strokeStyle = 'rgba(120,130,150,0.15)';
-    for (let i = 0; i <= 4; i++) {
-      const yy = y + (h / 4) * i;
-      ctx.beginPath(); ctx.moveTo(x, yy); ctx.lineTo(x + w, yy); ctx.stroke();
-    }
-
-    // each enzyme
-    if (params.compareAll) {
-      for (const [k, enz] of Object.entries(ENZYMES)) {
-        if (k === params.enzyme) continue;
-        ctx.strokeStyle = enz.color + '55';
-        ctx.lineWidth = 1.2;
-        ctx.beginPath();
-        for (let i = 0; i <= 100; i++) {
-          const v = min + (i / 100) * (max - min);
-          const a = fnAll(enz, v);
-          const sx = x2(v), sy = y2(a);
-          if (i === 0) ctx.moveTo(sx, sy); else ctx.lineTo(sx, sy);
-        }
-        ctx.stroke();
-      }
-    }
-    const sel = ENZYMES[params.enzyme];
-    ctx.strokeStyle = sel.color;
-    ctx.lineWidth = 3;
-    ctx.beginPath();
-    for (let i = 0; i <= 100; i++) {
-      const v = min + (i / 100) * (max - min);
-      const a = fnSelected(v);
-      const sx = x2(v), sy = y2(a);
-      if (i === 0) ctx.moveTo(sx, sy); else ctx.lineTo(sx, sy);
-    }
-    ctx.stroke();
-
-    // marker
-    const mx = x2(current);
-    const my = y2(fnSelected(current));
-    ctx.fillStyle = '#fff';
-    ctx.beginPath();
-    ctx.arc(mx, my, 5, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.strokeStyle = sel.color;
-    ctx.lineWidth = 2;
-    ctx.stroke();
-
-    // axis label
-    ctx.fillStyle = 'rgba(120,130,150,0.85)';
-    ctx.font = 'bold 12px system-ui, -apple-system, Roboto, sans-serif';
-    ctx.fillText(axisLabel, x + w / 2 - 12, y + h + 16);
-    ctx.font = '11px system-ui, -apple-system, Roboto, sans-serif';
-    ctx.fillText(`${current.toFixed(axisLabel === 'pH' ? 1 : 0)}`, mx + 8, my - 6);
-  }
-
-  // controls
-  const enzSel = select({
-    label: 'Enzyme',
-    options: Object.entries(ENZYMES).map(([k, v]) => ({ value: k, label: v.name })),
-    value: params.enzyme,
-    onChange: (v) => { params.enzyme = v; },
-  });
-  const tS = slider({
-    label: 'Temperature (°C)', min: 0, max: 100, step: 1, value: params.T,
-    onInput: (v) => { params.T = v; },
-  });
-  const pS = slider({
-    label: 'pH', min: 0, max: 14, step: 0.1, value: params.pH, format: (v) => v.toFixed(1),
-    onInput: (v) => { params.pH = v; },
-  });
-  const inhS = slider({
-    label: 'Inhibitor strength', min: 0, max: 1, step: 0.01, value: params.inhibitor, format: (v) => v.toFixed(2),
-    onInput: (v) => { params.inhibitor = v; },
-  });
-  const cmpT = toggle({ label: 'Compare other enzymes', value: params.compareAll, onChange: (v) => { params.compareAll = v; } });
-
-  ctrlPanel.append(enzSel.el, tS.el, pS.el, inhS.el, cmpT.el);
-
-  // Lab — find optimum T and pH for each enzyme.
-  const lab = labPanel({
-    title: 'Enzyme activity lab — find the optimum',
-    filename: 'enzyme-activity-lab.csv',
-    columns: [
-      { key: 'enzyme', label: 'enzyme' },
-      { key: 'T',      label: 'T (°C)',  format: (v) => v.toFixed(0) },
-      { key: 'pH',     label: 'pH',      format: (v) => v.toFixed(1) },
-      { key: 'inh',    label: 'inhibitor', format: (v) => v.toFixed(2) },
-      { key: 'rate',   label: 'activity (%)', format: (v) => (v * 100).toFixed(1) },
+export function mount(root) {
+  return experiment(root, {
+    id: 'enzyme-activity',
+    fields: [
+      choice('part', L('Experiment', 'Percobaan'), { where: L('temperature and pH', 'suhu dan pH'), food: L('food and inhibitors', 'makanan dan inhibitor') }),
+      { ...choice('enzyme', L('Enzyme', 'Enzim'), NAMES), value: 'trypsin', visible: is('where') },
+      { ...range('temp', L('Temperature (°C)', 'Suhu (°C)'), 0, 100, 1, 20), format: String, visible: is('where') },
+      { ...range('ph', 'pH', 1, 12, 0.5, 8), format: tenth, visible: is('where') },
+      { ...choice('before', L('Before the test', 'Sebelum percobaan'), EARLIER), visible: is('where') },
+      { ...range('food', L('Food (mmol/L)', 'Makanan (mmol/L)'), 1, 40, 1, 4), format: String, visible: is('food') },
+      { ...choice('poison', L('Added', 'Ditambahkan'), POISONS), visible: is('food') },
     ],
-    procedure: [
-      'Pick pepsin. Hold pH = 2 (its optimum). Sweep T from 0 → 70 °C in 10° steps; record each.',
-      'Same enzyme. Hold T = 37 °C. Sweep pH from 0 → 14 in steps of 1; record each.',
-      'Find the (T, pH) combo with maximum activity — that\'s the optimum.',
-      'Switch to trypsin (intestinal, pH ≈ 8). Repeat the pH sweep.',
-      'Crank inhibitor up at the optimum — does activity drop linearly?',
-    ],
-    predict: 'Pepsin works in the stomach, trypsin in the intestine. Predict their pH optima before measuring.',
-    source: () => ({
-      enzyme: ENZYMES[params.enzyme].name,
-      T: params.T,
-      pH: params.pH,
-      inh: params.inhibitor,
-      rate: activity(ENZYMES[params.enzyme], params.T, params.pH, params.inhibitor),
-    }),
-  });
-  ctrlPanel.appendChild(lab.el);
-
-  function chartHit(sx, sy) {
-    if (charts.T && sx >= charts.T.x && sx <= charts.T.x + charts.T.w &&
-        sy >= charts.T.y && sy <= charts.T.y + charts.T.h) return 'T';
-    if (charts.pH && sx >= charts.pH.x && sx <= charts.pH.x + charts.pH.w &&
-        sy >= charts.pH.y && sy <= charts.pH.y + charts.pH.h) return 'pH';
-    return null;
-  }
-  const hover = hoverProbe(cv.canvas, (sx, sy) => {
-    const k = chartHit(sx, sy);
-    if (!k) return null;
-    const c = charts[k];
-    const v = c.min + ((sx - c.x) / c.w) * (c.max - c.min);
-    const a = k === 'T'
-      ? activity(ENZYMES[params.enzyme], v, params.pH, params.inhibitor)
-      : activity(ENZYMES[params.enzyme], params.T, v, params.inhibitor);
-    return {
-      kind: k,
-      x: sx,
-      y: c.y + c.h - a * (c.h - 10) - 4,
-      label: [k === 'T' ? `T = ${v.toFixed(0)} °C` : `pH = ${v.toFixed(1)}`, `activity = ${(a * 100).toFixed(0)}%`],
-    };
-  });
-  const drag = dragHandle(cv.canvas, {
-    sideways: true,
-    hitTest: (sx, sy) => chartHit(sx, sy),
-    handles: () => {
-      if (!charts.T || !charts.pH) return [];
-      const act = activity(ENZYMES[params.enzyme], params.T, params.pH, params.inhibitor);
-      const cT = charts.T, cP = charts.pH;
-      return [
-        { id: 'T', x: cT.x + ((params.T - cT.min) / (cT.max - cT.min)) * cT.w, y: cT.y + cT.h - act * (cT.h - 10) - 4, label: 'Temperature marker' },
-        { id: 'pH', x: cP.x + ((params.pH - cP.min) / (cP.max - cP.min)) * cP.w, y: cP.y + cP.h - act * (cP.h - 10) - 4, label: 'pH marker' },
-      ];
+    timeline: { seconds: 10, initial: 0, visible: is('where'), keep: ['part', 'enzyme', 'temp', 'ph', 'before', 'food', 'poison'], label: L('Time: 10 minutes', 'Waktu: 10 menit') },
+    model: (s, f) => (s.part === 'where' ? tube({ ...s, pH: s.ph }, f) : minute(s)),
+    draw,
+    describe: (s, r) => (s.part === 'where' ? [[T('Time: ', 'Waktu: ') + tenth(r.t) + ' min', ink], [T('Food digested: ', 'Makanan yang tercerna: ') + tenth(r.share) + '%', gold]] : [[T('Product after 1 minute: ', 'Hasil setelah 1 menit: ') + tenth(r.made) + ' µmol/L', gold]]),
+    note: (s) => (s.part === 'where'
+      ? L('A little enzyme is mixed with cloudy food; the tube becomes clear as the food is digested, and the letter behind it appears. After you move the time you can change temperature, pH and enzyme: the picture shows what such a tube would look like after this time.', 'Sedikit enzim dicampur dengan makanan yang keruh; tabung menjadi jernih ketika makanan tercerna, dan huruf di belakangnya terlihat. Setelah menggeser waktu, kamu bisa mengubah suhu, pH, dan enzim: gambar menunjukkan keadaan tabung seperti itu setelah waktu tersebut.')
+      : L('Trypsin at 37 °C and pH 8, always the same small amount. The meter measures the product of the first minute.', 'Tripsin pada 37 °C dan pH 8, selalu dengan jumlah kecil yang sama. Alat mengukur hasil pada menit pertama.')),
+    lab: {
+      title: L('What enzymes need', 'Apa yang dibutuhkan enzim'),
+      predict: L('Enzymes of our body work at 37 °C. Will a tube with trypsin digest faster at 37 °C or at 50 °C?', 'Enzim tubuh kita bekerja pada 37 °C. Apakah tabung berisi tripsin mencerna lebih cepat pada 37 °C atau pada 50 °C?'),
+      procedure: [
+        L('Trypsin, pH 8: move the time to 10% (1 minute). Record 0, 20, 37, 50, 60 and 80 °C. Repeat at 100% (10 minutes). Which temperature is best each time? Watch the enlarged enzymes.', 'Tripsin, pH 8: geser waktu ke 10% (1 menit). Catat 0, 20, 37, 50, 60, dan 80 °C. Ulangi pada 100% (10 menit). Suhu mana yang terbaik setiap kali? Perhatikan enzim yang diperbesar.'),
+        L('At 37 °C and 50% (5 minutes): keep trypsin in ice water before the test, then in boiling water. Which one still works? What is the difference between cold and heat?', 'Pada 37 °C dan 50% (5 menit): simpan tripsin di air es sebelum percobaan, lalu di air mendidih. Mana yang masih bekerja? Apa perbedaan antara dingin dan panas?'),
+        L('At 37 °C and 5 minutes find the best pH of pepsin, trypsin and amylase. Compare with the place where each works. What happens to pepsin that reaches the intestine (pH 8)?', 'Pada 37 °C dan 5 menit temukan pH terbaik untuk pepsin, tripsin, dan amilase. Bandingkan dengan tempat kerjanya. Apa yang terjadi pada pepsin yang sampai di usus (pH 8)?'),
+        L('Enzyme X: find its best pH, and test it after 10 minutes at 60 °C. Does it come from blood, from a stomach or from washing powder?', 'Enzim X: temukan pH terbaiknya, dan uji setelah 10 menit pada 60 °C. Apakah berasal dari darah, dari lambung, atau dari deterjen?'),
+        L('Food and inhibitors: record 1, 4, 16 and 40 mmol/L without inhibitor. Then add A and B at 4 and at 40. Which inhibitor can be beaten with more food?', 'Makanan dan inhibitor: catat 1, 4, 16, dan 40 mmol/L tanpa inhibitor. Lalu tambahkan A dan B pada 4 dan 40. Inhibitor mana yang dapat dikalahkan dengan lebih banyak makanan?'),
+      ],
+      columns: [['name', L('Enzyme', 'Enzim')], ['before', L('Before', 'Sebelumnya')], ['temp', L('Temperature (°C)', 'Suhu (°C)')], ['ph', 'pH', tenth], ['time', L('Minutes', 'Menit'), tenth], ['share', L('Digested (%)', 'Tercerna (%)'), tenth], ['food', L('Food (mmol/L)', 'Makanan (mmol/L)')], ['poison', L('Added', 'Ditambahkan')], ['made', L('Product (µmol/L)', 'Hasil (µmol/L)'), tenth]].map(([key, name, show = String]) => ({ ...column(key, name), format: (v) => (typeof v === 'number' ? show(v) : v) })),
+      graph: { x: 'temp', y: 'share' },
+      measure: (s, r) => (s.part === 'where' ? { name: say(SHORT[s.enzyme]), before: s.before === 'fresh' ? none : say(EARLIER[s.before]), temp: s.temp, ph: s.ph, time: r.t, share: r.share, food: none, poison: none, made: none } : { name: say(SHORT.trypsin), before: none, temp: 37, ph: 8, time: 1, share: none, food: s.food, poison: s.poison === 'none' ? none : s.poison.toUpperCase(), made: r.made }),
+      conclude: L('Why is 37 °C a good temperature for our enzymes, although a test tube can be faster when it is warmer? Use your measurements.', 'Mengapa 37 °C suhu yang baik bagi enzim kita, padahal tabung reaksi bisa lebih cepat jika lebih hangat? Gunakan pengukuranmu.'),
     },
-    onDrag(id, sx) {
-      const c = charts[id];
-      const v = c.min + ((sx - c.x) / c.w) * (c.max - c.min);
-      if (id === 'T') { params.T = Math.max(0, Math.min(100, v)); tS.value = params.T; }
-      else { params.pH = Math.max(0, Math.min(14, v)); pS.value = params.pH; }
-    },
-    cursor: 'crosshair',
-    hoverCursor: 'ew-resize',
   });
-
-  const animator = loop(() => draw());
-  animator.start();
-  return () => { animator.stop(); hover.destroy(); drag.destroy(); cv.destroy(); };
 }

@@ -14,16 +14,14 @@ export default {
   },
   tryThis: {
     en: [
-      'Run the lytic cycle on Auto with burst size 100 and time to lysis 25 min. Note the time at which free virions first exceed 1000 and when the host population crashes.',
-      'Double the burst size to 200. Does the host population crash in half the time, or sooner than that? Record both runs in the lab.',
-      'Switch to the lysogenic cycle and reset. How many host divisions happen before the first virions appear? Why do the host cells survive longer?',
-      'Set "Antiviral blocks" to Assembly, press Reset and run; then do the same with Attachment. Which drug stops the population of free virions from rising at all, and which one still lets infected cells die?',
+      'Phage T4 with substance D: compare the finished phages inside the cell at 25 and at 40 minutes (62.5 and 100%). What happens when the cell cannot burst?',
+      'Phage lambda with UV: at which minute do the first phages appear outside, and how long is that after the first finished phage inside?',
+      'Tube full of bacteria, T4: how much earlier are the bacteria gone with 100,000 phages at the start instead of 1,000?',
     ],
     id: [
-      'Jalankan siklus litik dengan Auto, ukuran ledakan 100 dan waktu lisis 25 menit. Catat waktu saat virion bebas pertama kali melampaui 1000 dan saat populasi inang runtuh.',
-      'Gandakan ukuran ledakan menjadi 200. Apakah populasi inang runtuh dalam separuh waktu, atau lebih cepat lagi? Rekam kedua percobaan di lab.',
-      'Pindah ke siklus lisogenik dan reset. Berapa kali inang membelah sebelum virion pertama muncul? Mengapa sel inang bertahan lebih lama?',
-      'Atur "Antiviral blocks" ke Assembly, tekan Reset dan jalankan; lalu lakukan hal yang sama dengan Attachment. Obat mana yang mencegah virion bebas bertambah sama sekali, dan mana yang tetap membiarkan sel terinfeksi mati?',
+      'Fag T4 dengan zat D: bandingkan fag jadi di dalam sel pada menit 25 dan 40 (62,5 dan 100%). Apa yang terjadi jika sel tidak bisa pecah?',
+      'Fag lambda dengan UV: pada menit berapa fag pertama muncul di luar, dan berapa lama setelah fag jadi pertama di dalam?',
+      'Tabung penuh bakteri, T4: berapa lebih cepat bakteri habis dengan 100.000 fag di awal daripada 1.000?',
     ],
   },
 
@@ -31,15 +29,15 @@ export default {
     background: {
       en: [
         'A virus is not a cell. It is a package of genetic material (DNA or RNA) inside a protein coat, and it has no ribosomes, no metabolism and no way to copy itself on its own. To reproduce it must hijack a living cell. The bacteriophage T4 in this simulation is about 200 nm long and infects the bacterium Escherichia coli, which is roughly 2 µm long, so the drawing is not to scale. Phages are the most abundant biological entities on Earth: a millilitre of seawater holds around 10 million of them.',
-        'In the lytic cycle the phage attaches to receptors on the cell wall with its tail fibres, injects its DNA, and the host’s own enzymes and ribosomes are redirected to copy the viral genome and build new heads and tails. The parts self-assemble, and the cell bursts (lyses). For T4 at 37 °C the whole cycle, called the latent period, takes about 25 minutes and releases a burst of 100 to 200 new virions. The simulation lets you set both numbers and shows a population panel: with a burst size B, each generation can multiply the free virus by up to B, so 10 virions become 1000 after one cycle and 100 000 after two, until the host cells run out.',
-        'In the lysogenic cycle (phage lambda is the classic example) the injected DNA instead integrates into the host chromosome as a prophage. The cell is not harmed; it divides normally about every 30 minutes and every daughter cell inherits a copy. The prophage can stay silent for many generations until stress such as UV light or starvation triggers induction: the prophage excises itself and the cell enters the lytic cycle. In the population panel the lysogenic route shows a slow, delayed rise of free virus while the host population keeps growing.',
-        'Antiviral drugs work by blocking one stage of a replication cycle, which is why the simulation lets you choose which step a drug hits. Entry inhibitors (such as maraviroc for HIV) block attachment, nucleoside analogues (such as acyclovir) block genome replication, protease inhibitors block assembly, and neuraminidase inhibitors (such as oseltamivir for influenza) block release. Antibiotics do nothing to viruses because viruses have no cell wall or ribosomes of their own to attack.',
+        'In the lytic cycle the phage attaches to the cell wall with its tail fibres and injects its DNA. The enzymes and ribosomes of the host now copy the viral DNA and build heads and tails. For a while a broken cell contains no finished phage at all: the parts are there, but nothing is assembled yet. Then complete phages appear, and at the end an enzyme of the phage opens the wall and the cell bursts. In well-fed bacteria at 37 °C the first T4 phages are finished after about 18 to 20 minutes, the cells burst after about 25 minutes, and 100 to 250 phages come out, depending on how well the bacteria grow. The sim uses rounded values from such measurements.',
+        'In the lysogenic cycle (phage lambda is the classic example) the viral DNA is built into the DNA of the host as a prophage. The cell is not harmed, and every daughter cell inherits a copy. The prophage can sleep for many generations until damage to the DNA, for example by UV light, wakes it: it cuts itself out, and about 50 minutes later the cell bursts. In a real culture some cells survive or wake up on their own; the sim shows the typical cell.',
+        'Medicines against viruses work by stopping one step. Entry inhibitors (such as maraviroc against HIV) keep the virus out of the cell, nucleoside analogues (such as acyclovir) stop the copying of the genome, protease inhibitors stop the building of working particles, and neuraminidase inhibitors (such as oseltamivir against influenza) stop the release. The substances A to D in the sim stand for these four ideas; they are not real medicines for bacteria. Antibiotics do nothing against viruses, because viruses have no cell wall and no ribosomes of their own.',
       ],
       id: [
         'Virus bukan sel. Virus adalah paket materi genetik (DNA atau RNA) di dalam selubung protein, tanpa ribosom, tanpa metabolisme, dan tidak mampu menggandakan diri sendiri. Untuk berkembang biak virus harus membajak sel hidup. Bakteriofag T4 dalam simulasi ini panjangnya sekitar 200 nm dan menginfeksi bakteri Escherichia coli yang panjangnya kira-kira 2 µm, sehingga gambarnya tidak berskala. Fag adalah entitas biologis terbanyak di Bumi: satu mililiter air laut mengandung sekitar 10 juta fag.',
-        'Dalam siklus litik, fag menempel pada reseptor di dinding sel dengan serabut ekornya, menyuntikkan DNA-nya, lalu enzim dan ribosom inang dialihkan untuk menyalin genom virus dan membangun kepala serta ekor baru. Bagian-bagian itu merakit diri sendiri dan sel pecah (lisis). Untuk T4 pada 37 °C seluruh siklus, yang disebut periode laten, memakan waktu sekitar 25 menit dan melepaskan ledakan 100 sampai 200 virion baru. Simulasi memungkinkanmu mengatur kedua angka itu dan menampilkan panel populasi: dengan ukuran ledakan B, tiap generasi dapat melipatgandakan virus bebas hingga B kali, sehingga 10 virion menjadi 1000 setelah satu siklus dan 100.000 setelah dua siklus, sampai sel inang habis.',
-        'Dalam siklus lisogenik (fag lambda adalah contoh klasiknya) DNA yang disuntikkan justru berintegrasi ke kromosom inang sebagai profag. Sel tidak dirugikan; sel membelah normal kira-kira setiap 30 menit dan setiap sel anak mewarisi salinannya. Profag dapat tetap diam selama banyak generasi hingga stres seperti sinar UV atau kelaparan memicu induksi: profag memotong dirinya keluar dan sel memasuki siklus litik. Di panel populasi, jalur lisogenik memperlihatkan kenaikan virus bebas yang lambat dan tertunda sementara populasi inang terus bertambah.',
-        'Obat antivirus bekerja dengan menghambat satu tahap siklus replikasi, karena itulah simulasi membiarkanmu memilih tahap mana yang dihambat obat. Penghambat masuk (seperti maraviroc untuk HIV) menghambat pelekatan, analog nukleosida (seperti asiklovir) menghambat replikasi genom, penghambat protease menghambat perakitan, dan penghambat neuraminidase (seperti oseltamivir untuk influenza) menghambat pelepasan. Antibiotik tidak berpengaruh pada virus karena virus tidak memiliki dinding sel atau ribosom sendiri untuk diserang.',
+        'Dalam siklus litik, fag menempel pada dinding sel dengan serabut ekornya dan menyuntikkan DNA-nya. Enzim dan ribosom inang kini menyalin DNA virus serta membuat kepala dan ekor. Selama beberapa waktu sel yang dipecahkan sama sekali tidak berisi fag jadi: bagian-bagiannya ada, tetapi belum dirakit. Lalu fag utuh muncul, dan pada akhirnya enzim fag membuka dinding sehingga sel pecah. Pada bakteri yang cukup makan di 37 °C, fag T4 pertama jadi setelah sekitar 18 sampai 20 menit, sel pecah setelah sekitar 25 menit, dan 100 sampai 250 fag keluar, bergantung pada seberapa baik bakterinya tumbuh. Simulasi memakai nilai bulat dari pengukuran seperti itu.',
+        'Dalam siklus lisogenik (fag lambda adalah contoh klasiknya) DNA virus disisipkan ke dalam DNA inang sebagai profag. Sel tidak dirugikan, dan setiap sel anak mewarisi salinannya. Profag dapat tidur selama banyak generasi sampai kerusakan DNA, misalnya oleh sinar UV, membangunkannya: profag memotong dirinya keluar, dan sekitar 50 menit kemudian sel pecah. Dalam kultur sungguhan sebagian sel selamat atau terbangun sendiri; simulasi menunjukkan sel yang khas.',
+        'Obat antivirus bekerja dengan menghentikan satu tahap. Penghambat masuk (seperti maraviroc untuk HIV) menahan virus di luar sel, analog nukleosida (seperti asiklovir) menghentikan penyalinan genom, penghambat protease menghentikan perakitan partikel yang berfungsi, dan penghambat neuraminidase (seperti oseltamivir untuk influenza) menghentikan pelepasan. Zat A sampai D dalam simulasi mewakili keempat gagasan ini; zat itu bukan obat sungguhan untuk bakteri. Antibiotik tidak berpengaruh pada virus karena virus tidak memiliki dinding sel dan ribosom sendiri.',
       ],
     },
     figure: {
@@ -151,14 +149,14 @@ export default {
       en: [
         'Phage therapy uses lytic bacteriophages to treat antibiotic-resistant infections; a phage cocktail saved a patient with a drug-resistant Acinetobacter infection in 2016.',
         'The cholera toxin gene is carried by a prophage (CTXφ): Vibrio cholerae only causes severe disease when it is lysogenic for this phage.',
-        'Oseltamivir (Tamiflu) blocks the release stage of influenza, while acyclovir blocks the replication stage of herpes viruses: the same logic as the "antiviral blocks" selector.',
+        'Oseltamivir (Tamiflu) blocks the release stage of influenza, while acyclovir blocks the replication stage of herpes viruses: the same ideas as substances D and B in the sim.',
         'HIV integrates into human DNA as a provirus, the lysogenic strategy in a human host, which is why antiretroviral drugs control but cannot yet cure the infection.',
         'Dairy producers monitor phages closely because a lytic outbreak can wipe out the Lactococcus starter culture in a cheese vat within hours.',
       ],
       id: [
         'Terapi fag memakai bakteriofag litik untuk mengobati infeksi yang resisten antibiotik; koktail fag menyelamatkan pasien dengan infeksi Acinetobacter resisten obat pada 2016.',
         'Gen toksin kolera dibawa oleh profag (CTXφ): Vibrio cholerae hanya menyebabkan penyakit berat jika lisogenik terhadap fag ini.',
-        'Oseltamivir (Tamiflu) menghambat tahap pelepasan virus influenza, sementara asiklovir menghambat tahap replikasi virus herpes: logika yang sama dengan pemilih "antiviral blocks".',
+        'Oseltamivir (Tamiflu) menghambat tahap pelepasan virus influenza, sementara asiklovir menghambat tahap replikasi virus herpes: gagasan yang sama dengan zat D dan B dalam simulasi.',
         'HIV berintegrasi ke DNA manusia sebagai provirus, strategi lisogenik pada inang manusia, sehingga obat antiretroviral mengendalikan tetapi belum dapat menyembuhkan infeksi.',
         'Produsen susu memantau fag dengan ketat karena wabah litik dapat memusnahkan kultur starter Lactococcus dalam tangki keju dalam hitungan jam.',
       ],
@@ -166,16 +164,90 @@ export default {
     questions: {
       en: [
         { q: 'A culture starts with 10 virions and the burst size is 150. Assuming every virion infects a cell, how many free virions are there after two complete lytic cycles, and how long does that take for T4?', a: 'After one cycle 10 × 150 = 1500; after two, 1500 × 150 = 225 000 virions. With a 25 min latent period two cycles take about 50 minutes.' },
-        { q: 'In the simulation the lysogenic run shows the host population still rising after 60 minutes, while the lytic run has crashed. Explain the difference.', a: 'In lysogeny the viral DNA integrates as a prophage and the cell is not lysed; it keeps dividing (every ~30 min) and passes the prophage on. Only occasional induction produces virions, so the hosts persist. In the lytic run every infected cell dies after ~25 min and releases a burst that infects the rest.' },
+        { q: 'After 80 minutes the lambda cells without UV light have grown from 100 to about 635, while with UV light all of them have burst. Explain the difference.', a: 'Without UV the viral DNA sleeps in the DNA of the cell and is copied at every division, so the cells grow normally. UV damages the DNA and wakes the prophage. It cuts itself out, new phages are built and the cells burst after about 53 minutes.' },
         { q: 'A drug blocks the assembly stage. Will the cells that are already infected survive? Will new cells be infected?', a: 'Infected cells still have their metabolism hijacked and generally die, but they release no infectious virions because capsids cannot assemble. Since no new virions appear, uninfected cells stop being infected once the existing free virus is used up.' },
         { q: 'Why does a doctor refuse to prescribe antibiotics for a viral sore throat?', a: 'Antibiotics act on bacterial cell walls, ribosomes or enzymes. A virus has none of these; it uses the human cell’s machinery. Antibiotics would not shorten the illness and would only promote antibiotic resistance.' },
       ],
       id: [
         { q: 'Sebuah kultur dimulai dengan 10 virion dan ukuran ledakan 150. Jika setiap virion menginfeksi satu sel, berapa virion bebas setelah dua siklus litik lengkap, dan berapa lama waktu yang dibutuhkan untuk T4?', a: 'Setelah satu siklus 10 × 150 = 1500; setelah dua siklus 1500 × 150 = 225.000 virion. Dengan periode laten 25 menit, dua siklus memakan waktu sekitar 50 menit.' },
-        { q: 'Dalam simulasi, percobaan lisogenik menunjukkan populasi inang masih naik setelah 60 menit, sedangkan percobaan litik sudah runtuh. Jelaskan perbedaannya.', a: 'Pada lisogeni DNA virus berintegrasi sebagai profag dan sel tidak dilisiskan; sel terus membelah (tiap ~30 menit) dan mewariskan profag. Hanya induksi sesekali yang menghasilkan virion, sehingga inang bertahan. Pada percobaan litik setiap sel terinfeksi mati setelah ~25 menit dan melepaskan ledakan yang menginfeksi sisanya.' },
+        { q: 'Setelah 80 menit sel lambda tanpa sinar UV bertambah dari 100 menjadi sekitar 635, sedangkan dengan sinar UV semuanya pecah. Jelaskan perbedaannya.', a: 'Tanpa UV, DNA virus tidur di dalam DNA sel dan disalin pada setiap pembelahan, sehingga sel tumbuh normal. UV merusak DNA dan membangunkan profag. Profag memotong dirinya keluar, fag baru dirakit, dan sel pecah setelah sekitar 53 menit.' },
         { q: 'Suatu obat menghambat tahap perakitan. Apakah sel yang sudah terinfeksi akan selamat? Apakah sel baru akan terinfeksi?', a: 'Sel yang terinfeksi tetap dibajak metabolismenya dan umumnya mati, tetapi tidak melepaskan virion infektif karena kapsid tidak dapat dirakit. Karena tidak ada virion baru, sel yang belum terinfeksi berhenti terinfeksi setelah virus bebas yang ada habis terpakai.' },
         { q: 'Mengapa dokter menolak meresepkan antibiotik untuk radang tenggorokan akibat virus?', a: 'Antibiotik bekerja pada dinding sel, ribosom, atau enzim bakteri. Virus tidak memiliki semuanya; virus memakai perangkat sel manusia. Antibiotik tidak akan mempersingkat sakit dan hanya mendorong resistensi antibiotik.' },
       ],
+    },
+    quiz: {
+      en: [
+        { q: 'T4 cells that were broken open after 10 minutes contained about 20 copies of phage DNA but no finished phage. Why?', options: [
+          { text: 'The parts are made first and put together later', why: 'The phage that entered has come apart. For a time there is no complete virus anywhere.', right: true },
+          { text: 'The phages were too small to be counted', why: 'After 18 minutes the same method found them.' },
+          { text: 'The phage was still growing', why: 'Viruses do not grow. They are assembled at full size.' },
+        ] },
+        { q: 'A new medicine is tested on infected cells. Inside the cells there is much viral genome but not one finished virus. Which step does it stop?', options: [
+          { text: 'Entering the cell', why: 'Then there would be no viral genome inside, as with substance A.' },
+          { text: 'Leaving the cell', why: 'Then finished viruses would pile up inside, as with substance D.' },
+          { text: 'Building the particles', why: 'This is the picture of substance C.', right: true },
+        ] },
+        { q: 'Phage X makes 60 phages in 34 minutes, T4 makes 150 in 25 minutes. Ten phages of each find cells. About how many are there after two rounds?', options: [
+          { text: 'X 1,200 and T4 3,000', why: 'That adds the rounds. Each new phage makes a full burst again.' },
+          { text: 'X 36,000 and T4 225,000', why: '10 × 60 × 60 and 10 × 150 × 150, and T4 needs only 50 minutes for it.', right: true },
+          { text: 'X 600 and T4 1,500', why: 'That is the number after one round.' },
+        ] },
+      ],
+      id: [
+        { q: 'Sel T4 yang dipecahkan setelah 10 menit berisi sekitar 20 salinan DNA fag tetapi tidak ada fag jadi. Mengapa?', options: [
+          { text: 'Bagian-bagiannya dibuat dulu, baru kemudian dirakit', why: 'Fag yang masuk sudah terurai. Selama beberapa waktu tidak ada virus utuh di mana pun.', right: true },
+          { text: 'Fagnya terlalu kecil untuk dihitung', why: 'Setelah 18 menit cara yang sama menemukannya.' },
+          { text: 'Fagnya masih tumbuh', why: 'Virus tidak tumbuh. Virus dirakit langsung dalam ukuran penuh.' },
+        ] },
+        { q: 'Obat baru diuji pada sel yang terinfeksi. Di dalam sel ada banyak genom virus tetapi tidak satu pun virus jadi. Tahap mana yang dihentikannya?', options: [
+          { text: 'Masuk ke sel', why: 'Jika begitu, tidak ada genom virus di dalam, seperti pada zat A.' },
+          { text: 'Keluar dari sel', why: 'Jika begitu, virus jadi menumpuk di dalam, seperti pada zat D.' },
+          { text: 'Merakit partikel', why: 'Inilah gambaran zat C.', right: true },
+        ] },
+        { q: 'Fag X menghasilkan 60 fag dalam 34 menit, T4 menghasilkan 150 dalam 25 menit. Sepuluh fag masing-masing menemukan sel. Kira-kira berapa banyak setelah dua putaran?', options: [
+          { text: 'X 1.200 dan T4 3.000', why: 'Itu menjumlahkan putarannya. Setiap fag baru kembali menghasilkan satu ledakan penuh.' },
+          { text: 'X 36.000 dan T4 225.000', why: '10 × 60 × 60 dan 10 × 150 × 150, dan T4 hanya perlu 50 menit.', right: true },
+          { text: 'X 600 dan T4 1.500', why: 'Itu jumlah setelah satu putaran.' },
+        ] },
+      ],
+    },
+    teacher: {
+      en: {
+        goal: 'Pupils reconstruct the steps of virus multiplication from counts inside and outside the cell.',
+        time: '60 to 80 minutes',
+        before: 'Fold a sheet of paper into a small box. A copying machine with the plan makes many parts at once: compare this with a cell that divides into two.',
+        during: 'The meters show means of many cells, so 11 phages outside at minute 23 means that a few cells have already burst. For substances A to D let pupils first fill in what they expect.',
+        after: 'Discuss why nobody should take antibiotics for a cold, and why a virus medicine must be taken early.',
+        answers: [
+          'Minutes 0, 10, 20, 24, 28, 40. DNA inside: 0, 20, 127, 138, 5, 0. Finished phages inside: 0, 0, 43, 96, 3, 0. Outside: 1, 0, 0, 38, 147, 150. Half of the cells have burst at 25 minutes (62.5%).',
+          '150 phages from one cell within 25 minutes; a bacterium makes 2 out of 1 in 30 minutes. Viruses are assembled in large numbers, they do not divide.',
+          'A stops entering: no DNA inside, the cells live and divide (252 cells). B stops copying: 1 DNA. C stops building: 200 DNA, no phage. D stops bursting: 300 phages inside, none outside. With B, C and D the cells no longer divide.',
+          'Lambda without UV: the 100 cells have become about 635, and each carries the phage DNA. With UV: 0 cells and 150 phages per cell.',
+          'X: half of the cells burst at 34 minutes (57%), 60 phages per cell.',
+          '1,000 T4 phages: the bacteria are gone after about 107 minutes; X needs about 175 minutes.',
+          'Try this 1: 150 and 300; they pile up. Try this 2: inside from about 32 minutes, outside from about 45 minutes, so 13 minutes later. Try this 3: about 26 minutes earlier (81 instead of 107).',
+        ],
+        listen: '“The virus divides.” Ask for the moment in the film when one phage becomes two.',
+        oneDevice: 'Stop the film every 4 minutes. Three pupils stand for the three meters and hold up their numbers; the class guesses the next ones.',
+      },
+      id: {
+        goal: 'Siswa menyusun kembali tahap perkembangbiakan virus dari hitungan di dalam dan di luar sel.',
+        time: '60 sampai 80 menit',
+        before: 'Lipat selembar kertas menjadi kotak kecil. Mesin fotokopi dengan rancangannya membuat banyak bagian sekaligus: bandingkan dengan sel yang membelah menjadi dua.',
+        during: 'Alat menunjukkan rata-rata banyak sel, jadi 11 fag di luar pada menit 23 berarti beberapa sel sudah pecah. Untuk zat A sampai D, minta siswa menuliskan dulu apa yang mereka duga.',
+        after: 'Diskusikan mengapa orang tidak perlu minum antibiotik saat pilek, dan mengapa obat antivirus harus diminum sejak awal.',
+        answers: [
+          'Menit 0, 10, 20, 24, 28, 40. DNA di dalam: 0, 20, 127, 138, 5, 0. Fag jadi di dalam: 0, 0, 43, 96, 3, 0. Di luar: 1, 0, 0, 38, 147, 150. Separuh sel sudah pecah pada menit 25 (62,5%).',
+          '150 fag dari satu sel dalam 25 menit; satu bakteri menjadi 2 dalam 30 menit. Virus dirakit dalam jumlah besar, tidak membelah.',
+          'A menghentikan masuknya: tidak ada DNA di dalam, sel hidup dan membelah (252 sel). B menghentikan penyalinan: 1 DNA. C menghentikan perakitan: 200 DNA, tanpa fag. D menghentikan pemecahan: 300 fag di dalam, tidak ada di luar. Pada B, C, dan D sel tidak membelah lagi.',
+          'Lambda tanpa UV: 100 sel menjadi sekitar 635, dan masing-masing membawa DNA fag. Dengan UV: 0 sel dan 150 fag per sel.',
+          'X: separuh sel pecah pada menit 34 (57%), 60 fag per sel.',
+          '1.000 fag T4: bakteri habis setelah sekitar 107 menit; X perlu sekitar 175 menit.',
+          'Coba ini 1: 150 dan 300; fagnya menumpuk. Coba ini 2: di dalam mulai sekitar menit 32, di luar mulai sekitar menit 45, jadi 13 menit kemudian. Coba ini 3: sekitar 26 menit lebih cepat (81, bukan 107).',
+        ],
+        listen: '“Virus membelah.” Tanyakan pada saat mana dalam film satu fag menjadi dua.',
+        oneDevice: 'Hentikan film setiap 4 menit. Tiga siswa mewakili tiga alat ukur dan mengangkat angkanya; kelas menebak angka berikutnya.',
+      },
     },
   },
 };

@@ -1,498 +1,74 @@
-import { createCanvas, loop } from '../../../lib/canvas.js';
-import { slider, toggle, button, select, row } from '../../../lib/controls.js';
-import { labPanel } from '../../../lib/lab.js';
-import { getLocale } from '../../../i18n/index.js';
+import { cell, culture } from './model.js';
+import { experiment, L, T, fmt, choice, column, blue, gold, mint, ink, faint } from '../../../lib/experiment.js';
 
-// Stage ids. The lysogenic route shares attach/inject, then integrate → divide → induce,
-// and finally joins the lytic route at replicate.
-const LYTIC = ['attach', 'inject', 'replicate', 'assemble', 'lyse'];
-const LYSOGENIC = ['attach', 'inject', 'integrate', 'divide', 'induce', 'replicate', 'assemble', 'lyse'];
-// Fraction of the latent period each lytic stage takes (sums to 1).
-const FRAC = { attach: 0.1, inject: 0.1, replicate: 0.4, assemble: 0.25, lyse: 0.15, integrate: 0.2, induce: 0.1 };
-const DOUBLING = 30;      // min, host generation time
-const K_CARRY = 300;      // carrying capacity of the culture (cells)
-const K_ADS = 0.0006;     // adsorption rate, per virion per cell per min
-const INDUCE_RATE = 0.004; // per lysogen per min
-const DECAY = 0.002;      // free-virion decay per min
+const say = (v) => T(v.en, v.id), none = '–', whole = (v) => fmt(v, 0), is = (part) => (s) => s.part === part;
+const NAMES = { t4: L('phage T4', 'fag T4'), lambda: L('phage lambda, asleep in the cell', 'fag lambda, tidur di dalam sel'), x: L('phage X', 'fag X') };
+const DRUGS = { none: L('nothing', 'tidak ada'), a: L('substance A', 'zat A'), b: L('substance B', 'zat B'), c: L('substance C', 'zat C'), d: L('substance D', 'zat D') };
+const UP = '⁰¹²³⁴⁵⁶⁷⁸⁹', big = (v) => { if (v < 1) return '0'; if (v < 1000) return whole(v); const e = Math.floor(Math.log10(v) + 1e-9); return fmt(v / 10 ** e, 1) + ' × 10' + String(e).split('').map((c) => UP[c]).join(''); };
+const spot = (k, seed) => [(k * 0.754878 + seed) % 1, (k * 0.56984 + seed * 1.7) % 1];
+const phageOf = (s) => (s.part === 'culture' && s.phage === 'lambda' ? 't4' : s.phage);
 
-const STAGE_NAME = {
-  attach: ['Attachment', 'Pelekatan'], inject: ['Injection', 'Penyuntikan'], replicate: ['Replication', 'Replikasi'],
-  assemble: ['Assembly', 'Perakitan'], lyse: ['Lysis & release', 'Lisis & pelepasan'], integrate: ['Integration (prophage)', 'Integrasi (profag)'],
-  divide: ['Host division', 'Pembelahan inang'], induce: ['Induction (UV)', 'Induksi (UV)'],
-};
-// One-word pill labels for the stage strip.
-const STAGE_SHORT = {
-  attach: ['Attachment', 'Pelekatan'], inject: ['Injection', 'Penyuntikan'], replicate: ['Replication', 'Replikasi'],
-  assemble: ['Assembly', 'Perakitan'], lyse: ['Lysis', 'Lisis'], integrate: ['Integration', 'Integrasi'],
-  divide: ['Division', 'Pembelahan'], induce: ['Induction', 'Induksi'],
-};
-const STAGE_DESC = {
-  attach: ['Tail fibres bind receptors on the cell wall', 'Serabut ekor mengikat reseptor di dinding sel'],
-  inject: ['Viral DNA is pushed through the tail into the cell', 'DNA virus didorong lewat ekor ke dalam sel'],
-  replicate: ['Host enzymes copy the viral genome; host DNA is degraded', 'Enzim inang menyalin genom virus; DNA inang dirombak'],
-  assemble: ['Capsids self-assemble around new genomes', 'Kapsid merakit diri di sekitar genom baru'],
-  lyse: ['Lysozyme breaks the wall: burst of B virions', 'Lisozim memecah dinding: ledakan B virion'],
-  integrate: ['Viral DNA inserts into the host chromosome', 'DNA virus menyisip ke kromosom inang'],
-  divide: ['Cell divides; each daughter inherits the prophage', 'Sel membelah; tiap sel anak mewarisi profag'],
-  induce: ['UV damage: prophage excises, lytic genes switch on', 'Kerusakan UV: profag keluar, gen litik menyala'],
-};
-const DRUG_NAME = {
-  none: ['none', 'tidak ada'], attach: ['entry inhibitor (e.g. maraviroc)', 'penghambat masuk (mis. maraviroc)'],
-  inject: ['uncoating/entry blocker (e.g. amantadine)', 'penghambat masuk (mis. amantadin)'],
-  replicate: ['nucleoside analogue (e.g. acyclovir)', 'analog nukleosida (mis. asiklovir)'],
-  assemble: ['protease inhibitor (e.g. ritonavir)', 'penghambat protease (mis. ritonavir)'],
-  lyse: ['release inhibitor (e.g. oseltamivir)', 'penghambat pelepasan (mis. oseltamivir)'],
-};
-
-export function mount(rootEl) {
-  const canvasWrap = document.createElement('div');
-  rootEl.appendChild(canvasWrap);
-  const ctrlPanel = document.createElement('div');
-  ctrlPanel.className = 'sim-controls';
-  rootEl.appendChild(ctrlPanel);
-  const cv = createCanvas(canvasWrap, { aspect: 16 / 9 });
-  const T = (en, id) => (getLocale() === 'id' ? id : en);
-  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
-
-  const params = { cycle: 'lytic', burst: 100, latent: 25, drug: 'none', auto: true, speed: 2 };
-  const state = {
-    stageIdx: 0, progress: 0, t: 0, cycles: 0, blockedFlash: 0,
-    H: 100, Lg: 0, V: 10, infected: [], hist: [], lastHist: -1,
-  };
-  const fixed = []; // scattered phage directions for the lysis drawing (no per-frame allocation)
-  for (let i = 0; i < 14; i++) fixed.push({ a: (i / 14) * Math.PI * 2 + 0.3, r: 0.6 + ((i * 37) % 10) / 20 });
-
-  const stages = () => (params.cycle === 'lytic' ? LYTIC : LYSOGENIC);
-  const stageId = () => stages()[state.stageIdx];
-  const stageDur = (id) => (id === 'divide' ? DOUBLING : FRAC[id] * params.latent);
-  const blocked = () => params.drug !== 'none' && params.drug === stageId();
-
-  function reset() {
-    state.stageIdx = 0; state.progress = 0; state.t = 0; state.cycles = 0;
-    state.H = 100; state.Lg = 0; state.V = 10; state.infected = []; state.hist = []; state.lastHist = -1;
-    pushHist();
+function draw({ ctx, w, h, line, dot, box, label }, s, r) {
+  const phage = (x, y, q, turn = 0) => { ctx.save(); ctx.translate(x, y); ctx.rotate(turn); ctx.fillStyle = '#ffb14d'; ctx.beginPath(); for (let i = 0; i < 6; i++) ctx.lineTo(q * Math.sin(i * Math.PI / 3), -q * 0.6 - q * Math.cos(i * Math.PI / 3)); ctx.closePath(); ctx.fill(); const thin = Math.max(1, q * 0.28); line([[0, q * 0.3], [0, q * 1.5]], '#ffb14d', thin); line([[-q, q * 1.9], [-q * 0.6, q * 1.2], [0, q * 1.5], [q * 0.6, q * 1.2], [q, q * 1.9]], '#ffb14d', Math.max(1, q * 0.16)); ctx.restore(); };
+  if (s.part === 'cell') {
+    const cx = w * 0.5, cy = h * 0.56, W = w * 0.72, H = h * 0.42, sleeping = s.phage === 'lambda', gone = r.burst > 0.5;
+    for (let k = 0; k < Math.round(r.free / 10); k++) { const [u, v] = spot(k, 0.21), a = u * Math.PI * 2, d = 0.55 + 0.45 * v; phage(cx + Math.cos(a) * w * 0.46 * d, cy + Math.sin(a) * h * 0.42 * d, 6, a); }
+    if (!gone) {
+      box(cx - W / 2, cy - H / 2, W, H, '#16344f', H / 2); ctx.strokeStyle = '#7fd6c0'; ctx.lineWidth = 4; ctx.beginPath(); ctx.roundRect(cx - W / 2, cy - H / 2, W, H, H / 2); ctx.stroke();
+      const whole = r.able > 0; ctx.strokeStyle = whole ? '#8fb7e6' : '#4c6785'; ctx.lineWidth = 3; ctx.setLineDash(whole ? [] : [5, 9]); ctx.beginPath(); for (let i = 0; i <= 90; i++) { const a = i / 90 * Math.PI * 2, q = 1 + 0.16 * Math.sin(7 * a); ctx.lineTo(cx + Math.cos(a) * W * 0.17 * q, cy + Math.sin(a) * H * 0.27 * q); } ctx.stroke(); ctx.setLineDash([]);
+      if (sleeping && r.dna <= 1.5) { ctx.strokeStyle = gold; ctx.lineWidth = 6; ctx.beginPath(); for (let i = 0; i <= 9; i++) { const a = i / 90 * Math.PI * 2, q = 1 + 0.16 * Math.sin(7 * a); ctx.lineTo(cx + Math.cos(a) * W * 0.17 * q, cy + Math.sin(a) * H * 0.27 * q); } ctx.stroke(); }
+      const threads = r.dna < 0.5 || (sleeping && r.dna <= 1.5) ? 0 : Math.max(1, Math.round(r.dna / 10) - Math.round(r.inside / 10)); const at = (k, seed) => { const [u, v] = spot(k, seed), a = u * Math.PI * 2, d = Math.sqrt(0.12 + 0.88 * v); return [cx + Math.cos(a) * W * 0.42 * d, cy + Math.sin(a) * H * 0.4 * d]; };
+      for (let k = 0; k < threads; k++) { const [x, y] = at(k, 0.37); ctx.strokeStyle = gold; ctx.lineWidth = 2; ctx.beginPath(); for (let i = 0; i <= 12; i++) ctx.lineTo(x - 9 + i * 1.5, y + 3 * Math.sin(i * 1.3 + k)); ctx.stroke(); }
+      for (let k = 0; k < Math.round(r.inside / 10); k++) { const [x, y] = at(k, 0.72); phage(x, y, 5.5, k); }
+      if (!sleeping) { ctx.globalAlpha = r.free > 0.5 || r.t < 2 || r.dna < 0.5 ? 1 : 0.35; phage(cx, cy - H / 2 - 24, 12); ctx.globalAlpha = 1; }
+      if (s.uv === 'yes' && sleeping && r.t < 4) { for (let i = -1; i <= 1; i++) line([[cx + i * 40, h * 0.02], [cx + i * 40 - 8, h * 0.12], [cx + i * 40 + 6, h * 0.16], [cx + i * 40 - 4, h * 0.27]], '#c9a6ff', 3); label('UV', cx + 72, h * 0.08, '#c9a6ff', 'center', 15); }
+    } else { ctx.strokeStyle = '#7fd6c0'; ctx.lineWidth = 4; ctx.setLineDash([26, 24]); ctx.beginPath(); ctx.roundRect(cx - W * 0.52, cy - H * 0.52, W * 1.04, H * 1.04, H * 0.5); ctx.stroke(); ctx.setLineDash([]); }
+    label(T('each phage drawn stands for 10', 'setiap fag dalam gambar mewakili 10'), w * 0.5, h * 0.97, faint, 'center', 12);
+  } else {
+    const tx = w * 0.17, half = Math.min(34, w * 0.09), top = h * 0.12, low = h * 0.88, cells = r.healthy + r.infected, cloud = Math.min(0.92, 0.75 * cells / 3e8); ctx.beginPath(); ctx.moveTo(tx - half, top); ctx.lineTo(tx - half, low - half); ctx.arc(tx, low - half, half, Math.PI, 0, true); ctx.lineTo(tx + half, top); ctx.save(); ctx.clip(); ctx.fillStyle = '#23455f'; ctx.fillRect(tx - half, h * 0.26, 2 * half, h); ctx.fillStyle = `rgba(226,218,176,${cloud})`; ctx.fillRect(tx - half, h * 0.26, 2 * half, h); ctx.restore(); ctx.strokeStyle = ink; ctx.lineWidth = 3; ctx.stroke();
+    // logarithmic scale: a line for every factor of 100
+    const x0 = w * 0.42, y0 = h * 0.84, y1 = h * 0.08, Y = (v) => y0 - (y0 - y1) * Math.min(11, Math.log10(Math.max(1, v))) / 11; for (let e = 0; e <= 10; e += 2) { line([[x0, Y(10 ** e)], [w * 0.98, Y(10 ** e)]], '#29415e', 1); label(e ? '10' + String(e).split('').map((c) => UP[c]).join('') : '1', x0 - 5, Y(10 ** e), faint, 'right', 12); }
+    [[r.healthy, '#8fb7e6', L('healthy', 'sehat')], [r.infected, mint, L('infected', 'terinfeksi')], [r.free, '#ffb14d', L('phages', 'fag')]].forEach(([v, color, name], i) => { const bw = w * 0.13, x = x0 + w * 0.03 + i * w * 0.185; if (v >= 1) box(x, Y(v), bw, y0 - Y(v), color, 3); label(say(name), x + bw / 2, y0 + 14, color, 'center', 12); }); label(T('per mL', 'per mL'), w * 0.7, h * 0.95, faint, 'center', 12);
   }
-  function pushHist() {
-    state.hist.push({ t: state.t, hosts: state.H + state.Lg, V: state.V });
-    if (state.hist.length > 900) state.hist.shift();
-    state.lastHist = state.t;
-  }
+}
 
-  // Population model, integrated in sim minutes.
-  function popStep(dm) {
-    const { drug } = params;
-    const r = Math.LN2 / DOUBLING;
-    let infCount = 0;
-    for (const q of state.infected) infCount += q.n;
-    const total = state.H + state.Lg + infCount;
-    const growth = r * (1 - total / K_CARRY);
-    state.H += growth * state.H * dm;
-    state.Lg += growth * state.Lg * dm;
-    // adsorption → infection
-    let newInf = (drug === 'attach' || drug === 'inject') ? 0 : K_ADS * state.H * state.V * dm;
-    newInf = Math.min(newInf, state.H, state.V);
-    if (newInf > 0) {
-      state.H -= newInf; state.V -= newInf;
-      if (params.cycle === 'lytic') state.infected.push({ tl: state.t + params.latent, n: newInf });
-      else state.Lg += newInf;
-    }
-    // induction of lysogens
-    if (params.cycle === 'lysogenic' && state.Lg > 0) {
-      const ind = Math.min(state.Lg, INDUCE_RATE * state.Lg * dm);
-      state.Lg -= ind;
-      if (ind > 0) state.infected.push({ tl: state.t + params.latent * 0.9, n: ind });
-    }
-    // lysis of infected cells whose latent period has elapsed
-    if (drug !== 'lyse') {
-      const keep = [];
-      for (const q of state.infected) {
-        if (q.tl <= state.t) {
-          const b = (drug === 'replicate' || drug === 'assemble') ? 0 : params.burst;
-          state.V += q.n * b;
-        } else keep.push(q);
-      }
-      state.infected = keep;
-    }
-    state.V -= DECAY * state.V * dm;
-    if (state.H < 0.01) state.H = 0;
-    if (state.Lg < 0.01) state.Lg = 0;
-    if (state.V < 0) state.V = 0;
-    if (!Number.isFinite(state.V)) state.V = 0;
-  }
-
-  function advance(dm) {
-    // sub-step for accuracy when Step jumps many minutes at once
-    const n = Math.max(1, Math.ceil(dm / 0.25));
-    const h = dm / n;
-    for (let i = 0; i < n; i++) {
-      state.t += h;
-      popStep(h);
-      if (state.t - state.lastHist >= 0.5) pushHist();
-    }
-  }
-
-  function nextStage() {
-    const list = stages();
-    state.stageIdx++;
-    state.progress = 0;
-    if (state.stageIdx >= list.length) { state.stageIdx = 0; state.cycles++; }
-  }
-
-  function step(dt) {
-    if (!params.auto) return;
-    const dm = dt * params.speed;
-    advance(dm);
-    // Stall the animation before the blocked step completes (lysis: before the burst is drawn).
-    if (blocked()) { state.progress = Math.min(state.progress, stageId() === 'lyse' ? 0.3 : 0.55); return; }
-    state.progress += dm / stageDur(stageId());
-    if (state.progress >= 1) nextStage();
-    if (state.blockedFlash > 0) state.blockedFlash -= dt;
-  }
-
-  function doStep() {
-    if (blocked()) { state.blockedFlash = 1.2; return; }
-    const remain = (1 - state.progress) * stageDur(stageId());
-    advance(remain);
-    nextStage();
-  }
-
-  // ---------- drawing ----------
-  function hexagon(ctx, x, y, r) {
-    ctx.beginPath();
-    for (let i = 0; i < 6; i++) {
-      const a = Math.PI / 6 + (i * Math.PI) / 3;
-      const px = x + r * Math.cos(a), py = y + r * Math.sin(a);
-      if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
-    }
-    ctx.closePath();
-  }
-  // Phage pointing "down" (tail toward +y). s = head radius.
-  function drawPhage(ctx, x, y, s, ang = 0, full = true, alpha = 1) {
-    ctx.save();
-    ctx.translate(x, y); ctx.rotate(ang); ctx.globalAlpha = alpha;
-    ctx.fillStyle = '#a78bfa'; ctx.strokeStyle = '#6d28d9'; ctx.lineWidth = Math.max(1, s * 0.12);
-    hexagon(ctx, 0, 0, s); ctx.fill(); ctx.stroke();
-    if (full) {
-      ctx.fillStyle = '#f59e0b';
-      ctx.beginPath(); ctx.arc(0, 0, s * 0.45, 0, Math.PI * 2); ctx.fill();
-    }
-    ctx.fillStyle = '#8b5cf6';
-    ctx.fillRect(-s * 0.22, s * 0.8, s * 0.44, s * 1.6);
-    ctx.strokeStyle = '#8b5cf6'; ctx.lineWidth = Math.max(1, s * 0.1);
-    for (const d of [-1, 1]) {
-      ctx.beginPath(); ctx.moveTo(d * s * 0.2, s * 2.4); ctx.lineTo(d * s * 0.9, s * 2.9); ctx.lineTo(d * s * 1.1, s * 3.4); ctx.stroke();
-      ctx.beginPath(); ctx.moveTo(d * s * 0.2, s * 2.4); ctx.lineTo(d * s * 0.5, s * 3.1); ctx.lineTo(d * s * 0.6, s * 3.5); ctx.stroke();
-    }
-    ctx.restore();
-  }
-  function chromosome(ctx, cx, cy, w, h, alpha, prophage) {
-    ctx.save(); ctx.globalAlpha = alpha;
-    ctx.strokeStyle = '#34d399'; ctx.lineWidth = Math.max(1.5, w * 0.03);
-    ctx.beginPath();
-    ctx.ellipse(cx, cy, w * 0.33, h * 0.26, 0, 0, Math.PI * 2);
-    ctx.stroke();
-    ctx.beginPath();
-    ctx.ellipse(cx, cy, w * 0.2, h * 0.14, 0.6, 0, Math.PI * 2);
-    ctx.stroke();
-    if (prophage) {
-      ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = Math.max(3, w * 0.05);
-      ctx.beginPath(); ctx.ellipse(cx, cy, w * 0.33, h * 0.26, 0, -0.5, 0.5); ctx.stroke();
-    }
-    ctx.restore();
-  }
-  function roundCell(ctx, cx, cy, w, h, broken) {
-    ctx.save();
-    ctx.lineWidth = Math.max(2, w * 0.02);
-    ctx.fillStyle = 'rgba(56,189,248,0.10)';
-    ctx.strokeStyle = '#38bdf8';
-    if (!broken) {
-      ctx.beginPath(); ctx.roundRect(cx - w / 2, cy - h / 2, w, h, h / 2); ctx.fill(); ctx.stroke();
-    } else {
-      ctx.setLineDash([w * 0.06, w * 0.05]);
-      ctx.beginPath(); ctx.roundRect(cx - w / 2, cy - h / 2, w, h, h / 2); ctx.stroke();
-      ctx.setLineDash([]);
-    }
-    ctx.restore();
-  }
-
-  function drawCellPanel(ctx, x0, y0, w, h) {
-    const id = stageId(), p = clamp(state.progress, 0, 1);
-    const cx = x0 + w / 2, cy = y0 + h * 0.56;
-    const cw = w * 0.62, ch = h * 0.34;
-    const s = Math.max(6, cw * 0.05);
-    const lysogen = params.cycle === 'lysogenic';
-    const prophage = lysogen && (id === 'integrate' ? p > 0.6 : id === 'divide' || (id === 'induce' && p < 0.5));
-    const topY = cy - ch / 2;
-
-    if (id === 'divide') {
-      // cell elongates then pinches into two
-      const grow = 1 + 0.5 * Math.min(1, p / 0.6);
-      const sep = p > 0.6 ? (p - 0.6) / 0.4 : 0;
-      const W2 = cw * grow;
-      if (sep === 0) {
-        roundCell(ctx, cx, cy, W2, ch, false);
-        chromosome(ctx, cx - W2 * 0.22 * Math.min(1, p / 0.6), cy, cw * 0.8, ch, 1, true);
-        chromosome(ctx, cx + W2 * 0.22 * Math.min(1, p / 0.6), cy, cw * 0.8, ch, Math.min(1, p / 0.4), true);
-      } else {
-        const off = W2 / 4 + sep * cw * 0.12;
-        roundCell(ctx, cx - off, cy, W2 / 2 - sep * cw * 0.03, ch, false);
-        roundCell(ctx, cx + off, cy, W2 / 2 - sep * cw * 0.03, ch, false);
-        chromosome(ctx, cx - off, cy, cw * 0.7, ch, 1, true);
-        chromosome(ctx, cx + off, cy, cw * 0.7, ch, 1, true);
-      }
-    } else {
-      roundCell(ctx, cx, cy, cw, ch, id === 'lyse' && p > 0.4);
-      // host chromosome fades during replication (degraded by phage nucleases)
-      const hostAlpha = id === 'replicate' ? Math.max(0.1, 1 - p) : (id === 'assemble' || id === 'lyse') ? 0.1 : 1;
-      if (!(id === 'lyse' && p > 0.4)) chromosome(ctx, cx, cy, cw, ch, hostAlpha, prophage);
-    }
-
-    // phage on the surface
-    if (id === 'attach') {
-      const y = y0 + h * 0.12 + (topY - s * 3.6 - (y0 + h * 0.12)) * p;
-      drawPhage(ctx, cx, y, s, 0, true);
-    } else if (id === 'inject') {
-      drawPhage(ctx, cx, topY - s * 3.6, s, 0, p < 0.3);
-      // DNA thread travelling down the tail into the cell
-      ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = Math.max(2, s * 0.25);
-      const yStart = topY - s * 3.6, yEnd = cy;
-      const y1 = yStart + (yEnd - yStart) * Math.min(1, p * 1.2);
-      ctx.beginPath(); ctx.moveTo(cx, yStart + s * 0.5); ctx.lineTo(cx, y1); ctx.stroke();
-    } else if (id === 'integrate' || id === 'induce' || id === 'replicate' || id === 'assemble') {
-      drawPhage(ctx, cx, topY - s * 3.6, s, 0, false, 0.45); // empty capsid stays on the wall
-    }
-    // viral DNA inside the cell
-    const dnaCount = id === 'replicate' ? Math.max(1, Math.round(1 + 11 * p)) : (id === 'assemble' || (id === 'lyse' && p < 0.4)) ? 12 : 0;
-    if (id === 'integrate' && p <= 0.6) {
-      // free viral DNA drifting toward the chromosome
-      ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = Math.max(2, s * 0.25);
-      const yy = cy - ch * 0.1 - (ch * 0.26 - ch * 0.1) * (1 - p / 0.6);
-      ctx.beginPath(); ctx.moveTo(cx - s * 1.2, yy); ctx.quadraticCurveTo(cx, yy - s * 0.8, cx + s * 1.2, yy); ctx.stroke();
-    }
-    if (id === 'induce' && p >= 0.5) {
-      ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = Math.max(2, s * 0.25);
-      const yy = cy - ch * 0.26 + (p - 0.5) * ch * 0.3;
-      ctx.beginPath(); ctx.moveTo(cx - s * 1.2, yy); ctx.quadraticCurveTo(cx, yy - s * 0.8, cx + s * 1.2, yy); ctx.stroke();
-    }
-    if (id === 'induce') {
-      // UV flash
-      ctx.strokeStyle = `rgba(251,191,36,${0.9 - 0.6 * p})`; ctx.lineWidth = 3;
-      for (let i = -1; i <= 1; i++) {
-        const bx = cx + i * cw * 0.25;
-        ctx.beginPath(); ctx.moveTo(bx, y0 + h * 0.06); ctx.lineTo(bx - s * 0.6, y0 + h * 0.14); ctx.lineTo(bx + s * 0.3, y0 + h * 0.14); ctx.lineTo(bx - s * 0.4, topY - s * 0.5); ctx.stroke();
-      }
-      ctx.fillStyle = '#fbbf24'; ctx.font = `bold ${Math.round(s * 1.6)}px system-ui, sans-serif`; ctx.textAlign = 'center';
-      ctx.fillText('UV', cx, y0 + h * 0.05);
-    }
-    for (let i = 0; i < dnaCount; i++) {
-      const col = i % 4, rw = Math.floor(i / 4);
-      const dx = cx - cw * 0.3 + (col + 0.5) * cw * 0.15, dy = cy - ch * 0.25 + (rw + 0.5) * ch * 0.17;
-      const assembled = id === 'assemble' ? (i < Math.round(12 * p)) : id === 'lyse';
-      if (assembled) drawPhage(ctx, dx, dy - s * 0.9, s * 0.55, 0.3 * ((i % 3) - 1), true);
-      else {
-        ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = Math.max(1.5, s * 0.2);
-        ctx.beginPath(); ctx.moveTo(dx - s * 0.9, dy); ctx.quadraticCurveTo(dx, dy - s * 0.7, dx + s * 0.9, dy); ctx.stroke();
-      }
-    }
-    if (id === 'lyse' && p >= 0.4) {
-      const q = (p - 0.4) / 0.6;
-      const b = params.drug === 'replicate' || params.drug === 'assemble' ? 0 : params.burst;
-      for (let i = 0; i < fixed.length; i++) {
-        const f = fixed[i];
-        const r = (cw * 0.1) + q * f.r * Math.min(w, h) * 0.45;
-        drawPhage(ctx, cx + Math.cos(f.a) * r * 1.3, cy + Math.sin(f.a) * r, s * 0.55, f.a + Math.PI / 2, true, 1 - q * 0.6);
-      }
-      ctx.fillStyle = '#fbbf24'; ctx.textAlign = 'center';
-      ctx.font = `bold ${Math.round(s * 1.5)}px system-ui, sans-serif`;
-      ctx.fillText(`+${b} ${T('virions', 'virion')}`, cx, cy + ch * 0.9);
-    }
-
-    // stage header + progress bar + stage pills
-    const list = stages();
-    ctx.textAlign = 'left';
-    ctx.fillStyle = '#e2e8f0';
-    ctx.font = `bold ${Math.round(Math.max(12, w * 0.035))}px system-ui, sans-serif`;
-    const name = STAGE_NAME[id];
-    ctx.fillText(`${state.stageIdx + 1}/${list.length}  ${T(name[0], name[1])}`, x0 + w * 0.03, y0 + h * 0.08);
-    ctx.fillStyle = '#94a3b8';
-    ctx.font = `${Math.round(Math.max(10, w * 0.026))}px system-ui, sans-serif`;
-    const d = STAGE_DESC[id];
-    ctx.fillText(T(d[0], d[1]), x0 + w * 0.03, y0 + h * 0.14);
-    // pills along the bottom
-    const pw = (w * 0.94) / list.length, py = y0 + h * 0.86, ph = Math.max(14, h * 0.06);
-    ctx.font = `${Math.round(Math.max(8, Math.min(pw * 0.14, 12)))}px system-ui, sans-serif`;
-    ctx.textAlign = 'center';
-    list.forEach((sid, i) => {
-      const px = x0 + w * 0.03 + i * pw;
-      const isCur = i === state.stageIdx, isDrug = params.drug === sid;
-      ctx.fillStyle = isCur ? (isDrug ? '#ef4444' : '#8b5cf6') : 'rgba(148,163,184,0.18)';
-      ctx.beginPath(); ctx.roundRect(px + 2, py, pw - 4, ph, 6); ctx.fill();
-      if (isCur) {
-        ctx.fillStyle = 'rgba(255,255,255,0.35)';
-        ctx.beginPath(); ctx.roundRect(px + 2, py, (pw - 4) * clamp(state.progress, 0, 1), ph, 6); ctx.fill();
-      }
-      ctx.fillStyle = isCur ? '#fff' : '#cbd5e1';
-      const lbl = T(STAGE_SHORT[sid][0], STAGE_SHORT[sid][1]);
-      ctx.fillText(lbl, px + pw / 2, py + ph * 0.7);
-      if (isDrug) {
-        ctx.strokeStyle = '#ef4444'; ctx.lineWidth = 2;
-        ctx.beginPath(); ctx.moveTo(px + pw / 2 - 6, py - 12); ctx.lineTo(px + pw / 2 + 6, py - 2); ctx.moveTo(px + pw / 2 + 6, py - 12); ctx.lineTo(px + pw / 2 - 6, py - 2); ctx.stroke();
-      }
-    });
-    if (blocked()) {
-      ctx.fillStyle = '#ef4444';
-      ctx.font = `bold ${Math.round(Math.max(12, w * 0.04))}px system-ui, sans-serif`;
-      ctx.textAlign = 'center';
-      ctx.fillText(T('BLOCKED by antiviral', 'DIHAMBAT antivirus'), cx, y0 + h * 0.97);
-      ctx.strokeStyle = 'rgba(239,68,68,0.9)'; ctx.lineWidth = Math.max(3, s * 0.4);
-      ctx.beginPath(); ctx.arc(cx, cy, Math.max(cw, ch) * 0.55, 0, Math.PI * 2); ctx.stroke();
-      ctx.beginPath(); ctx.moveTo(cx - Math.max(cw, ch) * 0.39, cy - Math.max(cw, ch) * 0.39); ctx.lineTo(cx + Math.max(cw, ch) * 0.39, cy + Math.max(cw, ch) * 0.39); ctx.stroke();
-    }
-    ctx.textAlign = 'left';
-  }
-
-  function drawChart(ctx, x0, y0, w, h) {
-    const padL = Math.max(28, w * 0.12), padR = Math.max(30, w * 0.13), padT = h * 0.16, padB = h * 0.16;
-    const gx = x0 + padL, gy = y0 + padT, gw = w - padL - padR, gh = h - padT - padB;
-    ctx.fillStyle = 'rgba(148,163,184,0.06)';
-    ctx.fillRect(gx, gy, gw, gh);
-    const hist = state.hist;
-    const tMax = Math.max(60, Math.ceil(state.t / 30) * 30);
-    const vMaxLog = 6; // up to 10^6 virions
-    const xOf = (t) => gx + (t / tMax) * gw;
-    const yHost = (n) => gy + gh - clamp(n / K_CARRY, 0, 1) * gh;
-    const yVir = (v) => gy + gh - clamp(Math.log10(Math.max(1, v)) / vMaxLog, 0, 1) * gh;
-    // grid
-    ctx.strokeStyle = 'rgba(148,163,184,0.2)'; ctx.lineWidth = 1;
-    ctx.font = `${Math.round(Math.max(9, w * 0.03))}px system-ui, sans-serif`;
-    ctx.fillStyle = '#94a3b8';
-    for (let i = 0; i <= 3; i++) {
-      const y = gy + gh - (i / 3) * gh;
-      ctx.beginPath(); ctx.moveTo(gx, y); ctx.lineTo(gx + gw, y); ctx.stroke();
-      ctx.textAlign = 'right'; ctx.fillStyle = '#38bdf8';
-      ctx.fillText(String(Math.round((i / 3) * K_CARRY)), gx - 4, y + 4);
-      ctx.textAlign = 'left'; ctx.fillStyle = '#a78bfa';
-      ctx.fillText(`10${['⁰', '²', '⁴', '⁶'][i]}`, gx + gw + 4, y + 4);
-    }
-    ctx.textAlign = 'center'; ctx.fillStyle = '#94a3b8';
-    for (let tt = 0; tt <= tMax; tt += tMax / 4) ctx.fillText(`${Math.round(tt)}`, xOf(tt), gy + gh + 14);
-    ctx.fillText(T('time (min)', 'waktu (menit)'), gx + gw / 2, gy + gh + 28);
-    ctx.textAlign = 'left';
-    ctx.fillStyle = '#38bdf8'; ctx.fillText(T('host cells', 'sel inang'), x0 + 4, y0 + 12);
-    ctx.fillStyle = '#a78bfa'; ctx.textAlign = 'right'; ctx.fillText(T('free virus (log)', 'virus bebas (log)'), x0 + w - 4, y0 + 12);
-    ctx.textAlign = 'left';
-    if (hist.length > 1) {
-      ctx.lineWidth = 2;
-      ctx.strokeStyle = '#38bdf8'; ctx.beginPath();
-      for (let i = 0; i < hist.length; i++) { const p = hist[i]; if (i === 0) ctx.moveTo(xOf(p.t), yHost(p.hosts)); else ctx.lineTo(xOf(p.t), yHost(p.hosts)); }
-      ctx.stroke();
-      ctx.strokeStyle = '#a78bfa'; ctx.beginPath();
-      for (let i = 0; i < hist.length; i++) { const p = hist[i]; if (i === 0) ctx.moveTo(xOf(p.t), yVir(p.V)); else ctx.lineTo(xOf(p.t), yVir(p.V)); }
-      ctx.stroke();
-    }
-    // readouts (wrapped onto more lines when the panel is narrow)
-    const fs = Math.round(Math.max(9, Math.min(13, w * 0.034)));
-    ctx.font = `${fs}px system-ui, sans-serif`;
-    let infCount = 0; for (const q of state.infected) infCount += q.n;
-    const narrow = w < 330;
-    const lines = [
-      [`t = ${state.t.toFixed(1)} min   ${T('cycles', 'siklus')}: ${state.cycles}`, '#e2e8f0'],
-    ];
-    if (narrow) {
-      lines.push([`${T('uninfected', 'belum terinfeksi')}: ${Math.round(state.H)}   ${T('lysogens', 'lisogen')}: ${Math.round(state.Lg)}`, '#38bdf8']);
-      lines.push([`${T('infected', 'terinfeksi')}: ${Math.round(infCount)}`, '#38bdf8']);
-    } else {
-      lines.push([`${T('uninfected', 'belum terinfeksi')}: ${Math.round(state.H)}   ${T('lysogens', 'lisogen')}: ${Math.round(state.Lg)}   ${T('infected', 'terinfeksi')}: ${Math.round(infCount)}`, '#38bdf8']);
-    }
-    lines.push([`${T('free virions', 'virion bebas')}: ${state.V >= 1e4 ? state.V.toExponential(2) : Math.round(state.V)}`, '#a78bfa']);
-    if (narrow) {
-      lines.push([`B = ${params.burst}, ${T('latent period', 'periode laten')} = ${params.latent} min`, '#94a3b8']);
-    } else {
-      lines.push([`${T('burst size', 'ukuran ledakan')} B = ${params.burst}, ${T('latent period', 'periode laten')} = ${params.latent} min`, '#94a3b8']);
-    }
-    let ly = gy + gh + 44;
-    for (const [txt, col] of lines) { ctx.fillStyle = col; ctx.fillText(txt, x0 + 4, ly); ly += fs + 4; }
-    if (params.drug !== 'none') {
-      ctx.fillStyle = '#ef4444';
-      const dn = DRUG_NAME[params.drug];
-      ctx.fillText(`${T('drug', 'obat')}: ${T(dn[0], dn[1])}`, x0 + 4, ly);
-      ly += fs + 4;
-    }
-    return ly;
-  }
-
-  function draw() {
-    const ctx = cv.ctx, W = cv.width, H = cv.height;
-    if (W < 10 || H < 10) return;
-    ctx.fillStyle = '#0b1220'; ctx.fillRect(0, 0, W, H);
-    const split = W * 0.56;
-    drawCellPanel(ctx, 0, 0, split, H);
-    ctx.strokeStyle = 'rgba(148,163,184,0.25)'; ctx.beginPath(); ctx.moveTo(split, H * 0.04); ctx.lineTo(split, H * 0.96); ctx.stroke();
-    const endY = drawChart(ctx, split + W * 0.01, 0, W - split - W * 0.02, H * 0.72);
-    if (endY < H - 8) {
-      // scale note only when the readouts leave room for it
-      ctx.fillStyle = '#64748b';
-      ctx.font = `${Math.round(Math.max(9, W * 0.016))}px system-ui, sans-serif`;
-      ctx.textAlign = 'right';
-      ctx.fillText(T('Not to scale: T4 ≈ 200 nm, E. coli ≈ 2 µm', 'Tidak berskala: T4 ≈ 200 nm, E. coli ≈ 2 µm'), W - 8, H - 6);
-      ctx.textAlign = 'left';
-    }
-  }
-
-  // ---------- controls ----------
-  const cycleSel = select({
-    label: 'Cycle', key: 'cycle', value: params.cycle,
-    options: [{ value: 'lytic', label: 'Lytic (litik)' }, { value: 'lysogenic', label: 'Lysogenic (lisogenik)' }],
-    onChange: (v) => { params.cycle = v; reset(); },
-  });
-  const drugSel = select({
-    label: 'Antiviral blocks', key: 'drug', value: params.drug,
-    options: [
-      { value: 'none', label: 'none' }, { value: 'attach', label: 'Attachment (entry inhibitor)' },
-      { value: 'inject', label: 'Injection / uncoating' }, { value: 'replicate', label: 'Replication (nucleoside analogue)' },
-      { value: 'assemble', label: 'Assembly (protease inhibitor)' }, { value: 'lyse', label: 'Lysis / release (neuraminidase inhibitor)' },
+export function mount(root) {
+  return experiment(root, {
+    id: 'virus-replication',
+    fields: [
+      choice('part', L('Look at', 'Amati'), { cell: L('one infected cell', 'satu sel yang terinfeksi'), culture: L('a tube full of bacteria', 'tabung penuh bakteri') }),
+      choice('phage', L('Virus', 'Virus'), NAMES),
+      { ...choice('drug', L('Added', 'Ditambahkan'), DRUGS), visible: (s) => s.part === 'cell' && s.phage === 't4' },
+      { ...choice('uv', L('Flash of UV light at minute 0', 'Kilatan sinar UV pada menit 0'), { no: L('no', 'tidak'), yes: L('yes', 'ya') }), visible: (s) => s.part === 'cell' && s.phage === 'lambda' },
+      { ...choice('begin', L('Phages at the start (per mL)', 'Fag di awal (per mL)'), { 1000: T('1,000', '1.000'), 100000: T('100,000', '100.000') }), visible: is('culture') },
     ],
-    onChange: (v) => { params.drug = v; },
+    limit: (s, key) => (key === 'part' && s.part === 'culture' && s.phage === 'lambda' ? { phage: 't4' } : key === 'phage' && s.part === 'culture' && s.phage === 'lambda' ? { part: 'cell' } : {}),
+    timeline: { seconds: 16, initial: 0, keep: ['drug', 'begin', 'uv'], label: L('Time', 'Waktu') },
+    model: (s, f) => (s.part === 'cell' ? cell(s, f) : culture({ ...s, phage: phageOf(s) }, f)),
+    draw,
+    describe: (s, r) => (s.part === 'cell'
+      ? [[T('Time: ', 'Waktu: ') + fmt(r.t, 1) + ' min', ink], [T('Phage DNA in a cell: ', 'DNA fag di dalam sel: ') + whole(r.dna), gold], [T('Finished phages in a cell: ', 'Fag jadi di dalam sel: ') + whole(r.inside), '#ffb14d'], [T('Phages outside, per cell: ', 'Fag di luar, per sel: ') + whole(r.free), '#ffb14d'], [T('Cells, 100 at the start: ', 'Sel, awalnya 100: ') + whole(r.cells), mint]]
+      : [[T('Time: ', 'Waktu: ') + whole(r.t) + ' min', ink], [T('Bacteria per mL: ', 'Bakteri per mL: ') + big(r.healthy + r.infected), blue], [T('Free phages per mL: ', 'Fag bebas per mL: ') + big(r.free), '#ffb14d']]),
+    note: (s) => (s.part === 'culture' ? L('100 million bacteria per mL and a few phages. The film lasts 3 hours. Each line of the scale means 100 times as many as the line below it.', '100 juta bakteri per mL dan sedikit fag. Film berlangsung 3 jam. Setiap garis skala berarti 100 kali lebih banyak daripada garis di bawahnya.') : ({
+      t4: L('Every bacterium is infected by one phage at minute 0. The meters give means of many cells; to count inside, some cells are broken open. The film lasts 40 minutes. A to D each stop one step in the life of the virus.', 'Setiap bakteri terinfeksi satu fag pada menit 0. Alat memberi rata-rata banyak sel; untuk menghitung bagian dalam, sebagian sel dipecahkan. Film berlangsung 40 menit. A sampai D masing-masing menghentikan satu tahap dalam hidup virus.'),
+      lambda: L('These bacteria carry the DNA of phage lambda inside their own DNA. The film lasts 80 minutes.', 'Bakteri ini membawa DNA fag lambda di dalam DNA-nya sendiri. Film berlangsung 80 menit.'),
+      x: L('Every bacterium is infected by one phage X at minute 0. The film lasts 60 minutes.', 'Setiap bakteri terinfeksi satu fag X pada menit 0. Film berlangsung 60 menit.'),
+    })[s.phage]),
+    lab: {
+      title: L('How a virus multiplies', 'Cara virus berkembang biak'),
+      predict: L('One virus enters a bacterium. Ten minutes later the bacterium is broken open. How many finished viruses will be inside?', 'Satu virus masuk ke dalam bakteri. Sepuluh menit kemudian bakteri itu dipecahkan. Berapa virus jadi yang akan ada di dalamnya?'),
+      procedure: [
+        L('Phage T4: record the time at 0, 25, 50, 60, 70 and 100%. In which order do phage DNA, finished phages and phages outside appear? When have half of the cells burst?', 'Fag T4: catat pada waktu 0, 25, 50, 60, 70, dan 100%. Dalam urutan apa DNA fag, fag jadi, dan fag di luar muncul? Kapan separuh sel sudah pecah?'),
+        L('How many new phages come from one cell? Bacteria divide into two every 30 minutes. How is a virus different?', 'Berapa fag baru yang berasal dari satu sel? Bakteri membelah menjadi dua setiap 30 menit. Apa bedanya dengan virus?'),
+        L('Add A, B, C and D one after another and record at 100%. Which step does each of them stop: entering, copying DNA, building phages or bursting the cell? With which one do the cells live on?', 'Tambahkan A, B, C, dan D bergantian dan catat pada 100%. Tahap mana yang dihentikan masing-masing: masuk, menyalin DNA, merakit fag, atau memecahkan sel? Pada zat mana sel tetap hidup?'),
+        L('Phage lambda: record at 100% without and with a flash of UV light. What happens to the sleeping phage when the cells divide?', 'Fag lambda: catat pada 100% tanpa dan dengan kilatan sinar UV. Apa yang terjadi pada fag yang tidur ketika sel membelah?'),
+        L('Phage X: measure the time until half of the cells have burst, and the number of phages from one cell.', 'Fag X: ukur waktu sampai separuh sel pecah, dan banyaknya fag dari satu sel.'),
+        L('Tube full of bacteria, 1,000 phages: predict first which phage clears the tube earlier, T4 or X. Then find the time at which the bacteria are gone.', 'Tabung penuh bakteri, 1.000 fag: tebak dulu fag mana yang lebih cepat menjernihkan tabung, T4 atau X. Lalu temukan waktu ketika bakteri habis.'),
+      ],
+      columns: [['name', L('Virus', 'Virus')], ['add', L('Added', 'Ditambahkan')], ['time', L('Minutes', 'Menit'), (v) => fmt(v, 1)], ['dna', L('DNA inside', 'DNA di dalam'), whole], ['inside', L('Phages inside', 'Fag di dalam'), whole], ['free', L('Phages outside', 'Fag di luar'), (v) => (v >= 1000 ? big(v) : whole(v))], ['cells', L('Cells', 'Sel'), (v) => (v >= 1000 ? big(v) : whole(v))]].map(([key, name, show = String]) => ({ ...column(key, name), format: (v) => (typeof v === 'number' ? show(v) : v) })),
+      graph: { x: 'time', y: 'free' },
+      measure: (s, r) => ({ name: { t4: 'T4', lambda: 'lambda', x: 'X' }[phageOf(s)], add: s.part === 'culture' ? T('tube, ', 'tabung, ') + T(s.begin === '1000' ? '1,000' : '100,000', s.begin === '1000' ? '1.000' : '100.000') : s.phage === 't4' && s.drug !== 'none' ? s.drug.toUpperCase() : s.phage === 'lambda' && s.uv === 'yes' ? 'UV' : none, time: r.t, dna: s.part === 'cell' ? r.dna : none, inside: s.part === 'cell' ? r.inside : none, free: r.free, cells: s.part === 'cell' ? r.cells : r.healthy + r.infected }),
+      conclude: L('Why can a virus not multiply on its own, and why does it clear a tube full of bacteria so quickly? Use your measurements.', 'Mengapa virus tidak dapat berkembang biak sendiri, dan mengapa virus begitu cepat menghabiskan setabung bakteri? Gunakan pengukuranmu.'),
+    },
   });
-  const burstS = slider({ label: 'Burst size B (virions/cell)', key: 'burst', min: 10, max: 300, step: 10, value: params.burst, onInput: (v) => { params.burst = v; } });
-  const latentS = slider({ label: 'Time to lysis (min)', key: 'latent', min: 10, max: 60, step: 1, value: params.latent, onInput: (v) => { params.latent = v; } });
-  const speedS = slider({ label: 'Speed (sim min per s)', key: 'speed', min: 0.5, max: 10, step: 0.5, value: params.speed, format: (v) => v.toFixed(1), onInput: (v) => { params.speed = v; } });
-  const autoT = toggle({ label: 'Auto play', key: 'auto', value: params.auto, onChange: (v) => { params.auto = v; } });
-  const stepB = button({ label: 'Step →', primary: true, onClick: doStep });
-  const resetB = button({ label: 'Reset', onClick: reset });
-  ctrlPanel.append(cycleSel.el, drugSel.el, burstS.el, latentS.el, speedS.el, row(autoT, stepB, resetB));
-
-  const lab = labPanel({
-    title: 'Phage growth lab',
-    filename: 'virus-replication-data.csv',
-    columns: [
-      { key: 'cycle', label: 'Cycle' },
-      { key: 'burst', label: 'Burst size' },
-      { key: 'latent', label: 'Time to lysis (min)' },
-      { key: 'drug', label: 'Antiviral blocks' },
-      { key: 't', label: 't (min)', format: (v) => v.toFixed(1) },
-      { key: 'cycles', label: 'Cycles done' },
-      { key: 'hosts', label: 'Host cells remaining', format: (v) => v.toFixed(0) },
-      { key: 'virus', label: 'Free virions', format: (v) => (v >= 1e4 ? v.toExponential(2) : v.toFixed(0)) },
-    ],
-    graph: { x: 't', y: 'virus' },
-    procedure: [
-      'Lytic cycle, burst 100, time to lysis 25 min, no drug. Press Reset, let Auto run to t ≈ 60 min and Record.',
-      'Repeat with burst 200. Record at t ≈ 60 min. How much earlier did the hosts crash?',
-      'Repeat with time to lysis 50 min (burst 100). Record at t ≈ 60 min.',
-      'Switch to Lysogenic, Reset, run to t ≈ 60 min and Record. Compare host cells remaining.',
-      'Back to Lytic. Choose each antiviral in turn, Reset, run to t ≈ 60 min and Record. Which drug keeps the most host cells alive?',
-    ],
-    predict: 'If the burst size doubles, will the host population crash in half the time? Write your prediction with a reason.',
-    source: () => ({
-      cycle: params.cycle, burst: params.burst, latent: params.latent, drug: params.drug,
-      t: state.t, cycles: state.cycles, hosts: state.H + state.Lg, virus: state.V,
-    }),
-  });
-  ctrlPanel.appendChild(lab.el);
-
-  reset();
-  const animator = loop((dt) => { step(dt); draw(); });
-  animator.start();
-  return () => { animator.stop(); cv.destroy(); };
 }
