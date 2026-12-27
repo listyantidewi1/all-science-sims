@@ -471,3 +471,12 @@ Dewi warned that other agents might be working on this repo simultaneously and a
 4. New physics: the capacitor with the battery taken off, and air that sparks over; exact paths in crossed fields; a pipe or string that is really driven, with 8% loss per trip, so that resonance is found and not chosen.
 5. Old links: the log-log switch, the sliders log-v, log-b, log-e, log-r and log-m-u, the custom particle, the uranium preset, the harmonic buttons, and the resonance tube with its fork and water are gone; a closed pipe at 512 Hz replaces the tube. The lab tables have new storage names.
 6. Checked in tests/physics-measured-labs-7.spec.js. Counts: 154 complete, 144 labs without quiz or notes, 109 without a lab. Physics 67, 4, 0.
+
+### Physics labs, batch 8: Fission and Fusion, Blackbody Radiation, Analog to Digital, Special Relativity
+
+1. The last four of the 36. Every physics lesson now has a lab, a quiz and teacher notes. Same branch as batches 5 to 7.
+2. All four are rebuilt with model.js and lib/experiment.js.
+3. Faults found. The controls and tables were in English only, the formula stood in the picture with its result, and the table contained the answer (mass defect and energy, peak × temperature, alias frequency, γ). The chain reaction used random numbers, so no two pupils could compare results. Analog to Digital had a logarithmic sample rate. The Indonesian text on muons said that most of them arrive; it is about one in nine. The text on medical isotopes wrongly counted radioisotope dating among fission products.
+4. New: scales for an atom and for its parts, and for a reaction before and after; a chain reaction in ten generations with fixed shares of lost neutrons (a teaching model, not a real reactor); a detector to move through the spectrum, a power meter with a filter for visible light, and an unknown star; an unknown whistle; a light gate for the moving rod and counted muons.
+5. Old links: panel=fission and panel=fusion (now panel=reaction with the reaction key), the Sirius preset, visible, area, signal rate log-fs, recon and the pause switch are gone. The lab tables have new storage names.
+6. Checked in tests/physics-measured-labs-8.spec.js. Counts: 158 complete, 140 labs without quiz or notes, 109 without a lab. Physics 71, 0, 0.

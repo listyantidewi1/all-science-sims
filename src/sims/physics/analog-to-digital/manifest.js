@@ -3,8 +3,8 @@ export default {
   subject: 'physics',
   title: { en: 'Analog to Digital', id: 'Analog ke Digital' },
   description: {
-    en: 'Turn a smooth analog signal into numbers: choose a sine, a voice-like mix of harmonics or a triangle wave, sample it at a rate you set and quantise each sample to 1–8 bits. See the sample dots, the reconstructed staircase, the binary code of every sample, the quantisation error and the bit rate fs × n. Drop the sample rate below twice the highest frequency and watch aliasing turn the signal into a slow impostor.',
-    id: 'Ubah sinyal analog yang mulus menjadi angka: pilih sinus, campuran harmonik mirip suara, atau gelombang segitiga, cuplik dengan laju yang kamu atur, dan kuantisasi tiap cuplikan ke 1–8 bit. Lihat titik cuplikan, tangga rekonstruksi, kode biner tiap cuplikan, galat kuantisasi, dan laju bit fs × n. Turunkan laju cuplik di bawah dua kali frekuensi tertinggi dan lihat aliasing menyulap sinyal menjadi gelombang lambat palsu.',
+    en: 'Turn a sound into numbers. Choose how often it is measured and with how many bits, read the numbers that are stored, and find out which tone comes out again. Discover why too few samples give a wrong tone, and find the true frequency of an unknown whistle.',
+    id: 'Ubah bunyi menjadi angka. Pilih seberapa sering bunyi diukur dan dengan berapa bit, baca angka yang disimpan, dan cari tahu nada mana yang keluar kembali. Temukan mengapa terlalu sedikit cuplikan memberi nada yang salah, dan cari frekuensi sebenarnya dari peluit tak dikenal.',
   },
   topics: ['digital signals', 'sampling', 'quantisation', 'Nyquist theorem', 'binary'],
   grade: [11, 12],

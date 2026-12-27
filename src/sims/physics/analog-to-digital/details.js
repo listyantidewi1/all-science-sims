@@ -2,28 +2,26 @@
 export default {
   objectives: {
     en: [
-      'Describe analog-to-digital conversion as two steps, sampling in time at rate fs and quantising in amplitude to 2ⁿ levels, and read a sample\'s binary code.',
-      'Apply the Nyquist criterion fs > 2f_max and predict the alias frequency |f − fs·round(f/fs)| when it is violated.',
-      'Calculate the quantisation step, the maximum quantisation error (half a step) and the bit rate fs × n in bit/s.',
+      'Explain the two steps that turn a sound into numbers: sampling and rounding to levels.',
+      'Measure how the largest error depends on the number of bits.',
+      'Find out how many samples a tone needs, and explain why a wrong tone appears when there are too few.',
     ],
     id: [
-      'Menjelaskan konversi analog ke digital sebagai dua langkah, pencuplikan dalam waktu dengan laju fs dan kuantisasi amplitudo ke 2ⁿ tingkat, serta membaca kode biner sebuah cuplikan.',
-      'Menerapkan kriteria Nyquist fs > 2f_maks dan memprediksi frekuensi alias |f − fs·round(f/fs)| ketika kriteria itu dilanggar.',
-      'Menghitung langkah kuantisasi, galat kuantisasi maksimum (setengah langkah), dan laju bit fs × n dalam bit/s.',
+      'Menjelaskan dua langkah yang mengubah bunyi menjadi angka: pencuplikan dan pembulatan ke tingkat.',
+      'Mengukur bagaimana galat terbesar bergantung pada jumlah bit.',
+      'Menemukan berapa cuplikan yang diperlukan sebuah nada, dan menjelaskan mengapa nada yang salah muncul jika cuplikannya terlalu sedikit.',
     ],
   },
   tryThis: {
     en: [
-      'Sine, f = 1000 Hz, fs = 8000 Hz, 3 bits. Count the levels on the staircase (8) and read the binary codes of the first samples. Raise the bits to 8: the staircase hugs the curve and the max error drops to 3.9 mV.',
-      'Keep f = 1000 Hz and slide fs down past 2000 Hz. Below the Nyquist rate a dashed "alias" sine appears that passes through every sample. At fs = 1100 Hz it is a 100 Hz wave.',
-      'CD quality is fs = 44 100 Hz with 16 bits; our sliders stop at 8 bits and 32 kHz, so try fs = 8000 Hz and 8 bits, the classic telephone standard: bit rate 64 kbit/s.',
-      'Switch to the voice-like signal (harmonics up to 3f). The Nyquist rate is now 6f, not 2f: find the fs at which the staircase stops following the fast wiggles.',
+      'Pure tone of 1000 Hz: what is the smallest number of samples each second from which the right tone still comes out?',
+      'Pure tone of 1000 Hz with 8000 samples: how many bits do you need for an error below 10 mV?',
+      'Pure tone of 1000 Hz: which two sample rates turn it into a tone of 100 Hz? Hide the original and look at the samples.',
     ],
     id: [
-      'Sinus, f = 1000 Hz, fs = 8000 Hz, 3 bit. Hitung tingkat pada tangga (8) dan baca kode biner cuplikan pertama. Naikkan ke 8 bit: tangga menempel pada kurva dan galat maksimum turun ke 3,9 mV.',
-      'Pertahankan f = 1000 Hz dan geser fs turun melewati 2000 Hz. Di bawah laju Nyquist muncul sinus "alias" putus-putus yang melewati setiap cuplikan. Pada fs = 1100 Hz ia menjadi gelombang 100 Hz.',
-      'fs = 44 100 Hz dan 16 bit adalah kualitas CD; slider kita berhenti di 8 bit dan 32 kHz, jadi coba fs = 8000 Hz dan 8 bit, standar telepon klasik: laju bit 64 kbit/s.',
-      'Ganti ke sinyal mirip suara (harmonik sampai 3f). Laju Nyquist kini 6f, bukan 2f: cari fs ketika tangga berhenti mengikuti goyangan cepatnya.',
+      'Nada murni 1000 Hz: berapa jumlah cuplikan terkecil setiap sekon yang masih menghasilkan nada yang benar?',
+      'Nada murni 1000 Hz dengan 8000 cuplikan: berapa bit yang kamu perlukan agar galatnya di bawah 10 mV?',
+      'Nada murni 1000 Hz: dua laju cuplik mana yang mengubahnya menjadi nada 100 Hz? Sembunyikan bunyi aslinya dan lihat cuplikannya.',
     ],
   },
 
@@ -163,6 +161,84 @@ export default {
         { q: 'Nada 3 kHz dicuplik pada 5 kHz. Frekuensi berapa yang terdengar setelah rekonstruksi?', a: 'fs < 2f, sehingga terjadi alias: f_alias = |3000 − 5000 × round(0,6)| = |3000 − 5000| = 2000 Hz. Yang terdengar nada 2 kHz.' },
         { q: 'Berapa laju bit audio mono yang dicuplik 22 050 Hz dengan 8 bit, dan berapa byte untuk satu menit?', a: '22 050 × 8 = 176 400 bit/s ≈ 176 kbit/s. Satu menit: 176 400 × 60 / 8 = 1 323 000 byte ≈ 1,3 MB.' },
       ],
+    },
+    quiz: {
+      en: [
+        { q: 'Pure tone of 2100 Hz with 4000 samples each second. Which tone comes out?', options: [
+          { text: '2100 Hz', why: 'That needs more than 4200 samples each second.' },
+          { text: '1900 Hz', why: 'Yes. The samples fit a tone of 4000 − 2100 = 1900 Hz just as well.', right: true },
+          { text: 'Silence', why: 'That happens at exactly 2000 Hz here, when every sample falls on a zero.' },
+        ] },
+        { q: 'A recording has the right tones but sounds rough. You go from 3 to 4 bits. What happens to the largest error?', options: [
+          { text: 'It falls to about half', why: 'Yes. One more bit gives twice as many levels: from 143 to 67 mV.', right: true },
+          { text: 'It falls to three quarters', why: 'Count the levels: 3 bits give 8, 4 bits give 16.' },
+          { text: 'Nothing, only more samples help', why: 'More samples do not add levels.' },
+        ] },
+        { q: 'A wheel has one white mark and turns 23 times each second. A camera takes 24 pictures each second. What does the film show?', options: [
+          { text: 'A wheel that turns 23 times each second', why: 'That would need more than 46 pictures each second.' },
+          { text: 'A wheel that stands still', why: 'That happens at exactly 24 turns each second.' },
+          { text: 'A wheel that turns slowly backwards, once each second', why: 'Yes. From picture to picture the mark is a little short of a full turn.', right: true },
+        ] },
+      ],
+      id: [
+        { q: 'Nada murni 2100 Hz dengan 4000 cuplikan setiap sekon. Nada mana yang keluar?', options: [
+          { text: '2100 Hz', why: 'Itu memerlukan lebih dari 4200 cuplikan setiap sekon.' },
+          { text: '1900 Hz', why: 'Benar. Cuplikannya sama cocoknya dengan nada 4000 − 2100 = 1900 Hz.', right: true },
+          { text: 'Senyap', why: 'Itu terjadi tepat pada 2000 Hz di sini, saat setiap cuplikan jatuh di nol.' },
+        ] },
+        { q: 'Sebuah rekaman memiliki nada yang benar tetapi terdengar kasar. Kamu beralih dari 3 ke 4 bit. Apa yang terjadi pada galat terbesar?', options: [
+          { text: 'Turun menjadi sekitar setengahnya', why: 'Benar. Satu bit tambahan memberi dua kali lebih banyak tingkat: dari 143 menjadi 67 mV.', right: true },
+          { text: 'Turun menjadi tiga perempatnya', why: 'Hitung tingkatnya: 3 bit memberi 8, 4 bit memberi 16.' },
+          { text: 'Tidak ada, hanya lebih banyak cuplikan yang membantu', why: 'Lebih banyak cuplikan tidak menambah tingkat.' },
+        ] },
+        { q: 'Sebuah roda memiliki satu tanda putih dan berputar 23 kali setiap sekon. Kamera mengambil 24 gambar setiap sekon. Apa yang terlihat di film?', options: [
+          { text: 'Roda yang berputar 23 kali setiap sekon', why: 'Itu memerlukan lebih dari 46 gambar setiap sekon.' },
+          { text: 'Roda yang diam', why: 'Itu terjadi tepat pada 24 putaran setiap sekon.' },
+          { text: 'Roda yang berputar perlahan ke belakang, sekali setiap sekon', why: 'Benar. Dari gambar ke gambar, tandanya sedikit kurang dari satu putaran penuh.', right: true },
+        ] },
+      ],
+    },
+    teacher: {
+      en: {
+        goal: 'Pupils find out what bits do, what samples do, and why these are two different things.',
+        time: '45 minutes',
+        before: 'Let one pupil draw a wave behind a card with a narrow slit. The others see it only when you clap, and draw what they think it looks like. Clap often, then rarely.',
+        during: 'Let pupils hide the original sound and draw the slowest wave through the white dots before they read the meter.',
+        after: 'Ask why a real recorder removes high tones before it takes samples. Once the wrong tone is in the numbers, nobody can tell it from a real one.',
+        answers: [
+          'Largest error: 1000, 333, 143, 67 and 3.9 mV with 1, 2, 3, 4 and 8 bits.',
+          '1000 Hz: 1000 Hz with 4000 and 2500 samples, silence with 2000, 500 Hz with 1500 and 100 Hz with 1100.',
+          'The silence is special: at exactly two samples in each wave, every sample falls on a zero here.',
+          '4000 samples: 1500 and 1900 Hz come out correctly. 2100 becomes 1900 Hz and 2500 becomes 1500 Hz.',
+          'Unknown whistle: 1400 Hz and 2600 Hz. With 8000 samples every tone below 4000 Hz is right, so it is 2600 Hz. And 4000 − 2600 = 1400.',
+          'Telephone: 8000 × 8 × 60 = 3,840,000 bits, or 480 kilobytes.',
+          'Try this 1: 2100 samples.',
+          'Try this 2: 7 bits, with 7.9 mV. With 6 bits it is 15.9 mV.',
+          'Try this 3: 900 and 1100 samples.',
+        ],
+        listen: '“More bits would fix the wrong tone.” Let the pupil set 1100 samples and raise the bits from 3 to 8: the tone stays wrong.',
+        oneDevice: 'Hide the original sound and show only the dots. Each group draws a wave through them and names its frequency. Then show the original.',
+      },
+      id: {
+        goal: 'Siswa menemukan apa peran bit, apa peran cuplikan, dan mengapa keduanya berbeda.',
+        time: '45 menit',
+        before: 'Minta satu siswa menggambar gelombang di balik kartu bercelah sempit. Yang lain melihatnya hanya saat kamu bertepuk tangan, lalu menggambar perkiraannya. Bertepuklah sering, lalu jarang.',
+        during: 'Minta siswa menyembunyikan bunyi asli dan menggambar gelombang paling lambat yang melewati titik-titik putih sebelum membaca alat ukur.',
+        after: 'Tanyakan mengapa perekam sungguhan membuang nada tinggi sebelum mengambil cuplikan. Begitu nada yang salah masuk ke dalam angka, tidak ada yang bisa membedakannya dari nada asli.',
+        answers: [
+          'Galat terbesar: 1000; 333; 143; 67; dan 3,9 mV dengan 1, 2, 3, 4, dan 8 bit.',
+          '1000 Hz: 1000 Hz dengan 4000 dan 2500 cuplikan, senyap dengan 2000, 500 Hz dengan 1500, dan 100 Hz dengan 1100.',
+          'Keadaan senyap itu khusus: dengan tepat dua cuplikan di setiap gelombang, semua cuplikan jatuh di nol di sini.',
+          '4000 cuplikan: 1500 dan 1900 Hz keluar dengan benar. 2100 menjadi 1900 Hz dan 2500 menjadi 1500 Hz.',
+          'Peluit tak dikenal: 1400 Hz dan 2600 Hz. Dengan 8000 cuplikan, setiap nada di bawah 4000 Hz benar, jadi 2600 Hz. Dan 4000 − 2600 = 1400.',
+          'Telepon: 8000 × 8 × 60 = 3.840.000 bit, atau 480 kilobita.',
+          'Coba ini 1: 2100 cuplikan.',
+          'Coba ini 2: 7 bit, dengan 7,9 mV. Dengan 6 bit galatnya 15,9 mV.',
+          'Coba ini 3: 900 dan 1100 cuplikan.',
+        ],
+        listen: '“Lebih banyak bit akan memperbaiki nada yang salah.” Minta siswa memakai 1100 cuplikan dan menaikkan bit dari 3 ke 8: nadanya tetap salah.',
+        oneDevice: 'Sembunyikan bunyi asli dan tampilkan hanya titik-titiknya. Setiap kelompok menggambar gelombang melaluinya dan menyebutkan frekuensinya. Lalu tampilkan bunyi aslinya.',
+      },
     },
   },
 };
