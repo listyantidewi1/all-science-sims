@@ -1,205 +1,49 @@
-import { createCanvas, loop } from '../../../lib/canvas.js';
-import { slider, button, row } from '../../../lib/controls.js';
-import { labPanel } from '../../../lib/lab.js';
+import { mix } from './model.js';
+import { experiment, L, T, fmt, range, choice, column, blue, gold, rose, ink, faint } from '../../../lib/experiment.js';
 
-export function mount(rootEl) {
-  const canvasWrap = document.createElement('div');
-  rootEl.appendChild(canvasWrap);
-  const ctrlPanel = document.createElement('div');
-  ctrlPanel.className = 'sim-controls';
-  rootEl.appendChild(ctrlPanel);
+const NAMES = { acetate: L('acetic acid and acetate', 'asam asetat dan asetat'), phosphate: L('H₂PO₄⁻ and HPO₄²⁻', 'H₂PO₄⁻ dan HPO₄²⁻'), ammonia: L('NH₄⁺ and NH₃', 'NH₄⁺ dan NH₃'), x: L('X, an acid and its salt', 'X, suatu asam dan garamnya') };
+const PARTNERS = { acetate: ['CH₃COOH', 'CH₃COO⁻'], phosphate: ['H₂PO₄⁻', 'HPO₄²⁻'], ammonia: ['NH₄⁺', 'NH₃'], x: ['HX', 'X⁻'] };
+const say = (v) => T(v.en, v.id), dose = (v) => v === 0 ? T('nothing', 'tidak ada') : fmt(Math.abs(v), 1) + ' mL ' + (v > 0 ? 'NaOH' : 'HCl');
+const INDICATOR = [[0, 214, 40, 57], [3, 240, 110, 50], [5, 245, 200, 60], [7, 90, 190, 90], [9, 50, 150, 190], [11, 60, 80, 190], [14, 110, 50, 160]];
+const tint = (pH) => { const v = Math.min(14, Math.max(0, pH)), i = Math.max(1, INDICATOR.findIndex(([at]) => at >= v)), [a, ...from] = INDICATOR[i - 1], [b, ...to] = INDICATOR[i]; return `rgb(${from.map((c, k) => Math.round(c + (to[k] - c) * (v - a) / (b - a))).join(',')})`; };
 
-  const cv = createCanvas(canvasWrap, { aspect: 16 / 9 });
-
-  const params = {
-    HA: 0.10,    // M (weak acid)
-    A: 0.10,     // M (conjugate base)
-    pKa: 4.75,   // acetic acid
-    addedAcid: 0,    // M strong acid added (HCl)
-    addedBase: 0,    // M strong base added (NaOH)
+function draw({ w, h, line, box, label, ctx }, s, r) {
+  const wide = Math.min(150, w * 0.32), top = h * 0.3, bottom = h * 0.82;
+  const beaker = (x, pH, name) => {
+    ctx.globalAlpha = 0.8; box(x + 3, top + (bottom - top) * (0.25 - Math.abs(s.added) * 0.006), wide - 6, (bottom - top) * (0.75 + Math.abs(s.added) * 0.006) - 3, tint(pH), 4); ctx.globalAlpha = 1;
+    line([[x, top], [x, bottom], [x + wide, bottom], [x + wide, top]], ink, 3); line([[x + wide * 0.5, h * 0.17], [x + wide * 0.5, bottom - 20]], '#c9d6e4', 5);
+    box(x + wide * 0.5 - 46, h * 0.04, 92, h * 0.13, '#0a1420'); label('pH ' + fmt(pH, 2), x + wide * 0.5, h * 0.105, gold, 'center', 17); label(name, x + wide / 2, bottom + 16, ink, 'center', 14);
   };
+  const gap = w * 0.03, left = w < 480 ? 6 : w * 0.08; beaker(left, r.water, T('pure water', 'air murni')); beaker(left + wide + gap, r.pH, T('buffer', 'penyangga'));
+  const x = left + 2 * (wide + gap) + gap, room = w - x - 8, bar = Math.min(34, room * 0.34), full = bottom - top, one = (k, v, color) => { const u = x + room * (k ? 0.75 : 0.25) - bar / 2; line([[u - 3, bottom], [u + bar + 3, bottom]], faint, 2); box(u, bottom - full * v / r.all, bar, full * v / r.all, color, 3); label(PARTNERS[s.pair][k], u + bar / 2, bottom + 16 + (w < 480 ? k * 16 : 0), color, 'center', w < 480 ? 12 : 14); };
+  one(0, r.acid, rose); one(1, r.base, blue); label(T('left over', 'tersisa'), x + room / 2, top - 14, faint, 'center', 13);
+}
 
-  const KW = 1e-14;
-  /**
-   * Exact pH of a weak-acid/conjugate-base mixture (HA0, A0 as its Na⁺ salt) after
-   * adding strong acid (HCl) and strong base (NaOH), all in mol/L of the same
-   * solution (no dilution). Solves the charge balance
-   *   [Na⁺] + [H⁺] = [A⁻] + [Cl⁻] + [OH⁻],  [A⁻] = C_T·Ka/(Ka + [H⁺]),  [OH⁻] = Kw/[H⁺]
-   * by bisection in pH; the left side minus the right is monotonic in [H⁺].
-   * Within the buffer range this reproduces Henderson–Hasselbalch; once the added
-   * strong acid or base exceeds the component it reacts with, the pH is set by the
-   * excess strong acid/base and tends smoothly to those limits.
-   */
-  function pHOf(HA0, A0, pKa, addedAcid, addedBase) {
-    const Ka = Math.pow(10, -pKa);
-    const CT = HA0 + A0;
-    const Na = A0 + addedBase, Cl = addedAcid;
-    const f = (h) => Na + h - CT * Ka / (Ka + h) - Cl - KW / h;
-    let lo = -1, hi = 15; // pH bounds
-    for (let i = 0; i < 60; i++) {
-      const mid = (lo + hi) / 2;
-      if (f(Math.pow(10, -mid)) > 0) lo = mid; else hi = mid;
-    }
-    return (lo + hi) / 2;
-  }
-  function pH() {
-    return pHOf(params.HA, params.A, params.pKa, params.addedAcid, params.addedBase);
-  }
-
-  function pHColor(pH) {
-    // Universal indicator-ish gradient
-    if (pH < 3) return '#d92c2c';
-    if (pH < 5) return '#e6a52d';
-    if (pH < 6.5) return '#e6c92a';
-    if (pH < 7.5) return '#7ed957';
-    if (pH < 9) return '#2d8ce0';
-    if (pH < 11) return '#2a3aa8';
-    return '#5a2a8c';
-  }
-
-  function draw() {
-    const ctx = cv.ctx;
-    const W = cv.width, H = cv.height;
-    ctx.fillStyle = '#0b1220';
-    ctx.fillRect(0, 0, W, H);
-
-    const halfW = W * 0.42;
-
-    // Beaker on the left
-    const bx = 60, by = 60, bw = halfW - 100, bh = H - 130;
-    ctx.strokeStyle = 'rgba(120,130,150,0.7)';
-    ctx.lineWidth = 3;
-    ctx.beginPath();
-    ctx.moveTo(bx, by); ctx.lineTo(bx, by + bh); ctx.lineTo(bx + bw, by + bh); ctx.lineTo(bx + bw, by);
-    ctx.stroke();
-    const ph = pH();
-    ctx.fillStyle = pHColor(ph) + 'aa';
-    ctx.fillRect(bx + 1, by + 30, bw - 2, bh - 32);
-
-    // pH readout big
-    ctx.fillStyle = 'rgba(0,0,0,0.5)';
-    ctx.fillRect(bx + 10, by + 50, bw - 20, 40);
-    ctx.fillStyle = '#fff';
-    ctx.font = 'bold 22px ui-monospace, Menlo, Consolas, monospace';
-    ctx.fillText(`pH = ${ph.toFixed(2)}`, bx + 20, by + 80);
-
-    ctx.fillStyle = 'rgba(120,130,150,0.85)';
-    ctx.font = 'bold 12px system-ui, -apple-system, Roboto, sans-serif';
-    ctx.fillText('Buffer beaker', bx, by - 8);
-
-    // Right panel: buffer titration curve (pH vs added acid/base)
-    const padX = halfW + 30, padY = 30;
-    const gW = W - padX - 30, gH = H - padY - 50;
-    ctx.strokeStyle = 'rgba(120,130,150,0.4)';
-    ctx.strokeRect(padX, padY, gW, gH);
-
-    const xRange = 0.5;
-    const x2 = (added) => padX + ((added + xRange) / (2 * xRange)) * gW;
-    const y2 = (p) => padY + gH - (p / 14) * gH;
-
-    // gridlines
-    ctx.strokeStyle = 'rgba(120,130,150,0.15)';
-    for (let p = 0; p <= 14; p += 2) {
-      ctx.beginPath(); ctx.moveTo(padX, y2(p)); ctx.lineTo(padX + gW, y2(p)); ctx.stroke();
-      ctx.fillStyle = 'rgba(120,130,150,0.7)';
-      ctx.font = '10px ui-monospace, Menlo, Consolas, monospace';
-      ctx.fillText(`${p}`, padX - 16, y2(p) + 3);
-    }
-    // zero line
-    ctx.strokeStyle = 'rgba(245,158,11,0.5)';
-    ctx.setLineDash([4, 4]);
-    ctx.beginPath();
-    ctx.moveTo(x2(0), padY); ctx.lineTo(x2(0), padY + gH);
-    ctx.stroke();
-    ctx.setLineDash([]);
-
-    // pKa line
-    ctx.strokeStyle = '#10b981';
-    ctx.setLineDash([3, 3]);
-    ctx.beginPath();
-    ctx.moveTo(padX, y2(params.pKa)); ctx.lineTo(padX + gW, y2(params.pKa));
-    ctx.stroke();
-    ctx.setLineDash([]);
-    ctx.fillStyle = '#10b981';
-    ctx.font = '11px ui-monospace, Menlo, Consolas, monospace';
-    ctx.fillText(`pKa = ${params.pKa.toFixed(2)}`, padX + 4, y2(params.pKa) - 4);
-
-    // Curve: vary "added" from -xRange to +xRange (strong acid vs base)
-    ctx.strokeStyle = '#0ea5e9';
-    ctx.lineWidth = 2.5;
-    ctx.beginPath();
-    for (let i = 0; i <= 200; i++) {
-      const added = -xRange + (i / 200) * (2 * xRange); // <0: strong acid, >0: strong base
-      const p = pHOf(params.HA, params.A, params.pKa, added < 0 ? -added : 0, added > 0 ? added : 0);
-      const sx = x2(added), sy = y2(Math.max(0, Math.min(14, p)));
-      if (i === 0) ctx.moveTo(sx, sy); else ctx.lineTo(sx, sy);
-    }
-    ctx.stroke();
-
-    // current point
-    const curAdded = params.addedBase - params.addedAcid;
-    ctx.fillStyle = '#ef4444';
-    ctx.beginPath();
-    ctx.arc(x2(curAdded), y2(ph), 6, 0, Math.PI * 2);
-    ctx.fill();
-
-    ctx.fillStyle = 'rgba(120,130,150,0.85)';
-    ctx.font = '11px system-ui, -apple-system, Roboto, sans-serif';
-    ctx.fillText('pH vs strong acid (left) / base (right) added', padX + 6, padY - 4);
-    ctx.fillText('M added →', padX + gW - 70, padY + gH + 14);
-  }
-
-  // controls
-  const haS = slider({ label: '[HA] (M)', min: 0.001, max: 1, step: 0.001, value: params.HA, format: (v) => v.toFixed(3),
-    onInput: (v) => { params.HA = v; } });
-  const aS = slider({ label: '[A⁻] (M)', min: 0.001, max: 1, step: 0.001, value: params.A, format: (v) => v.toFixed(3),
-    onInput: (v) => { params.A = v; } });
-  const pkaS = slider({ label: 'pKa', min: 1, max: 13, step: 0.05, value: params.pKa, format: (v) => v.toFixed(2),
-    onInput: (v) => { params.pKa = v; } });
-  const acidS = slider({ label: 'Strong acid added (M)', min: 0, max: 0.4, step: 0.001, value: params.addedAcid, format: (v) => v.toFixed(3),
-    onInput: (v) => { params.addedAcid = v; } });
-  const baseS = slider({ label: 'Strong base added (M)', min: 0, max: 0.4, step: 0.001, value: params.addedBase, format: (v) => v.toFixed(3),
-    onInput: (v) => { params.addedBase = v; } });
-  const presetRow = document.createElement('div');
-  presetRow.className = 'ctrl-row';
-  for (const [name, p] of [['Acetate (4.75)', { pKa: 4.75 }], ['Phosphate (7.21)', { pKa: 7.21 }], ['Ammonia (9.25)', { pKa: 9.25 }]]) {
-    const b = button({ label: name, onClick: () => { params.pKa = p.pKa; pkaS.value = p.pKa; } });
-    presetRow.appendChild(b.el);
-  }
-  const resetB = button({ label: 'Reset additions', onClick: () => { params.addedAcid = 0; params.addedBase = 0; acidS.value = 0; baseS.value = 0; } });
-
-  ctrlPanel.append(haS.el, aS.el, pkaS.el, acidS.el, baseS.el, presetRow, row(resetB));
-
-  // Lab — added strong acid/base vs buffer pH (Henderson-Hasselbalch, buffer capacity).
-  const lab = labPanel({
-    title: 'Buffer lab — pH vs added strong acid / base',
-    filename: 'buffer-ph-lab.csv',
-    columns: [
-      { key: 'pKa',   label: 'pKa',       format: (v) => v.toFixed(2) },
-      { key: 'HA',    label: '[HA]₀ (M)', format: (v) => v.toFixed(3) },
-      { key: 'A',     label: '[A⁻]₀ (M)', format: (v) => v.toFixed(3) },
-      { key: 'added', label: 'strong added (M, +base / −acid)', format: (v) => v.toFixed(3) },
-      { key: 'pH',    label: 'pH',        format: (v) => v.toFixed(2) },
+export function mount(root) {
+  return experiment(root, {
+    id: 'buffer-ph', model: mix, draw,
+    fields: [
+      choice('pair', L('Acid and its partner', 'Asam dan pasangannya'), NAMES),
+      { key: 'strength', label: L('Both together (mol/L)', 'Keduanya bersama (mol/L)'), value: '0.1', options: ['0.02', '0.1', '0.5'].map((v) => ({ value: v, label: L(v, v.replace('.', ',')) })) },
+      { ...range('share', L('Share of the base partner (%)', 'Bagian pasangan basa (%)'), 0, 100, 5, 50), format: String },
+      { ...range('added', L('Added to both beakers (1 mol/L)', 'Ditambahkan ke kedua gelas (1 mol/L)'), -20, 20, 0.5, 0), format: dose },
     ],
-    procedure: [
-      'Pick Acetate (pKa 4.75), set [HA] = [A⁻] = 0.100 M, no additions. Record — pH should equal pKa.',
-      'Add strong acid 0.020, 0.050, 0.080, 0.095 M (record each). How fast does pH fall as [A⁻] runs out?',
-      'Click "Reset additions", then add strong base 0.020, 0.050, 0.080, 0.095 M and record each.',
-      'Double the buffer: [HA] = [A⁻] = 0.200 M, add acid 0.080 M, record. Compare with the 0.100 M row — buffer capacity.',
-      'Switch to Phosphate (7.21) and repeat step 2. Plot pH vs added acid for both buffers.',
-    ],
-    predict: 'With [HA] = [A⁻] = 0.1 M, by how much will pH change when you add 0.05 M strong acid — about 0.5, about 1, or more?',
-    source: () => ({
-      pKa: params.pKa,
-      HA: params.HA,
-      A: params.A,
-      added: params.addedBase - params.addedAcid,
-      pH: pH(),
-    }),
+    describe: (s, r) => [[T('Buffer: pH ', 'Penyangga: pH ') + fmt(r.pH, 2), gold], [T('Pure water: pH ', 'Air murni: pH ') + fmt(r.water, 2), ink]],
+    note: L('Each beaker starts with 100 mL. Move the last slider to the left to add hydrochloric acid, to the right to add sodium hydroxide, always the same amount to both. An indicator colours the liquids. The bars show how much of the acid (red) and of its base partner (blue) is there now.', 'Setiap gelas mulai dengan 100 mL. Geser slider terakhir ke kiri untuk menambah asam klorida, ke kanan untuk natrium hidroksida, selalu sama banyak ke keduanya. Indikator mewarnai cairannya. Batang menunjukkan berapa banyak asam (merah) dan pasangan basanya (biru) sekarang.'),
+    lab: {
+      title: L('A liquid that defends its pH', 'Cairan yang mempertahankan pH-nya'),
+      predict: L('2 mL of acid turn pure water from pH 7 to 1.7. What will the same 2 mL do to the buffer: less, equally much or nothing?', '2 mL asam mengubah air murni dari pH 7 menjadi 1,7. Apa pengaruh 2 mL yang sama pada penyangga: lebih sedikit, sama besar, atau tidak ada?'),
+      procedure: [
+        L('Acetic acid and acetate, 0.1 mol/L, 50%. Record nothing added, then 1, 2, 3, 4, 5 and 6 mL HCl. When does the defence break down? Look at the bars.', 'Asam asetat dan asetat, 0,1 mol/L, 50%. Catat tanpa tambahan, lalu 1, 2, 3, 4, 5, dan 6 mL HCl. Kapan pertahanannya runtuh? Lihat batangnya.'),
+        L('Do the same with NaOH. Which partner is used up now?', 'Lakukan hal yang sama dengan NaOH. Pasangan mana yang habis sekarang?'),
+        L('Add 4 mL HCl at 0.02, 0.1 and 0.5 mol/L. What does a more concentrated buffer do better? Is its own pH different?', 'Tambahkan 4 mL HCl pada 0,02; 0,1; dan 0,5 mol/L. Apa kelebihan penyangga yang lebih pekat? Apakah pH awalnya berbeda?'),
+        L('Nothing added: record a share of 10, 25, 50, 75 and 90% at 0.5 mol/L. By how much does the pH change from 50% to 90%?', 'Tanpa tambahan: catat bagian 10, 25, 50, 75, dan 90% pada 0,5 mol/L. Berapa perubahan pH dari 50% ke 90%?'),
+        L('Find the pKa of X with a single measurement. Which share do you choose, and why?', 'Tentukan pKa X dengan satu pengukuran saja. Bagian berapa yang kamu pilih, dan mengapa?'),
+      ],
+      columns: [{ ...column('name', L('Pair', 'Pasangan')), format: String }, { ...column('strength', L('Together (mol/L)', 'Bersama (mol/L)')), format: (v) => fmt(v, 2) }, { ...column('share', L('Base partner (%)', 'Pasangan basa (%)')), format: String }, { ...column('added', L('Added (mL, − acid, + base)', 'Ditambahkan (mL, − asam, + basa)')), format: (v) => fmt(v, 1).replace('-', '−') }, { ...column('pH', L('pH of the buffer', 'pH penyangga')), format: (v) => fmt(v, 2) }, { ...column('water', L('pH of the water', 'pH air')), format: (v) => fmt(v, 2) }],
+      graph: { x: 'added', y: 'pH' },
+      measure: (s, r) => ({ name: PARTNERS[s.pair].join(' / '), strength: Number(s.strength), share: s.share, added: s.added, pH: r.pH, water: r.water }),
+      conclude: L('Where does the added acid go in a buffer? Which two things must you know to make a buffer with a wanted pH, and which decides how much it can take?', 'Ke mana asam yang ditambahkan pergi dalam penyangga? Dua hal apa yang harus diketahui untuk membuat penyangga dengan pH tertentu, dan apa yang menentukan daya tahannya?'),
+    },
   });
-  ctrlPanel.appendChild(lab.el);
-
-  const animator = loop(() => draw());
-  animator.start();
-  return () => { animator.stop(); cv.destroy(); };
 }

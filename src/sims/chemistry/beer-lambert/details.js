@@ -3,26 +3,26 @@
 export default {
   objectives: {
     en: [
-      'Apply A = ε · c · L (the Beer-Lambert law).',
-      'Recognize that absorbance is logarithmic in transmission.',
-      'Read the absorption spectrum of a sample at multiple wavelengths.',
+      'Find the wavelength at which a solution absorbs most, and explain its colour.',
+      'Show that absorbance, unlike the light lost, is proportional to concentration and path.',
+      'Determine an unknown concentration with a calibration line, and know its limits.',
     ],
     id: [
-      'Menerapkan A = ε · c · L (hukum Beer-Lambert).',
-      'Mengenali bahwa absorbansi bersifat logaritmik terhadap transmisi.',
-      'Membaca spektrum absorpsi sampel pada berbagai panjang gelombang.',
+      'Menemukan panjang gelombang yang paling banyak diserap larutan, dan menjelaskan warnanya.',
+      'Menunjukkan bahwa absorbansi, tidak seperti cahaya yang hilang, sebanding dengan konsentrasi dan lintasan.',
+      'Menentukan konsentrasi yang tidak diketahui dengan garis kalibrasi, dan mengetahui batasnya.',
     ],
   },
   tryThis: {
     en: [
-      'Double concentration — does absorbance double?',
-      'Tune wavelength to the sample\'s λ_max — does intensity drop fastest?',
-      'Halve path length — same effect as halving concentration?',
+      'Copper sulfate looks blue. At which wavelength does it take away most light? Can you see that light?',
+      'Permanganate, 0.2 mmol/L, 1 cm: compare 525 nm with 600 nm. Why is 600 nm a bad choice?',
+      'Yellow dye at 100 µmol/L: which share of red light (630 nm) gets through?',
     ],
     id: [
-      'Gandakan konsentrasi — apakah absorbansi juga ikut menggandakan?',
-      'Atur panjang gelombang ke λ_max sampel — apakah intensitas turun paling cepat?',
-      'Setengahkan panjang lintasan — efeknya sama dengan menyetengahkan konsentrasi?',
+      'Tembaga sulfat tampak biru. Pada panjang gelombang berapa ia paling banyak mengambil cahaya? Bisakah kamu melihat cahaya itu?',
+      'Permanganat, 0,2 mmol/L, 1 cm: bandingkan 525 nm dengan 600 nm. Mengapa 600 nm pilihan yang buruk?',
+      'Pewarna kuning 100 µmol/L: berapa bagian cahaya merah (630 nm) yang lolos?',
     ],
   },
 
@@ -31,15 +31,15 @@ export default {
     background: {
       en: [
         'A coloured solution looks coloured because it absorbs some wavelengths of light and lets others through. Potassium permanganate absorbs green light around 525 nm, so the light that reaches your eye is missing green and looks purple. When a beam of intensity I₀ passes through the solution, every thin layer removes the same fraction of whatever light reaches it, so the intensity falls exponentially with distance, not linearly. The fraction that gets through is the transmittance T = I/I₀, and the quantity that behaves simply is the absorbance, A = −log₁₀ T = log₁₀(I₀/I).',
-        'The Beer–Lambert law states that absorbance is proportional to how many absorbing molecules the beam meets: A = ε · c · L, where c is the molar concentration, L is the path length through the cuvette in centimetres, and ε (the molar absorptivity, in L mol⁻¹ cm⁻¹) measures how strongly one mole of that substance absorbs at that particular wavelength. ε depends on the substance and the wavelength, which is why each sample has its own absorption spectrum. The simulation models every sample\'s spectrum as a smooth peak centred on its λ_max, computes A = εcL, and then T = 10^−A to decide how much of the beam reaches the detector.',
-        'The three sliders are the three factors in the law. Doubling the concentration or doubling the path length doubles A, which drops the transmitted light by the same factor again: A = 1 lets 10% through, A = 2 lets 1% through, A = 3 only 0.1%. The wavelength slider moves along the spectrum; at λ_max the molar absorptivity is largest, so a given concentration produces the largest absorbance and a small change in concentration gives the biggest change in reading. Off the peak, ε is small and the same solution looks almost transparent to the beam. Hover over the spectrum to read A and ε at any wavelength, and use the lab panel to record A against c and confirm the straight line.',
-        'Several things are simplified. Real spectra are not perfect bell curves, and real ε values differ enormously between substances (the hydrated Cu²⁺ ion absorbs weakly, with ε around 12, while β-carotene exceeds 100 000), whereas the sim gives every sample the same peak height of 5000 so that the sliders behave comparably. Real instruments also deviate from the law at high absorbance (above roughly 1.5–2) because of stray light and because the beam is never perfectly single-wavelength, and the law assumes the molecules do not interact or react with each other as the concentration rises. Reflection and absorption by the cuvette walls are removed in practice by measuring a blank, which the sim takes for granted.',
+        'The Beer–Lambert law states that absorbance is proportional to how many absorbing particles the beam meets: A = ε · c · L, where c is the molar concentration, L is the path length through the cuvette in centimetres, and ε (the molar absorptivity, in L mol⁻¹ cm⁻¹) measures how strongly one mole of that substance absorbs at that particular wavelength. ε depends on the substance and the wavelength, which is why each sample has its own absorption spectrum.',
+        'Doubling the concentration or doubling the path length doubles A, which multiplies the transmitted share by itself: A = 1 lets 10% through, A = 2 lets 1% through, A = 3 only 0.1%. At λ_max the molar absorptivity is largest, so a small change in concentration gives the biggest change in the reading. Away from the peak ε is small, and the same solution is almost transparent to the beam. In practice you measure a few known solutions, draw the line of A against c, and read an unknown concentration from it.',
+        'The substances differ enormously. At its peak ε is about 12 for the copper(II) ion in water, 2,400 for permanganate, 28,000 for the yellow dye E102 and 130,000 for the blue dye E133, so micromoles of a dye are as easy to measure as millimoles of a copper salt. The simulation uses these rounded values, with every spectrum drawn as one smooth peak; real ones have shoulders and side peaks. It also has a flaw that real instruments share: about 0.1% of the light reaches the detector without passing through the solution. This stray light hardly matters at low absorbance, but above about 2 the line bends, and no solution can read more than 3.',
       ],
       id: [
         'Larutan tampak berwarna karena menyerap sebagian panjang gelombang cahaya dan meneruskan sisanya. Kalium permanganat menyerap cahaya hijau di sekitar 525 nm, sehingga cahaya yang sampai ke mata kehilangan hijaunya dan tampak ungu. Ketika berkas berintensitas I₀ melewati larutan, setiap lapisan tipis menyingkirkan fraksi yang sama dari cahaya yang mencapainya, sehingga intensitas turun secara eksponensial terhadap jarak, bukan linear. Fraksi yang lolos disebut transmitans T = I/I₀, dan besaran yang berperilaku sederhana adalah absorbansi, A = −log₁₀ T = log₁₀(I₀/I).',
-        'Hukum Beer–Lambert menyatakan bahwa absorbansi sebanding dengan banyaknya molekul penyerap yang ditemui berkas: A = ε · c · L, dengan c konsentrasi molar, L panjang lintasan melalui kuvet dalam sentimeter, dan ε (absorptivitas molar, dalam L mol⁻¹ cm⁻¹) mengukur seberapa kuat satu mol zat itu menyerap pada panjang gelombang tersebut. ε bergantung pada zat dan panjang gelombang, sehingga setiap sampel memiliki spektrum absorpsinya sendiri. Simulasi memodelkan spektrum setiap sampel sebagai puncak mulus yang berpusat di λ_maks, menghitung A = εcL, lalu T = 10^−A untuk menentukan seberapa banyak berkas yang mencapai detektor.',
-        'Ketiga slider adalah tiga faktor dalam hukum itu. Menggandakan konsentrasi atau menggandakan panjang lintasan menggandakan A, yang menurunkan cahaya terusan dengan faktor yang sama lagi: A = 1 meloloskan 10%, A = 2 meloloskan 1%, A = 3 hanya 0,1%. Slider panjang gelombang bergerak sepanjang spektrum; pada λ_maks absorptivitas molar paling besar, sehingga konsentrasi tertentu menghasilkan absorbansi terbesar dan perubahan kecil pada konsentrasi memberi perubahan pembacaan paling besar. Di luar puncak, ε kecil dan larutan yang sama tampak hampir tembus bagi berkas. Arahkan kursor ke spektrum untuk membaca A dan ε pada panjang gelombang mana pun, dan gunakan panel lab untuk mencatat A terhadap c lalu memastikan garis lurusnya.',
-        'Beberapa hal disederhanakan. Spektrum nyata bukan kurva lonceng sempurna, dan nilai ε nyata sangat berbeda antarzat (ion Cu²⁺ terhidrasi menyerap lemah, dengan ε sekitar 12, sedangkan β-karoten melebihi 100.000), sementara simulasi memberi semua sampel tinggi puncak yang sama, 5000, agar slider berperilaku sebanding. Instrumen nyata juga menyimpang dari hukum pada absorbansi tinggi (di atas kira-kira 1,5–2) karena cahaya sesatan dan karena berkas tidak pernah benar-benar satu panjang gelombang, dan hukum ini mengasumsikan molekul tidak saling berinteraksi atau bereaksi saat konsentrasi naik. Pemantulan dan penyerapan oleh dinding kuvet dalam praktik dihilangkan dengan mengukur blanko, yang di simulasi dianggap sudah dilakukan.',
+        'Hukum Beer–Lambert menyatakan bahwa absorbansi sebanding dengan banyaknya partikel penyerap yang ditemui berkas: A = ε · c · L, dengan c konsentrasi molar, L panjang lintasan melalui kuvet dalam sentimeter, dan ε (absorptivitas molar, dalam L mol⁻¹ cm⁻¹) mengukur seberapa kuat satu mol zat itu menyerap pada panjang gelombang tersebut. ε bergantung pada zat dan panjang gelombang, sehingga setiap sampel memiliki spektrum absorpsinya sendiri.',
+        'Menggandakan konsentrasi atau panjang lintasan menggandakan A, sehingga bagian cahaya yang lolos dikalikan dengan dirinya sendiri: A = 1 meloloskan 10%, A = 2 meloloskan 1%, A = 3 hanya 0,1%. Pada λ_maks absorptivitas molar paling besar, sehingga perubahan kecil pada konsentrasi memberi perubahan pembacaan paling besar. Di luar puncak ε kecil, dan larutan yang sama hampir tembus bagi berkas. Dalam praktik kamu mengukur beberapa larutan yang diketahui, menggambar garis A terhadap c, dan membaca konsentrasi yang tidak diketahui dari garis itu.',
+        'Zat-zat ini sangat berbeda. Pada puncaknya ε sekitar 12 untuk ion tembaga(II) dalam air, 2.400 untuk permanganat, 28.000 untuk pewarna kuning E102, dan 130.000 untuk pewarna biru E133, sehingga mikromol pewarna semudah milimol garam tembaga untuk diukur. Simulasi memakai nilai yang dibulatkan ini, dan setiap spektrum digambar sebagai satu puncak mulus; spektrum sungguhan memiliki bahu dan puncak samping. Simulasi juga memiliki kelemahan yang ada pada alat sungguhan: sekitar 0,1% cahaya mencapai detektor tanpa melewati larutan. Cahaya sesatan ini hampir tidak berpengaruh pada absorbansi rendah, tetapi di atas sekitar 2 garisnya melengkung, dan tidak ada larutan yang bisa terbaca lebih dari 3.',
       ],
     },
     figure: {
@@ -148,15 +148,87 @@ export default {
     },
     questions: {
       en: [
-        { q: 'A KMnO₄ solution in a 1.00 cm cuvette reads A = 0.60 at λ_max, where the sim\'s ε = 5000 L mol⁻¹ cm⁻¹. What is its concentration?', a: 'c = A / (ε · L) = 0.60 / (5000 × 1.00) = 1.2 × 10⁻⁴ mol/L. In the sim, setting c = 0.0001 M gives A = 0.50 and 0.00012 M gives 0.60.' },
+        { q: 'A KMnO₄ solution in a 1.00 cm cuvette reads A = 0.60 at λ_max, where ε = 2400 L mol⁻¹ cm⁻¹. What is its concentration?', a: 'c = A / (ε · L) = 0.60 / (2400 × 1.00) = 2.5 × 10⁻⁴ mol/L, or 0.25 mmol/L.' },
         { q: 'A sample has A = 2.0. What percentage of the light reaches the detector, and what would it be if the path length were halved?', a: 'T = 10^−2 = 0.01, so 1% of the light gets through. Halving L halves A to 1.0, and T = 10^−1 = 10%. Halving the path length lets ten times more light through, not twice as much.' },
         { q: 'Why do chemists measure at λ_max rather than at some other wavelength, given that the Beer–Lambert law holds at every wavelength?', a: 'At λ_max ε is largest, so the slope of A against c is steepest and small concentration differences give large, easily measured changes in A. The peak is also flat on top, so a small error in the set wavelength barely changes ε, whereas on the steep side of the peak the same error would shift the reading noticeably.' },
       ],
       id: [
-        { q: 'Larutan KMnO₄ dalam kuvet 1,00 cm terbaca A = 0,60 pada λ_maks, dengan ε simulasi = 5000 L mol⁻¹ cm⁻¹. Berapa konsentrasinya?', a: 'c = A / (ε · L) = 0,60 / (5000 × 1,00) = 1,2 × 10⁻⁴ mol/L. Di simulasi, mengatur c = 0,0001 M memberi A = 0,50 dan 0,00012 M memberi 0,60.' },
+        { q: 'Larutan KMnO₄ dalam kuvet 1,00 cm terbaca A = 0,60 pada λ_maks, dengan ε = 2400 L mol⁻¹ cm⁻¹. Berapa konsentrasinya?', a: 'c = A / (ε · L) = 0,60 / (2400 × 1,00) = 2,5 × 10⁻⁴ mol/L, atau 0,25 mmol/L.' },
         { q: 'Sebuah sampel memiliki A = 2,0. Berapa persen cahaya yang mencapai detektor, dan berapa jika panjang lintasannya disetengahkan?', a: 'T = 10^−2 = 0,01, jadi 1% cahaya lolos. Menyetengahkan L menyetengahkan A menjadi 1,0, dan T = 10^−1 = 10%. Menyetengahkan panjang lintasan meloloskan sepuluh kali lebih banyak cahaya, bukan dua kali.' },
         { q: 'Mengapa kimiawan mengukur pada λ_maks dan bukan pada panjang gelombang lain, padahal hukum Beer–Lambert berlaku pada setiap panjang gelombang?', a: 'Pada λ_maks ε paling besar, sehingga kemiringan A terhadap c paling curam dan perbedaan konsentrasi kecil memberi perubahan A yang besar dan mudah diukur. Puncaknya juga datar di atas, sehingga kesalahan kecil pada pengaturan panjang gelombang hampir tidak mengubah ε, sedangkan di sisi curam puncak kesalahan yang sama akan menggeser pembacaan secara nyata.' },
       ],
+    },
+    quiz: {
+      en: [
+        { q: 'Permanganate at 525 nm and 1 cm: 0.1 mmol/L lets 57.6% through. What about 0.2 mmol/L?', options: [
+          { text: '28.8%, half as much', why: 'Measure it. The second half of the particles meets light that is already weaker.' },
+          { text: 'About 33%, 57.6% of 57.6%', why: 'Yes. Every equal portion takes the same share of the light that is left.', right: true },
+          { text: '15.2%, because another 42.4% is lost', why: 'Then three portions would leave less than nothing.' },
+        ] },
+        { q: 'Permanganate absorbs green light most strongly. Which colour does its solution have?', options: [
+          { text: 'Green', why: 'Green is exactly what is missing behind the cuvette.' },
+          { text: 'Colourless', why: 'Then nothing visible would be absorbed.' },
+          { text: 'Purple, the mixture of what is left', why: 'Yes. Red and blue light still get through.', right: true },
+        ] },
+        { q: 'A water sample reads A = 0.45. Known solutions with 2, 4 and 6 mg/L read 0.30, 0.60 and 0.90. What is its concentration?', options: [
+          { text: '3 mg/L', why: 'Yes. 0.15 for each mg/L.', right: true },
+          { text: '4.5 mg/L', why: 'Look at the steps: 2 mg/L already read 0.30.' },
+          { text: 'It cannot be known without ε', why: 'The known solutions give you the line; ε is not needed.' },
+        ] },
+      ],
+      id: [
+        { q: 'Permanganat pada 525 nm dan 1 cm: 0,1 mmol/L meloloskan 57,6%. Bagaimana dengan 0,2 mmol/L?', options: [
+          { text: '28,8%, setengahnya', why: 'Ukurlah. Separuh partikel yang kedua bertemu cahaya yang sudah lebih lemah.' },
+          { text: 'Sekitar 33%, 57,6% dari 57,6%', why: 'Benar. Setiap porsi yang sama mengambil bagian yang sama dari cahaya yang tersisa.', right: true },
+          { text: '15,2%, karena 42,4% lagi hilang', why: 'Maka tiga porsi akan menyisakan kurang dari nol.' },
+        ] },
+        { q: 'Permanganat paling kuat menyerap cahaya hijau. Apa warna larutannya?', options: [
+          { text: 'Hijau', why: 'Justru hijau yang hilang di belakang kuvet.' },
+          { text: 'Tidak berwarna', why: 'Maka tidak ada cahaya tampak yang diserap.' },
+          { text: 'Ungu, campuran cahaya yang tersisa', why: 'Benar. Cahaya merah dan biru masih lolos.', right: true },
+        ] },
+        { q: 'Sampel air terbaca A = 0,45. Larutan yang diketahui, 2, 4, dan 6 mg/L, terbaca 0,30; 0,60; dan 0,90. Berapa konsentrasinya?', options: [
+          { text: '3 mg/L', why: 'Benar. 0,15 untuk setiap mg/L.', right: true },
+          { text: '4,5 mg/L', why: 'Perhatikan langkahnya: 2 mg/L sudah terbaca 0,30.' },
+          { text: 'Tidak bisa diketahui tanpa ε', why: 'Larutan yang diketahui sudah memberi garisnya; ε tidak diperlukan.' },
+        ] },
+      ],
+    },
+    teacher: {
+      en: {
+        goal: 'Pupils discover why absorbance is a useful quantity and use a calibration line, as laboratories do.',
+        time: '60 minutes',
+        before: 'Hold one, two and three sheets of coloured film against the light. Does every sheet take away the same amount or the same share?',
+        during: 'In the second step let pupils plot the light and the absorbance against concentration, and only then choose which is easier to use.',
+        after: 'Discuss the bend at high absorbance. What would a laboratory do with a sample that is too dark? (Dilute it or use a shorter path.)',
+        answers: [
+          'Permanganate absorbs most at 525 nm (green) and looks purple.',
+          'At 0.1, 0.2, 0.3 and 0.4 mmol/L: 57.6, 33.2, 19.1 and 11.1% light, absorbance 0.240, 0.479, 0.718 and 0.956.',
+          '0.5, 1, 2 and 4 cm with 0.1 mmol/L: 0.120, 0.240, 0.479 and 0.956. Only the product of concentration and path counts.',
+          '1 mmol/L with 4 cm reads 3.0 instead of 9.6: stray light of 0.1%.',
+          'Sports drink at 630 nm and 1 cm: 0.829. Blue dye: 0.519 at 4 and 0.778 at 6 µmol/L, so about 6.4 µmol/L or 5 mg/L.',
+          'Try this 1: 810 nm, invisible infrared. Try this 2: at 600 nm 97% gets through, so the reading hardly changes. Try this 3: practically all of it, 100.0%.',
+        ],
+        listen: '“Twice as much dye, half the light.” Ask for the light after a third and a fourth portion.',
+        oneDevice: 'Give each row one known blue solution to predict from the others’ readings. The class then votes on the sports drink before it is measured.',
+      },
+      id: {
+        goal: 'Siswa menemukan mengapa absorbansi berguna dan memakai garis kalibrasi, seperti di laboratorium.',
+        time: '60 menit',
+        before: 'Pegang satu, dua, dan tiga lembar plastik berwarna di depan cahaya. Apakah setiap lembar mengambil jumlah yang sama atau bagian yang sama?',
+        during: 'Pada langkah kedua, minta siswa membuat grafik cahaya dan absorbansi terhadap konsentrasi, baru kemudian memilih mana yang lebih mudah dipakai.',
+        after: 'Bahas lengkungan pada absorbansi tinggi. Apa yang dilakukan laboratorium jika sampelnya terlalu gelap? (Mengencerkannya atau memakai lintasan lebih pendek.)',
+        answers: [
+          'Permanganat paling banyak menyerap pada 525 nm (hijau) dan tampak ungu.',
+          'Pada 0,1; 0,2; 0,3; dan 0,4 mmol/L: cahaya 57,6; 33,2; 19,1; dan 11,1%, absorbansi 0,240; 0,479; 0,718; dan 0,956.',
+          '0,5; 1; 2; dan 4 cm dengan 0,1 mmol/L: 0,120; 0,240; 0,479; dan 0,956. Hanya hasil kali konsentrasi dan lintasan yang menentukan.',
+          '1 mmol/L dengan 4 cm terbaca 3,0, bukan 9,6: cahaya sesatan 0,1%.',
+          'Minuman olahraga pada 630 nm dan 1 cm: 0,829. Pewarna biru: 0,519 pada 4 dan 0,778 pada 6 µmol/L, jadi sekitar 6,4 µmol/L atau 5 mg/L.',
+          'Coba ini 1: 810 nm, inframerah yang tak terlihat. Coba ini 2: pada 600 nm 97% lolos, jadi pembacaannya hampir tidak berubah. Coba ini 3: praktis semuanya, 100,0%.',
+        ],
+        listen: '“Pewarna dua kali lipat, cahaya setengahnya.” Tanyakan cahaya setelah porsi ketiga dan keempat.',
+        oneDevice: 'Beri tiap baris satu larutan biru untuk diprediksi dari hasil baris lain. Lalu kelas menebak minuman olahraga sebelum diukur.',
+      },
     },
   },
 };

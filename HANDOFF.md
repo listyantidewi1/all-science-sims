@@ -540,3 +540,13 @@ Dewi warned that other agents might be working on this repo simultaneously and a
 5. Text corrected: the expanded octet is no longer explained with 3d orbitals; O₂ has two unpaired electrons, which a Lewis drawing does not show.
 6. Old links: free choice of two elements, the hydride chart (still in the figure of the lesson), hydrogen fluoride and the noble gases in Intermolecular Forces, and chains of eight carbons are gone. The lab tables have new storage names.
 7. Checked in tests/chemistry-measured-labs-6.spec.js. Counts: 182 complete, 116 labs without quiz or notes, 109 without a lab. Chemistry 35, 3, 7.
+
+### Chemistry labs, batch 7: Beer-Lambert, Buffer pH, Colligative Properties
+
+1. The last three; every chemistry lab now has a quiz and teacher notes. Seven chemistry lessons still have no lab. Biology (22 labs) is next.
+2. All three are rebuilt with model.js and lib/experiment.js.
+3. Faults found. All three labs had tables and procedures in English only. Beer-Lambert gave every substance the same invented absorptivity (5000) and printed it. Buffer pH drew the whole curve before any measurement and ignored the added volume. Colligative Properties printed all four results from the formula with i exactly 2 and 3.
+4. New: Beer-Lambert uses rounded real absorptivities, 0.1% stray light (so nothing reads above 3) and a sports drink with an unknown amount of E133. Buffer pH has a beaker of pure water beside the buffer, bars for both partners, dilution, and an unknown acid (formic). Colligative Properties starts from measured freezing points (rounded handbook values), and X is glucose.
+5. The same effective number of particles is used for boiling and osmosis; the lesson says so. The handbook values were entered from memory of the usual tables and agree with known points (NaCl 20% −16.5 °C); a chemist may want to compare them once.
+6. Old links: beta-carotene, chlorophyll and the red dye, the free pKa slider and the presets, molality and temperature sliders and the vapour pressure readout are gone. The lab tables have new storage names.
+7. Checked in tests/chemistry-measured-labs-7.spec.js. Counts: 185 complete, 113 labs without quiz or notes, 109 without a lab. Chemistry 38, 0, 7.

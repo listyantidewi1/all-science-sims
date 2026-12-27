@@ -1,280 +1,53 @@
-import { createCanvas, loop } from '../../../lib/canvas.js';
-import { slider, select, button, row } from '../../../lib/controls.js';
-import { hoverProbe, drawCrosshair } from '../../../lib/chart.js';
-import { dragHandle } from '../../../lib/handle.js';
-import { labPanel } from '../../../lib/lab.js';
+import { shine, amount, SAMPLES } from './model.js';
+import { experiment, L, T, fmt, range, choice, column, gold, ink, faint, grid } from '../../../lib/experiment.js';
 
-// Sample absorbance spectra — each sample has a peak at λ_max with width.
-const SAMPLES = {
-  cuso4:    { name: 'Copper(II) sulfate', peak: 800, sigma: 80,  baseColor: '#22d3ee' },
-  kmno4:    { name: 'Potassium permanganate', peak: 525, sigma: 25, baseColor: '#a855f7' },
-  beta:     { name: 'β-carotene', peak: 450, sigma: 35, baseColor: '#f59e0b' },
-  chloro:   { name: 'Chlorophyll a', peak: 660, sigma: 25, baseColor: '#10b981' },
-  food:     { name: 'Red food dye', peak: 510, sigma: 30, baseColor: '#ef4444' },
-};
+const NAMES = { kmno4: L('potassium permanganate', 'kalium permanganat'), cuso4: L('copper(II) sulfate', 'tembaga(II) sulfat'), yellow: L('yellow food dye (E102)', 'pewarna kuning (E102)'), blue: L('blue food dye (E133)', 'pewarna biru (E133)'), x: L('sports drink with E133', 'minuman olahraga dengan E133') };
+const UNIT = { kmno4: 'mmol/L', cuso4: 'mmol/L', yellow: 'µmol/L', blue: 'µmol/L', x: 'µmol/L' };
+const say = (v) => T(v.en, v.id), percent = (v) => fmt(v * 100, 1) + ' %';
+const RAINBOW = [[380, 110, 0, 190], [440, 50, 60, 255], [490, 0, 220, 240], [510, 0, 230, 90], [580, 250, 240, 0], [645, 255, 60, 30], [700, 200, 20, 20], [900, 90, 20, 30]];
+const shade = (wave, alpha = 1) => { const i = Math.max(1, RAINBOW.findIndex(([at]) => at >= wave)), [a, ...from] = RAINBOW[i - 1], [b, ...to] = RAINBOW[i], f = (wave - a) / (b - a); return `rgba(${from.map((v, k) => Math.round(v + (to[k] - v) * f)).join(',')},${alpha})`; };
 
-function molarAbsorptivity(sample, wl) {
-  // Gaussian-shaped ε(λ), peak ε ~ 5000 L mol-1 cm-1
-  return 5000 * Math.exp(-((wl - sample.peak) ** 2) / (2 * sample.sigma * sample.sigma));
+function draw({ w, h, line, dot, box, label, ctx }, s, r) {
+  const y = h * 0.25, path = 14 + Number(s.path) * Math.min(26, w * 0.055), x = w * 0.46 - path / 2, tall = h * 0.27, strength = Math.min(1, r.ideal * 0.4 / Math.max(0.05, Number(s.path)) + 0.12), beam = 12;
+  box(6, y - 20, w * 0.17, 40, '#27405c'); label(T('lamp', 'lampu'), 6 + w * 0.085, y, ink, 'center', 13);
+  const steps = 24, from = 6 + w * 0.17, end = w * 0.76; ctx.fillStyle = shade(s.wave, 0.9); ctx.fillRect(from, y - beam / 2, x - from, beam);
+  for (let i = 0; i < steps; i++) { ctx.fillStyle = shade(s.wave, 0.06 + 0.84 * 10 ** (-r.ideal * i / steps)); ctx.fillRect(x + path * i / steps, y - beam / 2, path / steps + 0.5, beam); }
+  ctx.fillStyle = shade(s.wave, 0.03 + 0.87 * r.share); ctx.fillRect(x + path, y - beam / 2, end - x - path, beam);
+  const top = amount(s) / (SAMPLES[s.sample].fixed ? 20 : { kmno4: 1, cuso4: 200, yellow: 100, blue: 20 }[s.sample]); ctx.fillStyle = `rgba(${r.color.join(',')},${0.08 + 0.6 * Math.sqrt(top) * Math.min(1, strength + 0.4)})`; ctx.fillRect(x, y - tall / 2 + 10, path, tall - 10);
+  line([[x, y - tall / 2], [x, y + tall / 2], [x + path, y + tall / 2], [x + path, y - tall / 2]], ink, 2.5); label(fmt(Number(s.path), s.path === '0.5' ? 1 : 0) + ' cm', x + path / 2, y + tall / 2 + 13, faint, 'center', 13);
+  box(end, y - 24, w * 0.22, 48, '#0a1420'); label(percent(r.share), end + w * 0.11, y, gold, 'center', w < 420 ? 15 : 19); label(T('light through', 'cahaya lolos'), end + w * 0.11, y + 37, faint, 'center', 12);
+  // The scan has no numbers: it shows only where the solution takes away most light.
+  const t = h * 0.56, b = h * 0.9, X = (wave) => 14 + (w - 28) * (wave - 380) / 520, waves = Array.from({ length: 105 }, (_, i) => 380 + 5 * i), scans = waves.map(r.scan), high = Math.max(...scans, 0.05);
+  for (const wave of waves) { ctx.fillStyle = shade(wave, 0.85); ctx.fillRect(X(wave), b, (w - 28) / 104 + 0.5, 6); }
+  line([[14, b], [w - 14, b]], grid, 1); line(waves.map((wave, i) => [X(wave), b - (b - t) * scans[i] / high]), ink, 2.5); line([[X(s.wave), t], [X(s.wave), b]], gold, 1.5, [4, 4]); dot(X(s.wave), b - (b - t) * r.A / high, 5, gold);
+  for (const wave of [400, 500, 600, 700, 800]) label(String(wave), X(wave), b + 17, faint, 'center', 12); label(T('absorbed', 'diserap'), 14, t - 9, faint, 'left', 12); label('nm', w - 14, t - 9, faint, 'right', 12);
 }
 
-// The spectrum runs a little past red light, so that copper(II)'s peak at 800 nm is on the chart.
-const WL_MIN = 380, WL_MAX = 860;
-
-function wlColor(wl) {
-  let r = 0, g = 0, b = 0;
-  if (wl >= 380 && wl < 440) { r = -(wl - 440) / 60; b = 1; }
-  else if (wl < 490) { g = (wl - 440) / 50; b = 1; }
-  else if (wl < 510) { g = 1; b = -(wl - 510) / 20; }
-  else if (wl < 580) { r = (wl - 510) / 70; g = 1; }
-  else if (wl < 645) { r = 1; g = -(wl - 645) / 65; }
-  else if (wl <= 780) { r = 1; }
-  else { r = 0.4; } // infrared: invisible, drawn as a dark red
-  return `rgb(${(r*255)|0},${(g*255)|0},${(b*255)|0})`;
-}
-
-export function mount(rootEl) {
-  const canvasWrap = document.createElement('div');
-  rootEl.appendChild(canvasWrap);
-  const ctrlPanel = document.createElement('div');
-  ctrlPanel.className = 'sim-controls';
-  rootEl.appendChild(ctrlPanel);
-
-  // On a phone 16:9 is too low for the lamp and the chart.
-  const cv = createCanvas(canvasWrap, { aspect: (canvasWrap.clientWidth || 600) < 560 ? 1 : 16 / 9 });
-  let chartRect = null;
-
-  const params = {
-    sample: 'kmno4',
-    wavelength: 525,    // nm
-    concentration: 0.0002, // M; gives A = 1 at the peak, well inside the chart
-    pathLength: 1.0,    // cm
-  };
-
-  function compute() {
-    const sample = SAMPLES[params.sample];
-    const eps = molarAbsorptivity(sample, params.wavelength);
-    const A = eps * params.concentration * params.pathLength;
-    const T = Math.pow(10, -A); // transmittance
-    return { A, T, eps };
-  }
-
-  function draw() {
-    const ctx = cv.ctx;
-    const W = cv.width, H = cv.height;
-    ctx.clearRect(0, 0, W, H);
-
-    const r = compute();
-    const sample = SAMPLES[params.sample];
-    const ink = getComputedStyle(cv.canvas).getPropertyValue('--color-fg').trim() || '#e5e7eb'; // readable in both themes
-
-    // Apparatus on top half: lamp → cuvette → detector → readouts
-    const appY = 50;
-    const appH = 80;
-    const k = Math.min(1, W / 530); // lamp, cell and detector fit side by side on a phone too
-    const lampX = 80 * k, cuvX = 220 * k, cuvW = 200 * k;
-    const detX = cuvX + cuvW + 30 * k;
-
-    // light beam
-    const beamColor = wlColor(params.wavelength);
-    ctx.fillStyle = beamColor;
-    ctx.globalAlpha = 1;
-    ctx.fillRect(lampX + 30, appY + appH / 2 - 8, cuvX - lampX - 30, 16);
-    // dim through cuvette
-    ctx.globalAlpha = r.T;
-    ctx.fillRect(cuvX + cuvW, appY + appH / 2 - 8, detX - cuvX - cuvW, 16);
-    ctx.globalAlpha = 1;
-
-    // cuvette
-    ctx.strokeStyle = '#cbd5e1';
-    ctx.lineWidth = 2;
-    ctx.strokeRect(cuvX, appY, cuvW, appH);
-    // colored solution: invert wavelength color (visible color is what isn't absorbed)
-    ctx.fillStyle = sample.baseColor;
-    ctx.globalAlpha = 0.15 + 0.75 * (1 - Math.exp(-params.concentration / 0.0008)); // deeper colour with more solute
-    ctx.fillRect(cuvX + 2, appY + 2, cuvW - 4, appH - 4);
-    ctx.globalAlpha = 1;
-
-    // path-length indicator
-    ctx.fillStyle = 'rgba(120,130,150,0.85)';
-    ctx.font = '11px system-ui, -apple-system, Roboto, sans-serif';
-    ctx.fillText(`L = ${params.pathLength.toFixed(2)} cm`, cuvX + 8, appY - 6);
-
-    // lamp icon
-    ctx.fillStyle = '#fbbf24';
-    ctx.beginPath(); ctx.arc(lampX, appY + appH / 2, 18, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = ink;
-    ctx.fillText('Lamp', lampX - 14, appY - 6);
-
-    // detector
-    ctx.fillStyle = '#1f2937';
-    ctx.fillRect(detX, appY, 40, appH);
-    ctx.strokeStyle = '#10b981';
-    ctx.strokeRect(detX, appY, 40, appH);
-    ctx.fillStyle = '#10b981';
-    ctx.fillRect(detX + 6, appY + appH - 8 - r.T * (appH - 16), 28, r.T * (appH - 16));
-
-    ctx.fillStyle = ink;
-    ctx.font = '11px system-ui, -apple-system, Roboto, sans-serif';
-    ctx.fillText('Detector', detX - 8, appY - 6);
-    ctx.fillText(`I/I₀ = ${(r.T * 100).toFixed(1)}%`, Math.min(detX - 8, W - 84), appY + appH + 16);
-
-    // Spectrum plot below
-    const sx = 60, sy = appY + appH + 60, sw = W - 90, sh = H - sy - 30;
-    chartRect = { x: sx, y: sy, w: sw, h: sh };
-    ctx.strokeStyle = 'rgba(120,130,150,0.4)';
-    ctx.strokeRect(sx, sy, sw, sh);
-    // Gradient: full visible range
-    for (let wl = WL_MIN; wl < WL_MAX; wl += 2) {
-      const xx = sx + ((wl - WL_MIN) / (WL_MAX - WL_MIN)) * sw;
-      ctx.fillStyle = wlColor(wl);
-      ctx.globalAlpha = 0.3;
-      ctx.fillRect(xx, sy, sw * 2 / (WL_MAX - WL_MIN), sh);
-    }
-    ctx.globalAlpha = 1;
-
-    // absorbance curve
-    ctx.strokeStyle = ink;
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    for (let wl = WL_MIN; wl <= WL_MAX; wl += 2) {
-      const eps = molarAbsorptivity(sample, wl);
-      const A = eps * params.concentration * params.pathLength;
-      const xx = sx + ((wl - WL_MIN) / (WL_MAX - WL_MIN)) * sw;
-      const yy = sy + sh - Math.min(A, 3) / 3 * sh;
-      if (wl === WL_MIN) ctx.moveTo(xx, yy);
-      else ctx.lineTo(xx, yy);
-    }
-    ctx.stroke();
-
-    // current wavelength marker
-    const cwx = sx + ((params.wavelength - WL_MIN) / (WL_MAX - WL_MIN)) * sw;
-    ctx.strokeStyle = '#ef4444';
-    ctx.lineWidth = 2;
-    ctx.beginPath(); ctx.moveTo(cwx, sy); ctx.lineTo(cwx, sy + sh); ctx.stroke();
-
-    ctx.fillStyle = 'rgba(120,130,150,0.85)';
-    ctx.font = '11px system-ui, -apple-system, Roboto, sans-serif';
-    ctx.fillText('Absorbance vs λ', sx, sy - 6);
-    ctx.fillText('λ (nm)', sx + sw - 60, sy + sh + 14);
-
-    // readout
-    cv.readout(8, 8, 280, 36);
-    ctx.fillStyle = '#fff';
-    ctx.font = 'bold 13px system-ui, -apple-system, Roboto, sans-serif';
-    ctx.fillText(`A = ε × c × L = ${r.A.toFixed(3)}`, 16, 26);
-    ctx.font = '11px ui-monospace, Menlo, Consolas, monospace';
-    ctx.fillText(`ε(${params.wavelength}) = ${r.eps.toFixed(0)} M⁻¹cm⁻¹`, 16, 40);
-
-    const probe = hover.get();
-    if (probe) drawCrosshair(ctx, probe, { bounds: { x: sx, y: sy, w: sw, h: sh }, color: '#fbbf24', label: probe.label });
-  }
-
-  // controls
-  const samSel = select({
-    label: 'Sample',
-    options: Object.entries(SAMPLES).map(([k, v]) => ({ value: k, label: v.name })),
-    value: params.sample,
-    onChange: (v) => { params.sample = v; },
-  });
-  const wlS = slider({
-    label: 'Wavelength (nm)', min: WL_MIN, max: WL_MAX, step: 1, value: params.wavelength,
-    onInput: (v) => { params.wavelength = v; },
-  });
-  const cS = slider({
-    label: 'Concentration (M)', min: 0, max: 0.005, step: 0.00001, value: params.concentration, format: (v) => v.toFixed(5),
-    onInput: (v) => { params.concentration = v; },
-  });
-  const lS = slider({
-    label: 'Path length (cm)', min: 0.1, max: 5, step: 0.05, value: params.pathLength, format: (v) => v.toFixed(2),
-    onInput: (v) => { params.pathLength = v; },
-  });
-  const peakB = button({ label: 'Tune to λ_max', primary: true, onClick: () => {
-    params.wavelength = SAMPLES[params.sample].peak;
-    wlS.value = params.wavelength;
-  } });
-
-  ctrlPanel.append(samSel.el, wlS.el, cS.el, lS.el, row(peakB));
-
-  // Lab — verify A = ε·c·L is linear in c at fixed λ_max.
-  const lab = labPanel({
-    title: 'Beer-Lambert lab — A vs concentration',
-    filename: 'beer-lambert-lab.csv',
-    columns: [
-      { key: 'sample', label: 'sample' },
-      { key: 'wl',     label: 'λ (nm)',     format: (v) => v.toFixed(0) },
-      { key: 'c',      label: 'c (M)',      format: (v) => v.toFixed(5) },
-      { key: 'L',      label: 'L (cm)',     format: (v) => v.toFixed(2) },
-      { key: 'eps',    label: 'ε (M⁻¹cm⁻¹)', format: (v) => v.toFixed(0) },
-      { key: 'A',      label: 'absorbance', format: (v) => v.toFixed(3) },
-      { key: 'T',      label: 'T = 10⁻ᴬ',   format: (v) => v.toFixed(3) },
+export function mount(root) {
+  const strength = (id, max, step, value) => ({ ...range(id, L(`Concentration (${UNIT[id]})`, `Konsentrasi (${UNIT[id]})`), 0, max, step, value), format: (v) => fmt(v, step < 1 ? id === 'blue' ? 1 : 2 : 0), visible: (s) => s.sample === id });
+  return experiment(root, {
+    id: 'beer-lambert', model: shine, draw,
+    fields: [
+      choice('sample', L('Solution', 'Larutan'), NAMES), strength('kmno4', 1, 0.02, 0.2), strength('cuso4', 200, 5, 50), strength('yellow', 100, 2, 20), strength('blue', 20, 0.4, 4),
+      { key: 'path', label: L('Path through the solution', 'Lintasan melalui larutan'), value: '1', options: ['0.5', '1', '2', '4'].map((v) => ({ value: v, label: L(v + ' cm', v.replace('.', ',') + ' cm') })) },
+      { ...range('wave', L('Wavelength (nm)', 'Panjang gelombang (nm)'), 380, 900, 5, 600), format: String },
     ],
-    procedure: [
-      'Pick KMnO₄, click "Tune to λ_max". Set L = 1 cm. Sweep c: 0.0001, 0.0002, 0.0003, 0.0004 M. Record.',
-      'Verify A is linear in c — that\'s Beer\'s law.',
-      'Now hold c = 0.0001 M and vary L: 0.5, 1, 2, 3 cm. A should also be linear in L (Lambert).',
-      'Off the absorption peak (e.g. 600 nm for KMnO₄), A is much smaller — ε depends on λ.',
-      'From any row at λ_max: solve for ε = A / (c·L). All these rows should give the same ε. Note: the sim gives every sample the same made-up peak, ε = 5000. Real peaks differ a lot: about 12 for CuSO₄, about 2400 for KMnO₄, over 100 000 for β-carotene.',
-    ],
-    predict: 'A 1.0 cm cell of CuSO₄ reads A = 0.5 at 800 nm. What is the concentration, using the sim\'s made-up ε = 5000? And with the real ε of about 12?',
-    source: () => {
-      const r = compute();
-      return {
-        sample: SAMPLES[params.sample].name,
-        wl: params.wavelength,
-        c: params.concentration,
-        L: params.pathLength,
-        eps: r.eps,
-        A: r.A,
-        T: r.T,
-      };
-    },
-  });
-  ctrlPanel.appendChild(lab.el);
-
-  // Hover any wavelength on the spectrum chart for an A and ε readout.
-  const hover = hoverProbe(cv.canvas, (sxh, syh) => {
-    if (!chartRect) return null;
-    const { x, y, w, h } = chartRect;
-    if (sxh < x || sxh > x + w || syh < y || syh > y + h) return null;
-    const wl = WL_MIN + ((sxh - x) / w) * (WL_MAX - WL_MIN);
-    const sample = SAMPLES[params.sample];
-    const eps = molarAbsorptivity(sample, wl);
-    const A = eps * params.concentration * params.pathLength;
-    return {
-      x: sxh,
-      y: y + h - Math.min(A, 3) / 3 * h,
-      label: [
-        `λ = ${wl.toFixed(0)} nm`,
-        `A = ${A.toFixed(3)}`,
-        `ε = ${eps.toFixed(0)}`,
+    describe: (s, r) => [[T('Light through: ', 'Cahaya lolos: ') + percent(r.share), gold], [T('Absorbance: ', 'Absorbansi: ') + fmt(r.A, 3), ink]],
+    note: L('Pure water in the same cuvette gives 100 %. Absorbance is −log₁₀ of the share that gets through. The white curve shows where the solution takes away most light; above 700 nm the light is invisible.', 'Air murni dalam kuvet yang sama memberi 100 %. Absorbansi adalah −log₁₀ dari bagian cahaya yang lolos. Kurva putih menunjukkan di mana larutan paling banyak mengambil cahaya; di atas 700 nm cahayanya tak terlihat.'),
+    lab: {
+      title: L('Measuring concentration with light', 'Mengukur konsentrasi dengan cahaya'),
+      predict: L('1 cm of a solution lets 40% of the light through. How much gets through 2 cm?', '1 cm larutan meloloskan 40% cahaya. Berapa yang lolos melalui 2 cm?'),
+      procedure: [
+        L('Permanganate, 0.2 mmol/L, 1 cm: move the wavelength until the least light gets through. Which colour is taken away, and which colour do you see?', 'Permanganat, 0,2 mmol/L, 1 cm: geser panjang gelombang sampai cahaya yang lolos paling sedikit. Warna apa yang diambil, dan warna apa yang kamu lihat?'),
+        L('Stay at this wavelength. Record 0.1, 0.2, 0.3 and 0.4 mmol/L. Which grows evenly: the light lost or the absorbance?', 'Tetap pada panjang gelombang ini. Catat 0,1; 0,2; 0,3; dan 0,4 mmol/L. Mana yang bertambah merata: cahaya yang hilang atau absorbansinya?'),
+        L('Keep 0.1 mmol/L and record 0.5, 1, 2 and 4 cm. What do concentration and path have in common?', 'Pertahankan 0,1 mmol/L dan catat 0,5; 1; 2; dan 4 cm. Apa persamaan konsentrasi dan lintasan?'),
+        L('Now 1 mmol/L with 4 cm. Is the absorbance ten times that of 0.1 mmol/L with 4 cm? Think of a little light that goes past the solution.', 'Sekarang 1 mmol/L dengan 4 cm. Apakah absorbansinya sepuluh kali absorbansi 0,1 mmol/L dengan 4 cm? Pikirkan sedikit cahaya yang tidak melewati larutan.'),
+        L('How much E133 is in the sports drink? Measure at the best wavelength and compare with known solutions of the blue dye. 1 µmol of E133 is 0.79 mg.', 'Berapa banyak E133 dalam minuman olahraga? Ukur pada panjang gelombang terbaik dan bandingkan dengan larutan pewarna biru yang diketahui. 1 µmol E133 adalah 0,79 mg.'),
       ],
-    };
+      columns: [{ ...column('name', L('Solution', 'Larutan')), format: String }, { ...column('c', L('Concentration', 'Konsentrasi')), format: (v) => typeof v === 'number' ? fmt(v, v < 10 && v % 1 ? 2 : 0) : v }, { ...column('unit', L('Unit', 'Satuan')), format: String }, { ...column('path', L('Path (cm)', 'Lintasan (cm)')), format: (v) => fmt(v, v % 1 ? 1 : 0) }, { ...column('wave', L('Wavelength (nm)', 'Panjang gelombang (nm)')), format: String }, { ...column('light', L('Light through (%)', 'Cahaya lolos (%)')), format: (v) => fmt(v, 1) }, { ...column('A', L('Absorbance', 'Absorbansi')), format: (v) => fmt(v, 3) }],
+      graph: { x: 'c', y: 'A' },
+      measure: (s, r) => ({ name: say(NAMES[s.sample]), c: s.sample === 'x' ? '?' : amount(s), unit: UNIT[s.sample], path: Number(s.path), wave: s.wave, light: r.share * 100, A: r.A }),
+      conclude: L('Why does a photometer show absorbance and not simply the light that is lost? Why should you not trust a very high absorbance?', 'Mengapa fotometer menampilkan absorbansi dan bukan sekadar cahaya yang hilang? Mengapa absorbansi yang sangat tinggi tidak bisa dipercaya?'),
+    },
   });
-  // Drag horizontally on the spectrum chart to set the working wavelength.
-  const drag = dragHandle(cv.canvas, {
-    sideways: true,
-    hitTest(sxh, syh) {
-      if (!chartRect) return null;
-      const { x, y, w, h } = chartRect;
-      return (sxh >= x && sxh <= x + w && syh >= y && syh <= y + h) ? 'wl' : null;
-    },
-    handles: () => {
-      if (!chartRect) return [];
-      const { x, y, w, h } = chartRect;
-      return [{ id: 'wl', x: x + ((params.wavelength - WL_MIN) / (WL_MAX - WL_MIN)) * w, y: y + h / 2, label: 'Wavelength marker' }];
-    },
-    onDrag(_id, sxh) {
-      if (!chartRect) return;
-      const wl = Math.max(WL_MIN, Math.min(WL_MAX, WL_MIN + ((sxh - chartRect.x) / chartRect.w) * (WL_MAX - WL_MIN)));
-      params.wavelength = Math.round(wl);
-      wlS.value = params.wavelength;
-    },
-    cursor: 'crosshair',
-    hoverCursor: 'ew-resize',
-  });
-
-  const animator = loop(() => draw());
-  animator.start();
-  return () => { animator.stop(); hover.destroy(); drag.destroy(); cv.destroy(); };
 }

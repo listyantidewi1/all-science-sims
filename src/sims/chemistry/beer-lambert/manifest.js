@@ -3,8 +3,8 @@ export default {
   subject: 'chemistry',
   title: { en: 'Beer-Lambert Spectroscopy', id: 'Spektroskopi Beer-Lambert' },
   description: {
-    en: 'Shine a beam of light through a colored solution and watch how much makes it through. Concentration, path length, and wavelength all change the absorbance — the principle behind every spectrophotometer.',
-    id: 'Sorotkan berkas cahaya melewati larutan berwarna dan amati seberapa banyak yang lolos. Konsentrasi, panjang lintasan, dan panjang gelombang semuanya mengubah absorbansi — prinsip di balik setiap spektrofotometer.',
+    en: 'Send light through coloured solutions and read how much gets through. Find the best wavelength, change concentration and path, and see why chemists use absorbance. Then measure how much blue dye is in a sports drink.',
+    id: 'Lewatkan cahaya melalui larutan berwarna dan baca berapa yang lolos. Cari panjang gelombang terbaik, ubah konsentrasi dan lintasan, dan lihat mengapa kimiawan memakai absorbansi. Lalu ukur berapa pewarna biru dalam minuman olahraga.',
   },
   details: () => import('./details.js'),
   topics: ['spectroscopy', 'analytical'],
