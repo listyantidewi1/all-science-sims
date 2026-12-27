@@ -37,7 +37,7 @@ Counts updated after the Mirrors, Bernoulli, Diffraction, Photoelectric and Doub
 |---|---:|---:|---:|
 | Physics | 71 | 0 | 0 |
 | Chemistry | 38 | 0 | 7 |
-| Biology | 30 | 10 | 11 |
+| Biology | 34 | 6 | 11 |
 | Earth and space | 14 | 7 | 8 |
 | Computer science | 7 | 18 | 15 |
 | Data science | 3 | 12 | 9 |
@@ -49,7 +49,7 @@ Counts updated after the Mirrors, Bernoulli, Diffraction, Photoelectric and Doub
 | Climate | 3 | 6 | 5 |
 | Psychology | 0 | 6 | 4 |
 | Cognitive science | 1 | 5 | 4 |
-| **Total** | **197** | **101** | **109** |
+| **Total** | **201** | **97** | **109** |
 
 Rebuild the work list from the current checkout. Each row carries the path, grades, next structural task, coverage flags and question counts. The two languages currently have 1,249 Challenge questions each. Count parity does not establish translation quality.
 

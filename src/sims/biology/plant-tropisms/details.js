@@ -2,28 +2,28 @@
 export default {
   objectives: {
     en: [
-      'Explain phototropism and gravitropism as differential growth caused by an uneven distribution of auxin (IAA) across the shoot or root.',
-      'Interpret the growth-rate vs auxin concentration curves to explain why extra auxin makes shoot cells elongate faster but inhibits root cells, so shoots bend up and towards light while roots bend down.',
-      'Design controlled experiments (tip removed, tip covered, chamber rotated) in the tradition of Darwin, Boysen-Jensen and Went, and measure bend angle as a quantitative response.',
+      'Find out by experiment which part of a seedling senses light and which part bends.',
+      'Show with jelly blocks that a substance from the tip, auxin, moves to the shaded side and makes it grow faster.',
+      'Use a measured line to find an unknown amount of auxin.',
+      'Explain why the same substance bends shoots up and roots down.',
     ],
     id: [
-      'Menjelaskan fototropisme dan gravitropisme sebagai pertumbuhan diferensial yang disebabkan oleh distribusi auksin (IAA) yang tidak merata pada batang atau akar.',
-      'Menafsirkan kurva laju tumbuh terhadap konsentrasi auksin untuk menjelaskan mengapa auksin tambahan membuat sel batang memanjang lebih cepat tetapi menghambat sel akar, sehingga batang membengkok ke atas dan ke arah cahaya sementara akar membengkok ke bawah.',
-      'Merancang percobaan terkontrol (ujung dibuang, ujung ditutup, kotak diputar) mengikuti tradisi Darwin, Boysen-Jensen, dan Went, serta mengukur sudut bengkok sebagai respons kuantitatif.',
+      'Mencari tahu lewat percobaan bagian kecambah mana yang merasakan cahaya dan bagian mana yang membengkok.',
+      'Menunjukkan dengan balok agar bahwa zat dari ujung, yaitu auksin, berpindah ke sisi teduh dan membuatnya tumbuh lebih cepat.',
+      'Memakai garis hasil pengukuran untuk menentukan jumlah auksin yang belum diketahui.',
+      'Menjelaskan mengapa zat yang sama membengkokkan batang ke atas dan akar ke bawah.',
     ],
   },
   tryThis: {
     en: [
-      'Drag the lamp to 90° (horizontal, on the right), press "Start 60 s trial" and read the bend angle at the end. Repeat at 60°, 30° and 0°. Plot bend angle against light angle.',
-      'Set the tip to "removed" and repeat the 90° trial. Then set it to "covered". Which treatment abolishes phototropism, and which still allows gravitropism?',
-      'Turn the lamp off and rotate the chamber to 90°. Which way do the shoot and the root bend, and which side of each organ shows the most auxin colour?',
-      'Watch the two markers on the growth-rate curve while the lamp is at 90°. The shaded side of the shoot has more auxin: is its marker higher or lower on the curve than the lit side? Now check the root markers during a rotation trial.',
+      'Lamp on the right, 100% of the time: compare the seedling with a dark cap and the one with a dark sleeve below the tip. Which one bends?',
+      'Blocks of jelly: compare 80 and 160 µg/L of auxin. Does twice as much bend the seedling twice as far?',
+      'Lay a seedling flat and take off its root cap. At 100% of the time, has the root still grown? Has it turned?',
     ],
     id: [
-      'Geser lampu ke 90° (mendatar, di kanan), tekan "Start 60 s trial" dan baca sudut bengkok di akhir. Ulangi pada 60°, 30°, dan 0°. Plot sudut bengkok terhadap sudut cahaya.',
-      'Atur ujung ke "removed" (dibuang) dan ulangi percobaan 90°. Lalu atur ke "covered" (ditutup). Perlakuan mana yang meniadakan fototropisme, dan mana yang masih membolehkan gravitropisme?',
-      'Matikan lampu dan putar kotak ke 90°. Ke arah mana batang dan akar membengkok, dan sisi mana dari tiap organ yang menunjukkan warna auksin paling banyak?',
-      'Amati dua penanda pada kurva laju tumbuh saat lampu di 90°. Sisi teduh batang memiliki lebih banyak auksin: apakah penandanya lebih tinggi atau lebih rendah pada kurva daripada sisi yang disinari? Sekarang periksa penanda akar saat percobaan rotasi.',
+      'Lampu di kanan, waktu 100%: bandingkan kecambah bertudung gelap dengan yang memakai selubung gelap di bawah ujung. Mana yang membengkok?',
+      'Balok agar: bandingkan auksin 80 dan 160 µg/L. Apakah dua kali lebih banyak membengkokkan kecambah dua kali lebih jauh?',
+      'Rebahkan kecambah dan lepaskan tudung akarnya. Pada waktu 100%, apakah akarnya tetap tumbuh? Apakah akarnya berbelok?',
     ],
   },
 
@@ -31,15 +31,15 @@ export default {
     background: {
       en: [
         'Plants cannot move from place to place, but they can grow in a chosen direction. A growth response to a directional stimulus is a tropism: positive if the organ grows towards the stimulus, negative if away. Shoots show positive phototropism (towards light) and negative gravitropism (away from gravity); roots show positive gravitropism and are usually indifferent or weakly negative to light. Bending is produced by differential growth: cells on one side of the organ elongate faster than cells on the other, so the longer side ends up on the outside of the curve.',
-        'The signal is the hormone auxin, indole-3-acetic acid (IAA), made in the shoot tip and transported down the stem. In 1880 Charles Darwin showed that covering the tip of a grass seedling stopped it bending towards light although the tip itself does not bend. In 1913 Boysen-Jensen found the signal could pass through a gelatin block but not a mica barrier, so it was a diffusible chemical, and in 1926 Frits Went collected it in agar blocks and showed that placing a block on one side of a decapitated seedling made it bend the other way. In the simulation the shaded side of the shoot is drawn in magenta in proportion to its auxin level: with the lamp at 90° about 70 % of the auxin ends up on the shaded side, which then grows faster and swings the tip towards the lamp. Removing the tip removes the auxin source and the bending; covering the tip with an opaque cap stops phototropism but leaves gravitropism.',
-        'Why does the same hormone make roots bend the opposite way? The answer is in the dose–response curve shown on the right of the sim. Shoot cells elongate fastest at roughly 10⁻⁶ to 10⁻⁵ mol/L IAA and are only inhibited above about 10⁻⁴. Root cells are far more sensitive: their optimum is near 10⁻¹⁰ mol/L and concentrations above 10⁻⁹ inhibit elongation. When a plant is laid on its side, starch-filled statoliths settle on the lower side of the cells and auxin is redirected there in both organs. In the shoot the lower side therefore grows faster and the tip curves upward; in the root the lower side is inhibited, the upper side outgrows it and the tip curves downward.',
-        'Real bending takes hours (a maize coleoptile reaches about 30° after 2–3 hours in unilateral light), so one simulated second stands for roughly ten minutes. The chamber-rotation slider lets you compare phototropism and gravitropism directly, and when both act at once the shoot settles at a compromise angle between “up” and “towards the lamp”. The 60-second trial button standardises the measurement so you can plot bend angle against light angle, or against treatment, in the lab table.',
+        'The signal is the hormone auxin, indole-3-acetic acid (IAA), made in the shoot tip and transported down the stem. In 1880 Charles Darwin and his son Francis showed that covering the tip of a grass seedling stopped it bending towards light, although the bend is made lower down. In 1913 Boysen-Jensen found that the signal could pass through jelly, but not through a thin plate of mica: a plate in the shaded half stopped the bending, a plate in the lit half did not. So something travels down on the shaded side. In the late 1920s Frits Went caught it in blocks of agar jelly. A block on one half of a cut seedling made that half grow faster, and the bend was in proportion to the auxin. From a tip lit on one side about two thirds of the auxin came out on the shaded side.',
+        'Why does the same hormone make roots bend the opposite way? The answer is in the curves of the figure. Shoot cells grow fastest at roughly 10⁻⁶ to 10⁻⁵ mol/L of auxin. Root cells are far more sensitive: amounts that help a shoot slow a root down. When a plant is laid on its side, starch grains (statoliths) sink to the lower side of special cells. In the root these cells lie in the root cap. Auxin is then sent to the lower side in both organs. In the shoot the lower side grows faster and the tip curves upwards; in the root the lower side is slowed, the upper side outgrows it and the tip curves downwards.',
+        'Real bending takes hours. The sim works out the angles from a few numbers: a shoot 1.5 mm thick that grows 1 mm in an hour, two thirds of the auxin on the shaded or lower side, and growth in proportion to auxin. As the shoot turns towards the lamp, less light falls on it from the side, and gravity begins to pull the auxin back, so the bend slows down. This is a simplified model. Real seedlings start only after some minutes, they differ from each other, and the exact angles depend on the plant, the light and the temperature. The experiments with cap, jelly and plates are drawn as clear yes or no results.',
       ],
       id: [
         'Tumbuhan tidak dapat berpindah tempat, tetapi dapat tumbuh ke arah yang dipilih. Respons tumbuh terhadap rangsang berarah disebut tropisme: positif jika organ tumbuh menuju rangsang, negatif jika menjauh. Batang menunjukkan fototropisme positif (menuju cahaya) dan gravitropisme negatif (menjauhi gravitasi); akar menunjukkan gravitropisme positif dan biasanya acuh atau sedikit negatif terhadap cahaya. Pembengkokan dihasilkan oleh pertumbuhan diferensial: sel di satu sisi organ memanjang lebih cepat daripada sel di sisi lain, sehingga sisi yang lebih panjang berada di luar lengkungan.',
-        'Sinyalnya adalah hormon auksin, asam indol-3-asetat (IAA), yang dibuat di ujung batang dan diangkut turun sepanjang batang. Pada 1880 Charles Darwin menunjukkan bahwa menutup ujung kecambah rumput menghentikan pembengkokan ke arah cahaya meskipun ujungnya sendiri tidak membengkok. Pada 1913 Boysen-Jensen menemukan sinyal dapat melewati blok gelatin tetapi tidak melewati penghalang mika, jadi sinyal itu zat kimia yang dapat berdifusi, dan pada 1926 Frits Went mengumpulkannya dalam blok agar dan menunjukkan bahwa menempelkan blok di satu sisi kecambah yang dipotong ujungnya membuatnya membengkok ke sisi lain. Dalam simulasi, sisi teduh batang digambar magenta sebanding dengan kadar auksinnya: dengan lampu di 90° sekitar 70 % auksin berakhir di sisi teduh, yang lalu tumbuh lebih cepat dan mengayunkan ujung menuju lampu. Membuang ujung menghilangkan sumber auksin dan pembengkokan; menutup ujung dengan tudung buram menghentikan fototropisme tetapi menyisakan gravitropisme.',
-        'Mengapa hormon yang sama membuat akar membengkok ke arah berlawanan? Jawabannya ada pada kurva dosis–respons di sisi kanan simulasi. Sel batang memanjang paling cepat pada kira-kira 10⁻⁶ sampai 10⁻⁵ mol/L IAA dan baru terhambat di atas sekitar 10⁻⁴. Sel akar jauh lebih peka: optimumnya dekat 10⁻¹⁰ mol/L dan konsentrasi di atas 10⁻⁹ menghambat pemanjangan. Ketika tumbuhan direbahkan, statolit berisi pati mengendap di sisi bawah sel dan auksin dialihkan ke sana pada kedua organ. Pada batang sisi bawah karenanya tumbuh lebih cepat dan ujung melengkung ke atas; pada akar sisi bawah terhambat, sisi atas tumbuh melebihinya dan ujung melengkung ke bawah.',
-        'Pembengkokan nyata memakan waktu berjam-jam (koleoptil jagung mencapai sekitar 30° setelah 2–3 jam dalam cahaya satu sisi), jadi satu detik simulasi mewakili kira-kira sepuluh menit. Penggeser rotasi kotak memungkinkanmu membandingkan fototropisme dan gravitropisme secara langsung, dan ketika keduanya bekerja bersamaan batang menetap pada sudut kompromi antara “ke atas” dan “menuju lampu”. Tombol percobaan 60 detik membakukan pengukuran sehingga kamu dapat memplot sudut bengkok terhadap sudut cahaya, atau terhadap perlakuan, dalam tabel lab.',
+        'Sinyalnya adalah hormon auksin, asam indol-3-asetat (IAA), yang dibuat di ujung batang dan diangkut turun sepanjang batang. Pada 1880 Charles Darwin dan putranya, Francis, menunjukkan bahwa menutup ujung kecambah rumput menghentikan pembengkokan ke arah cahaya, padahal bengkoknya terjadi lebih ke bawah. Pada 1913 Boysen-Jensen menemukan bahwa sinyal itu dapat melewati agar, tetapi tidak dapat menembus pelat mika tipis: pelat di separuh sisi teduh menghentikan pembengkokan, pelat di separuh sisi terang tidak. Jadi ada sesuatu yang turun di sisi teduh. Pada akhir 1920-an Frits Went menangkapnya di dalam balok agar. Balok di separuh kecambah yang dipotong membuat separuh itu tumbuh lebih cepat, dan bengkoknya sebanding dengan auksinnya. Dari ujung yang disinari dari satu sisi, sekitar dua pertiga auksin keluar di sisi teduh.',
+        'Mengapa hormon yang sama membuat akar membengkok ke arah berlawanan? Jawabannya ada pada kurva di gambar. Sel batang tumbuh paling cepat pada kira-kira 10⁻⁶ sampai 10⁻⁵ mol/L auksin. Sel akar jauh lebih peka: jumlah yang membantu batang justru memperlambat akar. Ketika tumbuhan direbahkan, butir pati (statolit) tenggelam ke sisi bawah sel-sel khusus. Pada akar sel-sel ini berada di tudung akar. Auksin lalu dikirim ke sisi bawah pada kedua organ. Pada batang sisi bawah tumbuh lebih cepat dan ujungnya melengkung ke atas; pada akar sisi bawah diperlambat, sisi atas tumbuh melebihinya, dan ujungnya melengkung ke bawah.',
+        'Pembengkokan nyata memakan waktu berjam-jam. Simulasi menghitung sudutnya dari beberapa angka: batang setebal 1,5 mm yang tumbuh 1 mm dalam satu jam, dua pertiga auksin di sisi teduh atau sisi bawah, dan pertumbuhan yang sebanding dengan auksin. Saat batang berbelok ke arah lampu, makin sedikit cahaya yang mengenainya dari samping, dan gravitasi mulai menarik auksin kembali, sehingga pembengkokannya melambat. Ini model yang disederhanakan. Kecambah nyata baru mulai setelah beberapa menit, berbeda satu sama lain, dan sudut tepatnya bergantung pada jenis tumbuhan, cahaya, dan suhu. Percobaan dengan tudung, agar, dan pelat digambarkan sebagai hasil ya atau tidak yang jelas.',
       ],
     },
     figure: {
@@ -137,13 +137,13 @@ export default {
       en: [
         ['The plant bends because its cells move or lean towards the light.', 'Cells do not move. The shaded side simply grows longer than the lit side, and the longer side ends up on the outside of the bend.'],
         ['Auxin always makes plant cells grow faster.', 'It depends on the organ and the dose. Root cells are about 10 000 times more sensitive than shoot cells, so the auxin concentration that stimulates a shoot inhibits a root. That is why roots bend down and shoots up.'],
-        ['Light is what makes the stem grow.', 'In the sim the tip-covered seedling still grows and still responds to gravity; light only directs where auxin goes. Seedlings in the dark actually grow taller (etiolation).'],
+        ['Light is what makes the stem grow.', 'In the sim the seedling with a dark cap grows just as much, but straight up; light only directs where auxin goes. Seedlings in the dark actually grow taller (etiolation).'],
         ['The tip bends because that is where the light hits.', 'The tip senses light but the bending happens in the growing zone below it. Darwin showed this by covering only the tip, which stopped the bending lower down.'],
       ],
       id: [
         ['Tumbuhan membengkok karena selnya bergerak atau condong ke arah cahaya.', 'Sel tidak bergerak. Sisi teduh hanya tumbuh lebih panjang daripada sisi yang disinari, dan sisi yang lebih panjang berada di luar lengkungan.'],
         ['Auksin selalu membuat sel tumbuhan tumbuh lebih cepat.', 'Tergantung organ dan dosisnya. Sel akar sekitar 10.000 kali lebih peka daripada sel batang, sehingga konsentrasi auksin yang merangsang batang justru menghambat akar. Itulah sebabnya akar membengkok ke bawah dan batang ke atas.'],
-        ['Cahaya adalah yang membuat batang tumbuh.', 'Dalam simulasi kecambah yang ujungnya ditutup tetap tumbuh dan tetap merespons gravitasi; cahaya hanya mengarahkan ke mana auksin pergi. Kecambah di tempat gelap justru tumbuh lebih tinggi (etiolasi).'],
+        ['Cahaya adalah yang membuat batang tumbuh.', 'Dalam simulasi kecambah bertudung gelap tumbuh sama banyak, tetapi lurus ke atas; cahaya hanya mengarahkan ke mana auksin pergi. Kecambah di tempat gelap justru tumbuh lebih tinggi (etiolasi).'],
         ['Ujung membengkok karena di sanalah cahaya mengenai.', 'Ujung merasakan cahaya tetapi pembengkokan terjadi di zona tumbuh di bawahnya. Darwin menunjukkannya dengan menutup hanya ujungnya, yang menghentikan pembengkokan di bagian bawah.'],
       ],
     },
@@ -165,17 +165,91 @@ export default {
     },
     questions: {
       en: [
-        { q: 'With the lamp at 90° the sim shows auxin 70 % on the left side and 30 % on the right. Which side is the lamp on, and which way will the shoot bend? Explain the mechanism.', a: 'The lamp is on the right: light drives auxin to the shaded (left) side. Auxin at shoot concentrations stimulates elongation, so the left side grows faster and the shoot bends to the right, towards the lamp.' },
-        { q: 'A seedling with its tip removed is lit from one side for 60 s of simulated time and shows a bend of 0°. A seedling with its tip covered by foil also shows 0° to light but bends when the chamber is rotated. What do the two results tell you?', a: 'Removing the tip removes the auxin source, so there is no differential growth at all. Covering the tip leaves the auxin supply intact but blocks light perception, so phototropism is lost while gravity (sensed in the growing zone and root tip by statoliths) still redistributes auxin and causes bending. The light sensor is in the tip and the chemical signal comes from the tip.' },
+        { q: 'Went caught the auxin from the two halves of a tip that was lit from one side. The left block got 57 parts and the right block 27. On which side was the lamp, and which way does such a shoot bend?', a: 'The lamp was on the right: more auxin comes out on the shaded side, here the left. Auxin makes the cells of a shoot grow longer, so the left side grows faster and the shoot bends to the right, towards the lamp.' },
+        { q: 'A seedling without its tip and a seedling with a dark cap both stay straight beside a lamp. Yet the two results mean different things. Explain.', a: 'Without its tip the seedling has hardly any auxin: it almost stops growing, so it cannot bend. With the cap it still grows normally, but the tip cannot sense the lamp, so the auxin comes down equally on both sides. The tip is both the eye and the source of the signal.' },
         { q: 'Use the growth-rate curve to explain why a seedling laid horizontally bends its shoot up but its root down, even though auxin collects on the lower side of both.', a: 'The lower side of both organs receives more auxin. In the shoot the concentration (~10⁻⁶ mol/L) lies on the rising part of the shoot curve, so the lower side grows faster and pushes the tip upward. In the root the concentration (~10⁻¹⁰ to 10⁻⁹ mol/L) is above the root optimum, so the lower side is inhibited, the upper side grows faster and the tip turns downward.' },
-        { q: 'In the sim the bend angle after 60 s at a light angle of 30° is smaller than at 90°. Why, and why does the angle stop increasing after a long time at 90°?', a: 'The amount of auxin redistribution depends on how far the light direction departs from the shoot axis, so a lamp nearly overhead produces only a small asymmetry. As the shoot bends towards the lamp the angle between the light and the shoot shrinks, the asymmetry fades, and growth becomes equal on both sides, so the bend saturates near the light direction.' },
+        { q: 'In the sim a shoot bends 28.6° in the first 90 minutes beside a lamp, but only 11.6° more in the next 90. Why does it slow down?', a: 'As the shoot turns towards the lamp, the light meets its tip more from the front and less from the side, so the difference in auxin shrinks. At the same time the shoot is no longer upright, and gravity sends auxin to its lower side, which works against the bend.' },
       ],
       id: [
-        { q: 'Dengan lampu di 90° simulasi menunjukkan auksin 70 % di sisi kiri dan 30 % di sisi kanan. Di sisi mana lampunya, dan ke mana batang akan membengkok? Jelaskan mekanismenya.', a: 'Lampu di sebelah kanan: cahaya mendorong auksin ke sisi teduh (kiri). Auksin pada konsentrasi batang merangsang pemanjangan, sehingga sisi kiri tumbuh lebih cepat dan batang membengkok ke kanan, menuju lampu.' },
-        { q: 'Kecambah yang ujungnya dibuang disinari dari satu sisi selama 60 s waktu simulasi dan menunjukkan bengkok 0°. Kecambah yang ujungnya ditutup kertas timah juga menunjukkan 0° terhadap cahaya tetapi membengkok ketika kotak diputar. Apa yang ditunjukkan kedua hasil itu?', a: 'Membuang ujung menghilangkan sumber auksin, sehingga tidak ada pertumbuhan diferensial sama sekali. Menutup ujung menyisakan pasokan auksin tetapi menghalangi penerimaan cahaya, sehingga fototropisme hilang sementara gravitasi (dirasakan di zona tumbuh dan ujung akar oleh statolit) tetap mendistribusikan ulang auksin dan menyebabkan pembengkokan. Sensor cahaya ada di ujung dan sinyal kimianya berasal dari ujung.' },
+        { q: 'Went menangkap auksin dari dua paruh ujung yang disinari dari satu sisi. Balok kiri mendapat 57 bagian dan balok kanan 27. Di sisi mana lampunya, dan ke mana batang seperti itu membengkok?', a: 'Lampunya di kanan: lebih banyak auksin keluar di sisi teduh, di sini sisi kiri. Auksin membuat sel batang tumbuh lebih panjang, sehingga sisi kiri tumbuh lebih cepat dan batang membengkok ke kanan, ke arah lampu.' },
+        { q: 'Kecambah tanpa ujung dan kecambah bertudung gelap sama-sama tetap lurus di samping lampu. Namun kedua hasil itu berbeda artinya. Jelaskan.', a: 'Tanpa ujung, kecambah hampir tidak punya auksin: pertumbuhannya hampir berhenti, sehingga tidak dapat membengkok. Dengan tudung, kecambah tetap tumbuh normal, tetapi ujungnya tidak dapat merasakan lampu, sehingga auksin turun sama banyak di kedua sisi. Ujung adalah mata sekaligus sumber sinyalnya.' },
         { q: 'Gunakan kurva laju tumbuh untuk menjelaskan mengapa kecambah yang direbahkan membengkokkan batang ke atas tetapi akar ke bawah, padahal auksin terkumpul di sisi bawah keduanya.', a: 'Sisi bawah kedua organ menerima lebih banyak auksin. Pada batang konsentrasinya (~10⁻⁶ mol/L) berada di bagian naik kurva batang, sehingga sisi bawah tumbuh lebih cepat dan mendorong ujung ke atas. Pada akar konsentrasinya (~10⁻¹⁰ sampai 10⁻⁹ mol/L) berada di atas optimum akar, sehingga sisi bawah terhambat, sisi atas tumbuh lebih cepat dan ujung berbalik ke bawah.' },
-        { q: 'Dalam simulasi sudut bengkok setelah 60 s pada sudut cahaya 30° lebih kecil daripada pada 90°. Mengapa, dan mengapa sudut berhenti bertambah setelah lama di 90°?', a: 'Besarnya redistribusi auksin bergantung pada seberapa jauh arah cahaya menyimpang dari sumbu batang, sehingga lampu yang hampir tepat di atas hanya menghasilkan asimetri kecil. Saat batang membengkok menuju lampu, sudut antara cahaya dan batang mengecil, asimetri memudar, dan pertumbuhan menjadi sama di kedua sisi, sehingga pembengkokan jenuh di dekat arah cahaya.' },
+        { q: 'Dalam simulasi batang membengkok 28,6° dalam 90 menit pertama di samping lampu, tetapi hanya 11,6° lagi dalam 90 menit berikutnya. Mengapa melambat?', a: 'Saat batang berbelok ke arah lampu, cahaya makin mengenai ujungnya dari depan dan makin sedikit dari samping, sehingga perbedaan auksinnya mengecil. Pada saat yang sama batang tidak lagi tegak, dan gravitasi mengirim auksin ke sisi bawahnya, yang melawan pembengkokan.' },
       ],
+    },
+    quiz: {
+      en: [
+        { q: 'In the sim a plate in the shaded half stops the bending, but a plate in the lit half does not. What does this show?', options: [
+          { text: 'The plate in the lit half lets light through', why: 'Light is not the point here: the tip above both plates is lit in the same way.' },
+          { text: 'The signal for bending travels down on the shaded side', why: 'Blocked there, it cannot reach the cells that should grow faster.', right: true },
+          { text: 'The lit side pulls the shoot over', why: 'Then the plate in the lit half would have changed the bend.' },
+        ] },
+        { q: 'A block with 40 µg/L of auxin bends the seedling by 6.4°. An unknown block bends it by 12.8°. How much auxin does it hold?', options: [
+          { text: '80 µg/L', why: 'Twice the angle, twice the auxin, as long as the graph is straight. It is straight up to 100 µg/L.', right: true },
+          { text: '46.4 µg/L', why: 'Only the angle grew by 6.4. It must be compared as a ratio.' },
+          { text: '160 µg/L', why: 'At 160 µg/L the bend is about 19.6°, near its limit.' },
+        ] },
+        { q: 'A pot falls over on a dark balcony. Two days later the stem points up again. Which side of the stem grew faster?', options: [
+          { text: 'The upper side', why: 'Then the tip would be pushed down. That is what happens in the root.' },
+          { text: 'Both sides alike, the stem looks for light', why: 'It was dark. Equal growth keeps a stem straight.' },
+          { text: 'The lower side', why: 'Gravity sends auxin there, and in a stem auxin speeds up growth.', right: true },
+        ] },
+      ],
+      id: [
+        { q: 'Dalam simulasi pelat di separuh sisi teduh menghentikan pembengkokan, tetapi pelat di separuh sisi terang tidak. Apa yang ditunjukkannya?', options: [
+          { text: 'Pelat di sisi terang meneruskan cahaya', why: 'Bukan cahaya yang menentukan di sini: ujung di atas kedua pelat disinari dengan cara yang sama.' },
+          { text: 'Sinyal untuk membengkok turun di sisi teduh', why: 'Jika terhalang di sana, sinyal tidak sampai ke sel yang seharusnya tumbuh lebih cepat.', right: true },
+          { text: 'Sisi terang menarik batang', why: 'Jika begitu, pelat di sisi terang akan mengubah bengkoknya.' },
+        ] },
+        { q: 'Balok dengan auksin 40 µg/L membengkokkan kecambah 6,4°. Balok yang tidak diketahui membengkokkannya 12,8°. Berapa auksinnya?', options: [
+          { text: '80 µg/L', why: 'Sudut dua kali, auksin dua kali, selama grafiknya lurus. Grafiknya lurus sampai 100 µg/L.', right: true },
+          { text: '46,4 µg/L', why: 'Yang bertambah 6,4 hanya sudutnya. Bandingkan sebagai rasio.' },
+          { text: '160 µg/L', why: 'Pada 160 µg/L bengkoknya sekitar 19,6°, mendekati batasnya.' },
+        ] },
+        { q: 'Sebuah pot terguling di balkon yang gelap. Dua hari kemudian batangnya mengarah ke atas lagi. Sisi batang mana yang tumbuh lebih cepat?', options: [
+          { text: 'Sisi atas', why: 'Jika begitu, ujungnya terdorong ke bawah. Itulah yang terjadi pada akar.' },
+          { text: 'Kedua sisi sama, batangnya mencari cahaya', why: 'Di sana gelap. Pertumbuhan yang sama membuat batang tetap lurus.' },
+          { text: 'Sisi bawah', why: 'Gravitasi mengirim auksin ke sana, dan pada batang auksin mempercepat pertumbuhan.', right: true },
+        ] },
+      ],
+    },
+    teacher: {
+      en: {
+        goal: 'Pupils follow the classic chain of experiments: each result rules out one explanation, until a moving substance is left.',
+        time: '60 to 80 minutes',
+        before: 'Four days earlier let pupils sow maize or green gram in two boxes, one with a hole on one side. Compare the seedlings at the start of the lesson.',
+        during: 'Let each group write the explanation that is still possible after every single experiment before going on to the next one.',
+        after: 'Ask how a plant would grow in a space station, and compare with the seedling that is turned slowly all the time.',
+        answers: [
+          'Lamp, 3 hours. Bend 40.2°: nothing done, sleeve below the tip, jelly, plate in the lit half. No bend: tip cut off, dark cap, plate in the shaded half. The tip feels the light, the part below it bends.',
+          'Something dissolved comes down from the tip, on the shaded side.',
+          'Blocks: 0, 25, 50, 75, 100 µg/L give 0, 4.0, 8.0, 12.0, 16.0°. 150 and 200 give 19.5 and 19.9°. Straight up to 100 µg/L.',
+          'Dark half 9.6° = 60 µg/L, shaded half 10.9° = about 68, lit half 5.2° = about 32.',
+          'Shaded and lit together: about 100 µg/L; two dark halves: 120. No extra auxin was made: a part moved to the shaded side, and a little was lost.',
+          'Laid flat, 3 and 6 h: shoot 60.5 and 82.1°, root 74.6 and 87.9°. Without the root cap the root grows on straight; without the shoot tip the shoot hardly grows. Turned slowly, neither bends: no side is the lower one for long.',
+          'Try this 1: the one with the sleeve. Try this 2: no, 12.8° and 19.6°. Try this 3: it has grown 6 mm and has not turned.',
+        ],
+        listen: '“The plant wants to reach the light.” Ask what happens in the cells: one side becomes longer than the other.',
+        oneDevice: 'Show each seedling at time 0 and let the class vote by leaning left, right or standing straight; then play the film.',
+      },
+      id: {
+        goal: 'Siswa mengikuti rangkaian percobaan klasik: setiap hasil menyingkirkan satu penjelasan, sampai tersisa zat yang berpindah.',
+        time: '60 sampai 80 menit',
+        before: 'Empat hari sebelumnya minta siswa menanam jagung atau kacang hijau dalam dua kotak, salah satunya berlubang di satu sisi. Bandingkan kecambahnya di awal pelajaran.',
+        during: 'Minta setiap kelompok menuliskan penjelasan yang masih mungkin setelah setiap percobaan sebelum melanjutkan ke percobaan berikutnya.',
+        after: 'Tanyakan bagaimana tumbuhan akan tumbuh di stasiun luar angkasa, dan bandingkan dengan kecambah yang diputar pelan terus-menerus.',
+        answers: [
+          'Lampu, 3 jam. Bengkok 40,2°: tidak diapa-apakan, selubung di bawah ujung, agar, pelat di separuh sisi terang. Tidak bengkok: ujung dipotong, tudung gelap, pelat di separuh sisi teduh. Ujung merasakan cahaya, bagian di bawahnya yang membengkok.',
+          'Sesuatu yang terlarut turun dari ujung, di sisi teduh.',
+          'Balok: 0, 25, 50, 75, 100 µg/L memberi 0; 4,0; 8,0; 12,0; 16,0°. 150 dan 200 memberi 19,5 dan 19,9°. Lurus sampai 100 µg/L.',
+          'Paruh gelap 9,6° = 60 µg/L, paruh teduh 10,9° = sekitar 68, paruh terang 5,2° = sekitar 32.',
+          'Teduh dan terang bersama: sekitar 100 µg/L; dua paruh di tempat gelap: 120. Tidak ada auksin tambahan yang dibuat: sebagian berpindah ke sisi teduh, dan sedikit hilang.',
+          'Direbahkan, 3 dan 6 jam: batang 60,5 dan 82,1°, akar 74,6 dan 87,9°. Tanpa tudung akar, akar terus tumbuh lurus; tanpa ujung batang, batang hampir tidak tumbuh. Jika diputar pelan, keduanya tidak membengkok: tidak ada sisi yang lama berada di bawah.',
+          'Coba ini 1: yang memakai selubung. Coba ini 2: tidak, 12,8° dan 19,6°. Coba ini 3: akarnya bertambah 6 mm dan tidak berbelok.',
+        ],
+        listen: '“Tumbuhan ingin mencapai cahaya.” Tanyakan apa yang terjadi di dalam sel: satu sisi menjadi lebih panjang daripada sisi lain.',
+        oneDevice: 'Tunjukkan setiap kecambah pada waktu 0 dan minta kelas memilih dengan condong ke kiri, ke kanan, atau berdiri tegak; lalu putar filmnya.',
+      },
     },
   },
 };

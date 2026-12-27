@@ -2,28 +2,28 @@
 export default {
   objectives: {
     en: [
-      'Describe the three temperature steps of a PCR cycle (denaturation ~94 °C, primer annealing ~55 °C, extension ~72 °C) and calculate the number of copies after n cycles as 2ⁿ.',
-      'Explain why DNA fragments move towards the positive electrode and why migration distance decreases roughly linearly with log(fragment size), and use a DNA ladder to estimate an unknown fragment\'s size.',
-      'Interpret a DNA profile: match a crime-scene sample to a suspect by comparing band patterns, and explain how a restriction enzyme can resolve two look-alike profiles.',
+      'Explain why DNA moves to the positive pole and why short pieces run ahead of long ones.',
+      'Use a ladder of known pieces to find the length of unknown ones.',
+      'Read a test in which an enzyme cuts one allele and not the other.',
+      'Work out from the number of cycles how much DNA was there before copying (PCR).',
     ],
     id: [
-      'Menjelaskan tiga tahap suhu siklus PCR (denaturasi ~94 °C, penempelan primer ~55 °C, pemanjangan ~72 °C) dan menghitung jumlah salinan setelah n siklus sebagai 2ⁿ.',
-      'Menjelaskan mengapa fragmen DNA bergerak menuju elektrode positif dan mengapa jarak migrasi berkurang hampir linear terhadap log(ukuran fragmen), serta memakai tangga DNA untuk menaksir ukuran fragmen tak dikenal.',
-      'Menafsirkan profil DNA: mencocokkan sampel TKP dengan tersangka lewat perbandingan pola pita, dan menjelaskan bagaimana enzim restriksi dapat memisahkan dua profil yang mirip.',
+      'Menjelaskan mengapa DNA bergerak ke kutub positif dan mengapa potongan pendek mendahului yang panjang.',
+      'Memakai tangga berisi potongan yang diketahui untuk menentukan panjang potongan yang belum diketahui.',
+      'Membaca tes yang enzimnya memotong satu alel tetapi tidak memotong alel lain.',
+      'Menghitung dari banyaknya siklus berapa DNA yang ada sebelum disalin (PCR).',
     ],
   },
   tryThis: {
     en: [
-      'Set 10 PCR cycles and press Run PCR. How many copies result from one molecule? Then try 20 and 30 cycles. Does each extra cycle add the same number of copies?',
-      'Run the gel at 100 V for 30 minutes, then for 60 minutes. Measure how far the 500 bp ladder band travels each time.',
-      'Click the crime-scene bands and read their sizes from the ladder. Which suspects have the same pattern? Can you be sure?',
-      'Switch on the restriction enzyme and run the gel again. Which suspect still matches the crime scene?',
+      '2% agarose, 5 V/cm, 100% of the film: put the ruler at 42 mm. How long are the pieces of this ladder band?',
+      'Family, enzyme added: how many bands does each person show at 100% of the film with 2% agarose?',
+      'Copying: from which cycle on do you see a band if you start with 1 molecule, and if you start with 1,000?',
     ],
     id: [
-      'Atur 10 siklus PCR dan tekan Jalankan PCR. Berapa salinan yang dihasilkan dari satu molekul? Lalu coba 20 dan 30 siklus. Apakah setiap siklus tambahan menambah jumlah salinan yang sama?',
-      'Jalankan gel pada 100 V selama 30 menit, lalu 60 menit. Ukur seberapa jauh pita tangga 500 bp bergerak tiap kali.',
-      'Klik pita TKP dan baca ukurannya dari tangga. Tersangka mana yang berpola sama? Bisakah kamu yakin?',
-      'Nyalakan enzim restriksi dan jalankan gel lagi. Tersangka mana yang masih cocok dengan TKP?',
+      'Agarosa 2%, 5 V/cm, film 100%: letakkan penggaris di 42 mm. Berapa panjang potongan pada pita tangga ini?',
+      'Keluarga, enzim diberikan: berapa pita yang tampak pada tiap orang pada film 100% dengan agarosa 2%?',
+      'Menyalin: mulai siklus ke berapa pita terlihat jika kamu mulai dengan 1 molekul, dan jika mulai dengan 1.000?',
     ],
   },
 
@@ -31,15 +31,15 @@ export default {
     background: {
       en: [
         'The polymerase chain reaction (PCR) makes millions of copies of a chosen stretch of DNA in a test tube. Each cycle has three steps controlled by temperature. At about 94 °C the hydrogen bonds between the strands break and the double helix denatures into two single strands. Cooling to about 50–60 °C lets two short synthetic primers anneal to the ends of the target sequence on each strand. Warming to 72 °C lets Taq polymerase, a heat-stable enzyme from a hot-spring bacterium, extend each primer by adding nucleotides, so every original strand becomes a double strand again. One molecule becomes 2, then 4, then 8: after n cycles there are 2ⁿ copies, so 30 cycles (about an hour) give over a billion (2³⁰ ≈ 1.07 × 10⁹). In real reactions the doubling slows after 25–35 cycles as primers and nucleotides run out.',
-        'Gel electrophoresis separates DNA fragments by size. Samples are loaded into wells at one end of a slab of agarose gel, a porous jelly, and an electric field of typically 5–8 V per cm is applied. Every DNA fragment carries a negative charge on each phosphate group, so the charge-to-mass ratio is the same for all sizes and all fragments are pulled towards the positive electrode (anode) with the same force per unit length. What differs is how easily they thread through the pores: short fragments wriggle through quickly, long ones are held back. Over the useful range of a gel the distance travelled falls roughly in a straight line with the logarithm of fragment length, so a plot of log(size) against distance for the known fragments of a DNA ladder gives a calibration line from which unknown bands can be sized. Higher voltage or a longer run moves every band further in proportion.',
-        'A DNA profile (fingerprint) compares the fragment sizes produced from a person\'s DNA at several highly variable regions. In the simulation each sample gives three bands. If the crime-scene sample and a suspect show bands at exactly the same distances, the profiles match at those regions. Two people can share a pattern by chance at a few regions, which is why real profiling uses 13–20 regions and quotes a match probability. The sim shows another way to add information: restriction enzymes cut DNA at specific short sequences (EcoRI cuts GAATTC), so two fragments of the same length but different sequence may be cut into different pieces. Profiles that look identical before cutting can separate afterwards.',
-        'Reading a gel is quantitative work: measure each band\'s distance from the well with a ruler, look up or interpolate its size on the ladder calibration, and tabulate. The Lab panel asks you to record exactly this: the sample, the fragment sizes, the distance each migrated and whether it matches the crime scene.',
+        'Gel electrophoresis sorts pieces of DNA by length. The samples are put into wells at one end of a slab of agarose, a jelly full of tiny pores, and a voltage is applied. Every DNA piece carries a negative charge on each phosphate group, so a piece that is twice as long is pulled twice as hard. In free water both would run equally fast. In the pores the long pieces are held back more, so short ones run ahead. A denser gel (2%) separates short pieces better, a thinner one (1%) is better for long pieces. Over a part of the gel the distance falls nearly in a straight line with the logarithm of the length. Because this depends on gel, voltage and time, a ladder of known pieces runs in every gel. The sim uses speeds of DNA that were measured in agarose; for the 2% gel they are extended a little beyond the measured gels.',
+        'An enzyme that cuts DNA only at one short sequence can show a change of a single base. In the usual allele of the beta-globin gene there is a place, CTGAG, that the enzyme DdeI cuts. In the sickle cell allele the A has become T, and the enzyme no longer cuts there. A copied piece of 376 base pairs then stays whole, while the usual allele gives pieces of 201 and 175. A person with both alleles shows all three bands. A DNA profile for identifying people works with lengths too: it compares pieces from many places of the DNA whose lengths differ from person to person. Two people can agree by chance at a few places, so real profiles use about 20 and state how likely a chance match is.',
+        'Copying makes tiny traces readable. In every cycle the number doubles, so a tube that starts with ten times more DNA reaches the same amount about 3.3 cycles earlier. This is how a laboratory finds out how much DNA, or how much of a virus, was in a sample. The sim is a model: it doubles perfectly until the building blocks run low, while real reactions copy a little less in each cycle. The bands are drawn sharp; in a real gel a lot of DNA gives a thicker band, and small pieces blur.',
       ],
       id: [
         'Reaksi berantai polimerase (PCR) membuat jutaan salinan ruas DNA pilihan di dalam tabung. Setiap siklus memiliki tiga tahap yang dikendalikan suhu. Pada sekitar 94 °C ikatan hidrogen antar untai putus dan heliks ganda terdenaturasi menjadi dua untai tunggal. Pendinginan ke sekitar 50–60 °C memungkinkan dua primer sintetik pendek menempel pada ujung urutan target di tiap untai. Pemanasan ke 72 °C memungkinkan Taq polimerase, enzim tahan panas dari bakteri sumber air panas, memanjangkan tiap primer dengan menambahkan nukleotida, sehingga setiap untai asli kembali menjadi untai ganda. Satu molekul menjadi 2, lalu 4, lalu 8: setelah n siklus ada 2ⁿ salinan, sehingga 30 siklus (sekitar satu jam) menghasilkan lebih dari satu miliar (2³⁰ ≈ 1,07 × 10⁹). Pada reaksi nyata penggandaan melambat setelah 25–35 siklus karena primer dan nukleotida habis.',
-        'Elektroforesis gel memisahkan fragmen DNA berdasarkan ukuran. Sampel dimasukkan ke sumur di salah satu ujung lempeng gel agarosa, jeli berpori, dan medan listrik biasanya 5–8 V per cm diberikan. Setiap fragmen DNA membawa muatan negatif pada tiap gugus fosfat, sehingga rasio muatan terhadap massa sama untuk semua ukuran dan semua fragmen ditarik menuju elektrode positif (anode) dengan gaya per satuan panjang yang sama. Yang berbeda adalah kemudahan menembus pori: fragmen pendek meliuk cepat, yang panjang tertahan. Pada rentang berguna sebuah gel, jarak tempuh turun hampir lurus terhadap logaritma panjang fragmen, sehingga grafik log(ukuran) terhadap jarak untuk fragmen tangga DNA yang diketahui memberi garis kalibrasi untuk menaksir ukuran pita tak dikenal. Tegangan lebih tinggi atau waktu lebih lama memindahkan tiap pita lebih jauh secara proporsional.',
-        'Profil DNA (sidik jari DNA) membandingkan ukuran fragmen yang dihasilkan dari DNA seseorang pada beberapa daerah yang sangat bervariasi. Dalam simulasi tiap sampel memberi tiga pita. Jika sampel TKP dan seorang tersangka menunjukkan pita pada jarak yang persis sama, profilnya cocok pada daerah-daerah itu. Dua orang bisa kebetulan berpola sama pada beberapa daerah, itulah sebabnya profil sungguhan memakai 13–20 daerah dan menyebutkan peluang kecocokan. Simulasi menunjukkan cara lain menambah informasi: enzim restriksi memotong DNA pada urutan pendek tertentu (EcoRI memotong GAATTC), sehingga dua fragmen yang sama panjang tetapi berbeda urutan bisa terpotong menjadi potongan yang berbeda. Profil yang tampak identik sebelum dipotong dapat terpisah setelahnya.',
-        'Membaca gel adalah kerja kuantitatif: ukur jarak tiap pita dari sumur dengan penggaris, cari atau interpolasi ukurannya pada kalibrasi tangga, dan tabulasikan. Panel Lab memintamu mencatat persis ini: sampel, ukuran fragmen, jarak migrasi masing-masing dan apakah cocok dengan TKP.',
+        'Elektroforesis gel memilah potongan DNA menurut panjangnya. Sampel dimasukkan ke sumur di salah satu ujung lempeng agarosa, jeli yang penuh pori sangat kecil, lalu diberi tegangan. Setiap potongan DNA bermuatan negatif pada setiap gugus fosfat, sehingga potongan yang dua kali lebih panjang ditarik dua kali lebih kuat. Di air bebas keduanya bergerak sama cepat. Di dalam pori, potongan panjang lebih tertahan, sehingga yang pendek mendahului. Gel yang lebih pekat (2%) memisahkan potongan pendek dengan lebih baik, yang lebih encer (1%) lebih baik untuk potongan panjang. Pada sebagian gel, jaraknya turun hampir lurus terhadap logaritma panjangnya. Karena bergantung pada gel, tegangan, dan waktu, tangga berisi potongan yang diketahui dijalankan di setiap gel. Simulasi memakai kecepatan DNA yang diukur di dalam agarosa; untuk gel 2% nilainya diperpanjang sedikit melewati gel yang diukur.',
+        'Enzim yang memotong DNA hanya pada satu urutan pendek dapat memperlihatkan perubahan satu basa. Pada alel biasa gen beta-globin ada tempat, CTGAG, yang dipotong enzim DdeI. Pada alel sel sabit A telah menjadi T, dan enzim itu tidak lagi memotong di sana. Potongan salinan sepanjang 376 pasang basa lalu tetap utuh, sedangkan alel biasa memberi potongan 201 dan 175. Orang dengan kedua alel menunjukkan ketiga pita. Profil DNA untuk mengenali orang juga memakai panjang: potongan dari banyak tempat pada DNA yang panjangnya berbeda antarorang dibandingkan. Dua orang bisa kebetulan sama di beberapa tempat, jadi profil sungguhan memakai sekitar 20 tempat dan menyebutkan seberapa besar peluang kecocokan kebetulan.',
+        'Penyalinan membuat jejak yang sangat sedikit dapat dibaca. Pada setiap siklus jumlahnya berlipat dua, sehingga tabung yang mulai dengan DNA sepuluh kali lebih banyak mencapai jumlah yang sama sekitar 3,3 siklus lebih awal. Dengan cara inilah laboratorium mengetahui berapa banyak DNA, atau berapa banyak virus, di dalam sampel. Simulasi ini sebuah model: salinannya berlipat dua dengan sempurna sampai bahan penyusunnya menipis, sedangkan reaksi nyata menyalin sedikit lebih sedikit di setiap siklus. Pitanya digambar tajam; pada gel nyata DNA yang banyak memberi pita lebih tebal, dan potongan kecil menjadi kabur.',
       ],
     },
     figure: {
@@ -132,13 +132,13 @@ export default {
         ['Larger DNA fragments move further because the field pulls them harder.', 'All fragments have the same charge per unit length, so the force per length is equal; large fragments move less because they are tangled by the gel pores. Small fragments travel furthest.'],
         ['Distance in a gel is proportional to fragment size.', 'It is roughly proportional to the logarithm of size: doubling the size does not halve the distance. That is why the ladder bands are unevenly spaced and a semi-log plot is used.'],
         ['Each PCR cycle adds the same number of copies.', 'Each cycle doubles the total: 1, 2, 4, 8 … The growth is exponential, which is why 30 cycles give about a billion copies rather than 30 or 60.'],
-        ['Two samples with the same bands prove they come from the same person.', 'At a few regions different people can share a pattern by chance. Real profiling uses many regions and reports the probability of a chance match; the sim\'s restriction enzyme shows how extra information separates look-alikes.'],
+        ['Two samples with the same bands prove they come from the same person.', 'At a few regions different people can share a pattern by chance. Real profiling uses many regions and reports the probability of a chance match; the family in the sim shows it: father and mother have the same three bands.'],
       ],
       id: [
         ['Fragmen DNA yang lebih besar bergerak lebih jauh karena medan menariknya lebih kuat.', 'Semua fragmen memiliki muatan per satuan panjang yang sama, sehingga gaya per panjangnya setara; fragmen besar bergerak lebih sedikit karena tersangkut pori gel. Fragmen kecil bergerak paling jauh.'],
         ['Jarak dalam gel sebanding dengan ukuran fragmen.', 'Jarak kira-kira sebanding dengan logaritma ukuran: menggandakan ukuran tidak membagi dua jaraknya. Itulah sebabnya pita tangga berjarak tidak rata dan grafik semi-log dipakai.'],
         ['Setiap siklus PCR menambah jumlah salinan yang sama.', 'Setiap siklus menggandakan total: 1, 2, 4, 8 … Pertumbuhannya eksponensial, itulah sebabnya 30 siklus memberi sekitar satu miliar salinan, bukan 30 atau 60.'],
-        ['Dua sampel dengan pita yang sama membuktikan berasal dari orang yang sama.', 'Pada beberapa daerah orang yang berbeda bisa kebetulan berpola sama. Profil sungguhan memakai banyak daerah dan melaporkan peluang kecocokan kebetulan; enzim restriksi di simulasi menunjukkan bagaimana informasi tambahan memisahkan yang mirip.'],
+        ['Dua sampel dengan pita yang sama membuktikan berasal dari orang yang sama.', 'Pada beberapa daerah orang yang berbeda bisa kebetulan berpola sama. Profil sungguhan memakai banyak daerah dan melaporkan peluang kecocokan kebetulan; keluarga di simulasi menunjukkannya: ayah dan ibu punya tiga pita yang sama.'],
       ],
     },
     realWorld: {
@@ -161,13 +161,87 @@ export default {
       en: [
         { q: 'How many copies of a DNA target are produced from one molecule after 20 PCR cycles? How many more cycles are needed to pass one billion?', a: '2²⁰ = 1,048,576 copies (about a million). 2³⁰ ≈ 1.07 × 10⁹, so 10 more cycles are needed; each cycle doubles the total.' },
         { q: 'On a gel run at 100 V for 60 min the 1000 bp ladder band travelled 25 mm and the 100 bp band 60 mm. An unknown band travelled 42 mm. Estimate its size.', a: 'Distance is linear in log(size): 42 mm is (42 − 25)/(60 − 25) = 0.49 of the way from 1000 bp to 100 bp in log units, so log₁₀(size) = 3 − 0.49 = 2.51 and size ≈ 320 bp.' },
-        { q: 'Two suspects give identical three-band profiles to the crime-scene sample before cutting, but after treatment with a restriction enzyme only one still matches. Explain.', a: 'Fragments of equal length can have different sequences. The enzyme cuts only where its recognition site occurs, so the suspect whose fragment contains the site gives two smaller pieces while the other\'s fragment stays whole. The crime-scene DNA is cut the same way as the true match.' },
+        { q: 'A piece of DNA from two people has the same length. After a restriction enzyme is added, one gives one band and the other gives two. Explain.', a: 'Pieces of equal length can differ in sequence. The enzyme cuts only where its short sequence occurs. The DNA with two bands has this sequence, the other has lost it, perhaps by a change of a single base.' },
       ],
       id: [
         { q: 'Berapa salinan target DNA yang dihasilkan dari satu molekul setelah 20 siklus PCR? Berapa siklus lagi yang diperlukan untuk melewati satu miliar?', a: '2²⁰ = 1.048.576 salinan (sekitar sejuta). 2³⁰ ≈ 1,07 × 10⁹, jadi diperlukan 10 siklus lagi; setiap siklus menggandakan total.' },
         { q: 'Pada gel yang dijalankan 100 V selama 60 menit, pita tangga 1000 bp bergerak 25 mm dan pita 100 bp 60 mm. Pita tak dikenal bergerak 42 mm. Taksir ukurannya.', a: 'Jarak linear terhadap log(ukuran): 42 mm adalah (42 − 25)/(60 − 25) = 0,49 bagian perjalanan dari 1000 bp ke 100 bp dalam satuan log, sehingga log₁₀(ukuran) = 3 − 0,49 = 2,51 dan ukuran ≈ 320 bp.' },
-        { q: 'Dua tersangka memberi profil tiga pita yang identik dengan sampel TKP sebelum dipotong, tetapi setelah diberi enzim restriksi hanya satu yang masih cocok. Jelaskan.', a: 'Fragmen sepanjang sama bisa berbeda urutan. Enzim hanya memotong di tempat situs pengenalnya ada, sehingga tersangka yang fragmennya mengandung situs itu memberi dua potongan lebih kecil sementara fragmen tersangka lain tetap utuh. DNA TKP terpotong dengan cara yang sama seperti tersangka yang benar-benar cocok.' },
+        { q: 'Sepotong DNA dari dua orang sama panjangnya. Setelah enzim restriksi diberikan, yang satu memberi satu pita dan yang lain dua pita. Jelaskan.', a: 'Potongan yang sama panjang dapat berbeda urutannya. Enzim hanya memotong di tempat urutan pendeknya berada. DNA dengan dua pita memiliki urutan itu, yang lain kehilangannya, mungkin karena perubahan satu basa.' },
       ],
+    },
+    quiz: {
+      en: [
+        { q: 'In the sim (2% agarose) the piece of 1,000 base pairs travels 28 mm and the piece of 100 travels 71 mm. Why not ten times as far?', options: [
+          { text: 'The long piece is also pulled ten times as hard, but the pores hold it back', why: 'Pull and friction both grow with length. Only the pores make a difference between them.', right: true },
+          { text: 'The short piece reached the end of the gel', why: 'The gel is 80 mm long.' },
+          { text: 'Short pieces have no charge', why: 'Every piece is negative, otherwise it would stay in the well.' },
+        ] },
+        { q: 'With the enzyme a person shows three bands: 376, 201 and 175. Which alleles does this person have?', options: [
+          { text: 'Two A', why: 'Then every piece would be cut, and 376 would be missing.' },
+          { text: 'Two S', why: 'Then nothing would be cut: only 376.' },
+          { text: 'One A and one S', why: 'A is cut into 201 and 175, S stays 376 long.', right: true },
+        ] },
+        { q: 'Two patients are tested for a virus. The signal appears at cycle 20 in one and at cycle 30 in the other. How much more virus did the first sample hold?', options: [
+          { text: '10 times', why: 'Ten cycles are ten doublings, not ten more copies.' },
+          { text: 'About 1,000 times', why: 'Ten doublings make 2¹⁰ = 1,024.', right: true },
+          { text: '1.5 times', why: '30 divided by 20 says nothing about doublings.' },
+        ] },
+      ],
+      id: [
+        { q: 'Dalam simulasi (agarosa 2%) potongan 1.000 pasang basa menempuh 28 mm dan potongan 100 menempuh 71 mm. Mengapa tidak sepuluh kali lebih jauh?', options: [
+          { text: 'Potongan panjang juga ditarik sepuluh kali lebih kuat, tetapi pori menahannya', why: 'Tarikan dan gesekan sama-sama bertambah dengan panjangnya. Hanya pori yang membuat keduanya berbeda.', right: true },
+          { text: 'Potongan pendek sudah sampai di ujung gel', why: 'Panjang gelnya 80 mm.' },
+          { text: 'Potongan pendek tidak bermuatan', why: 'Setiap potongan bermuatan negatif, jika tidak ia tetap di sumur.' },
+        ] },
+        { q: 'Dengan enzim, seseorang menunjukkan tiga pita: 376, 201, dan 175. Alel apa yang dimiliki orang ini?', options: [
+          { text: 'Dua A', why: 'Jika begitu, setiap potongan terpotong, dan 376 tidak ada.' },
+          { text: 'Dua S', why: 'Jika begitu, tidak ada yang terpotong: hanya 376.' },
+          { text: 'Satu A dan satu S', why: 'A terpotong menjadi 201 dan 175, S tetap sepanjang 376.', right: true },
+        ] },
+        { q: 'Dua pasien dites untuk suatu virus. Sinyalnya muncul pada siklus 20 pada pasien pertama dan siklus 30 pada pasien kedua. Berapa kali lebih banyak virus di sampel pertama?', options: [
+          { text: '10 kali', why: 'Sepuluh siklus berarti sepuluh kali berlipat dua, bukan sepuluh salinan lagi.' },
+          { text: 'Sekitar 1.000 kali', why: 'Sepuluh kali berlipat dua menghasilkan 2¹⁰ = 1.024.', right: true },
+          { text: '1,5 kali', why: '30 dibagi 20 tidak menyatakan banyaknya pelipatan.' },
+        ] },
+      ],
+    },
+    teacher: {
+      en: {
+        goal: 'Pupils measure unknown lengths against a ladder and draw conclusions about a family and about a trace of DNA.',
+        time: '80 minutes, or two lessons: gel first, copying second',
+        before: 'Let some pupils walk through a crowd of others alone, others in chains of four holding hands. Who is through first?',
+        during: 'Plot length on a logarithmic axis if you have such paper; otherwise read between neighbours on the curve. The family is invented; the test itself is real. Speak about people with sickle cell disease with respect.',
+        after: 'Ask which mistakes a laboratory must fear when it can copy a single molecule, and how it can notice them (a tube without a sample).',
+        answers: [
+          '2%, 5 V/cm, 120 min. Ladder 100, 200, 300, 400, 500, 700, 1000, 1500, 3000: 71.2, 60.6, 52.8, 46.8, 42.1, 35.1, 28.2, 21.4, 12.8 mm.',
+          'X: 25.0, 40.1 and 56.4 mm, that is about 1200, 550 and 250 base pairs. Answers within 10% are good.',
+          'Half the time: half the distance. Double voltage: double the distance, so the short pieces run off the gel. 1%: all run further, and the long pieces are better apart.',
+          '1% at 60 min: 201 and 175 lie at 47.8 and 48.5 mm and look like one band. 2% at 120 min: 60.5 and 62.9 mm, two bands. 376 lies at 48.1 mm.',
+          'Father AS, mother AS, child 1 AA, child 2 SS. A third child could be AA, AS or SS (chances 1 : 2 : 1).',
+          'First visible band: 1 molecule cycle 35, 10 cycle 32, 100 cycle 28, 1,000 cycle 25. Hair: cycle 26. Two cycles earlier than 100 molecules means four times as many: about 400 (between about 380 and 740 fits).',
+          'Try this 1: 500 base pairs. Try this 2: father 3, mother 3, child 1 two, child 2 one. Try this 3: cycle 35 and cycle 25.',
+        ],
+        listen: '“The big pieces are too heavy.” Weight plays no part here; the pores do.',
+        oneDevice: 'Project the finished gel, let every pair read the bands with a ruler on the wall or on a printed picture, and compare the results.',
+      },
+      id: {
+        goal: 'Siswa mengukur panjang yang belum diketahui terhadap tangga dan menarik kesimpulan tentang sebuah keluarga dan tentang jejak DNA.',
+        time: '80 menit, atau dua pelajaran: gel dahulu, lalu penyalinan',
+        before: 'Minta beberapa siswa berjalan melewati kerumunan sendirian, yang lain bergandengan berempat. Siapa yang lebih dulu sampai?',
+        during: 'Gambar panjang pada sumbu logaritmik jika ada kertasnya; jika tidak, baca di antara dua titik yang bersebelahan pada kurva. Keluarganya rekaan; tesnya nyata. Bicarakan penderita penyakit sel sabit dengan hormat.',
+        after: 'Tanyakan kesalahan apa yang harus diwaspadai laboratorium yang dapat menyalin satu molekul saja, dan bagaimana mengetahuinya (tabung tanpa sampel).',
+        answers: [
+          '2%, 5 V/cm, 120 menit. Tangga 100, 200, 300, 400, 500, 700, 1000, 1500, 3000: 71,2; 60,6; 52,8; 46,8; 42,1; 35,1; 28,2; 21,4; 12,8 mm.',
+          'X: 25,0; 40,1; dan 56,4 mm, yaitu sekitar 1200, 550, dan 250 pasang basa. Jawaban dalam rentang 10% sudah baik.',
+          'Setengah waktu: setengah jarak. Dua kali tegangan: dua kali jarak, sehingga potongan pendek keluar dari gel. 1%: semua berjalan lebih jauh, dan potongan panjang lebih terpisah.',
+          '1% pada 60 menit: 201 dan 175 berada di 47,8 dan 48,5 mm dan tampak seperti satu pita. 2% pada 120 menit: 60,5 dan 62,9 mm, dua pita. 376 berada di 48,1 mm.',
+          'Ayah AS, ibu AS, anak 1 AA, anak 2 SS. Anak ketiga bisa AA, AS, atau SS (peluang 1 : 2 : 1).',
+          'Pita pertama yang terlihat: 1 molekul siklus 35, 10 siklus 32, 100 siklus 28, 1.000 siklus 25. Rambut: siklus 26. Dua siklus lebih awal daripada 100 molekul berarti empat kali lebih banyak: sekitar 400 (antara sekitar 380 dan 740 masih cocok).',
+          'Coba ini 1: 500 pasang basa. Coba ini 2: ayah 3, ibu 3, anak 1 dua, anak 2 satu. Coba ini 3: siklus 35 dan siklus 25.',
+        ],
+        listen: '“Potongan besar terlalu berat.” Berat tidak berperan di sini; pori yang berperan.',
+        oneDevice: 'Proyeksikan gel yang sudah selesai, minta setiap pasangan membaca pita dengan penggaris di dinding atau pada gambar cetak, lalu bandingkan hasilnya.',
+      },
     },
   },
 };
