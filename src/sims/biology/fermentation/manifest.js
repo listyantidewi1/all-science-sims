@@ -3,8 +3,8 @@ export default {
   subject: 'biology',
   title: { en: 'Fermentation Lab', id: 'Lab Fermentasi' },
   description: {
-    en: 'Mix yeast and sugar in a flask, stretch a balloon over the neck and watch carbon dioxide inflate it. Change the temperature and the amount of sugar to find the conditions microbes like best, then switch presets to see mould turning soybeans into tempe, bacteria souring milk into yoghurt, and yeast making bread dough rise.',
-    id: 'Campurkan ragi dan gula dalam labu, pasang balon di lehernya, dan lihat karbon dioksida menggembungkannya. Ubah suhu dan jumlah gula untuk menemukan kondisi yang paling disukai mikroba, lalu ganti preset untuk melihat jamur mengubah kedelai menjadi tempe, bakteri mengasamkan susu menjadi yoghurt, dan ragi membuat adonan roti mengembang.',
+    en: 'Let yeast fill a balloon with gas and find the temperature it likes best. Find out how much gas one gram of sugar gives, and use it to check the label of juice X. Then make yoghurt and tempe and see that every microbe has a best temperature of its own.',
+    id: 'Biarkan ragi mengisi balon dengan gas dan temukan suhu yang paling disukainya. Cari tahu berapa gas yang berasal dari satu gram gula, lalu pakai untuk memeriksa label jus X. Kemudian buat yoghurt dan tempe dan lihat bahwa setiap mikroba memiliki suhu terbaiknya sendiri.',
   },
   topics: ['biotechnology', 'microorganisms', 'respiration'],
   grade: [9, 10],

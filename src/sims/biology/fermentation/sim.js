@@ -1,427 +1,70 @@
-import { createCanvas, loop } from '../../../lib/canvas.js';
-import { slider, button, select, row } from '../../../lib/controls.js';
-import { labPanel } from '../../../lib/lab.js';
-import { getLocale } from '../../../i18n/index.js';
+import { run } from './model.js';
+import { experiment, L, T, fmt, range, choice, column, gold, mint, ink, faint } from '../../../lib/experiment.js';
 
-// ---- model -----------------------------------------------------------------
-// Rate = rMax · f(T) · S/(S + KS), where f(T) is a bell around the optimum that
-// also collapses to zero above a kill temperature (enzyme denaturation).
-export const ML_PER_G_SUGAR = 270;   // mL CO2 per g glucose fermented (0.49 g CO2/g, ~24.5 L/mol)
-export const KS = 5;                 // g, half-saturation sugar
-export const PRESETS = {
-  yeast:  { topt: 35, sigma: 10, kill: 58, killW: 6, rMax: 0.016,  checkpoint: 120,    speed: 5,
-            name: { en: 'Yeast + sugar in a flask (balloon)', id: 'Ragi + gula dalam labu (balon)' } },
-  bread:  { topt: 35, sigma: 10, kill: 58, killW: 6, rMax: 0.016 / 30, checkpoint: 3600, speed: 60,
-            name: { en: 'Bread dough (yeast)', id: 'Adonan roti (ragi)' } },
-  yoghurt:{ topt: 42, sigma: 7,  kill: 55, killW: 5, rMax: 6e-4,   checkpoint: 21600,  speed: 300,
-            name: { en: 'Yoghurt (lactic acid bacteria in milk)', id: 'Yoghurt (bakteri asam laktat dalam susu)' } },
-  tempe:  { topt: 30, sigma: 7,  kill: 42, killW: 5, rMax: 5.3e-5, checkpoint: 129600, speed: 1800,
-            name: { en: 'Tempe (mould on soybeans)', id: 'Tempe (jamur pada kedelai)' } },
-};
-export function tempFactor(p, T) {
-  const bell = Math.exp(-(((T - p.topt) / p.sigma) ** 2));
-  const alive = Math.max(0, Math.min(1, (p.kill - T) / p.killW));
-  return bell * alive;
+const say = (v) => T(v.en, v.id), none = '–', whole = (v) => fmt(v, 0), gas = (s) => s.food === 'yeast' || s.food === 'juice';
+const NAMES = { yeast: L('yeast and sugar water', 'ragi dan air gula'), juice: L('yeast and 25 mL of juice X', 'ragi dan 25 mL jus X'), yoghurt: L('milk with yoghurt bacteria', 'susu dengan bakteri yoghurt'), tempe: L('soybeans with tempe mould', 'kedelai dengan jamur tempe') };
+const SHORT = { yeast: L('sugar water', 'air gula'), juice: L('juice X', 'jus X'), yoghurt: L('yoghurt', 'yoghurt'), tempe: L('tempe', 'tempe') };
+const clock = (s, t) => (gas(s) ? fmt(t, 1) + ' min' : fmt(t / 60, 1) + T(' h', ' jam'));
+
+function draw({ ctx, w, h, line, dot, box, label }, s, r) {
+  const cx = w * 0.56, base = h * 0.93, u = Math.min(h, w * 1.05); // u: size of the picture
+  line([[w * 0.03, base], [w * 0.97, base]], '#5a7492', 4);
+  const tx = w * 0.14, t0 = h * 0.16, t1 = h * 0.8, Y = (t) => t1 - (t1 - t0) * t / 60; line([[tx, t0 - 6], [tx, t1]], '#dce8f5', 16); line([[tx, Y(s.temp)], [tx, t1]], '#e2566a', 7); dot(tx, t1 + 8, 14, '#e2566a', '#dce8f5', 3);
+  for (let t = 0; t <= 60; t += 10) { line([[tx + 11, Y(t)], [tx + 18, Y(t)]], faint, 2); label(t + (t === 60 ? ' °C' : ''), tx + 22, Y(t), faint, 'left', 12); }
+  if (gas(s)) {
+    const high = u * 0.36, half = u * 0.17, neck = u * 0.035, top = base - high, shoulder = base - high * 0.62, level = base - high * 0.5;
+    const cm = high / 17, R = Math.max(neck * 1.2, Math.cbrt(3 * r.value / (4 * Math.PI)) * cm * 1.15);
+    const glass = () => { ctx.beginPath(); ctx.moveTo(cx - neck, top); ctx.lineTo(cx - neck, shoulder); ctx.lineTo(cx - half, base - 4); ctx.lineTo(cx + half, base - 4); ctx.lineTo(cx + neck, shoulder); ctx.lineTo(cx + neck, top); };
+    ctx.save(); glass(); ctx.clip(); ctx.fillStyle = s.food === 'juice' ? '#c98a3a' : '#d9c79a'; ctx.fillRect(cx - half, level, 2 * half, base - level);
+    const busy = Math.round(16 * r.f * (r.moving ? 1 : 0)); for (let k = 0; k < busy; k++) dot(cx + (((k * 0.618) % 1) - 0.5) * half * 1.3, level + 6 + ((k * 0.7549 + r.t * 1.7) % 1) * (base - level - 14), 2.4, 'rgba(255,255,255,0.8)');
+    ctx.restore(); glass(); ctx.strokeStyle = ink; ctx.lineWidth = 3; ctx.stroke();
+    ctx.fillStyle = '#ee7fa8'; ctx.beginPath(); ctx.ellipse(cx, top - R * 0.95, R, R * 1.04, 0, 0, Math.PI * 2); ctx.fill(); box(cx - neck * 1.25, top - 6, neck * 2.5, 12, '#d95f8d', 3);
+    ctx.fillStyle = 'rgba(255,255,255,0.35)'; ctx.beginPath(); ctx.ellipse(cx - R * 0.35, top - R * 1.35, R * 0.16, R * 0.28, 0.5, 0, Math.PI * 2); ctx.fill();
+  } else if (s.food === 'yoghurt') {
+    const wide = u * 0.42, high = u * 0.46, top = base - high, set = Math.max(0, Math.min(1, (6.2 - r.value) / 1.6)); ctx.fillStyle = `rgb(250,${Math.round(250 - 6 * set)},${Math.round(244 - 26 * set)})`; ctx.fillRect(cx - wide / 2, top + high * 0.16, wide, high * 0.84 - 3); line([[cx - wide / 2, top], [cx - wide / 2, base - 3], [cx + wide / 2, base - 3], [cx + wide / 2, top]], ink, 3);
+    // spoon mark: thin milk closes at once, set yoghurt keeps a hollow
+    ctx.fillStyle = '#c9d3cf'; ctx.beginPath(); ctx.ellipse(cx + wide * 0.18, top + high * 0.17, wide * 0.17, 1 + high * 0.09 * set, 0, 0, Math.PI); ctx.fill();
+    line([[cx - wide * 0.2, top - high * 0.12], [cx - wide * 0.2, top + high * 0.6]], '#7fa9cf', 9); box(cx - wide * 0.42, top - high * 0.42, wide * 0.5, high * 0.32, '#1c3a57', 6); label('pH ' + fmt(r.value, 1), cx - wide * 0.17, top - high * 0.26, mint, 'center', 18);
+  } else {
+    const wide = u * 0.66, high = u * 0.26, x0 = cx - wide / 2 + w * 0.03, top = base - high; box(x0, top, wide, high - 3, '#2f5d3a', 8);
+    for (let i = 0; i < 11; i++) for (let j = 0; j < 4; j++) { ctx.fillStyle = '#d3a55c'; ctx.beginPath(); ctx.ellipse(x0 + (i + 0.6) * wide / 11.3, top + (j + 0.55) * high / 4.2, wide * 0.043, high * 0.105, (i + j) % 2 ? 0.4 : -0.3, 0, Math.PI * 2); ctx.fill(); }
+    // white threads, spot by spot
+    ctx.save(); ctx.beginPath(); ctx.roundRect(x0, top, wide, high - 3, 8); ctx.clip(); const spots = 260; for (let k = 0; k < spots * r.value / 100; k++) { ctx.fillStyle = 'rgba(246,248,250,0.72)'; ctx.beginPath(); ctx.arc(x0 + ((k * 0.618034 + 0.2) % 1) * wide, top + ((k * 0.754878 + 0.4) % 1) * high, wide * 0.04, 0, Math.PI * 2); ctx.fill(); } ctx.restore();
+  }
 }
-export function rate(p, T, S) { return p.rMax * tempFactor(p, T) * (S / (S + KS)); }
-export function phFromAcid(a) { return 6.7 - 2.6 * (a / (a + 1.2)); }
 
-export function mount(rootEl) {
-  const lang = () => (getLocale() === 'id' ? 'id' : 'en');
-  const T = (en, id) => (lang() === 'id' ? id : en);
-  const canvasWrap = document.createElement('div');
-  rootEl.appendChild(canvasWrap);
-  const ctrlPanel = document.createElement('div');
-  ctrlPanel.className = 'sim-controls';
-  rootEl.appendChild(ctrlPanel);
-
-  const cv = createCanvas(canvasWrap, { aspect: 16 / 9 });
-
-  const params = { preset: 'yeast', temp: 35, sugar0: 20, speed: 5 };
-  const state = {
-    running: false, runTo: null,
-    t: 0,            // simulated seconds
-    S: 20,           // sugar left (g)
-    co2: 0,          // mL produced
-    acid: 0,         // g lactic acid (yoghurt)
-    cover: 0.02,     // mycelium coverage 0..1 (tempe)
-    rateNow: 0,
-    real: 0,
-  };
-  const hist = { t: [], v: [] };
-  const bubbles = [];
-  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
-  const P = () => PRESETS[params.preset];
-
-  function reset() {
-    state.t = 0; state.S = params.sugar0; state.co2 = 0; state.acid = 0; state.cover = 0.02; state.rateNow = 0;
-    state.running = false; state.runTo = null;
-    hist.t.length = 0; hist.v.length = 0; bubbles.length = 0;
-    pushHist();
-  }
-  function progressValue() {
-    switch (params.preset) {
-      case 'yeast': return state.co2;                                   // mL
-      case 'bread': return clamp(state.co2 / 500, 0, 1.2) * 100;        // % rise
-      case 'yoghurt': return phFromAcid(state.acid);                    // pH
-      default: return state.cover * 100;                                // % coverage
-    }
-  }
-  function pushHist() {
-    hist.t.push(state.t); hist.v.push(progressValue());
-    if (hist.t.length > 700) { hist.t = hist.t.filter((_, i) => i % 2 === 0); hist.v = hist.v.filter((_, i) => i % 2 === 0); }
-  }
-
-  function simulate(dtSim) {
-    const p = P();
-    // substep so that fast time speeds stay accurate
-    const n = Math.max(1, Math.ceil(dtSim / 2));
-    const h = dtSim / n;
-    for (let i = 0; i < n; i++) {
-      if (params.preset === 'tempe') {
-        const k = p.rMax * tempFactor(p, params.temp);
-        state.cover += k * state.cover * (1 - state.cover) * h;
-        state.cover = clamp(state.cover, 0, 1);
-        state.rateNow = k * state.cover * (1 - state.cover);
-      } else {
-        const r = rate(p, params.temp, state.S);           // g sugar per s
-        const used = Math.min(state.S, r * h);
-        state.S -= used;
-        if (params.preset === 'yoghurt') state.acid += used;        // ~1 g acid per g lactose
-        else state.co2 += used * ML_PER_G_SUGAR;
-        state.rateNow = r;
-      }
-      state.t += h;
-    }
-  }
-
-  function step(dtReal) {
-    state.real += dtReal;
-    if (!state.running) return;
-    let dtSim = dtReal * params.speed;
-    if (state.runTo != null && state.t + dtSim >= state.runTo) { dtSim = Math.max(0, state.runTo - state.t); }
-    if (dtSim > 0) simulate(dtSim);
-    pushHist();
-    if (state.runTo != null && state.t >= state.runTo - 1e-9) { state.running = false; state.runTo = null; syncButtons(); }
-    // bubbles (visual only)
-    if (params.preset === 'yeast' || params.preset === 'bread') {
-      const spawn = (state.rateNow / P().rMax) * 30 * dtReal;          // per real second
-      if (Math.random() < spawn && bubbles.length < 40) bubbles.push({ x: Math.random(), y: 0, r: 1.5 + Math.random() * 2.5 });
-    }
-    for (let i = bubbles.length - 1; i >= 0; i--) { bubbles[i].y += dtReal * 0.5; if (bubbles[i].y > 1) bubbles.splice(i, 1); }
-  }
-
-  // ---- drawing -------------------------------------------------------------
-  const font = (px, bold) => `${bold ? 'bold ' : ''}${Math.max(9, Math.round(px))}px system-ui, -apple-system, Roboto, sans-serif`;
-  function fmtTime(s) {
-    if (s < 3600) { const m = Math.floor(s / 60), ss = Math.floor(s % 60); return `${m}:${String(ss).padStart(2, '0')}`; }
-    const hh = Math.floor(s / 3600), mm = Math.floor((s % 3600) / 60);
-    return `${hh} h ${String(mm).padStart(2, '0')} min`;
-  }
-  function tempColor(t) {
-    const k = clamp(t / 60, 0, 1);
-    return `hsl(${Math.round(220 - 220 * k)}, 85%, 60%)`;
-  }
-
-  function drawFlask(ctx, cx, baseY, hgt) {
-    const w = hgt * 0.55, neckW = hgt * 0.16, neckH = hgt * 0.3, bodyH = hgt - neckH;
-    const liquidTop = baseY - bodyH * 0.75;
-    ctx.save();
-    // body outline path
-    ctx.beginPath();
-    ctx.moveTo(cx - neckW / 2, baseY - hgt); ctx.lineTo(cx - neckW / 2, baseY - bodyH);
-    ctx.lineTo(cx - w / 2, baseY - 6); ctx.quadraticCurveTo(cx - w / 2, baseY, cx - w / 2 + 6, baseY);
-    ctx.lineTo(cx + w / 2 - 6, baseY); ctx.quadraticCurveTo(cx + w / 2, baseY, cx + w / 2, baseY - 6);
-    ctx.lineTo(cx + neckW / 2, baseY - bodyH); ctx.lineTo(cx + neckW / 2, baseY - hgt); ctx.closePath();
-    ctx.fillStyle = 'rgba(148,163,184,0.10)'; ctx.fill();
-    ctx.clip();
-    // liquid
-    ctx.fillStyle = params.preset === 'bread' ? '#fcd34d' : '#fde68a';
-    ctx.globalAlpha = 0.85;
-    ctx.fillRect(cx - w, liquidTop, 2 * w, baseY - liquidTop);
-    ctx.globalAlpha = 1;
-    // bubbles
-    ctx.fillStyle = 'rgba(255,255,255,0.8)';
-    for (const b of bubbles) {
-      const bx = cx - w * 0.35 + b.x * w * 0.7, by = baseY - 8 - b.y * (baseY - 8 - liquidTop);
-      ctx.beginPath(); ctx.arc(bx, by, b.r, 0, Math.PI * 2); ctx.fill();
-    }
-    ctx.restore();
-    ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 2;
-    ctx.beginPath();
-    ctx.moveTo(cx - neckW / 2, baseY - hgt); ctx.lineTo(cx - neckW / 2, baseY - bodyH);
-    ctx.lineTo(cx - w / 2, baseY - 6); ctx.quadraticCurveTo(cx - w / 2, baseY, cx - w / 2 + 6, baseY);
-    ctx.lineTo(cx + w / 2 - 6, baseY); ctx.quadraticCurveTo(cx + w / 2, baseY, cx + w / 2, baseY - 6);
-    ctx.lineTo(cx + neckW / 2, baseY - bodyH); ctx.lineTo(cx + neckW / 2, baseY - hgt);
-    ctx.stroke();
-    // balloon: volume -> radius (cm) -> px, flask height ~ 15 cm
-    const pxPerCm = hgt / 15;
-    const rCm = Math.cbrt((3 * Math.max(0, state.co2)) / (4 * Math.PI));
-    const r = clamp(rCm * pxPerCm, neckW * 0.55, hgt * 0.5);
-    const top = baseY - hgt;
-    ctx.fillStyle = '#f472b6';
-    ctx.beginPath(); ctx.moveTo(cx - neckW / 2, top); ctx.lineTo(cx + neckW / 2, top); ctx.lineTo(cx + neckW / 2 * 1.1, top - 4); ctx.lineTo(cx - neckW / 2 * 1.1, top - 4); ctx.closePath(); ctx.fill();
-    ctx.beginPath(); ctx.ellipse(cx, top - 4 - r * 0.95, r, r * 1.05, 0, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = 'rgba(255,255,255,0.3)';
-    ctx.beginPath(); ctx.ellipse(cx - r * 0.35, top - 4 - r * 1.25, r * 0.22, r * 0.35, 0.4, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = '#fff'; ctx.font = font(Math.max(10, r * 0.35), true); ctx.textAlign = 'center';
-    if (r > hgt * 0.12) ctx.fillText(`${Math.round(state.co2)} mL`, cx, top - 4 - r * 0.9);
-    if (rCm * pxPerCm > hgt * 0.5) { ctx.fillStyle = '#fca5a5'; ctx.font = font(hgt * 0.06); ctx.fillText(T('balloon full!', 'balon penuh!'), cx, top - 4 - r * 2.1 - 4); }
-  }
-
-  function drawBowl(ctx, cx, baseY, hgt) {
-    const w = hgt * 1.1;
-    const rise = clamp(state.co2 / 500, 0, 1.2);
-    const doughH = hgt * 0.32 * (1 + rise);
-    // dough (drawn first so bowl rim overlaps)
-    ctx.fillStyle = '#fcd34d';
-    ctx.beginPath(); ctx.ellipse(cx, baseY - hgt * 0.42, w * 0.38, doughH, 0, Math.PI, 0); ctx.lineTo(cx + w * 0.38, baseY - hgt * 0.42); ctx.closePath(); ctx.fill();
-    ctx.fillStyle = 'rgba(255,255,255,0.35)';
-    for (const b of bubbles) { ctx.beginPath(); ctx.arc(cx - w * 0.3 + b.x * w * 0.6, baseY - hgt * 0.42 - b.y * doughH * 0.8, b.r, 0, Math.PI * 2); ctx.fill(); }
-    // bowl
-    ctx.fillStyle = 'rgba(96,165,250,0.35)'; ctx.strokeStyle = '#93c5fd'; ctx.lineWidth = 2;
-    ctx.beginPath(); ctx.moveTo(cx - w / 2, baseY - hgt * 0.42); ctx.quadraticCurveTo(cx, baseY + hgt * 0.25, cx + w / 2, baseY - hgt * 0.42); ctx.closePath(); ctx.fill(); ctx.stroke();
-    ctx.strokeStyle = 'rgba(147,197,253,0.6)';
-    ctx.beginPath(); ctx.ellipse(cx, baseY - hgt * 0.42, w / 2, hgt * 0.06, 0, 0, Math.PI * 2); ctx.stroke();
-    ctx.fillStyle = '#e2e8f0'; ctx.font = font(hgt * 0.07, true); ctx.textAlign = 'center';
-    ctx.fillText(T(`dough rise: ${Math.round(rise * 100)}%`, `adonan mengembang: ${Math.round(rise * 100)}%`), cx, baseY - hgt * 0.42 - doughH - hgt * 0.08);
-  }
-
-  function drawJar(ctx, cx, baseY, hgt) {
-    const w = hgt * 0.6, pH = phFromAcid(state.acid);
-    const set = clamp((6.7 - pH) / 2.2, 0, 1);
-    ctx.fillStyle = 'rgba(148,163,184,0.12)'; ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 2;
-    ctx.beginPath(); ctx.roundRect(cx - w / 2, baseY - hgt * 0.85, w, hgt * 0.85, 8); ctx.fill(); ctx.stroke();
-    ctx.fillStyle = `rgb(${250 - set * 10},${250 - set * 12},${235 - set * 20})`;
-    ctx.beginPath(); ctx.roundRect(cx - w / 2 + 3, baseY - hgt * 0.72, w - 6, hgt * 0.72 - 3, 6); ctx.fill();
-    // thickness: surface tilt lines
-    ctx.strokeStyle = 'rgba(0,0,0,0.12)'; ctx.lineWidth = 1;
-    for (let i = 0; i < 4; i++) {
-      const y = baseY - hgt * 0.62 + i * hgt * 0.14;
-      ctx.beginPath(); ctx.moveTo(cx - w / 2 + 10, y); ctx.quadraticCurveTo(cx, y + set * 10, cx + w / 2 - 10, y); ctx.stroke();
-    }
-    ctx.fillStyle = '#e2e8f0'; ctx.font = font(hgt * 0.08, true); ctx.textAlign = 'center';
-    ctx.fillText(`pH ${pH.toFixed(2)}`, cx, baseY - hgt * 0.92);
-    ctx.font = font(hgt * 0.06); ctx.fillStyle = pH <= 4.6 ? '#4ade80' : '#cbd5e1';
-    ctx.fillText(pH <= 4.6 ? T('set: thick yoghurt', 'menggumpal: yoghurt kental') : pH <= 5.5 ? T('thickening…', 'mulai mengental…') : T('still liquid milk', 'masih susu cair'), cx, baseY + hgt * 0.1);
-  }
-
-  function drawTray(ctx, cx, baseY, hgt) {
-    const w = hgt * 1.2, h = hgt * 0.35, c = state.cover;
-    ctx.fillStyle = '#065f46'; ctx.strokeStyle = '#34d399'; ctx.lineWidth = 2;
-    ctx.beginPath(); ctx.roundRect(cx - w / 2, baseY - h, w, h, 8); ctx.fill(); ctx.stroke();
-    // beans
-    const cols = 10, rows = 3;
-    for (let i = 0; i < cols; i++) for (let j = 0; j < rows; j++) {
-      const bx = cx - w / 2 + (i + 0.5) * (w / cols), by = baseY - h + (j + 0.5) * (h / rows);
-      ctx.fillStyle = '#d4a257';
-      ctx.beginPath(); ctx.ellipse(bx, by, w / cols * 0.42, h / rows * 0.36, (i + j) % 2 ? 0.4 : -0.3, 0, Math.PI * 2); ctx.fill();
-    }
-    // mycelium: white fuzz with alpha = coverage, growing from centre outwards
-    ctx.save();
-    ctx.beginPath(); ctx.roundRect(cx - w / 2, baseY - h, w, h, 8); ctx.clip();
-    const rr = Math.sqrt(c) * w * 0.75;
-    const g = ctx.createRadialGradient(cx, baseY - h / 2, 0, cx, baseY - h / 2, Math.max(1, rr));
-    g.addColorStop(0, `rgba(248,250,252,${0.92 * clamp(c * 1.3, 0, 1)})`);
-    g.addColorStop(0.8, `rgba(248,250,252,${0.8 * clamp(c * 1.3, 0, 1)})`);
-    g.addColorStop(1, 'rgba(248,250,252,0)');
-    ctx.fillStyle = g; ctx.fillRect(cx - w, baseY - h - 10, 2 * w, h + 20);
-    ctx.restore();
-    ctx.fillStyle = '#e2e8f0'; ctx.font = font(hgt * 0.08, true); ctx.textAlign = 'center';
-    ctx.fillText(T(`mycelium coverage: ${Math.round(c * 100)}%`, `tutupan miselium: ${Math.round(c * 100)}%`), cx, baseY - h - hgt * 0.08);
-    ctx.font = font(hgt * 0.06); ctx.fillStyle = c > 0.9 ? '#4ade80' : '#cbd5e1';
-    ctx.fillText(c > 0.9 ? T('firm tempe cake', 'tempe padat') : T('the mould feeds on the beans themselves', 'jamur memakan kedelainya sendiri'), cx, baseY + hgt * 0.1);
-  }
-
-  function drawThermometer(ctx, x, y0, y1) {
-    const tw = Math.max(8, (y1 - y0) * 0.06);
-    ctx.fillStyle = '#1e293b'; ctx.beginPath(); ctx.roundRect(x - tw / 2, y0, tw, y1 - y0, tw / 2); ctx.fill();
-    const k = clamp(params.temp / 60, 0, 1);
-    ctx.fillStyle = tempColor(params.temp);
-    ctx.beginPath(); ctx.roundRect(x - tw / 2 + 2, y1 - (y1 - y0 - 4) * k - 2, tw - 4, (y1 - y0 - 4) * k, tw / 2); ctx.fill();
-    ctx.beginPath(); ctx.arc(x, y1 + tw * 0.6, tw * 0.9, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = '#e2e8f0'; ctx.font = font(tw * 1.3, true); ctx.textAlign = 'center';
-    ctx.fillText(`${params.temp} °C`, x, y0 - tw * 0.6);
-  }
-
-  function drawBell(ctx, gx, gy, gw, gh) {
-    const p = P();
-    ctx.fillStyle = '#111c33'; ctx.beginPath(); ctx.roundRect(gx, gy, gw, gh, 6); ctx.fill();
-    const pad = gw * 0.08, x0 = gx + pad, x1 = gx + gw - pad * 0.5, yb = gy + gh - pad * 0.9, yt = gy + pad * 1.4;
-    ctx.strokeStyle = 'rgba(148,163,184,0.4)'; ctx.lineWidth = 1;
-    ctx.beginPath(); ctx.moveTo(x0, yb); ctx.lineTo(x1, yb); ctx.moveTo(x0, yb); ctx.lineTo(x0, yt); ctx.stroke();
-    ctx.strokeStyle = '#4ade80'; ctx.lineWidth = 2; ctx.beginPath();
-    for (let i = 0; i <= 60; i++) {
-      const f = tempFactor(p, i), px = x0 + (i / 60) * (x1 - x0), py = yb - f * (yb - yt);
-      if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
-    }
-    ctx.stroke();
-    const fx = x0 + (params.temp / 60) * (x1 - x0), fy = yb - tempFactor(p, params.temp) * (yb - yt);
-    ctx.fillStyle = tempColor(params.temp); ctx.beginPath(); ctx.arc(fx, fy, 5, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = '#cbd5e1'; ctx.font = font(gw * 0.042); ctx.textAlign = 'left';
-    ctx.fillText(T('rate vs temperature', 'laju vs suhu'), gx + 8, gy + gw * 0.06);
-    ctx.textAlign = 'right';
-    ctx.fillText(`${Math.round(tempFactor(p, params.temp) * 100)}% · optimum ${p.topt} °C`, gx + gw - 8, gy + gw * 0.06);
-    ctx.font = font(gw * 0.042); ctx.textAlign = 'center';
-    ctx.fillText('0', x0, yb + gw * 0.05); ctx.fillText('30', (x0 + x1) / 2, yb + gw * 0.05); ctx.fillText('60 °C', x1, yb + gw * 0.05);
-  }
-
-  function drawProgress(ctx, gx, gy, gw, gh) {
-    ctx.fillStyle = '#111c33'; ctx.beginPath(); ctx.roundRect(gx, gy, gw, gh, 6); ctx.fill();
-    const pad = gw * 0.08, x0 = gx + pad, x1 = gx + gw - pad * 0.5, yb = gy + gh - pad * 0.9, yt = gy + pad * 1.4;
-    ctx.strokeStyle = 'rgba(148,163,184,0.4)'; ctx.lineWidth = 1;
-    ctx.beginPath(); ctx.moveTo(x0, yb); ctx.lineTo(x1, yb); ctx.moveTo(x0, yb); ctx.lineTo(x0, yt); ctx.stroke();
-    const p = P();
-    const tMax = Math.max(p.checkpoint, state.t);
-    let vMin = 0, vMax, label, color = '#fbbf24';
-    if (params.preset === 'yeast') { vMax = Math.max(100, ...hist.v) * 1.1; label = T('CO₂ volume (mL)', 'volume CO₂ (mL)'); }
-    else if (params.preset === 'bread') { vMax = 120; label = T('dough rise (%)', 'kenaikan adonan (%)'); }
-    else if (params.preset === 'yoghurt') { vMin = 3.5; vMax = 7; label = 'pH'; color = '#38bdf8'; }
-    else { vMax = 100; label = T('mycelium coverage (%)', 'tutupan miselium (%)'); color = '#f8fafc'; }
-    ctx.strokeStyle = color; ctx.lineWidth = 2; ctx.beginPath();
-    for (let i = 0; i < hist.t.length; i++) {
-      const px = x0 + (hist.t[i] / tMax) * (x1 - x0), py = yb - clamp((hist.v[i] - vMin) / (vMax - vMin), 0, 1) * (yb - yt);
-      if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
-    }
-    ctx.stroke();
-    // checkpoint marker
-    const cxp = x0 + (p.checkpoint / tMax) * (x1 - x0);
-    ctx.strokeStyle = 'rgba(248,113,113,0.6)'; ctx.setLineDash([3, 3]);
-    ctx.beginPath(); ctx.moveTo(cxp, yt); ctx.lineTo(cxp, yb); ctx.stroke(); ctx.setLineDash([]);
-    if (params.preset === 'yoghurt') {
-      const y45 = yb - ((4.5 - vMin) / (vMax - vMin)) * (yb - yt);
-      ctx.strokeStyle = 'rgba(74,222,128,0.6)'; ctx.setLineDash([3, 3]);
-      ctx.beginPath(); ctx.moveTo(x0, y45); ctx.lineTo(x1, y45); ctx.stroke(); ctx.setLineDash([]);
-      ctx.fillStyle = '#4ade80'; ctx.font = font(gw * 0.042); ctx.textAlign = 'left'; ctx.fillText('pH 4.5', x0 + 4, y45 - 3);
-    }
-    ctx.fillStyle = '#cbd5e1'; ctx.font = font(gw * 0.05); ctx.textAlign = 'left';
-    ctx.fillText(label, gx + 8, gy + gw * 0.06);
-    ctx.font = font(gw * 0.042); ctx.textAlign = 'right';
-    ctx.fillText(vMax >= 10 ? Math.round(vMax).toString() : vMax.toFixed(1), x0 - 3, yt + 4);
-    ctx.fillText(vMin.toString(), x0 - 3, yb);
-    ctx.textAlign = 'center';
-    ctx.fillText(fmtTime(tMax), x1, yb + gw * 0.05);
-    ctx.fillStyle = '#fca5a5'; ctx.textAlign = cxp > x0 + (x1 - x0) * 0.8 ? 'right' : 'center';
-    ctx.fillText(T('checkpoint', 'titik catat'), cxp > x0 + (x1 - x0) * 0.8 ? cxp + 4 : cxp, yt - 2);
-  }
-
-  function draw() {
-    const ctx = cv.ctx;
-    const w = cv.width, h = cv.height;
-    if (w < 10 || h < 10) return;
-    ctx.fillStyle = '#0b1220'; ctx.fillRect(0, 0, w, h);
-    const fs = Math.max(10, w * 0.02);
-    // header
-    ctx.fillStyle = '#e2e8f0'; ctx.font = font(fs * 1.15, true); ctx.textAlign = 'left';
-    ctx.fillText(P().name[lang()], w * 0.03, h * 0.08);
-    ctx.font = font(fs); ctx.fillStyle = state.running ? '#4ade80' : '#94a3b8';
-    ctx.fillText(`${T('clock', 'waktu')}: ${fmtTime(state.t)} ${state.running ? '▶' : '❚❚'}  ·  ${T('time speed', 'kecepatan waktu')} ${params.speed}×`, w * 0.03, h * 0.14);
-    // apparatus
-    const baseY = h * 0.78, hgt = h * 0.42, cx = w * 0.30;
-    drawThermometer(ctx, w * 0.06, h * 0.30, h * 0.72);
-    if (params.preset === 'yeast') drawFlask(ctx, cx, baseY, hgt);
-    else if (params.preset === 'bread') drawBowl(ctx, cx, baseY, hgt);
-    else if (params.preset === 'yoghurt') drawJar(ctx, cx, baseY, hgt);
-    else drawTray(ctx, cx, baseY, hgt);
-    // bench
-    ctx.fillStyle = '#1e293b'; ctx.fillRect(w * 0.03, baseY, w * 0.5, 5);
-    // readouts under bench
-    ctx.fillStyle = '#cbd5e1'; ctx.font = font(fs * 0.95); ctx.textAlign = 'left';
-    const p = P();
-    let line1, line2;
-    if (params.preset === 'tempe') {
-      line1 = T('sugar slider not used: the mould digests the beans', 'slider gula tidak dipakai: jamur mencerna kedelai');
-      line2 = T(`growth rate: ${(state.rateNow * 3600 * 100).toFixed(1)} % per hour`, `laju tumbuh: ${(state.rateNow * 3600 * 100).toFixed(1)} % per jam`);
-    } else {
-      line1 = T(`sugar left: ${state.S.toFixed(2)} g of ${params.sugar0} g`, `gula tersisa: ${state.S.toFixed(2)} g dari ${params.sugar0} g`);
-      const perMin = state.rateNow * 60;
-      line2 = params.preset === 'yoghurt'
-        ? T(`rate: ${(perMin * 1000).toFixed(1)} mg lactose → acid per min`, `laju: ${(perMin * 1000).toFixed(1)} mg laktosa → asam per menit`)
-        : T(`rate: ${(perMin).toFixed(3)} g sugar/min → ${(perMin * ML_PER_G_SUGAR).toFixed(0)} mL CO₂/min`, `laju: ${(perMin).toFixed(3)} g gula/menit → ${(perMin * ML_PER_G_SUGAR).toFixed(0)} mL CO₂/menit`);
-    }
-    ctx.fillText(line1, w * 0.03, h * 0.86);
-    ctx.fillText(line2, w * 0.03, h * 0.91);
-    ctx.fillStyle = '#94a3b8';
-    ctx.fillText(T(`r = r_max × f(T) × S/(S+${KS}) · f(${params.temp} °C) = ${tempFactor(p, params.temp).toFixed(2)}`, `r = r_maks × f(T) × S/(S+${KS}) · f(${params.temp} °C) = ${tempFactor(p, params.temp).toFixed(2)}`), w * 0.03, h * 0.96);
-    // right column
-    const gx = w * 0.57, gw = w * 0.40;
-    drawBell(ctx, gx, h * 0.05, gw, h * 0.40);
-    drawProgress(ctx, gx, h * 0.50, gw, h * 0.46);
-    ctx.textAlign = 'left';
-  }
-
-  // ---- controls ------------------------------------------------------------
-  let startB, runToB;
-  function syncButtons() {
-    if (startB) startB.label = state.running ? 'Pause' : 'Start';
-    if (runToB) runToB.label = `Run to ${fmtTime(P().checkpoint)}`;
-  }
-  const presetSel = select({
-    label: 'Preset', key: 'preset',
-    options: Object.keys(PRESETS).map((k) => ({ value: k, label: PRESETS[k].name.en })),
-    value: params.preset,
-    onChange: (v) => {
-      params.preset = v;
-      params.speed = PRESETS[v].speed; speedSel.value = String(params.speed);
-      if (v === 'yoghurt') { params.sugar0 = 10; sugarS.value = 10; }
-      if (v === 'yeast' || v === 'bread') { params.sugar0 = 20; sugarS.value = 20; }
-      params.temp = PRESETS[v].topt; tempS.value = params.temp;
-      reset(); syncButtons();
+export function mount(root) {
+  return experiment(root, {
+    id: 'fermentation',
+    fields: [
+      choice('food', L('Experiment', 'Percobaan'), NAMES),
+      { ...range('temp', L('Temperature (°C)', 'Suhu (°C)'), 5, 60, 1, 25), format: String },
+      { ...range('sugar', L('Sugar in the water (g)', 'Gula dalam air (g)'), 0, 8, 0.5, 8), format: (v) => fmt(v, 1), visible: (s) => s.food === 'yeast' },
+    ],
+    timeline: { seconds: 12, initial: 0, keep: ['temp', 'sugar'], label: L('Time', 'Waktu') },
+    model: (s, f) => { const r = run(s, f); return { ...r, moving: f > 0 && f < 1 && run(s, Math.min(1, f + 0.02)).value - r.value > 0.5 }; },
+    draw,
+    describe: (s, r) => [[T('Time: ', 'Waktu: ') + clock(s, r.t), ink], gas(s) ? [T('Gas in the balloon: ', 'Gas di dalam balon: ') + whole(r.value) + ' mL', gold] : s.food === 'yoghurt' ? ['pH: ' + fmt(r.value, 1), gold] : [T('Beans covered by the mould: ', 'Kedelai yang tertutup jamur: ') + whole(r.value) + '%', gold]],
+    note: (s) => ({
+      yeast: L('5 g of dry yeast in 100 mL of warm sugar water; a balloon catches the carbon dioxide. The film lasts 20 minutes. Change the temperature at any moment: the picture shows what a flask at this temperature would have done.', '5 g ragi kering dalam 100 mL air gula hangat; balon menampung karbon dioksida. Film berlangsung 20 menit. Ubah suhu kapan saja: gambar menunjukkan apa yang terjadi pada labu dengan suhu itu.'),
+      juice: L('5 g of dry yeast and 25 mL of a fruit juice. Yeast turns the sugar of the juice into carbon dioxide until nothing is left. The film lasts 20 minutes.', '5 g ragi kering dan 25 mL jus buah. Ragi mengubah gula jus menjadi karbon dioksida sampai habis. Film berlangsung 20 menit.'),
+      yoghurt: L('Milk with a spoon of yoghurt in it. The bacteria turn milk sugar into lactic acid. At pH 4.6 the milk has set and is yoghurt. The film lasts 10 hours.', 'Susu yang diberi sesendok yoghurt. Bakteri mengubah gula susu menjadi asam laktat. Pada pH 4,6 susu sudah menggumpal dan menjadi yoghurt. Film berlangsung 10 jam.'),
+      tempe: L('Cooked soybeans with spores of the mould Rhizopus. Its white threads bind the beans into a cake. The film lasts 48 hours.', 'Kedelai rebus dengan spora jamur Rhizopus. Benang putihnya mengikat kedelai menjadi padat. Film berlangsung 48 jam.'),
+    })[s.food],
+    lab: {
+      title: L('Working with microbes', 'Bekerja bersama mikroba'),
+      predict: L('Two flasks with yeast and sugar stand for 10 minutes, one at 25 °C and one at 55 °C. Which balloon will be larger?', 'Dua labu berisi ragi dan gula didiamkan 10 menit, satu pada 25 °C dan satu pada 55 °C. Balon mana yang lebih besar?'),
+      procedure: [
+        L('Sugar water, 8 g: move the time to 50% (10 minutes). Record the gas at 5, 15, 25, 35, 45 and 55 °C. Between which temperatures lies the best one?', 'Air gula, 8 g: geser waktu ke 50% (10 menit). Catat gasnya pada 5, 15, 25, 35, 45, dan 55 °C. Di antara suhu mana letak suhu terbaik?'),
+        L('At 35 °C record the gas after 20 minutes with 0, 1, 2, 4 and 8 g of sugar. When does more sugar bring more gas, and when does it not?', 'Pada 35 °C catat gas setelah 20 menit dengan 0, 1, 2, 4, dan 8 g gula. Kapan lebih banyak gula menghasilkan lebih banyak gas, dan kapan tidak?'),
+        L('How many millilitres of gas come from 1 g of sugar? Use only flasks in which the sugar has run out.', 'Berapa mililiter gas yang berasal dari 1 g gula? Pakai hanya labu yang gulanya sudah habis.'),
+        L('Juice X, 25 mL: the label says 5 g of sugar in 100 mL. Let the yeast eat it all and check the label.', 'Jus X, 25 mL: labelnya menyebut 5 g gula dalam 100 mL. Biarkan ragi menghabiskannya dan periksa label itu.'),
+        L('Yoghurt: find the temperature at which pH 4.6 is reached first. Tempe: compare 20, 30, 37 and 45 °C after 36 hours (75%). Do all microbes like the same temperature?', 'Yoghurt: temukan suhu yang paling cepat mencapai pH 4,6. Tempe: bandingkan 20, 30, 37, dan 45 °C setelah 36 jam (75%). Apakah semua mikroba menyukai suhu yang sama?'),
+      ],
+      columns: [{ ...column('name', L('Experiment', 'Percobaan')), format: String }, { ...column('temp', L('Temperature (°C)', 'Suhu (°C)')), format: String }, ...[['sugar', L('Sugar (g)', 'Gula (g)'), (v) => fmt(v, 1)]].map(([key, name, show]) => ({ ...column(key, name), format: (v) => (typeof v === 'number' ? show(v) : v) })), { ...column('time', L('Time', 'Waktu')), format: String }, ...[['gas', L('Gas (mL)', 'Gas (mL)'), whole], ['pH', 'pH', (v) => fmt(v, 1)], ['cover', L('Covered (%)', 'Tertutup (%)'), whole]].map(([key, name, show]) => ({ ...column(key, name), format: (v) => (typeof v === 'number' ? show(v) : v) }))],
+      graph: { x: 'temp', y: 'gas' },
+      measure: (s, r) => ({ name: say(SHORT[s.food]), temp: s.temp, sugar: s.food === 'yeast' ? s.sugar : s.food === 'juice' ? '?' : none, time: clock(s, r.t), gas: gas(s) ? r.value : none, pH: s.food === 'yoghurt' ? r.value : none, cover: s.food === 'tempe' ? r.value : none }),
+      conclude: L('What decides how fast microbes work, and what decides how much product there is in the end? Use your measurements.', 'Apa yang menentukan seberapa cepat mikroba bekerja, dan apa yang menentukan banyaknya hasil pada akhirnya? Gunakan pengukuranmu.'),
     },
   });
-  const tempS = slider({
-    label: 'Temperature (°C)', key: 'temp', min: 0, max: 60, step: 1, value: params.temp,
-    onInput: (v) => { params.temp = v; },
-  });
-  const sugarS = slider({
-    label: 'Sugar (g)', key: 'sugar', min: 0, max: 30, step: 1, value: params.sugar0,
-    onInput: (v) => { params.sugar0 = v; if (state.t === 0) { state.S = v; } },
-  });
-  const speedSel = select({
-    label: 'Time speed', key: 'speed',
-    options: [1, 5, 20, 60, 300, 1800].map((s) => ({ value: String(s), label: `${s}×` })),
-    value: String(params.speed),
-    onChange: (v) => { params.speed = Number(v) || 1; },
-  });
-  startB = button({ label: 'Start', primary: true, onClick: () => { state.running = !state.running; state.runTo = null; syncButtons(); } });
-  runToB = button({ label: 'Run to 2:00', onClick: () => { if (state.t < P().checkpoint) { state.runTo = P().checkpoint; state.running = true; syncButtons(); } } });
-  const resetB = button({ label: 'Reset', onClick: () => { reset(); syncButtons(); } });
-  ctrlPanel.append(presetSel.el, tempS.el, sugarS.el, speedSel.el, row(startB, runToB, resetB));
-  reset(); syncButtons();
-
-  const lab = labPanel({
-    title: 'Fermentation lab: temperature and sugar',
-    filename: 'fermentation-data.csv',
-    columns: [
-      { key: 'preset', label: 'Preset' },
-      { key: 'temp', label: 'Temperature (°C)' },
-      { key: 'sugar', label: 'Sugar (g)' },
-      { key: 'time', label: 'Time' },
-      { key: 'co2', label: 'CO₂ / balloon (mL)', format: (v) => (v == null ? '–' : v.toFixed(0)) },
-      { key: 'result', label: 'Result' },
-    ],
-    procedure: [
-      'Yeast preset, 20 g sugar. Set 10 °C and press "Run to 2:00". Record the balloon volume.',
-      'Reset and repeat at 20, 30, 35, 40, 50 and 60 °C. Plot volume against temperature: where is the peak?',
-      'Set 35 °C and repeat with 2, 5, 10 and 20 g of sugar. Does doubling the sugar double the volume?',
-      'With 2 g, let the clock run to 10 minutes. What does the CO₂ graph do, and why?',
-      'Switch to yoghurt and tempe. Find each microbe\'s best temperature and compare with the yeast.',
-    ],
-    predict: 'Sketch the balloon volume at 2 minutes against temperature from 0 to 60 °C. Where will the peak be, and will 60 °C give more or less gas than 10 °C?',
-    source: () => {
-      if (state.t <= 0) return null;
-      const isGas = params.preset === 'yeast' || params.preset === 'bread';
-      let result;
-      if (params.preset === 'yeast') result = `${state.co2.toFixed(0)} mL`;
-      else if (params.preset === 'bread') result = `rise ${Math.round(clamp(state.co2 / 500, 0, 1.2) * 100)}%`;
-      else if (params.preset === 'yoghurt') result = `pH ${phFromAcid(state.acid).toFixed(2)}`;
-      else result = `coverage ${Math.round(state.cover * 100)}%`;
-      return { preset: params.preset, temp: params.temp, sugar: params.preset === 'tempe' ? '–' : params.sugar0, time: fmtTime(state.t), co2: isGas ? state.co2 : null, result };
-    },
-  });
-  ctrlPanel.appendChild(lab.el);
-
-  const animator = loop((dt) => { step(dt); draw(); });
-  animator.start();
-  return () => { animator.stop(); cv.destroy(); };
 }
