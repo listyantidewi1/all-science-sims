@@ -8,44 +8,42 @@ export default {
     ],
     id: [
       'Menjelaskan bagaimana limbah rumah tangga, pupuk yang terbawa aliran, dan limbah pabrik masing-masing mengubah oksigen terlarut, alga, dan ikan di sepanjang sungai.',
-      'Menjelaskan lengkung oksigen: mengapa oksigen paling rendah beberapa kilometer di hilir saluran limbah, dan bagaimana sungai pulih.',
+      'Menjelaskan lengkung oksigen: mengapa oksigen paling rendah jauh di hilir saluran limbah, dan bagaimana sungai pulih.',
       'Menggunakan serangga indikator (bioindikator) untuk menilai mutu air di sebuah stasiun pengambilan sampel, dan mengevaluasi seberapa besar instalasi pengolahan limbah membantu.',
     ],
   },
   tryThis: {
     en: [
-      'Set only sewage to 100%. Find the point where dissolved oxygen is lowest. Is it at the village, or further downstream? Record DO and the fish count.',
-      'Reset, then set only fertiliser to 100%. Where does the algae curve rise? Does oxygen fall right away or later?',
-      'Set only factory waste to 100%. Oxygen stays high, yet the fish vanish. What killed them?',
-      'Put every slider at 100%, then switch on the treatment plant. Which problem does it fix and which one remains?',
+      'Sewage 100%: over how many kilometres does the river have less than 3 mg/L of oxygen?',
+      'Everything at 100% and the treatment plants working: which problem remains at 100 km?',
+      'What is the highest amount of sewage that leaves fish everywhere at least 5 mg/L?',
     ],
     id: [
-      'Atur hanya limbah rumah tangga ke 100%. Temukan titik dengan oksigen terlarut terendah. Apakah di desa, atau lebih jauh di hilir? Catat DO dan jumlah ikan.',
-      'Atur ulang, lalu atur hanya pupuk ke 100%. Di mana kurva alga naik? Apakah oksigen langsung turun atau belakangan?',
-      'Atur hanya limbah pabrik ke 100%. Oksigen tetap tinggi, tetapi ikan menghilang. Apa yang membunuhnya?',
-      'Letakkan semua slider di 100%, lalu nyalakan instalasi pengolahan limbah. Masalah mana yang teratasi dan mana yang tetap ada?',
+      'Limbah rumah tangga 100%: sepanjang berapa kilometer sungai mengandung oksigen kurang dari 3 mg/L?',
+      'Semua pada 100% dan instalasi pengolahan bekerja: masalah apa yang tersisa di 100 km?',
+      'Berapa limbah rumah tangga terbanyak yang masih menyisakan sekurang-kurangnya 5 mg/L bagi ikan di mana-mana?',
     ],
   },
 
   learn: {
     background: {
       en: [
-        'Fish, insect larvae and most other river animals breathe oxygen that is dissolved in the water. Clean, flowing water holds about 8 to 9 milligrams of oxygen per litre (mg/L) at tropical temperatures. Most fish are comfortable above 5 mg/L, struggle below 3 mg/L and die near 0. The river in this sim is 10 km long and flows from left to right past a village, a farm and a factory, and the chart underneath shows how oxygen, algae and fish change with distance.',
-        'Untreated sewage is organic matter: food scraps, human waste, soap. Bacteria feed on it and use up oxygen as they do, so oxygen falls downstream of the outlet. The fall is not instant: the bacteria take time (and so distance, since the water is moving) to consume the waste, while the flowing surface keeps taking in oxygen from the air. The result is the oxygen sag: a dip that is deepest a few kilometres downstream and then slowly recovers. In the sim, 100% sewage drops oxygen from 8.5 mg/L to nearly zero around 5 to 6 km, and the river has only climbed back to about 2 mg/L by the end.',
-        'Fertiliser washed off farmland is different. Nitrate and phosphate are not food for bacteria but for algae. Algae multiply into a green bloom; when they die, bacteria decompose them and oxygen falls, often far downstream of the farm. This chain of events is called eutrophication. Factory waste in the sim is modelled as a toxin: it does not use oxygen at all, so the oxygen curve stays high, yet fish and sensitive insects disappear. A single measurement of oxygen would miss this, which is why scientists also look at the animals living in the river.',
-        'Indicator insects give a quick verdict. Stonefly and mayfly nymphs need clean, oxygen-rich water. Freshwater shrimp and caddisfly larvae tolerate mild pollution. Bloodworms (midge larvae with red haemoglobin) thrive where oxygen is low, and sludge worms survive almost anywhere. The treatment plant removes about 90% of the organic waste and toxins before they reach the river, but it cannot stop fertiliser running off the fields: that needs changes on the farm itself.',
+        'Fish, insect larvae and most other river animals breathe oxygen that is dissolved in the water. Warm water holds less of it than cold water: at most about 9 milligrams per litre (mg/L) at 20 °C and about 8 mg/L at 26 °C. Most fish are comfortable above 5 mg/L, struggle below 3 mg/L and die near 0. The river in this sim is 100 km long, has 26 °C, and flows past a village, a farm and a factory. You move a boat along it with an oxygen meter and a net.',
+        'Untreated sewage is organic matter: food scraps, human waste, soap. Bacteria feed on it and use up oxygen as they do, so oxygen falls downstream of the outlet. The fall is not instant: the bacteria take days to consume the waste, and in this time the water carries them along, while the surface keeps taking in oxygen from the air. The result is the oxygen sag: a dip that is deepest tens of kilometres downstream and then slowly recovers. In the sim, 100% sewage drops oxygen from 7.4 mg/L to about 2 mg/L, 35 km below the village.',
+        'Fertiliser washed off farmland is different. Nitrate and phosphate are not food for bacteria but for algae. Algae multiply into a green bloom; when they die, bacteria decompose them and oxygen falls, often far downstream of the farm. This chain of events is called eutrophication. Factory waste in the sim is modelled as a toxin: it does not use oxygen at all, so the oxygen reading stays high, yet fish and sensitive insects disappear. A single measurement of oxygen would miss this, which is why scientists also look at the animals living in the river.',
+        'Animals in the net give a quick verdict, because they have lived in the water for weeks, while a meter shows one moment. Stonefly larvae need clean, oxygen-rich water. Freshwater shrimps tolerate mild pollution. Bloodworms (midge larvae with red haemoglobin) thrive where oxygen is low, and sludge worms survive almost anywhere. The numbers in the sim are examples; in a real river they vary from sweep to sweep. The treatment plants remove 90% of the organic waste and poison before they reach the river, but they cannot stop fertiliser washing off the fields: that needs changes on the farm itself.',
       ],
       id: [
-        'Ikan, larva serangga, dan sebagian besar hewan sungai lainnya bernapas dengan oksigen yang terlarut dalam air. Air bersih yang mengalir mengandung sekitar 8 sampai 9 miligram oksigen per liter (mg/L) pada suhu tropis. Sebagian besar ikan nyaman di atas 5 mg/L, kesulitan di bawah 3 mg/L, dan mati di dekat 0. Sungai dalam simulasi ini panjangnya 10 km dan mengalir dari kiri ke kanan melewati desa, sawah, dan pabrik, dan grafik di bawahnya menunjukkan perubahan oksigen, alga, dan ikan terhadap jarak.',
-        'Limbah rumah tangga yang tidak diolah adalah bahan organik: sisa makanan, kotoran manusia, sabun. Bakteri memakannya dan menghabiskan oksigen saat melakukannya, sehingga oksigen turun di hilir saluran pembuangan. Penurunannya tidak seketika: bakteri butuh waktu (dan karena itu jarak, sebab airnya bergerak) untuk menguraikan limbah, sementara permukaan air yang mengalir terus menyerap oksigen dari udara. Hasilnya adalah lengkung oksigen: cekungan yang paling dalam beberapa kilometer di hilir lalu pulih perlahan. Dalam simulasi, limbah 100% menurunkan oksigen dari 8,5 mg/L ke hampir nol di sekitar 5 sampai 6 km, dan sungai baru kembali ke sekitar 2 mg/L di ujungnya.',
-        'Pupuk yang tersapu dari lahan pertanian berbeda. Nitrat dan fosfat bukan makanan bakteri melainkan makanan alga. Alga berlipat ganda menjadi ledakan hijau; ketika mati, bakteri menguraikannya dan oksigen turun, sering kali jauh di hilir sawah. Rangkaian peristiwa ini disebut eutrofikasi. Limbah pabrik dalam simulasi dimodelkan sebagai racun: ia tidak memakai oksigen sama sekali, sehingga kurva oksigen tetap tinggi, namun ikan dan serangga peka menghilang. Satu kali pengukuran oksigen saja akan melewatkan ini, itulah sebabnya ilmuwan juga mengamati hewan yang hidup di sungai.',
-        'Serangga indikator memberi penilaian cepat. Nimfa lalat batu dan lalat capung membutuhkan air bersih kaya oksigen. Udang air tawar dan larva ulat air tahan pencemaran ringan. Cacing darah (larva nyamuk-nyamukan dengan hemoglobin merah) subur di tempat beroksigen rendah, dan cacing lumpur bertahan hampir di mana saja. Instalasi pengolahan limbah menyingkirkan sekitar 90% limbah organik dan racun sebelum mencapai sungai, tetapi tidak dapat menghentikan pupuk yang terbawa dari sawah: itu memerlukan perubahan di lahan pertanian itu sendiri.',
+        'Ikan, larva serangga, dan sebagian besar hewan sungai lainnya bernapas dengan oksigen yang terlarut dalam air. Air hangat menampung lebih sedikit oksigen daripada air dingin: paling banyak sekitar 9 miligram per liter (mg/L) pada 20 °C dan sekitar 8 mg/L pada 26 °C. Sebagian besar ikan nyaman di atas 5 mg/L, kesulitan di bawah 3 mg/L, dan mati di dekat 0. Sungai dalam simulasi ini panjangnya 100 km, bersuhu 26 °C, dan mengalir melewati desa, sawah, dan pabrik. Kamu menggerakkan perahu dengan pengukur oksigen dan jaring.',
+        'Limbah rumah tangga yang tidak diolah adalah bahan organik: sisa makanan, kotoran manusia, sabun. Bakteri memakannya dan menghabiskan oksigen saat melakukannya, sehingga oksigen turun di hilir saluran pembuangan. Penurunannya tidak seketika: bakteri butuh berhari-hari untuk menguraikan limbah, dan selama itu air membawanya ke hilir, sementara permukaan air terus menyerap oksigen dari udara. Hasilnya adalah lengkung oksigen: cekungan yang paling dalam puluhan kilometer di hilir lalu pulih perlahan. Dalam simulasi, limbah 100% menurunkan oksigen dari 7,4 mg/L menjadi sekitar 2 mg/L, 35 km di hilir desa.',
+        'Pupuk yang tersapu dari lahan pertanian berbeda. Nitrat dan fosfat bukan makanan bakteri melainkan makanan alga. Alga berlipat ganda menjadi ledakan hijau; ketika mati, bakteri menguraikannya dan oksigen turun, sering kali jauh di hilir sawah. Rangkaian peristiwa ini disebut eutrofikasi. Limbah pabrik dalam simulasi dimodelkan sebagai racun: ia tidak memakai oksigen sama sekali, sehingga angka oksigen tetap tinggi, namun ikan dan serangga peka menghilang. Satu kali pengukuran oksigen saja akan melewatkan ini, itulah sebabnya ilmuwan juga mengamati hewan yang hidup di sungai.',
+        'Hewan di dalam jaring memberi penilaian cepat, karena mereka sudah hidup di air itu selama berminggu-minggu, sedangkan alat ukur menunjukkan satu saat saja. Larva lalat batu membutuhkan air bersih kaya oksigen. Udang air tawar tahan pencemaran ringan. Cacing darah (larva agas dengan hemoglobin merah) subur di tempat beroksigen rendah, dan cacing lumpur bertahan hampir di mana saja. Jumlah dalam simulasi adalah contoh; di sungai sungguhan hasilnya berbeda setiap kali menjaring. Instalasi pengolahan menyingkirkan 90% limbah organik dan racun sebelum mencapai sungai, tetapi tidak dapat menghentikan pupuk yang hanyut dari sawah: itu memerlukan perubahan di lahan pertanian itu sendiri.',
       ],
     },
     figure: {
       caption: {
-        en: 'The oxygen sag. Below a sewage outlet, bacteria consume oxygen faster than the surface can replace it, so oxygen dips to a minimum a few kilometres downstream and then recovers. The dashed line marks the 5 mg/L level most fish need.',
-        id: 'Lengkung oksigen. Di hilir saluran limbah, bakteri menghabiskan oksigen lebih cepat daripada permukaan air menggantinya, sehingga oksigen turun ke titik terendah beberapa kilometer di hilir lalu pulih. Garis putus-putus menandai batas 5 mg/L yang dibutuhkan sebagian besar ikan.',
+        en: 'The oxygen sag. Below a sewage outlet, bacteria consume oxygen faster than the surface can replace it, so oxygen dips to a minimum some distance downstream and then recovers. The dashed line marks the 5 mg/L level most fish need.',
+        id: 'Lengkung oksigen. Di hilir saluran limbah, bakteri menghabiskan oksigen lebih cepat daripada permukaan air menggantinya, sehingga oksigen turun ke titik terendah agak jauh di hilir lalu pulih. Garis putus-putus menandai batas 5 mg/L yang dibutuhkan sebagian besar ikan.',
       },
       svg: (lang) => {
         const L = (en, id) => (lang === 'id' ? id : en);
@@ -79,16 +77,16 @@ export default {
     },
     keyIdeas: {
       en: [
-        'River animals depend on dissolved oxygen; clean water holds about 8 to 9 mg/L and most fish need more than 5 mg/L.',
-        'Sewage is food for bacteria, which consume oxygen; the result is an oxygen sag that is deepest a few kilometres downstream of the outlet.',
+        'River animals depend on dissolved oxygen; clean water holds about 8 to 9 mg/L at 20 to 26 °C and most fish need more than 5 mg/L.',
+        'Sewage is food for bacteria, which consume oxygen; the result is an oxygen sag that is deepest far downstream of the outlet.',
         'Fertiliser runoff feeds algae; the bloom and its decay lower oxygen further downstream (eutrophication).',
         'Toxic factory waste can kill fish and insects without lowering oxygen at all, so chemistry and living indicators must both be checked.',
         'Indicator insects reveal water quality: stonefly nymphs mean clean water, bloodworms and sludge worms mean low oxygen.',
         'A treatment plant removes most organic waste and toxins, but runoff from farmland must be reduced at the source.',
       ],
       id: [
-        'Hewan sungai bergantung pada oksigen terlarut; air bersih mengandung sekitar 8 sampai 9 mg/L dan sebagian besar ikan butuh lebih dari 5 mg/L.',
-        'Limbah rumah tangga adalah makanan bakteri yang menghabiskan oksigen; hasilnya lengkung oksigen yang paling dalam beberapa kilometer di hilir saluran pembuangan.',
+        'Hewan sungai bergantung pada oksigen terlarut; air bersih mengandung sekitar 8 sampai 9 mg/L pada 20 sampai 26 °C dan sebagian besar ikan butuh lebih dari 5 mg/L.',
+        'Limbah rumah tangga adalah makanan bakteri yang menghabiskan oksigen; hasilnya lengkung oksigen yang paling dalam jauh di hilir saluran pembuangan.',
         'Pupuk yang terbawa aliran memberi makan alga; ledakan alga dan pembusukannya menurunkan oksigen lebih jauh di hilir (eutrofikasi).',
         'Limbah pabrik beracun dapat membunuh ikan dan serangga tanpa menurunkan oksigen sama sekali, sehingga kimia air dan indikator hayati harus diperiksa keduanya.',
         'Serangga indikator mengungkap mutu air: nimfa lalat batu berarti air bersih, cacing darah dan cacing lumpur berarti oksigen rendah.',
@@ -115,14 +113,14 @@ export default {
     },
     misconceptions: {
       en: [
-        ['Pollution is worst right at the outlet.', 'For organic waste, oxygen is lowest some distance downstream, because bacteria take time to consume the waste while the water keeps flowing. The sim\'s minimum is about 3 km below the village.'],
-        ['If the oxygen reading is fine, the river is healthy.', 'Toxic waste kills fish without using oxygen. Set factory waste to 100%: oxygen stays near 8.5 mg/L while the fish and stoneflies disappear.'],
+        ['Pollution is worst right at the outlet.', 'For organic waste, oxygen is lowest some distance downstream, because bacteria take time to consume the waste while the water keeps flowing. In the sim the minimum is about 35 km below the village.'],
+        ['If the oxygen reading is fine, the river is healthy.', 'Toxic waste kills fish without using oxygen. Set the factory to 100%: oxygen stays near 7.5 mg/L while the fish and stoneflies disappear.'],
         ['More algae means a healthier river because algae make oxygen.', 'Algae do photosynthesise by day, but a dense bloom shades the water, respires at night and, when it dies, is decomposed by bacteria that drain oxygen. Blooms are a warning sign, not a good sign.'],
         ['A treatment plant solves every pollution problem.', 'It treats what flows through its pipes: sewage and factory effluent. Rain washing fertiliser off fields bypasses the plant completely.'],
       ],
       id: [
-        ['Pencemaran paling parah tepat di saluran pembuangan.', 'Untuk limbah organik, oksigen paling rendah beberapa jarak di hilir, karena bakteri butuh waktu menguraikan limbah sementara air terus mengalir. Titik terendah dalam simulasi berada sekitar 3 km di hilir desa.'],
-        ['Jika angka oksigen baik, sungai pasti sehat.', 'Limbah beracun membunuh ikan tanpa memakai oksigen. Atur limbah pabrik ke 100%: oksigen tetap sekitar 8,5 mg/L sementara ikan dan lalat batu menghilang.'],
+        ['Pencemaran paling parah tepat di saluran pembuangan.', 'Untuk limbah organik, oksigen paling rendah beberapa jarak di hilir, karena bakteri butuh waktu menguraikan limbah sementara air terus mengalir. Titik terendah dalam simulasi berada sekitar 35 km di hilir desa.'],
+        ['Jika angka oksigen baik, sungai pasti sehat.', 'Limbah beracun membunuh ikan tanpa memakai oksigen. Atur pabrik ke 100%: oksigen tetap sekitar 7,5 mg/L sementara ikan dan lalat batu menghilang.'],
         ['Lebih banyak alga berarti sungai lebih sehat karena alga menghasilkan oksigen.', 'Alga memang berfotosintesis di siang hari, tetapi ledakan alga yang pekat menaungi air, bernapas di malam hari, dan ketika mati diuraikan bakteri yang menguras oksigen. Ledakan alga adalah tanda peringatan, bukan tanda baik.'],
         ['Instalasi pengolahan limbah menyelesaikan semua masalah pencemaran.', 'Instalasi hanya mengolah yang mengalir lewat pipanya: limbah rumah tangga dan pabrik. Hujan yang menyapu pupuk dari sawah melewati instalasi sepenuhnya.'],
       ],
@@ -145,15 +143,87 @@ export default {
     },
     questions: {
       en: [
-        { q: 'With sewage at 100%, station B (3.5 km) shows about 3.4 mg/L of oxygen but station C (7 km) shows almost zero. The sewage enters at 2.5 km. Why is the oxygen lower further away from the outlet?', a: 'Bacteria need time to consume the organic waste, and the water carries them downstream while they do it. Oxygen keeps falling as long as bacterial demand exceeds the oxygen the surface absorbs; the minimum lies where the two balance, a few kilometres downstream.' },
-        { q: 'With only factory waste at 100%, which indicator insects are found at station D, and what does the oxygen chart show?', a: 'Only tolerant animals such as sludge worms remain, even though oxygen is still about 8.5 mg/L. The toxin, not oxygen, is the problem, which the chemistry alone would not reveal.' },
-        { q: 'A town council switches on a treatment plant but farmers downstream still complain about green, smelly water. Explain using the sim.', a: 'The plant cuts sewage and factory waste by about 90%, so the oxygen sag disappears. Fertiliser runoff is not piped through the plant; it still feeds the algal bloom, whose decay lowers oxygen downstream. Reducing fertiliser use or planting buffer strips along the fields is needed.' },
+        { q: 'With sewage at 100%, the meter shows 5.7 mg/L at 30 km but only 2.1 mg/L at 60 km. The sewage enters at 25 km. Why is the oxygen lower further away from the outlet?', a: 'Bacteria need time to consume the organic waste, and the water carries them downstream while they do it. Oxygen keeps falling as long as bacterial demand exceeds the oxygen the surface absorbs; the minimum lies where the two balance, about 35 km downstream.' },
+        { q: 'With only the factory at 100%, which animals does the net bring up at 61 km, and what does the oxygen meter show?', a: 'Only tolerant animals such as sludge worms remain, even though oxygen is still 7.5 mg/L. The toxin, not oxygen, is the problem, which the chemistry alone would not reveal.' },
+        { q: 'A town council switches on a treatment plant but farmers downstream still complain about green, smelly water. Explain using the sim.', a: 'The plant cuts sewage and factory waste by about 90%, so the oxygen sag almost disappears. Fertiliser runoff is not piped through the plant; it still feeds the algal bloom, whose decay lowers oxygen downstream. Reducing fertiliser use or planting buffer strips along the fields is needed.' },
       ],
       id: [
-        { q: 'Dengan limbah rumah tangga 100%, stasiun B (3,5 km) menunjukkan oksigen sekitar 3,4 mg/L tetapi stasiun C (7 km) hampir nol. Limbah masuk di km 2,5. Mengapa oksigen lebih rendah di tempat yang lebih jauh dari saluran pembuangan?', a: 'Bakteri butuh waktu untuk menguraikan limbah organik, dan air membawa mereka ke hilir selama proses itu. Oksigen terus turun selama kebutuhan bakteri melebihi oksigen yang diserap permukaan; titik terendah berada di tempat keduanya seimbang, beberapa kilometer di hilir.' },
-        { q: 'Dengan hanya limbah pabrik 100%, serangga indikator apa yang ditemukan di stasiun D, dan apa yang ditunjukkan grafik oksigen?', a: 'Hanya hewan yang tahan seperti cacing lumpur yang tersisa, padahal oksigen masih sekitar 8,5 mg/L. Racunlah masalahnya, bukan oksigen, yang tidak akan terungkap oleh pengukuran kimia saja.' },
-        { q: 'Pemerintah kota menyalakan instalasi pengolahan limbah, tetapi petani di hilir masih mengeluhkan air hijau dan berbau. Jelaskan dengan simulasi.', a: 'Instalasi memotong limbah rumah tangga dan pabrik sekitar 90%, sehingga lengkung oksigen hilang. Aliran pupuk tidak melewati pipa instalasi; pupuk itu tetap memberi makan ledakan alga yang pembusukannya menurunkan oksigen di hilir. Perlu pengurangan pemakaian pupuk atau penanaman jalur penyangga di tepi sawah.' },
+        { q: 'Dengan limbah rumah tangga 100%, alat ukur menunjukkan 5,7 mg/L di 30 km tetapi hanya 2,1 mg/L di 60 km. Limbah masuk di 25 km. Mengapa oksigen lebih rendah di tempat yang lebih jauh dari saluran pembuangan?', a: 'Bakteri butuh waktu untuk menguraikan limbah organik, dan air membawa mereka ke hilir selama proses itu. Oksigen terus turun selama kebutuhan bakteri melebihi oksigen yang diserap permukaan; titik terendah berada di tempat keduanya seimbang, sekitar 35 km di hilir.' },
+        { q: 'Dengan hanya pabrik pada 100%, hewan apa yang terjaring di 61 km, dan apa yang ditunjukkan pengukur oksigen?', a: 'Hanya hewan yang tahan seperti cacing lumpur yang tersisa, padahal oksigen masih 7,5 mg/L. Racunlah masalahnya, bukan oksigen, yang tidak akan terungkap oleh pengukuran kimia saja.' },
+        { q: 'Pemerintah kota menyalakan instalasi pengolahan limbah, tetapi petani di hilir masih mengeluhkan air hijau dan berbau. Jelaskan dengan simulasi.', a: 'Instalasi memotong limbah rumah tangga dan pabrik sekitar 90%, sehingga lengkung oksigen hampir hilang. Aliran pupuk tidak melewati pipa instalasi; pupuk itu tetap memberi makan ledakan alga yang pembusukannya menurunkan oksigen di hilir. Perlu pengurangan pemakaian pupuk atau penanaman jalur penyangga di tepi sawah.' },
       ],
+    },
+    quiz: {
+      en: [
+        { q: 'With sewage at 100% you sample every 10 km. What does the graph of oxygen look like below the village?', options: [
+          { text: 'Lowest at the village, then rising', why: 'The bacteria need days for the waste, and the water flows on meanwhile.' },
+          { text: 'Falling, lowest at about 60 km, then slowly rising', why: 'First the bacteria use more oxygen than the surface takes in, later less.', right: true },
+          { text: 'Falling all the way to 100 km', why: 'When the waste is eaten up, the air wins and the river recovers.' },
+        ] },
+        { q: 'In a pond the oxygen meter shows 7.5 mg/L, but all shrimps and stoneflies are missing. What is the most likely cause?', options: [
+          { text: 'Sewage', why: 'Sewage would lower the oxygen.' },
+          { text: 'Too much fertiliser', why: 'You would see green water and find less oxygen at dawn.' },
+          { text: 'A poison, for example an insecticide', why: 'Good oxygen without sensitive animals points to poison. Only the animals show it.', right: true },
+        ] },
+        { q: 'A lake is green with algae. At noon the meter shows 11 mg/L, yet in the morning fish float on the surface. Why?', options: [
+          { text: 'At night the algae use oxygen and make none', why: 'They make oxygen only in light. By dawn, algae and bacteria can use up nearly all of it.', right: true },
+          { text: 'The fish have eaten too many algae', why: 'The change between noon and dawn points to the oxygen.' },
+          { text: 'Fish cannot live with 11 mg/L of oxygen', why: 'Much oxygen does not harm them. The value at dawn is what counts.' },
+        ] },
+      ],
+      id: [
+        { q: 'Dengan limbah rumah tangga 100% kamu mengambil sampel setiap 10 km. Seperti apa grafik oksigen di hilir desa?', options: [
+          { text: 'Terendah di desa, lalu naik', why: 'Bakteri memerlukan berhari-hari untuk menguraikan limbah, sementara air terus mengalir.' },
+          { text: 'Turun, terendah di sekitar 60 km, lalu naik perlahan', why: 'Mula-mula bakteri memakai lebih banyak oksigen daripada yang diserap permukaan, lalu lebih sedikit.', right: true },
+          { text: 'Turun terus sampai 100 km', why: 'Setelah limbah habis dimakan, udara lebih berpengaruh dan sungai pulih.' },
+        ] },
+        { q: 'Di sebuah kolam pengukur oksigen menunjukkan 7,5 mg/L, tetapi semua udang dan lalat batu hilang. Apa penyebab yang paling mungkin?', options: [
+          { text: 'Limbah rumah tangga', why: 'Limbah rumah tangga akan menurunkan oksigen.' },
+          { text: 'Terlalu banyak pupuk', why: 'Airnya akan tampak hijau dan oksigennya berkurang saat fajar.' },
+          { text: 'Racun, misalnya insektisida', why: 'Oksigen baik tanpa hewan peka menunjukkan adanya racun. Hanya hewannya yang mengungkapkannya.', right: true },
+        ] },
+        { q: 'Sebuah danau hijau oleh alga. Pada siang hari alat ukur menunjukkan 11 mg/L, tetapi pada pagi hari ikan mengambang. Mengapa?', options: [
+          { text: 'Pada malam hari alga memakai oksigen dan tidak menghasilkannya', why: 'Alga hanya menghasilkan oksigen saat terang. Menjelang fajar, alga dan bakteri bisa menghabiskan hampir semuanya.', right: true },
+          { text: 'Ikan terlalu banyak makan alga', why: 'Perbedaan antara siang dan fajar menunjuk pada oksigen.' },
+          { text: 'Ikan tidak bisa hidup dengan oksigen 11 mg/L', why: 'Oksigen yang banyak itu tidak membahayakan. Nilai saat fajarlah yang menentukan.' },
+        ] },
+      ],
+    },
+    teacher: {
+      en: {
+        goal: 'Pupils tell three kinds of pollution apart by the place and by the kind of the damage, and they plan where to sample.',
+        time: '60 to 80 minutes',
+        before: 'Show a photo of a river near your school. Ask how one could find out whether it is healthy without a laboratory.',
+        during: 'Let pupils clear the table before each new river, so that the graph shows one river only. For River X, ask for a plan first: halving the stretch each time needs about seven samples.',
+        after: 'Discuss who has to act in each case: the village, the farm or the factory. If you visit a river, nobody goes into the water alone.',
+        answers: [
+          'Clean: 7.4 to 7.5 mg/L, 12 stoneflies, 15 shrimps, 10 fish everywhere.',
+          'Sewage 100%: 7.4, 5.7, 3.4, 2.4, 2.1, 2.2, 2.7, 3.2, 3.7 mg/L. Lowest at about 60 km; only bloodworms and sludge worms live there.',
+          'Fertiliser 100%: 7.4, 6.4 and 3.5 mg/L. The water is green long before the oxygen is low.',
+          'Factory 100%: 7.5 mg/L on both sides, but at 61 km only 3 sludge worms are left. The net notices it.',
+          'River X: at 72 km everything is alive, at 73 km almost nothing, and the oxygen is still 7.0 mg/L. Poison, 13 km below the factory: another pipe.',
+          'Try this 1: about 43 km, roughly from 43 to 87 km. Try this 2: the fertiliser, 3.3 mg/L. Try this 3: 40%.',
+        ],
+        listen: '“Green water is healthy, plants make oxygen.” Send pupils to 100 km with fertiliser at 100%: the samples are taken at dawn.',
+        oneDevice: 'Give each group two places on the river. They predict the oxygen and the animals before the boat arrives there.',
+      },
+      id: {
+        goal: 'Siswa membedakan tiga jenis pencemaran dari letak dan bentuk kerusakannya, serta merencanakan tempat mengambil sampel.',
+        time: '60 sampai 80 menit',
+        before: 'Tunjukkan foto sungai di dekat sekolah. Tanyakan bagaimana cara mengetahui apakah sungai itu sehat tanpa laboratorium.',
+        during: 'Minta siswa menghapus tabel sebelum setiap sungai baru agar grafiknya hanya menunjukkan satu sungai. Untuk Sungai X, mintalah rencana dulu: membagi dua ruas sungai setiap kali memerlukan sekitar tujuh sampel.',
+        after: 'Diskusikan siapa yang harus bertindak dalam setiap kasus: desa, petani, atau pabrik. Jika mengunjungi sungai, tidak seorang pun boleh masuk ke air sendirian.',
+        answers: [
+          'Bersih: 7,4 sampai 7,5 mg/L, 12 lalat batu, 15 udang, 10 ikan di mana-mana.',
+          'Limbah 100%: 7,4; 5,7; 3,4; 2,4; 2,1; 2,2; 2,7; 3,2; 3,7 mg/L. Terendah di sekitar 60 km; di sana hanya hidup cacing darah dan cacing lumpur.',
+          'Pupuk 100%: 7,4; 6,4; dan 3,5 mg/L. Airnya sudah hijau jauh sebelum oksigennya rendah.',
+          'Pabrik 100%: 7,5 mg/L di kedua sisi, tetapi di 61 km hanya tersisa 3 cacing lumpur. Jaringlah yang mengenalinya.',
+          'Sungai X: di 72 km semuanya hidup, di 73 km hampir tidak ada, dan oksigennya masih 7,0 mg/L. Racun, 13 km di hilir pabrik: ada pipa lain.',
+          'Coba ini 1: sekitar 43 km, kira-kira dari 43 sampai 87 km. Coba ini 2: pupuk, 3,3 mg/L. Coba ini 3: 40%.',
+        ],
+        listen: '“Air hijau itu sehat, tumbuhan menghasilkan oksigen.” Minta siswa ke 100 km dengan pupuk 100%: sampelnya diambil saat fajar.',
+        oneDevice: 'Beri setiap kelompok dua tempat di sungai. Mereka menebak oksigen dan hewannya sebelum perahu tiba di sana.',
+      },
     },
   },
 };

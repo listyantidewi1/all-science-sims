@@ -1,230 +1,94 @@
-import { createCanvas, loop } from '../../../lib/canvas.js';
-import { button, select, toggle, row } from '../../../lib/controls.js';
-import { dragHandle } from '../../../lib/handle.js';
-import { labPanel } from '../../../lib/lab.js';
-import { getLocale } from '../../../i18n/index.js';
+import { breathe, pull, exchange, PEOPLE, SECONDS } from './model.js';
+import { experiment, L, T, fmt, range, choice, column, blue, gold, mint, rose, ink, faint, grid } from '../../../lib/experiment.js';
 
-const ACTIVITIES = {
-  rest:    { rate: 15, tidal: 500,  en: 'Resting', id: 'Istirahat' },
-  walking: { rate: 24, tidal: 1000, en: 'Walking', id: 'Berjalan' },
-  running: { rate: 40, tidal: 2000, en: 'Running', id: 'Berlari' },
-};
-const BASE_AIR = 2500; // mL left in the lungs after a normal breath out
+const PARTS = { jar: L('the bell jar model', 'model toples'), chest: L('a person at a spirometer', 'orang dengan spirometer'), sac: L('blood passing an air sac', 'darah yang melewati alveolus') };
+const NAMES = { rest: L('resting', 'istirahat'), walking: L('walking', 'berjalan'), running: L('running', 'berlari'), x: L('patient X, in bed', 'pasien X, di tempat tidur') };
+const say = (v) => T(v.en, v.id), whole = (v) => fmt(v, 0), signed = (v) => { const t = fmt(v, 1); return Number(v.toFixed(1)) > 0 ? '+' + t : t.replace('-', '−'); };
 
-export function mount(rootEl) {
-  const L = (en, id) => (getLocale() === 'id' ? id : en);
-  const canvasWrap = document.createElement('div');
-  rootEl.appendChild(canvasWrap);
-  const ctrlPanel = document.createElement('div');
-  ctrlPanel.className = 'sim-controls';
-  rootEl.appendChild(ctrlPanel);
-  const cv = createCanvas(canvasWrap, { aspect: 16 / 9 });
+/** The jar with its two balloons. The sheet hangs down as far as it is pulled. */
+const jarPlace = (w, h) => { const wide = w < 480 ? w * 0.56 : w * 0.4, x = w < 480 ? w * 0.06 : w * 0.14; return { x, wide, top: h * 0.2, bottom: h * 0.74, deep: h * 0.18, middle: x + wide / 2 }; };
+function jar({ ctx, w, h, line, arrow, dot, box, label }, s, r) {
+  const { x, wide, top, bottom, deep, middle } = jarPlace(w, h), low = bottom + deep * s.sheet / 40;
+  ctx.beginPath(); ctx.moveTo(x, bottom); ctx.quadraticCurveTo(middle, 2 * low - bottom, x + wide, bottom); ctx.fillStyle = 'rgba(109,218,255,0.12)'; ctx.fill(); ctx.fillRect(x, top, wide, bottom - top);
+  line([[x, bottom], [x, top], [middle - 9, top]], '#cfe6f5', 4); line([[middle + 9, top], [x + wide, top], [x + wide, bottom]], '#cfe6f5', 4);
+  const fork = top + (bottom - top) * 0.2, arm = wide * 0.22, round = Math.min(wide * 0.1 + wide * 0.075 * r.entered / 200, wide * 0.2), tie = top + (bottom - top) * 0.36;
+  line([[middle, top - h * 0.1], [middle, fork], [middle - arm, tie]], faint, 9); line([[middle, fork], [middle + arm, tie]], faint, 9);
+  for (const side of [-1, 1]) { ctx.beginPath(); ctx.ellipse(middle + side * arm, tie + round * 1.25, round, round * 1.3, 0, 0, 2 * Math.PI); ctx.fillStyle = '#f58a97'; ctx.fill(); }
+  if (s.tube === 'closed') { line([[middle - 12, top - h * 0.1], [middle + 12, top - h * 0.1]], rose, 7); label(T('closed', 'tertutup'), middle + 18, top - h * 0.1, rose, 'left', 14); }
+  else label(T('open', 'terbuka'), middle + 14, top - h * 0.1, mint, 'left', 14);
+  ctx.beginPath(); ctx.moveTo(x, bottom); ctx.quadraticCurveTo(middle, 2 * low - bottom, x + wide, bottom); ctx.strokeStyle = gold; ctx.lineWidth = 5; ctx.stroke(); dot(middle, low, 10, gold, '#0b1a2b', 2);
+  // The gauge hangs on the tube of the balloons; its needle is upright when the pressure equals that of the room.
+  const gx = w < 480 ? w * 0.81 : w * 0.77, gy = h * 0.46, size = w < 480 ? w * 0.14 : Math.min(w * 0.12, h * 0.2), turn = Math.max(-1, Math.min(1, r.pressure / 100)) * 1.25;
+  dot(gx, gy, size, '#0b1a2b', faint, 3); for (const k of [-1, -0.5, 0, 0.5, 1]) line([[gx + size * 0.75 * Math.sin(k * 1.25), gy - size * 0.75 * Math.cos(k * 1.25)], [gx + size * 0.92 * Math.sin(k * 1.25), gy - size * 0.92 * Math.cos(k * 1.25)]], faint, 2);
+  arrow(gx, gy, gx + size * 0.72 * Math.sin(turn), gy - size * 0.72 * Math.cos(turn), gold, 3); dot(gx, gy, 4, gold); label(T('pressure in', 'tekanan di'), gx, gy + size + 14, ink, 'center', 13); label(T('the balloons', 'dalam balon'), gx, gy + size + 30, ink, 'center', 13);
+}
+function chest({ ctx, line, arrow, label }, r, tidal, x, y, w, h) {
+  const m = x + w / 2, swell = r.filled * tidal / 2000, half = w * (0.36 + 0.05 * swell), flat = h * (0.8 + 0.07 * swell), dome = h * (0.17 - 0.12 * swell);
+  ctx.beginPath(); ctx.moveTo(m - half, y + flat); ctx.bezierCurveTo(m - half * 1.12, y + h * 0.35, m - half * 0.7, y + h * 0.14, m, y + h * 0.13); ctx.bezierCurveTo(m + half * 0.7, y + h * 0.14, m + half * 1.12, y + h * 0.35, m + half, y + flat); ctx.fillStyle = '#1d3651'; ctx.fill();
+  line([[m, y - h * 0.02], [m, y + h * 0.3], [m - half * 0.35, y + h * 0.4]], faint, 8); line([[m, y + h * 0.3], [m + half * 0.35, y + h * 0.4]], faint, 8);
+  for (const side of [-1, 1]) { const inner = m + side * half * 0.1, outer = m + side * half * 0.86, low = y + flat - 6; ctx.beginPath(); ctx.moveTo(inner, y + h * 0.34); ctx.quadraticCurveTo(m + side * half * 0.35, y + h * 0.16, m + side * half * 0.66, y + h * 0.36); ctx.quadraticCurveTo(outer, y + h * 0.55, outer, low); ctx.quadraticCurveTo(m + side * half * 0.5, low - dome * 0.9, inner, low - dome); ctx.closePath(); ctx.fillStyle = 'rgba(245,138,151,0.8)'; ctx.fill(); }
+  ctx.beginPath(); ctx.moveTo(m - half, y + flat); ctx.quadraticCurveTo(m, y + flat - dome * 2, m + half, y + flat); ctx.strokeStyle = gold; ctx.lineWidth = 5; ctx.stroke(); label(T('diaphragm', 'diafragma'), m, y + flat + h * 0.09, gold, 'center', 13);
+  if (Math.abs(r.flow) > 0.02) { const long = h * 0.11, a = m + 16; if (r.flow > 0) arrow(a, y - h * 0.03, a, y - h * 0.03 + long, blue, 4); else arrow(a, y - h * 0.03 + long, a, y - h * 0.03, rose, 4); }
+}
+function trace({ line, dot, label }, id, r, x, y, w, h) {
+  const X = (t) => x + w * t / SECONDS, Y = (v) => y + h * (5000 - v) / 3000;
+  for (let v = 2000; v <= 5000; v += 500) { line([[x, Y(v)], [x + w, Y(v)]], v % 1000 ? 'rgba(41,65,94,0.6)' : grid, 1); if (v % 1000 === 0) label(whole(v), x - 5, Y(v), faint, 'right', 12); }
+  for (let t = 0; t <= SECONDS; t += 5) { line([[X(t), y], [X(t), y + h]], grid, 1); if (t % 10 === 0) label(String(t), X(t), y + h + 11, faint, 'center', 12); }
+  label(T('air in the lungs (mL)', 'udara di paru-paru (mL)'), x, y - 12, faint, 'left', 13); label('s', x + w, y + h + 11, faint, 'right', 12);
+  const points = []; for (let t = 0; t < r.t; t += 0.05) points.push([X(t), Y(breathe(id, t).volume)]); points.push([X(r.t), Y(r.volume)]); line(points, gold, 2.5); dot(X(r.t), Y(r.volume), 5, gold);
+}
+function sac({ ctx, w, h, dot, label, line }, way, r) {
+  const x = w * 0.06, wide = w * 0.88, y = h * 0.66, thick = h * 0.17, m = w / 2;
+  ctx.beginPath(); ctx.ellipse(m, h * 0.33, w * 0.4, h * 0.21, 0, 0, 2 * Math.PI); ctx.fillStyle = 'rgba(255,212,121,0.14)'; ctx.fill(); ctx.strokeStyle = gold; ctx.lineWidth = 3; ctx.stroke(); label(T('air sac', 'alveolus'), m, h * 0.2, gold, 'center', 15);
+  const shade = ctx.createLinearGradient(x, 0, x + wide, 0); shade.addColorStop(0, '#6b1722'); shade.addColorStop(0.35, '#d3323f'); shade.addColorStop(1, '#e0424e'); ctx.fillStyle = shade; ctx.beginPath(); ctx.roundRect(x, y - thick / 2, wide, thick, thick / 2); ctx.fill();
+  for (let i = 0; i < 12; i++) { dot(m + w * 0.32 * (((i * 0.618) % 1) * 2 - 1), h * (0.28 + 0.15 * ((i * 0.755) % 1)), 4, i % 4 ? blue : '#d8dee8'); }
+  const u = x + thick / 2 + (wide - thick) * way; dot(u, y, thick * 0.42, 'rgba(255,255,255,0.12)', ink, 3); line([[u, y + thick * 0.45], [u, y + thick * 0.95]], ink, 2);
+  label(T('from the heart', 'dari jantung'), x, y + thick * 0.95, faint, 'left', 13); label(T('back to the heart', 'kembali ke jantung'), x + wide, y + thick * 0.95, faint, 'right', 13);
+  dot(w * 0.12, h * 0.94, 5, blue); label(T('oxygen', 'oksigen'), w * 0.12 + 10, h * 0.94, ink, 'left', 13); dot(w * 0.45, h * 0.94, 5, '#d8dee8'); label(T('carbon dioxide', 'karbon dioksida'), w * 0.45 + 10, h * 0.94, ink, 'left', 13);
+}
 
-  const params = { activity: 'rest', auto: true };
-  let phase = 0;        // breath cycles (fractional)
-  let ph = 0;           // 0 = breathed out, 1 = breathed in
-  let lastPh = 0;
-  let flow = 0;         // >0 air in, <0 air out
-  let breaths = 0;
-  let oneShot = false;  // single breath requested
-  let gasT = 0;         // gas-exchange animation clock
-  const act = () => ACTIVITIES[params.activity];
-  const font = (px, bold) => `${bold ? 'bold ' : ''}${px}px system-ui, -apple-system, Roboto, sans-serif`;
-
-  // Bell-jar geometry (recomputed from canvas size each frame)
-  function jar() {
-    const W = cv.width, H = cv.height;
-    return { x: W * 0.05, y: H * 0.16, w: W * 0.26, h: H * 0.6, amp: H * 0.09 };
-  }
-  function sheetY() { const j = jar(); return j.y + j.h + ph * j.amp; }
-
-  function step(dt) {
-    if (cv.width === 0) return;
-    if (params.auto || oneShot) {
-      const prev = phase;
-      phase += dt * act().rate / 60;
-      ph = 0.5 - 0.5 * Math.cos(phase * Math.PI * 2);
-      if (Math.floor(phase) > Math.floor(prev)) { breaths++; if (oneShot) { oneShot = false; ph = 0; phase = Math.floor(phase); } }
-    }
-    flow = (ph - lastPh) / Math.max(dt, 1e-3);
-    lastPh = ph;
-    gasT += dt * (0.4 + act().rate / 40);
-  }
-
-  function draw(t) {
-    const ctx = cv.ctx;
-    const W = cv.width, H = cv.height;
-    if (W === 0 || H === 0) return;
-    ctx.fillStyle = '#0b1220';
-    ctx.fillRect(0, 0, W, H);
-    const j = jar();
-    const a = act();
-    const depth = 0.5 + 0.5 * (a.tidal / 2000); // visual depth of balloons
-
-    // ---- Bell-jar model ----
-    ctx.fillStyle = '#e2e8f0'; ctx.font = font(13, true); ctx.textAlign = 'center';
-    ctx.fillText(L('Bell-jar model', 'Model toples'), j.x + j.w / 2, j.y - 22);
-    ctx.strokeStyle = 'rgba(165,243,252,0.8)'; ctx.lineWidth = 3;
-    ctx.beginPath(); ctx.moveTo(j.x, j.y + j.h); ctx.lineTo(j.x, j.y + 30); ctx.quadraticCurveTo(j.x, j.y, j.x + 30, j.y);
-    ctx.lineTo(j.x + j.w - 30, j.y); ctx.quadraticCurveTo(j.x + j.w, j.y, j.x + j.w, j.y + 30); ctx.lineTo(j.x + j.w, j.y + j.h); ctx.stroke();
-    // Y tube
-    const cx = j.x + j.w / 2;
-    ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 6;
-    ctx.beginPath(); ctx.moveTo(cx, j.y - 14); ctx.lineTo(cx, j.y + j.h * 0.25);
-    ctx.lineTo(cx - j.w * 0.18, j.y + j.h * 0.4); ctx.moveTo(cx, j.y + j.h * 0.25); ctx.lineTo(cx + j.w * 0.18, j.y + j.h * 0.4); ctx.stroke();
-    // Balloons
-    const br = j.w * 0.09 + ph * j.w * 0.1 * depth;
-    for (const s of [-1, 1]) {
-      ctx.fillStyle = 'rgba(248,113,113,0.85)';
-      ctx.beginPath(); ctx.ellipse(cx + s * j.w * 0.18, j.y + j.h * 0.4 + br * 1.1, br * 0.8, br * 1.1, 0, 0, Math.PI * 2); ctx.fill();
-    }
-    // Rubber sheet (diaphragm) with handle
-    const sy = sheetY();
-    ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 5;
-    ctx.beginPath(); ctx.moveTo(j.x, j.y + j.h); ctx.quadraticCurveTo(cx, sy + (sy - j.y - j.h) * 0.6, j.x + j.w, j.y + j.h); ctx.stroke();
-    ctx.fillStyle = '#fbbf24';
-    ctx.beginPath(); ctx.arc(cx, sy, 11, 0, Math.PI * 2); ctx.fill();
-    ctx.strokeStyle = '#0b1220'; ctx.lineWidth = 2; ctx.stroke();
-    ctx.fillStyle = '#cbd5e1'; ctx.font = font(11);
-    ctx.fillText(L('rubber sheet = diaphragm (drag me)', 'lembar karet = diafragma (seret aku)'), cx, j.y + j.h + j.amp + 30);
-    ctx.fillText(L('balloons = lungs', 'balon = paru-paru'), cx, j.y + j.h * 0.4 + br * 2.4 + 14);
-    // Air flow arrow at the tube mouth
-    if (Math.abs(flow) > 0.05) {
-      const dir = flow > 0 ? 1 : -1;
-      ctx.fillStyle = flow > 0 ? '#38bdf8' : '#f87171';
-      for (const ax of [cx, W * 0.5]) {
-        const ay = j.y - 30;
-        ctx.beginPath(); ctx.moveTo(ax, ay + dir * 12); ctx.lineTo(ax - 7, ay - dir * 2); ctx.lineTo(ax + 7, ay - dir * 2); ctx.fill();
-        ctx.fillRect(ax - 2, ay - 14, 4, 14);
-      }
-    }
-
-    // ---- Real chest ----
-    const bx = W * 0.5, by = j.y;
-    ctx.fillStyle = '#e2e8f0'; ctx.font = font(13, true);
-    ctx.fillText(L('Real chest', 'Dada sungguhan'), bx, by - 22);
-    ctx.fillStyle = '#1e293b';
-    ctx.beginPath(); ctx.ellipse(bx, by + j.h * 0.5, j.w * 0.55, j.h * 0.55, 0, 0, Math.PI * 2); ctx.fill();
-    // Trachea + lungs
-    ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 6;
-    ctx.beginPath(); ctx.moveTo(bx, by - 14); ctx.lineTo(bx, by + j.h * 0.25); ctx.stroke();
-    const lr = j.w * 0.14 + ph * j.w * 0.05 * depth;
-    for (const s of [-1, 1]) {
-      ctx.fillStyle = 'rgba(244,114,182,0.8)';
-      ctx.beginPath(); ctx.ellipse(bx + s * j.w * 0.2, by + j.h * 0.42, lr, lr * 1.5, 0, 0, Math.PI * 2); ctx.fill();
-    }
-    // Ribs
-    ctx.strokeStyle = 'rgba(226,232,240,0.45)'; ctx.lineWidth = 3;
-    for (let i = 0; i < 5; i++) {
-      const ry = by + j.h * 0.2 + i * j.h * 0.1;
-      ctx.beginPath(); ctx.ellipse(bx, ry, j.w * 0.42 + ph * 6, j.h * 0.05, 0, Math.PI * 1.1, Math.PI * 1.9); ctx.stroke();
-    }
-    // Diaphragm: domed up when breathed out, flatter when breathed in
-    const dy = by + j.h * 0.72;
-    ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 5;
-    ctx.beginPath(); ctx.moveTo(bx - j.w * 0.5, dy + 10); ctx.quadraticCurveTo(bx, dy - j.h * 0.18 * (1 - ph) + j.h * 0.06 * ph, bx + j.w * 0.5, dy + 10); ctx.stroke();
-    ctx.fillStyle = '#cbd5e1'; ctx.font = font(11);
-    ctx.fillText(L('diaphragm', 'diafragma'), bx, dy + 30);
-
-    // ---- Alveolus close-up ----
-    const ax = W * 0.8, ay = H * 0.28, ar = Math.min(W, H) * 0.11;
-    ctx.fillStyle = '#e2e8f0'; ctx.font = font(13, true);
-    ctx.fillText(L('Inside one alveolus', 'Di dalam satu alveolus'), ax, j.y - 22);
-    // Capillary: blood turns from blue (low oxygen) to red (high oxygen) as it passes
-    const grad = ctx.createLinearGradient(ax - ar * 1.5, 0, ax + ar * 1.5, 0);
-    grad.addColorStop(0, '#3b82f6'); grad.addColorStop(1, '#ef4444');
-    ctx.strokeStyle = grad; ctx.lineWidth = ar * 0.45;
-    ctx.beginPath(); ctx.moveTo(ax - ar * 1.6, ay + ar * 1.1); ctx.quadraticCurveTo(ax, ay + ar * 1.9, ax + ar * 1.6, ay + ar * 1.1); ctx.stroke();
-    ctx.fillStyle = 'rgba(253,224,71,0.25)';
-    ctx.beginPath(); ctx.arc(ax, ay, ar, 0, Math.PI * 2); ctx.fill();
-    ctx.strokeStyle = '#fde047'; ctx.lineWidth = 2; ctx.stroke();
-    // O2 dots go alveolus -> blood; CO2 dots go blood -> alveolus
-    for (let i = 0; i < 6; i++) {
-      const u = (gasT * 0.25 + i / 6) % 1;
-      const sx = ax - ar * 0.6 + i * ar * 0.25;
-      const inY = ay - ar * 0.3 + (i % 2) * ar * 0.4, bloodY = ay + ar * 1.35;
-      ctx.fillStyle = '#38bdf8';
-      ctx.beginPath(); ctx.arc(sx, inY + (bloodY - inY) * u, 5, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = '#94a3b8';
-      ctx.beginPath(); ctx.arc(sx + ar * 0.12, bloodY + (inY - bloodY) * u, 5, 0, Math.PI * 2); ctx.fill();
-    }
-    ctx.font = font(11); ctx.textAlign = 'left';
-    ctx.fillStyle = '#38bdf8'; ctx.fillText(L('● oxygen → into blood', '● oksigen → masuk darah'), ax - ar * 1.6, ay + ar * 2.3);
-    ctx.fillStyle = '#94a3b8'; ctx.fillText(L('● carbon dioxide → out', '● karbon dioksida → keluar'), ax - ar * 1.6, ay + ar * 2.3 + 16);
-
-    // ---- Readouts ----
-    const rx = W * 0.66, ry = H * 0.64, rw = W * 0.31;
-    ctx.fillStyle = 'rgba(0,0,0,0.55)'; ctx.fillRect(rx, ry, rw, H * 0.33);
-    const air = BASE_AIR + a.tidal * ph;
-    const state = flow > 0.05 ? L('air IN', 'udara MASUK') : flow < -0.05 ? L('air OUT', 'udara KELUAR') : L('paused', 'jeda');
-    const pressure = flow > 0.05 ? L('lower than outside', 'lebih rendah dari luar') : flow < -0.05 ? L('higher than outside', 'lebih tinggi dari luar') : L('same as outside', 'sama dengan luar');
-    ctx.fillStyle = '#fff'; ctx.font = font(13, true);
-    ctx.fillText(`${L(a.en, a.id)} · ${a.rate} ${L('breaths/min', 'napas/menit')}`, rx + 12, ry + 22);
-    ctx.font = font(12); ctx.fillStyle = '#e2e8f0';
-    ctx.fillText(`${L('Air in lungs', 'Udara di paru-paru')}: ${Math.round(air)} mL`, rx + 12, ry + 44);
-    ctx.fillText(`${L('Chest volume', 'Volume dada')}: ${ph > 0.5 ? L('big', 'besar') : L('small', 'kecil')}   ${L('Pressure', 'Tekanan')}: ${pressure}`, rx + 12, ry + 62);
-    ctx.fillStyle = flow > 0.05 ? '#38bdf8' : flow < -0.05 ? '#f87171' : '#94a3b8';
-    ctx.font = font(13, true); ctx.fillText(state, rx + 12, ry + 84);
-    ctx.fillStyle = '#e2e8f0'; ctx.font = font(12);
-    ctx.fillText(`${L('Air per breath', 'Udara per napas')}: ${a.tidal} mL`, rx + 12, ry + 106);
-    ctx.fillText(`${L('Air per minute', 'Udara per menit')}: ${a.rate} × ${a.tidal} = ${a.rate * a.tidal} mL (${(a.rate * a.tidal / 1000).toFixed(1)} L)`, rx + 12, ry + 124);
-    ctx.fillStyle = '#fbbf24'; ctx.font = font(13, true);
-    ctx.fillText(`${L('Breaths taken', 'Napas diambil')}: ${breaths}`, rx + 12, ry + 148);
-    // Volume bar
-    ctx.fillStyle = '#334155'; ctx.fillRect(rx + 12, ry + H * 0.33 - 18, rw - 24, 8);
-    ctx.fillStyle = '#38bdf8'; ctx.fillRect(rx + 12, ry + H * 0.33 - 18, (rw - 24) * (air / 4500), 8);
-  }
-
-  // Drag the rubber sheet: sets the breath position by hand and stops auto-breathing.
-  const drag = dragHandle(cv.canvas, {
-    hitTest(x, y) {
-      const j = jar();
-      return Math.hypot(x - (j.x + j.w / 2), y - sheetY()) < 18 ? 'sheet' : null;
+export function mount(root) {
+  const is = (part) => (s) => s.part === part, none = '–';
+  return experiment(root, {
+    id: 'breathing-lungs',
+    model: (s, f) => s.part === 'jar' ? pull(s) : s.part === 'sac' ? exchange(s.way / 100) : breathe(s.person, f * SECONDS),
+    draw(g, s, r) {
+      const { w, h } = g;
+      if (s.part === 'jar') jar(g, s, r); else if (s.part === 'sac') sac(g, s.way / 100, r);
+      else if (w < 480) { chest(g, r, PEOPLE[s.person].tidal, w * 0.22, h * 0.05, w * 0.56, h * 0.48); trace(g, s.person, r, w * 0.13, h * 0.64, w * 0.83, h * 0.28); }
+      else { chest(g, r, PEOPLE[s.person].tidal, w * 0.02, h * 0.1, w * 0.36, h * 0.78); trace(g, s.person, r, w * 0.47, h * 0.14, w * 0.5, h * 0.72); }
     },
-    onStart() { params.auto = false; oneShot = false; autoT.value = false; },
-    onDrag(_id, _x, y) {
-      const j = jar();
-      ph = Math.max(0, Math.min(1, (y - (j.y + j.h)) / j.amp));
-      phase = Math.acos(1 - 2 * ph) / (Math.PI * 2) + Math.floor(phase);
-    },
-    handles: () => {
-      const j = jar();
-      return [{ id: 'sheet', x: j.x + j.w / 2, y: sheetY(), label: L('Diaphragm sheet (drag down to breathe in)', 'Lembar diafragma (seret ke bawah untuk menarik napas)') }];
-    },
-    cursor: 'grab',
-    hoverCursor: 'grab',
-  });
-
-  const actSel = select({ label: L('Activity', 'Aktivitas'), key: 'activity', value: params.activity,
-    options: Object.keys(ACTIVITIES).map((k) => ({ value: k, label: `${L(ACTIVITIES[k].en, ACTIVITIES[k].id)} (${ACTIVITIES[k].rate}/min)` })),
-    onChange: (v) => { params.activity = v; } });
-  const autoT = toggle({ label: L('Breathe automatically', 'Bernapas otomatis'), key: 'auto', value: params.auto, onChange: (v) => { params.auto = v; } });
-  const once = button({ label: L('One breath', 'Satu napas'), primary: true, onClick: () => { oneShot = true; } });
-  const resetB = button({ label: L('Reset counter', 'Reset hitungan'), onClick: () => { breaths = 0; } });
-  ctrlPanel.append(actSel.el, row(autoT, once, resetB));
-
-  const lab = labPanel({
-    title: L('Breathing lab', 'Lab pernapasan'),
-    filename: 'breathing-lungs-lab.csv',
-    columns: [
-      { key: 'activity', label: L('activity', 'aktivitas') },
-      { key: 'rate', label: L('breaths per minute', 'napas per menit') },
-      { key: 'tidal', label: L('air per breath (mL)', 'udara per napas (mL)') },
-      { key: 'perMin', label: L('air per minute (mL)', 'udara per menit (mL)') },
+    fields: [
+      choice('part', L('Look at', 'Amati'), PARTS),
+      { ...choice('tube', L('Tube of the jar', 'Pipa toples'), { open: L('open', 'terbuka'), closed: L('closed with a finger', 'ditutup dengan jari') }), visible: is('jar') },
+      { ...range('sheet', L('Rubber sheet pulled down (mm)', 'Lembar karet ditarik ke bawah (mm)'), 0, 40, 1, 0), format: String, visible: is('jar') },
+      { ...choice('person', L('Who is breathing', 'Siapa yang bernapas'), NAMES), visible: is('chest') },
+      { ...range('way', L('Way along the air sac (%)', 'Jarak menyusuri alveolus (%)'), 0, 100, 5, 0), format: String, visible: is('sac') },
     ],
-    procedure: [
-      L('Drag the rubber sheet down and up a few times. Watch the balloons, the pressure and the air arrow.', 'Seret lembar karet turun dan naik beberapa kali. Lihat balon, tekanan, dan panah udara.'),
-      L('Turn on automatic breathing at Resting. Count the breaths for 20 seconds; multiply by 3. Record.', 'Nyalakan napas otomatis saat Istirahat. Hitung napas selama 20 detik; kalikan 3. Catat.'),
-      L('Switch to Walking, then Running. Record each.', 'Ganti ke Berjalan, lalu Berlari. Catat masing-masing.'),
-      L('Check: air per minute = breaths per minute × air per breath. Does your table agree?', 'Cek: udara per menit = napas per menit × udara per napas. Apakah tabelmu cocok?'),
-      L('How many times more air per minute does running use than resting?', 'Berapa kali lebih banyak udara per menit saat berlari dibanding istirahat?'),
-    ],
-    predict: L('When you run, do you think you breathe faster, deeper, or both? About how much more air per minute?', 'Saat berlari, menurutmu napasmu lebih cepat, lebih dalam, atau keduanya? Kira-kira berapa kali lebih banyak udara per menit?'),
-    source: () => { const a = act(); return { activity: L(a.en, a.id), rate: a.rate, tidal: a.tidal, perMin: a.rate * a.tidal }; },
+    timeline: { seconds: SECONDS, initial: 0, visible: is('chest'), keep: ['tube', 'sheet', 'way'], label: L('Film of 30 seconds', 'Film 30 detik') },
+    drag: { handle: (s, r, w, h) => { if (s.part !== 'jar') return {}; const at = jarPlace(w, h); return { x: at.middle, y: at.bottom + at.deep * s.sheet / 40, label: L('Rubber sheet', 'Lembar karet') }; }, move: (x, y, s, w, h) => { const at = jarPlace(w, h); return { sheet: 40 * (y - at.bottom) / at.deep }; } },
+    describe: (s, r) => s.part === 'jar' ? [[T('Air that came in: ', 'Udara yang masuk: ') + whole(r.entered) + ' mL', blue], [T('Pressure against the room: ', 'Tekanan terhadap ruangan: ') + signed(r.pressure) + ' hPa', gold]]
+      : s.part === 'sac' ? [[T('Oxygen in 1 L of blood: ', 'Oksigen dalam 1 L darah: ') + whole(r.oxygen) + ' mL', blue], [T('Carbon dioxide in 1 L: ', 'Karbon dioksida dalam 1 L: ') + whole(r.carbon) + ' mL', ink]]
+        : [[T('Time: ', 'Waktu: ') + fmt(r.t, 1) + ' s', faint], [T('Air in the lungs: ', 'Udara di paru-paru: ') + whole(r.volume) + ' mL', gold], [T('Pressure against outside: ', 'Tekanan terhadap luar: ') + signed(r.pressure) + ' hPa', ink]],
+    note: (s) => ({
+      jar: L('The jar stands for the ribcage, the balloons for the lungs and the sheet for the diaphragm. Drag the sheet or use the slider. The values are read when the air has come to rest. The air outside has 1013 hPa.', 'Toples mewakili rongga dada, balon mewakili paru-paru, dan lembar karet mewakili diafragma. Seret lembar itu atau pakai penggeser. Nilainya dibaca saat udara sudah tenang. Udara luar bertekanan 1013 hPa.'),
+      chest: L('A spirometer writes down how much air is in the lungs. Play the film, count the breaths and move the time slider to the highest and the lowest point. The numbers are typical round values.', 'Spirometer mencatat banyaknya udara di paru-paru. Putar film, hitung napasnya, lalu geser waktu ke titik tertinggi dan terendah. Angkanya nilai bulat yang umum.'),
+      sac: L('Follow one spot of blood along the wall of an air sac. Dark red blood carries less oxygen. The wall is thinner than a thousandth of a millimetre.', 'Ikuti satu titik darah menyusuri dinding alveolus. Darah merah tua membawa lebih sedikit oksigen. Dindingnya lebih tipis dari seperseribu milimeter.'),
+    })[s.part],
+    lab: {
+      title: L('Measuring breath', 'Mengukur napas'),
+      predict: L('When you run, do you breathe faster, deeper or both? How many times more air per minute do you expect?', 'Saat berlari, apakah kamu bernapas lebih cepat, lebih dalam, atau keduanya? Menurutmu berapa kali lebih banyak udara per menit?'),
+      procedure: [
+        L('Bell jar: record with the tube open at 0, 20 and 40 mm. Close the tube and do it again. What happens to the pressure when no air can come in?', 'Model toples: catat dengan pipa terbuka pada 0, 20, dan 40 mm. Tutup pipanya dan ulangi. Apa yang terjadi pada tekanan ketika udara tidak bisa masuk?'),
+        L('Person, resting: play the film and count the breaths in 30 s. Record one lowest and one highest point. Calculate the air in one breath and in one minute.', 'Orang, istirahat: putar film dan hitung napas dalam 30 s. Catat satu titik terendah dan satu titik tertinggi. Hitung udara dalam satu napas dan dalam satu menit.'),
+        L('Do the same with running. How many times more air moves in a minute?', 'Lakukan hal yang sama untuk berlari. Berapa kali lebih banyak udara bergerak dalam satu menit?'),
+        L('Patient X breathes fast. Is it enough? In every breath the last 150 mL only fill the windpipe and never reach an air sac. Compare the fresh air per minute in the sacs with resting.', 'Pasien X bernapas cepat. Apakah itu cukup? Pada setiap napas, 150 mL terakhir hanya mengisi saluran napas dan tidak sampai ke alveolus. Bandingkan udara segar per menit di alveolus dengan keadaan istirahat.'),
+        L('Air sac: record the blood at 0, 10, 30 and 100% of its way. How much oxygen does a litre of blood take with it?', 'Alveolus: catat darah pada 0, 10, 30, dan 100% jaraknya. Berapa banyak oksigen yang dibawa satu liter darah?'),
+      ],
+      columns: [{ ...column('name', L('What', 'Apa')), format: String }, { ...column('at', L('Where or when', 'Di mana atau kapan')), format: String }, ...[['volume', L('Air (mL)', 'Udara (mL)'), whole], ['pressure', L('Pressure (hPa)', 'Tekanan (hPa)'), signed], ['oxygen', L('Oxygen (mL/L)', 'Oksigen (mL/L)'), whole], ['carbon', L('Carbon dioxide (mL/L)', 'Karbon dioksida (mL/L)'), whole]].map(([key, name, show]) => ({ ...column(key, name), format: (v) => typeof v === 'number' ? show(v) : v }))],
+      graph: false,
+      measure: (s, r) => ({ volume: none, pressure: none, oxygen: none, carbon: none, ...(s.part === 'jar' ? { name: s.tube === 'open' ? T('jar, open', 'toples, terbuka') : T('jar, closed', 'toples, tertutup'), at: s.sheet + ' mm', volume: r.entered, pressure: r.pressure } : s.part === 'sac' ? { name: T('blood', 'darah'), at: s.way + ' %', oxygen: r.oxygen, carbon: r.carbon } : { name: say(NAMES[s.person]), at: fmt(r.t, 1) + ' s', volume: r.volume, pressure: r.pressure }) }),
+      conclude: L('What pushes air into the lungs, and what decides how much fresh air reaches the air sacs in a minute? Use your measurements.', 'Apa yang mendorong udara masuk ke paru-paru, dan apa yang menentukan banyaknya udara segar yang sampai ke alveolus dalam satu menit? Gunakan pengukuranmu.'),
+    },
   });
-  ctrlPanel.appendChild(lab.el);
-
-  const animator = loop((dt, t) => { step(dt); draw(t); });
-  animator.start();
-  return () => { animator.stop(); drag.destroy(); cv.destroy(); };
 }
