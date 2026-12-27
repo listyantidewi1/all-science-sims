@@ -59,10 +59,10 @@ export function mount(rootEl) {
     const exact = isTerminating(sd);
     const decStr = exact
       ? num(Number(val.toFixed(4)))
-      : `${num(val, 3)}…`;
+      : `${num(Math.floor(n * 1000 / denom) / 1000, 3)}…`;
     const pctStr = exact
       ? `${num(Number(pct.toFixed(2)))}%`
-      : `${num(pct, 1)}…%`;
+      : `${num(Math.floor(n * 1000 / denom) / 10, 1)}…%`;
     return { n, d: denom, sn, sd, g, val, pct, exact, decStr, pctStr };
   }
 
@@ -186,8 +186,8 @@ export function mount(rootEl) {
     columns: [
       { key: 'fraction', label: { en: 'Fraction', id: 'Pecahan' } },
       { key: 'simplest', label: { en: 'Simplest', id: 'Paling sederhana' } },
-      { key: 'decimal', label: { en: 'Decimal', id: 'Desimal' }, format: (v) => v.toFixed(3) },
-      { key: 'percent', label: { en: 'Percent (%)', id: 'Persen (%)' }, format: (v) => v.toFixed(1) },
+      { key: 'decimal', label: { en: 'Decimal', id: 'Desimal' }, format: (v) => num(v) },
+      { key: 'percent', label: { en: 'Percent (%)', id: 'Persen (%)' }, format: (v) => num(v) },
       { key: 'kind', label: { en: 'Decimal type', id: 'Jenis desimal' } },
     ],
     graph: { x: 'decimal', y: 'percent' },
@@ -207,6 +207,7 @@ export function mount(rootEl) {
     },
   });
 
+  for (const toggle of [halfToggle, simpleToggle]) toggle.el.style.minHeight = "44px";
   ctrlPanel.append(
     presetSel.el,
     nSlider.el,

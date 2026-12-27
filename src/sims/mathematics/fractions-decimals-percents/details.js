@@ -13,13 +13,13 @@ export default {
   },
   tryThis: {
     en: [
-      'Pick 3/4, then click Equivalent (×2) to get 6/8. Watch the fraction bar double its slices while the 100-square grid and number-line dot stay completely still!',
+      'Pick 3/4. Will the dot move if you change it to 6/8? Try ×2. Compare the shaded squares and the dot. Now predict what happens from 2/5 to 4/10.',
       'Compare 3/8 and 2/5 — which sits closer to the pink ½ (50%) benchmark line?',
       'Choose 1/3 and look closely at the 34th square on the 100-grid to see why 1/3 = 33.3…% is a repeating decimal.',
       'Drag the green dot along the number line from 0 to 1 and watch all three models update together.',
     ],
     id: [
-      'Pilih 3/4, lalu klik Pecahan senilai (×2) menjadi 6/8. Amati batang pecahan terbagi dua kali lebih banyak sementara kotak 100 dan titik garis bilangan tidak bergeser sedikit pun!',
+      'Pilih 3/4. Apakah titiknya akan bergeser jika kamu mengubahnya menjadi 6/8? Coba ×2. Bandingkan kotak yang diarsir dan letak titiknya. Sekarang tebak apa yang terjadi dari 2/5 ke 4/10.',
       'Bandingkan 3/8 dan 2/5 — manakah yang letaknya lebih dekat ke garis patokan merah muda ½ (50%)?',
       'Pilih 1/3 lalu perhatikan kotak ke-34 pada kotak 100 untuk melihat mengapa 1/3 = 33,3…% menjadi desimal berulang.',
       'Seret titik hijau di sepanjang garis bilangan dari 0 ke 1 dan amati ketiga model berubah serentak.',
@@ -169,7 +169,7 @@ export default {
         before: 'Write 0.4 and 4% on the board and ask whether they are equal. Let students discuss before opening the 100-grid.',
         during: 'Use Equivalent (×2) on 3/4 so students visually witness the fraction bar splitting while the grid and number line stay frozen. Then challenge them to compare 3/8 and 2/5.',
         after: 'Review the lab scatter plot of Percent vs Decimal and ask why every single point falls on the straight line y = 100x.',
-        answers: '1/4 = 0.25 = 25%; 1/2 = 0.5 = 50%; 3/4 = 6/8 = 0.75 = 75%; 3/8 = 0.375 = 37.5%; 2/5 = 0.4 = 40%; 1/3 = 0.333… = 33.3…%.',
+        answers: '1/4 = 0.25 = 25%; 1/2 = 0.5 = 50%; 3/4 = 6/8 = 0.75 = 75%; 3/8 = 0.375 = 37.5%; 2/5 = 4/10 = 0.4 = 40%; 1/3 = 0.333… = 33.3…%.',
         listen: 'Watch for students saying "3/8 is bigger than 2/5 because 3 and 8 are bigger numbers" — point straight to the pink 50% line on the grid and number line.',
         oneDevice: 'Hide the sliders with a quick verbal challenge: drag the green dot on the number line and have the class call out the matching fraction and percent.',
       },
@@ -179,7 +179,7 @@ export default {
         before: 'Tulis 0,4 dan 4% di papan dan tanyakan apakah keduanya sama. Biarkan siswa berdiskusi sebelum membuka kotak 100.',
         during: 'Gunakan tombol Pecahan senilai (×2) pada 3/4 agar siswa melihat sendiri potongan batang bertambah sementara kotak 100 dan titik garis bilangan tetap diam. Lalu tantang mereka membandingkan 3/8 dan 2/5.',
         after: 'Tinjau grafik sebar Persen terhadap Desimal di lab dan tanyakan mengapa semua titik jatuh pada satu garis lurus y = 100x.',
-        answers: '1/4 = 0,25 = 25%; 1/2 = 0,5 = 50%; 3/4 = 6/8 = 0,75 = 75%; 3/8 = 0,375 = 37,5%; 2/5 = 0,4 = 40%; 1/3 = 0,333… = 33,3…%.',
+        answers: '1/4 = 0,25 = 25%; 1/2 = 0,5 = 50%; 3/4 = 6/8 = 0,75 = 75%; 3/8 = 0,375 = 37,5%; 2/5 = 4/10 = 0,4 = 40%; 1/3 = 0,333… = 33,3…%.',
         listen: 'Cermati siswa yang menganggap "3/8 lebih besar dari 2/5 karena angka 3 dan 8 lebih besar" — arahkan ke garis patokan 50% merah muda pada kotak 100 dan garis bilangan.',
         oneDevice: 'Seret titik hijau pada garis bilangan di depan kelas lalu minta siswa menebak bentuk pecahan dan persen yang cocok.',
       },

@@ -25,12 +25,12 @@ export default {
     en: [
       'Which way does each gear turn? Start the motor and look at the arrows. Can you make gear 3 turn the other way by choosing another gear 2?',
       'Set gear 1 to 48 teeth, gear 3 to 12 teeth and the load to 1 kg. Guess first: can the motor lift it, and how many turns will it need? Then test. What about 2 kg?',
-      'Challenge: lift 20 kg and leave the motor strength at 1.0 N·m. Look for gears that do it with as few motor turns as possible.',
+      'Lift 20 kg at 1.0 N·m. Find one working set of gears and explain it. Extra challenge — can you prove which set needs the fewest motor turns?',
     ],
     id: [
       'Ke arah mana setiap roda gigi berputar? Nyalakan motor dan amati tanda panahnya. Bisakah kamu membuat roda gigi 3 berputar ke arah sebaliknya dengan mengganti roda gigi 2?',
       'Atur roda gigi 1 menjadi 48 gigi, roda gigi 3 menjadi 12 gigi, dan beban menjadi 1 kg. Tebak dulu: bisakah motor mengangkatnya, dan berapa putaran yang diperlukan? Lalu uji. Bagaimana dengan 2 kg?',
-      'Tantangan: angkat 20 kg dan biarkan kekuatan motor tetap 1,0 N·m. Cari roda gigi yang bisa melakukannya dengan putaran motor sesedikit mungkin.',
+      'Angkat 20 kg dengan torsi 1,0 N·m. Temukan satu susunan roda gigi yang berhasil dan jelaskan alasannya. Tantangan tambahan — bisakah kamu membuktikan susunan mana yang perlu putaran motor paling sedikit?',
     ],
   },
 

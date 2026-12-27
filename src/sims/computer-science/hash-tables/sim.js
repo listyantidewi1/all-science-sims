@@ -1,3 +1,4 @@
+import { tr } from '../../../i18n/index.js';
 import { slider, select, button, row } from '../../../lib/controls.js';
 import { labPanel } from '../../../lib/lab.js';
 
@@ -34,7 +35,8 @@ export function mount(rootEl) {
   const inputRow = document.createElement('div');
   inputRow.style.cssText = 'display:flex;gap:var(--space-2);margin-bottom:var(--space-3)';
   const input = document.createElement('input');
-  input.placeholder = 'key';
+  input.placeholder = tr({ en: 'Key', id: 'Kunci' });
+  input.setAttribute('aria-label', input.placeholder);
   input.style.cssText = 'flex:1;padding:8px 10px;font-family:var(--font-mono);background:var(--color-surface-2);border:1px solid var(--color-border);border-radius:6px;color:var(--color-fg)';
   inputRow.appendChild(input);
   const insertBtn = document.createElement('button');

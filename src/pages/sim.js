@@ -75,7 +75,7 @@ export async function renderSim(main, subjectId, simId, { query = new URLSearchP
 
 /** A canvas says nothing to a screen reader. Sims that describe their own picture keep their words. */
 function describePictures(stageEl, sim) {
-  for (const canvas of stageEl.querySelectorAll('canvas:not([role]):not([aria-label]):not([aria-hidden])')) {
+  for (const canvas of stageEl.querySelectorAll('canvas:is(:not([role]), [role="img"]):not([aria-label], [aria-labelledby], [aria-hidden])')) {
     canvas.setAttribute('role', 'img');
     canvas.setAttribute('aria-label', t('sim.picture', { title: tr(sim.title), about: tr(sim.description) }));
   }

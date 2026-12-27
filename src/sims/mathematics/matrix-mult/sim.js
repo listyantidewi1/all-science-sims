@@ -1,3 +1,4 @@
+import { tr } from '../../../i18n/index.js';
 import { slider, button, row } from '../../../lib/controls.js';
 
 export function mount(rootEl) {
@@ -49,7 +50,7 @@ export function mount(rootEl) {
           if (opts.highlightCol === j) bg = 'rgba(236,72,153,0.4)';
           if (opts.highlightCell && opts.highlightCell.i === i && opts.highlightCell.j === j) bg = 'rgba(251,191,36,0.5)';
           if (opts.editable) {
-            html += `<td style="padding:0"><input data-mat="${opts.editable}" data-i="${i}" data-j="${j}" type="number" step="1" value="${M[i][j]}" style="
+            html += `<td style="padding:0"><input aria-label="${tr({ en: `Matrix ${opts.editable}, row ${i+1}, column ${j+1}`, id: `Matriks ${opts.editable}, baris ${i+1}, kolom ${j+1}` })}" data-mat="${opts.editable}" data-i="${i}" data-j="${j}" type="number" step="1" value="${M[i][j]}" style="
               width: 50px; padding: 8px; text-align: center; font-family: var(--font-mono); font-size: 14px;
               border: 1px solid var(--color-border); border-radius: 4px;
               background: ${bg}; color: var(--color-fg);

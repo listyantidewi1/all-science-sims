@@ -348,16 +348,16 @@ export function mount(rootEl) {
       id: 'Hujan yang sama turun di lereng berhutan dan di lereng gundul. Sungai di bawah lereng mana yang akan naik lebih tinggi? Dapatkah hutan menjaga desanya tetap kering, seberapa pun lebatnya hujan? Jelaskan alasanmu.',
     },
     procedure: [
-      { en: 'Press Start again. Set the rain to 50 mm. Press “Let it rain” and wait until the day is over. Press Record. “Forest m” and “Cleared m” are the highest water in the two rivers.', id: 'Tekan Mulai lagi. Atur hujan ke 50 mm. Tekan “Turunkan hujan” dan tunggu sampai satu hari selesai. Tekan tombol Catat. “Hutan m” dan “Gundul m” adalah air tertinggi di kedua sungai.' },
-      { en: 'Change only the rain: 100 mm, 150 mm and 200 mm. Record each time.', id: 'Ubah hanya hujannya: 100 mm, 150 mm, dan 200 mm. Catat setiap kali.' },
-      { en: 'Now tick “It rained for days before”. The soil is wet before the storm. Measure again with 50 mm, 100 mm and 150 mm.', id: 'Sekarang centang “Sudah berhari-hari hujan”. Tanahnya sudah basah sebelum hujan turun. Ukur lagi dengan 50 mm, 100 mm, dan 150 mm.' },
+      { en: 'Press Start again. With dry soil and 100 mm of rain, press “Let it rain”. Wait for the day to end. Record both peak river levels in metres.', id: 'Tekan Mulai lagi. Dengan tanah kering dan hujan 100 mm, tekan “Turunkan hujan”. Tunggu sampai hari berakhir. Catat tinggi maksimum kedua sungai dalam meter.' },
+      { en: 'Tick “It rained for days before”. Keep the rain at 100 mm. Run and record again. Draw a line at the 3 m bank height on paper. Which village floods in each trial? Why?', id: 'Centang “Sudah berhari-hari hujan”. Pertahankan hujan 100 mm. Jalankan dan catat lagi. Di kertas, buat garis setinggi tepi sungai, yaitu 3 m. Desa mana yang banjir pada tiap percobaan? Mengapa?' },
+      { en: 'Now complete seven rows. With wet soil, test 50 and 150 mm. Untick the box for dry soil and test 50, 150 and 200 mm. Record each result.', id: 'Sekarang lengkapi tujuh baris. Untuk tanah basah, coba 50 dan 150 mm. Hapus centang agar tanah kering dan coba 50, 150 dan 200 mm. Catat setiap hasilnya.' },
       { en: 'The bank is 3 m high. Mark every number in your table that means a flood. On the screen the graph has two dots above 100 mm. Which of them belongs to the wet soil?', id: 'Tepi sungai setinggi 3 m. Tandai setiap angka di tabelmu yang berarti banjir. Pada grafik di layar ada dua titik di atas 100 mm. Titik mana yang menunjukkan tanah basah?' },
     ],
     columns: [
       { key: 'soil', label: { en: 'Soil', id: 'Basah' } },
       { key: 'rain', label: { en: 'Rain mm', id: 'Hujan mm' } },
-      { key: 'forest', label: { en: 'Forest m', id: 'Hutan m' }, format: (v) => v.toFixed(1) },
-      { key: 'bare', label: { en: 'Cleared m', id: 'Gundul m' }, format: (v) => v.toFixed(1) },
+      { key: 'forest', label: { en: 'Forest m', id: 'Hutan m' }, format: (v) => num(v, 1) },
+      { key: 'bare', label: { en: 'Cleared m', id: 'Gundul m' }, format: (v) => num(v, 1) },
     ],
     conclude: {
       en: 'What does the forest change, and what can it not do? Use the heights of both rivers from at least two rows. What is different when the soil is already wet?',
