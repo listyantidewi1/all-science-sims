@@ -1,219 +1,82 @@
-import { createCanvas, loop } from '../../../lib/canvas.js';
-import { slider, button, row, toggle } from '../../../lib/controls.js';
-import { labPanel } from '../../../lib/lab.js';
+import { GROUPS, GENERATIONS, counted, islands, selection } from './model.js';
+import { experiment, L, T, fmt, range, choice, column, blue, gold, mint, rose, ink, faint, grid } from '../../../lib/experiment.js';
 
-export function mount(rootEl) {
-  const canvasWrap = document.createElement('div');
-  rootEl.appendChild(canvasWrap);
-  const ctrlPanel = document.createElement('div');
-  ctrlPanel.className = 'sim-controls';
-  rootEl.appendChild(ctrlPanel);
+const say = (v) => T(v.en, v.id), none = '–', two = (v) => fmt(v, 2), three = (v) => fmt(v, 3), whole = (v) => fmt(v, 0), is = (part) => (s) => s.part === part;
+const NAMES = { a: L('valley A', 'lembah A'), b: L('valley B', 'lembah B'), adults: L('12,387 adults in Nigeria', '12.387 orang dewasa di Nigeria') };
+const kinds = (s) => (s.group === 'adults' ? ['AA', 'AS', 'SS'] : ['AA', 'Aa', 'aa']);
+const COLORS = [blue, '#b79cf7', rose];
 
-  const cv = createCanvas(canvasWrap, { aspect: 16 / 9 });
-
-  const params = {
-    N: 200,           // population size
-    p0: 0.5,          // initial allele freq
-    fitAA: 1.0,       // relative fitness
-    fitAa: 1.0,
-    fitaa: 1.0,
-    autoplay: false,
-    speed: 4,         // generations per second
-  };
-
-  // population: array of genotype 0=AA, 1=Aa, 2=aa
-  let pop = [];
-  let history = []; // {p, AA, Aa, aa}
-
-  function reset() {
-    pop = [];
-    for (let i = 0; i < params.N; i++) {
-      // each individual gets two random alleles based on p0
-      const a1 = Math.random() < params.p0 ? 1 : 0;
-      const a2 = Math.random() < params.p0 ? 1 : 0;
-      const sum = a1 + a2;
-      pop.push(sum === 2 ? 0 : sum === 1 ? 1 : 2);
-    }
-    history = [];
-    record();
+function frame({ w, h, line, label }, top, bottom, y) {
+  const left = 38, right = w - 12, X = (g) => left + (right - left) * g / GENERATIONS, Y = (v) => bottom - (bottom - top) * v;
+  for (const v of [0, 0.25, 0.5, 0.75, 1]) { line([[left, Y(v)], [right, Y(v)]], grid, 1); label(fmt(v, v % 0.5 ? 2 : 1), left - 5, Y(v), faint, 'right', 11); }
+  for (const g of [0, 25, 50, 75, 100]) label(String(g), X(g), bottom + 13, faint, g === 100 ? 'right' : 'center', 11);
+  label(y, left, top - 15, faint, 'left', 13); label(T('generation', 'generasi'), right, bottom + 30, faint, 'right', 12);
+  return { X, Y };
+}
+function draw(d, s, r) {
+  const { ctx, w, h, line, dot, box, label } = d;
+  if (s.part === 'count') {
+    const bottom = h * 0.86, top = h * 0.16, most = Math.max(...r.seen, ...r.expected), names = kinds(s);
+    names.forEach((name, i) => {
+      const x = w * (0.18 + 0.32 * i), half = Math.min(44, w * 0.11), tall = (v) => (bottom - top) * v / most;
+      box(x - half, bottom - tall(r.seen[i]), half * 0.95, Math.max(1, tall(r.seen[i])), COLORS[i], 3);
+      ctx.strokeStyle = gold; ctx.lineWidth = 2.5; ctx.setLineDash([5, 4]); ctx.strokeRect(x + half * 0.1, bottom - tall(r.expected[i]), half * 0.95, Math.max(1, tall(r.expected[i]))); ctx.setLineDash([]);
+      label(name, x, bottom + 18, ink, 'center', 16);
+    });
+    line([[10, bottom], [w - 10, bottom]], faint, 1.5);
+    box(12, h * 0.045 - 6, 12, 12, blue, 2); label(T('counted', 'dihitung'), 30, h * 0.045, ink, 'left', 13);
+    ctx.strokeStyle = gold; ctx.lineWidth = 2; ctx.setLineDash([4, 3]); ctx.strokeRect(w * 0.42, h * 0.045 - 6, 12, 12); ctx.setLineDash([]); label(T('expected from p', 'diharapkan dari p'), w * 0.42 + 18, h * 0.045, gold, 'left', 13);
+    return;
   }
+  const { X, Y } = frame(d, 34, h - 42, T('p, share of allele A', 'p, bagian alel A'));
+  if (s.part === 'drift') { r.paths.forEach((path, k) => { const c = `hsl(${k * 36} 75% 68%)`; line(path.slice(0, r.g + 1).map((p, g) => [X(g), Y(p)]), c, 1.8); dot(X(r.g), Y(r.now[k]), 4, c); }); return; }
+  line(r.path.slice(0, r.g + 1).map((p, g) => [X(g), Y(p)]), mint, 3.5); dot(X(r.g), Y(r.p), 6, mint);
+}
 
-  function record() {
-    let AA = 0, Aa = 0, aa = 0;
-    for (const g of pop) {
-      if (g === 0) AA++;
-      else if (g === 1) Aa++;
-      else aa++;
-    }
-    const total = AA + Aa + aa;
-    const p = total > 0 ? (2 * AA + Aa) / (2 * total) : 0;
-    history.push(total > 0
-      ? { p, AA: AA / total, Aa: Aa / total, aa: aa / total }
-      : { p: 0, AA: 0, Aa: 0, aa: 0 });
-    if (history.length > 200) history.shift();
-  }
-
-  function generation() {
-    const fitness = [params.fitAA, params.fitAa, params.fitaa];
-    // Fitness-proportional (weighted) sampling of parents: each gamete comes
-    // from an individual chosen with probability proportional to its relative
-    // fitness, so fitness 0 means that genotype leaves no offspring at all.
-    const cum = new Array(pop.length);
-    let totalW = 0;
-    for (let i = 0; i < pop.length; i++) { totalW += fitness[pop[i]]; cum[i] = totalW; }
-    if (totalW <= 0) { pop = []; record(); return; }   // nobody can reproduce: extinction
-    const pickParent = () => {
-      const r = Math.random() * totalW;
-      let lo = 0, hi = cum.length - 1;
-      while (lo < hi) { const mid = (lo + hi) >> 1; if (cum[mid] > r) hi = mid; else lo = mid + 1; }
-      return pop[lo];
-    };
-    // A parent passes on one of its two alleles at random: AA → A, aa → a, Aa → A or a.
-    const gamete = (g) => (g === 0 ? 1 : g === 2 ? 0 : (Math.random() < 0.5 ? 1 : 0));
-    const next = [];
-    for (let i = 0; i < params.N; i++) {
-      const sum = gamete(pickParent()) + gamete(pickParent());
-      next.push(sum === 2 ? 0 : sum === 1 ? 1 : 2);
-    }
-    pop = next;
-    record();
-  }
-
-  function draw() {
-    const ctx = cv.ctx;
-    const W = cv.width, H = cv.height;
-    ctx.clearRect(0, 0, W, H);
-    const halfW = W / 2;
-
-    // population grid (left)
-    drawPop(ctx, 20, 30, halfW - 40, H - 60);
-    // history (right)
-    drawHistory(ctx, halfW + 20, 30, halfW - 40, H - 60);
-
-    const last = history[history.length - 1] || { p: 0.5, AA: 0.25, Aa: 0.5, aa: 0.25 };
-    cv.readout(8, 8, 280, 28);
-    ctx.fillStyle = '#fff';
-    ctx.font = 'bold 13px system-ui, -apple-system, Roboto, sans-serif';
-    ctx.fillText(`Gen ${history.length - 1}    p = ${last.p.toFixed(3)}    q = ${(1-last.p).toFixed(3)}`, 16, 28);
-  }
-
-  function drawPop(ctx, x, y, w, h) {
-    const cols = Math.ceil(Math.sqrt(params.N * w / h));
-    const rows = Math.ceil(params.N / cols);
-    const cw = w / cols, ch = h / rows;
-    const r = Math.min(cw, ch) * 0.38;
-    for (let i = 0; i < pop.length; i++) {
-      const cx = x + (i % cols) * cw + cw / 2;
-      const cy = y + Math.floor(i / cols) * ch + ch / 2;
-      const g = pop[i];
-      ctx.fillStyle = g === 0 ? '#3b82f6' : g === 1 ? '#a78bfa' : '#ef4444';
-      ctx.beginPath();
-      ctx.arc(cx, cy, r, 0, Math.PI * 2);
-      ctx.fill();
-    }
-    // legend
-    ctx.fillStyle = 'rgba(120,130,150,0.85)';
-    ctx.font = '11px system-ui, -apple-system, Roboto, sans-serif';
-    ctx.fillText('AA', x, y - 4);
-    ctx.fillStyle = '#3b82f6';
-    ctx.fillRect(x + 18, y - 12, 10, 10);
-    ctx.fillStyle = 'rgba(120,130,150,0.85)';
-    ctx.fillText('Aa', x + 50, y - 4);
-    ctx.fillStyle = '#a78bfa';
-    ctx.fillRect(x + 68, y - 12, 10, 10);
-    ctx.fillStyle = 'rgba(120,130,150,0.85)';
-    ctx.fillText('aa', x + 100, y - 4);
-    ctx.fillStyle = '#ef4444';
-    ctx.fillRect(x + 118, y - 12, 10, 10);
-  }
-
-  function drawHistory(ctx, x, y, w, h) {
-    ctx.strokeStyle = 'rgba(120,130,150,0.4)';
-    ctx.strokeRect(x, y, w, h);
-    if (history.length < 2) return;
-    const px = (i) => x + (i / 199) * w;
-    const py = (v) => y + h - v * h;
-    function plot(key, color) {
-      ctx.strokeStyle = color;
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      history.forEach((p, i) => i === 0 ? ctx.moveTo(px(i), py(p[key])) : ctx.lineTo(px(i), py(p[key])));
-      ctx.stroke();
-    }
-    plot('AA', '#3b82f6');
-    plot('Aa', '#a78bfa');
-    plot('aa', '#ef4444');
-    plot('p', '#10b981');
-    // labels
-    ctx.fillStyle = 'rgba(120,130,150,0.85)';
-    ctx.font = '11px system-ui, -apple-system, Roboto, sans-serif';
-    ctx.fillText('genotype freqs + p (green)', x + 6, y - 4);
-    ctx.fillText('generations →', x + w - 90, y + h + 14);
-  }
-
-  // controls
-  const NS = slider({ label: 'Population size N', min: 20, max: 1000, step: 10, value: params.N,
-    onInput: (v) => { params.N = v; reset(); } });
-  const pS = slider({ label: 'Initial p', min: 0, max: 1, step: 0.01, value: params.p0, format: (v) => v.toFixed(2),
-    onInput: (v) => { params.p0 = v; reset(); } });
-  const fAAS = slider({ label: 'Fitness AA', min: 0, max: 2, step: 0.05, value: params.fitAA, format: (v) => v.toFixed(2),
-    onInput: (v) => { params.fitAA = v; } });
-  const fAaS = slider({ label: 'Fitness Aa', min: 0, max: 2, step: 0.05, value: params.fitAa, format: (v) => v.toFixed(2),
-    onInput: (v) => { params.fitAa = v; } });
-  const faaS = slider({ label: 'Fitness aa', min: 0, max: 2, step: 0.05, value: params.fitaa, format: (v) => v.toFixed(2),
-    onInput: (v) => { params.fitaa = v; } });
-  const speedS = slider({ label: 'Generations / sec', min: 1, max: 30, step: 1, value: params.speed,
-    onInput: (v) => { params.speed = v; } });
-  const playT = toggle({ label: 'Auto-evolve', value: params.autoplay, onChange: (v) => { params.autoplay = v; } });
-  const stepB = button({ label: 'Step', onClick: () => generation() });
-  const resetB = button({ label: 'Reset', primary: true, onClick: reset });
-
-  ctrlPanel.append(NS.el, pS.el, fAAS.el, fAaS.el, faaS.el, speedS.el, playT.el, row(stepB, resetB));
-
-  // Lab — verify HW equilibrium and watch selection break it.
-  const lab = labPanel({
-    title: 'Hardy-Weinberg lab — equilibrium and selection',
-    filename: 'hardy-weinberg-lab.csv',
-    columns: [
-      { key: 'gen',  label: 'generation' },
-      { key: 'p',    label: 'p (A freq)', format: (v) => v.toFixed(3) },
-      { key: 'AA',   label: 'AA freq', format: (v) => v.toFixed(3) },
-      { key: 'Aa',   label: 'Aa freq', format: (v) => v.toFixed(3) },
-      { key: 'aa',   label: 'aa freq', format: (v) => v.toFixed(3) },
-      { key: 'pred_AA', label: 'predicted p²', format: (v) => v.toFixed(3) },
+export function mount(root) {
+  const fitness = (key, name, value) => ({ ...range(key, L('Children of ' + name + ' (1 = most)', 'Anak dari ' + name + ' (1 = terbanyak)'), 0, 1, 0.01, value), format: two, visible: is('choose') });
+  return experiment(root, {
+    id: 'hardy-weinberg',
+    fields: [
+      choice('part', L('Experiment', 'Percobaan'), { count: L('Does the rule fit?', 'Apakah aturannya cocok?'), drift: L('ten small islands', 'sepuluh pulau kecil'), choose: L('selection', 'seleksi') }),
+      { ...choice('group', L('People counted', 'Orang yang dihitung'), NAMES), visible: is('count') },
+      { ...range('guess', L('Your p', 'Nilai p-mu'), 0, 1, 0.001, 0.5), format: three, visible: is('count') },
+      { ...choice('size', L('People on each island', 'Orang di tiap pulau'), { n10: '10', n100: '100', n1000: L('1,000', '1.000') }), visible: is('drift') },
+      { ...range('round', L('Repeat number', 'Ulangan ke-'), 1, 10, 1, 1), format: String, visible: is('drift') },
+      { ...range('start', L('p at the start', 'p pada awal'), 0.01, 0.99, 0.01, 0.5), format: two, visible: (s) => s.part !== 'count' },
+      fitness('wAA', 'AA', 1), fitness('wAa', 'Aa', 1), fitness('waa', 'aa', 0.14),
     ],
-    procedure: [
-      'Reset with p = 0.5, all fitness = 1. Step 5 generations; record after each.',
-      'Verify HW: AA ≈ p², Aa ≈ 2pq, aa ≈ q² (with random sampling drift).',
-      'Set fitAA = 1.0, fitAa = 0.9, faa = 0.5 (recessive disadvantage). Watch p rise.',
-      'Try heterozygote advantage: fitAa = 1.0, fitAA = 0.7, faa = 0.7. p settles to a stable middle.',
-      'Crank N down to 20 — see strong genetic drift even without selection.',
-    ],
-    predict: 'In a population, aa = 1%. Under HW, what is q? p? AA? Aa frequency?',
-    source: () => {
-      const last = history[history.length - 1];
-      if (!last) return null;
-      return {
-        gen: history.length,
-        p: last.p,
-        AA: last.AA,
-        Aa: last.Aa,
-        aa: last.aa,
-        pred_AA: last.p * last.p,
-      };
+    timeline: { seconds: 10, initial: 0, keep: ['group', 'guess', 'size', 'round', 'start', 'wAA', 'wAa', 'waa'], label: L('Generations', 'Generasi'), visible: (s) => s.part !== 'count' },
+    model: (s, f) => (s.part === 'count' ? counted(s.group, s.guess) : s.part === 'drift' ? islands(s, f) : selection(s, f)),
+    draw,
+    describe: (s, r) => {
+      if (s.part === 'count') { const list = (v) => kinds(s).map((k, i) => k + ' ' + whole(v[i])).join(' · '); return [[T('Counted: ', 'Dihitung: ') + list(r.seen), ink], [T('Expected: ', 'Diharapkan: ') + list(r.expected), gold]]; }
+      const first = [T('Generation: ', 'Generasi: ') + r.g, ink];
+      if (s.part === 'drift') return [first, [T('Lowest p: ', 'p terendah: ') + two(r.low) + T(' · highest: ', ' · tertinggi: ') + two(r.high), gold], [T('Mean of ten islands: ', 'Rata-rata sepuluh pulau: ') + two(r.mean), mint], [T('Islands with one allele left: ', 'Pulau yang tinggal punya satu alel: ') + r.fixed, rose]];
+      return [first, ['p = ' + three(r.p) + ' · q = ' + three(1 - r.p), mint], [T('Newborns: ', 'Bayi: ') + ['AA', 'Aa', 'aa'].map((k, i) => k + ' ' + fmt(100 * r.born[i], 1) + '%').join(' · '), gold]];
+    },
+    note: (s) => ({
+      count: L('Expected numbers follow from p² , 2pq and q² with q = 1 − p. In Nigeria the two alleles are A (usual haemoglobin) and S (sickle cell haemoglobin).', 'Jumlah yang diharapkan mengikuti p², 2pq, dan q² dengan q = 1 − p. Di Nigeria kedua alelnya adalah A (hemoglobin biasa) dan S (hemoglobin sel sabit).'),
+      drift: L('Ten islands start alike. Nobody moves, no allele is better than the other. Each child gets its two alleles by chance.', 'Sepuluh pulau berawal sama. Tidak ada yang berpindah, tidak ada alel yang lebih baik. Setiap anak mendapat kedua alelnya secara kebetulan.'),
+      choose: L('A very large population, so chance plays no part. The three sliders say how many children each kind has compared with the best one.', 'Populasi yang sangat besar, jadi kebetulan tidak berperan. Ketiga penggeser menyatakan banyaknya anak tiap jenis dibandingkan dengan yang terbaik.'),
+    })[s.part],
+    lab: {
+      title: L('What keeps alleles the same, and what changes them?', 'Apa yang membuat alel tetap, dan apa yang mengubahnya?'),
+      predict: L('Allele A is dominant and allele a is recessive. Neither gives an advantage. Will A become more common over 100 generations?', 'Alel A dominan dan alel a resesif. Keduanya tidak memberi keuntungan. Apakah A menjadi makin umum selama 100 generasi?'),
+      procedure: [
+        L('Valley A: count the A alleles. Two for each AA, one for each Aa, divided by all alleles. Set this p and record.', 'Lembah A: hitung alel A. Dua untuk tiap AA, satu untuk tiap Aa, dibagi semua alel. Atur p ini lalu catat.'),
+        L('Do the same for valley B. Which kind of person is missing? It has two villages that never marry each other.', 'Lakukan hal yang sama untuk lembah B. Jenis orang mana yang kurang? Di sana ada dua desa yang tidak pernah saling menikah.'),
+        L('Nigeria: find p and record. Divide counted by expected for AA, AS and SS, then divide all three by the largest. Who survived best?', 'Nigeria: tentukan p lalu catat. Bagi yang dihitung dengan yang diharapkan untuk AA, AS, dan SS, lalu bagi ketiganya dengan yang terbesar. Siapa yang paling banyak bertahan hidup?'),
+        L('Ten islands: record generation 100 for 10, 100 and 1,000 people. Repeat with other repeat numbers. When do alleles get lost?', 'Sepuluh pulau: catat generasi 100 untuk 10, 100, dan 1.000 orang. Ulangi dengan nomor ulangan lain. Kapan alel hilang?'),
+        L('Selection: enter your three numbers from Nigeria. Start at p = 0.5 and at p = 0.99, and record generation 100. Compare with the p that you counted.', 'Seleksi: masukkan ketiga angkamu dari Nigeria. Mulai dari p = 0,5 dan p = 0,99, lalu catat generasi 100. Bandingkan dengan p yang kamu hitung.'),
+        L('A place without malaria: set AA and Aa to 1 and leave aa. Start at p = 0.88. Record generations 0, 25, 50 and 100. Why does the S allele not vanish quickly?', 'Tempat tanpa malaria: atur AA dan Aa ke 1 dan biarkan aa. Mulai dari p = 0,88. Catat generasi 0, 25, 50, dan 100. Mengapa alel S tidak cepat lenyap?'),
+      ],
+      columns: [['who', L('Population', 'Populasi')], ['p', L('p', 'p'), three], ['g', L('Generation', 'Generasi'), whole], ['seen', L('Counted AA, Aa, aa', 'Dihitung AA, Aa, aa')], ['expected', L('Expected AA, Aa, aa', 'Diharapkan AA, Aa, aa')], ['spread', L('Lowest and highest p', 'p terendah dan tertinggi')], ['fixed', L('Islands with one allele', 'Pulau dengan satu alel')]].map(([key, name, show = String]) => ({ ...column(key, name), format: (v) => (typeof v === 'number' ? show(v) : v) })),
+      graph: { x: 'g', y: 'p' },
+      measure: (s, r) => (s.part === 'count' ? { who: say(NAMES[s.group]), p: s.guess, g: none, seen: r.seen.map(whole).join(' / '), expected: r.expected.map(whole).join(' / '), spread: none, fixed: none }
+        : s.part === 'drift' ? { who: T('10 islands of ', '10 pulau berisi ') + s.size.slice(1), p: r.mean, g: r.g, seen: none, expected: none, spread: two(r.low) + ' / ' + two(r.high), fixed: r.fixed }
+          : { who: [s.wAA, s.wAa, s.waa].map(two).join(' / '), p: r.p, g: r.g, seen: none, expected: r.born.map((v) => fmt(100 * v, 1) + '%').join(' / '), spread: none, fixed: none }),
+      conclude: L('Name three things that make a population differ from p², 2pq and q², or that change p. Give a number from your table for each.', 'Sebutkan tiga hal yang membuat populasi berbeda dari p², 2pq, dan q², atau yang mengubah p. Berikan satu angka dari tabelmu untuk masing-masing.'),
     },
   });
-  ctrlPanel.appendChild(lab.el);
-
-  reset();
-  let acc = 0;
-  const animator = loop((dt) => {
-    if (params.autoplay) {
-      acc += dt * params.speed;
-      while (acc >= 1) { generation(); acc -= 1; }
-    }
-    draw();
-  });
-  animator.start();
-  return () => { animator.stop(); cv.destroy(); };
 }

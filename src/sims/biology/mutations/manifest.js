@@ -3,8 +3,8 @@ export default {
   subject: 'biology',
   title: { en: 'Mutations', id: 'Mutasi' },
   description: {
-    en: 'Start from the first 30 bases of the human β-globin gene, transcribe it to mRNA and translate it codon by codon. Then change one base: substitute, insert or delete it at any position and see whether the protein stays the same (silent), swaps one amino acid (missense), stops early (nonsense) or has its whole reading frame shifted. The sickle-cell preset shows the single A→T change that alters haemoglobin.',
-    id: 'Mulai dari 30 basa pertama gen β-globin manusia, transkripsikan menjadi mRNA dan translasikan kodon demi kodon. Lalu ubah satu basa: substitusi, insersi atau delesi pada posisi mana pun dan lihat apakah proteinnya tetap sama (diam), menukar satu asam amino (missense), berhenti lebih awal (nonsense) atau seluruh kerangka bacanya bergeser. Preset sel sabit menunjukkan satu perubahan A→T yang mengubah hemoglobin.',
+    en: 'Change the real human gene for beta-globin, one base at a time. Swap, add or remove bases in any of its 147 codons and see what becomes of the whole protein. Then read the genes of three people, find the single change in each and predict what it does.',
+    id: 'Ubah gen manusia yang sebenarnya untuk beta-globin, satu basa setiap kali. Ganti, sisipkan, atau hilangkan basa di salah satu dari 147 kodonnya dan lihat apa jadinya seluruh protein. Lalu baca gen tiga orang, temukan satu perubahan pada masing-masing, dan ramalkan akibatnya.',
   },
   topics: ['genetics', 'mutation', 'protein synthesis', 'genetic code'],
   grade: [12],
