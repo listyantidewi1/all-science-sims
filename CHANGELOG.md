@@ -12,6 +12,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - **Explore, Investigate and Challenge** keep one live simulation while students move between activities. Investigate links to the existing lab or provides a temporary notebook. Challenge lets students compare their own reasoning with an example in either language.
+- **Pressure and Depth** now separates gauge and absolute pressure on screen and in its bilingual lab. Depth sliders, a motion control, corrected jet flight times, a quiz and teacher guidance support a comparison at the surface and underwater.
+
 - **Lesson comparisons** now separate AI samples by setting, use both meanings of “bisa”, preserve repeating decimal digits and compare matched trials in seed dispersal, flooding and gear ratios. Pocket Money adds a four-day transfer task. Seven lessons gained bilingual field names for assistive technology.
 
 

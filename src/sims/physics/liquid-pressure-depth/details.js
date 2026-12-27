@@ -14,16 +14,14 @@ export default {
   },
   tryThis: {
     en: [
-      'Fill the bottle to the top and compare the three jets. Which hole has the longest range, and why?',
-      'Drag the probe to 0.50 m below the surface and read P. Then drag it to 1.00 m. Did the pressure double?',
-      'Switch from water to oil without moving the probe. What changed, and what did not? Look at the jets too.',
-      'Open the diver scene and sink the diver to 10 m, 20 m and 30 m. How much does the gauge pressure rise for every 10 m?',
+      "Set the probe to 0.50 m. Slide it sideways. What happens to each reading?",
+      "At the same depth, compare water and kerosene. Which readings change? What about the jets?",
+      "With a full bottle, which jet starts fastest? Which lands farthest? Compare how far each falls.",
     ],
     id: [
-      'Isi botol sampai penuh dan bandingkan ketiga pancaran. Lubang mana yang jangkauannya paling jauh, dan mengapa?',
-      'Geser sensor ke 0,50 m di bawah permukaan dan baca P. Lalu geser ke 1,00 m. Apakah tekanannya menjadi dua kali lipat?',
-      'Ganti air menjadi minyak tanpa memindahkan sensor. Apa yang berubah, dan apa yang tidak? Perhatikan juga pancarannya.',
-      'Buka adegan penyelam dan turunkan penyelam ke 10 m, 20 m dan 30 m. Berapa kenaikan tekanan hidrostatis untuk setiap 10 m?',
+      "Atur sensor ke 0,50 m. Geser ke samping. Apa yang terjadi pada kedua nilai tekanan?",
+      "Pada kedalaman yang sama, bandingkan air dan minyak tanah. Nilai mana yang berubah? Bagaimana dengan pancarannya?",
+      "Saat botol penuh, pancaran mana yang paling cepat saat keluar? Mana yang jatuh paling jauh? Bandingkan tinggi jatuhnya.",
     ],
   },
 
@@ -55,7 +53,7 @@ export default {
           const h = 1 - yh, y0 = g - yh * m; const pts = [];
           for (let i = 0; i <= 12; i++) { const f = i / 12; const x = 2 * Math.sqrt(Math.max(0, h * yh)) * f; const y = yh - (x * x) / (4 * Math.max(1e-6, h)); pts.push(`${(110 + x * m).toFixed(1)} ${(g - Math.max(0, y) * m).toFixed(1)}`); }
           const range = 2 * Math.sqrt(Math.max(0, h * yh));
-          return { path: `M${pts.join(' L')}`, y0, range: range.toFixed(2), rx: (110 + range * m).toFixed(1) };
+          return { path: `M${pts.join(' L')}`, y0, range: range.toFixed(2).replace('.', L('.', ',')), rx: (110 + range * m).toFixed(1) };
         };
         const a = jet(0.75), b = jet(0.5), c = jet(0.25);
         return `
@@ -155,9 +153,75 @@ export default {
       ],
       id: [
         { q: 'Berapa tekanan hidrostatis 0,80 m di bawah permukaan air (ρ = 1000 kg/m³, g = 9,8 m/s²)?', a: 'P = ρgh = 1000 × 9,8 × 0,80 = 7840 Pa ≈ 7,8 kPa.' },
-        { q: 'Sensor yang sama dipindahkan ke kedalaman 0,80 m dalam minyak bermassa jenis 800 kg/m³. Berapa yang terbaca sekarang?', a: 'P = 800 × 9,8 × 0,80 = 6272 Pa ≈ 6,3 kPa, 20 % lebih kecil daripada di air karena minyak 20 % lebih renggang.' },
+        { q: 'Sensor yang sama dipindahkan ke kedalaman 0,80 m dalam minyak bermassa jenis 800 kg/m³. Berapa yang terbaca sekarang?', a: 'P = 800 × 9,8 × 0,80 = 6272 Pa ≈ 6,3 kPa, 20 % lebih kecil daripada di air karena massa jenis minyak 20 % lebih kecil.' },
         { q: 'Seorang penyelam berada 25 m di dalam air laut (ρ = 1030 kg/m³). Hitung tekanan hidrostatis dan tekanan mutlaknya, dengan tekanan udara 101 kPa.', a: 'Hidrostatis: 1030 × 9,8 × 25 = 252 350 Pa ≈ 252 kPa. Mutlak: 252 + 101 ≈ 353 kPa, sekitar 3,5 atmosfer.' },
       ],
+    },
+    quiz: {
+      en: [
+        { q: 'Select the full water bottle. At a depth of 0.50 m, which gauge reading do you see?', options: [
+          { text: '4.90 kPa', right: true, why: 'The gauge reads 1000 × 9.8 × 0.50 Pa. Divide the result by 1000 for kPa.' },
+          { text: '9.80 kPa', why: 'That is the reading at the bottom. Move the probe halfway down.' },
+          { text: '106.23 kPa', why: 'This includes air pressure. Compare the two readings at the surface.' },
+        ] },
+        { q: 'Why can the middle jet reach farther than the lowest jet in a full bottle?', options: [
+          { text: 'The middle jet is fastest.', why: 'Compare speeds B and C. The lowest hole has more water above it.' },
+          { text: 'It has more time to fall.', right: true, why: 'Jet B starts slower than C, but its longer fall gives it time to go farther.' },
+          { text: 'Gravity is weaker at the middle hole.', why: 'The model uses 9.8 m/s² for every jet. Compare the launch heights instead.' },
+        ] },
+        { q: 'Two open tanks of fresh water have different widths. Both probes are 2 m below the surface. Which has greater gauge pressure?', options: [
+          { text: 'The wider tank.', why: 'It contains more water, but that weight is spread over more area.' },
+          { text: 'The narrower tank.', why: 'The narrower column also weighs less. Compare equal depths in the same liquid.' },
+          { text: 'Neither. Both read 19.6 kPa.', right: true, why: 'Density, gravity and depth are the same. Each metre adds 9.8 kPa in fresh water.' },
+        ] },
+      ],
+      id: [
+        { q: 'Pilih botol penuh air. Pada kedalaman 0,50 m, berapa tekanan hidrostatis yang kamu baca?', options: [
+          { text: '4,90 kPa', right: true, why: 'Hasilnya 1000 × 9,8 × 0,50 Pa. Bagi dengan 1000 untuk memperoleh kPa.' },
+          { text: '9,80 kPa', why: 'Itu nilai di dasar. Geser sensor hingga setengah kedalaman.' },
+          { text: '106,23 kPa', why: 'Nilai ini mencakup tekanan udara. Bandingkan kedua angka di permukaan.' },
+        ] },
+        { q: 'Mengapa pancaran tengah bisa mencapai jarak lebih jauh daripada pancaran terbawah saat botol penuh?', options: [
+          { text: 'Pancaran tengah paling cepat.', why: 'Bandingkan laju B dan C. Air di atas lubang terbawah lebih tinggi.' },
+          { text: 'Waktu jatuhnya lebih lama.', right: true, why: 'Laju awal B lebih kecil daripada C. Waktu jatuh yang lebih lama membuat B mencapai jarak lebih jauh.' },
+          { text: 'Gravitasi di lubang tengah lebih lemah.', why: 'Model memakai 9,8 m/s² untuk semua pancaran. Coba bandingkan tinggi lubangnya.' },
+        ] },
+        { q: 'Dua bak terbuka berisi air tawar memiliki lebar berbeda. Kedua sensor berada 2 m di bawah permukaan. Di bak mana tekanan hidrostatis lebih besar?', options: [
+          { text: 'Bak lebih lebar.', why: 'Airnya lebih banyak, tetapi beratnya juga tersebar pada permukaan lebih luas.' },
+          { text: 'Bak lebih sempit.', why: 'Berat kolom air juga lebih kecil. Bandingkan kedalaman yang sama dalam zat cair yang sama.' },
+          { text: 'Sama, keduanya 19,6 kPa.', right: true, why: 'Massa jenis, gravitasi dan kedalamannya sama. Tiap meter menambah 9,8 kPa dalam air tawar.' },
+        ] },
+      ],
+    },
+    teacher: {
+      en: {
+        goal: 'Separate the pressure due to the liquid from total pressure. Use a surface measurement to explain the difference.',
+        time: '20 minutes',
+        before: 'Ask pairs to sketch two predicted graphs. Where does each start at zero depth?',
+        during: 'Measure water first. Compare the same two depths in both columns. At 0.50 m change only the liquid.',
+        after: 'Draw two tanks of different widths. Ask pupils to place two probes where they expect equal gauge pressure and justify the choice.',
+        answers: [
+          'Water at 0, 0.25, 0.50 and 1 m gives 0, 2.45, 4.90 and 9.80 kPa gauge. Absolute pressure adds 101.325 kPa before rounding.',
+          'At 0.50 m, kerosene gives 3.92 kPa and salt water about 5.05 kPa. Each additional 10 m of salt water adds 100.94 kPa.',
+          'Full bottle ranges A, B and C are about 0.87, 1.00 and 0.87 m. C starts fastest but falls for the shortest time. The ideal range ignores air drag and viscosity.',
+        ],
+        listen: 'If both readings are said to double, ask which one is zero at the surface. If a student uses height above ground, ask them to locate the free surface.',
+        oneDevice: 'One group follows gauge pressure, one follows absolute pressure. Compare changes before sharing the readings.',
+      },
+      id: {
+        goal: 'Bedakan tekanan akibat zat cair dan tekanan mutlak. Gunakan pengukuran di permukaan untuk menjelaskan selisihnya.',
+        time: '20 menit',
+        before: 'Minta tiap pasangan menggambar dua perkiraan grafik. Di mana masing-masing mulai saat kedalaman nol?',
+        during: 'Ukur air tawar dahulu. Bandingkan dua kedalaman yang sama pada kedua kolom. Pada 0,50 m hanya ubah jenis zat cair.',
+        after: 'Gambar dua bak dengan lebar berbeda. Minta siswa menempatkan sensor agar tekanan hidrostatisnya sama dan menjelaskan alasannya.',
+        answers: [
+          'Pada kedalaman 0 m, 0,25 m, 0,50 m dan 1 m, tekanan hidrostatis air adalah 0 kPa, 2,45 kPa, 4,90 kPa dan 9,80 kPa. Untuk tekanan mutlak tambahkan 101,325 kPa sebelum pembulatan.',
+          'Pada 0,50 m minyak tanah menghasilkan 3,92 kPa dan air garam sekitar 5,05 kPa. Setiap tambahan 10 m dalam air garam menambah 100,94 kPa.',
+          'Saat botol penuh, jangkauan A, B dan C sekitar 0,87 m, 1,00 m dan 0,87 m. C keluar paling cepat tetapi waktu jatuhnya paling singkat. Model ideal ini mengabaikan hambatan udara dan kekentalan.',
+        ],
+        listen: 'Jika kedua nilai dianggap naik dua kali lipat, tanyakan nilai mana yang nol di permukaan. Jika siswa memakai tinggi dari tanah, minta mereka menunjukkan permukaan zat cair.',
+        oneDevice: 'Satu kelompok mencatat tekanan hidrostatis, kelompok lain tekanan mutlak. Bandingkan perubahannya sebelum bertukar hasil.',
+      },
     },
   },
 };

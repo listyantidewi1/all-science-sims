@@ -460,24 +460,14 @@ export function mount(rootEl) {
       ctx.lineWidth = 1.5;
       ctx.stroke();
 
-      // Benchmark comparison text beside pie
-      const cmpX = pieCx + pieR + 14;
-      const cmpLabel = Math.abs(s.val - 0.5) < 1e-9
-        ? T('Exactly equal to ½ (50%)', 'Tepat sama dengan ½ (50%)')
-        : s.val < 0.5
-          ? T(`Less than ½ by ${num((0.5 - s.val) * 100, 1)}%`, `Kurang dari ½ sebesar ${num((0.5 - s.val) * 100, 1)}%`)
-          : T(`Greater than ½ by ${num((s.val - 0.5) * 100, 1)}%`, `Lebih dari ½ sebesar ${num((s.val - 0.5) * 100, 1)}%`);
+      // Compare values directly. A difference between percentages is in percentage points.
+      const cmpX = pieCx + pieR + 10;
+      const sign = s.val < 0.5 ? '<' : s.val > 0.5 ? '>' : '=';
       ctx.fillStyle = '#e2e8f0';
-      ctx.font = '600 11.5px system-ui, sans-serif';
+      ctx.font = '600 14px system-ui, sans-serif';
       ctx.textAlign = 'left';
       ctx.textBaseline = 'middle';
-      ctx.fillText(cmpLabel, cmpX, pieCy - 8, rightX + rightW - cmpX);
-      ctx.fillStyle = s.exact ? '#6ee7b7' : '#fcd34d';
-      ctx.font = '500 11px system-ui, sans-serif';
-      ctx.fillText(
-        s.exact ? T('Exact terminating decimal', 'Desimal berakhir (tepat)') : T('Repeating decimal', 'Desimal berulang'),
-        cmpX, pieCy + 10, rightX + rightW - cmpX
-      );
+      if (showHalf) ctx.fillText(s.n + '/' + s.d + ' ' + sign + ' ½', cmpX, pieCy, rightX + rightW - cmpX);
     }
 
     // Bottom: Synchronized Number Line from 0 to 1
@@ -567,6 +557,7 @@ export function mount(rootEl) {
       14, 46
     );
 
+    ctx.fillText(s.exact ? T('Terminating decimal', 'Desimal berakhir') : T('Repeating decimal', 'Desimal berulang'), 14, 66);
     cv.canvas.setAttribute('aria-label', T(
       `Fraction ${s.n}/${s.d} equals decimal ${s.decStr} and ${s.pctStr}.`,
       `Pecahan ${s.n}/${s.d} sama dengan desimal ${s.decStr} dan ${s.pctStr}.`

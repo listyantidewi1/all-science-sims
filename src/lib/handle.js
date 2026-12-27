@@ -1,3 +1,5 @@
+import { tr } from '../i18n/index.js';
+
 /**
  * scrollBeside — a finger that drags something in the picture moves it; a finger anywhere else on the picture scrolls the
  * page. (A picture that fills the screen of a phone and never lets the page scroll is a trap.) `dragging()` says whether
@@ -153,7 +155,10 @@ export function dragHandle(canvas, opts) {
     const layer = document.createElement('div');
     layer.className = 'handle-a11y';
     layer.setAttribute('role', 'group');
-    layer.setAttribute('aria-label', 'Draggable handles (use Tab, then arrow keys)');
+    layer.setAttribute('aria-label', tr({
+      en: 'Draggable handles (use Tab, then arrow keys)',
+      id: 'Titik yang bisa kamu geser (gunakan Tab, lalu tombol panah)',
+    }));
     parent.appendChild(layer);
 
     const buttons = new Map(); // id -> button

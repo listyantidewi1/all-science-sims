@@ -399,9 +399,9 @@ export function mount(rootEl) {
 
     const rowTop = sec2Y + 22;
     const availH = H - rowTop - 36;
-    const rowH = Math.min(38, availH / 6);
+    const rowH = Math.min(52, availH / 6);
     const labelW = Math.min(104, W * 0.23);
-    const statW = Math.min(108, W * 0.24);
+    const statW = Math.min(142, W * 0.32);
     const barX = 12 + labelW;
     const barW = Math.max(80, W - barX - statW - 14);
 
@@ -477,7 +477,7 @@ export function mount(rootEl) {
     ctx.textAlign = 'left';
     ctx.textBaseline = 'bottom';
     ctx.fillText(
-      T('Small transparent educational model (exact softmax Pᵢ = e^(zᵢ/T) / Σ e^(zⱼ/T)). White dots = raw logits.', 'Model edukasi kecil yang transparan (softmax eksak Pᵢ = e^(zᵢ/T) / Σ e^(zⱼ/T)). Titik putih = skor logit.'),
+      T('White dots show scores before softmax.', 'Titik putih menunjukkan skor sebelum softmax.'),
       12, H - 8, W - 24
     );
 
@@ -508,7 +508,7 @@ export function mount(rootEl) {
     );
     ctx.fillStyle = '#cbd5e1';
     ctx.font = '500 12px system-ui, sans-serif';
-    ctx.fillText(T(
+    ctx.fillText(totalSamples === 0 ? T('No draws yet.', 'Belum ada undian.') : T(
       'Top word draws: ' + sampleCounts[st.bestIdx] + ' / ' + totalSamples + ' · Probability does not check truth.',
       'Kemunculan kata teratas: ' + sampleCounts[st.bestIdx] + ' / ' + totalSamples + ' · Peluang tidak memeriksa kebenaran.'
     ), 14, 66);

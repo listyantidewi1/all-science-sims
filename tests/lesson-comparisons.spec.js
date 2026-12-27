@@ -21,10 +21,10 @@ for (const id of [false, true]) {
       const rows = page.locator('.lab-panel tbody tr');
       await expect(rows.first().locator('td').nth(4)).toHaveText('10');
       await sliders.nth(1).fill('6');
-      await expect(readout).toContainText('0 / 0');
+      await expect(readout).toContainText(id ? 'Belum ada undian.' : 'No draws yet.');
       for (const [temp, prob, entropy] of [['0.2', '99.8', '0.02'], ['1', '66.5', '1.49'], ['2', '41.9', '2.19']]) {
         await sliders.first().fill(temp);
-        await expect(readout).toContainText('0 / 0');
+        await expect(readout).toContainText(id ? 'Belum ada undian.' : 'No draws yet.');
         await sample.click();
         await record.click();
         const cells = rows.last().locator('td');
@@ -35,7 +35,7 @@ for (const id of [false, true]) {
       for (const context of ['river', 'citybank']) {
         await prompt.selectOption(context);
         await expect(prompt.locator('option:checked')).toContainText(id ? 'bisa' : 'bank');
-        await expect(readout).toContainText('0 / 0');
+        await expect(readout).toContainText(id ? 'Belum ada undian.' : 'No draws yet.');
       }
       await prompt.selectOption('fact');
       await expect(readout).toContainText(id ? 'tiga' : 'three');
