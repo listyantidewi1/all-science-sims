@@ -34,29 +34,41 @@ See [CHANGELOG.md](CHANGELOG.md) for what's new in each release.
 
 ## Screenshots
 
-**Home page** — pick a subject from the grid, or scroll down for featured sims.
+**Home page** — search, filter by school level or pick one of 14 subjects.
 
-![Home page](screenshots/1.png)
+![Home page with 14 subjects](screenshots/home.jpg)
 
-**Featured simulations** — every sim is one click away from the front page.
+**Subject pages** — every card shows the grades and whether the sim has a lab.
 
-![Featured simulations](screenshots/2.png)
+![Biology page with 51 simulations](screenshots/subject.jpg)
 
-**Subject pages** — each subject collects its sims in one place.
+**Sim pages** — the picture on the left, the controls beside it. *Explore*, *Investigate* and *Challenge* lead through the lesson.
 
-| Biology · Earth & Space | Computer Science |
+| Water Cycle (Earth & Space) | Light the Bulb (Physics) |
 |:---:|:---:|
-| ![Biology and Earth & Space](screenshots/3.png) | ![Computer Science](screenshots/4.png) |
+| ![Water Cycle](screenshots/water-cycle.jpg) | ![Light the Bulb](screenshots/light-the-bulb.jpg) |
 
-**Sim pages** — every sim has the same layout: interactive stage on the left, intro / objectives / "try this" prompts on the right.
-
-| Newton's Cradle (Physics) | Logic Gates & Circuits (CS) |
+| Moon Phases (Earth & Space) | PCR and Gel Electrophoresis (Biology) |
 |:---:|:---:|
-| ![Newton's Cradle](screenshots/7.png) | ![Logic Gates & Circuits](screenshots/8.png) |
+| ![Moon Phases](screenshots/moon-phases.jpg) | ![PCR and Gel Electrophoresis](screenshots/gel-electrophoresis.jpg) |
 
-| Moon Phases (Earth & Space) | Osmosis & Membrane Transport (Biology) |
+**Bahasa Indonesia** — the same pages in Indonesian.
+
+| Perjalanan Makanan (Biologi) | Epidemi pada Jaringan (Biologi) |
 |:---:|:---:|
-| ![Moon Phases](screenshots/6.png) | ![Osmosis](screenshots/5.png) |
+| ![Perjalanan Makanan](screenshots/digestive-system-id.jpg) | ![Epidemi pada Jaringan](screenshots/network-epidemic-id.jpg) |
+
+**Virtual labs** — predict, follow the steps, measure into a table and a graph, conclude. Here: how strong a pulse makes a nerve fire?
+
+![Lab of Neuron Action Potential with seven measurements and a graph](screenshots/lab.jpg)
+
+**On a phone**
+
+| Beranda | Visualisator Pecahan | Solar System Orrery |
+|:---:|:---:|:---:|
+| ![Home page on a phone, in Indonesian](screenshots/phone-home.jpg) | ![Fractions on a phone, in Indonesian](screenshots/phone-fractions.jpg) | ![Solar system on a phone](screenshots/phone-solar-system.jpg) |
+
+To take these pictures again after a change: `npm run build`, then `node scripts/readme-screenshots.mjs` (add names such as `home lab` to take only some).
 
 ---
 
