@@ -3,8 +3,8 @@ export default {
   subject: 'biology',
   title: { en: 'Virus Replication', id: 'Replikasi Virus' },
   description: {
-    en: 'Watch a bacteriophage infect a bacterium step by step. Choose the lytic cycle (attach, inject, replicate, assemble, lyse) or the lysogenic cycle (integrate, divide with the host, induce), set the burst size and time to lysis, and follow a population of host cells and free virions over time. Pick which stage an antiviral blocks and see where the cycle stalls.',
-    id: 'Amati bakteriofag menginfeksi bakteri tahap demi tahap. Pilih siklus litik (menempel, menyuntik, replikasi, perakitan, lisis) atau siklus lisogenik (integrasi, membelah bersama inang, induksi), atur ukuran ledakan (burst size) dan waktu lisis, lalu ikuti populasi sel inang dan virion bebas sepanjang waktu. Pilih tahap yang dihambat antivirus dan lihat di mana siklus terhenti.',
+    en: 'Count viruses inside and outside infected bacteria, minute by minute. See how phage T4 is copied, built and set free, find out which step each of four substances stops, wake a sleeping phage with UV light, measure phage X, and watch a tube full of bacteria become clear.',
+    id: 'Hitung virus di dalam dan di luar bakteri yang terinfeksi, menit demi menit. Lihat bagaimana fag T4 disalin, dirakit, dan dilepaskan, temukan tahap yang dihentikan oleh empat zat, bangunkan fag yang tidur dengan sinar UV, ukur fag X, dan amati setabung bakteri menjadi jernih.',
   },
   topics: ['virus', 'bacteriophage', 'lytic cycle', 'lysogenic cycle', 'antiviral'],
   grade: [10],
