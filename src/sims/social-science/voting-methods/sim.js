@@ -1,3 +1,4 @@
+import { tr } from '../../../i18n/index.js';
 import { button, row } from '../../../lib/controls.js';
 
 const COLORS = ['#ef4444', '#3b82f6', '#10b981', '#f59e0b', '#8b5cf6'];
@@ -114,13 +115,13 @@ export function mount(rootEl) {
     let html = '<h3 style="margin:0 0 8px;font-size:var(--type-md)">Ballot blocks</h3>';
     html += '<table style="width:100%;border-collapse:collapse;font-size:13px">';
     html += `<thead><tr>
-      <th style="text-align:left;padding:4px 6px;color:var(--color-muted);font-weight:600">Voters</th>
-      <th style="text-align:left;padding:4px 6px;color:var(--color-muted);font-weight:600">Ranking (1st → 5th)</th>
+      <th style="text-align:left;padding:4px 6px;color:var(--color-muted);font-weight:600">${tr({ en: "Voters", id: "Pemilih" })}</th>
+      <th style="text-align:left;padding:4px 6px;color:var(--color-muted);font-weight:600">${tr({ en: "Ranking (1st → 5th)", id: "Urutan (1 → 5)" })}</th>
       <th style="padding:4px 6px"></th>
     </tr></thead><tbody>`;
     for (let bi = 0; bi < ballots.length; bi++) {
       const b = ballots[bi];
-      html += `<tr><td style="padding:4px 6px"><input data-ballot-count="${bi}" type="number" min="0" max="200" value="${b.count}" style="width:60px;padding:4px;border:1px solid var(--color-border);border-radius:4px;background:var(--color-surface);color:var(--color-fg)"></td>`;
+      html += `<tr><td style="padding:4px 6px"><input aria-label="${tr({ en: `Voters in group ${bi + 1}`, id: `Pemilih dalam kelompok ${bi + 1}` })}" data-ballot-count="${bi}" type="number" min="0" max="200" value="${b.count}" style="width:60px;padding:4px;border:1px solid var(--color-border);border-radius:4px;background:var(--color-surface);color:var(--color-fg)"></td>`;
       html += `<td style="padding:4px 6px;font-family:var(--font-mono);letter-spacing:2px">`;
       for (let i = 0; i < b.ranking.length; i++) {
         const c = b.ranking[i];
@@ -129,7 +130,7 @@ export function mount(rootEl) {
         if (i < b.ranking.length - 1) html += ' › ';
       }
       html += `</td>`;
-      html += `<td><button data-shuffle="${bi}" style="font-size:11px;padding:3px 8px;background:var(--color-surface);border:1px solid var(--color-border);border-radius:4px;color:var(--color-fg);cursor:pointer">Shuffle</button></td>`;
+      html += `<td><button data-shuffle="${bi}" style="font-size:11px;padding:3px 8px;background:var(--color-surface);border:1px solid var(--color-border);border-radius:4px;color:var(--color-fg);cursor:pointer">${tr({ en: "Shuffle", id: "Acak" })}</button></td>`;
       html += `</tr>`;
     }
     html += '</tbody></table>';

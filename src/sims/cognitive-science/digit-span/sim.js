@@ -1,161 +1,162 @@
 import { createCanvas, loop } from '../../../lib/canvas.js';
 import { select, button, row, slider } from '../../../lib/controls.js';
+import { tr } from '../../../i18n/index.js';
 
-export function mount(rootEl) {
-  const canvasWrap = document.createElement('div');
-  rootEl.appendChild(canvasWrap);
-  const ctrlPanel = document.createElement('div');
-  ctrlPanel.className = 'sim-controls';
-  rootEl.appendChild(ctrlPanel);
+const modes = {
+  forward: { en: 'Forward', id: 'Maju' },
+  backward: { en: 'Backward', id: 'Mundur' },
+};
 
-  const cv = createCanvas(canvasWrap, { aspect: 16 / 9 });
+export function mount(root) {
+  const picture = document.createElement('div');
+  const controls = document.createElement('div');
+  controls.className = 'sim-controls';
+  root.append(picture, controls);
+  const cv = createCanvas(picture, { aspect: 16 / 9 });
+  cv.canvas.setAttribute('role', 'img');
+  cv.canvas.setAttribute('aria-live', 'polite');
 
-  const params = { mode: 'forward', flashMs: 800, gapMs: 200 };
-  const state = {
-    phase: 'idle',     // idle | showing | input | result
-    seq: [],
-    showIdx: 0,
-    showStart: 0,
-    typed: '',
-    spanLen: 4,
-    history: [],       // {len, mode, correct}
-  };
+  let phase = 'idle', trial, index, since;
+  const scores = {};
+  const mode = select({
+    label: { en: 'Mode', id: 'Urutan' }, value: 'forward',
+    options: Object.entries(modes).map(([value, label]) => ({ value, label })),
+    onChange: () => setPhase('idle'),
+  });
+  const length = slider({
+    label: { en: 'Starting span', id: 'Jumlah angka awal' }, min: 3, max: 12, value: 4,
+    onInput: () => setPhase('idle'),
+  });
+  const flash = slider({
+    label: { en: 'Flash duration (ms)', id: 'Lama tampilan (ms)' }, min: 300, max: 1500,
+    step: 50, value: 800, onInput: () => setPhase('idle'),
+  });
 
-  function startTrial() {
-    state.seq = [];
-    for (let i = 0; i < state.spanLen; i++) state.seq.push(Math.floor(Math.random() * 10));
-    state.showIdx = 0;
-    state.showStart = performance.now();
-    state.typed = '';
-    state.phase = 'showing';
+  const input = document.createElement('input');
+  input.type = 'text';
+  input.inputMode = 'numeric';
+  input.autocomplete = 'off';
+  input.setAttribute('aria-label', tr({ en: 'Your digits', id: 'Jawaban kamu' }));
+  input.style.cssText = 'font: 1.25rem monospace; min-height:44px; width:100%; text-align:center';
+  input.addEventListener('input', validate);
+  input.addEventListener('keydown', e => {
+    if (e.key === 'Enter') { e.preventDefault(); submit(); }
+  });
+
+  const pad = Array.from({ length: 10 }, (_, digit) => button({
+    label: String(digit), onClick: () => {
+      if (input.value.length < input.maxLength) input.value += digit;
+      validate();
+    },
+  }));
+  pad.push(button({ label: { en: 'Delete', id: 'Hapus' }, onClick: () => {
+    input.value = input.value.slice(0, -1);
+    validate();
+  } }));
+  for (const key of pad) key.el.style.minWidth = key.el.style.minHeight = '44px';
+
+  const start = button({ label: { en: 'Start trial', id: 'Mulai percobaan' }, primary: true, onClick: () => {
+    const digits = Array.from({ length: length.value }, () => Math.floor(Math.random() * 10));
+    trial = {
+      digits, mode: mode.value, flash: flash.value,
+      expected: (mode.value === 'forward' ? digits : [...digits].reverse()).join(''),
+    };
+    index = 0;
+    since = performance.now();
+    input.maxLength = digits.length;
+    setPhase('showing');
+  } });
+  const send = button({ label: { en: 'Submit (Enter)', id: 'Kirim (Enter)' }, onClick: submit });
+  const reset = button({ label: { en: 'Reset', id: 'Atur ulang' }, onClick: clear });
+  controls.append(mode.el, length.el, flash.el, row(start, reset), input, row(...pad), send.el);
+
+  function clear() {
+    for (const key in modes) scores[key] = { correct: 0, total: 0, best: 0 };
+    length.value = 4;
+    trial = null;
+    setPhase('idle');
   }
 
-  function step() {
-    if (state.phase === 'showing') {
-      const elapsed = performance.now() - state.showStart;
-      if (elapsed > params.flashMs + params.gapMs) {
-        state.showIdx++;
-        state.showStart = performance.now();
-        if (state.showIdx >= state.seq.length) state.phase = 'input';
-      }
+  function validate() {
+    input.value = input.value.replace(/[^0-9]/g, '');
+    send.el.disabled = phase !== 'input' || input.value.length !== trial.digits.length;
+  }
+
+  function setPhase(next) {
+    phase = next;
+    const busy = phase === 'showing' || phase === 'input';
+    for (const field of [mode, length, flash]) field.el.querySelector('input,select').disabled = busy;
+    start.el.disabled = busy;
+    input.disabled = phase !== 'input';
+    for (const key of pad) key.el.disabled = input.disabled;
+    if (phase !== 'result') input.value = '';
+    validate();
+    if (phase === 'input') input.focus({ preventScroll: true });
+  }
+
+  function submit() {
+    if (phase !== 'input' || send.el.disabled) return;
+    const score = scores[trial.mode];
+    score.total++;
+    trial.correct = input.value === trial.expected;
+    if (trial.correct) {
+      score.correct++;
+      score.best = Math.max(score.best, trial.digits.length);
+      length.value = Math.min(12, trial.digits.length + 1);
     }
-  }
-
-  function submitInput() {
-    const expected = params.mode === 'forward' ? state.seq.join('') : state.seq.slice().reverse().join('');
-    const correct = state.typed === expected;
-    state.history.push({ len: state.spanLen, mode: params.mode, correct });
-    state.phase = 'result';
-    if (correct && state.spanLen < 12) state.spanLen++;
-    setTimeout(() => { state.phase = 'idle'; }, 1500);
+    setPhase('result');
+    start.el.focus({ preventScroll: true });
   }
 
   function draw() {
-    const ctx = cv.ctx;
-    const W = cv.width, H = cv.height;
+    const { ctx, width: w, height: h } = cv;
     ctx.fillStyle = '#0b1220';
-    ctx.fillRect(0, 0, W, H);
-
-    if (state.phase === 'idle') {
-      ctx.fillStyle = '#fff';
-      ctx.font = 'bold 24px system-ui, -apple-system, Roboto, sans-serif';
-      ctx.textAlign = 'center';
-      ctx.fillText(`Click "Start trial" to see ${state.spanLen} digits`, W / 2, H / 2);
-      ctx.textAlign = 'left';
-    } else if (state.phase === 'showing') {
-      const elapsed = performance.now() - state.showStart;
-      if (elapsed < params.flashMs && state.showIdx < state.seq.length) {
-        ctx.fillStyle = '#fbbf24';
-        ctx.font = 'bold 200px ui-monospace, Menlo, Consolas, monospace';
-        ctx.textAlign = 'center';
-        ctx.fillText(state.seq[state.showIdx], W / 2, H / 2 + 60);
-        ctx.textAlign = 'left';
-      }
-      ctx.fillStyle = 'rgba(120,130,150,0.85)';
-      ctx.font = '12px ui-monospace, Menlo, Consolas, monospace';
-      ctx.fillText(`${state.showIdx + 1} of ${state.seq.length}`, W - 100, 30);
-    } else if (state.phase === 'input') {
-      ctx.fillStyle = '#fff';
-      ctx.font = '18px system-ui, -apple-system, Roboto, sans-serif';
-      ctx.textAlign = 'center';
-      ctx.fillText(params.mode === 'forward' ? 'Type the digits in order' : 'Type the digits in REVERSE order', W / 2, H * 0.35);
-      ctx.font = 'bold 80px ui-monospace, Menlo, Consolas, monospace';
-      ctx.fillStyle = '#fbbf24';
-      ctx.fillText(state.typed || '_', W / 2, H * 0.6);
-      ctx.font = '13px system-ui, -apple-system, Roboto, sans-serif';
-      ctx.fillStyle = 'rgba(120,130,150,0.85)';
-      ctx.fillText('Press Enter to submit · Backspace to fix', W / 2, H * 0.75);
-      ctx.textAlign = 'left';
-    } else if (state.phase === 'result') {
-      const last = state.history[state.history.length - 1];
-      ctx.fillStyle = last.correct ? 'rgba(16,185,129,0.85)' : 'rgba(239,68,68,0.85)';
-      ctx.fillRect(0, H * 0.4, W, H * 0.2);
-      ctx.fillStyle = '#fff';
-      ctx.font = 'bold 36px system-ui, -apple-system, Roboto, sans-serif';
-      ctx.textAlign = 'center';
-      ctx.fillText(last.correct ? '✓ Correct' : '✗ Wrong', W / 2, H * 0.5 + 12);
-      ctx.font = '14px ui-monospace, Menlo, Consolas, monospace';
-      ctx.fillText(`expected: ${params.mode === 'forward' ? state.seq.join('') : state.seq.slice().reverse().join('')}`, W / 2, H * 0.5 + 40);
-      ctx.textAlign = 'left';
+    ctx.fillRect(0, 0, w, h);
+    let title, text;
+    if (phase === 'showing') {
+      title = (index + 1) + ' / ' + trial.digits.length;
+      text = performance.now() - since < trial.flash ? String(trial.digits[index]) : '';
+    } else if (phase === 'input') {
+      title = tr(trial.mode === 'forward'
+        ? { en: 'Enter the digits in order', id: 'Ketik angka sesuai urutan' }
+        : { en: 'Enter the digits in reverse', id: 'Ketik angka dari belakang' });
+      text = input.value || '…';
+    } else if (phase === 'result') {
+      title = tr(trial.correct ? { en: 'Correct', id: 'Benar' } : { en: 'Expected order', id: 'Urutan yang benar' });
+      text = trial.expected;
+    } else {
+      title = tr(modes[mode.value]);
+      text = length.value + tr({ en: ' digits', id: ' angka' });
     }
-
-    // Stats
-    cv.readout(8, 8, 380, 60);
+    ctx.textAlign = 'center';
     ctx.fillStyle = '#fff';
-    ctx.font = 'bold 13px ui-monospace, Menlo, Consolas, monospace';
-    ctx.fillText(`Span: ${state.spanLen} digits    Mode: ${params.mode}`, 16, 28);
-    ctx.fillStyle = 'rgba(120,130,150,0.85)';
-    ctx.font = '11px ui-monospace, Menlo, Consolas, monospace';
-    const correctTrials = state.history.filter((h) => h.correct).length;
-    const maxSpan = state.history.filter((h) => h.correct).reduce((max, h) => Math.max(max, h.len), 0);
-    ctx.fillText(`Correct: ${correctTrials} / ${state.history.length}    Max span achieved: ${maxSpan}`, 16, 48);
-    ctx.fillText(`Miller's "7±2" — average adult forward span is 7`, 16, 64);
+    ctx.font = 'bold 17px system-ui';
+    ctx.fillText(title, w / 2, h * 0.22, w - 20);
+    ctx.fillStyle = '#fbbf24';
+    ctx.font = 'bold ' + (phase === 'showing' ? h * 0.54 : Math.min(44, w / 9)) + 'px monospace';
+    ctx.fillText(text, w / 2, h * 0.72, w - 20);
+    const label = title + ' · ' + text;
+    if (cv.canvas.getAttribute('aria-label') !== label) cv.canvas.setAttribute('aria-label', label);
+    ctx.textAlign = 'left';
+    ctx.font = '14px system-ui';
+    ctx.fillStyle = '#fff';
+    cv.readout(0,0,w,60);
+    Object.entries(scores).forEach(([key, s], i) => {
+      const correct = tr({ en: 'correct', id: 'benar' });
+      const longest = tr({ en: 'longest correct', id: 'terpanjang benar' });
+      ctx.fillText(tr(modes[key]) + ' · ' + correct + ' ' + s.correct + '/' + s.total +
+        ' · ' + longest + ' ' + (s.best || '–'), 8, 18 + 23*i);
+    });
   }
 
-  // Keyboard for input
-  function onKey(e) {
-    if (state.phase !== 'input') return;
-    if (e.key >= '0' && e.key <= '9') {
-      state.typed += e.key;
-    } else if (e.key === 'Backspace') {
-      state.typed = state.typed.slice(0, -1);
-    } else if (e.key === 'Enter') {
-      submitInput();
+  clear();
+  const animator = loop(() => {
+    if (phase === 'showing' && performance.now() - since >= trial.flash + 200) {
+      since = performance.now();
+      if (++index === trial.digits.length) setPhase('input');
     }
-  }
-  window.addEventListener('keydown', onKey);
-
-  // controls
-  const modeSel = select({
-    label: 'Mode',
-    options: [
-      { value: 'forward',  label: 'Forward' },
-      { value: 'backward', label: 'Backward (reverse)' },
-    ],
-    value: params.mode,
-    onChange: (v) => { params.mode = v; },
+    draw();
   });
-  const spanS = slider({ label: 'Starting span', min: 3, max: 10, step: 1, value: state.spanLen,
-    onInput: (v) => { state.spanLen = v; } });
-  const flashS = slider({ label: 'Flash duration (ms)', min: 300, max: 1500, step: 50, value: params.flashMs,
-    onInput: (v) => { params.flashMs = v; } });
-  const startB = button({ label: 'Start trial', primary: true, onClick: startTrial });
-  const submitB = button({ label: 'Submit (Enter)', onClick: submitInput });
-  const resetB = button({ label: 'Reset', onClick: () => { state.history = []; state.spanLen = 4; state.phase = 'idle'; } });
-
-  // 0–9 number pad
-  const padRow = document.createElement('div');
-  padRow.className = 'ctrl-row';
-  for (let d = 0; d <= 9; d++) {
-    const b = button({ label: String(d), onClick: () => {
-      if (state.phase === 'input') state.typed += String(d);
-    } });
-    padRow.appendChild(b.el);
-  }
-
-  ctrlPanel.append(modeSel.el, spanS.el, flashS.el, padRow, row(startB, submitB, resetB));
-
-  const animator = loop(() => { step(); draw(); });
   animator.start();
-  return () => { animator.stop(); window.removeEventListener('keydown', onKey); cv.destroy(); };
+  return () => { animator.stop(); cv.destroy(); };
 }

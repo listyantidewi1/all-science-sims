@@ -1,327 +1,141 @@
-import { createCanvas, loop } from '../../../lib/canvas.js';
-import { scrollBeside } from '../../../lib/handle.js';
-import { slider, select, button, row, toggle } from '../../../lib/controls.js';
+import { createCanvas } from '../../../lib/canvas.js';
+import { slider, select, toggle } from '../../../lib/controls.js';
+import { dragHandle } from '../../../lib/handle.js';
 import { labPanel } from '../../../lib/lab.js';
+import { num, tr } from '../../../i18n/index.js';
+import { image, refractedSlope } from './model.js';
 
-export function mount(rootEl) {
-  const canvasWrap = document.createElement('div');
-  rootEl.appendChild(canvasWrap);
-  const ctrlPanel = document.createElement('div');
-  ctrlPanel.className = 'sim-controls';
-  rootEl.appendChild(ctrlPanel);
+const T = (en, id) => tr({en, id});
+const decimal = v => num(v, 2);
 
-  const cv = createCanvas(canvasWrap, { aspect: 16 / 9 });
+export function mount(root) {
+  const stage = document.createElement('div'), controls = document.createElement('div');
+  controls.className = 'sim-controls';
+  root.append(stage, controls);
+  const cv = createCanvas(stage, {aspect: w => w < 480 ? 1.19 : 1.75});
+  cv.canvas.setAttribute('role','img');
+  const out = document.createElement('div');
+  out.className = 'sim-readout';
+  stage.append(out);
+  const p = {type:'converging', f:6, x:-10, h:3, rays:true};
 
-  // World units: arbitrary cm-like; rendered at "scale" px per unit.
-  const params = {
-    f: 6,           // focal length (sign reflects converging/diverging)
-    type: 'converging', // converging | diverging
-    objX: -10,      // object distance from lens (negative = left of lens)
-    objH: 3,        // object height
-    showRays: true,
-  };
-
-  let drag = null; // 'object' | 'lens'
-  let lensX_world = 0;
-
-  function recomputeF() {
-    return params.type === 'converging' ? Math.abs(params.f) : -Math.abs(params.f);
+  function result() {
+    const f = p.type === 'converging' ? p.f : -p.f;
+    const d = -p.x;
+    const {di,m} = image(f,d);
+    const size = Math.abs(Math.abs(m)-1) < 1e-8 ? T('same size','sama besar')
+      : Math.abs(m) > 1 ? T('enlarged','diperbesar') : T('reduced','diperkecil');
+    const kind = di === null ? T('Outgoing rays are parallel. No finite image.', 'Sinar keluar sejajar. Tidak ada bayangan pada jarak berhingga.')
+      : (di > 0 ? T('Real, inverted','Nyata, terbalik') : T('Virtual, upright','Maya, tegak')) + ', ' + size;
+    return { f,d,di,m,kind };
   }
 
-  function imageDist(obj_d, f) {
-    // 1/f = 1/d_o + 1/d_i  with d_o positive for object to the left.
-    // Here we use d_o = -objX (so objX = -10 => d_o = 10 to the left).
-    if (Math.abs(obj_d - f) < 1e-6) return Infinity;
-    return (obj_d * f) / (obj_d - f);
+  function geometry() {
+    const cx = cv.width/2, cy = cv.height/2;
+    const scale = Math.min((cx-18)/15, (cy-20)/6);
+    return {cx,cy,scale, x:cx+p.x*scale, y:cy-p.h*scale};
   }
 
   function draw() {
-    const ctx = cv.ctx;
-    const W = cv.width, H = cv.height;
-    ctx.clearRect(0, 0, W, H);
-
-    const cy = H / 2;
-    const scale = Math.min(W / 32, H / 16);  // px per world unit
-    const cx = W / 2;
-    lensX_world = 0;
-
-    // axis
-    ctx.strokeStyle = 'rgba(120,130,150,0.4)';
-    ctx.lineWidth = 1;
-    ctx.beginPath();
-    ctx.moveTo(0, cy); ctx.lineTo(W, cy);
-    ctx.stroke();
-
-    // ticks every unit
-    ctx.fillStyle = 'rgba(120,130,150,0.5)';
-    ctx.font = '10px ui-monospace, Menlo, Consolas, monospace';
-    for (let u = -16; u <= 16; u++) {
-      const x = cx + u * scale;
-      if (x < 0 || x > W) continue;
-      ctx.fillRect(x, cy - 3, 1, 6);
-      if (u % 4 === 0 && u !== 0) ctx.fillText(String(u), x - 4, cy + 16);
-    }
-
-    // focal points
-    const f = recomputeF();
-    const Fx1 = cx - Math.abs(f) * scale, Fx2 = cx + Math.abs(f) * scale;
-    ctx.fillStyle = '#f59e0b';
-    ctx.beginPath(); ctx.arc(Fx1, cy, 3, 0, Math.PI * 2); ctx.fill();
-    ctx.beginPath(); ctx.arc(Fx2, cy, 3, 0, Math.PI * 2); ctx.fill();
-    ctx.font = '11px system-ui, -apple-system, Roboto, sans-serif';
-    ctx.fillText('F', Fx1 - 4, cy + 28);
-    ctx.fillText('F', Fx2 - 4, cy + 28);
-
-    // 2F markers
-    ctx.fillStyle = 'rgba(120,130,150,0.5)';
-    ctx.beginPath(); ctx.arc(cx - 2 * Math.abs(f) * scale, cy, 2, 0, Math.PI * 2); ctx.fill();
-    ctx.beginPath(); ctx.arc(cx + 2 * Math.abs(f) * scale, cy, 2, 0, Math.PI * 2); ctx.fill();
-
-    // lens
-    const lensX = cx;
-    const lensH = scale * 6;
-    if (params.type === 'converging') {
-      ctx.strokeStyle = '#3b82f6';
-      ctx.lineWidth = 3;
-      ctx.beginPath();
-      ctx.ellipse(lensX, cy, scale * 0.5, lensH / 2, 0, 0, Math.PI * 2);
-      ctx.stroke();
-      ctx.fillStyle = 'rgba(59,130,246,0.18)';
-      ctx.fill();
-      // arrows top/bottom
-      drawArrow(ctx, lensX, cy - lensH / 2, lensX, cy - lensH / 2 + 8, '#3b82f6');
-      drawArrow(ctx, lensX, cy + lensH / 2, lensX, cy + lensH / 2 - 8, '#3b82f6');
-    } else {
-      ctx.strokeStyle = '#3b82f6';
-      ctx.lineWidth = 3;
-      ctx.fillStyle = 'rgba(59,130,246,0.12)';
-      ctx.beginPath();
-      ctx.moveTo(lensX - 4, cy - lensH / 2);
-      ctx.lineTo(lensX + 4, cy - lensH / 2);
-      ctx.lineTo(lensX + 4, cy - lensH / 4);
-      ctx.bezierCurveTo(lensX, cy - lensH / 8, lensX, cy + lensH / 8, lensX + 4, cy + lensH / 4);
-      ctx.lineTo(lensX + 4, cy + lensH / 2);
-      ctx.lineTo(lensX - 4, cy + lensH / 2);
-      ctx.lineTo(lensX - 4, cy + lensH / 4);
-      ctx.bezierCurveTo(lensX, cy + lensH / 8, lensX, cy - lensH / 8, lensX - 4, cy - lensH / 4);
-      ctx.closePath();
-      ctx.fill();
-      ctx.stroke();
-      drawArrow(ctx, lensX, cy - lensH / 2, lensX, cy - lensH / 2 - 6, '#3b82f6');
-      drawArrow(ctx, lensX, cy + lensH / 2, lensX, cy + lensH / 2 + 6, '#3b82f6');
-    }
-
-    // object (arrow up from axis)
-    const oXs = cx + params.objX * scale;
-    const oTop = cy - params.objH * scale;
-    drawArrow(ctx, oXs, cy, oXs, oTop, '#10b981', 8, true);
-    ctx.fillStyle = '#10b981';
-    ctx.beginPath(); ctx.arc(oXs, oTop, 5, 0, Math.PI * 2); ctx.fill();
-
-    // image
-    const obj_d = -params.objX;  // distance from lens (positive)
-    const di = imageDist(obj_d, f);
-    const isReal = di > 0 && Number.isFinite(di);
-    const M = -di / obj_d;       // magnification (negative => inverted)
-    const imgX_world = di;
-    const imgH = params.objH * M;
-    const iXs = cx + imgX_world * scale;
-    const iTop = cy - imgH * scale;
-    if (Number.isFinite(di)) {
-      const color = isReal ? '#ef4444' : 'rgba(239,68,68,0.6)';
-      ctx.save();
-      if (!isReal) ctx.setLineDash([4, 3]);
-      drawArrow(ctx, iXs, cy, iXs, iTop, color, 8, true);
-      ctx.fillStyle = color;
-      ctx.beginPath(); ctx.arc(iXs, iTop, 5, 0, Math.PI * 2); ctx.fill();
-      ctx.restore();
-    }
-
-    // principal rays
-    if (params.showRays && Number.isFinite(di)) {
-      ctx.lineWidth = 1.2;
-
-      // Ray 1: parallel to axis, then through far focal point (converging) or appears to come from near focal point (diverging)
-      drawRay(ctx, oXs, oTop, lensX, oTop, '#fbbf24');
-      if (params.type === 'converging') {
-        const targetX = (di > 0 ? iXs : extend(lensX, oTop, Fx2, cy, 600).x);
-        const targetY = (di > 0 ? iTop : extend(lensX, oTop, Fx2, cy, 600).y);
-        drawRay(ctx, lensX, oTop, targetX, targetY, '#fbbf24');
-        if (di < 0) drawRay(ctx, lensX, oTop, Fx2, cy, 'rgba(251,191,36,0.4)', true);
-      } else {
-        // diverging: ray bends as if coming from near focal point on object side (Fx1)
-        const e = extend(Fx1, cy, lensX, oTop, 600);
-        drawRay(ctx, lensX, oTop, e.x, e.y, '#fbbf24');
-        // virtual extension (back)
-        drawRay(ctx, lensX, oTop, Fx1, cy, 'rgba(251,191,36,0.4)', true);
-      }
-
-      // Ray 2: through center, undeviated
-      drawRay(ctx, oXs, oTop, lensX, cy, '#a78bfa');
-      const c = extend(oXs, oTop, lensX, cy, 800);
-      drawRay(ctx, lensX, cy, c.x, c.y, '#a78bfa');
-
-      // Ray 3: through near focal point, exits parallel
-      if (params.type === 'converging') {
-        // ray from object through Fx1 to lens
-        const hitY = oTop + (cy - oTop) * (lensX - oXs) / (Fx1 - oXs);
-        drawRay(ctx, oXs, oTop, lensX, hitY, '#22d3ee');
-        // exits parallel to axis
-        drawRay(ctx, lensX, hitY, W, hitY, '#22d3ee');
-      }
-    }
-
-    // info panel
-    cv.readout(8, 8, 280, 70);
-    ctx.fillStyle = '#fff';
-    ctx.font = 'bold 12px system-ui, -apple-system, Roboto, sans-serif';
-    ctx.fillText(`f = ${f.toFixed(1)}    object dist = ${obj_d.toFixed(1)}`, 14, 26);
-    if (Number.isFinite(di)) {
-      ctx.fillText(`image dist = ${di.toFixed(2)}    M = ${M.toFixed(2)}`, 14, 44);
-      ctx.fillText(`${isReal ? 'Real' : 'Virtual'} · ${M < 0 ? 'inverted' : 'upright'} · ${Math.abs(M) > 1 ? 'enlarged' : 'reduced'}`, 14, 62);
-    } else {
-      ctx.fillText(`Object at focal point — image at infinity`, 14, 44);
-    }
-
-    ctx.fillStyle = 'rgba(120,130,150,0.7)';
-    ctx.font = '11px system-ui, -apple-system, Roboto, sans-serif';
-    ctx.fillText('Drag the object (green) or move sliders to explore.', 12, H - 12);
-  }
-
-  function drawArrow(ctx, x1, y1, x2, y2, color, sz = 8, withHead = true) {
-    ctx.strokeStyle = color;
-    ctx.fillStyle = color;
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    ctx.moveTo(x1, y1); ctx.lineTo(x2, y2);
-    ctx.stroke();
-    if (withHead) {
-      const ang = Math.atan2(y2 - y1, x2 - x1);
-      ctx.beginPath();
-      ctx.moveTo(x2, y2);
-      ctx.lineTo(x2 - sz * Math.cos(ang - 0.45), y2 - sz * Math.sin(ang - 0.45));
-      ctx.lineTo(x2 - sz * Math.cos(ang + 0.45), y2 - sz * Math.sin(ang + 0.45));
-      ctx.closePath();
-      ctx.fill();
-    }
-  }
-
-  function drawRay(ctx, x1, y1, x2, y2, color, dashed = false) {
-    ctx.save();
-    ctx.strokeStyle = color;
-    ctx.lineWidth = 1.5;
-    if (dashed) ctx.setLineDash([3, 4]);
-    ctx.beginPath();
-    ctx.moveTo(x1, y1); ctx.lineTo(x2, y2);
-    ctx.stroke();
-    ctx.restore();
-  }
-
-  function extend(x1, y1, x2, y2, dist) {
-    const dx = x2 - x1, dy = y2 - y1;
-    const len = Math.hypot(dx, dy);
-    return { x: x2 + dx / len * dist, y: y2 + dy / len * dist };
-  }
-
-  // dragging
-  function localPos(e) {
-    const rect = cv.canvas.getBoundingClientRect();
-    return {
-      x: (e.clientX - rect.left) * cv.width / rect.width,
-      y: (e.clientY - rect.top) * cv.height / rect.height,
+    const {ctx, width:W, height:H} = cv;
+    const {cx,cy,scale,x,y} = geometry();
+    const {f,d,di,m,kind} = result();
+    const X = u => cx + u*scale, Y = v => cy - v*scale;
+    const line = (x1,y1,x2,y2,color,dashed=false) => {
+      ctx.strokeStyle = color; ctx.lineWidth = 1.7;
+      ctx.setLineDash(dashed ? [5,4] : []);
+      ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(x2,y2); ctx.stroke(); ctx.setLineDash([]);
     };
+    ctx.fillStyle = '#0b1220'; ctx.fillRect(0,0,W,H);
+    line(0,cy,W,cy,'#64748b');
+    ctx.fillStyle = '#dbeafe'; ctx.textAlign = 'center'; ctx.font = '13px system-ui';
+    for (const side of [-1,1]) {
+      const fx = X(side*p.f);
+      line(fx,cy-4,fx,cy+4,'#cbd5e1');
+      ctx.fillText('F',fx,cy+20);
+    }
+    const r = scale * 5.5, w = scale*0.55;
+    ctx.beginPath();
+    if (f > 0) ctx.ellipse(cx, cy, w, r, 0, 0, Math.PI*2);
+    else {
+      ctx.moveTo(cx-w,cy-r); ctx.lineTo(cx+w,cy-r);
+      ctx.quadraticCurveTo(cx-w*0.4,cy,cx+w,cy+r);
+      ctx.lineTo(cx-w,cy+r);
+      ctx.quadraticCurveTo(cx+w*0.4,cy,cx-w,cy-r);
+    }
+    ctx.closePath(); ctx.fillStyle = '#38bdf84d'; ctx.fill();
+    ctx.strokeStyle = '#7dd3fc'; ctx.stroke();
+    if (p.rays) {
+      // Two principal rays and one at an arbitrary height. At d=f all slopes coincide.
+      for (const [height,color] of [[p.h,'#fbbf24'],[0,'#c4b5fd'],[-p.h/2,'#38bdf8']]) {
+        const slope = refractedSlope(f,d,p.h,height);
+        line(x,y,cx,Y(height),color);
+        line(cx,Y(height),W,Y(height+slope*cx/scale),color);
+        if (di < 0) line(cx,Y(height),X(di),Y(m*p.h),color,true);
+      }
+    }
+    function arrow(x, tip, color, dashed) {
+      line(x,cy,x,tip,color,dashed);
+      const s = Math.sign(cy-tip)*Math.min(9,Math.abs(cy-tip));
+      for (const dir of [-1,1]) line(x,tip,x+dir*s/2,tip+s,color);
+    }
+    arrow(x,y,'#34d399',false);
+    ctx.fillStyle = '#34d399'; ctx.beginPath(); ctx.arc(x,y,5,0,Math.PI*2); ctx.fill();
+    const outside = di !== null && (Math.abs(di)*scale > cx-5 || Math.abs(p.h*m)*scale > cy-6);
+    if (di !== null) arrow(X(di),Y(p.h*m),'#fb7185',di<0);
+    const lines = [
+      'f = ' + num(f) + ' · ' + T('Object distance','Jarak benda') + ' = ' + num(d),
+      kind,
+    ];
+    if (di !== null) lines.push(T('Image distance','Jarak bayangan') + ' = ' + decimal(di) + ' · M = ' + decimal(m));
+    if (outside) lines.push(T('The image extends outside this view.', 'Bayangan melampaui batas gambar.'));
+    out.replaceChildren(...lines.map(s => {const item=document.createElement('p'); item.textContent=s; return item;}));
+    cv.canvas.setAttribute('aria-label',T('Thin lens. ', 'Lensa tipis. ') + lines.join('. '));
   }
-  cv.canvas.style.cursor = 'grab';
-  scrollBeside(cv.canvas, () => drag); // a finger beside the handles scrolls the page
-  cv.canvas.addEventListener('pointerdown', (e) => {
-    const p = localPos(e);
-    const cx = cv.width / 2;
-    const cy = cv.height / 2;
-    const scale = Math.min(cv.width / 32, cv.height / 16);
-    const oXs = cx + params.objX * scale;
-    const oTop = cy - params.objH * scale;
-    if (Math.hypot(p.x - oXs, p.y - oTop) < 14 || Math.hypot(p.x - oXs, p.y - cy) < 12) {
-      drag = 'object';
-      cv.canvas.style.cursor = 'grabbing';
-    }
+  const type = select({
+    label:{en:'Lens type',id:'Jenis lensa'}, value:p.type, options:[
+      {value:'converging',label:{en:'Converging (+f)',id:'Cembung (+f)'}},
+      {value:'diverging',label:{en:'Diverging (−f)',id:'Cekung (−f)'}},
+    ], onChange:v=>{p.type=v;draw();},
   });
-  window.addEventListener('pointermove', (e) => {
-    if (!drag) return;
-    const p = localPos(e);
-    const cx = cv.width / 2;
-    const cy = cv.height / 2;
-    const scale = Math.min(cv.width / 32, cv.height / 16);
-    if (drag === 'object') {
-      const newX = (p.x - cx) / scale;
-      params.objX = Math.min(-0.3, Math.max(-15, newX));
-      const newH = (cy - p.y) / scale;
-      params.objH = Math.max(0.5, Math.min(5, newH));
-      objXS.value = params.objX;
-      objHS.value = params.objH;
-    }
+  const length = slider({label:{en:'Focal length |f|',id:'Jarak fokus |f|'},key:'focal-length-f',min:1,max:12,step:0.1,value:p.f,format:v=>num(v,1),onInput:v=>{p.f=v;draw();}});
+  const pos = slider({label:{en:'Object position',id:'Posisi benda'},min:-15,max:-0.3,step:0.1,value:p.x,format:v=>num(v,1),onInput:v=>{p.x=v;draw();}});
+  const height = slider({label:{en:'Object height',id:'Tinggi benda'},min:0.5,max:5,step:0.1,value:p.h,format:v=>num(v,1),onInput:v=>{p.h=v;draw();}});
+  const rays = toggle({label:{en:'Show rays',id:'Tampilkan sinar'},key:'show-principal-rays',value:true,onChange:v=>{p.rays=v;draw();}});
+  const drag = dragHandle(cv.canvas,{
+    hitTest(x,y){const g=geometry(); return Math.hypot(g.x-x,g.y-y)<18 ? 'object' : null;},
+    handles(){const {x,y}=geometry();return [{id:'object',x,y,label:T('Move object tip','Geser ujung benda')}];},
+    onDrag(_,x,y){const g=geometry();pos.apply((x-g.cx)/g.scale);height.apply((g.cy-y)/g.scale);},
   });
-  window.addEventListener('pointerup', () => {
-    drag = null;
-    cv.canvas.style.cursor = 'grab';
-  });
-
-  // controls
-  const typeSel = select({
-    label: 'Lens type',
-    options: [{ value: 'converging', label: 'Converging (+f)' }, { value: 'diverging', label: 'Diverging (−f)' }],
-    value: params.type,
-    onChange: (v) => { params.type = v; },
-  });
-  const fS = slider({
-    label: 'Focal length |f|', min: 1, max: 12, step: 0.1, value: params.f, format: (v) => v.toFixed(1),
-    onInput: (v) => { params.f = v; },
-  });
-  const objXS = slider({
-    label: 'Object position', min: -15, max: -0.3, step: 0.1, value: params.objX, format: (v) => v.toFixed(1),
-    onInput: (v) => { params.objX = v; },
-  });
-  const objHS = slider({
-    label: 'Object height', min: 0.5, max: 5, step: 0.1, value: params.objH, format: (v) => v.toFixed(1),
-    onInput: (v) => { params.objH = v; },
-  });
-  const raysT = toggle({ label: 'Show principal rays', value: params.showRays, onChange: (v) => { params.showRays = v; } });
-
-  ctrlPanel.append(typeSel.el, fS.el, objXS.el, objHS.el, raysT.el);
-
-  // Lab — verify the thin-lens equation 1/d_o + 1/d_i = 1/f.
+  const note = document.createElement('p');
+  note.textContent = T(
+    'Drag the dot. The object is left of the lens, so position −8 gives distance 8. All lengths share one arbitrary unit. Dashed lines extend rays backwards. This ideal model is most accurate for small angles.',
+    'Geser titiknya. Benda di kiri lensa, jadi posisi −8 berarti jarak 8. Semua panjang memakai satuan bebas yang sama. Garis putus-putus memperpanjang sinar ke belakang. Model ideal ini paling tepat untuk sudut kecil.'
+  );
   const lab = labPanel({
-    title: 'Thin-lens equation lab — 1/d_o + 1/d_i = 1/f',
-    filename: 'lenses-lab.csv',
-    columns: [
-      { key: 'type',  label: 'lens' },
-      { key: 'f',     label: 'f (units)',   format: (v) => v.toFixed(2) },
-      { key: 'do',    label: 'd_o',          format: (v) => v.toFixed(2) },
-      { key: 'di',    label: 'd_i',          format: (v) => Number.isFinite(v) ? v.toFixed(2) : '∞' },
-      { key: 'm',     label: 'magnif. m',    format: (v) => Number.isFinite(v) ? v.toFixed(3) : '–' },
-      { key: 'kind',  label: 'image' },
+    title:{en:'Where do the rays meet?',id:'Di mana sinar bertemu?'},
+    filename:'lens-rays.csv',
+    columns:[
+      {key:'f',label:'f',format:decimal},
+      {key:'d',label:{en:'Object distance',id:'Jarak benda'},format:decimal},
+      {key:'h',label:{en:'Object height',id:'Tinggi benda'},format:decimal},
+      {key:'di',label:{en:'Image distance',id:'Jarak bayangan'},format:decimal},
+      {key:'m',label:'M',format:decimal},
+      {key:'kind',label:{en:'Image',id:'Bayangan'}},
     ],
-    procedure: [
-      'Converging lens, f = 6. Set d_o = 12 (= 2f). Record — image at 2f, m = −1 (inverted, same size).',
-      'Set d_o = 18. Record — closer image, smaller, real, inverted.',
-      'Set d_o = 8 (between f and 2f) — magnified, real, inverted.',
-      'Set d_o = 4 (inside focal length) — virtual, upright, magnified (this is a magnifying glass).',
-      'Switch to diverging lens — always virtual, upright, smaller.',
+    graph:{x:'d',y:'di'},
+    predict:{en:'As an object moves from position −8 to −2 with f = 4, how might its image change?',id:'Jika benda berpindah dari posisi −8 ke −2 dengan f = 4, bagaimana dugaanmu tentang perubahan bayangannya?'},
+    procedure:[
+      {en:'Choose the converging lens, f = 4 and object height 2. Record positions −12, −8 and −6.',id:'Pilih lensa cembung, f = 4 dan tinggi benda 2. Catat posisi −12, −8 dan −6.'},
+      {en:'Try −4 and −2. Record both. At which setting can you follow two outgoing rays to a meeting point?',id:'Coba −4 dan −2. Catat keduanya. Pada posisi mana kamu bisa menelusuri dua sinar keluar sampai bertemu?'},
+      {en:'Keep the object at −2. Change only the lens type and record again.',id:'Biarkan benda di −2. Ubah hanya jenis lensa dan catat lagi.'},
     ],
-    predict: 'For a converging lens with f = 10, where will the image form when d_o = 30? Will it be real or virtual?',
-    source: () => {
-      const f = recomputeF();
-      const do_ = Math.abs(params.objX);
-      // Thin-lens: 1/d_i = 1/f - 1/d_o; sign convention: real image is on far side (positive d_i).
-      const inv = 1 / f - 1 / do_;
-      const di = Math.abs(inv) < 1e-6 ? Infinity : 1 / inv;
-      const m = Number.isFinite(di) ? -di / do_ : Infinity;
-      const kind = di > 0 ? (m < 0 ? 'real, inverted' : 'real, upright') : (m > 0 ? 'virtual, upright' : 'virtual, inverted');
-      return { type: params.type, f, do: do_, di, m, kind };
-    },
+    conclude:{en:'Cite two rows. How do the sign of M and the ray paths tell you which image could appear on a screen?',id:'Gunakan dua baris. Bagaimana tanda M dan jalur sinar menunjukkan bayangan mana yang bisa ditangkap layar?'},
+    source:()=>({...result(),h:p.h}),
   });
-  ctrlPanel.appendChild(lab.el);
-
-  const animator = loop(() => draw());
-  animator.start();
-  return () => { animator.stop(); cv.destroy(); };
+  controls.append(type.el,length.el,pos.el,height.el,rays.el,note,lab.el);
+  const observer = new ResizeObserver(draw);
+  observer.observe(cv.canvas);
+  draw();
+  return ()=>{observer.disconnect();drag.destroy();cv.destroy();};
 }

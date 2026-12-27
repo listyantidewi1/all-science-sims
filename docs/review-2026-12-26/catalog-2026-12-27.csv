@@ -1,0 +1,408 @@
+path,grades,mapMatches,objectives,threeTasks,twoMisconceptions,quiz,teacher,lab,labMatches,overflow,closeControls,emptyLabel,canvasFlag,sameLabels
+physics/projectile-motion,9 10 11,true,true,true,true,true,true,true,true,false,false,false,false,false
+physics/pendulum,9 10 11,true,true,true,true,true,true,true,true,false,false,false,false,false
+physics/waves-on-string,10 11 12,true,true,true,true,false,false,true,true,false,false,false,false,false
+physics/electric-field,11 12 13,true,true,true,true,false,false,false,true,false,false,false,false,true
+physics/newtons-cradle,7 8 9 10,true,true,true,true,false,false,false,true,false,false,false,false,true
+physics/lenses,9 10 11 12,true,true,true,true,false,false,true,true,false,false,false,false,false
+physics/springs-shm,10 11 12,true,true,true,true,false,false,true,true,false,false,false,false,false
+physics/double-pendulum,10 11 12 13,true,true,true,true,false,false,false,true,false,true,false,false,true
+physics/doppler,9 10 11 12,true,true,true,true,false,false,true,true,false,false,false,false,false
+physics/diffraction,11 12 13,true,true,true,true,false,false,true,true,false,false,false,false,false
+physics/buoyancy,7 8 9 10,true,true,true,true,true,true,true,true,false,false,false,false,false
+physics/orbital-mechanics,10 11 12,true,true,true,true,false,false,false,true,false,false,false,false,true
+physics/rlc-resonance,12 13,true,true,true,true,false,false,true,true,false,false,false,false,false
+physics/collisions-1d,10 11 12,true,true,true,true,false,false,true,true,false,false,false,false,false
+physics/carnot,11 12 13,true,true,true,true,false,false,true,true,false,false,false,false,false
+physics/snell,9 10 11 12,true,true,true,true,false,false,true,true,false,false,false,false,false
+physics/magnetic-field,10 11 12,true,true,true,true,false,false,false,true,false,false,false,false,true
+physics/photoelectric,11 12 13,true,true,true,true,false,false,true,true,false,false,false,false,false
+chemistry/ph-indicator,7 8 9 10,true,true,true,true,true,true,true,true,false,false,false,false,false
+chemistry/periodic-table,8 9 10 11,true,true,true,true,false,false,false,true,false,true,false,false,true
+chemistry/gas-laws,10 11 12,true,true,true,true,true,true,true,true,false,false,false,false,false
+chemistry/titration,11 12 13,true,true,true,true,false,false,true,true,false,false,false,false,false
+chemistry/bohr-atom,9 10 11,true,true,true,true,false,false,true,true,false,false,false,false,false
+chemistry/le-chatelier,11 12 13,true,true,true,true,false,false,true,true,false,false,false,false,false
+chemistry/solubility,7 8 9 10,true,true,true,true,false,false,true,true,false,false,false,false,false
+chemistry/vsepr,11 12 13,true,true,true,true,false,false,false,true,false,false,false,false,true
+chemistry/phase-diagram,10 11 12,true,true,true,true,false,false,false,true,false,false,false,false,true
+chemistry/beer-lambert,12 13,true,true,true,true,false,false,true,true,false,false,false,false,false
+chemistry/collision-theory,10 11 12,true,true,true,true,false,false,true,true,false,false,false,false,false
+chemistry/radioactive-decay,10 11 12,true,true,true,true,false,false,true,true,false,false,false,false,false
+chemistry/aufbau,10 11 12 13,true,true,true,true,false,false,false,true,false,false,false,false,true
+chemistry/galvanic-cell,11 12 13,true,true,true,true,false,false,true,true,false,false,false,false,false
+chemistry/buffer-ph,12 13,true,true,true,true,false,false,true,true,false,false,false,false,false
+chemistry/crystal-lattices,12 13,true,true,true,true,false,false,false,true,false,false,false,false,true
+chemistry/hybridization,11 12 13,true,true,true,true,false,false,false,true,false,false,false,false,true
+biology/punnett-square,8 9 10 11 12,true,true,true,true,true,true,true,true,false,false,false,false,false
+biology/cell-explorer,7 8 9 10,true,true,true,true,false,false,false,true,false,false,false,false,false
+biology/natural-selection,9 10 11 12,true,true,true,true,false,false,true,true,false,false,false,false,false
+biology/dna-transcription,11 12 13,true,true,true,true,false,false,false,true,false,false,false,false,true
+biology/ecosystem,6 7 8 9,true,true,true,true,true,true,true,true,false,false,false,false,false
+biology/enzyme-activity,10 11 12,true,true,true,true,false,false,true,true,false,false,false,false,false
+biology/osmosis,9 10 11,true,true,true,true,true,true,true,true,false,false,false,false,false
+biology/hardy-weinberg,12 13,true,true,true,true,false,false,true,true,false,false,false,false,false
+biology/action-potential,11 12 13,true,true,true,true,false,false,true,true,false,false,false,false,false
+biology/pedigree,10 11 12,true,true,true,true,false,false,false,true,false,false,false,false,true
+biology/photosynthesis,9 10 11 12,true,true,true,true,true,true,true,true,false,false,false,false,false
+biology/ecg,10 11 12 13,true,true,true,true,false,false,false,true,false,false,false,false,true
+biology/mitosis,9 10 11 12,true,true,true,true,false,false,false,true,false,false,false,false,true
+biology/dna-replication,11 12 13,true,true,true,true,false,false,false,true,false,false,false,false,true
+biology/cellular-respiration,11 12 13,true,true,true,true,false,false,false,true,false,false,false,false,true
+biology/network-epidemic,11 12 13,true,true,true,true,false,false,true,true,false,false,false,false,false
+biology/population-pyramid,8 9 10 11,true,true,true,true,false,false,false,true,false,false,false,false,true
+earth-space/solar-system,4 5 6 7 8,true,true,true,true,true,true,true,true,false,true,false,false,false
+earth-space/seasons,6 7 8 9,true,true,true,true,true,true,true,true,false,false,false,false,false
+earth-space/plate-tectonics,7 8 9 10,true,true,true,true,false,false,false,true,false,false,false,false,true
+earth-space/moon-phases,3 4 5 6 7,true,true,true,true,true,true,true,true,false,false,false,false,false
+earth-space/greenhouse,7 8 9 10,true,true,true,true,false,false,true,true,false,false,false,false,false
+earth-space/eclipses,4 5 6 7 8,true,true,true,true,true,true,true,true,false,false,false,false,false
+earth-space/tides,7 8 9 10,true,true,true,true,false,false,true,true,false,true,false,false,false
+earth-space/coriolis,9 10 11 12,true,true,true,true,false,false,false,true,false,false,false,false,true
+earth-space/hr-diagram,10 11 12,true,true,true,true,false,false,false,true,false,false,false,false,true
+earth-space/mantle-convection,8 9 10 11,true,true,true,true,false,false,false,true,false,false,false,false,true
+earth-space/water-cycle,3 4 5 6 7,true,true,true,true,true,true,true,true,false,true,false,false,false
+earth-space/atmosphere,7 8 9 10,true,true,true,true,false,false,false,true,false,false,false,false,true
+earth-space/black-hole,11 12 13,true,true,true,true,false,false,false,true,false,false,false,false,true
+earth-space/hohmann,12 13,true,true,true,true,false,false,true,true,false,false,false,false,false
+earth-space/stellar-parallax,10 11 12,true,true,true,true,false,false,true,true,false,false,false,false,false
+earth-space/earth-interior,6 7 8 9,true,true,true,true,true,true,true,true,false,true,false,false,false
+earth-space/hurricane,8 9 10 11,true,true,true,true,false,false,false,true,false,false,false,false,true
+computer-science/sorting-visualizer,9 10 11 12,true,true,true,true,false,false,true,true,false,false,false,false,false
+computer-science/binary-search-tree,11 12 13,true,true,true,true,false,false,false,true,false,false,true,false,true
+computer-science/pathfinding,11 12 13,true,true,true,true,false,false,false,true,false,false,false,false,true
+computer-science/logic-gates,8 9 10 11,true,true,true,true,false,false,false,true,false,false,false,false,true
+computer-science/game-of-life,7 8 9 10 11,true,true,true,true,false,false,false,true,false,false,false,false,true
+computer-science/fractals,7 8 9 10,true,true,true,true,false,false,false,true,false,false,false,false,true
+computer-science/caesar-cipher,5 6 7 8 9,true,true,true,true,true,true,true,true,false,false,false,false,false
+computer-science/turing-machine,12 13,true,true,true,true,false,false,false,true,false,false,false,false,true
+computer-science/boids,9 10 11 12,true,true,true,true,false,false,false,true,false,false,false,false,true
+computer-science/elementary-ca,9 10 11 12,true,true,true,true,false,false,false,true,false,false,false,false,true
+computer-science/reaction-diffusion,12 13,true,true,true,true,false,false,false,true,false,false,false,false,true
+computer-science/maze-generation,10 11 12 13,true,true,true,true,false,false,false,true,false,false,false,false,true
+computer-science/genetic-algorithm,10 11 12 13,true,true,true,true,false,false,false,true,false,false,true,false,true
+computer-science/hash-tables,11 12 13,true,true,true,true,false,false,true,true,false,false,true,false,false
+computer-science/big-o,10 11 12 13,true,true,true,true,false,false,true,true,false,false,false,false,false
+computer-science/stack-queue,9 10 11 12,true,true,true,true,false,false,false,true,false,false,false,false,true
+computer-science/fibonacci,10 11 12 13,true,true,true,true,false,false,false,true,false,false,false,false,true
+computer-science/rsa,12 13,true,true,true,true,false,false,false,true,false,false,false,false,true
+data-science/linear-regression,9 10 11 12,true,true,true,true,false,false,true,true,false,true,false,false,false
+data-science/distributions,11 12 13,true,true,true,true,false,false,true,true,false,false,false,false,false
+data-science/k-means,11 12 13,true,true,true,true,false,false,true,true,false,false,false,false,false
+data-science/central-limit-theorem,11 12 13,true,true,true,true,false,false,true,true,false,false,false,false,false
+data-science/bayes-theorem,11 12 13,true,true,true,true,false,false,false,true,false,false,false,false,true
+data-science/confusion-matrix,11 12 13,true,true,true,true,false,false,true,true,false,false,false,false,false
+data-science/outliers,6 7 8 9,true,true,true,true,true,true,true,true,false,false,false,false,false
+data-science/anscombe,9 10 11 12,true,true,true,true,false,false,false,true,false,false,false,false,true
+data-science/monte-carlo-pi,8 9 10 11,true,true,true,true,false,false,true,true,false,false,false,false,false
+data-science/simpsons-paradox,10 11 12 13,true,true,true,true,false,false,false,true,false,true,false,false,true
+data-science/gradient-descent,12 13,true,true,true,true,false,false,true,true,false,false,false,false,false
+data-science/bias-variance,12 13,true,true,true,true,false,false,true,true,false,false,false,false,false
+data-science/markov-text,10 11 12 13,true,true,true,true,false,false,false,true,false,false,true,false,true
+data-science/pca,13,true,true,true,true,false,false,false,true,false,false,false,false,true
+data-science/bootstrap,12 13,true,true,true,true,false,false,true,true,false,false,false,false,false
+data-science/decision-tree,11 12 13,true,true,true,true,false,false,false,true,false,false,false,false,true
+data-science/time-series,10 11 12 13,true,true,true,true,false,false,false,true,false,false,false,false,true
+social-science/supply-demand,9 10 11 12,true,true,true,true,false,false,true,true,false,false,false,false,false
+social-science/prisoners-dilemma,9 10 11 12,true,true,true,true,false,false,false,true,false,false,false,false,true
+social-science/population-dynamics,11 12 13,true,true,true,true,false,false,true,true,false,false,false,false,false
+social-science/schelling-segregation,9 10 11 12,true,true,true,true,false,false,true,true,false,false,false,false,false
+social-science/sir-epidemic,10 11 12 13,true,true,true,true,false,false,true,true,false,false,false,false,false
+social-science/voting-methods,8 9 10 11,true,true,true,true,false,false,false,true,false,false,true,false,true
+social-science/inequality,10 11 12 13,true,true,true,true,false,false,false,true,false,false,false,false,true
+social-science/preferential-attachment,11 12 13,true,true,true,true,false,false,false,true,false,false,false,false,true
+social-science/public-goods,10 11 12 13,true,true,true,true,false,false,false,true,false,false,false,false,true
+social-science/hawks-doves,11 12 13,true,true,true,true,false,false,false,true,false,false,false,false,true
+social-science/stag-hunt,10 11 12 13,true,true,true,true,false,false,false,true,false,false,false,false,true
+social-science/ultimatum,9 10 11 12,true,true,true,true,false,false,false,true,false,false,false,false,true
+social-science/bass-diffusion,12 13,true,true,true,true,false,false,true,true,false,false,false,false,false
+social-science/median-voter,10 11 12 13,true,true,true,true,false,false,false,true,false,false,false,false,true
+social-science/yard-sale,10 11 12 13,true,true,true,true,false,false,false,true,false,false,false,false,true
+social-science/trust-game,9 10 11 12,true,true,true,true,false,false,false,true,false,false,false,false,true
+social-science/network-diffusion,11 12 13,true,true,true,true,false,false,false,true,false,false,false,false,true
+mathematics/function-plotter,9 10 11 12,true,true,true,true,true,true,true,true,false,true,false,false,false
+mathematics/derivative,11 12 13,true,true,true,true,true,true,true,true,false,false,false,false,false
+mathematics/riemann,11 12 13,true,true,true,true,true,true,true,true,false,false,false,false,false
+mathematics/fourier,12 13,true,true,true,true,false,false,false,true,false,false,false,false,true
+mathematics/vectors,10 11 12,true,true,true,true,false,false,false,true,false,true,false,false,true
+mathematics/complex-plane,11 12 13,true,true,true,true,false,false,false,true,false,true,false,false,true
+mathematics/linear-transformations,11 12 13,true,true,true,true,false,false,false,true,false,false,false,false,true
+mathematics/newtons-method,12 13,true,true,true,true,true,true,true,true,false,false,false,false,false
+mathematics/pythagorean,7 8 9,true,true,true,true,true,true,true,true,false,false,false,false,false
+mathematics/unit-circle,10 11 12,true,true,true,true,false,false,false,true,false,false,false,false,true
+mathematics/conic-sections,10 11 12,true,true,true,true,false,false,false,true,false,false,false,false,true
+mathematics/pi-polygons,8 9 10 11,true,true,true,true,false,false,true,true,false,false,false,false,false
+mathematics/triangle-centers,8 9 10 11,true,true,true,true,false,false,false,true,false,true,false,false,true
+mathematics/galton-board,7 8 9 10 11,true,true,true,true,false,false,true,true,false,false,false,false,false
+mathematics/matrix-mult,11 12 13,true,true,true,true,false,false,false,true,false,false,true,false,true
+mathematics/mandelbrot,11 12 13,true,true,true,true,false,false,false,true,false,false,false,false,true
+finance/compound-interest,9 10 11 12,true,true,true,true,false,false,true,true,false,false,false,false,false
+finance/loan-amortization,11 12 13,true,true,true,true,false,false,true,true,false,false,false,false,false
+finance/stock-walk,12 13,true,true,true,true,false,false,true,true,false,false,false,false,false
+finance/efficient-frontier,12 13,true,true,true,true,false,false,false,true,false,false,false,false,true
+finance/inflation,9 10 11 12,true,true,true,true,false,false,true,true,false,false,false,false,false
+finance/tax-brackets,9 10 11 12,true,true,true,true,false,false,false,true,false,false,false,false,true
+finance/dca,10 11 12 13,true,true,true,true,false,false,false,true,false,false,false,false,true
+finance/black-scholes,13,true,true,true,true,false,false,true,true,false,false,false,false,false
+finance/bond-pricing,11 12 13,true,true,true,true,false,false,true,true,false,false,false,false,false
+finance/npv,11 12 13,true,true,true,true,false,false,true,true,false,false,false,false,false
+finance/phillips-curve,11 12 13,true,true,true,true,false,false,false,true,false,false,false,false,true
+finance/capm,12 13,true,true,true,true,false,false,true,true,false,false,false,false,false
+finance/auctions,11 12 13,true,true,true,true,false,false,false,true,false,false,false,false,true
+finance/yield-curves,11 12 13,true,true,true,true,false,false,false,true,false,false,false,false,true
+finance/sharpe,12 13,true,true,true,true,false,false,false,true,false,false,false,false,true
+finance/tax-accounts,11 12 13,true,true,true,true,false,false,false,true,false,false,false,false,true
+engineering/truss-analyzer,12 13,true,true,true,true,false,false,false,true,false,false,false,false,true
+engineering/beam-bending,13,true,true,true,true,false,false,true,true,false,false,false,false,false
+engineering/pid-controller,12 13,true,true,true,true,false,false,true,true,false,false,false,false,false
+engineering/gear-ratios,6 7 8 9,true,true,true,true,true,true,true,true,false,false,false,false,false
+engineering/pulley-system,5 6 7 8 9,true,true,true,true,true,true,true,true,false,true,false,false,false
+engineering/op-amp,12 13,true,true,true,true,false,false,true,true,false,false,false,false,false
+engineering/rc-filter,12 13,true,true,true,true,false,false,true,true,false,false,false,false,false
+engineering/stress-strain,11 12 13,true,true,true,true,false,false,true,true,false,false,false,false,false
+music/beat-frequencies,10 11 12,true,true,true,true,false,false,true,true,false,false,false,false,false
+music/harmonic-series,9 10 11 12,true,true,true,true,false,false,true,true,false,false,false,false,false
+music/equal-temperament,10 11 12 13,true,true,true,true,false,false,false,true,false,false,false,false,true
+music/adsr-envelope,7 8 9 10,true,true,true,true,false,false,false,true,false,false,false,false,true
+music/formants,11 12 13,true,true,true,true,false,false,false,true,false,false,false,false,true
+music/polyrhythms,5 6 7 8 9,true,true,true,true,true,true,true,true,false,false,false,false,false
+music/mel-scale,11 12 13,true,true,true,true,false,false,false,true,false,false,false,false,true
+music/chord-builder,6 7 8 9,true,true,true,true,true,true,true,true,false,true,false,false,false
+climate/carbon-cycle,8 9 10 11,true,true,true,true,false,false,true,true,false,false,false,false,false
+climate/ice-albedo,10 11 12 13,true,true,true,true,false,false,true,true,false,false,false,false,false
+climate/energy-mix,8 9 10 11,true,true,true,true,false,false,true,true,false,false,false,false,false
+climate/sea-level-rise,7 8 9 10,true,true,true,true,false,false,false,true,false,false,false,false,true
+climate/ocean-acidification,10 11 12 13,true,true,true,true,false,false,true,true,false,false,false,false,false
+climate/solar-panel,9 10 11 12,true,true,true,true,false,false,true,true,false,false,false,false,false
+climate/daisyworld,10 11 12 13,true,true,true,true,false,false,true,true,false,true,false,false,false
+climate/carbon-footprint,6 7 8 9,true,true,true,true,true,true,true,true,false,false,false,true,false
+physics/inclined-plane,10 11 12,true,true,true,true,false,false,true,true,false,false,false,false,false
+physics/hookes-law,8 9 10 11,true,true,true,true,true,true,true,true,false,false,false,false,false
+physics/atwood,10 11 12,true,true,true,true,false,false,true,true,false,false,false,false,false
+physics/mirrors,9 10 11 12,true,true,true,true,false,false,true,true,false,false,false,false,false
+chemistry/stoichiometry,10 11 12,true,true,true,true,false,false,true,true,false,false,false,false,false
+chemistry/calorimetry,9 10 11 12,true,true,true,true,false,false,true,true,false,false,false,false,false
+chemistry/electrolysis,10 11 12 13,true,true,true,true,false,false,true,true,false,false,false,false,false
+biology/cardiac-cycle,10 11 12 13,true,true,true,true,false,false,false,true,false,false,false,false,true
+biology/food-web,4 5 6 7 8,true,true,true,true,true,true,true,true,false,false,false,false,false
+biology/microscope,5 6 7 8 9,true,true,true,true,true,true,true,true,false,true,false,false,false
+earth-space/rock-cycle,5 6 7 8 9,true,true,true,true,true,true,true,true,false,false,false,false,false
+mathematics/quadratic,9 10 11,true,true,true,true,false,false,false,true,false,false,false,false,true
+mathematics/slope-intercept,7 8 9 10,true,true,true,true,true,true,true,true,false,false,false,false,false
+mathematics/pascal-triangle,7 8 9 10 11,true,true,true,true,false,false,false,true,false,false,false,false,true
+mathematics/fractions,3 4 5 6,true,true,true,true,true,true,true,true,false,false,false,false,false
+computer-science/binary-numbers,5 6 7 8 9,true,true,true,true,true,true,true,true,false,false,false,false,false
+computer-science/tower-of-hanoi,5 6 7 8 9,true,true,true,true,true,true,true,true,false,false,false,false,false
+data-science/box-plot,6 7 8 9 10,true,true,true,true,true,true,true,true,false,false,false,false,false
+data-science/correlation,8 9 10 11,true,true,true,true,false,false,false,true,false,false,false,false,true
+social-science/logistic-growth,10 11 12 13,true,true,true,true,false,false,true,true,false,false,false,false,false
+engineering/otto-cycle,11 12 13,true,true,true,true,false,false,true,true,false,false,false,false,false
+engineering/wheatstone,11 12 13,true,true,true,true,false,false,false,true,false,false,false,false,true
+engineering/transformer,10 11 12,true,true,true,true,false,false,true,true,false,false,false,false,false
+engineering/heat-sink,12 13,true,true,true,true,false,false,true,true,false,false,false,false,false
+music/fm-synthesis,11 12 13,true,true,true,true,false,false,false,true,false,false,false,false,true
+music/compressor,9 10 11 12,true,true,true,true,false,false,false,true,false,false,false,false,true
+music/doppler-audio,9 10 11 12,true,true,true,true,false,false,false,true,false,false,false,false,true
+music/scales-modes,6 7 8 9 10,true,true,true,true,true,true,true,true,false,false,false,true,false
+climate/ghg-absorption,10 11 12 13,true,true,true,true,false,false,false,true,false,false,false,false,true
+climate/enso,9 10 11 12,true,true,true,true,false,false,false,true,false,false,false,false,true
+climate/methane-vs-co2,10 11 12 13,true,true,true,true,false,false,false,true,false,false,false,false,true
+climate/ozone-layer,9 10 11 12,true,true,true,true,false,false,false,true,false,false,false,false,true
+physics/bernoulli,10 11 12 13,true,true,true,true,false,false,true,true,false,false,false,false,false
+physics/circuits,8 9 10 11,true,true,true,true,true,true,true,true,false,false,false,false,false
+chemistry/emission-spectra,10 11 12 13,true,true,true,true,false,false,false,true,false,false,false,false,false
+chemistry/activation-energy,11 12 13,true,true,true,true,false,false,true,true,false,false,false,false,false
+biology/meiosis,10 11 12,true,true,true,true,false,false,false,true,false,true,false,false,true
+biology/antibiotic-resistance,9 10 11 12,true,true,true,true,false,false,false,true,false,false,false,false,true
+earth-space/star-life-cycle,8 9 10 11,true,true,true,true,false,false,false,true,false,false,false,false,true
+earth-space/volcano-types,6 7 8 9,true,true,true,true,true,true,true,true,false,false,false,false,false
+mathematics/venn-diagrams,7 8 9 10,true,true,true,true,false,false,false,true,false,false,false,false,true
+mathematics/system-of-equations,8 9 10 11,true,true,true,true,false,false,false,true,false,false,false,false,true
+computer-science/finite-state-automata,11 12 13,true,true,true,true,false,false,false,true,false,false,true,false,true
+data-science/p-value,11 12 13,true,true,true,true,false,false,false,true,false,false,false,false,true
+social-science/tit-for-tat,9 10 11 12,true,true,true,true,false,false,false,true,false,false,false,false,true
+psychology/stroop-test,8 9 10 11 12,true,true,true,true,false,false,true,true,false,false,false,false,false
+psychology/reaction-time,7 8 9 10 11,true,true,true,true,false,false,false,true,false,false,false,false,true
+psychology/anchoring-bias,10 11 12 13,true,true,true,true,false,false,false,true,false,false,false,false,true
+psychology/forgetting-curve,10 11 12 13,true,true,true,true,false,false,true,true,false,false,false,false,false
+psychology/asch-conformity,10 11 12 13,true,true,true,true,false,false,false,true,false,false,false,false,true
+psychology/classical-conditioning,10 11 12 13,true,true,true,true,false,false,false,true,false,false,false,false,true
+cognitive-science/optical-illusions,5 6 7 8 9,true,true,true,true,true,true,true,true,false,false,false,false,false
+cognitive-science/visual-search,10 11 12 13,true,true,true,true,false,false,true,true,false,false,false,false,false
+cognitive-science/mental-rotation,10 11 12 13,true,true,true,true,false,false,false,true,false,false,false,false,true
+cognitive-science/digit-span,8 9 10 11 12,true,true,true,true,false,false,false,true,false,false,false,false,true
+cognitive-science/signal-detection,12 13,true,true,true,true,false,false,false,true,false,false,false,false,true
+cognitive-science/change-blindness,8 9 10 11 12,true,true,true,true,false,false,false,true,false,false,false,false,true
+psychology/serial-position,10 11 12,true,true,true,true,false,false,true,true,false,false,false,false,false
+psychology/operant-conditioning,10 11 12 13,true,true,true,true,false,false,true,true,false,false,false,false,false
+psychology/webers-law,11 12 13,true,true,true,true,false,false,true,true,false,false,false,false,false
+psychology/bystander-effect,10 11 12 13,true,true,true,true,false,false,true,true,false,false,false,false,false
+cognitive-science/posner-cueing,11 12 13,true,true,true,true,false,false,true,true,false,false,false,false,false
+cognitive-science/flanker-task,11 12 13,true,true,true,true,false,false,true,true,false,false,false,false,false
+cognitive-science/n-back,11 12 13,true,true,true,true,false,false,true,true,false,false,false,false,false
+cognitive-science/drift-diffusion,13,true,true,true,true,false,false,true,true,false,false,false,false,false
+physics/floating-sinking,2 3 4 5,true,true,true,true,true,true,true,true,false,true,false,false,false
+physics/push-pull-friction,2 3 4 5,true,true,true,true,true,true,true,true,false,true,false,false,false
+biology/digestive-system,4 5 6,true,true,true,true,true,true,true,true,false,true,false,false,false
+earth-space/weather-station,2 3 4 5,true,true,true,true,true,true,true,true,false,true,false,false,false
+earth-space/earthquake-waves,7 8 9,true,true,true,true,false,false,true,true,false,false,false,false,false
+physics/energy-transfers,7 8 9,true,true,true,true,false,false,true,true,false,false,false,false,false
+mathematics/ratio-proportion,6 7 8,true,true,true,true,true,true,true,true,false,false,false,false,false
+earth-space/air-pressure-weather,7 8 9,true,true,true,true,false,false,true,true,false,false,false,false,false
+physics/electromagnet,7 8 9,true,true,true,true,false,false,true,true,false,false,false,false,false
+chemistry/separating-mixtures,7 8 9,true,true,true,true,false,false,true,true,false,false,false,false,false
+chemistry/physical-chemical-change,7 8 9,true,true,true,true,false,false,true,true,false,false,false,false,false
+biology/breathing-lungs,7 8 9,true,true,true,true,false,false,true,true,false,false,false,false,false
+physics/simple-circuit,4 5 6,true,true,true,true,true,true,true,true,false,true,false,false,false
+biology/plant-growth,1 2 3 4,true,true,true,true,true,true,true,true,false,false,false,false,false
+biology/life-cycles,2 3 4,true,true,true,true,true,true,true,true,false,false,false,false,false
+earth-space/day-and-night,2 3 4 5,true,true,true,true,true,true,true,true,false,false,false,false,false
+chemistry/states-of-matter,3 4 5,true,true,true,true,true,true,true,true,false,true,false,false,false
+physics/light-and-shadows,2 3 4,true,true,true,true,true,true,true,true,false,false,false,false,false
+physics/sound-vibrations,3 4 5,true,true,true,true,true,true,true,true,false,false,false,false,false
+physics/magnets,3 4 5,true,true,true,true,true,true,true,true,false,true,false,false,false
+chemistry/density,7 8 9,true,true,true,true,false,false,true,true,false,false,false,false,false
+chemistry/particle-model,7 8 9,true,true,true,true,false,false,true,true,false,false,false,false,false
+physics/heat-transfer,7 8 9,true,true,true,true,false,false,true,true,false,false,false,false,false
+physics/speed-distance-time,7 8 9,true,true,true,true,false,false,true,true,false,false,false,false,false
+physics/energy-skate-park,8 9 10,true,true,true,true,false,false,true,true,false,false,false,false,false
+chemistry/food-additives,8 9,true,true,true,true,false,false,true,true,false,false,false,false,false
+biology/fermentation,9 10,true,true,true,true,false,false,true,true,false,false,false,false,false
+biology/double-circulation,8,true,true,true,true,false,false,true,true,false,true,false,false,false
+biology/nephron-filter,8 9 10 11,true,true,true,true,false,false,true,true,false,false,false,false,false
+earth-space/earth-moon-sun-positions,7 8 9,true,true,true,true,false,false,true,true,false,false,false,false,false
+earth-space/compass-map,3 4 5,true,true,true,true,true,true,true,true,false,true,false,false,false
+physics/sound-through-materials,5 6,true,true,true,true,true,true,true,true,false,false,false,false,false
+mathematics/angle-relationships,7 8,true,true,true,true,false,false,false,true,false,false,false,false,false
+mathematics/factors-multiples,5 6,true,true,true,true,true,true,true,true,false,false,false,false,false
+physics/wave-anatomy,8 9 10,true,true,true,true,false,false,true,true,false,false,false,false,false
+mathematics/transformations,9,true,true,true,true,false,false,true,true,false,false,false,false,false
+biology/blood-journey,5 6,true,true,true,true,true,true,true,true,false,true,false,false,false
+biology/dichotomous-key,7,true,true,true,true,false,false,true,true,false,false,false,false,false
+biology/five-senses,3 4,true,true,true,true,true,true,true,true,false,false,false,false,false
+biology/pond-ecosystem,5 6,true,true,true,true,true,true,true,true,false,false,false,false,false
+biology/river-health,7 8 9,true,true,true,true,false,false,true,true,false,false,false,false,false
+chemistry/dissolving,4 5 6,true,true,true,true,true,true,true,true,false,false,false,false,false
+climate/forest-and-flood,3 4,true,true,true,true,true,true,true,true,false,false,false,false,false
+climate/save-energy-home,5 6,true,true,true,true,true,true,true,true,false,true,false,false,false
+earth-space/earth-rotation-revolution,5 6,true,true,true,true,true,true,true,true,false,false,false,false,false
+finance/pocket-money,3 4 5,true,true,true,true,true,true,true,true,false,false,false,false,false
+mathematics/angles,5 6,true,true,true,true,true,true,true,true,false,false,false,false,false
+mathematics/area-perimeter,4 5 6,true,true,true,true,true,true,true,true,false,false,false,false,false
+mathematics/bar-charts-pictograms,1 2 3 4,true,true,true,true,true,true,true,true,false,false,false,false,false
+mathematics/circle-geometry,8,true,true,true,true,false,false,true,true,false,false,false,false,false
+mathematics/clock-time,1 2 3 4,true,true,true,true,true,true,true,true,false,true,false,false,false
+mathematics/cuboid-volume,3 4 5 6,true,true,true,true,true,true,true,true,false,false,false,false,false
+mathematics/integers-number-line,7,true,true,true,true,false,false,false,true,false,false,false,false,false
+mathematics/linear-equation-balance,7 8,true,true,true,true,false,false,false,true,false,false,false,false,false
+mathematics/mean-median-mode,7 8 9,true,true,true,true,false,false,true,true,false,true,false,false,false
+mathematics/multiplication-arrays,3 4,true,true,true,true,true,true,true,true,false,false,false,false,false
+mathematics/number-line,1 2 3,true,true,true,true,true,true,true,true,false,false,false,false,false
+mathematics/place-value-blocks,1 2 3 4,true,true,true,true,true,true,true,true,false,true,false,false,false
+mathematics/similar-triangles,9,true,true,true,true,false,false,true,true,false,false,false,false,false
+mathematics/solids-volume,5 6 7 8 9 10 11 12,true,true,true,true,true,true,true,true,false,false,false,false,false
+physics/bent-straw-refraction,5 6,true,true,true,true,true,true,true,true,false,true,false,false,false
+physics/electromagnetic-induction,9 10 11 12,true,true,true,true,false,false,true,true,false,false,false,false,false
+physics/energy-chain,3 4 5,true,true,true,true,true,true,true,true,false,false,false,false,false
+physics/eye-and-glasses,8 9 10,true,true,true,true,false,false,true,true,false,false,false,false,false
+physics/forces-shape-motion,3 4,true,true,true,true,true,true,true,true,false,false,false,false,false
+physics/hot-spoon-conduction,5 6,true,true,true,true,true,true,true,true,false,false,false,false,false
+physics/hydraulic-lift,7 8 9,true,true,true,true,false,false,true,true,false,false,false,false,false
+physics/lever-classes,7 8 9,true,true,true,true,false,false,true,true,false,false,false,false,false
+physics/liquid-pressure-depth,7 8 9,true,true,true,true,false,false,true,true,false,false,false,false,false
+physics/measurement-units,7,true,true,true,true,false,false,true,true,false,false,false,false,false
+physics/mirror-reflection,5 6,true,true,true,true,true,true,true,true,false,false,false,false,false
+physics/motion-graphs,7 8 9 10,true,true,true,true,false,false,true,true,false,false,false,false,false
+physics/newtons-second-law,7 8 9,true,true,true,true,false,false,true,true,false,false,false,false,false
+physics/pressure-solids,7 8 9,true,true,true,true,false,false,true,true,false,false,false,false,false
+physics/seesaw-lever,3 4 5,true,true,true,true,true,true,true,true,false,false,false,false,false
+physics/static-electricity,9,true,true,true,true,false,false,true,true,false,false,false,false,false
+physics/thermal-expansion,7,true,true,true,true,false,false,true,true,false,false,false,false,false
+biology/immune-response,11 12,true,true,true,true,false,false,true,true,false,false,false,false,false
+biology/menstrual-cycle,11 12,true,true,true,true,false,false,true,true,false,false,false,false,false
+biology/mutations,12,true,true,true,true,false,false,true,true,false,false,false,false,false
+biology/gel-electrophoresis,12,true,true,true,true,false,false,true,true,false,true,false,false,false
+biology/plant-tropisms,12,true,true,true,true,false,false,true,true,false,false,false,false,false
+chemistry/electrolyte-conductivity,11 12,true,true,true,true,false,false,true,true,false,false,false,false,false
+physics/nuclear-binding-energy,12,true,true,true,true,false,false,true,true,false,false,false,false,false
+chemistry/hydrocarbon-isomers,11 12,true,true,true,true,false,false,true,true,false,false,false,false,false
+biology/biodiversity-index,10,true,true,true,true,false,false,true,true,false,false,false,false,false
+biology/blood-glucose,11 12,true,true,true,true,false,false,true,true,false,false,false,false,false
+biology/membrane-transport,11,true,true,true,true,false,false,true,true,false,true,false,false,false
+biology/nitrogen-cycle,10,true,true,true,true,false,false,true,true,false,false,false,false,false
+biology/reflex-arc,11 12,true,true,true,true,false,false,true,true,false,false,false,false,false
+chemistry/chemical-bonding,11,true,true,true,true,false,false,true,true,false,false,false,false,false
+chemistry/colligative-properties,12,true,true,true,true,false,false,true,true,false,false,false,false,false
+chemistry/hess-law,11,true,true,true,true,false,false,true,true,false,false,false,false,false
+chemistry/intermolecular-forces,11,true,true,true,true,false,false,true,true,false,false,false,false,false
+chemistry/lewis-structures,11,true,true,true,true,false,false,true,true,false,false,false,false,false
+chemistry/limiting-reagent,10,true,true,true,true,false,false,true,true,false,false,false,false,false
+computer-science/flowchart-runner,7 8 9 10,true,true,true,true,false,false,true,true,false,false,false,false,false
+computer-science/packet-routing,11 12,true,true,true,true,false,false,true,true,false,false,false,false,false
+computer-science/pixels-rgb,7 8 9,true,true,true,true,false,false,true,true,false,false,false,false,false
+computer-science/von-neumann-cpu,10 11,true,true,true,true,false,false,true,true,false,false,false,false,false
+physics/ac-generator,12,true,true,true,true,false,false,true,true,false,false,false,false,false
+physics/analog-to-digital,11 12,true,true,true,true,false,false,true,true,false,false,false,false,false
+physics/blackbody-radiation,12,true,true,true,true,false,false,true,true,false,true,false,false,false
+physics/capacitor,11 12,true,true,true,true,false,false,true,true,false,false,false,false,false
+physics/double-slit,11 12,true,true,true,true,false,false,true,true,false,false,false,false,false
+physics/lorentz-force,12,true,true,true,true,false,false,true,true,false,true,false,false,false
+physics/special-relativity,12,true,true,true,true,false,false,true,true,false,false,false,false,false
+mathematics/exponential-log,10 11,true,true,true,true,false,false,true,true,false,false,false,false,false
+mathematics/linear-programming,10 11,true,true,true,true,false,false,true,true,false,false,false,false,false
+mathematics/trig-ratios,10,true,true,true,true,false,false,true,true,false,false,false,false,false
+data-science/knn-classifier,10 11 12,true,true,true,true,false,false,true,true,false,false,false,false,false
+data-science/perceptron,11 12,true,true,true,true,false,false,true,true,false,false,false,false,false
+data-science/text-classifier,11 12,true,true,true,true,false,false,true,true,false,false,false,false,false
+mathematics/circle-theorems,11 12,true,true,true,true,false,false,true,true,false,false,false,false,false
+mathematics/probability-trees,12,true,true,true,true,false,false,true,true,false,true,false,false,false
+biology/virus-replication,10,true,true,true,true,false,false,true,true,false,false,false,false,false
+chemistry/molarity-dilution,10 11,true,true,true,true,false,false,true,true,false,false,false,false,false
+data-science/teachable-classifier,5 6 7 8 9,true,true,true,true,true,true,true,true,false,false,false,false,false
+mathematics/function-transformations,11 12,true,true,true,true,false,false,true,true,false,false,false,false,false
+mathematics/sequences-series,10 11,true,true,true,true,false,false,true,true,false,false,false,false,false
+physics/coulombs-law,11 12,true,true,true,true,false,false,true,true,false,true,false,false,false
+physics/standing-waves-pipes,11,true,true,true,true,false,false,true,true,false,false,false,false,false
+computer-science/python-tracer,10 11 12,true,true,true,true,false,false,true,true,false,true,false,false,false
+computer-science/problem-to-program,9 10 11 12,true,true,true,true,false,false,true,true,false,false,false,false,false
+computer-science/bug-hunt,10 11 12,true,true,true,true,false,false,true,true,false,false,false,false,false
+computer-science/variables-types,10 11 12,true,true,true,true,false,false,true,true,false,false,false,false,false
+computer-science/parsons-puzzle,10 11 12,true,true,true,true,false,false,true,true,false,true,false,false,false
+computer-science/list-operations,10 11 12,true,true,true,true,false,false,true,true,false,true,false,false,false
+computer-science/dictionary-lookup,10 11 12,true,true,true,true,false,false,true,true,false,true,false,false,false
+computer-science/function-call-stack,11 12,true,true,true,true,false,false,true,true,false,false,false,false,false
+computer-science/turtle-graphics,8 9 10 11 12,true,true,true,true,false,false,true,true,false,true,false,false,false
+computer-science/linear-binary-search,9 10 11 12,true,true,true,true,false,false,true,true,false,false,false,false,false
+computer-science/class-data-charts,10 11 12,true,true,true,true,false,false,true,true,false,true,false,false,false
+chemistry/balancing-equations,7 8 9 10,true,true,true,true,true,true,true,true,false,false,false,false,false
+physics/circular-motion,10 11 12,true,true,true,true,true,true,true,true,false,true,false,false,false
+mathematics/limits-continuity,11 12,true,true,true,true,true,true,true,true,false,false,false,false,false
+mathematics/fractions-decimals-percents,4 5 6,true,true,true,true,true,true,true,true,false,true,false,false,false
+biology/joints-muscles,5 8 11,true,true,true,true,true,true,true,true,false,false,false,false,false
+earth-space/tsunami-waves,7 8 9 10 11,true,true,true,true,true,true,true,true,false,false,false,false,false
+computer-science/ai-next-word,9 10 11 12,true,true,true,true,true,true,true,true,false,false,false,false,false
+computer-science/neural-network,10 11 12 13,true,true,true,true,true,true,true,true,false,false,false,false,false
+physics/rotational-dynamics,11 12,true,true,true,true,true,true,true,true,false,false,false,false,false
+physics/thermodynamic-processes,11,true,true,true,true,true,true,true,true,false,false,false,false,false
+physics/kirchhoff-laws,10 11 12,true,true,true,true,true,true,true,true,false,false,false,false,false
+physics/collisions-2d,10 11 12,true,true,true,true,true,true,true,true,false,false,false,false,false
+physics/optical-instruments,11,true,true,true,true,true,true,true,true,false,false,false,false,false
+chemistry/isotopes,8 9 10 11,true,true,true,true,true,true,true,true,false,false,false,false,false
+chemistry/redox,10 11 12,true,true,true,true,true,true,true,true,false,true,false,false,false
+chemistry/solubility-product,11 12,true,true,true,true,true,true,true,true,false,false,false,false,false
+chemistry/natural-indicators,4 5 6 7,true,true,true,true,true,true,true,true,false,false,false,false,false
+biology/blood-types,8 9 10 11 12,true,true,true,true,true,true,true,true,false,true,false,false,false
+biology/flower-pollination,4 5 6 7 8,true,true,true,true,true,true,true,true,false,false,false,false,false
+biology/plant-transpiration,8 9 10 11 12,true,true,true,true,true,true,true,true,false,false,false,false,false
+biology/ecological-succession,7 8 9 10 11,true,true,true,true,true,true,true,true,false,false,false,false,false
+mathematics/law-of-sines-cosines,9 10 11 12,true,true,true,true,true,true,true,true,false,false,false,false,false
+mathematics/eigenvalues,11 12 13,true,true,true,true,true,true,true,true,false,false,false,false,false
+earth-space/soil-erosion,5 6 7 8 9 10,true,true,true,true,true,true,true,true,false,false,false,false,false
+computer-science/image-convolution,8 9 10 11 12 13,true,true,true,true,true,true,true,true,false,false,false,false,false
+computer-science/compression,8 9 10 11 12 13,true,true,true,true,true,true,true,true,false,false,false,false,false
+social-science/barter-vs-money,3 4 5 6,true,true,true,true,true,true,true,true,false,false,false,false,false
+finance/discounts-tax-change,4 5 6 7,true,true,true,true,true,true,true,true,false,false,false,false,false
+chemistry/build-an-atom,6 7 8 9 10,true,true,true,true,true,true,true,true,false,false,false,false,false
+physics/caliper-micrometer,7 8 9 10 11,true,true,true,true,true,true,true,true,false,false,false,false,false
+biology/food-tests,7 8 9 10,true,true,true,true,true,true,true,true,false,false,false,false,false
+chemistry/flame-test,8 9 10 11 12,true,true,true,true,true,true,true,true,false,false,false,false,false

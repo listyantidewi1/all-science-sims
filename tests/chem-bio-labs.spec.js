@@ -19,8 +19,13 @@ for (const { path, idCheck } of NEW_SIMS) {
     await page.goto(`/${path}/`);
     await page.locator('.sim-start__btn').click();
     await expect(page.locator('.sim-stage canvas')).toBeVisible();
+    if (path === 'biology/flower-pollination') {
+      await page.locator('.lab-record').click();
+      await expect(page.locator('.lab-panel tbody .lab-num')).toHaveCount(0);
+      await page.locator('.sim-controls select').first().selectOption('dispersal');
+    }
     await page.locator('.lab-record').click();
-    await expect(page.locator('.sim-stage table tbody tr')).toHaveCount(1);
+    await expect(page.locator('.lab-panel tbody .lab-num')).toHaveCount(1);
     const overflowEn = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     expect(overflowEn, `${path} EN 360px horizontal overflow`).toBeLessThanOrEqual(2);
 
@@ -48,7 +53,7 @@ test('biology/blood-types mystery patients and donor-recipient compatibility beh
   await page.getByLabel('Donor RBC type', { exact: true }).selectOption('O+');
   await page.getByLabel('Recipient blood type', { exact: true }).selectOption('O-');
   await page.locator('.lab-record').click();
-  await expect(page.locator('.sim-stage table tbody tr').nth(1)).toContainText('Agglutination!');
+  await expect(page.locator('.sim-stage table tbody tr').nth(1)).toContainText('Mismatch · D');
   expect(errors).toEqual([]);
 });
 

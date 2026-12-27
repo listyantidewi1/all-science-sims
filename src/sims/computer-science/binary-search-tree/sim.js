@@ -1,3 +1,4 @@
+import { tr } from '../../../i18n/index.js';
 import { createCanvas } from '../../../lib/canvas.js';
 import { button, row } from '../../../lib/controls.js';
 
@@ -167,7 +168,8 @@ export function mount(rootEl) {
   inputRow.className = 'ctrl-row';
   const input = document.createElement('input');
   input.type = 'number';
-  input.placeholder = 'value';
+  input.placeholder = tr({ en: 'Value', id: 'Nilai' });
+  input.setAttribute('aria-label', input.placeholder);
   input.style.cssText = 'background:var(--color-surface-2);border:1px solid var(--color-border);border-radius:6px;padding:6px 8px;width:90px;color:var(--color-fg)';
   inputRow.appendChild(input);
   const insertB = button({ label: 'Insert', primary: true, onClick: () => {

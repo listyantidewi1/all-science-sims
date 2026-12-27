@@ -1,28 +1,18 @@
 export default {
   objectives: {
-    en: [
-      'Distinguish the tangential direction of velocity from the inward radial direction of centripetal acceleration and force',
-      'Calculate and verify ac = v²/r and Fc = mv²/r as speed, radius, and mass vary',
-      'Use Newton’s First Law to predict the straight tangential path of an object when the centripetal force vanishes',
-    ],
-    id: [
-      'Membedakan arah tangensial (garis singgung) vektor kecepatan dari arah radial menuju pusat vektor percepatan dan gaya sentripetal',
-      'Menghitung dan menguji ac = v²/r serta Fc = mv²/r saat laju, jari-jari, dan massa diubah',
-      'Menggunakan Hukum I Newton untuk memprediksi lintasan lurus searah garis singgung saat gaya sentripetal hilang',
-    ],
+    en: ['Compare the directions of velocity and force.', 'Test how speed and radius affect inward force.', 'Explain your result using Newton’s first law.'],
+    id: ['Bandingkan arah kecepatan dan gaya.', 'Uji pengaruh laju dan jari-jari pada gaya ke pusat.', 'Jelaskan hasilmu dengan Hukum I Newton.'],
   },
   tryThis: {
     en: [
-      'Press Cut string right as the puck passes the top of the circle — does it fly straight up (outward) or horizontally to the left (tangent)?',
-      'Double the speed from 4 m/s to 8 m/s while keeping m and r fixed. Watch how Fc quadruples (4× larger).',
-      'Drag the puck closer to the center (smaller r) at constant speed and notice the string tension glow red as Fc rises.',
-      'Complete the Centripetal Force Lab by recording 5 speeds and observing the parabolic Fc-vs-v curve.',
+      'Pause at the top of the circle and draw the next path. Where does the puck go when you cut the string?',
+      'With 1 kg at radius 2 m, double the speed from 4 to 8 m/s. What factor relates the forces?',
+      'At 6 m/s and 1 kg, change the radius from 2 to 4 m. Does your speed rule work for radius?',
     ],
     id: [
-      'Tekan Putus tali tepat saat benda melintas di titik teratas lingkaran — apakah benda terbang lurus ke atas (ke luar) atau mendatar ke kiri (searah garis singgung)?',
-      'Gandakan laju dari 4 m/s menjadi 8 m/s dengan m dan r tetap. Amati bahwa Fc meningkat menjadi empat kali lipat (4× lebih besar).',
-      'Seret benda mendekati pusat (r lebih kecil) pada laju tetap dan amati warna tali memerah saat tegangan Fc melonjak.',
-      'Selesaikan Lab Gaya Sentripetal dengan mencatat 5 nilai laju berbeda lalu amati kurva parabola Fc terhadap v.',
+      'Jeda di puncak lingkaran dan gambar perkiraan lintasannya. Ke mana benda bergerak saat kamu memutus tali?',
+      'Dengan massa 1 kg dan jari-jari 2 m, gandakan laju dari 4 menjadi 8 m/s. Berapa kali lipat gayanya?',
+      'Pada 6 m/s dan 1 kg, ubah jari-jari dari 2 menjadi 4 m. Apakah pola untuk laju juga berlaku untuk jari-jari?',
     ],
   },
   learn: {

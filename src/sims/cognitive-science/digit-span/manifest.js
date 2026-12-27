@@ -3,8 +3,8 @@ export default {
   subject: 'cognitive-science',
   title: { en: 'Digit Span (Working Memory)', id: 'Digit Span (Memori Kerja)' },
   description: {
-    en: 'A sequence of digits flashes on the screen. Type them back. Each correct trial extends the sequence by one. Most adults max out around 7 ± 2 digits — Miller\'s "magical number". Try forward and backward variants and find your own working-memory capacity.',
-    id: 'Sebuah urutan digit berkedip di layar. Ketik kembali. Setiap percobaan benar memperpanjang urutan satu digit. Kebanyakan orang dewasa mencapai sekitar 7 ± 2 digit — "angka ajaib" Miller. Coba versi maju dan mundur dan temukan kapasitas memori kerja Anda.',
+    en: 'Recall a sequence of digits in the same order or in reverse. Compare your attempts at the same length and speed. This activity cannot measure your ability from a single score.',
+    id: 'Ingat deretan angka sesuai urutan atau dari belakang. Bandingkan percobaan kamu dengan panjang dan kecepatan yang sama. Satu skor tidak bisa menentukan kemampuanmu.',
   },
   details: () => import('./details.js'),
   topics: ['memory', 'working-memory'],

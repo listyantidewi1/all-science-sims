@@ -59,10 +59,10 @@ export function mount(rootEl) {
     const exact = isTerminating(sd);
     const decStr = exact
       ? num(Number(val.toFixed(4)))
-      : `${num(val, 3)}…`;
+      : `${num(Math.floor(n * 1000 / denom) / 1000, 3)}…`;
     const pctStr = exact
       ? `${num(Number(pct.toFixed(2)))}%`
-      : `${num(pct, 1)}…%`;
+      : `${num(Math.floor(n * 1000 / denom) / 10, 1)}…%`;
     return { n, d: denom, sn, sd, g, val, pct, exact, decStr, pctStr };
   }
 
@@ -186,8 +186,8 @@ export function mount(rootEl) {
     columns: [
       { key: 'fraction', label: { en: 'Fraction', id: 'Pecahan' } },
       { key: 'simplest', label: { en: 'Simplest', id: 'Paling sederhana' } },
-      { key: 'decimal', label: { en: 'Decimal', id: 'Desimal' }, format: (v) => v.toFixed(3) },
-      { key: 'percent', label: { en: 'Percent (%)', id: 'Persen (%)' }, format: (v) => v.toFixed(1) },
+      { key: 'decimal', label: { en: 'Decimal', id: 'Desimal' }, format: (v) => num(v) },
+      { key: 'percent', label: { en: 'Percent (%)', id: 'Persen (%)' }, format: (v) => num(v) },
       { key: 'kind', label: { en: 'Decimal type', id: 'Jenis desimal' } },
     ],
     graph: { x: 'decimal', y: 'percent' },
@@ -207,6 +207,7 @@ export function mount(rootEl) {
     },
   });
 
+  for (const toggle of [halfToggle, simpleToggle]) toggle.el.style.minHeight = "44px";
   ctrlPanel.append(
     presetSel.el,
     nSlider.el,
@@ -459,24 +460,14 @@ export function mount(rootEl) {
       ctx.lineWidth = 1.5;
       ctx.stroke();
 
-      // Benchmark comparison text beside pie
-      const cmpX = pieCx + pieR + 14;
-      const cmpLabel = Math.abs(s.val - 0.5) < 1e-9
-        ? T('Exactly equal to ½ (50%)', 'Tepat sama dengan ½ (50%)')
-        : s.val < 0.5
-          ? T(`Less than ½ by ${num((0.5 - s.val) * 100, 1)}%`, `Kurang dari ½ sebesar ${num((0.5 - s.val) * 100, 1)}%`)
-          : T(`Greater than ½ by ${num((s.val - 0.5) * 100, 1)}%`, `Lebih dari ½ sebesar ${num((s.val - 0.5) * 100, 1)}%`);
+      // Compare values directly. A difference between percentages is in percentage points.
+      const cmpX = pieCx + pieR + 10;
+      const sign = s.val < 0.5 ? '<' : s.val > 0.5 ? '>' : '=';
       ctx.fillStyle = '#e2e8f0';
-      ctx.font = '600 11.5px system-ui, sans-serif';
+      ctx.font = '600 14px system-ui, sans-serif';
       ctx.textAlign = 'left';
       ctx.textBaseline = 'middle';
-      ctx.fillText(cmpLabel, cmpX, pieCy - 8, rightX + rightW - cmpX);
-      ctx.fillStyle = s.exact ? '#6ee7b7' : '#fcd34d';
-      ctx.font = '500 11px system-ui, sans-serif';
-      ctx.fillText(
-        s.exact ? T('Exact terminating decimal', 'Desimal berakhir (tepat)') : T('Repeating decimal', 'Desimal berulang'),
-        cmpX, pieCy + 10, rightX + rightW - cmpX
-      );
+      if (showHalf) ctx.fillText(s.n + '/' + s.d + ' ' + sign + ' ½', cmpX, pieCy, rightX + rightW - cmpX);
     }
 
     // Bottom: Synchronized Number Line from 0 to 1
@@ -566,6 +557,7 @@ export function mount(rootEl) {
       14, 46
     );
 
+    ctx.fillText(s.exact ? T('Terminating decimal', 'Desimal berakhir') : T('Repeating decimal', 'Desimal berulang'), 14, 66);
     cv.canvas.setAttribute('aria-label', T(
       `Fraction ${s.n}/${s.d} equals decimal ${s.decStr} and ${s.pctStr}.`,
       `Pecahan ${s.n}/${s.d} sama dengan desimal ${s.decStr} dan ${s.pctStr}.`

@@ -41,53 +41,53 @@ const PROMPTS = [
   },
   {
     id: 'river',
-    label: { en: 'Context A: "The muddy river bank began to ___"', id: 'Konteks A: "Tepi sungai yang deras itu mulai ___"' },
+    label: { en: 'Context A: "The muddy river bank began to ___"', id: 'Konteks A: "Ular kobra itu menyuntikkan bisa ke ___"' },
     tokens: {
       en: ['The', 'muddy', 'river', 'bank', 'began', 'to'],
-      id: ['Tepi', 'sungai', 'yang', 'deras', 'itu', 'mulai'],
+      id: ['Ular', 'kobra', 'itu', 'menyuntikkan', 'bisa', 'ke'],
     },
     attention: [0.04, 0.20, 0.44, 0.22, 0.06, 0.04],
     candidates: [
-      { word: { en: 'erode',    id: 'terkikis' }, logit: 4.1 },
-      { word: { en: 'flood',    id: 'meluap' },   logit: 3.7 },
-      { word: { en: 'collapse', id: 'longsor' },  logit: 2.9 },
-      { word: { en: 'overflow', id: 'banjir' },   logit: 2.3 },
-      { word: { en: 'dry',      id: 'mengering' },logit: 1.0 },
-      { word: { en: 'lend',     id: 'menabung' }, logit: -1.1 },
+      { word: { en: 'erode',    id: 'mangsanya' }, logit: 4.1 },
+      { word: { en: 'flood',    id: 'tikus' },   logit: 3.7 },
+      { word: { en: 'collapse', id: 'tubuh' },  logit: 2.9 },
+      { word: { en: 'overflow', id: 'kulit' },   logit: 2.3 },
+      { word: { en: 'dry',      id: 'tanah' },logit: 1.0 },
+      { word: { en: 'lend',     id: 'berenang' }, logit: -1.1 },
     ],
   },
   {
     id: 'citybank',
-    label: { en: 'Context B: "The central city bank decided to ___"', id: 'Konteks B: "Bank sentral di kota itu memutuskan ___"' },
+    label: { en: 'Context B: "The central city bank decided to ___"', id: 'Konteks B: "Setelah berlatih, anak itu kini bisa ___"' },
     tokens: {
       en: ['The', 'central', 'city', 'bank', 'decided', 'to'],
-      id: ['Bank', 'sentral', 'di', 'kota', 'itu', 'memutuskan'],
+      id: ['Setelah', 'berlatih,', 'anak', 'itu', 'kini', 'bisa'],
     },
     attention: [0.04, 0.26, 0.14, 0.38, 0.14, 0.04],
     candidates: [
-      { word: { en: 'lower',  id: 'menurunkan' }, logit: 4.0 },
-      { word: { en: 'raise',  id: 'menaikkan' },  logit: 3.6 },
-      { word: { en: 'lend',   id: 'meminjamkan' },logit: 2.9 },
-      { word: { en: 'open',   id: 'membuka' },    logit: 2.2 },
-      { word: { en: 'freeze', id: 'membekukan' }, logit: 1.5 },
-      { word: { en: 'flood',  id: 'meluap' },     logit: -1.3 },
+      { word: { en: 'lower',  id: 'berenang' }, logit: 4.0 },
+      { word: { en: 'raise',  id: 'menyelam' },  logit: 3.6 },
+      { word: { en: 'lend',   id: 'berlari' },logit: 2.9 },
+      { word: { en: 'open',   id: 'menari' },    logit: 2.2 },
+      { word: { en: 'freeze', id: 'melompat' }, logit: 1.5 },
+      { word: { en: 'flood',  id: 'mangsanya' },     logit: -1.3 },
     ],
   },
   {
     id: 'fact',
-    label: { en: 'Hallucination risk: "The capital of Indonesia is ___"', id: 'Risiko halusinasi: "Ibu kota negara Indonesia adalah ___"' },
+    label: { en: 'Fact check: "A triangle’s side count is ___"', id: 'Cek fakta: "Jumlah sisi sebuah segitiga adalah ___"' },
     tokens: {
-      en: ['The', 'capital', 'of', 'Indonesia', 'is'],
-      id: ['Ibu', 'kota', 'negara', 'Indonesia', 'adalah'],
+      en: ['A', 'triangle’s', 'side', 'count', 'is'],
+      id: ['Jumlah', 'sisi', 'sebuah', 'segitiga', 'adalah'],
     },
     attention: [0.04, 0.42, 0.05, 0.43, 0.06],
     candidates: [
-      { word: { en: 'Jakarta',   id: 'Jakarta' },   logit: 4.6 },
-      { word: { en: 'Nusantara', id: 'Nusantara' }, logit: 3.4 },
-      { word: { en: 'Surabaya',  id: 'Surabaya' },  logit: 1.8 },
-      { word: { en: 'Bandung',   id: 'Bandung' },   logit: 1.3 },
-      { word: { en: 'Bali',      id: 'Bali' },      logit: 1.0 },
-      { word: { en: 'Mars',      id: 'Mars' },      logit: -1.4 },
+      { word: { en: 'three',   id: 'tiga' },   logit: 4.6 },
+      { word: { en: 'four', id: 'empat' }, logit: 3.4 },
+      { word: { en: 'five',  id: 'lima' },  logit: 1.8 },
+      { word: { en: 'two',   id: 'dua' },   logit: 1.3 },
+      { word: { en: 'six',      id: 'enam' },      logit: 1.0 },
+      { word: { en: 'one',      id: 'satu' },      logit: -1.4 },
     ],
   },
 ];
@@ -111,7 +111,7 @@ export function mount(rootEl) {
   let temp = 0.7;
   let topK = 5;
   let lastPicked = -1;
-  let sampleCounts = new Array(6).fill(0);
+  const sampleCounts = new Array(6).fill(0);
   let totalSamples = 0;
 
   // Cached bar boxes for dragging logit scores on canvas
@@ -150,11 +150,17 @@ export function mount(rootEl) {
     return { items, activeSet, probs, entropy, bestIdx };
   }
 
+  function clearDraws() {
+    lastPicked = -1;
+    sampleCounts.fill(0);
+    totalSamples = 0;
+  }
+
   function sampleOnce() {
     const { probs } = computeProbs();
     const r = Math.random();
     let acc = 0;
-    let pick = probs.length - 1;
+    let pick = probs.findIndex(p => p > 0);
     for (let i = 0; i < probs.length; i++) {
       acc += probs[i];
       if (r <= acc && probs[i] > 0) { pick = i; break; }
@@ -172,9 +178,7 @@ export function mount(rootEl) {
     onChange: (val) => {
       prompt = PROMPTS.find((p) => p.id === val) || PROMPTS[0];
       logits = prompt.candidates.map((c) => c.logit);
-      lastPicked = -1;
-      sampleCounts = new Array(6).fill(0);
-      totalSamples = 0;
+      clearDraws();
       draw();
     },
   });
@@ -183,8 +187,8 @@ export function mount(rootEl) {
     label: { en: 'Temperature T', id: 'Suhu softmax T' },
     key: 'temp',
     min: 0.1, max: 2.0, step: 0.1, value: temp,
-    format: (v) => v.toFixed(1),
-    onInput: (v) => { temp = v; draw(); },
+    format: (v) => num(v, 1),
+    onInput: (v) => { if (temp !== v) clearDraws(); temp = v; draw(); },
   });
 
   const topKSlider = slider({
@@ -192,7 +196,7 @@ export function mount(rootEl) {
     key: 'topk',
     min: 1, max: 6, step: 1, value: topK,
     format: (v) => `k = ${Math.round(v)}`,
-    onInput: (v) => { topK = Math.round(v); draw(); },
+    onInput: (v) => { if (topK !== Math.round(v)) clearDraws(); topK = Math.round(v); draw(); },
   });
 
   const sampleBtn = button({
@@ -210,16 +214,14 @@ export function mount(rootEl) {
     label: { en: 'Reset scores', id: 'Setel ulang skor' },
     onClick: () => {
       logits = prompt.candidates.map((c) => c.logit);
-      lastPicked = -1;
-      sampleCounts = new Array(6).fill(0);
-      totalSamples = 0;
+      clearDraws();
       draw();
     },
   });
 
   const lab = labPanel({
     title: { en: 'Temperature & Entropy Lab', id: 'Lab Suhu & Entropi AI' },
-    filename: 'ai-next-word-data.csv',
+    filename: 'ai-next-word-draws.csv',
     predict: {
       en: 'If you raise Temperature from 0.2 to 2.0 (with Top-k = 6), predict how the top word’s probability and the model’s uncertainty (entropy) will change.',
       id: 'Jika kamu menaikkan Suhu dari 0,2 ke 2,0 (dengan Top-k = 6), prediksikan bagaimana peluang kata teratas dan ketidakpastian (entropi) model berubah.',
@@ -227,26 +229,31 @@ export function mount(rootEl) {
     procedure: [
       { en: 'Set Top-k = 6 on the Astronomer prompt. Record rows at Temperature T = 0.2, 0.5, 1.0, 1.5, and 2.0.', id: 'Atur Top-k = 6 pada kalimat Astronom. Catat data pada Suhu T = 0,2; 0,5; 1,0; 1,5; dan 2,0.' },
       { en: 'Inspect the scatter plot of Entropy (bits) versus Temperature T, then try switching y to Top word probability (%).', id: 'Amati grafik sebar Entropi (bit) terhadap Suhu T, lalu coba ubah sumbu-y ke Peluang teratas (%).' },
-      { en: 'Compare Context A ("river bank") and Context B ("city bank") to see how attention flips the top next words.', id: 'Bandingkan Konteks A ("tepi sungai") dan Konteks B ("bank sentral") untuk melihat bagaimana attention membalik kata teratas.' },
-      { en: 'Try the "Capital of Indonesia" prompt at T = 2.0 with Sample 10× to see how high temperature can trigger plausible-sounding wrong words (hallucinations).', id: 'Coba kalimat "Ibu kota negara Indonesia" pada T = 2,0 lalu tekan Sampel 10× untuk melihat bagaimana suhu tinggi memicu jawaban keliru (halusinasi).' },
+      { en: 'At T = 1 and Top-k = 6, sample 10 times and record. Sample 10 more times and record again. Compare the fraction of telescope draws with its predicted probability.', id: 'Pada T = 1 dan Top-k = 6, ambil 10 sampel dan catat. Ambil 10 sampel lagi dan catat kembali. Bandingkan frekuensi relatif teleskop dengan peluangnya.' },
+      { en: 'Compare the meanings of “bank” in contexts A and B. Which words helped you decide?', id: 'Bandingkan arti “bisa” dalam konteks A dan B. Kata apa yang membantumu menentukannya?' },
+      { en: 'Choose the triangle. Give “four” the highest score and set Top-k = 1. Check the answer by drawing a triangle.', id: 'Pilih segitiga. Beri “empat” skor tertinggi dan atur Top-k = 1. Periksa jawabannya dengan menggambar segitiga.' },
     ],
     columns: [
-      { key: 'temp', label: { en: 'Temp T', id: 'Suhu T' }, format: (v) => v.toFixed(1) },
+      { key: 'temp', label: { en: 'Temp T', id: 'Suhu T' }, format: (v) => num(v, 1) },
       { key: 'topK', label: { en: 'Top-k', id: 'Top-k' }, format: (v) => String(v) },
+      { key: 'draws', label: { en: 'Draws', id: 'Undian' } },
+      { key: 'hits', label: { en: 'Top word draws', id: 'Kemunculan kata teratas' } },
       { key: 'topWord', label: { en: 'Top word', id: 'Kata teratas' } },
-      { key: 'topProb', label: { en: 'Top prob (%)', id: 'Peluang teratas (%)' }, format: (v) => v.toFixed(1) },
-      { key: 'entropy', label: { en: 'Entropy (bits)', id: 'Entropi (bit)' }, format: (v) => v.toFixed(2) },
+      { key: 'topProb', label: { en: 'Top prob (%)', id: 'Peluang teratas (%)' }, format: (v) => num(v, 1) },
+      { key: 'entropy', label: { en: 'Entropy (bits)', id: 'Entropi (bit)' }, format: (v) => num(v, 2) },
     ],
     graph: { x: 'temp', y: 'entropy' },
     conclude: {
-      en: 'Using your measurements, explain the trade-off between low temperature (focused/predictable) and high temperature (creative/risky) in AI text generation.',
-      id: 'Berdasarkan datamu, jelaskan pertukaran antara suhu rendah (fokus/terduga) dan suhu tinggi (kreatif/berisiko keliru) pada sistem pembuat teks AI.',
+      en: 'Use two rows with the same prompt and Top-k to explain how temperature affects the distribution. Can a word have 100% probability and still be wrong? Give evidence.',
+      id: 'Gunakan dua baris dengan kalimat dan Top-k yang sama untuk menjelaskan pengaruh suhu pada sebaran peluang. Bisakah kata yang peluangnya 100% tetap keliru? Berikan bukti.',
     },
     source: () => {
       const st = computeProbs();
       return {
         temp: Number(temp.toFixed(1)),
         topK,
+        draws: totalSamples,
+        hits: sampleCounts[st.bestIdx],
         topWord: st.items[st.bestIdx].word,
         topProb: Number((st.probs[st.bestIdx] * 100).toFixed(1)),
         entropy: Number(st.entropy.toFixed(3)),
@@ -254,7 +261,14 @@ export function mount(rootEl) {
     },
   });
 
+  const modelNote = document.createElement('p');
+  modelNote.className = 'ai-model-note';
+  modelNote.textContent = T(
+    'The attention arcs and starting scores are illustrative. No model is trained here. The scores determine the probabilities. Counts in brackets restart when the settings change.',
+    'Lengkung perhatian dan skor awal adalah contoh. Di sini tidak ada pelatihan model. Skor menentukan peluang. Hitungan dalam kurung dimulai lagi saat kamu mengubah pengaturan.'
+  );
   ctrlPanel.append(
+    modelNote,
     promptSel.el,
     tempSlider.el,
     topKSlider.el,
@@ -292,6 +306,7 @@ export function mount(rootEl) {
     // Map [0..1] across logit range [-2.0 .. +6.0]
     const next = Math.round((-2 + t * 8) * 10) / 10;
     if (next !== logits[idx]) {
+      clearDraws();
       logits[idx] = next;
       draw();
     }
@@ -311,7 +326,7 @@ export function mount(rootEl) {
     ctx.textAlign = 'left';
     ctx.textBaseline = 'top';
     ctx.fillText(
-      T('1. CONTEXT TOKENS & ATTENTION WEIGHTS (thicker arc = stronger clue)', '1. TOKEN KONTEKS & BOBOT ATTENTION (lengkung tebal = petunjuk terkuat)'),
+      T('1. EXAMPLE ATTENTION WEIGHTS (thicker = larger)', '1. CONTOH BOBOT PERHATIAN (lebih tebal = lebih besar)'),
       12, 10, W - 24
     );
 
@@ -384,9 +399,9 @@ export function mount(rootEl) {
 
     const rowTop = sec2Y + 22;
     const availH = H - rowTop - 36;
-    const rowH = Math.min(38, availH / 6);
+    const rowH = Math.min(52, availH / 6);
     const labelW = Math.min(104, W * 0.23);
-    const statW = Math.min(108, W * 0.24);
+    const statW = Math.min(142, W * 0.32);
     const barX = 12 + labelW;
     const barW = Math.max(80, W - barX - statW - 14);
 
@@ -462,7 +477,7 @@ export function mount(rootEl) {
     ctx.textAlign = 'left';
     ctx.textBaseline = 'bottom';
     ctx.fillText(
-      T('Small transparent educational model (exact softmax Pᵢ = e^(zᵢ/T) / Σ e^(zⱼ/T)). White dots = raw logits.', 'Model edukasi kecil yang transparan (softmax eksak Pᵢ = e^(zᵢ/T) / Σ e^(zⱼ/T)). Titik putih = skor logit.'),
+      T('White dots show scores before softmax.', 'Titik putih menunjukkan skor sebelum softmax.'),
       12, H - 8, W - 24
     );
 
@@ -493,12 +508,10 @@ export function mount(rootEl) {
     );
     ctx.fillStyle = '#cbd5e1';
     ctx.font = '500 12px system-ui, sans-serif';
-    const tempMood = temp <= 0.3
-      ? T('Low T: nearly deterministic — almost always picks the highest-scoring token.', 'Suhu rendah: hampir pasti selalu memilih satu kata berskor tertinggi.')
-      : temp >= 1.4
-        ? T('High T: flatter distribution — creative variety, but higher risk of wrong/hallucinated words.', 'Suhu tinggi: peluang lebih merata — lebih bervariasi, tetapi risiko kata keliru/halusinasi meningkat.')
-        : T('Balanced T: favors likely words while still allowing natural variation.', 'Suhu seimbang: mengutamakan kata yang wajar sambil tetap memberi variasi alami.');
-    ctx.fillText(tempMood, 14, 66);
+    ctx.fillText(totalSamples === 0 ? T('No draws yet.', 'Belum ada undian.') : T(
+      'Top word draws: ' + sampleCounts[st.bestIdx] + ' / ' + totalSamples + ' · Probability does not check truth.',
+      'Kemunculan kata teratas: ' + sampleCounts[st.bestIdx] + ' / ' + totalSamples + ' · Peluang tidak memeriksa kebenaran.'
+    ), 14, 66);
 
     cv.canvas.setAttribute('aria-label', T(
       `AI next-word prediction for ${tokens.join(' ')}. Top prediction ${topItem.word} at ${num(st.probs[st.bestIdx] * 100, 1)} percent, entropy ${num(st.entropy, 2)} bits.`,

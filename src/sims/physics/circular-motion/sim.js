@@ -94,11 +94,14 @@ export function mount(rootEl) {
 
   function setCut(nextCut) {
     cut = nextCut;
+    for (const field of [mSlider, rSlider, vSlider]) field.el.querySelector('input').disabled = cut;
+    pauseBtn.el.disabled = false;
     if (cut) {
       syncPuckFromOrbit();
       cutPoint = { x: px, y: py, vx, vy };
       if (paused) { paused = false; pauseBtn.label = { en: 'Pause', id: 'Jeda' }; runner.start(); }
     } else {
+      if (paused) pauseBtn.label = { en: 'Resume', id: 'Lanjutkan' };
       cutPoint = null;
       trail = [];
       syncPuckFromOrbit();
@@ -143,9 +146,9 @@ export function mount(rootEl) {
     },
     procedure: [
       { en: 'Keep m = 1.0 kg and r = 2.0 m. Record Fc at v = 2, 4, 6, 8, and 10 m/s.', id: 'Pertahankan m = 1,0 kg dan r = 2,0 m. Catat Fc pada v = 2, 4, 6, 8, dan 10 m/s.' },
-      { en: 'Inspect the scatter plot of Fc versus v — notice the upward-curving parabola (Fc ∝ v²).', id: 'Amati grafik sebar Fc terhadap v — perhatikan kurva parabola ke atas (Fc ∝ v²).' },
+      { en: 'Compare 2 with 4 m/s, then 4 with 8 m/s. In each pair, divide the second force by the first.', id: 'Bandingkan 2 dengan 4 m/s, lalu 4 dengan 8 m/s. Untuk tiap pasangan, bagi gaya kedua dengan gaya pertama.' },
       { en: 'Now keep m = 1.0 kg and v = 6.0 m/s, and record Fc at r = 1.0, 2.0, 3.0, and 4.0 m (switch the x-axis to Radius r).', id: 'Sekarang pertahankan m = 1,0 kg dan v = 6,0 m/s, lalu catat Fc pada r = 1,0; 2,0; 3,0; dan 4,0 m (ubah sumbu-x ke Jari-jari r).' },
-      { en: 'Press Cut string and watch the dashed trail compared to the circular path.', id: 'Tekan Putus tali dan amati jejak garis putus-putus dibandingkan lintasan melingkarnya.' },
+      { en: 'Pause and sketch your prediction. Cut the string, then compare the trail with your sketch. Reattach before changing the settings.', id: 'Jeda dan gambar prediksimu. Putus tali, lalu bandingkan jejak dengan gambarmu. Pasang tali lagi sebelum mengubah pengaturan.' },
     ],
     columns: [
       { key: 'm', label: { en: 'Mass m (kg)', id: 'Massa m (kg)' }, format: (v) => v.toFixed(1) },
@@ -196,6 +199,7 @@ export function mount(rootEl) {
   let draggingPuck = false;
   const drag = dragHandle(cv.canvas, {
     hitTest(x, y) {
+      if (cut) return null;
       const g = geom();
       const p = w2s(px, py, g);
       return Math.hypot(x - p.x, y - p.y) <= 22 ? 'puck' : null;
@@ -217,6 +221,7 @@ export function mount(rootEl) {
     },
     onEnd() { draggingPuck = false; },
     handles: () => {
+      if (cut) return [];
       const g = geom();
       const p = w2s(px, py, g);
       return [{
@@ -445,10 +450,9 @@ export function mount(rootEl) {
     ctx.fillStyle = '#38bdf8';
     ctx.font = '700 12px system-ui, sans-serif';
     ctx.fillText(
-      T(
-        `v = ${num(speed, 1)} m/s  ·  ω = ${num(p.omega, 2)} rad/s  ·  T = ${num(p.period, 2)} s`,
-        `v = ${num(speed, 1)} m/s  ·  ω = ${num(p.omega, 2)} rad/s  ·  T = ${num(p.period, 2)} s`
-      ),
+      cut
+        ? `v = ${num(speed, 1)} m/s · (vₓ, vᵧ) = (${num(vx, 2)}; ${num(vy, 2)}) m/s`
+        : `v = ${num(speed, 1)} m/s · ω = ${num(p.omega, 2)} rad/s · T = ${num(p.period, 2)} s`,
       14, 24
     );
     ctx.fillStyle = cut ? '#fde047' : '#fb7185';
@@ -456,19 +460,23 @@ export function mount(rootEl) {
       cut
         ? T('Fc = 0 N  ·  ac = 0 m/s²  (no inward force → constant velocity)', 'Fc = 0 N  ·  ac = 0 m/s²  (tanpa gaya ke pusat → kecepatan tetap)')
         : T(
-            `ac = v²/r = ${num(p.ac, 2)} m/s²  ·  Fc = mv²/r = ${num(p.Fc, 2)} N`,
-            `ac = v²/r = ${num(p.ac, 2)} m/s²  ·  Fc = mv²/r = ${num(p.Fc, 2)} N`
+            `ac = ${num(p.ac, 2)} m/s²  ·  Fc = ${num(p.Fc, 2)} N`,
+            `ac = ${num(p.ac, 2)} m/s²  ·  Fc = ${num(p.Fc, 2)} N`
           ),
       14, 44
     );
     ctx.fillStyle = '#cbd5e1';
     ctx.font = '500 12px system-ui, sans-serif';
     ctx.fillText(
-      T('v (blue) is always tangent; Fc & ac (red) always point to the center (90° apart).', 'v (biru) selalu menyinggung lintasan; Fc & ac (merah) selalu menuju pusat (tegak lurus 90°).'),
+      cut ? T('Compare the trail with your prediction.', 'Bandingkan jejak dengan prediksimu.')
+        : T('Blue arrow: velocity. Red arrow: inward force. Arrows are schematic.', 'Panah biru menunjukkan kecepatan. Panah merah menunjukkan gaya ke pusat. Panah berupa skema.'),
       14, 64
     );
 
-    cv.canvas.setAttribute('aria-label', T(
+    cv.canvas.setAttribute('aria-label', cut ? T(
+      'String cut. No inward force, 0 N. Constant velocity along the tangent at release.',
+      'Tali putus. Gaya ke pusat 0 N. Kecepatan tetap searah garis singgung saat tali putus.'
+    ) : T(
       `Uniform circular motion: mass ${num(mass, 1)} kg, radius ${num(radius, 2)} m, speed ${num(speed, 1)} m/s, centripetal force ${num(p.Fc, 2)} N.`,
       `Gerak melingkar beraturan: massa ${num(mass, 1)} kg, jari-jari ${num(radius, 2)} m, laju ${num(speed, 1)} m/s, gaya sentripetal ${num(p.Fc, 2)} N.`
     ));
@@ -481,12 +489,18 @@ export function mount(rootEl) {
       angle = (angle + omega * dt) % (Math.PI * 2);
       syncPuckFromOrbit();
     } else {
-      px += vx * dt;
-      py += vy * dt;
-      // Wrap/auto-reattach smoothly if it leaves far off screen so student doesn't lose puck forever
-      if (Math.hypot(px, py) > WORLD_SPAN * 1.45) {
-        setCut(false);
-        return;
+      // Stop at the edge of the field of view. The puck keeps moving in the model.
+      const limit = WORLD_SPAN - 0.65;
+      const available = Math.sqrt(limit**2 - radius**2);
+      const travelled = Math.hypot(px - cutPoint.x, py - cutPoint.y);
+      const step = Math.min(dt, Math.max(0, available - travelled) / speed);
+      px += vx * step;
+      py += vy * step;
+      if (step < dt) {
+        paused = true;
+        runner.stop();
+        pauseBtn.el.disabled = true;
+        pauseBtn.label = { en: 'End of view', id: 'Batas tampilan' };
       }
     }
     if (showTrail) {
@@ -507,12 +521,10 @@ export function mount(rootEl) {
   const ro = new ResizeObserver(() => draw());
   ro.observe(canvasWrap);
 
-  return {
-    destroy() {
-      runner.stop();
-      ro.disconnect();
-      drag.destroy();
-      cv.destroy();
-    },
+  return () => {
+    runner.stop();
+    ro.disconnect();
+    drag.destroy();
+    cv.destroy();
   };
 }

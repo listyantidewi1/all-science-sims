@@ -3,10 +3,11 @@ export default {
   subject: 'physics',
   title: { en: 'Orbital Mechanics (Kepler)', id: 'Mekanika Orbit (Kepler)' },
   description: {
-    en: 'Drag a planet, then drag again to set its initial velocity, and let go. Watch it carve out an ellipse with the sun at one focus — Kepler\'s first law. Try to get a circular orbit, an escape trajectory, or a comet-like ellipse.',
-    id: 'Seret planet, lalu seret sekali lagi untuk mengatur kecepatan awalnya, kemudian lepaskan. Amati ia membentuk elips dengan matahari di salah satu fokusnya — hukum Kepler pertama. Cobalah orbit lingkaran, lintasan lepas, atau elips mirip komet.',
+    en: 'Launch a planet around a star. Choose the distance, speed and direction, then measure whether it circles, follows an ellipse, falls in or leaves, and how long one turn takes.',
+    id: 'Luncurkan planet mengelilingi bintang. Pilih jarak, laju, dan arahnya, lalu ukur apakah planet membentuk lingkaran, elips, jatuh, atau pergi, serta berapa lama satu putarannya.',
   },
   details: () => import('./details.js'),
+  hasLab: true,
   topics: ['gravity', 'orbits'],
   grade: [10, 11, 12],
   load: () => import('./sim.js'),

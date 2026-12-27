@@ -10,10 +10,36 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Changed
+- **Newton's Cradle, Double Pendulum and Orbital Mechanics** now have bilingual investigations, quizzes and teacher notes, so every physics lesson has a dedicated lab. The cradle measures speed, momentum and energy before and after the impact. The double pendulum measures how long two almost equal starts stay together, with a graph of their separation. Orbits use AU, years, km/s and Sun masses, and show the areas swept in equal times. Existing links keep working.
+
+- **Electric Field and Magnetic Field around a Wire** now have dedicated bilingual investigations with fixed probes, numeric measurements, keyboard controls, quizzes and worked teacher notes.
+
+- **Lenses and Waves on a String** now trace parallel rays at the focal point, distinguish equal-size images and measure a fixed six-second string response. Both include bilingual lab instructions, diagnostic quizzes and worked teacher guidance.
+
+- **Force, Mass, Acceleration** distinguishes actual friction from its limit, fits the velocity slope only to the current trial and includes a bilingual investigation, feedback and teacher guidance.
+
+
+- **Explore, Investigate and Challenge** keep one live simulation while students move between activities. Investigate links to the existing lab or provides a temporary notebook. Challenge lets students compare their own reasoning with an example in either language.
+
+- **Pressure and Depth** now separates gauge and absolute pressure on screen and in its bilingual lab. Depth sliders, a motion control, corrected jet flight times, a quiz and teacher guidance support a comparison at the surface and underwater.
+
+- **Lesson comparisons** now separate AI samples by setting, use both meanings of “bisa”, preserve repeating decimal digits and compare matched trials in seed dispersal, flooding and gear ratios. Pocket Money adds a four-day transfer task. Seven lessons gained bilingual field names for assistive technology.
+
+- **1D Collisions** uses a single wall-free collision model for playback and recording, with bilingual controls, signed final velocities, a quiz and teaching notes. **Rotational Dynamics** reveals finish times at the line. **Circular Motion** keeps the release visible, drops orbital quantities after release and asks learners to infer the force relationship.
+
+- Added a reproducible bilingual catalog inventory and sampled reviews of learning activities, classroom access and the red-cell model. See [review coverage](docs/review-2026-12-26/README.md).
 
 - **Second batch of six iconic middle/high school sims upgraded to full bilingual EN/ID controls, readouts, virtual labs, quizzes, and teacher notes** (preserving all existing deep-link keys): **Simple Pendulum** (`physics/pendulum`), **Buoyancy & Archimedes' Principle** (`physics/buoyancy`), **Ideal Gas Laws** (`chemistry/gas-laws`), **Osmosis & Membrane Transport** (`biology/osmosis`), **Photosynthesis & Limiting Factors** (`biology/photosynthesis`), and **Pythagorean Theorem** (`mathematics/pythagorean`, adding accessible leg sliders and a new bilingual virtual lab — bringing the catalog to **293 labs**).
 
 ### Fixed
+
+- **Orbital Mechanics** no longer weakens gravity near the star, which made ellipses turn. **Newton's Cradle** no longer adds energy by pushing touching balls apart, and its lesson no longer claims that the conservation laws alone allow just one outcome. **Magnetic Field** gives the probe distance in metres in its self-check.
+- **Earthquake Waves** explains why estimates from rounded arrival times may differ from the displayed distance. Students compare the first two circles with the third.
+- **Linear Regression** now supports exact keyboard entry, editing and removal of points in both languages. Hiding the fitted line also hides its equation and measurements. The graph flags equal x values where the slope is not unique.
+- **Learning activities** now prevent empty Digit Span scores and premature 2D Collision results, keep mystery classifications out of Natural Indicators records, and start Stroop timing with the stimulus. Both languages have revised comparisons.
+- **Scientific and quantitative corrections** remove negative trade in Supply and Demand, distinguish expected from observed radioactive decay with exact half-life stepping, omit a beat period at unison and account for ties in the Box Plot lesson and quiz feedback.
+
+- **Blood Types** now distinguishes virtual typing observations from red-cell model predictions in English and Indonesian. A D mismatch no longer shows automatic clumping. Updated the worksheet, quiz, teacher guidance and regression tests.
 
 - **Osmosis & Membrane Transport**: fixed a string-vs-number concentration comparison bug where lexicographical comparison of rounded percentages (e.g., `"9" > "15"`) could point the net-water-flow arrow in the wrong direction.
 

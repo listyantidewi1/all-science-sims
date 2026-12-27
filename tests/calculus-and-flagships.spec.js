@@ -86,7 +86,7 @@ test('Uniform Circular Motion cuts the string to show Fc = 0 straight tangent fl
   const errors = trackErrors(page);
   await page.goto('/physics/circular-motion/?autostart=1');
   const readout = page.locator('.sim-readout');
-  await expect(readout).toContainText('Fc = mv²/r = 12.50 N');
+  await expect(readout).toContainText('Fc = 12.50 N');
 
   await page.getByRole('button', { name: 'Cut string' }).click();
   await expect(readout).toContainText('Fc = 0 N');

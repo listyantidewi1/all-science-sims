@@ -2,44 +2,34 @@
 // home page does not download every sim's objectives up front.
 export default {
   objectives: {
-    en: [
-      'Measure your forward digit span (typically 7 ± 2).',
-      'Measure backward span (typically 1–2 less than forward).',
-      'See how chunking strategies extend effective capacity.',
-    ],
-    id: [
-      'Mengukur digit span maju Anda (tipikal 7 ± 2).',
-      'Mengukur span mundur (tipikal 1-2 kurang dari maju).',
-      'Melihat strategi chunking memperpanjang kapasitas efektif.',
-    ],
+    en: ['Practise recalling digits in order.', 'Compare recall in two directions.', 'Test a grouping strategy.'],
+    id: ['Berlatih mengingat angka sesuai urutan.', 'Membandingkan dua arah urutan.', 'Menguji strategi pengelompokan.'],
   },
   tryThis: {
     en: [
-      'Forward — recall as shown.',
-      'Backward — recall in reverse order.',
-      'Group digits into pairs or triples — capacity expands.',
+      'Try three forward lists of four digits. Set the length back to four after each success. How many were correct?',
+      'Keep the same length and speed. Repeat in reverse order. How do your scores compare?',
+      'Try grouping the digits in pairs. What else could explain a change in your score?',
     ],
     id: [
-      'Maju — ingat seperti ditampilkan.',
-      'Mundur — ingat urutan terbalik.',
-      'Kelompokkan digit menjadi pasangan atau triplet — kapasitas meluas.',
+      'Coba tiga deret maju berisi empat angka. Kembalikan panjang ke empat setelah tiap jawaban benar. Berapa yang benar?',
+      'Pertahankan panjang dan kecepatan. Ulangi dengan urutan mundur. Bagaimana perbandingan skormu?',
+      'Coba kelompokkan angka berpasangan. Apa lagi yang bisa menjelaskan perubahan skormu?',
     ],
   },
-
-  // "Learn" section: the science behind the sim, for students and teachers.
   learn: {
     background: {
       en: [
         'Working memory is the small mental workspace where you hold information for a few seconds while you use it: a phone number someone just read out, the first half of a sentence while you hear the second half, or a running total while you add up a bill. It is different from long-term memory, which can hold an enormous amount for years. Working memory is tiny. If too much arrives at once, the earliest items are pushed out before you can use them.',
         'The digit span task is one of the oldest ways to measure this workspace. A list of random digits is presented one at a time, and you repeat it back. If you are right, the next list is one digit longer; the longest list you can repeat without error is your span. In 1956 George Miller summarised decades of such measurements as "the magical number seven, plus or minus two": most adults manage somewhere between five and nine items. Later work by Nelson Cowan (2001) argued that the true limit is closer to four when people are prevented from grouping items, and that seven is what you get when some grouping sneaks in.',
         'In the simulation each digit flashes on screen for the time set by the Flash duration slider, with a short 200 ms gap between digits, and then you type the sequence (or tap the number pad). In Forward mode you type the digits in the order shown; in Backward mode you type them in reverse, which forces you to hold the list and manipulate it at the same time, so backward span is usually one or two digits shorter. The Starting span slider sets the first list length, and every correct answer lengthens the next list by one, up to 12. The stats box records how many trials you got right and the longest list you ever recalled correctly.',
-        'The sim is deliberately simple. A wrong answer does not shorten the next list, a single slip counts the whole trial as wrong, and only one trial is given per length, whereas clinical digit span tests give two lists per length and stop after two failures. It also cannot stop you from chunking: if you read 1, 9, 4, 5 as "1945" you have turned four items into one, which is exactly why memory experts can recall dozens of digits. The simulation measures what you do with the digits, not a fixed property of your brain.',
+        'After an error, the next list stays the same length. Results are separate for each direction. Repeated attempts, attention, fatigue and strategies such as grouping digits can all change the score. This is a classroom activity.',
       ],
       id: [
         'Memori kerja adalah ruang kerja mental kecil tempat kamu menahan informasi selama beberapa detik sambil memakainya: nomor telepon yang baru dibacakan, paruh pertama kalimat sementara kamu mendengar paruh keduanya, atau jumlah sementara saat menghitung belanjaan. Ia berbeda dari memori jangka panjang, yang mampu menyimpan sangat banyak hal selama bertahun-tahun. Memori kerja sangat kecil. Kalau terlalu banyak informasi datang sekaligus, item yang paling awal terdesak keluar sebelum sempat dipakai.',
         'Tugas digit span adalah salah satu cara tertua untuk mengukur ruang kerja ini. Deretan angka acak ditampilkan satu per satu, lalu kamu mengulanginya. Jika benar, deretan berikutnya bertambah satu angka; deretan terpanjang yang bisa kamu ulang tanpa salah adalah span kamu. Pada 1956 George Miller merangkum puluhan tahun pengukuran seperti ini sebagai "angka ajaib tujuh, plus minus dua": kebanyakan orang dewasa mampu antara lima dan sembilan item. Penelitian Nelson Cowan (2001) kemudian berpendapat bahwa batas sebenarnya lebih dekat ke empat jika orang dicegah mengelompokkan item, dan tujuh adalah hasil ketika sedikit pengelompokan ikut terjadi.',
-        'Dalam simulasi, setiap angka berkedip di layar selama waktu yang diatur slider Flash duration, dengan jeda singkat 200 ms di antara angka, lalu kamu mengetik urutannya (atau menekan papan angka). Pada mode Forward kamu mengetik angka sesuai urutan tampil; pada mode Backward kamu mengetiknya terbalik, sehingga kamu harus menahan deretan sekaligus mengolahnya, dan karena itu span mundur biasanya satu atau dua angka lebih pendek. Slider Starting span menentukan panjang deretan pertama, dan setiap jawaban benar menambah panjang deretan berikutnya satu angka, maksimal 12. Kotak statistik mencatat berapa percobaan yang benar dan deretan terpanjang yang pernah kamu ingat dengan tepat.',
-        'Simulasi ini sengaja dibuat sederhana. Jawaban salah tidak memperpendek deretan berikutnya, satu kekeliruan saja membuat seluruh percobaan dihitung salah, dan hanya ada satu percobaan per panjang, sedangkan tes digit span klinis memberi dua deretan per panjang dan berhenti setelah dua kali gagal. Simulasi juga tidak bisa mencegah chunking: jika kamu membaca 1, 9, 4, 5 sebagai "1945", kamu sudah mengubah empat item menjadi satu, dan itulah sebabnya para ahli memori mampu mengingat puluhan angka. Simulasi mengukur apa yang kamu lakukan dengan angka-angka itu, bukan sifat tetap otakmu.',
+        'Atur Lama tampilan untuk tiap angka. Jeda antarangka 200 ms. Dalam urutan Maju, ketik angka sesuai urutan. Dalam urutan Mundur, ketik dari belakang. Jumlah angka awal menentukan panjang deret pertama. Setiap jawaban benar menambah satu angka hingga paling banyak 12 angka.',
+        'Jika jawabanmu salah, panjang deret berikutnya tetap sama. Hasil kedua arah dicatat terpisah. Latihan, perhatian, kelelahan, dan cara mengelompokkan angka bisa mengubah skor. Ini kegiatan belajar di kelas.',
       ],
     },
     figure: {

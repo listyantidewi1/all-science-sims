@@ -1,3 +1,4 @@
+import { tr } from '../../../i18n/index.js';
 import { createCanvas, loop } from '../../../lib/canvas.js';
 import { select, button, row } from '../../../lib/controls.js';
 
@@ -210,7 +211,8 @@ export function mount(rootEl) {
   const inputEl = document.createElement('input');
   inputEl.type = 'text';
   inputEl.value = params.input;
-  inputEl.placeholder = 'binary input (0s and 1s)';
+  inputEl.placeholder = tr({ en: 'Binary input (0s and 1s)', id: 'Masukan biner (0 dan 1)' });
+  inputEl.setAttribute('aria-label', inputEl.placeholder);
   inputEl.style.cssText = 'padding:10px;border-radius:8px;border:1px solid var(--color-border);background:var(--color-surface-2);color:var(--color-fg);font-family:var(--font-mono)';
   inputEl.addEventListener('input', () => {
     params.input = inputEl.value.replace(/[^01]/g, '').slice(0, 32);

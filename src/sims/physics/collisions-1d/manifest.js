@@ -3,8 +3,8 @@ export default {
   subject: 'physics',
   title: { en: '1D Collisions', id: 'Tumbukan 1D' },
   description: {
-    en: 'Two balls on a frictionless track. Set their masses and initial velocities, pick elastic, inelastic, or "perfectly sticky", and watch momentum conserve while kinetic energy may or may not.',
-    id: 'Dua bola di lintasan tanpa gesekan. Atur massa dan kecepatan awal, pilih elastis, tak elastis, atau "lengket sempurna", lalu amati momentum kekal sementara energi kinetik mungkin tidak.',
+    en: 'Can you predict how two balls move after contact? Vary one setting at a time and compare momentum and kinetic energy.',
+    id: 'Bisakah kamu memprediksi gerak dua bola setelah kontak? Ubah satu pengaturan tiap kali lalu bandingkan momentum dan energi kinetik.',
   },
   details: () => import('./details.js'),
   topics: ['mechanics', 'momentum'],

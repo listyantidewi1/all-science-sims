@@ -3,8 +3,8 @@ export default {
   subject: 'music',
   title: { en: 'Beat Frequencies', id: 'Frekuensi Layangan' },
   description: {
-    en: 'Two close pure tones — when added, they produce a slow amplitude beat at the difference frequency. Adjust the two pitches and watch the envelope wow in and out. Click Play to also hear it: musicians use this exact phenomenon to tune by ear.',
-    id: 'Dua nada murni yang berdekatan — bila dijumlahkan, menghasilkan layangan amplitudo lambat pada frekuensi selisih. Atur kedua nada dan lihat amplop bergetar maju-mundur. Klik Play untuk juga mendengarnya: musisi menggunakan fenomena ini untuk menyetel telinga.',
+    en: 'Combine two pure tones. What happens to the wave as you tune one tone past the other? Explore the graph or listen.',
+    id: 'Gabungkan dua nada murni. Apa yang terjadi pada gelombang saat kamu mengubah frekuensi satu nada melewati frekuensi nada lainnya? Amati grafiknya atau dengarkan.',
   },
   details: () => import('./details.js'),
   topics: ['acoustics', 'waves'],

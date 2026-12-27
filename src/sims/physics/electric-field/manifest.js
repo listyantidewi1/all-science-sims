@@ -7,6 +7,7 @@ export default {
     id: 'Letakkan dan seret muatan positif dan negatif pada bidang 2D, lalu amati vektor, garis medan, atau potensial yang langsung diperbarui. Dekatkan dua muatan berlawanan untuk melihat medan dipol yang khas.',
   },
   details: () => import('./details.js'),
+  hasLab: true,
   topics: ['electromagnetism', 'fields'],
   grade: [11, 12, 13],
   load: () => import('./sim.js'),

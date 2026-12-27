@@ -3,10 +3,11 @@ export default {
   subject: 'physics',
   title: { en: 'Magnetic Field around a Wire', id: 'Medan Magnet di Sekitar Kawat' },
   description: {
-    en: 'A wire carrying current generates concentric circles of magnetic field around it. Slide the current and watch arrow density grow; flip its direction and every arrow flips with it. The right-hand rule, made obvious.',
-    id: 'Kawat berarus menghasilkan lingkaran konsentrik medan magnet di sekitarnya. Atur arus dan amati kerapatan panah meningkat; balikkan arah arus dan semua panah ikut berbalik. Aturan tangan kanan, terlihat.',
+    en: 'A wire carrying current generates concentric circles of magnetic field around it. Move a probe and compare the field at different distances and currents.',
+    id: 'Kawat berarus menghasilkan lingkaran konsentrik medan magnet di sekitarnya. Geser sensor dan bandingkan medan pada jarak dan arus yang berbeda.',
   },
   details: () => import('./details.js'),
+  hasLab: true,
   topics: ['electromagnetism', 'magnetism'],
   grade: [10, 11, 12],
   load: () => import('./sim.js'),

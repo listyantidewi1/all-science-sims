@@ -417,7 +417,7 @@ export function mount(rootEl) {
     { en: 'Gear 1, on the motor', id: 'Roda gigi 1, pada motor' }, { en: 'Gear 2, in the middle', id: 'Roda gigi 2, di tengah' }, { en: 'Gear 3, with the rope', id: 'Roda gigi 3, dengan gulungan tali' },
   ].map((label, i) => slider({ label, key: `gear-${i + 1}-teeth`, min: 8, max: 60, step: 1, value: START.teeth[i], format: (v) => T(`${v} teeth`, `${v} gigi`), onInput: (v) => { state.teeth[i] = v; ground(); refit(); } }));
   const speedS = slider({ label: { en: 'Motor speed (turns per minute)', id: 'Kecepatan motor (putaran per menit)' }, key: 'input-speed-rpm', min: 10, max: 90, step: 1, value: START.rpm, format: (v) => `${v} rpm`, onInput: (v) => { state.rpm = v; dirty = true; } });
-  const motorS = slider({ label: { en: 'Motor strength (torque)', id: 'Kekuatan motor (torsi)' }, key: 'input-torque-n-m', min: 0.5, max: 3, step: 0.5, value: START.motor, format: (v) => `${v.toFixed(1)} N·m`, onInput: (v) => { state.motor = v; ground(); } });
+  const motorS = slider({ label: { en: 'Motor strength (torque)', id: 'Kekuatan motor (torsi)' }, key: 'input-torque-n-m', min: 0.5, max: 3, step: 0.5, value: START.motor, format: (v) => `${num(v, 1)} N·m`, onInput: (v) => { state.motor = v; ground(); } });
   const numbersT = toggle({ label: { en: 'Show ratio, speed and torque', id: 'Tampilkan rasio, kecepatan, dan torsi' }, key: 'numbers', value: false, onChange: (v) => { state.numbers = v; dirty = true; } });
   const buttons = row(goB, againB), numbersR = row(numbersT);
 
@@ -433,13 +433,13 @@ export function mount(rootEl) {
     procedure: [
       { en: 'Press Start again. Set gear 3 to 12 teeth. Look for the heaviest load that the motor can lift: change the load and press “Start the motor”. When this load is at the top, press Record.', id: 'Tekan Mulai lagi. Atur roda gigi 3 ke 12 gigi. Cari beban terberat yang bisa diangkat motor: ubah beban dan tekan “Nyalakan motor”. Saat beban itu sudah di atas, tekan Catat.' },
       { en: 'Do the same with 24, 36 and 48 teeth on gear 3.', id: 'Lakukan hal yang sama dengan 24, 36, dan 48 gigi pada roda gigi 3.' },
-      { en: 'Set gear 3 back to 36 teeth and gear 2 to 48 teeth. Do it once more.', id: 'Kembalikan roda gigi 3 ke 36 gigi dan atur roda gigi 2 ke 48 gigi. Lakukan sekali lagi.' },
+      { en: 'Try 12–48–36. Put this row beside 12–24–36. Only the middle gear changed. Compare the motor turns and the heaviest load.', id: 'Coba 12–48–36. Sandingkan baris ini dengan 12–24–36. Hanya roda gigi tengah yang berubah. Bandingkan putaran motor dan beban terberatnya.' },
       { en: 'For every row, work out teeth of gear 3 ÷ teeth of gear 1. Compare it with motor turns and load.', id: 'Di setiap baris, hitung gigi roda 3 ÷ gigi roda 1. Bandingkan dengan putaran motor dan beban.' },
       { en: 'Tick “Show ratio, speed and torque” and check your result.', id: 'Centang “Tampilkan rasio, kecepatan, dan torsi” dan periksa hasilmu.' },
     ],
     columns: [
       { key: 'gears', label: { en: 'Teeth 1–2–3', id: 'Gigi 1–2–3' } },
-      { key: 'turns', label: { en: 'Turns', id: 'Putaran' }, format: (v) => v.toFixed(2) },
+      { key: 'turns', label: { en: 'Turns', id: 'Putaran' }, format: (v) => num(v, 2) },
       { key: 'load', label: { en: 'Load (kg)', id: 'Beban (kg)' } },
     ],
     conclude: {

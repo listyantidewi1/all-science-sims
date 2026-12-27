@@ -1,195 +1,123 @@
 import { createCanvas, loop } from '../../../lib/canvas.js';
-import { slider, select, toggle } from '../../../lib/controls.js';
-import { cssVar } from '../../../lib/color.js';
+import { slider, select, toggle, button, row } from '../../../lib/controls.js';
 import { labPanel } from '../../../lib/lab.js';
+import { num, tr } from '../../../i18n/index.js';
+import { stringTrial, DURATION } from './model.js';
 
-export function mount(rootEl) {
-  const canvasWrap = document.createElement('div');
-  rootEl.appendChild(canvasWrap);
-  const ctrlPanel = document.createElement('div');
-  ctrlPanel.className = 'sim-controls';
-  rootEl.appendChild(ctrlPanel);
+const T = (en, id) => tr({en,id});
+const fmt = v => num(v, 2);
 
-  const cv = createCanvas(canvasWrap, { aspect: 16 / 9 });
-
-  // Discrete string of N segments. Use a 1-D wave equation finite-difference simulation.
-  const N = 200;
-  const params = {
-    freq: 2.0,         // Hz drive
-    speed: 80,         // wave speed (in arbitrary string units)
-    damping: 0.001,
-    rightEnd: 'fixed', // 'fixed' | 'free'
-    showEnvelope: true,
-  };
-
-  const y = new Float32Array(N);
-  const yPrev = new Float32Array(N);
-  const yNext = new Float32Array(N);
-  const env = new Float32Array(N);
-  let t = 0;
-
-  function reset() {
-    y.fill(0); yPrev.fill(0); yNext.fill(0); env.fill(0);
-    t = 0;
-  }
-
-  function step(dt) {
-    // We integrate at a fixed sub-step for stability: c * dtSub <= dx
-    const dx = 1 / N;
-    const dtSub = Math.min(dt, 0.45 * dx / Math.max(params.speed * 0.02, 0.001));
-    let nSub = Math.max(1, Math.ceil(dt / dtSub));
-    nSub = Math.min(nSub, 50); // safety
-    const h = dt / nSub;
-    const c = params.speed * 0.02; // tame the speed
-    const C2 = (c * h / dx) ** 2;
-    for (let s = 0; s < nSub; s++) {
-      // drive at left end: sinusoidal source
-      y[0] = 0.4 * Math.sin(2 * Math.PI * params.freq * t);
-      // right end
-      if (params.rightEnd === 'fixed') {
-        y[N - 1] = 0;
-      } else {
-        // free end: zero slope (Neumann)
-        y[N - 1] = y[N - 2];
-      }
-      for (let i = 1; i < N - 1; i++) {
-        yNext[i] = (1 - params.damping) * (2 * y[i] - yPrev[i] + C2 * (y[i + 1] - 2 * y[i] + y[i - 1]));
-      }
-      yNext[0] = y[0];
-      yNext[N - 1] = y[N - 1];
-      yPrev.set(y);
-      y.set(yNext);
-      t += h;
-    }
-    // Update running envelope (max |y| over last ~1s)
-    for (let i = 0; i < N; i++) {
-      env[i] = Math.max(Math.abs(y[i]), env[i] * 0.995);
-    }
-  }
-
+export function mount(root) {
+  const stage = document.createElement('div'), controls = document.createElement('div');
+  controls.className = 'sim-controls';
+  root.append(stage, controls);
+  const cv = createCanvas(stage, {aspect: w => w < 500 ? 1.35 : 1.9});
+  cv.canvas.setAttribute('role','img');
+  const out = document.createElement('div');
+  out.className = 'sim-readout';
+  stage.append(out);
+  const p = {speed:80, freq:2, damping:0.001, rightEnd:'fixed', envelope:true};
+  let trial, elapsed, lastResize, running = false;
+  const endName = () => p.rightEnd === 'fixed' ? T('Fixed','Terikat') : T('Free','Bebas');
   function draw() {
-    const ctx = cv.ctx;
-    const W = cv.width, H = cv.height;
-    ctx.clearRect(0, 0, W, H);
-    const padX = 30, padY = 30;
-    const stringW = W - padX * 2;
-    const cy = H / 2;
-    const amp = (H / 2) - padY;
-
-    // baseline
-    ctx.strokeStyle = 'rgba(120,130,150,0.3)';
-    ctx.lineWidth = 1;
-    ctx.beginPath();
-    ctx.moveTo(padX, cy);
-    ctx.lineTo(padX + stringW, cy);
-    ctx.stroke();
-
-    // envelope
-    if (params.showEnvelope) {
-      ctx.fillStyle = 'rgba(59,130,246,0.10)';
-      ctx.beginPath();
-      ctx.moveTo(padX, cy);
-      for (let i = 0; i < N; i++) {
-        const x = padX + (i / (N - 1)) * stringW;
-        ctx.lineTo(x, cy - env[i] * amp * 1.2);
-      }
-      for (let i = N - 1; i >= 0; i--) {
-        const x = padX + (i / (N - 1)) * stringW;
-        ctx.lineTo(x, cy + env[i] * amp * 1.2);
-      }
-      ctx.closePath();
-      ctx.fill();
+    lastResize = cv.resizes;
+    const {width:W,height:H,ctx} = cv;
+    const mid = H/2, pad = 32, max = Math.max(2, Math.ceil(trial.peak));
+    const X = i => pad + i*(W-2*pad)/(trial.y.length-1);
+    const Y = v => mid - v*(mid-40)/max;
+    ctx.fillStyle = '#0b1220'; ctx.fillRect(0,0,W,H);
+    ctx.font = '13px system-ui'; ctx.fillStyle = '#dbeafe';
+    ctx.textAlign = 'left'; ctx.fillText(T('Driver','Penggetar'),12,21);
+    ctx.textAlign = 'right'; ctx.fillText(endName(),W-12,21);
+    for (let i=0;i<=4;i++) {
+      const x = pad+(W-2*pad)*i/4;
+      ctx.fillStyle='#334155'; ctx.fillRect(x,32,1,H-64);
+      ctx.fillStyle='#dbeafe'; ctx.textAlign='center'; ctx.fillText(num(i/4)+' m',x,H-10);
     }
-
-    // string
-    ctx.strokeStyle = cssVar('--subj-physics', '#3b82f6');
-    ctx.lineWidth = 2.5;
-    ctx.beginPath();
-    for (let i = 0; i < N; i++) {
-      const x = padX + (i / (N - 1)) * stringW;
-      const yi = cy - y[i] * amp * 1.2;
-      if (i === 0) ctx.moveTo(x, yi); else ctx.lineTo(x, yi);
+    ctx.fillStyle='#64748b';ctx.fillRect(pad,mid,W-2*pad,1);
+    if (p.envelope) {
+      ctx.fillStyle='#38bdf83d';ctx.beginPath();
+      trial.envelope.forEach((v,i)=>ctx.lineTo(X(i),Y(v)));
+      for(let i=trial.envelope.length-1;i>=0;i--)ctx.lineTo(X(i),Y(-trial.envelope[i]));
+      ctx.closePath();ctx.fill();
     }
-    ctx.stroke();
-
-    // end indicators
-    ctx.fillStyle = cssVar('--color-fg', '#0b1220');
-    ctx.fillRect(padX - 4, cy - 14, 4, 28); // driver end
-    if (params.rightEnd === 'fixed') {
-      ctx.fillRect(padX + stringW, cy - 14, 4, 28);
-    } else {
-      ctx.beginPath();
-      ctx.arc(padX + stringW + 6, cy, 6, 0, Math.PI * 2);
-      ctx.fill();
+    ctx.strokeStyle='#7dd3fc';ctx.lineWidth=2.5;ctx.beginPath();
+    trial.y.forEach((v,i)=>ctx.lineTo(X(i),Y(v)));ctx.stroke();
+    ctx.fillStyle='#facc15';ctx.beginPath();ctx.arc(pad,Y(trial.y[0]),5,0,Math.PI*2);ctx.fill();
+    if (p.rightEnd==='fixed') ctx.fillRect(W-pad-3,mid-10,6,20);
+    else {
+      ctx.beginPath();ctx.arc(W-pad,Y(trial.y.at(-1)),6,0,Math.PI*2);
+      ctx.strokeStyle='#facc15';ctx.stroke();
     }
-
-    ctx.fillStyle = 'rgba(120,130,150,0.95)';
-    ctx.font = '13px system-ui, -apple-system, Roboto, sans-serif';
-    // Predicted resonant frequencies for a fixed-fixed string of length L=1, c=params.speed*0.02:
-    // f_n = n * c / (2L). For fixed-free: f_n = (2n-1) * c / (4L).
-    const c = params.speed * 0.02;
-    const fundamentals = params.rightEnd === 'fixed' ? c / 2 : c / 4;
-    ctx.fillText(`Drive: ${params.freq.toFixed(2)} Hz   ·   Fundamental ≈ ${fundamentals.toFixed(2)} Hz`, 12, 18);
+    const lines = [
+      't = '+fmt(trial.time)+' s · v = '+fmt(p.speed*0.02)+' m/s · f = '+fmt(p.freq)+' Hz',
+      T('Vertical scale','Skala vertikal')+' ±'+num(max)+' mm',
+      trial.rms === null ? T('Measure over seconds 4–6.', 'Ukur dari detik ke-4 hingga ke-6.')
+        : 'RMS = '+num(trial.rms,3)+' mm · '+T('Ideal fundamental','Frekuensi dasar ideal')+' = '+fmt(trial.fundamental)+' Hz',
+    ];
+    out.replaceChildren(...lines.map(text=>{const el=document.createElement('p');el.textContent=text;return el;}));
+    cv.canvas.setAttribute('aria-label', T('One-metre string. Right end ','Tali satu meter. Ujung kanan ') + endName()+'. '+lines.join('. '));
   }
-
-  // controls
-  const freqS = slider({
-    label: 'Drive frequency (Hz)', min: 0.1, max: 10, step: 0.05, value: params.freq, format: (v) => v.toFixed(2),
-    onInput: (v) => { params.freq = v; },
-  });
-  const spdS = slider({
-    label: 'Wave speed (stands in for tension)', key: 'wave-speed', min: 20, max: 200, step: 1, value: params.speed,
-    onInput: (v) => { params.speed = v; reset(); },
-  });
-  const dampS = slider({
-    label: 'Damping', min: 0, max: 0.02, step: 0.001, value: params.damping, format: (v) => v.toFixed(3),
-    onInput: (v) => { params.damping = v; },
-  });
-  const endSel = select({
-    label: 'Right end',
-    options: [
-      { value: 'fixed', label: 'Fixed (node)' },
-      { value: 'free',  label: 'Free (antinode)' },
-    ],
-    value: params.rightEnd,
-    onChange: (v) => { params.rightEnd = v; reset(); },
-  });
-  const envT = toggle({ label: 'Show envelope', value: params.showEnvelope, onChange: (v) => { params.showEnvelope = v; } });
-
-  ctrlPanel.append(freqS.el, spdS.el, dampS.el, endSel.el, envT.el);
-
-  // Lab — find the resonant (standing-wave) frequencies of a fixed-fixed string.
+  function sync() {
+    play.label = running ? T('Pause','Jeda') : T('Play','Jalankan');
+    draw();
+  }
+  function reset() {
+    trial = stringTrial(p);
+    elapsed = 0;
+    running = false;
+    sync();
+  }
+  function change(key,value) { p[key]=value; reset(); }
+  const play = button({label:T('Play','Jalankan'),primary:true,onClick(){
+    if (trial.rms !== null) reset();
+    running = !running;
+    sync();
+  }});
+  const finish = button({label:T('Run to 6 s','Jalankan hingga 6 s'),onClick(){
+    trial.advanceTo(DURATION); running=false; sync();
+  }});
+  const frequency = slider({label:{en:'Drive frequency (Hz)',id:'Frekuensi penggetar (Hz)'},min:0.1,max:10,step:0.05,value:p.freq,format:fmt,onInput:v=>change('freq',v)});
+  const speed = slider({label:{en:'Wave speed (m/s)',id:'Kelajuan gelombang (m/s)'},key:'wave-speed',min:20,max:200,step:1,value:p.speed,format:v=>fmt(v*0.02),onInput:v=>change('speed',v)});
+  const damping = slider({label:{en:'Damping γ (1/s)',id:'Redaman γ (1/s)'},key:'damping',min:0,max:0.02,step:0.001,value:p.damping,format:v=>num(v*100,1),onInput:v=>change('damping',v)});
+  const end = select({label:{en:'Right end',id:'Ujung kanan'},value:p.rightEnd,options:[
+    {value:'fixed',label:{en:'Fixed',id:'Terikat'}},{value:'free',label:{en:'Free',id:'Bebas'}},
+  ],onChange:v=>change('rightEnd',v)});
+  const envelope = toggle({label:{en:'Show envelope',id:'Tampilkan selubung'},value:true,onChange:v=>{p.envelope=v;draw();}});
+  const note = document.createElement('p');
+  note.textContent = T(
+    'The driver moves ±1 mm. Shading tracks the largest displacement so far. The vertical scale adjusts. Compare RMS, the root mean square displacement across the string over the last two seconds. Each setting starts a fresh trial.',
+    'Penggetar bergerak ±1 mm. Arsiran menunjukkan simpangan terbesar sejauh ini. Skala vertikal menyesuaikan. Bandingkan RMS, akar rata-rata kuadrat simpangan sepanjang tali selama dua detik terakhir. Setiap perubahan pengaturan memulai percobaan baru.'
+  );
   const lab = labPanel({
-    title: 'Standing waves lab — find the harmonics',
-    filename: 'waves-on-string-lab.csv',
-    columns: [
-      { key: 'speed', label: 'wave speed', format: (v) => v.toFixed(0) },
-      { key: 'end',   label: 'right end' },
-      { key: 'freq',  label: 'drive freq (Hz)', format: (v) => v.toFixed(2) },
-      { key: 'pred_n', label: 'nearest n', format: (v) => v.toFixed(0) },
-      { key: 'pred_f', label: 'predicted f_n', format: (v) => v.toFixed(2) },
+    title:{en:'Which drive gives the strongest response?',id:'Frekuensi mana yang memberi respons terbesar?'},
+    filename:'string-response.csv',
+    predict:{en:'Which frequency gives the largest RMS? Will the same choice win when you free the right end?',id:'Frekuensi mana yang memberi RMS terbesar? Apakah pilihanmu tetap sama jika ujung kanan dibebaskan?'},
+    procedure:[
+      {en:'Fix the right end. Set speed to 1.60 m/s and damping to 0.1 per second.',id:'Ikat ujung kanan. Atur kelajuan 1,60 m/s dan redaman 0,1 per detik.'},
+      {en:'Try 0.40, 0.60, 0.80 and 1.00 Hz. Run to 6 s and record each trial.',id:'Coba 0,40 lalu 0,60 lalu 0,80 dan 1,00 Hz. Jalankan hingga 6 s dan catat setiap percobaan.'},
+      {en:'Free the right end. Repeat the four trials without changing the speed or damping.',id:'Bebaskan ujung kanan. Ulangi keempat percobaan dengan kelajuan dan redaman yang sama.'},
     ],
-    procedure: [
-      'Fixed-fixed end. Damping = 0. Sweep drive frequency until amplitude maxes out.',
-      'That\'s f₁ (fundamental). Record. Predicted: c/(2L) with L = 1, c = speed × 0.02.',
-      'Find f₂, f₃, f₄ — they should be 2, 3, 4× the fundamental.',
-      'Switch to free end. Resonances now at (2n−1)·c/(4L) — odd harmonics only.',
-      'Verify: with free end, no resonance at 2× the fundamental.',
+    conclude:{en:'Cite the highest RMS for each end and its frequency. Why is a six-second comparison only an estimate of resonance?',id:'Sebutkan RMS tertinggi untuk tiap ujung beserta frekuensinya. Mengapa perbandingan enam detik hanya memberi perkiraan resonansi?'},
+    columns:[
+      {key:'end',label:{en:'End',id:'Ujung'}},{key:'speed',label:'v (m/s)',format:fmt},
+      {key:'gamma',label:'γ (1/s)',format:v=>num(v,1)},{key:'freq',label:'f (Hz)',format:fmt},
+      {key:'rms',label:'RMS (mm)',format:v=>num(v,3)},{key:'f1',label:'f₁ (Hz)',format:fmt},
     ],
-    predict: 'For a fixed-fixed string at c=80, what is f₁? f₂? Now switch to free end — what changes?',
-    source: () => {
-      const c = params.speed * 0.02;
-      const f1 = params.rightEnd === 'fixed' ? c / 2 : c / 4;
-      const ratio = params.freq / f1;
-      const n = Math.round(params.rightEnd === 'fixed' ? ratio : (ratio + 1) / 2);
-      const pred_f = params.rightEnd === 'fixed' ? n * f1 : (2 * n - 1) * (c / 4);
-      return { speed: params.speed, end: params.rightEnd, freq: params.freq, pred_n: n, pred_f };
+    graph:{x:'freq',y:'rms'},
+    source(){
+      if (trial.rms === null) throw new Error(T('Run to 6 s first.', 'Jalankan hingga 6 s dahulu.'));
+      return {end:endName(),speed:p.speed*0.02,gamma:p.damping*100,freq:p.freq,rms:trial.rms,f1:trial.fundamental};
     },
   });
-  ctrlPanel.appendChild(lab.el);
-
-  const animator = loop((dt) => { step(dt); draw(); });
-  animator.start();
-
-  return () => { animator.stop(); cv.destroy(); };
+  controls.append(frequency.el,speed.el,damping.el,end.el,envelope.el,row(play,finish,button({label:T('Reset','Ulangi'),onClick:reset})),note,lab.el);
+  reset();
+  const animation = loop(dt=>{
+    if (!running) { if (cv.resizes!==lastResize) draw(); return; }
+    elapsed+=dt;
+    trial.advanceTo(elapsed);
+    if (trial.rms !== null) { running=false; sync(); } else draw();
+  });
+  animation.start();
+  return ()=>{animation.stop();cv.destroy();};
 }

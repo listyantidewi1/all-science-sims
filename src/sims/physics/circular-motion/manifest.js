@@ -3,8 +3,8 @@ export default {
   subject: 'physics',
   title: { en: 'Uniform Circular Motion', id: 'Gerak Melingkar Beraturan' },
   description: {
-    en: 'Whirl a mass on a string and observe its perpendicular velocity and inward centripetal force vectors. Cut the string at any moment to see it fly straight along the tangent — not outward.',
-    id: 'Putar sebuah benda yang terikat tali dan amati vektor kecepatan singgung serta gaya sentripetal ke pusat. Putus tali kapan saja untuk melihat benda meluncur lurus searah garis singgung — bukan terlempar ke luar.',
+    en: 'Compare a puck’s speed, orbit radius and inward force. Predict its path before cutting the string.',
+    id: 'Bandingkan laju benda, jari-jari lintasan, dan gaya ke pusat. Perkirakan lintasannya sebelum kamu memutus tali.',
   },
   details: () => import('./details.js'),
   hasLab: true,

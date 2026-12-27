@@ -14,16 +14,14 @@ export default {
   },
   tryThis: {
     en: [
-      'Friction off, m = 2 kg. Run with F = 10 N, then F = 20 N. Compare the dot spacing on the ticker tape.',
-      'Keep F = 20 N and raise the mass to 8 kg. How much flatter is the v–t line?',
-      'Turn friction on, set m = 5 kg and F = 8 N. Watch the arrows: why is F_net zero? Then raise F slowly.',
-      'Press Pause halfway through a run and read v and t. Does v ÷ t equal the acceleration in the formula box?',
+      "With friction off, compare 10 and 20 N on a 2 kg cart from rest. Which tape has wider gaps after one second?",
+      "Set 4 kg and 5 N with friction on. Does the cart move? Find the smallest whole-number push that starts it.",
+      "Push the 4 kg cart with 20 N and friction on. While it is moving, reduce the push to zero. Can velocity be positive while the slope is negative?",
     ],
     id: [
-      'Gesekan mati, m = 2 kg. Jalankan dengan F = 10 N, lalu F = 20 N. Bandingkan jarak titik pada pita ketik.',
-      'Tahan F = 20 N dan naikkan massa ke 8 kg. Seberapa lebih landai garis v–t?',
-      'Nyalakan gesekan, atur m = 5 kg dan F = 8 N. Perhatikan panahnya: mengapa F_net nol? Lalu naikkan F perlahan.',
-      'Tekan Jeda di tengah jalan dan baca v dan t. Apakah v ÷ t sama dengan percepatan di kotak rumus?',
+      "Matikan gesekan. Bandingkan dorongan 10 dan 20 N pada kereta 2 kg dari keadaan diam. Pita mana yang jarak titiknya lebih lebar setelah satu detik?",
+      "Atur 4 kg dan 5 N dengan gesekan aktif. Apakah kereta bergerak? Cari dorongan terkecil dalam bilangan bulat newton yang membuatnya bergerak.",
+      "Dorong kereta 4 kg dengan 20 N dan gesekan aktif. Saat bergerak, ubah dorongan menjadi nol. Bisakah kecepatan positif saat kemiringan grafik negatif?",
     ],
   },
 
@@ -32,13 +30,13 @@ export default {
       en: [
         'A force is a push or a pull, measured in newtons (N). Forces change motion: a net force makes an object speed up, slow down or change direction. Acceleration is the rate at which velocity changes, a = Δv / Δt, measured in metres per second per second (m/s²). An acceleration of 2 m/s² means the speed grows by 2 m/s every second.',
         'Newton\'s second law links the two: the acceleration of an object is proportional to the net force on it and inversely proportional to its mass, a = F_net / m, often written F_net = m·a. Doubling the push doubles the acceleration; doubling the mass halves it. The sim\'s cart obeys exactly this rule, and the formula box shows the numbers: with F_net = 10 N and m = 2 kg, a = 5 m/s².',
-        'The net force is the sum of all forces. Friction acts backwards along the track, so F_net = F − f. In the sim friction is modelled as f = μ·m·g with μ = 0.2: a 5 kg cart feels f = 0.2 × 5 × 9.8 = 9.8 N. If the push is smaller than that, static friction simply matches it and the cart stays still with F_net = 0. Once the push exceeds f, the leftover force accelerates the cart.',
+        'The net force is the sum of all forces. Friction acts backwards along the track, so F_net = F − f. In the sim friction is modelled as f = μ·m·g with μ = 0.2: a moving 5 kg cart feels f = 0.2 × 5 × 9.8 = 9.8 N. If the push is smaller than that, static friction simply matches it and the cart stays still with F_net = 0. Once the push exceeds f, the leftover force accelerates the cart.',
         'Two tools let you measure acceleration like a physicist. The ticker tape prints a dot every 0.1 s; equal spacing means constant speed, growing spacing means acceleration, and the speed in any interval is Δx / 0.1 s. The velocity–time graph plots the speed at each tick; for constant acceleration it is a straight line whose slope Δv / Δt is the acceleration. Compare the measured slope with F_net / m: they should agree.',
       ],
       id: [
         'Gaya adalah dorongan atau tarikan, diukur dalam newton (N). Gaya mengubah gerak: gaya total membuat benda bertambah cepat, melambat atau berubah arah. Percepatan adalah laju perubahan kecepatan, a = Δv / Δt, diukur dalam meter per sekon per sekon (m/s²). Percepatan 2 m/s² berarti kelajuan bertambah 2 m/s tiap sekon.',
         'Hukum II Newton menghubungkan keduanya: percepatan benda sebanding dengan gaya total yang bekerja padanya dan berbanding terbalik dengan massanya, a = F_net / m, sering ditulis F_net = m·a. Menggandakan dorongan menggandakan percepatan; menggandakan massa membagi dua percepatan. Kereta di simulasi mengikuti aturan ini dengan tepat, dan kotak rumus menampilkan angkanya: dengan F_net = 10 N dan m = 2 kg, a = 5 m/s².',
-        'Gaya total adalah jumlah semua gaya. Gesekan bekerja ke belakang sepanjang lintasan, sehingga F_net = F − f. Di simulasi gesekan dimodelkan sebagai f = μ·m·g dengan μ = 0,2: kereta 5 kg merasakan f = 0,2 × 5 × 9,8 = 9,8 N. Jika dorongan lebih kecil dari itu, gesekan statis mengimbanginya dan kereta tetap diam dengan F_net = 0. Begitu dorongan melebihi f, sisa gayanya mempercepat kereta.',
+        'Gaya total adalah jumlah semua gaya. Gesekan bekerja ke belakang sepanjang lintasan, sehingga F_net = F − f. Di simulasi gesekan dimodelkan sebagai f = μ·m·g dengan μ = 0,2: kereta 5 kg yang bergerak mengalami f = 0,2 × 5 × 9,8 = 9,8 N. Jika dorongan lebih kecil dari itu, gesekan statis mengimbanginya dan kereta tetap diam dengan F_net = 0. Begitu dorongan melebihi f, sisa gayanya mempercepat kereta.',
         'Dua alat memungkinkanmu mengukur percepatan seperti fisikawan. Pita ketik mencetak titik tiap 0,1 s; jarak yang sama berarti kelajuan tetap, jarak yang membesar berarti percepatan, dan kelajuan pada tiap selang adalah Δx / 0,1 s. Grafik kecepatan–waktu memplot kelajuan di tiap ketikan; untuk percepatan tetap grafiknya garis lurus dengan kemiringan Δv / Δt sama dengan percepatan. Bandingkan kemiringan terukur dengan F_net / m: keduanya seharusnya sama.',
       ],
     },
@@ -155,16 +153,84 @@ export default {
     questions: {
       en: [
         { q: 'A 4 kg cart is pushed with 20 N and there is no friction. What is its acceleration, and how fast is it moving after 2 s?', a: 'a = F/m = 20 N / 4 kg = 5 m/s². After 2 s, v = a·t = 10 m/s.' },
-        { q: 'The same 20 N push is applied to a 4 kg cart with friction on (μ = 0.2). Find f, F_net and a.', a: 'f = μ·m·g = 0.2 × 4 × 9.8 = 7.84 N; F_net = 20 − 7.84 = 12.16 N; a = 12.16 / 4 ≈ 3.0 m/s².' },
+        { q: 'The same 20 N push is applied to a 4 kg cart with friction on (μ = 0.2). Find f, F_net and a.', a: 'f = μ·m·g = 0.2 × 4 × 9.8 = 7.84 N; F_net = 20 − 7.84 = 12.16 N; a = 12.16 / 4 = 3.04 m/s².' },
         { q: 'On the ticker tape two neighbouring gaps are 0.30 m and 0.35 m. What is the acceleration?', a: 'Speeds are 3.0 m/s and 3.5 m/s in successive 0.1 s intervals, so a = Δv/Δt = 0.5 / 0.1 = 5 m/s².' },
         { q: 'Two carts have the same v–t graph but one has twice the mass. What can you say about the net forces?', a: 'Same slope means the same acceleration, so the heavier cart must have twice the net force (F_net = m·a).' },
       ],
       id: [
         { q: 'Kereta 4 kg didorong dengan 20 N tanpa gesekan. Berapa percepatannya, dan berapa kelajuannya setelah 2 s?', a: 'a = F/m = 20 N / 4 kg = 5 m/s². Setelah 2 s, v = a·t = 10 m/s.' },
-        { q: 'Dorongan 20 N yang sama diberikan pada kereta 4 kg dengan gesekan menyala (μ = 0,2). Tentukan f, F_net dan a.', a: 'f = μ·m·g = 0,2 × 4 × 9,8 = 7,84 N; F_net = 20 − 7,84 = 12,16 N; a = 12,16 / 4 ≈ 3,0 m/s².' },
+        { q: 'Dorongan 20 N yang sama diberikan pada kereta 4 kg dengan gesekan menyala (μ = 0,2). Tentukan f, F_net dan a.', a: 'f = μ·m·g = 0,2 × 4 × 9,8 = 7,84 N; F_net = 20 − 7,84 = 12,16 N; a = 12,16 / 4 = 3.04 m/s².' },
         { q: 'Pada pita ketik dua jarak titik yang berdekatan adalah 0,30 m dan 0,35 m. Berapa percepatannya?', a: 'Kelajuannya 3,0 m/s dan 3,5 m/s pada selang 0,1 s berurutan, sehingga a = Δv/Δt = 0,5 / 0,1 = 5 m/s².' },
         { q: 'Dua kereta mempunyai grafik v–t yang sama tetapi massanya berbeda dua kali. Apa yang bisa kamu simpulkan tentang gaya totalnya?', a: 'Kemiringan sama berarti percepatan sama, sehingga kereta yang lebih berat harus mendapat gaya total dua kali lebih besar (F_net = m·a).' },
       ],
+    },
+    quiz: {
+      en: [
+        {q:'Start a 4 kg cart from rest at 5 N with friction on. What friction force does the display show?', options:[
+          {text:'5 N',right:true,why:'The cart stays at rest. Friction balances this push.'},
+          {text:'7.84 N',why:'That is the maximum static friction here. Compare it with the smaller push.'},
+          {text:'0 N',why:'Zero net force can result from two forces cancelling.'},
+        ]},
+        {q:'A graph rises from 2 to 5 m/s in 1.5 s. What is the acceleration?', options:[
+          {text:'3 m/s²',why:'3 m/s is the change in velocity. Divide by the time interval.'},
+          {text:'2 m/s²',right:true,why:'The slope is (5 − 2) ÷ 1.5 = 2 m/s².'},
+          {text:'3.33 m/s²',why:'Dividing the final velocity by time ignores the initial velocity.'},
+        ]},
+        {q:'Two sleds accelerate equally. One has three times the mass. What net force does it need?',options:[
+          {text:'The same force',why:'Equal acceleration alone does not guarantee equal force. Compare the masses.'},
+          {text:'One third as much',why:'A smaller net force on a heavier sled would give a smaller acceleration.'},
+          {text:'Three times as much',right:true,why:'At the same acceleration, ΣF = ma scales with mass.'},
+        ]},
+      ],
+      id: [
+        {q:'Jalankan kereta 4 kg dari diam dengan 5 N dan gesekan aktif. Berapa gaya gesek yang kamu baca?', options:[
+          {text:'5 N',right:true,why:'Kereta tetap diam. Gesekan mengimbangi dorongan ini.'},
+          {text:'7,84 N',why:'Itu batas gesekan statis. Bandingkan dengan dorongan yang lebih kecil.'},
+          {text:'0 N',why:'Gaya total bisa nol karena dua gaya saling mengimbangi.'},
+        ]},
+        {q:'Grafik naik dari 2 menjadi 5 m/s dalam 1,5 s. Berapa percepatannya?', options:[
+          {text:'3 m/s²',why:'3 m/s adalah perubahan kecepatan. Bagi dengan selang waktu.'},
+          {text:'2 m/s²',right:true,why:'Kemiringannya (5 − 2) ÷ 1,5 = 2 m/s².'},
+          {text:'3,33 m/s²',why:'Membagi kecepatan akhir dengan waktu mengabaikan kecepatan awal.'},
+        ]},
+        {q:'Dua kereta luncur memiliki percepatan sama. Massa salah satunya tiga kali lipat. Berapa gaya total yang diperlukan kereta itu?',options:[
+          {text:'Sama besar',why:'Percepatan sama belum tentu berarti gaya sama. Bandingkan massanya.'},
+          {text:'Sepertiga',why:'Gaya total lebih kecil pada kereta lebih berat akan menghasilkan percepatan lebih kecil.'},
+          {text:'Tiga kali lipat',right:true,why:'Pada percepatan sama, ΣF = ma sebanding dengan massa.'},
+        ]},
+      ],
+    },
+    teacher: {
+      en: {
+        goal:'Use the slope of a velocity graph to test a claim about net force and mass.',
+        time:'20 minutes',
+        before:'Ask pupils to sketch two velocity graphs for equal pushes on different masses.',
+        during:'Compare rows only while the push and friction setting stay the same. Ask which force the orange arrow represents.',
+        after:'Discuss why a cart can move to the right while its acceleration points left.',
+        answers:[
+          'At 20 N without friction, 1, 2, 4 and 8 kg give 20, 10, 5 and 2.5 m/s². Each doubling halves the slope.',
+          'At 2 kg without friction, 10 and 20 N give 5 and 10 m/s². The second tape has wider gaps at the same time.',
+          'At 4 kg the limit is 7.84 N. Friction matches 5 N. The smallest whole push that starts the cart is 8 N.',
+          'At 20 N with friction the slope is 3.04 m/s². Removing the push gives −1.96 m/s² until the cart stops, if the track is long enough.',
+        ],
+        listen:'If pupils say friction always equals μmg, compare the actual and limiting forces at 5 N.',
+        oneDevice:'One group reads changes in velocity, another reads elapsed time. Compare their slope with the recorded value.',
+      },
+      id: {
+        goal:'Gunakan kemiringan grafik kecepatan untuk menguji dugaan tentang gaya total dan massa.',
+        time:'20 menit',
+        before:'Minta siswa menggambar perkiraan grafik kecepatan dua massa yang mendapat dorongan sama.',
+        during:'Bandingkan baris dengan dorongan dan pengaturan gesekan yang sama. Tanyakan gaya yang diwakili panah jingga.',
+        after:'Bahas mengapa kereta bisa bergerak ke kanan sementara percepatannya ke kiri.',
+        answers:[
+          'Pada 20 N tanpa gesekan, massa 1, 2, 4 dan 8 kg menghasilkan 20, 10, 5 dan 2,5 m/s². Saat massa berlipat dua, kemiringan menjadi separuh.',
+          'Pada 2 kg tanpa gesekan, 10 dan 20 N menghasilkan 5 dan 10 m/s². Pada waktu sama jarak titik pita kedua lebih lebar.',
+          'Pada 4 kg batasnya 7,84 N. Gesekan mengimbangi dorongan 5 N. Dorongan bulat terkecil untuk mulai bergerak adalah 8 N.',
+          'Pada 20 N dengan gesekan, kemiringannya 3,04 m/s². Saat dorongan dihilangkan, percepatan menjadi −1,96 m/s² hingga berhenti jika lintasan cukup panjang.',
+        ],
+        listen:'Jika siswa selalu memakai μmg, bandingkan gaya gesek yang bekerja dan batasnya pada dorongan 5 N.',
+        oneDevice:'Satu kelompok membaca perubahan kecepatan, kelompok lain membaca selang waktu. Bandingkan kemiringan hasil hitung mereka dengan catatan.',
+      },
     },
   },
 };

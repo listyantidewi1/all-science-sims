@@ -1,3 +1,4 @@
+import { tr } from '../../../i18n/index.js';
 import { slider, button, row } from '../../../lib/controls.js';
 
 const SAMPLES = {
@@ -66,17 +67,18 @@ export function mount(rootEl) {
   rootEl.appendChild(ctrlPanel);
 
   const sourceLabel = document.createElement('label');
-  sourceLabel.textContent = 'Source text';
+  sourceLabel.textContent = tr({ en: 'Source text', id: 'Teks sumber' });
   sourceLabel.style.cssText = 'font-size:var(--type-sm);color:var(--color-muted);font-weight:600';
   stage.appendChild(sourceLabel);
 
   const source = document.createElement('textarea');
+  sourceLabel.htmlFor = source.id = 'markov-source';
   source.value = SAMPLES.shakespeare;
   source.style.cssText = 'width:100%;height:140px;font-family:var(--font-mono);font-size:13px;padding:10px 12px;border:1px solid var(--color-border);border-radius:8px;background:var(--color-surface-2);color:var(--color-fg);margin:6px 0 var(--space-3);resize:vertical';
   stage.appendChild(source);
 
   const outLabel = document.createElement('label');
-  outLabel.textContent = 'Generated text';
+  outLabel.textContent = tr({ en: 'Generated text', id: 'Teks hasil' });
   outLabel.style.cssText = 'font-size:var(--type-sm);color:var(--color-muted);font-weight:600';
   stage.appendChild(outLabel);
 

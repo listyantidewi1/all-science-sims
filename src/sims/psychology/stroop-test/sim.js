@@ -1,175 +1,184 @@
 import { createCanvas, loop } from '../../../lib/canvas.js';
 import { select, button, row } from '../../../lib/controls.js';
 import { labPanel } from '../../../lib/lab.js';
+import { tr, num } from '../../../i18n/index.js';
 
-const COLORS = [
-  { name: 'RED',    hex: '#ef4444' },
-  { name: 'BLUE',   hex: '#0ea5e9' },
-  { name: 'GREEN',  hex: '#10b981' },
-  { name: 'YELLOW', hex: '#fbbf24' },
-  { name: 'PURPLE', hex: '#a855f7' },
+const L = (en, id) => ({ en, id });
+const colors = [
+  [L('RED', 'MERAH'), '#ff6363'],
+  [L('BLUE', 'BIRU'), '#45afff'],
+  [L('GREEN', 'HIJAU'), '#3cde96'],
+  [L('YELLOW', 'KUNING'), '#ffdb54'],
+  [L('PURPLE', 'UNGU'), '#c18bff'],
 ];
+const modes = {
+  incongruent: L('Incongruent', 'Tak kongruen'),
+  congruent: L('Congruent', 'Kongruen'),
+  mixed: L('Mixed', 'Campuran'),
+};
 
-export function mount(rootEl) {
-  const canvasWrap = document.createElement('div');
-  rootEl.appendChild(canvasWrap);
-  const ctrlPanel = document.createElement('div');
-  ctrlPanel.className = 'sim-controls';
-  rootEl.appendChild(ctrlPanel);
-
-  const cv = createCanvas(canvasWrap, { aspect: 16 / 9 });
-
-  const params = { mode: 'incongruent' }; // congruent | incongruent | mixed
-  const state = {
-    word: null,         // current word (color name) and ink color
-    inkColor: null,
-    startTime: 0,
-    trials: [],         // {congruent, ms}
-  };
-
-  function nextTrial() {
-    const word = COLORS[Math.floor(Math.random() * COLORS.length)];
-    let ink;
-    if (params.mode === 'congruent') ink = word;
-    else if (params.mode === 'incongruent') {
-      do { ink = COLORS[Math.floor(Math.random() * COLORS.length)]; } while (ink === word);
-    } else {
-      ink = Math.random() < 0.5 ? word : COLORS[Math.floor(Math.random() * COLORS.length)];
-    }
-    state.word = word;
-    state.inkColor = ink;
-    state.startTime = performance.now();
-  }
-  nextTrial();
-
-  function answer(idx) {
-    if (state.inkColor === null) return;
-    const correct = COLORS[idx] === state.inkColor;
-    const ms = performance.now() - state.startTime;
-    if (correct) {
-      state.trials.push({ congruent: state.word === state.inkColor, ms });
-      nextTrial();
-    } else {
-      // wrong — flash but don't reset timer; just push a "wrong" entry
-      state.trials.push({ congruent: state.word === state.inkColor, ms, wrong: true });
-      nextTrial();
+// Balance ink colours within each condition, then shuffle the complete block.
+function block(mode) {
+  const cards = [];
+  for (const same of [true, false]) {
+    if (mode !== 'mixed' && same !== (mode === 'congruent')) continue;
+    for (let i = 0; i < 10; i++) {
+      const ink = i % colors.length;
+      const offset = same ? 0 : 1 + Math.floor(Math.random() * (colors.length - 1));
+      cards.push({ ink, word: (ink + offset) % colors.length, same });
     }
   }
-
-  function stats() {
-    const cong = state.trials.filter((t) => t.congruent && !t.wrong).map((t) => t.ms);
-    const incong = state.trials.filter((t) => !t.congruent && !t.wrong).map((t) => t.ms);
-    const avg = (a) => a.length ? a.reduce((x, y) => x + y, 0) / a.length : null;
-    return { congN: cong.length, incongN: incong.length, congAvg: avg(cong), incongAvg: avg(incong) };
+  for (let i = cards.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [cards[i], cards[j]] = [cards[j], cards[i]];
   }
+  return cards;
+}
 
-  function draw() {
-    const ctx = cv.ctx;
-    const W = cv.width, H = cv.height;
-    ctx.fillStyle = '#0b1220';
-    ctx.fillRect(0, 0, W, H);
+export function mount(root) {
+  const picture = document.createElement('div');
+  const panel = document.createElement('div');
+  panel.className = 'sim-controls';
+  root.append(picture, panel);
+  const cv = createCanvas(picture, { aspect: w => w < 460 ? 2 : 16 / 9 });
+  cv.canvas.setAttribute('role', 'img');
 
-    // Big word
-    if (state.word) {
-      ctx.fillStyle = state.inkColor.hex;
-      ctx.font = 'bold 90px system-ui, -apple-system, Roboto, sans-serif';
-      ctx.textAlign = 'center';
-      ctx.fillText(state.word.name, W / 2, H * 0.42);
-      ctx.textAlign = 'left';
-      ctx.fillStyle = 'rgba(120,130,150,0.7)';
-      ctx.font = '13px system-ui, -apple-system, Roboto, sans-serif';
-      ctx.textAlign = 'center';
-      ctx.fillText('Click the button matching the INK color (not the word)', W / 2, H * 0.55);
-      ctx.textAlign = 'left';
-    }
-
-    // Stats
-    const s = stats();
-    cv.readout(8, 8, 380, 70);
-    ctx.fillStyle = '#fff';
-    ctx.font = 'bold 13px ui-monospace, Menlo, Consolas, monospace';
-    ctx.fillText(`Trials: ${state.trials.length}    mode: ${params.mode}`, 16, 28);
-    ctx.font = '11px ui-monospace, Menlo, Consolas, monospace';
-    if (s.congN >= 3) {
-      ctx.fillStyle = '#10b981';
-      ctx.fillText(`Congruent  avg: ${s.congAvg.toFixed(0)} ms (n=${s.congN})`, 16, 48);
-    }
-    if (s.incongN >= 3) {
-      ctx.fillStyle = '#ef4444';
-      ctx.fillText(`Incongruent avg: ${s.incongAvg.toFixed(0)} ms (n=${s.incongN})`, 16, 64);
-    }
-    if (s.congN >= 3 && s.incongN >= 3) {
-      const slow = ((s.incongAvg - s.congAvg) / s.congAvg) * 100;
-      ctx.fillStyle = '#fbbf24';
-      ctx.fillText(`Stroop interference: +${slow.toFixed(1)}%`, 200, 64);
-    }
-  }
-
-  // controls — color buttons
-  const buttonRow = document.createElement('div');
-  buttonRow.className = 'ctrl-row';
-  for (let i = 0; i < COLORS.length; i++) {
-    const c = COLORS[i];
-    const b = document.createElement('button');
-    b.type = 'button';
-    b.className = 'btn';
-    b.textContent = c.name;
-    b.style.background = c.hex;
-    b.style.color = 'white';
-    b.style.border = 'none';
-    b.style.minWidth = '90px';
-    b.addEventListener('click', () => answer(i));
-    buttonRow.appendChild(b);
-  }
-  ctrlPanel.appendChild(buttonRow);
-
-  const modeSel = select({
-    label: 'Mode',
-    options: [
-      { value: 'incongruent', label: 'Incongruent (ink ≠ word)' },
-      { value: 'congruent',   label: 'Congruent (ink = word)' },
-      { value: 'mixed',       label: 'Mixed (random)' },
-    ],
-    value: params.mode,
-    onChange: (v) => { params.mode = v; },
+  let cards = [], trials = [], startTime = null, readyAt = 0;
+  const mode = select({
+    label: L('Mode', 'Jenis percobaan'), value: 'incongruent',
+    options: Object.entries(modes).map(([value, label]) => ({ value, label })),
+    onChange: reset,
   });
-  const resetB = button({ label: 'Reset trials', primary: true, onClick: () => { state.trials = []; } });
-  ctrlPanel.append(modeSel.el, row(resetB));
+  function reset() {
+    cards = [];
+    trials = [];
+    startTime = null;
+    start.el.disabled = false;
+    enableAnswers(false);
+  }
+  function enableAnswers(enabled) {
+    for (const b of buttons) b.el.disabled = !enabled;
+  }
+  const buttons = colors.map(([label, hex], i) => {
+    const b = button({ label, onClick: () => answer(i) });
+    b.el.style.cssText = 'background:' + hex + ';color:#081220;min-height:44px;font-weight:700';
+    return b;
+  });
+  const start = button({ label: L('Start block', 'Mulai sesi'), primary: true, onClick: () => {
+    keyboardIndex = start.el.matches(':focus-visible') ? 0 : null;
+    reset();
+    cards = block(mode.value);
+    start.el.disabled = true;
+    readyAt = performance.now() + 400;
+  } });
+  const clear = button({ label: L('Reset trials', 'Atur ulang'), onClick: reset });
+  const help = document.createElement('p');
+  help.textContent = tr(L(
+    'Choose the ink colour. Keep the same language and input method. If colours are hard to distinguish, explore the examples in Learn instead of comparing times.',
+    'Pilih warna tinta. Gunakan bahasa dan cara menjawab yang sama. Jika kamu sulit membedakan warna, pelajari contoh di bagian Belajar tanpa membandingkan waktu.'
+  ));
+  panel.append(row(...buttons), mode.el, row(start, clear), help);
+  reset();
 
-  // Lab — condition vs mean reaction time; the difference is the Stroop interference.
+  // Keep keyboard navigation in the answer row between cards.
+  let keyboardIndex = null;
+  panel.addEventListener('keydown', event => {
+    if (event.repeat && (event.key === 'Enter' || event.key === ' ')) event.preventDefault();
+    if (event.key === 'Tab') keyboardIndex = null;
+  });
+  function answer(i) {
+    if (startTime === null) return;
+    keyboardIndex = buttons[i].el.matches(':focus-visible') ? i : null;
+    const card = cards[trials.length];
+    const now = performance.now();
+    trials.push({ same: card.same, correct: i === card.ink, ms: now - startTime });
+    startTime = null;
+    readyAt = now + 300;
+    enableAnswers(false);
+    if (trials.length === cards.length) start.el.disabled = false;
+  }
+
+  function summary(same) {
+    const group = trials.filter(t => t.same === same);
+    const correct = group.filter(t => t.correct);
+    return {
+      count: group.length,
+      mean: correct.length ? correct.reduce((sum,t) => sum + t.ms, 0) / correct.length : null,
+      error: group.length ? 100 * (group.length - correct.length) / group.length : null,
+    };
+  }
+
   const lab = labPanel({
-    title: 'Stroop lab — reaction time by condition',
-    filename: 'stroop-test-lab.csv',
-    columns: [
-      { key: 'mode',   label: 'mode' },
-      { key: 'n',      label: 'n correct (cong / incong)' },
-      { key: 'cong',   label: 'congruent mean (ms)', format: (v) => v.toFixed(0) },
-      { key: 'incong', label: 'incongruent mean (ms)', format: (v) => v.toFixed(0) },
-      { key: 'diff',   label: 'interference (ms)', format: (v) => v.toFixed(0) },
-    ],
+    filename: 'stroop-blocks.csv',
+    title: L('Ink colour and reaction time', 'Warna tinta dan waktu reaksi'),
+    predict: L('Will matching and mismatched cards give similar times and errors?', 'Apakah waktu dan jumlah kesalahan akan serupa saat kata dan tinta sesuai dan saat keduanya berbeda?'),
     procedure: [
-      'Select Congruent mode and press "Reset trials". Answer 10 trials as fast as you can, then record.',
-      'Switch to Incongruent mode, press "Reset trials", answer 10 trials and record.',
-      'Switch to Mixed mode, press "Reset trials" and answer 20 trials. This row has both means and their difference — the Stroop interference.',
-      'Repeat the Mixed block two more times (Reset between blocks). Does the interference shrink with practice?',
-      'Ask a classmate to do a Mixed block and record their row. Compare interference across people.',
+      L('Choose Congruent. Start a block and choose the ink colour on all 10 cards. Record.', 'Pilih Kongruen. Mulai sesi dan pilih warna tinta pada 10 kartu. Catat.'),
+      L('Repeat for Incongruent. Only correct responses contribute to mean time.', 'Ulangi untuk Tak kongruen. Hanya jawaban benar yang dihitung dalam rata-rata waktu.'),
+      L('Run two Mixed blocks of 20 cards. Record each completed block before starting another.', 'Jalankan dua sesi Campuran berisi 20 kartu. Catat tiap sesi sebelum memulai sesi berikutnya.'),
     ],
-    predict: 'How many milliseconds slower will you be when the ink colour and the word disagree?',
+    conclude: L('Compare times and error rates in both mixed blocks. What might explain a small or reversed difference? Consider practice.', 'Bandingkan waktu dan persentase kesalahan pada kedua sesi campuran. Apa yang bisa menjelaskan selisih kecil atau terbalik? Pertimbangkan pengaruh latihan.'),
+    columns: [
+      { key: 'mode', label: L('Mode', 'Jenis') },
+      { key: 'same', label: L('Congruent mean (ms)', 'Rata-rata kongruen (ms)'), format: Math.round },
+      { key: 'different', label: L('Incongruent mean (ms)', 'Rata-rata tak kongruen (ms)'), format: Math.round },
+      { key: 'errorSame', label: L('Congruent errors (%)', 'Salah kongruen (%)') },
+      { key: 'errorDifferent', label: L('Incongruent errors (%)', 'Salah tak kongruen (%)') },
+      { key: 'diff', label: L('Difference (ms)', 'Selisih (ms)'), format: Math.round },
+    ],
     source: () => {
-      if (state.trials.length === 0) throw new Error('Answer some trials first');
-      const s = stats();
+      if (!cards.length || trials.length !== cards.length) {
+        throw new Error(tr(L('Finish a block first', 'Selesaikan satu sesi dahulu')));
+      }
+      const a = summary(true), b = summary(false);
       return {
-        mode: params.mode,
-        n: `${s.congN} / ${s.incongN}`,
-        cong: s.congAvg,
-        incong: s.incongAvg,
-        diff: (s.congAvg != null && s.incongAvg != null) ? s.incongAvg - s.congAvg : null,
+        mode: tr(modes[mode.value]), same: a.mean, different: b.mean,
+        errorSame: a.error, errorDifferent: b.error,
+        diff: a.mean == null || b.mean == null ? null : b.mean - a.mean,
       };
     },
   });
-  ctrlPanel.appendChild(lab.el);
+  panel.append(lab.el);
 
-  const animator = loop(() => draw());
+  let last = '';
+  function draw() {
+    const card = cards[trials.length];
+    const visible = card && performance.now() >= readyAt;
+    const key = [cv.resizes, cards.length, trials.length, visible, mode.value].join('/');
+    if (last === key) return;
+    last = key;
+    const { ctx, width: w, height: h } = cv;
+    const prompt = !cards.length ? L('Choose the ink colour', 'Pilih warna tinta')
+      : card ? L('+', '+') : L('Block complete', 'Sesi selesai');
+    const text = tr(visible ? colors[card.word][0] : prompt);
+    ctx.fillStyle = '#0b1220';
+    ctx.fillRect(0, 0, w, h);
+    ctx.textAlign = 'center';
+    ctx.fillStyle = visible ? colors[card.ink][1] : '#fff';
+    ctx.font = 'bold ' + (visible ? Math.min(90, w/5) : 20) + 'px system-ui';
+    ctx.fillText(text, w/2, h*0.6, w - 20);
+    cv.canvas.setAttribute('aria-label', visible
+      ? text + ' · ' + tr(L('Ink', 'Tinta')) + ' ' + tr(colors[card.ink][0]) : text);
+    ctx.textAlign = 'left';
+    ctx.fillStyle = '#fff';
+    ctx.font = '14px system-ui';
+    cv.readout(0,0,w,78);
+    ctx.fillText(tr(modes[mode.value]) + ' · ' + trials.length + '/' + (cards.length || (mode.value === 'mixed' ? 20 : 10)), 6, 15);
+    for (const same of [true, false]) {
+      const { count, mean, error } = summary(same);
+      if (count === 0) continue;
+      ctx.fillText(tr(same ? modes.congruent : modes.incongruent) + ' · ' +
+        (mean == null ? '–' : num(mean,0) + ' ms') + ' · ' + tr(L('errors', 'salah')) +
+        ' ' + num(error,0) + '%', 6, same ? 38 : 61);
+    }
+    // Start timing only in the frame that actually draws the new stimulus.
+    if (visible && startTime === null) {
+      enableAnswers(true);
+      if (keyboardIndex !== null) buttons[keyboardIndex].el.focus({ preventScroll: true });
+      startTime = performance.now();
+    }
+  }
+  const animator = loop(draw);
   animator.start();
   return () => { animator.stop(); cv.destroy(); };
 }

@@ -152,11 +152,11 @@ export function mount(rootEl) {
     procedure: [
       { en: 'Switch Activity to Seed dispersal distance and pick Wind — Winged meranti / dandelion.', id: 'Ubah Kegiatan ke Jarak penyebaran biji lalu pilih Angin — Biji bersayap meranti / dandelion.' },
       { en: 'Keep Release height at 3.0 m. Record dispersal distance at wind speeds 0, 3, 6, 9, and 12 m/s.', id: 'Jaga Tinggi jatuh di 3,0 m. Catat jarak penyebaran pada kecepatan angin 0; 3; 6; 9; dan 12 m/s.' },
-      { en: 'Compare with Explosive pod at wind 0 m/s and 6 m/s.', id: 'Bandingkan dengan Letupan buah pada angin 0 m/s dan 6 m/s.' },
+      { en: 'Keep the height at 3 m. Choose Explosive pod and record at 0 and 6 m/s. Compare the pictures before calculating.', id: 'Pertahankan tinggi 3 m. Pilih Letupan buah dan catat pada 0 dan 6 m/s. Bandingkan gambarnya sebelum menghitung.' },
     ],
     conclude: {
-      en: 'Use two rows from your table to state how wind speed affects winged seeds versus explosive pods, and why plants spread seeds far from the parent tree.',
-      id: 'Gunakan dua baris tabelmu untuk menjelaskan pengaruh kecepatan angin pada biji bersayap dibandingkan letupan buah, dan mengapa tumbuhan menyebarkan bijinya jauh dari induk.',
+      en: 'Find two rows for each method at 0 and 6 m/s. Which distance changes more? Use all four measurements. Why might spreading away from the parent help a seedling?',
+      id: 'Cari dua baris untuk setiap cara pada 0 dan 6 m/s. Jarak mana yang lebih banyak berubah? Gunakan keempat hasilnya. Mengapa tumbuh jauh dari induk bisa membantu kecambah?',
     },
     columns: [
       { key: 'seed', label: { en: 'Method', id: 'Cara' } },
@@ -166,6 +166,7 @@ export function mount(rootEl) {
     ],
     graph: { x: 'wind', y: 'dist' },
     source: () => {
+      if (state.mode !== 'dispersal') throw new Error(T('Choose Seed dispersal distance first.', 'Pilih Jarak penyebaran biji dahulu.'));
       const m = computeDispersal(state.seed, state.wind, state.height);
       return {
         seed: tr(m.seed.name).split('—')[0].trim(),

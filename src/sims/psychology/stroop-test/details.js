@@ -15,14 +15,14 @@ export default {
   },
   tryThis: {
     en: [
-      'Run 20 incongruent trials — your reaction time will be slower than congruent trials.',
-      'Try matching tasks (same word + color) — fast and easy.',
-      'Compare your average to the typical 30–50% slowdown for incongruent.',
+      'Try a congruent block. How many answers were correct?',
+      'Try an incongruent block with the same input method. What changed?',
+      'Repeat a mixed block. Are the differences in errors and times consistent?',
     ],
     id: [
-      'Jalankan 20 percobaan tak kongruen — waktu reaksi lebih lambat.',
-      'Coba percobaan kongruen (kata + warna sama) — cepat dan mudah.',
-      'Bandingkan rata-rata Anda dengan perlambatan tipikal 30-50%.',
+      'Coba satu sesi kongruen. Berapa jawabanmu yang benar?',
+      'Coba sesi tak kongruen dengan cara menjawab yang sama. Apa yang berubah?',
+      'Ulangi sesi campuran. Apakah selisih kesalahan dan waktunya konsisten?',
     ],
   },
 
@@ -32,13 +32,13 @@ export default {
       en: [
         'Look at the word RED printed in blue ink and say the colour of the ink. It is surprisingly hard: the word "red" seems to jump out before you can say "blue". This is the Stroop effect, named after John Ridley Stroop, who reported it in 1935. He timed people naming the ink colours of colour words that were printed in the wrong colour and found they took much longer than naming the colours of plain coloured squares. The reverse task, reading the words aloud while ignoring their ink colour, caused almost no slowdown.',
         'The usual explanation is a contest between two kinds of mental processing. Reading is automatic for a practised reader: it happens fast, without effort and whether you want it to or not. Naming a colour is a controlled process that needs attention. When the word and the ink disagree, the automatic reading produces one answer ("red") while the task demands another ("blue"), and resolving this conflict takes extra time and sometimes produces an error. When the word and the ink agree, the two processes point to the same answer and responses are fast.',
-        'In the simulation a colour word appears in one of five ink colours and you click the button that matches the ink. Congruent mode shows only matching word and ink, Incongruent mode only mismatches, and Mixed mode shuffles both so you cannot settle into one strategy. The header reports your average time for each type and the interference, the percentage by which incongruent trials are slower than congruent ones. Only correct answers count toward the averages; wrong clicks are recorded but excluded, which is standard practice in reaction-time research.',
+        'Start a block when ready. Choose the ink colour on each card. In Mixed mode ten matching cards and ten mismatched cards appear in random order. The table shows error rates and the mean time for correct responses only. Subtract the matching mean from the mismatched mean. The difference can be small, zero or negative in a short block.',
         'The sim differs from Stroop\'s original test in ways that affect the numbers. Stroop\'s participants named colours aloud, which taps the reading conflict most directly; clicking a labelled button adds a search for the right button and lets you ignore the word a little more easily. Reaction times also vary from person to person and improve with practice, so compare conditions within the same session rather than against a fixed figure. Averages from only three trials are very rough; ten to twenty trials per condition give a much steadier estimate.',
       ],
       id: [
         'Lihat kata MERAH yang dicetak dengan tinta biru dan sebutkan warna tintanya. Ternyata sulit: kata "merah" seolah melompat keluar sebelum kamu bisa mengucapkan "biru". Inilah efek Stroop, dinamai menurut John Ridley Stroop yang melaporkannya pada 1935. Ia mengukur waktu orang menyebutkan warna tinta kata-kata warna yang dicetak dengan warna yang salah dan menemukan mereka butuh waktu jauh lebih lama dibanding menyebutkan warna kotak-kotak berwarna polos. Tugas kebalikannya, membaca kata dengan lantang sambil mengabaikan warna tintanya, hampir tidak menimbulkan perlambatan.',
         'Penjelasan yang biasa adalah persaingan antara dua jenis pemrosesan mental. Membaca bersifat otomatis bagi pembaca yang terlatih: berlangsung cepat, tanpa usaha, dan terjadi mau tidak mau. Menyebutkan warna adalah proses terkendali yang memerlukan perhatian. Ketika kata dan tinta tidak sesuai, pembacaan otomatis menghasilkan satu jawaban ("merah") sementara tugas menuntut jawaban lain ("biru"), dan menyelesaikan konflik ini memakan waktu tambahan dan kadang menghasilkan kesalahan. Ketika kata dan tinta sesuai, kedua proses menunjuk ke jawaban yang sama dan respons menjadi cepat.',
-        'Dalam simulasi, sebuah kata warna muncul dengan salah satu dari lima warna tinta dan kamu mengklik tombol yang sesuai dengan tintanya. Mode Congruent hanya menampilkan kata dan tinta yang sesuai, mode Incongruent hanya yang tidak sesuai, dan mode Mixed mengacak keduanya sehingga kamu tidak bisa bersandar pada satu strategi. Bagian atas layar melaporkan waktu rata-ratamu untuk tiap jenis dan interferensinya, yaitu persentase percobaan tak kongruen lebih lambat dibanding yang kongruen. Hanya jawaban benar yang dihitung dalam rata-rata; klik yang salah dicatat tetapi dikecualikan, praktik standar dalam penelitian waktu reaksi.',
+        'Mulai sesi saat kamu siap. Pilih warna tinta tiap kartu. Dalam sesi Campuran, sepuluh kartu kongruen dan sepuluh kartu tak kongruen tampil secara acak. Tabel menampilkan persentase kesalahan dan rata-rata waktu jawaban benar saja. Kurangi rata-rata waktu tak kongruen dengan rata-rata waktu kongruen. Selisihnya bisa kecil, nol, atau negatif dalam sesi singkat.',
         'Simulasi berbeda dari tes asli Stroop dalam beberapa hal yang memengaruhi angkanya. Peserta Stroop menyebutkan warna dengan suara, yang paling langsung menyentuh konflik membaca; mengklik tombol berlabel menambahkan pencarian tombol yang tepat dan membuat kata sedikit lebih mudah diabaikan. Waktu reaksi juga berbeda antarorang dan membaik dengan latihan, jadi bandingkan kondisi dalam sesi yang sama, bukan dengan angka tetap. Rata-rata dari tiga percobaan saja sangat kasar; sepuluh sampai dua puluh percobaan per kondisi memberi perkiraan yang jauh lebih mantap.',
       ],
     },
@@ -151,7 +151,7 @@ export default {
       ],
       id: [
         { q: 'Seorang siswa rata-rata 620 ms pada percobaan kongruen dan 870 ms pada percobaan tak kongruen. Berapa interferensinya dalam milidetik dan dalam persen, seperti yang dilaporkan simulasi?', a: 'Interferensinya 870 − 620 = 250 ms. Sebagai persentase dari waktu kongruen, 250 / 620 × 100 ≈ 40%, sehingga simulasi akan menampilkan "Stroop interference: +40%", masih dalam rentang tipikal.' },
-        { q: 'Mengapa mode Mixed memberi perbandingan yang lebih adil antara percobaan kongruen dan tak kongruen dibanding menjalankan kedua mode berturut-turut?', a: 'Pada mode Mixed kedua jenis percobaan diselang-seling dalam blok yang sama, sehingga latihan, kelelahan, dan pemanasan memengaruhi keduanya sama rata. Menjalankan Congruent dulu lalu Incongruent akan mencampuradukkan efek Stroop dengan perbaikan atau kelelahan yang terjadi di antara kedua blok.' },
+        { q: 'Mengapa mode Campuran memberi perbandingan yang lebih adil antara percobaan kongruen dan tak kongruen dibanding menjalankan kedua mode berturut-turut?', a: 'Pada mode Campuran kedua jenis percobaan diselang-seling dalam blok yang sama, sehingga latihan, kelelahan, dan pemanasan memengaruhi keduanya sama rata. Menjalankan Congruent dulu lalu Incongruent akan mencampuradukkan efek Stroop dengan perbaikan atau kelelahan yang terjadi di antara kedua blok.' },
         { q: 'Seorang anak yang baru belajar membaca hampir tidak menunjukkan interferensi Stroop, sementara kakak laki-lakinya menunjukkan interferensi yang besar. Jelaskan dengan gagasan pemrosesan otomatis.', a: 'Efek Stroop bergantung pada membaca yang sudah otomatis. Bagi si anak, membaca masih lambat dan butuh usaha, sehingga kata tidak melompat keluar dan warna tinta menang dengan mudah. Bagi kakaknya, latihan bertahun-tahun telah membuat membaca otomatis, sehingga kata diproses mau tidak mau dan bersaing dengan menyebutkan warna.' },
       ],
     },

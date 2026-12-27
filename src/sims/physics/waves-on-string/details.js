@@ -32,13 +32,13 @@ export default {
       en: [
         'Wiggle one end of a stretched string and a wave runs along it at a speed v set by the string itself: v = √(T/μ), where T is the tension and μ the mass per unit length. Tighter or lighter strings carry waves faster. When the wave reaches the far end it reflects. At a fixed end the string cannot move, so the reflected wave comes back upside down; at a free end the string can move, and the wave reflects the same way up.',
         'If the end is driven continuously, waves travelling right and reflected waves travelling left overlap everywhere along the string. At most frequencies they add up to a muddle, but at special frequencies they reinforce each other and a standing wave appears: some points, the nodes, never move, while the antinodes between them swing with large amplitude. For a string fixed at both ends there must be a node at each end, so a whole number of half-wavelengths has to fit: L = n λ/2. Using v = f λ, the resonant frequencies are f_n = n v / (2L) for n = 1, 2, 3, …, all multiples of the fundamental f_1. With one end free, that end is an antinode, an odd number of quarter-wavelengths fits, and f_n = (2n − 1) v / (4L): only odd multiples of the fundamental.',
-        'The simulation solves the one-dimensional wave equation for a string of length 1 (in its own units) divided into 200 pieces, driven by a small sinusoidal motion at the left end. The frequency slider sets the drive; the "wave speed" slider stands in for tension, since in a real string you would change v by tightening it (doubling the tension raises v by √2, not 2). The right-end selector switches between a fixed end (node) and a free end (antinode), and the readout prints the predicted fundamental: v/2L for fixed-fixed, v/4L for fixed-free. The envelope shading records the largest displacement reached at each point, which makes nodes and antinodes easy to see.',
+        "The simulation divides a 1 m string into 200 segments. A driver at the left moves by up to 1 mm. Select the wave speed in metres per second. The shaded envelope shows the largest displacement so far at each point. RMS summarizes motion across the string from 4 to 6 seconds. Compare these values even when the vertical scale changes.",
         'The damping slider removes a little energy each step, standing in for air resistance and internal friction. Without damping, a resonant drive keeps adding energy and the amplitude grows for a long time; with damping the amplitude settles at a steady value where energy in equals energy out. The sim ignores the stiffness of real strings, assumes small amplitudes, and treats the driven end as almost fixed; it is not pitched to audible frequencies, which is why the resonances are at a few hertz rather than hundreds.',
       ],
       id: [
         'Goyangkan satu ujung tali yang teregang, maka gelombang merambat sepanjang tali dengan kelajuan v yang ditentukan oleh tali itu sendiri: v = √(T/μ), dengan T tegangan dan μ massa per satuan panjang. Tali yang lebih tegang atau lebih ringan merambatkan gelombang lebih cepat. Ketika gelombang mencapai ujung jauh, ia dipantulkan. Pada ujung tetap tali tidak bisa bergerak, sehingga gelombang pantul kembali dalam keadaan terbalik; pada ujung bebas tali bisa bergerak, dan gelombang dipantulkan tanpa terbalik.',
         'Jika ujung tali digetarkan terus-menerus, gelombang yang merambat ke kanan dan gelombang pantul yang merambat ke kiri saling tumpang tindih di sepanjang tali. Pada kebanyakan frekuensi hasilnya kacau, tetapi pada frekuensi-frekuensi khusus keduanya saling menguatkan dan muncul gelombang berdiri: beberapa titik, yaitu simpul, tidak pernah bergerak, sedangkan perut di antaranya berayun dengan amplitudo besar. Untuk tali yang terikat di kedua ujung harus ada simpul di tiap ujung, sehingga yang muat hanyalah bilangan bulat kali setengah panjang gelombang: L = n λ/2. Dengan v = f λ, frekuensi resonansinya f_n = n v / (2L) untuk n = 1, 2, 3, …, semuanya kelipatan frekuensi dasar f_1. Jika satu ujung bebas, ujung itu menjadi perut, yang muat adalah bilangan ganjil kali seperempat panjang gelombang, dan f_n = (2n − 1) v / (4L): hanya kelipatan ganjil frekuensi dasar.',
-        'Simulasi ini menyelesaikan persamaan gelombang satu dimensi untuk tali sepanjang 1 (dalam satuannya sendiri) yang dibagi menjadi 200 potongan, digetarkan oleh gerak sinus kecil di ujung kiri. Slider frekuensi mengatur penggetar; slider "wave speed" mewakili tegangan, karena pada tali sungguhan v diubah dengan mengencangkan tali (menggandakan tegangan menaikkan v sebesar √2, bukan 2 kali). Pilihan ujung kanan beralih antara ujung tetap (simpul) dan ujung bebas (perut), dan tampilan mencetak frekuensi dasar yang diprediksi: v/2L untuk tetap-tetap, v/4L untuk tetap-bebas. Bayangan amplop merekam simpangan terbesar yang dicapai tiap titik, sehingga simpul dan perut mudah dilihat.',
+        "Simulasi membagi tali sepanjang 1 m menjadi 200 bagian. Penggetar di kiri bergerak hingga 1 mm. Pilih kelajuan gelombang dalam meter per detik. Arsiran menunjukkan simpangan terbesar sejauh ini di tiap titik. RMS merangkum gerak sepanjang tali dari detik ke-4 hingga ke-6. Bandingkan nilainya walaupun skala vertikal berubah.",
         'Slider redaman membuang sedikit energi tiap langkah, mewakili hambatan udara dan gesekan dalam tali. Tanpa redaman, penggetar pada frekuensi resonansi terus menambah energi dan amplitudo membesar untuk waktu yang lama; dengan redaman amplitudo menetap pada nilai saat energi masuk sama dengan energi keluar. Simulasi mengabaikan kekakuan tali sungguhan, mengasumsikan amplitudo kecil, dan memperlakukan ujung yang digetarkan sebagai hampir tetap; frekuensinya tidak disetel ke rentang terdengar, itulah sebabnya resonansi terjadi pada beberapa hertz, bukan ratusan.',
       ],
     },
@@ -161,15 +161,81 @@ export default {
     },
     questions: {
       en: [
-        { q: 'In the sim with wave speed set to 80, the readout shows a fundamental of 0.80 Hz for a fixed-fixed string. At what drive frequencies will you see the n = 2 and n = 3 patterns?', a: 'At 1.60 Hz and 2.40 Hz. For fixed ends f_n = n f_1, so the harmonics are whole-number multiples of 0.80 Hz.' },
-        { q: 'Switch the right end to free, keeping wave speed 80. What are the first three resonant frequencies, and why is 0.80 Hz missing?', a: 'f_1 = v/4L = 0.40 Hz, then 1.20 Hz and 2.00 Hz. A fixed-free string needs a node at one end and an antinode at the other, so only odd numbers of quarter-wavelengths fit; 0.80 Hz would need a node at the free end, which is impossible.' },
+        { q: 'In the sim with wave speed set to 1.60 m/s, the readout shows a fundamental of 0.80 Hz for a fixed-fixed string. At what drive frequencies will you see the n = 2 and n = 3 patterns?', a: 'At 1.60 Hz and 2.40 Hz. For fixed ends f_n = n f_1, so the harmonics are whole-number multiples of 0.80 Hz.' },
+        { q: 'Switch the right end to free, keeping wave speed at 1.60 m/s. What are the first three resonant frequencies, and why is 0.80 Hz missing?', a: 'f_1 = v/4L = 0.40 Hz, then 1.20 Hz and 2.00 Hz. A fixed-free string needs a node at one end and an antinode at the other, so only odd numbers of quarter-wavelengths fit; 0.80 Hz would need a node at the free end, which is impossible.' },
         { q: 'A guitarist wants the open string to sound one octave higher (twice the frequency) without changing its length. By what factor must the tension increase?', a: 'Four times. Frequency is proportional to v = √(T/μ), so doubling f needs doubling v, which needs quadrupling T. In practice the string would snap, which is why octaves are played with frets instead.' },
       ],
       id: [
-        { q: 'Di simulasi dengan kelajuan gelombang 80, tampilan menunjukkan frekuensi dasar 0,80 Hz untuk tali tetap-tetap. Pada frekuensi penggetar berapa pola n = 2 dan n = 3 akan terlihat?', a: 'Pada 1,60 Hz dan 2,40 Hz. Untuk ujung tetap f_n = n f_1, sehingga harmoniknya adalah kelipatan bilangan bulat dari 0,80 Hz.' },
-        { q: 'Ubah ujung kanan menjadi bebas dengan kelajuan gelombang tetap 80. Berapa tiga frekuensi resonansi pertama, dan mengapa 0,80 Hz tidak muncul?', a: 'f_1 = v/4L = 0,40 Hz, lalu 1,20 Hz dan 2,00 Hz. Tali tetap-bebas butuh simpul di satu ujung dan perut di ujung lain, sehingga hanya bilangan ganjil kali seperempat panjang gelombang yang muat; 0,80 Hz memerlukan simpul di ujung bebas, yang tidak mungkin.' },
+        { q: 'Di simulasi dengan kelajuan gelombang 1,60 m/s, tampilan menunjukkan frekuensi dasar 0,80 Hz untuk tali tetap-tetap. Pada frekuensi penggetar berapa pola n = 2 dan n = 3 akan terlihat?', a: 'Pada 1,60 Hz dan 2,40 Hz. Untuk ujung tetap f_n = n f_1, sehingga harmoniknya adalah kelipatan bilangan bulat dari 0,80 Hz.' },
+        { q: 'Ubah ujung kanan menjadi bebas dengan kelajuan gelombang tetap 1,60 m/s. Berapa tiga frekuensi resonansi pertama, dan mengapa 0,80 Hz tidak muncul?', a: 'f_1 = v/4L = 0,40 Hz, lalu 1,20 Hz dan 2,00 Hz. Tali tetap-bebas butuh simpul di satu ujung dan perut di ujung lain, sehingga hanya bilangan ganjil kali seperempat panjang gelombang yang muat; 0,80 Hz memerlukan simpul di ujung bebas, yang tidak mungkin.' },
         { q: 'Seorang gitaris ingin senar terbuka berbunyi satu oktaf lebih tinggi (frekuensi dua kali) tanpa mengubah panjangnya. Berapa kali tegangan harus dinaikkan?', a: 'Empat kali. Frekuensi sebanding dengan v = √(T/μ), sehingga menggandakan f butuh menggandakan v, yang butuh melipatempatkan T. Dalam praktik senar akan putus, itulah sebabnya oktaf dimainkan dengan fret.' },
       ],
+    },
+    quiz: {
+      en: [
+        { q: "With the right end fixed, speed 1.60 m/s and damping 0.1 per second, compare 0.40, 0.60, 0.80 and 1.00 Hz. Which gives the largest recorded RMS?", options: [
+          { text: "0.40 Hz", why: "This is the first ideal frequency with a free right end. Check the boundary." },
+          { text: "0.80 Hz", why: "The measured RMS is about 3.08 mm. Compare it with the other three rows.", right: true },
+          { text: "1.00 Hz", why: "A faster drive does not always produce more motion. Check the recorded RMS." },
+        ] },
+        { q: "What must be true at the fixed right end?", options: [
+          { text: "Displacement stays zero", why: "The support holds this point still even when other points move.", right: true },
+          { text: "Displacement is largest", why: "A free end can move. Compare the ring with the fixed bar." },
+          { text: "The entire string stops", why: "Only the endpoint is constrained. Inspect the centre." },
+        ] },
+        { q: "A string with both ends fixed is twice as long at the same speed. What happens to its fundamental?", options: [
+          { text: "It doubles", why: "At fixed speed a longer wavelength takes more time." },
+          { text: "It stays the same", why: "The fundamental wavelength depends on length." },
+          { text: "It halves", why: "The lowest mode fits half a wavelength, so f₁ = v/(2L).", right: true },
+        ] },
+      ],
+      id: [
+        { q: "Saat ujung kanan terikat, kelajuan 1,60 m/s dan redaman 0,1 per detik, bandingkan 0,40 lalu 0,60 lalu 0,80 dan 1,00 Hz. Mana yang menghasilkan RMS terbesar?", options: [
+          { text: "0,40 Hz", why: "Ini frekuensi dasar ideal jika ujung kanan bebas. Periksa ujungnya." },
+          { text: "0,80 Hz", why: "RMS terukur sekitar 3,08 mm. Bandingkan dengan tiga baris lainnya.", right: true },
+          { text: "1,00 Hz", why: "Getaran lebih cepat belum tentu menghasilkan gerak lebih besar. Periksa RMS." },
+        ] },
+        { q: "Apa yang selalu terjadi pada ujung kanan terikat?", options: [
+          { text: "Simpangan tetap nol", why: "Penahan menjaga titik ini tetap diam walau bagian lain bergerak.", right: true },
+          { text: "Simpangan paling besar", why: "Ujung bebas bisa bergerak. Bandingkan cincin dan penahan tetap." },
+          { text: "Seluruh tali berhenti", why: "Hanya ujung itu yang ditahan. Amati bagian tengah." },
+        ] },
+        { q: "Tali dengan kedua ujung terikat menjadi dua kali lebih panjang pada kelajuan sama. Apa yang terjadi pada frekuensi dasar?", options: [
+          { text: "Dua kali lipat", why: "Pada kelajuan tetap, gelombang lebih panjang membutuhkan waktu lebih lama." },
+          { text: "Tetap", why: "Panjang gelombang dasar bergantung pada panjang tali." },
+          { text: "Menjadi separuh", why: "Moda terendah memuat setengah panjang gelombang sehingga f₁ = v/(2L).", right: true },
+        ] },
+      ],
+    },
+    teacher: {
+      en: {
+        goal: "Relate the end condition to a measured response and distinguish a short trial from an ideal normal mode.",
+        time: "20 minutes",
+        before: "Ask students to mark where a fixed support or a free ring can move.",
+        during: "Compare numeric RMS values. The envelope and the vertical scale change, so compare numbers rather than pixel heights.",
+        after: "Ask why more frequencies and a longer observation could improve the estimate.",
+        answers: [
+          "At 1.60 m/s and damping 0.1 per second the four fixed-end RMS values are about 0.55, 0.56, 3.08 and 0.49 mm. The ideal first mode is 0.80 Hz.",
+          "For the free end the values are about 2.88, 0.50, 0.57 and 0.63 mm. Its first mode is 0.40 Hz with an antinode at the free end.",
+          "Doubling speed to 3.20 m/s doubles the ideal first frequencies to 1.60 and 0.80 Hz. A six-second forced response includes transients.",
+        ],
+        listen: "If the tallest drawing is taken as proof, point to the scale and ask which RMS is larger.",
+        oneDevice: "Each group predicts a frequency. Project the table and compare all trials under one boundary condition before switching.",
+      },
+      id: {
+        goal: "Hubungkan kondisi ujung dengan respons terukur dan bedakan pengamatan singkat dari moda normal ideal.",
+        time: "20 menit",
+        before: "Minta siswa menandai bagian yang bisa bergerak pada penahan tetap dan cincin bebas.",
+        during: "Bandingkan angka RMS. Selubung dan skala vertikal berubah sehingga tinggi gambar saja tidak cukup.",
+        after: "Tanyakan mengapa lebih banyak pilihan frekuensi dan pengamatan lebih lama bisa memperbaiki perkiraan.",
+        answers: [
+          "Pada kelajuan 1,60 m/s dan redaman 0,1 per detik, RMS ujung terikat sekitar 0,55 lalu 0,56 lalu 3,08 dan 0,49 mm. Frekuensi dasar idealnya 0,80 Hz.",
+          "Untuk ujung bebas nilainya sekitar 2,88 lalu 0,50 lalu 0,57 dan 0,63 mm. Frekuensi dasar 0,40 Hz dengan perut di ujung bebas.",
+          "Jika kelajuan naik dua kali menjadi 3,20 m/s, frekuensi dasar ideal menjadi 1,60 dan 0,80 Hz. Respons enam detik masih memuat pengaruh awal getaran.",
+        ],
+        listen: "Jika siswa memilih gambar tertinggi, tunjukkan skala dan tanyakan RMS mana yang lebih besar.",
+        oneDevice: "Tiap kelompok menebak frekuensi. Tampilkan tabel dan bandingkan semua percobaan dengan satu kondisi ujung sebelum mengubahnya.",
+      },
     },
   },
 };

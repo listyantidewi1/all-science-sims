@@ -17,7 +17,8 @@ export const MYSTERY_PATIENTS = {
 };
 
 export function resolveType(key) {
-  const realKey = MYSTERY_PATIENTS[key] || key;
+  const realKey = Object.hasOwn(MYSTERY_PATIENTS, key) ? MYSTERY_PATIENTS[key] : key;
+  if (!Object.hasOwn(BLOOD_TYPES, realKey)) throw new RangeError('Unknown blood type');
   return { key: realKey, isMystery: Boolean(MYSTERY_PATIENTS[key]), ...BLOOD_TYPES[realKey] };
 }
 
@@ -27,7 +28,7 @@ export function testAntisera(sampleKey) {
   const antigens = [];
   if (t.A) antigens.push('A');
   if (t.B) antigens.push('B');
-  if (t.Rh) antigens.push('Rh (D)');
+  if (t.Rh) antigens.push('D');
   const antibodies = [];
   if (!t.A) antibodies.push('anti-A');
   if (!t.B) antibodies.push('anti-B');
@@ -48,11 +49,13 @@ export function checkTransfusion(donorKey, recipKey) {
   const conflicts = [];
   if (donor.A && !recip.A) conflicts.push('A');
   if (donor.B && !recip.B) conflicts.push('B');
-  if (donor.Rh && !recip.Rh) conflicts.push('Rh (D)');
+  if (donor.Rh && !recip.Rh) conflicts.push('D');
   return {
     donor,
     recip,
-    safe: conflicts.length === 0,
+    compatible: conflicts.length === 0,
+    // The D rule models an exposure precaution, not evidence of an existing antibody.
+    dMismatch: donor.Rh && !recip.Rh,
     conflicts,
   };
 }

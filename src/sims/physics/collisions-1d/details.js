@@ -2,44 +2,34 @@
 // home page does not download every sim's objectives up front.
 export default {
   objectives: {
-    en: [
-      'Apply conservation of momentum: m₁v₁ + m₂v₂ = const.',
-      'Distinguish elastic (KE conserved) from inelastic (KE lost).',
-      'Predict final velocities from masses and elasticity.',
-    ],
-    id: [
-      'Menerapkan kekekalan momentum: m₁v₁ + m₂v₂ = tetap.',
-      'Membedakan elastis (KE kekal) dari tak elastis (KE hilang).',
-      'Memprediksi kecepatan akhir dari massa dan elastisitas.',
-    ],
+    en: ['Use signs to describe motion.', 'Compare total momentum and kinetic energy.', 'Test predictions by changing restitution.'],
+    id: ['Gunakan tanda untuk menyatakan arah gerak.', 'Bandingkan momentum total dan energi kinetik.', 'Uji prediksi dengan mengubah restitusi.'],
   },
   tryThis: {
     en: [
-      'Equal masses, elastic — they swap velocities.',
-      'Heavy hits stationary light — light flies forward at ~2v.',
-      'Perfectly inelastic — they stick. How much KE is lost?',
+      'Use two 1 kg balls at +4 and −2 m/s. For e = 1, which way will each move after contact?',
+      'Change only e to 0. What happens to the velocities and kinetic energy?',
+      'Try e = 0.5 with the same initial values. Is the final kinetic energy halfway between the first two results?',
     ],
     id: [
-      'Massa sama, elastis — keduanya bertukar kecepatan.',
-      'Berat menabrak ringan diam — yang ringan terbang ~2v ke depan.',
-      'Tak elastis sempurna — keduanya menempel. Berapa KE yang hilang?',
+      'Gunakan dua bola 1 kg dengan kecepatan +4 dan −2 m/s. Untuk e = 1, ke mana masing-masing bergerak setelah kontak?',
+      'Ubah hanya e menjadi 0. Bagaimana kecepatan dan energi kinetiknya?',
+      'Coba e = 0,5 dengan keadaan awal yang sama. Apakah energi kinetik akhir tepat di tengah kedua hasil tadi?',
     ],
   },
-
-  // "Learn" section: the science behind the sim, for students and teachers.
   learn: {
     background: {
       en: [
         'When two balls collide, each pushes on the other with a force of exactly the same size in the opposite direction, for exactly the same length of time (Newton\'s third law). So whatever momentum one ball loses, the other gains, and the total momentum p = m₁v₁ + m₂v₂ is the same before and after. This holds for every collision, gentle or violent, as long as no outside force acts along the track. In the sim the track is frictionless, so total momentum, shown in the readout, never changes during a collision.',
         'Kinetic energy is different. During the collision the balls deform, and some of their kinetic energy can end up as heat, sound and permanent dents. The coefficient of restitution e describes how much bounce survives: the speed at which the balls separate equals e times the speed at which they approached, v₂\' − v₁\' = e(v₁ − v₂). With e = 1 the collision is elastic and kinetic energy is conserved; with e = 0 the balls stick together and move off as one, which loses the most kinetic energy possible while still conserving momentum. Values in between describe real balls.',
         'Combining the momentum equation with the restitution rule gives the final velocities the sim uses: v₁\' = (m₁v₁ + m₂v₂ − m₂e(v₁ − v₂))/(m₁ + m₂) and v₂\' = (m₁v₁ + m₂v₂ + m₁e(v₁ − v₂))/(m₁ + m₂). Three special cases are worth knowing by heart. Equal masses colliding elastically simply swap velocities. A heavy ball hitting a light ball at rest keeps going and sends the light ball off at almost twice the heavy ball\'s speed. A light ball hitting a heavy ball at rest bounces back with almost its original speed while the heavy ball barely moves.',
-        'The mass sliders (0.5 to 10 kg) and velocity sliders (−8 to 8 m/s) set the starting state; the e slider sets the type of collision. The readout reports the kinetic energy that has disappeared as "lost to heat". The model treats the balls as rigid objects that collide instantly, ignores rotation, air resistance and friction, and shows only one dimension. The walls at the ends of the track bounce the balls back elastically so the action stays on screen; those wall bounces change the total momentum of the two balls, so compare momentum only across the ball-to-ball collision.',
+        'The track has no walls. A starts left of B. Contact occurs at 50% only when A approaches B. The model treats impact as instantaneous and ignores spin and drag. A decrease in kinetic energy may represent deformation, heating or sound.',
       ],
       id: [
         'Ketika dua bola bertumbukan, masing-masing mendorong yang lain dengan gaya yang sama besar dan berlawanan arah, selama waktu yang tepat sama (hukum ketiga Newton). Karena itu, momentum yang hilang dari satu bola diterima oleh bola lainnya, dan momentum total p = m₁v₁ + m₂v₂ sama sebelum dan sesudah tumbukan. Ini berlaku untuk setiap tumbukan, lembut maupun keras, selama tidak ada gaya luar yang bekerja searah lintasan. Di simulasi lintasannya tanpa gesekan, sehingga momentum total yang ditampilkan tidak pernah berubah saat tumbukan.',
         'Energi kinetik berbeda. Selama tumbukan bola berubah bentuk, dan sebagian energi kinetiknya bisa berakhir sebagai kalor, bunyi, dan penyok permanen. Koefisien restitusi e menggambarkan seberapa banyak pantulan yang tersisa: laju kedua bola saling menjauh sama dengan e kali laju saat mendekat, v₂\' − v₁\' = e(v₁ − v₂). Dengan e = 1 tumbukan bersifat elastis dan energi kinetik kekal; dengan e = 0 kedua bola menempel dan bergerak bersama, yang membuang energi kinetik paling banyak sambil tetap menjaga momentum. Nilai di antaranya menggambarkan bola sungguhan.',
         'Menggabungkan persamaan momentum dengan aturan restitusi menghasilkan kecepatan akhir yang dipakai simulasi: v₁\' = (m₁v₁ + m₂v₂ − m₂e(v₁ − v₂))/(m₁ + m₂) dan v₂\' = (m₁v₁ + m₂v₂ + m₁e(v₁ − v₂))/(m₁ + m₂). Tiga kasus khusus layak dihafal. Dua massa sama yang bertumbukan elastis hanya bertukar kecepatan. Bola berat yang menabrak bola ringan diam terus melaju dan melontarkan bola ringan dengan laju hampir dua kali laju bola berat. Bola ringan yang menabrak bola berat diam memantul kembali dengan laju hampir sama seperti semula, sementara bola berat hampir tidak bergerak.',
-        'Slider massa (0,5 sampai 10 kg) dan kecepatan (−8 sampai 8 m/s) mengatur keadaan awal; slider e mengatur jenis tumbukan. Tampilan melaporkan energi kinetik yang hilang sebagai "lost to heat". Model ini memperlakukan bola sebagai benda tegar yang bertumbukan seketika, mengabaikan rotasi, hambatan udara, dan gesekan, serta hanya menampilkan satu dimensi. Dinding di ujung lintasan memantulkan bola secara elastis agar aksinya tetap di layar; pantulan dinding itu mengubah momentum total kedua bola, jadi bandingkan momentum hanya pada tumbukan antarbola saja.',
+        'Lintasan tanpa dinding. A mulai di kiri B. Kontak terjadi pada 50% hanya jika A mendekati B. Model menganggap tumbukan terjadi seketika dan mengabaikan putaran serta hambatan udara. Penurunan energi kinetik bisa berkaitan dengan perubahan bentuk, pemanasan, atau bunyi.',
       ],
     },
     figure: {
@@ -166,6 +156,72 @@ export default {
         { q: 'Dua bola 1 kg saling mendekat dengan kecepatan 4 m/s dan −2 m/s lalu bertumbukan elastis. Berapa kecepatan masing-masing sesudahnya?', a: 'Massa sama pada tumbukan elastis bertukar kecepatan: bola pertama berakhir pada −2 m/s dan bola kedua 4 m/s. Periksa: momentum 2 kg·m/s sebelum dan sesudah; KE 10 J sebelum dan sesudah.' },
         { q: 'Bola ringan menabrak bola sangat berat yang diam secara elastis. Mengapa bola ringan kembali dengan laju hampir sama, dan ke mana momentumnya?', a: 'Bola berat hampir tidak bergerak, sehingga agar laju menjauh sama dengan laju mendekat (e = 1) bola ringan harus berbalik dengan laju hampir sama. Momentumnya berubah hampir 2mv; bola berat menyerap momentum itu, tetapi karena massanya sangat besar perubahan kecepatannya sangat kecil, begitu pula energi kinetiknya.' },
       ],
+    },
+    quiz: {
+      en: [
+        { q: 'Use your e = 0 row for two 1 kg balls starting at +4 and −2 m/s. What is the final velocity of B?', options: [
+          { text: '0 m/s', why: 'Zero restitution means zero relative speed. The pair can still move.' },
+          { text: '+1 m/s', why: 'Right. The total momentum is +2 kg·m/s and the combined mass is 2 kg.', right: true },
+          { text: '+3 m/s', why: 'That averages the speeds and ignores the negative direction.' },
+        ] },
+        { q: 'A 3 kg cart moving at 4 m/s couples to a stationary 1 kg cart. How fast do they move together?', options: [
+          { text: '2 m/s', why: 'An ordinary average gives equal weight to unequal masses.' },
+          { text: '4 m/s', why: 'At this speed the combined carts would have more momentum than they started with.' },
+          { text: '3 m/s', why: 'Right. Divide the initial 12 kg·m/s by the combined 4 kg.', right: true },
+        ] },
+        { q: 'A is left of B. A moves right at 2 m/s and B moves right at 5 m/s. What happens on an open track?', options: [
+          { text: 'Their separation grows.', why: 'Right. B pulls away by 3 m each second.', right: true },
+          { text: 'They collide and swap velocities.', why: 'They must meet before either velocity can change.' },
+          { text: 'It depends on restitution.', why: 'Restitution only matters at contact.' },
+        ] },
+      ],
+      id: [
+        { q: 'Gunakan baris e = 0 untuk dua bola bermassa 1 kg dengan kecepatan awal +4 dan −2 m/s. Berapa kecepatan akhir B?', options: [
+          { text: '0 m/s', why: 'Restitusi nol berarti kelajuan relatif nol. Kedua bola masih bisa bergerak bersama.' },
+          { text: '+1 m/s', why: 'Benar. Momentum total +2 kg·m/s dan massa gabungan 2 kg.', right: true },
+          { text: '+3 m/s', why: 'Kamu merata-ratakan kelajuan sehingga mengabaikan arah negatif.' },
+        ] },
+        { q: 'Troli 3 kg melaju 4 m/s lalu mengait pada troli 1 kg yang diam. Berapa kelajuan keduanya setelah menyatu?', options: [
+          { text: '2 m/s', why: 'Rata-rata biasa memberi bobot sama meski massa kedua troli berbeda.' },
+          { text: '4 m/s', why: 'Dengan kelajuan ini, momentum gabungan akan melebihi momentum awal.' },
+          { text: '3 m/s', why: 'Benar. Bagi momentum awal 12 kg·m/s dengan massa gabungan 4 kg.', right: true },
+        ] },
+        { q: 'A di kiri B. A bergerak ke kanan 2 m/s dan B ke kanan 5 m/s. Apa yang terjadi di lintasan tanpa dinding?', options: [
+          { text: 'Jarak keduanya bertambah.', why: 'Benar. Setiap detik B menjauh 3 m dari A.', right: true },
+          { text: 'Keduanya bertumbukan dan bertukar kecepatan.', why: 'Kedua bola harus bertemu dahulu agar kecepatannya berubah.' },
+          { text: 'Tergantung restitusi.', why: 'Restitusi baru berperan saat kontak.' },
+        ] },
+      ],
+    },
+    teacher: {
+      en: {
+        goal: 'Use signed velocities to distinguish momentum from kinetic energy.',
+        time: '15–20 minutes',
+        before: 'Ask pairs to draw both arrows before and after their predicted impact.',
+        during: 'Change only e. Stop just before and after 50%. Ask pupils to read both velocities with signs.',
+        after: 'Ask where energy could go in a dented cart. Discuss what changes if a wall pushes back.',
+        answers: [
+          'With equal masses at e = 1, A ends at −2 m/s and B at +4 m/s. Momentum is +2 kg·m/s and kinetic energy is 10 J.',
+          'At e = 0 both end at +1 m/s. Kinetic energy falls to 1 J. Momentum stays at +2 kg·m/s.',
+          'At e = 0.5 the velocities are −0.5 and +2.5 m/s. Kinetic energy is 3.25 J.',
+        ],
+        listen: 'Sticking means stopping. Ask what velocity gives 2 kg of combined mass a momentum of +2 kg·m/s.',
+        oneDevice: 'Project the paused track. Have different groups calculate momentum and energy from the same row, then compare.',
+      },
+      id: {
+        goal: 'Gunakan tanda kecepatan untuk membedakan momentum dari energi kinetik.',
+        time: '15–20 menit',
+        before: 'Minta pasangan siswa menggambar kedua panah sebelum tumbukan dan perkiraan sesudahnya.',
+        during: 'Ubah hanya e. Jeda tepat sebelum dan sesudah 50%. Minta siswa membaca kedua kecepatan beserta tandanya.',
+        after: 'Bahas perubahan energi pada troli yang penyok. Apa yang berubah jika ada dorongan dari dinding?',
+        answers: [
+          'Untuk massa sama dan e = 1, kecepatan akhir A −2 m/s dan B +4 m/s. Momentum +2 kg·m/s dan energi kinetik 10 J.',
+          'Saat e = 0 keduanya bergerak +1 m/s. Energi kinetik turun menjadi 1 J. Momentum tetap +2 kg·m/s.',
+          'Saat e = 0,5 kecepatannya −0,5 dan +2,5 m/s. Energi kinetik 3,25 J.',
+        ],
+        listen: 'Menempel berarti berhenti. Tanyakan kecepatan yang menghasilkan momentum +2 kg·m/s untuk massa gabungan 2 kg.',
+        oneDevice: 'Tampilkan lintasan yang dijeda. Minta kelompok berbeda menghitung momentum dan energi dari baris yang sama lalu bandingkan.',
+      },
     },
   },
 };

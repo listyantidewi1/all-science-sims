@@ -1,171 +1,93 @@
-import { createCanvas, loop } from '../../../lib/canvas.js';
-import { slider, select, button, row } from '../../../lib/controls.js';
+import { createCanvas } from '../../../lib/canvas.js';
+import { slider, select } from '../../../lib/controls.js';
+import { dragHandle } from '../../../lib/handle.js';
+import { labPanel } from '../../../lib/lab.js';
+import { num, tr } from '../../../i18n/index.js';
 
-export function mount(rootEl) {
-  const canvasWrap = document.createElement('div');
-  rootEl.appendChild(canvasWrap);
-  const ctrlPanel = document.createElement('div');
-  ctrlPanel.className = 'sim-controls';
-  rootEl.appendChild(ctrlPanel);
+const T = (en,id) => tr({en,id});
 
-  const cv = createCanvas(canvasWrap, { aspect: 1 });
-
-  const params = {
-    current: 5,           // amps
-    direction: 'out',     // 'out' (toward viewer) or 'in'
-    cursorR: 80,          // probe distance from wire (px)
-  };
-  let cursor = { x: 0, y: 0, inside: false };
-
-  const MU0 = 4 * Math.PI * 1e-7; // T·m/A
-
-  function fieldAt(rPx) {
-    // Convert px to meters: assume 100 px = 1 m for visualization
-    const r = rPx / 100;
-    return MU0 * params.current / (2 * Math.PI * Math.max(r, 0.005));
-  }
-
+export function mount(root) {
+  const stage=document.createElement('div'), controls=document.createElement('div');
+  controls.className='sim-controls';
+  root.append(stage,controls);
+  const cv=createCanvas(stage,{aspect:1});
+  cv.canvas.setAttribute('role','img');
+  const out=document.createElement('div');
+  out.className='sim-readout';
+  stage.append(out);
+  let current=5, direction='out', radius=1, angle=0;
+  // Infinite thin wire in vacuum. μ₀ ≈ 4π × 10⁻⁷ T m/A. Return microtesla.
+  const field=r=>0.2*current/r;
+  const circulation=()=>!current ? T('No field','Tidak ada medan') : direction==='out'
+    ? T('Counterclockwise','Berlawanan arah jarum jam') : T('Clockwise','Searah jarum jam');
+  const wire=()=>!current ? T('Off','Mati') : direction==='out' ? T('Out of page','Keluar bidang') : T('Into page','Masuk bidang');
+  const scale=()=>cv.width/5;
+  const location=(r,a)=>({x:cv.width/2+scale()*r*Math.cos(a),y:cv.height/2+scale()*r*Math.sin(a)});
   function draw() {
-    const ctx = cv.ctx;
-    const W = cv.width, H = cv.height;
-    ctx.fillStyle = '#0b1220';
-    ctx.fillRect(0, 0, W, H);
-
-    const cx = W / 2, cy = H / 2;
-
-    // Field rings (illustrative)
-    for (let i = 1; i <= 5; i++) {
-      const r = i * Math.min(W, H) * 0.08;
-      ctx.strokeStyle = `rgba(96,165,250,${0.3 - i * 0.03})`;
-      ctx.lineWidth = 1;
-      ctx.beginPath();
-      ctx.arc(cx, cy, r, 0, Math.PI * 2);
-      ctx.stroke();
+    const {ctx,width:W,height:H}=cv;
+    ctx.fillStyle='#0b1220';ctx.fillRect(0,0,W,H);
+    function arrow(r,a,length,color){
+      const {x,y}=location(r,a), sign=direction==='out'?-1:1;
+      ctx.save();ctx.translate(x,y);ctx.rotate(a+sign*Math.PI/2);
+      ctx.strokeStyle=color;ctx.lineWidth=2;
+      ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(length,0);
+      ctx.lineTo(length-5,-3);ctx.moveTo(length,0);ctx.lineTo(length-5,3);ctx.stroke();ctx.restore();
     }
-
-    // Field arrows on a polar-ish grid.
-    // Tangent (−sin ang, cos ang) runs toward increasing `ang`, which on a y-down canvas is
-    // CLOCKWISE as the viewer sees it. Current out of the page must circulate counterclockwise
-    // (right-hand rule), so 'out' takes the negative tangent.
-    const sign = params.direction === 'out' ? -1 : 1;
-    const I = params.current;
-    for (let r = 30; r < Math.min(W, H) / 2 - 20; r += 36) {
-      const arrows = Math.max(8, Math.floor(r / 6));
-      for (let i = 0; i < arrows; i++) {
-        const ang = (i / arrows) * Math.PI * 2;
-        const x = cx + Math.cos(ang) * r;
-        const y = cy + Math.sin(ang) * r;
-        // tangent direction (perpendicular to radial)
-        const tx = -Math.sin(ang) * sign;
-        const ty = Math.cos(ang) * sign;
-        // length scales with field magnitude
-        const Bmag = MU0 * I / (2 * Math.PI * (r / 100));
-        const len = Math.min(20, Bmag * 5e6);
-        if (len < 2) continue;
-        ctx.strokeStyle = `rgba(96,165,250, ${Math.min(1, len / 18)})`;
-        ctx.fillStyle = ctx.strokeStyle;
-        ctx.lineWidth = 1.5;
-        const ax1 = x - tx * len / 2;
-        const ay1 = y - ty * len / 2;
-        const ax2 = x + tx * len / 2;
-        const ay2 = y + ty * len / 2;
-        ctx.beginPath();
-        ctx.moveTo(ax1, ay1); ctx.lineTo(ax2, ay2);
-        ctx.stroke();
-        // arrow head
-        const ah = 4;
-        const angA = Math.atan2(ay2 - ay1, ax2 - ax1);
-        ctx.beginPath();
-        ctx.moveTo(ax2, ay2);
-        ctx.lineTo(ax2 - ah * Math.cos(angA - 0.5), ay2 - ah * Math.sin(angA - 0.5));
-        ctx.lineTo(ax2 - ah * Math.cos(angA + 0.5), ay2 - ah * Math.sin(angA + 0.5));
-        ctx.closePath();
-        ctx.fill();
-      }
+    for(const r of [0.5,1,1.5,2]){
+      ctx.beginPath();ctx.arc(W/2,H/2,r*scale(),0,Math.PI*2);
+      ctx.strokeStyle='#475569';ctx.lineWidth=1;ctx.stroke();
+      if(current) for(let i=0;i<r*12;i++) arrow(r,(i+0.25)*Math.PI*2/(r*12),Math.min(22,7+field(r)*3),'#7dd3fc');
     }
-
-    // wire (a circle with dot or X)
-    ctx.fillStyle = '#fbbf24';
-    ctx.beginPath();
-    ctx.arc(cx, cy, 18, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.strokeStyle = '#0b1220';
-    ctx.lineWidth = 2;
-    ctx.stroke();
-    ctx.fillStyle = '#0b1220';
-    if (params.direction === 'out') {
-      ctx.beginPath();
-      ctx.arc(cx, cy, 5, 0, Math.PI * 2);
-      ctx.fill();
-    } else {
-      ctx.lineWidth = 3;
-      ctx.beginPath();
-      ctx.moveTo(cx - 7, cy - 7); ctx.lineTo(cx + 7, cy + 7);
-      ctx.moveTo(cx + 7, cy - 7); ctx.lineTo(cx - 7, cy + 7);
-      ctx.stroke();
-    }
-
-    // probe at cursor
-    if (cursor.inside) {
-      const dx = cursor.x - cx, dy = cursor.y - cy;
-      const r = Math.hypot(dx, dy);
-      ctx.fillStyle = '#10b981';
-      ctx.beginPath();
-      ctx.arc(cursor.x, cursor.y, 5, 0, Math.PI * 2);
-      ctx.fill();
-      // local field arrow
-      const tx = -dy / r * sign;
-      const ty = dx / r * sign;
-      const len = 28;
-      ctx.strokeStyle = '#10b981';
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.moveTo(cursor.x - tx * len / 2, cursor.y - ty * len / 2);
-      ctx.lineTo(cursor.x + tx * len / 2, cursor.y + ty * len / 2);
-      ctx.stroke();
-      const B = fieldAt(r);
-      ctx.fillStyle = 'rgba(0,0,0,0.6)';
-      ctx.fillRect(cursor.x + 12, cursor.y - 30, 130, 24);
-      ctx.fillStyle = '#fff';
-      ctx.font = '11px ui-monospace, Menlo, Consolas, monospace';
-      ctx.fillText(`B = ${(B*1e6).toFixed(2)} µT`, cursor.x + 18, cursor.y - 14);
-    }
-
-    // info
-    cv.readout(8, 8, 280, 44);
-    ctx.fillStyle = '#fff';
-    ctx.font = 'bold 12px ui-monospace, Menlo, Consolas, monospace';
-    ctx.fillText(`I = ${params.current.toFixed(1)} A    direction: ${params.direction === 'out' ? 'out of page' : 'into page'}`, 16, 26);
-    ctx.fillText(`B = µ₀I/(2πr)`, 16, 44);
-
-    ctx.fillStyle = 'rgba(120,130,150,0.7)';
-    ctx.font = '11px system-ui, -apple-system, Roboto, sans-serif';
-    ctx.fillText('Move mouse to probe field', 12, H - 12);
+    ctx.fillStyle='#fbbf24';ctx.beginPath();ctx.arc(W/2,H/2,12,0,2*Math.PI);ctx.fill();
+    ctx.fillStyle='#0b1220';ctx.font='bold 20px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';
+    ctx.fillText(!current?'0':direction==='out'?'•':'×',W/2,H/2);
+    const {x,y}=location(radius,angle);
+    ctx.beginPath();ctx.arc(x,y,7,0,Math.PI*2);ctx.fillStyle='#34d399';ctx.fill();
+    ctx.lineWidth=2;ctx.strokeStyle='#fff';ctx.stroke();
+    if(current) arrow(radius,angle,28,'#34d399');
+    const text='I = '+num(current,1)+' A · r = '+num(radius,2)+' m · B = '+num(field(radius),3)+' µT';
+    const desc=wire()+' · '+circulation();
+    out.replaceChildren(...[text,desc].map(t=>{const el=document.createElement('p');el.textContent=t;return el;}));
+    cv.canvas.setAttribute('aria-label',T('Wire seen end-on. ','Kawat dilihat dari ujung. ')+text+'. '+desc);
   }
-
-  // mouse probe
-  function localPos(e) {
-    const rect = cv.canvas.getBoundingClientRect();
-    return { x: (e.clientX - rect.left) * cv.width / rect.width, y: (e.clientY - rect.top) * cv.height / rect.height };
+  const amps=slider({label:{en:'Current I (A)',id:'Arus I (A)'},min:0,max:20,step:0.1,value:current,format:v=>num(v,1),onInput:v=>{current=v;draw();}});
+  const dir=select({label:{en:'Current direction',id:'Arah arus'},options:[
+    {value:'out',label:{en:'Out of page (toward you)',id:'Keluar bidang (ke arahmu)'}},
+    {value:'in',label:{en:'Into page (away)',id:'Masuk bidang (menjauhimu)'}},
+  ],value:direction,onChange:v=>{direction=v;draw();}});
+  const distance=slider({label:{en:'Probe distance r (m)',id:'Jarak sensor r (m)'},min:0.3,max:2,step:0.05,value:radius,format:v=>num(v,2),onInput:v=>{radius=v;draw();}});
+  function move(x,y) {
+    const dx=x-cv.width/2, dy=y-cv.height/2;
+    angle=Math.atan2(dy,dx);
+    distance.apply(Math.hypot(dx,dy)/scale());
   }
-  cv.canvas.addEventListener('pointermove', (e) => {
-    const p = localPos(e);
-    cursor = { x: p.x, y: p.y, inside: true };
+  const drag=dragHandle(cv.canvas,{
+    hitTest(x,y){const p=location(radius,angle);return Math.hypot(p.x-x,p.y-y)<20?'sensor':null;},
+    handles:()=>[{id:'sensor',...location(radius,angle),label:T('Move probe','Geser sensor')}],
+    onDrag:(_,x,y)=>move(x,y),keyStep:14,
   });
-  cv.canvas.addEventListener('pointerleave', () => { cursor.inside = false; });
-
-  // controls
-  const IS = slider({ label: 'Current I (A)', min: 0, max: 20, step: 0.1, value: params.current, format: (v) => v.toFixed(1),
-    onInput: (v) => { params.current = v; } });
-  const dirSel = select({
-    label: 'Current direction',
-    options: [{ value: 'out', label: 'Out of page (toward you)' }, { value: 'in', label: 'Into page (away)' }],
-    value: params.direction,
-    onChange: (v) => { params.direction = v; },
+  cv.canvas.addEventListener('click',e=>{const {x,y}=cv.at(e);move(x,y);});
+  const note=document.createElement('p');
+  note.textContent=T('Tap or drag the probe outside an ideal long, straight wire. The rings are spaced 0.5 m apart. The dot means current towards you, the cross away. Use the reading for strength. Arrow lengths are illustrative.',
+    'Ketuk atau geser sensor di luar kawat lurus panjang ideal. Jarak antarcincin 0,5 m. Titik berarti arus menuju kamu, silang berarti menjauh. Baca angka untuk mengetahui kuat medan. Panjang panah hanya ilustrasi.');
+  const lab=labPanel({
+    title:{en:'Field around a wire',id:'Medan di sekitar kawat'},
+    filename:'wire-probe.csv',
+    predict:{en:'Which changes when you reverse the current at a fixed distance, the strength, the circulation or both?',id:'Saat kamu membalik arus pada jarak tetap, apa yang berubah, kuat medan, arah putaran, atau keduanya?'},
+    procedure:[
+      {en:'Choose current towards you. Keep 5 A. Record at 0.50, 1.00 and 2.00 m.',id:'Pilih arus menuju kamu. Pertahankan 5 A. Catat pada 0,50 m, 1,00 m dan 2,00 m.'},
+      {en:'Return to 1 m. Set 10 A and record. Reverse only the current direction and record again.',id:'Kembali ke 1 m. Atur 10 A dan catat. Balik hanya arah arus lalu catat lagi.'},
+      {en:'Set 0 A. Record what happens to the arrows.',id:'Atur 0 A. Catat apa yang terjadi pada panah.'},
+    ],
+    conclude:{en:'Use the two 10 A rows to test your prediction. How does doubling the distance compare with doubling the current?',id:'Gunakan kedua baris 10 A untuk menguji dugaanmu. Bandingkan pengaruh melipatgandakan jarak dan arus.'},
+    columns:[
+      {key:'i',label:'I (A)'},{key:'r',label:'r (m)'},{key:'b',label:'B (µT)',format:v=>num(v,3)},
+      {key:'wire',label:{en:'Current direction',id:'Arah arus'}},{key:'turn',label:{en:'Field direction',id:'Arah medan'}},
+    ],
+    graph:{x:'r',y:'b'},
+    source:()=>({i:current,r:radius,b:field(radius),wire:wire(),turn:circulation()}),
   });
-  ctrlPanel.append(IS.el, dirSel.el);
-
-  const animator = loop(() => draw());
-  animator.start();
-  return () => { animator.stop(); cv.destroy(); };
+  controls.append(amps.el,dir.el,distance.el,note,lab.el);
+  const observer=new ResizeObserver(draw);observer.observe(cv.canvas);draw();
+  return ()=>{observer.disconnect();drag.destroy();cv.destroy();};
 }

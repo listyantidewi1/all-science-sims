@@ -96,24 +96,30 @@ export function mount(rootEl) {
   const note = document.createElement('p');
   note.style.cssText = 'font-size:0.86rem;line-height:1.45;color:var(--color-muted);margin:0';
   note.textContent = T(
-    'Educational ABO & Rh red-blood-cell model. Real hospital transfusions always perform lab crossmatching for additional blood-group antigens.',
-    'Model edukasi sel darah merah ABO & Rh. Transfusi di rumah sakit sungguhan selalu melakukan uji silang (crossmatch) untuk antigen darah lainnya.',
+    'Classroom model for packed red cells only. It compares A, B and D. Other antigens and antibodies matter in real transfusions. Do not use this for medical decisions.',
+    'Model pembelajaran khusus sel darah merah pekat. Model ini membandingkan A, B dan D. Antigen dan antibodi lain juga berperan dalam transfusi nyata. Jangan gunakan untuk keputusan medis.',
   );
+
+  function matchLabel({compatible, conflicts}) {
+    if (compatible) return T('ABO/D match in model', 'Cocok dalam model ABO/D');
+    return T('Mismatch', 'Tidak cocok') + ' · ' + conflicts.join(', ');
+  }
 
   const lab = labPanel({
     title: { en: 'Identify mystery patients & test transfusions', id: 'Kenali pasien misteri & uji transfusi' },
-    filename: 'blood-types-lab.csv',
+    filename: 'blood-types-lab-v2.csv',
     predict: {
-      en: 'If a patient’s blood clumps with Anti-B and Anti-D but stays smooth with Anti-A, what is their blood type — and can they safely receive Type A+ red blood cells?',
-      id: 'Jika darah pasien menggumpal pada Anti-B dan Anti-D tetapi tetap halus pada Anti-A, apa golongan darahnya — dan apakah aman menerima sel darah merah golongan A+?',
+      en: 'A mystery sample clumps only with Anti-B and Anti-D. What type is it? Predict whether A+ donor red cells match it in this model.',
+      id: 'Sampel misteri hanya menggumpal dengan Anti-B dan Anti-D. Apa golongannya? Menurutmu, apakah eritrosit donor A+ cocok dalam model ini?',
     },
     procedure: [
-      { en: 'In Blood typing card mode with all three antisera on, test Mystery patient 1, 2, and 3 and press Record after each.', id: 'Pada mode Kartu uji darah dengan ketiga serum aktif, uji Pasien misteri 1, 2, dan 3 lalu tekan Catat setelah tiap pasien.' },
-      { en: 'Switch to Transfusion compatibility mode. Test Donor O− → Recipient A+, Donor A+ → Recipient B+, and Donor O+ → Recipient O−, recording each.', id: 'Pindah ke mode Kecocokan transfusi. Uji Donor O− → Penerima A+, Donor A+ → Penerima B+, dan Donor O+ → Penerima O−, lalu catat masing-masing.' },
+      { en: 'With all three virtual markers on, record Mystery patient 1. Write down your interpretation.', id: 'Aktifkan ketiga penanda virtual lalu catat Pasien misteri 1. Tulis kesimpulanmu.' },
+      { en: 'Switch to compatibility. Keep the recipient at B+. Record donors O+ and A+ in turn.', id: 'Pilih mode kecocokan. Tetapkan penerima B+. Catat donor O+ lalu A+.' },
+      { en: 'Now keep the recipient at O−. Record donors O− and O+ in turn.', id: 'Sekarang tetapkan penerima O−. Catat donor O− lalu O+.' },
     ],
     conclude: {
-      en: 'Using your recorded rows, explain why O− is called the universal red-blood-cell donor and why an Rh− recipient must not receive Rh+ blood.',
-      id: 'Berdasarkan data yang kamu catat, jelaskan mengapa O− disebut donor sel darah merah universal dan mengapa penerima Rh− tidak boleh menerima darah Rh+.',
+      en: 'Which marker changed in each comparison? Use your rows to distinguish an ABO mismatch from a risk of developing anti-D.',
+      id: 'Penanda apa yang berubah pada tiap perbandingan? Gunakan data untuk membedakan ketidakcocokan ABO dari risiko terbentuknya anti-D.',
     },
     columns: [
       { key: 'mode', label: { en: 'Test', id: 'Uji' } },
@@ -138,7 +144,7 @@ export function mount(rootEl) {
         mode: T('Transfusion', 'Transfusi'),
         detail: `${trRes.donor.label} → ${trRes.recip.label}`,
         clumping: trRes.conflicts.length ? trRes.conflicts.join(', ') : T('None', 'Tidak ada'),
-        result: trRes.safe ? T('Compatible', 'Cocok') : T('Agglutination!', 'Aglutinasi!'),
+        result: matchLabel(trRes),
       };
     },
   });
@@ -287,10 +293,10 @@ export function mount(rootEl) {
         ctx.textAlign = 'left';
         ctx.fillStyle = '#e4efff';
         ctx.font = `700 ${compact ? 12 : 13.5}px system-ui, sans-serif`;
-        ctx.fillText(`${T('Surface antigens on RBC', 'Antigen di permukaan eritrosit')}: ${res.antigens.length ? res.antigens.join(', ') : T('None (O−)', 'Tidak ada (O−)')}`, 106, by + bh * 0.36, w - 124);
+        ctx.fillText(`${T('A, B, D on red cells', 'A, B, D pada eritrosit')}: ${res.antigens.length ? res.antigens.join(', ') : T('None (O−)', 'Tidak ada (O−)')}`, 106, by + bh * 0.36, w - 124);
         ctx.fillStyle = '#6ddaff';
         ctx.font = `600 ${compact ? 11.5 : 13}px system-ui, sans-serif`;
-        ctx.fillText(`${T('Plasma antibodies', 'Antibodi dalam plasma')}: ${res.antibodies.length ? res.antibodies.join(', ') : T('None (AB)', 'Tidak ada (AB)')}`, 106, by + bh * 0.68, w - 124);
+        ctx.fillText(`${T('ABO antibodies', 'Antibodi ABO')}: ${res.antibodies.length ? res.antibodies.join(', ') : T('None (AB)', 'Tidak ada (AB)')}`, 106, by + bh * 0.68, w - 124);
       }
 
       const st = (added, c) => (!added ? '–' : c ? T('Clump', 'Gumpal') : T('Smooth', 'Halus'));
@@ -306,11 +312,9 @@ export function mount(rootEl) {
       ctx.textAlign = 'left';
       ctx.fillText(`${T('Packed RBC Transfusion', 'Transfusi Sel Darah Merah')}: ${trRes.donor.label} → ${trRes.recip.label}`, 14, 24);
 
-      const bannerCol = trRes.safe ? '#34d399' : '#f87171';
-      const bannerTxt = trRes.safe
-        ? T('✓ COMPATIBLE — No recipient antibody attacks donor RBCs', '✓ COCOK — Tidak ada antibodi penerima yang menyerang eritrosit donor')
-        : `${T('✕ INCOMPATIBLE — Agglutination against', '✕ TIDAK COCOK — Aglutinasi terhadap')}: ${trRes.conflicts.join(', ')}`;
-      ctx.fillStyle = trRes.safe ? 'rgba(52,211,153,0.18)' : 'rgba(248,113,113,0.22)';
+      const bannerCol = trRes.compatible ? '#34d399' : '#f87171';
+      const bannerTxt = matchLabel(trRes);
+      ctx.fillStyle = trRes.compatible ? 'rgba(52,211,153,0.18)' : 'rgba(248,113,113,0.22)';
       ctx.strokeStyle = bannerCol;
       ctx.lineWidth = 1.8;
       ctx.beginPath(); ctx.roundRect(14, 36, w - 28, 34, 8); ctx.fill(); ctx.stroke();
@@ -319,7 +323,7 @@ export function mount(rootEl) {
       ctx.font = `700 ${compact ? 11 : 13}px system-ui, sans-serif`;
       ctx.fillText(bannerTxt, w / 2, 57, w - 42);
 
-      // Side-by-side Donor RBC vs Recipient Plasma
+      // Side-by-side Donor RBC vs Recipient ABO
       const cardY = 82;
       const cardH = Math.max(138, h - cardY - 40);
       const cardW = (w - 40) / 2;
@@ -338,17 +342,17 @@ export function mount(rootEl) {
       ctx.beginPath(); ctx.roundRect(rx, cardY, cardW, cardH, 10); ctx.fill();
       ctx.fillStyle = '#6ddaff';
       ctx.font = `700 ${compact ? 12 : 13.5}px system-ui, sans-serif`;
-      ctx.fillText(`${T('Recipient Plasma', 'Plasma Penerima')} (${trRes.recip.label})`, rx + cardW / 2, cardY + 20);
+      ctx.fillText(`${T('Recipient Plasma', 'ABO Penerima')} (${trRes.recip.label})`, rx + cardW / 2, cardY + 20);
 
       const abList = [];
       if (!trRes.recip.A) abList.push({ name: 'anti-A', col: '#38bdf8', hits: trRes.donor.A });
       if (!trRes.recip.B) abList.push({ name: 'anti-B', col: '#facc15', hits: trRes.donor.B });
-      if (!trRes.recip.Rh) abList.push({ name: T('anti-Rh (if exposed)', 'anti-Rh (sensitisasi)'), col: '#34d399', hits: trRes.donor.Rh });
+
 
       if (abList.length === 0) {
         ctx.fillStyle = '#65e7b1';
         ctx.font = `600 ${compact ? 11.5 : 13}px system-ui, sans-serif`;
-        ctx.fillText(T('No anti-A, anti-B, or anti-Rh!', 'Tanpa anti-A, anti-B, maupun anti-Rh!'), rx + cardW / 2, cardY + cardH * 0.56, cardW - 16);
+        ctx.fillText(T('No anti-A or anti-B', 'Tanpa anti-A atau anti-B'), rx + cardW / 2, cardY + cardH * 0.56, cardW - 16);
       } else {
         abList.forEach((ab, i) => {
           const ay = cardY + 48 + i * 32;
@@ -364,13 +368,14 @@ export function mount(rootEl) {
       ctx.textAlign = 'center';
       ctx.font = '600 11px system-ui, sans-serif';
       ctx.fillStyle = '#9db7d5';
-      ctx.fillText(T('▲ Antigen A (blue)   ■ Antigen B (yellow)   ◆ Antigen Rh (green)', '▲ Antigen A (biru)   ■ Antigen B (kuning)   ◆ Antigen Rh (hijau)'), w / 2, h - 14, w - 20);
+      ctx.fillText(T('▲ Antigen A (blue)   ■ Antigen B (yellow)   ◆ Antigen D (green)', '▲ Antigen A (biru)   ■ Antigen B (kuning)   ◆ Antigen D (hijau)'), w / 2, h - 14, w - 20);
 
       lines = [
         [bannerTxt, bannerCol],
-        [`${T('Donor antigens', 'Antigen donor')}: ${[trRes.donor.A && 'A', trRes.donor.B && 'B', trRes.donor.Rh && 'Rh'].filter(Boolean).join(', ') || T('None', 'Tidak ada')}`, '#e4efff'],
+        [`${T('Donor markers in model', 'Penanda donor dalam model')}: ${[trRes.donor.A && 'A', trRes.donor.B && 'B', trRes.donor.Rh && 'D'].filter(Boolean).join(', ') || T('None', 'Tidak ada')}`, '#e4efff'],
+        ...(trRes.dMismatch ? [[T('D exposure may lead to anti-D. Immediate clumping is not assumed.', 'Paparan D dapat memicu pembentukan anti-D. Penggumpalan tidak selalu langsung terjadi.'), '#ffd479']] : []),
       ];
-      aria = `${trRes.donor.label} to ${trRes.recip.label}: ${bannerTxt}`;
+      aria = [trRes.donor.label + ' → ' + trRes.recip.label, ...lines.map(([text]) => text)].join('. ');
     }
     ctx.restore();
 

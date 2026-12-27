@@ -77,7 +77,7 @@ export function mount(rootEl) {
 
   const lab = labPanel({
     title: { en: 'Classify five kitchen liquids', id: 'Kelompokkan lima cairan dapur' },
-    filename: 'natural-indicators.csv',
+    filename: 'natural-indicators-observations.csv',
     predict: {
       en: 'Butterfly pea flower tea is deep blue in plain water. What colour do you think it turns when you squeeze lime juice into it, and when you add soap water?',
       id: 'Teh bunga telang berwarna biru tua di air biasa. Menurutmu berubah jadi warna apa saat diberi perasan jeruk nipis, dan saat diberi air sabun?',
@@ -85,11 +85,11 @@ export function mount(rootEl) {
     procedure: [
       { en: 'Choose Butterfly pea flower and keep Drops at 5 for every test (fair test).', id: 'Pilih Bunga telang dan jaga jumlah Tetes tetap 5 pada tiap uji (uji adil).' },
       { en: 'Test Lime juice, Plain water, Baking soda water, Soapy water, and Mystery kitchen drink, pressing Record after each.', id: 'Uji Air jeruk nipis, Air mineral, Larutan soda kue, Air sabun, dan Minuman dapur misteri, lalu tekan Catat setelah tiap uji.' },
-      { en: 'Repeat one acid and one base with Turmeric to compare which indicator distinguishes acids from plain water.', id: 'Ulangi satu asam dan satu basa dengan Kunyit untuk membandingkan indikator mana yang bisa membedakan asam dari air biasa.' },
+      { en: 'With five drops of turmeric, compare lime juice, plain water, soapy water and the mystery drink. Record each colour.', id: 'Gunakan lima tetes kunyit untuk membandingkan air jeruk nipis, air mineral, air sabun, dan minuman misteri. Catat setiap warna.' },
     ],
     conclude: {
-      en: 'Using your colour table, state whether the Mystery kitchen drink is an acid, neutral, or base, and explain why turmeric alone could not prove it.',
-      id: 'Berdasarkan tabel warnamu, tentukan apakah Minuman dapur misteri bersifat asam, netral, atau basa, dan jelaskan mengapa kunyit saja tidak bisa membuktikannya.',
+      en: 'Which known sample has the most similar colours? Decide whether the Mystery kitchen drink is an acid, neutral, or base, and explain why turmeric alone could not prove it.',
+      id: 'Warna sampel mana yang paling mirip? Tentukan apakah Minuman dapur misteri bersifat asam, netral, atau basa, dan jelaskan mengapa kunyit saja tidak bisa membuktikannya.',
     },
     columns: [
       { key: 'indicator', label: { en: 'Indicator', id: 'Indikator' } },
@@ -106,7 +106,7 @@ export function mount(rootEl) {
         liquid: tr(m.liq.name),
         drops: m.drops,
         color: tr(m.colorLabel),
-        type: m.drops > 0 ? tr(m.kindLabel) : '–',
+        type: m.drops > 0 && !m.liq.mystery ? tr(m.kindLabel) : null,
       };
     },
   });

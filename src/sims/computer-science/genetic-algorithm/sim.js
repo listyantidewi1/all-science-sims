@@ -1,3 +1,4 @@
+import { tr } from '../../../i18n/index.js';
 import { slider, button, row, toggle } from '../../../lib/controls.js';
 
 const CHARS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz 0123456789!?.,';
@@ -27,11 +28,12 @@ export function mount(rootEl) {
 
   // controls
   const inputLabel = document.createElement('label');
-  inputLabel.textContent = 'Target sentence';
+  inputLabel.textContent = tr({ en: 'Target sentence', id: 'Kalimat sasaran' });
   inputLabel.style.cssText = 'font-size:var(--type-sm);color:var(--color-muted);font-weight:600';
   stage.appendChild(inputLabel);
   const input = document.createElement('input');
   input.type = 'text';
+  inputLabel.htmlFor = input.id = 'genetic-target';
   input.value = params.target;
   input.style.cssText = 'width:100%;font-family:var(--font-mono);font-size:14px;padding:10px 12px;border:1px solid var(--color-border);border-radius:8px;background:var(--color-surface-2);color:var(--color-fg);margin:6px 0 var(--space-3)';
   input.addEventListener('input', () => {

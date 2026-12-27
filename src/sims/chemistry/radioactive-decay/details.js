@@ -3,12 +3,12 @@
 export default {
   objectives: {
     en: [
-      'Apply N(t) = N₀ · 2^(−t/T₁⁄₂).',
+      'Predict the expected count N(t) = N₀ · 2^(−t/T₁⁄₂).',
       'See randomness on individual atoms aggregate to a smooth curve.',
       'Read half-life from a decay graph.',
     ],
     id: [
-      'Menerapkan N(t) = N₀ · 2^(−t/T₁⁄₂).',
+      'Memperkirakan nilai harapan N(t) = N₀ · 2^(−t/T₁⁄₂).',
       'Melihat keacakan tiap atom membentuk kurva halus saat digabung.',
       'Membaca waktu paruh dari grafik peluruhan.',
     ],
@@ -31,21 +31,21 @@ export default {
     background: {
       en: [
         'Some atomic nuclei are unstable: sooner or later they rearrange themselves, emitting radiation and turning into a different nucleus. Nobody can say when a particular nucleus will do this. What is fixed is the probability: every nucleus of a given isotope has the same chance of decaying in the next second, no matter how old it is or what the temperature or chemical surroundings are. For a large sample this randomness produces a very regular pattern. The time for half the nuclei to decay is the half-life, T½, and it is the same whether you start with a gram or a tonne: after one half-life half remain, after two a quarter, after three an eighth, so N(t) = N₀ · (1/2)^(t/T½).',
-        'The simulation plays this game atom by atom. Each frame, every surviving atom draws a random number and decays if it falls below the probability p = 1 − exp(−ln 2 · Δt / T½), which is exactly the chance of decaying in a time step Δt for a nucleus with the chosen half-life. A yellow dot turns grey when it decays. The green curve records how many are left, and the dashed blue curve is the smooth formula N₀ · (1/2)^(t/T½). Dashed vertical lines mark 1, 2, 3 … half-lives and the horizontal labels show N₀/2, N₀/4, N₀/8 so you can check the halving by eye.',
+        'Each reset assigns a fresh random decay time to each nucleus. The probability of decay during the next interval Δt for a surviving nucleus is 1 − exp(−ln 2 · Δt / T½). A dot dims when its nucleus decays. The stepped curve follows this sample. The dashed curve shows the expected number remaining across many samples.',
         'The N₀ slider sets how many atoms you start with, and it teaches the most important statistical lesson of the topic. With 20 atoms the green curve is a jagged staircase that can wander well away from the formula; with 1000 it hugs the dashed line. The law of large numbers is why the decay of a real sample, with 10²⁰ nuclei, is so smooth and predictable that it can be used as a clock. The half-life slider stretches or compresses the time axis; the sim covers 0.5 to 30 s, while real half-lives range from microseconds to billions of years, with identical mathematics. Hover over the graph to compare the theoretical and actual counts at any time.',
         'The sim ignores what the atoms turn into. In reality a decayed atom is a new nucleus, often of a different element, and that daughter may itself be radioactive and start its own decay with its own half-life, forming a chain. It also does not show the kind of radiation (alpha, beta or gamma) or the energy released, and it treats all atoms as the same isotope. Activity, the number of decays per second, is proportional to the number of atoms left (A = λN with λ = ln 2 / T½), so it halves every half-life too.',
       ],
       id: [
         'Beberapa inti atom tidak stabil: cepat atau lambat inti itu menata ulang dirinya, memancarkan radiasi, dan berubah menjadi inti yang lain. Tidak ada yang dapat mengatakan kapan satu inti tertentu akan melakukannya. Yang pasti adalah peluangnya: setiap inti dari isotop tertentu memiliki peluang yang sama untuk meluruh dalam sekon berikutnya, berapa pun umurnya dan bagaimanapun suhu atau lingkungan kimianya. Untuk sampel yang besar, keacakan ini menghasilkan pola yang sangat teratur. Waktu yang diperlukan agar separuh inti meluruh disebut waktu paruh, T½, dan nilainya sama baik kamu mulai dari satu gram maupun satu ton: setelah satu waktu paruh tersisa setengah, setelah dua tersisa seperempat, setelah tiga seperdelapan, sehingga N(t) = N₀ · (1/2)^(t/T½).',
-        'Simulasi memainkan permainan ini atom demi atom. Setiap frame, tiap atom yang masih ada mengambil bilangan acak dan meluruh jika bilangan itu di bawah peluang p = 1 − exp(−ln 2 · Δt / T½), yang tepat merupakan peluang meluruh dalam selang Δt untuk inti dengan waktu paruh yang dipilih. Titik kuning berubah abu-abu saat meluruh. Kurva hijau mencatat berapa yang tersisa, dan kurva biru putus-putus adalah rumus mulus N₀ · (1/2)^(t/T½). Garis tegak putus-putus menandai 1, 2, 3 … waktu paruh dan label mendatar menunjukkan N₀/2, N₀/4, N₀/8 agar kamu dapat memeriksa pembagian dua itu dengan mata.',
+        'Setiap kali kamu mengatur ulang simulasi, tiap inti mendapat waktu peluruhan acak yang baru. Peluang inti yang tersisa untuk meluruh dalam selang Δt berikutnya adalah 1 − exp(−ln 2 · Δt / T½). Titik meredup saat intinya meluruh. Kurva bertangga menunjukkan hasil sampel ini. Garis putus-putus menunjukkan nilai harapan jumlah inti yang tersisa dari banyak sampel.',
         'Slider N₀ mengatur jumlah atom awal, dan inilah pelajaran statistik terpenting dari topik ini. Dengan 20 atom, kurva hijau berupa tangga bergerigi yang bisa menyimpang jauh dari rumus; dengan 1000 atom kurva itu menempel pada garis putus-putus. Hukum bilangan besar inilah sebabnya peluruhan sampel nyata, dengan 10²⁰ inti, begitu mulus dan dapat diramalkan sehingga bisa dipakai sebagai jam. Slider waktu paruh merentangkan atau memampatkan sumbu waktu; simulasi mencakup 0,5 sampai 30 s, sedangkan waktu paruh nyata berkisar dari mikrodetik sampai miliaran tahun, dengan matematika yang sama persis. Arahkan kursor ke grafik untuk membandingkan cacah teoretis dan cacah sebenarnya pada waktu mana pun.',
         'Simulasi mengabaikan menjadi apa atom-atom itu. Pada kenyataannya atom yang meluruh adalah inti baru, sering kali unsur yang berbeda, dan inti anak itu bisa saja radioaktif juga dan memulai peluruhannya sendiri dengan waktu paruhnya sendiri, membentuk deret. Simulasi juga tidak menampilkan jenis radiasi (alfa, beta, atau gama) maupun energi yang dilepaskan, dan memperlakukan semua atom sebagai isotop yang sama. Aktivitas, yaitu jumlah peluruhan per sekon, sebanding dengan jumlah atom yang tersisa (A = λN dengan λ = ln 2 / T½), sehingga juga berkurang setengah setiap waktu paruh.',
       ],
     },
     figure: {
       caption: {
-        en: 'Exponential decay: the number of undecayed nuclei halves every half-life, so the curve never reaches zero in a fixed number of steps but keeps halving: N₀, N₀/2, N₀/4, N₀/8 … The same shape applies to any isotope; only the time scale changes.',
-        id: 'Peluruhan eksponensial: jumlah inti yang belum meluruh berkurang setengah setiap waktu paruh, sehingga kurva tidak mencapai nol dalam jumlah langkah tertentu tetapi terus membagi dua: N₀, N₀/2, N₀/4, N₀/8 … Bentuk yang sama berlaku untuk isotop apa pun; hanya skala waktunya yang berubah.',
+        en: 'Exponential decay: the expected number of undecayed nuclei halves every half-life, so the curve never reaches zero in a fixed number of steps but keeps halving: N₀, N₀/2, N₀/4, N₀/8 … The same shape applies to any isotope; only the time scale changes.',
+        id: 'Peluruhan eksponensial: nilai harapan jumlah inti yang belum meluruh berkurang setengah setiap waktu paruh, sehingga kurva tidak mencapai nol dalam jumlah langkah tertentu tetapi terus membagi dua: N₀, N₀/2, N₀/4, N₀/8 … Bentuk yang sama berlaku untuk isotop apa pun; hanya skala waktunya yang berubah.',
       },
       svg: (lang) => {
         const L = (en, id) => (lang === 'id' ? id : en);
@@ -82,15 +82,15 @@ export default {
     keyIdeas: {
       en: [
         'Decay is random for each nucleus but statistically predictable for a large sample.',
-        'The half-life is the time for half of the remaining nuclei to decay; it is constant for an isotope and independent of the amount present.',
-        'After n half-lives the fraction remaining is (1/2)^n: 1/2, 1/4, 1/8, 1/16 …',
+        'In one half-life each surviving nucleus has a 50% chance of decaying. The half-life is constant for an isotope and independent of the amount present.',
+        'After n half-lives the expected fraction remaining is (1/2)^n: 1/2, 1/4, 1/8, 1/16 …',
         'The curve is smoother for larger samples, which is why real-world decay with huge numbers of atoms is so regular.',
         'Temperature, pressure and chemical bonding do not change a half-life; it is a property of the nucleus.',
       ],
       id: [
         'Peluruhan bersifat acak untuk tiap inti tetapi dapat diramalkan secara statistik untuk sampel besar.',
-        'Waktu paruh adalah waktu agar separuh inti yang tersisa meluruh; nilainya tetap untuk suatu isotop dan tidak bergantung pada jumlah yang ada.',
-        'Setelah n waktu paruh, fraksi yang tersisa adalah (1/2)^n: 1/2, 1/4, 1/8, 1/16 …',
+        'Dalam satu waktu paruh, setiap inti yang tersisa berpeluang 50% untuk meluruh. Waktu paruh tetap untuk suatu isotop dan tidak bergantung pada jumlah yang ada.',
+        'Setelah n waktu paruh, nilai harapan fraksi yang tersisa adalah (1/2)^n: 1/2, 1/4, 1/8, 1/16 …',
         'Kurva lebih mulus untuk sampel yang lebih besar; itulah sebabnya peluruhan di dunia nyata dengan atom yang sangat banyak begitu teratur.',
         'Suhu, tekanan, dan ikatan kimia tidak mengubah waktu paruh; waktu paruh adalah sifat inti.',
       ],
@@ -117,13 +117,13 @@ export default {
     },
     misconceptions: {
       en: [
-        ['After two half-lives all of the sample has decayed.', 'After two half-lives a quarter remains, and after three an eighth. Halving never reaches zero in a fixed number of steps; in practice the sample is considered gone after about 10 half-lives, when less than 0.1% is left.'],
+        ['After two half-lives all of the sample has decayed.', 'On average a quarter remains after two half-lives and an eighth after three. A small sample may reach zero even while its expected count is positive.'],
         ['A nucleus that has survived a long time is "due" to decay soon.', 'Decay has no memory. An atom that has survived five half-lives still has exactly a 50% chance of surviving the next one. Run the sim several times and watch which dots go first; it is different every time.'],
         ['Heating a sample, or putting it in a chemical compound, speeds up its decay.', 'Half-lives are properties of the nucleus and are unaffected by temperature, pressure or chemical bonding, which is why radioactive waste cannot be made harmless by burning or dissolving it.'],
         ['The half-life is half the time it takes for the sample to decay completely.', 'There is no fixed time for complete decay. The half-life is the time for any amount to halve, and it applies again and again to whatever remains.'],
       ],
       id: [
-        ['Setelah dua waktu paruh, seluruh sampel sudah meluruh.', 'Setelah dua waktu paruh tersisa seperempat, dan setelah tiga seperdelapan. Pembagian dua tidak pernah mencapai nol dalam jumlah langkah tertentu; dalam praktik sampel dianggap habis setelah sekitar 10 waktu paruh, ketika tersisa kurang dari 0,1%.'],
+        ['Setelah dua waktu paruh, seluruh sampel sudah meluruh.', 'Rata-rata tersisa seperempat setelah dua waktu paruh dan seperdelapan setelah tiga waktu paruh. Pada sampel kecil jumlahnya bisa mencapai nol meski nilai harapannya masih positif.'],
         ['Inti yang sudah lama bertahan "sudah waktunya" meluruh segera.', 'Peluruhan tidak punya ingatan. Atom yang telah bertahan lima waktu paruh tetap memiliki peluang tepat 50% untuk bertahan pada waktu paruh berikutnya. Jalankan simulasi beberapa kali dan perhatikan titik mana yang lebih dulu meluruh; hasilnya berbeda setiap kali.'],
         ['Memanaskan sampel, atau memasukkannya ke dalam senyawa kimia, mempercepat peluruhannya.', 'Waktu paruh adalah sifat inti dan tidak dipengaruhi suhu, tekanan, atau ikatan kimia; itulah sebabnya limbah radioaktif tidak bisa dijadikan aman dengan membakar atau melarutkannya.'],
         ['Waktu paruh adalah separuh dari waktu yang diperlukan sampel untuk meluruh seluruhnya.', 'Tidak ada waktu tertentu untuk peluruhan sempurna. Waktu paruh adalah waktu bagi jumlah berapa pun untuk menjadi setengahnya, dan berlaku berulang-ulang pada apa pun yang tersisa.'],

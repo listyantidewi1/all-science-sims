@@ -17,13 +17,13 @@ export default {
   tryThis: {
     en: [
       'Press Start again. Share out the Rp\u00a050,000 so that there is twice as much in Spend as in Save, and nothing is left on the table. Can you find a second way?',
-      'Sari takes the angkot to school and back on five days, so 10 rides a week. How much is that? Find a plan with which she can pay for the rides and has the football in week 6. How much is left for other things each week?',
-      'Now Sari wants the school bag, and she wants it in week 5. She still takes 10 rides a week. Does that work with Rp\u00a050,000 a week? If not, how much is missing, and what could she change?',
+      'Sari takes the angkot to school and back. Draw a pair of rides for each of five days. Each ride costs Rp3,000. What does one day cost? What about five days? Find a plan with which she can pay for the rides and has the football in week 6. How much is left for other things each week?',
+      'Now Sari wants the school bag, and she wants it in week 5. She still takes 10 rides a week. Does that work with Rp\u00a050,000 a week? If not, how much is missing, and what could she change? Try four school days instead. What changes?',
     ],
     id: [
       'Tekan Mulai lagi. Bagi uang Rp\u00a050.000 itu sehingga isi Belanja dua kali isi Menabung, dan tidak ada yang tersisa di meja. Bisakah kamu menemukan cara kedua?',
-      'Sari naik angkot pergi dan pulang sekolah selama lima hari, jadi 10 kali jalan dalam seminggu. Berapa biayanya? Temukan rencana supaya ia bisa membayar angkot dan mendapat bola sepak pada minggu ke-6. Berapa sisanya untuk hal lain setiap minggu?',
-      'Sekarang Sari ingin tas sekolah, dan ia ingin mendapatkannya pada minggu ke-5. Ia tetap naik angkot 10 kali seminggu. Apakah uang Rp\u00a050.000 seminggu cukup? Kalau tidak, berapa kurangnya, dan apa yang bisa ia ubah?',
+      'Sari naik angkot pergi dan pulang sekolah. Gambarlah sepasang perjalanan untuk setiap hari selama lima hari. Sekali naik biayanya Rp3.000. Berapa biaya sehari? Bagaimana dengan lima hari? Temukan rencana supaya ia bisa membayar angkot dan mendapat bola sepak pada minggu ke-6. Berapa sisanya untuk hal lain setiap minggu?',
+      'Sekarang Sari ingin tas sekolah, dan ia ingin mendapatkannya pada minggu ke-5. Ia tetap naik angkot 10 kali seminggu. Apakah uang Rp\u00a050.000 seminggu cukup? Kalau tidak, berapa kurangnya, dan apa yang bisa ia ubah? Coba hitung untuk empat hari sekolah. Apa yang berubah?',
     ],
   },
 
