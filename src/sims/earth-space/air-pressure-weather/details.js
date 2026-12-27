@@ -3,26 +3,28 @@
 export default {
   objectives: {
     en: [
-      'Read isobars and a barometer to compare air pressure at different towns.',
-      'Explain that wind blows from high pressure to low pressure, and faster when isobars are close together.',
-      'Link low pressure with clouds and rain, high pressure with clear skies, and name the weather a cold or warm front brings.',
+      'Read pressure from a barometer and from isobars.',
+      'Show with measurements that wind is stronger where isobars lie closer together.',
+      'Explain how the turning Earth changes the direction of the wind, north and south of the equator.',
+      'Find the centre of a hidden low with as few measurements as possible.',
     ],
     id: [
-      'Membaca isobar dan barometer untuk membandingkan tekanan udara di kota yang berbeda.',
-      'Menjelaskan bahwa angin bertiup dari tekanan tinggi ke tekanan rendah, dan lebih kencang saat isobar berdekatan.',
-      'Menghubungkan tekanan rendah dengan awan dan hujan, tekanan tinggi dengan langit cerah, dan menyebutkan cuaca yang dibawa front dingin atau front hangat.',
+      'Membaca tekanan dari barometer dan dari isobar.',
+      'Menunjukkan dengan pengukuran bahwa angin lebih kencang di tempat isobar lebih rapat.',
+      'Menjelaskan bagaimana Bumi yang berputar mengubah arah angin, di utara dan di selatan khatulistiwa.',
+      'Menemukan pusat tekanan rendah yang tersembunyi dengan pengukuran sesedikit mungkin.',
     ],
   },
   tryThis: {
     en: [
-      'Drag the LOW right on top of a town. What does its barometer say, and what is the weather?',
-      'Push the HIGH and LOW close together. What happens to the isobars and the wind arrows between them?',
-      'Switch the Coriolis effect on and change hemisphere. Which way does the wind spiral around the low?',
+      'Latitude 0: move the two centres from 900 to 600 km apart. What happens to the isobars and to the wind on the ship?',
+      'Change the latitude from 0 to 60, then to −60. Which way does the wind turn each time?',
+      'Choose hidden storm 1. Drag the ship until the barometer shows its lowest value. Where is that?',
     ],
     id: [
-      'Geser pusat RENDAH tepat di atas sebuah kota. Apa yang dibaca barometernya, dan bagaimana cuacanya?',
-      'Dekatkan pusat TINGGI dan RENDAH. Apa yang terjadi pada isobar dan panah angin di antara keduanya?',
-      'Nyalakan efek Coriolis dan ganti belahan bumi. Ke arah mana angin berputar mengelilingi pusat tekanan rendah?',
+      'Lintang 0: dekatkan kedua pusat dari 900 ke 600 km. Apa yang terjadi pada isobar dan pada angin di kapal?',
+      'Ubah lintang dari 0 ke 60, lalu ke −60. Ke arah mana angin berbelok setiap kali?',
+      'Pilih badai tersembunyi 1. Geser kapal sampai barometer menunjukkan nilai terendahnya. Di mana itu?',
     ],
   },
 
@@ -31,15 +33,15 @@ export default {
     background: {
       en: [
         'Air has weight. The whole column of air above one square metre of ground weighs about ten tonnes, and that weight pressing down is air pressure. At sea level it averages about 1013 hectopascals (hPa), but it is never exactly the same everywhere: where air is warm and rising, less air presses down and the pressure is a little lower; where air is cool and sinking, the pressure is a little higher. A barometer measures the pressure at one place, and a weather map joins places with equal pressure using lines called isobars.',
-        'The simulation builds its map from just two centres. The HIGH adds pressure around itself and the LOW takes pressure away, and both effects fade smoothly with distance, like a round hill and a round hollow on a landscape of pressure. Isobars are drawn every 4 hPa, so where the pressure changes quickly the lines crowd together. The two sliders set how far above or below 1013 hPa each centre reaches, and you can drag the centres anywhere. The wind at every point is worked out from how steeply the pressure changes there: air flows from higher pressure toward lower pressure, and the steeper the change, the stronger the wind. That is why the arrows grow longer when you push the HIGH and LOW close together.',
-        'Because the Earth spins, air that moves across its surface does not travel in a straight line but is deflected: to the right in the northern hemisphere and to the left in the southern hemisphere. This is the Coriolis effect. When the toggle is on, the simulation turns every wind arrow by about 70 degrees, so air spirals anticlockwise into a northern low and clockwise into a southern low, and the opposite way out of a high. High above the ground the real wind blows almost exactly along the isobars; near the ground friction slows it and lets it cross the isobars at an angle, so the angle used here is a reasonable middle value.',
-        'Near a low, air converges and rises, cools, and its water vapour condenses into cloud and rain. Near a high, air sinks and warms, which dissolves cloud and gives clear skies. The simulation shortcuts this: it reads the pressure at your chosen town and calls it rain below 1004 hPa, cloudy up to 1011 hPa, and sunny above that. You can also add a front: a cold front (blue triangles) brings tall clouds and heavy showers, then cooler, clearer air; a warm front (red half-circles) brings wide sheets of cloud and steady light rain, then milder air. The model ignores temperature, humidity, mountains and the sea, and nothing changes with time, so treat it as a clear cartoon of the pattern rather than a forecast.',
+        'The map in the sim is 1500 km wide. A high adds pressure around itself and a low takes pressure away, like a round hill and a round hollow. Isobars are drawn every 2 hPa, so where the pressure changes quickly the lines crowd together. The difference in pressure pushes the air from high to low. The closer the isobars, the stronger the push and the stronger the wind. Move the two centres closer together and measure it with the ship.',
+        'The Earth turns below the moving air. Seen from the ground, the wind is therefore deflected: to the right in the northern hemisphere and to the left in the southern hemisphere. This is the Coriolis effect. It is zero at the equator and grows towards the poles. High above the ground the wind blows almost along the isobars. Near the ground friction slows the wind down, so the push of the pressure wins a little and the air crosses the isobars towards the low. The sim balances these three: push, turning and friction. That is why air spirals anticlockwise into a low in the north and clockwise in the south.',
+        'Near a low, air flows together and has to go somewhere: it rises, cools, and its water vapour condenses into cloud and rain. The white patches in the sim show where this happens. Near a high, air sinks and warms, clouds dissolve and the sky is clear. A front is the border between cold and warm air. A cold front (blue triangles on a weather map) brings tall clouds and heavy showers, then cooler, clearer air. A warm front (red half-circles) brings wide sheets of cloud and steady light rain, then milder air. The sim shows no fronts. It also ignores temperature, moisture, mountains and the sea, and nothing changes with time. In Indonesia, close to the equator, pressure differs little from place to place, and much rain comes from local showers and the monsoon rather than from such lows.',
       ],
       id: [
         'Udara memiliki berat. Seluruh kolom udara di atas satu meter persegi tanah beratnya sekitar sepuluh ton, dan berat yang menekan ke bawah itulah yang disebut tekanan udara. Di permukaan laut rata-ratanya sekitar 1013 hektopascal (hPa), tetapi nilainya tidak pernah sama persis di semua tempat: di tempat udara hangat dan naik, udara yang menekan lebih sedikit sehingga tekanannya sedikit lebih rendah; di tempat udara sejuk dan turun, tekanannya sedikit lebih tinggi. Barometer mengukur tekanan di satu tempat, dan peta cuaca menghubungkan tempat-tempat bertekanan sama dengan garis yang disebut isobar.',
-        'Simulasi ini membangun petanya hanya dari dua pusat. Pusat TINGGI menambah tekanan di sekitarnya dan pusat RENDAH mengurangi tekanan, dan kedua pengaruh itu melemah secara halus seiring jarak, seperti bukit bundar dan cekungan bundar pada "bentang alam" tekanan. Isobar digambar setiap 4 hPa, sehingga di tempat tekanan berubah cepat garis-garisnya berdesakan. Dua slider mengatur seberapa jauh tiap pusat berada di atas atau di bawah 1013 hPa, dan pusatnya bisa kamu geser ke mana saja. Angin di tiap titik dihitung dari seberapa curam tekanan berubah di sana: udara mengalir dari tekanan lebih tinggi ke tekanan lebih rendah, dan makin curam perubahannya makin kencang anginnya. Itulah sebabnya panah angin memanjang ketika pusat TINGGI dan RENDAH kamu dekatkan.',
-        'Karena Bumi berputar, udara yang bergerak di permukaannya tidak menempuh garis lurus melainkan dibelokkan: ke kanan di belahan bumi utara dan ke kiri di belahan bumi selatan. Inilah efek Coriolis. Saat sakelarnya dinyalakan, simulasi memutar setiap panah angin sekitar 70 derajat, sehingga udara berpusar berlawanan arah jarum jam ke dalam pusat rendah di utara dan searah jarum jam di selatan, serta sebaliknya ketika keluar dari pusat tinggi. Jauh di atas permukaan, angin sebenarnya bertiup hampir sejajar isobar; di dekat tanah gesekan memperlambatnya dan membuatnya memotong isobar dengan sudut tertentu, jadi sudut yang dipakai di sini adalah nilai tengah yang masuk akal.',
-        'Di dekat pusat rendah, udara berkumpul dan naik, mendingin, lalu uap airnya mengembun menjadi awan dan hujan. Di dekat pusat tinggi, udara turun dan menghangat, sehingga awan menghilang dan langit cerah. Simulasi memotong jalan: ia membaca tekanan di kota pilihanmu dan menyebutnya hujan di bawah 1004 hPa, berawan sampai 1011 hPa, dan cerah di atas itu. Kamu juga bisa menambahkan front: front dingin (segitiga biru) membawa awan tinggi dan hujan deras, lalu udara lebih sejuk dan cerah; front hangat (setengah lingkaran merah) membawa lapisan awan luas dan hujan ringan terus-menerus, lalu udara lebih hangat. Model ini mengabaikan suhu, kelembapan, gunung dan laut, dan tidak ada yang berubah terhadap waktu, jadi anggaplah ia sebagai kartun yang jelas tentang polanya, bukan ramalan cuaca.',
+        'Peta dalam simulasi ini lebarnya 1500 km. Pusat tinggi menambah tekanan di sekitarnya dan pusat rendah mengurangi tekanan, seperti bukit bundar dan cekungan bundar. Isobar digambar setiap 2 hPa, sehingga di tempat tekanan berubah cepat garis-garisnya berdesakan. Selisih tekanan mendorong udara dari tinggi ke rendah. Makin rapat isobarnya, makin kuat dorongannya dan makin kencang anginnya. Dekatkan kedua pusat dan ukur dengan kapal.',
+        'Bumi berputar di bawah udara yang bergerak. Karena itu, dilihat dari permukaan, angin dibelokkan: ke kanan di belahan bumi utara dan ke kiri di belahan bumi selatan. Inilah efek Coriolis. Efek ini nol di khatulistiwa dan bertambah ke arah kutub. Jauh di atas permukaan, angin bertiup hampir sejajar isobar. Di dekat permukaan, gesekan memperlambat angin, sehingga dorongan tekanan sedikit menang dan udara memotong isobar ke arah pusat rendah. Simulasi ini menyeimbangkan ketiganya: dorongan, putaran, dan gesekan. Itulah sebabnya udara berpusar masuk ke pusat rendah berlawanan arah jarum jam di utara dan searah jarum jam di selatan.',
+        'Di dekat pusat rendah, udara berkumpul dan harus pergi ke suatu tempat: udara naik, mendingin, dan uap airnya mengembun menjadi awan dan hujan. Bercak putih dalam simulasi menunjukkan tempatnya. Di dekat pusat tinggi, udara turun dan menghangat, awan menghilang dan langit cerah. Front adalah batas antara udara dingin dan udara hangat. Front dingin (segitiga biru di peta cuaca) membawa awan tinggi dan hujan deras, lalu udara lebih sejuk dan cerah. Front hangat (setengah lingkaran merah) membawa lapisan awan luas dan hujan ringan terus-menerus, lalu udara lebih hangat. Simulasi ini tidak menampilkan front. Simulasi ini juga mengabaikan suhu, kelembapan, gunung, dan laut, dan tidak ada yang berubah terhadap waktu. Di Indonesia, yang dekat khatulistiwa, tekanan hanya sedikit berbeda dari satu tempat ke tempat lain, dan banyak hujan berasal dari hujan lokal dan monsun, bukan dari pusat rendah seperti ini.',
       ],
     },
     figure: {
@@ -134,13 +136,13 @@ export default {
     },
     realWorld: {
       en: [
-        'TV and app weather maps use exactly these symbols: H and L, isobars, blue-triangle cold fronts and red-half-circle warm fronts.',
+        'Weather maps on TV and in apps use H and L and isobars as in the sim, and add cold fronts with blue triangles and warm fronts with red half-circles.',
         'A tropical cyclone (typhoon or hurricane) is an extremely deep low, down to 900 hPa in the strongest storms, with winds spiralling into it under the Coriolis effect.',
         'Tropical cyclones almost never form within about 5 degrees of the equator, because the Coriolis effect is too weak there to start the spin. This is one reason Indonesia is rarely hit directly.',
         'Many phones and watches contain a tiny barometer; hikers use the falling pressure reading as an early warning of a storm.',
       ],
       id: [
-        'Peta cuaca di TV dan aplikasi memakai simbol yang sama persis: H dan L, isobar, front dingin bersegitiga biru, dan front hangat bersetengah lingkaran merah.',
+        'Peta cuaca di TV dan aplikasi memakai H dan L serta isobar seperti di simulasi, ditambah front dingin dengan segitiga biru dan front hangat dengan setengah lingkaran merah.',
         'Siklon tropis (topan atau hurikan) adalah pusat rendah yang sangat dalam, sampai 900 hPa pada badai terkuat, dengan angin yang berpusar masuk karena efek Coriolis.',
         'Siklon tropis hampir tidak pernah terbentuk dalam jarak sekitar 5 derajat dari khatulistiwa, karena efek Coriolis di sana terlalu lemah untuk memulai pusaran. Ini salah satu alasan Indonesia jarang diterjang langsung.',
         'Banyak ponsel dan jam tangan berisi barometer kecil; pendaki memakai bacaan tekanan yang turun sebagai peringatan dini akan badai.',
@@ -148,15 +150,89 @@ export default {
     },
     questions: {
       en: [
-        { q: 'Town Mawar reads 1030 hPa and town Teratai reads 1000 hPa. Which town is more likely to have rain, and why?', a: 'Teratai. Its low pressure means air is converging and rising there; rising air cools and its water vapour condenses into cloud and rain. At Mawar, air is sinking and warming, so the sky stays clear. In the sim, 1000 hPa is below the 1004 hPa "rain" threshold.' },
-        { q: 'You drag the HIGH and the LOW close together without changing the sliders. What happens to the wind between them, and why?', a: 'It gets stronger. The pressure difference between the centres is the same, but it now occurs over a shorter distance, so the pressure gradient is steeper. Steeper gradient means the isobars crowd together and the wind arrows grow longer.' },
-        { q: 'With the Coriolis effect on and the northern hemisphere selected, which way does the air circle the LOW? What changes if you switch to the southern hemisphere?', a: 'Anticlockwise. Air heading inward toward the low is bent to its right, which turns the straight inflow into an anticlockwise spiral. In the southern hemisphere the deflection is to the left, so the spiral becomes clockwise.' },
+        { q: 'One town measures 1030 hPa, another at the same height 1000 hPa. Which town is more likely to have rain, and why?', a: 'The one with 1000 hPa. Near a low, air flows together and rises. Rising air cools, and its water vapour condenses into cloud and rain. Near a high, air sinks and warms, so the sky usually stays clear.' },
+        { q: 'You move the high and the low closer together without changing their pressures. What happens to the wind between them, and why?', a: 'It gets stronger. The difference in pressure is the same, but it now lies over a shorter distance, so the pressure changes more per kilometre. The isobars crowd together and the air is pushed harder. In the lab it grows from 91 km/h at 900 km to 133 km/h at 600 km.' },
+        { q: 'At latitude 45 north, which way does the air circle the low? What changes at 45 south, and what at the equator?', a: 'Anticlockwise. Air that flows towards the low is turned to its right, and this makes an anticlockwise spiral. In the south it is turned to the left, so the spiral is clockwise. At the equator nothing turns the wind, and it blows straight in.' },
       ],
       id: [
-        { q: 'Kota Mawar membaca 1030 hPa dan kota Teratai membaca 1000 hPa. Kota mana yang lebih mungkin hujan, dan mengapa?', a: 'Teratai. Tekanan rendahnya berarti udara berkumpul dan naik di sana; udara yang naik mendingin dan uap airnya mengembun menjadi awan dan hujan. Di Mawar udara turun dan menghangat, sehingga langit tetap cerah. Dalam simulasi, 1000 hPa berada di bawah ambang "hujan" 1004 hPa.' },
-        { q: 'Kamu mendekatkan pusat TINGGI dan RENDAH tanpa mengubah slider. Apa yang terjadi pada angin di antara keduanya, dan mengapa?', a: 'Anginnya menjadi lebih kencang. Selisih tekanan antara kedua pusat tetap sama, tetapi kini terjadi pada jarak yang lebih pendek, sehingga gradien tekanannya lebih curam. Gradien yang lebih curam berarti isobar berdesakan dan panah angin memanjang.' },
-        { q: 'Dengan efek Coriolis menyala dan belahan bumi utara dipilih, ke arah mana udara mengelilingi pusat RENDAH? Apa yang berubah jika kamu beralih ke belahan selatan?', a: 'Berlawanan arah jarum jam. Udara yang menuju ke dalam pusat rendah dibelokkan ke kanannya, sehingga aliran masuk yang lurus berubah menjadi pusaran berlawanan arah jarum jam. Di belahan selatan pembelokannya ke kiri, sehingga pusarannya menjadi searah jarum jam.' },
+        { q: 'Sebuah kota mengukur 1030 hPa, kota lain pada ketinggian yang sama 1000 hPa. Kota mana yang lebih mungkin hujan, dan mengapa?', a: 'Kota dengan 1000 hPa. Di dekat pusat rendah, udara berkumpul dan naik. Udara yang naik mendingin, dan uap airnya mengembun menjadi awan dan hujan. Di dekat pusat tinggi, udara turun dan menghangat, sehingga langit biasanya tetap cerah.' },
+        { q: 'Kamu mendekatkan pusat tinggi dan rendah tanpa mengubah tekanannya. Apa yang terjadi pada angin di antara keduanya, dan mengapa?', a: 'Anginnya lebih kencang. Selisih tekanannya sama, tetapi kini terjadi pada jarak yang lebih pendek, sehingga tekanan berubah lebih banyak per kilometer. Isobar berdesakan dan udara didorong lebih kuat. Di lab, angin naik dari 91 km/jam pada 900 km menjadi 133 km/jam pada 600 km.' },
+        { q: 'Pada lintang 45 utara, ke arah mana udara mengelilingi pusat rendah? Apa yang berubah pada 45 selatan, dan apa di khatulistiwa?', a: 'Berlawanan arah jarum jam. Udara yang mengalir ke pusat rendah dibelokkan ke kanannya, dan ini membentuk pusaran berlawanan arah jarum jam. Di selatan udara dibelokkan ke kiri, sehingga pusarannya searah jarum jam. Di khatulistiwa tidak ada yang membelokkan angin, dan angin bertiup lurus ke dalam.' },
       ],
+    },
+    quiz: {
+      en: [
+        { q: 'In the lab at latitude 0, the wind on the ship is 75, 107 and 133 km/h when the centres are 1000, 800 and 600 km apart. The pressures of the centres stay the same. Why does the wind grow?', options: [
+          { text: 'The air has a shorter way, so it gets less tired', why: 'Air does not get tired. What counts is how hard it is pushed on the way.' },
+          { text: 'The pressure now changes more over each kilometre', why: 'The isobars lie closer together, so the push on the air is stronger.', right: true },
+          { text: 'The barometer on the ship falls', why: 'It shows 1013.0 hPa every time. The value itself does not set the wind, its change from place to place does.' },
+        ] },
+        { q: 'You stand in Europe with the wind at your back. Where, roughly, is the low?', options: [
+          { text: 'To my left', why: 'In the north air circles a low anticlockwise, so with the wind at your back the low is on the left, a little ahead.', right: true },
+          { text: 'Straight ahead', why: 'That would be true only at the equator, where nothing turns the wind.' },
+          { text: 'To my right', why: 'That is true in the southern hemisphere, for example in Australia.' },
+        ] },
+        { q: 'On a mountain hike the barometer in your watch falls by 5 hPa while you rest at the same place. What is the best conclusion?', options: [
+          { text: 'The weather will surely stay fine', why: 'A high brings fine weather, but the pressure is falling, not rising.' },
+          { text: 'We have climbed higher', why: 'Pressure does fall as you climb, but you have not moved.' },
+          { text: 'A low is probably coming closer: be ready for wind and rain', why: 'At the same height, a fall in pressure means that the air above you is changing.', right: true },
+        ] },
+      ],
+      id: [
+        { q: 'Di lab pada lintang 0, angin di kapal 75, 107, dan 133 km/jam ketika jarak kedua pusat 1000, 800, dan 600 km. Tekanan kedua pusat tetap sama. Mengapa anginnya bertambah?', options: [
+          { text: 'Jalan udara lebih pendek, sehingga udara kurang lelah', why: 'Udara tidak lelah. Yang penting adalah seberapa kuat udara didorong di sepanjang jalan.' },
+          { text: 'Tekanan kini berubah lebih banyak untuk setiap kilometer', why: 'Isobarnya lebih rapat, sehingga dorongan pada udara lebih kuat.', right: true },
+          { text: 'Barometer di kapal turun', why: 'Barometer selalu menunjukkan 1013,0 hPa. Bukan nilainya yang menentukan angin, melainkan perubahannya dari tempat ke tempat.' },
+        ] },
+        { q: 'Kamu berdiri di Eropa dengan angin dari belakang. Kira-kira di mana pusat rendahnya?', options: [
+          { text: 'Di sebelah kiriku', why: 'Di utara udara mengelilingi pusat rendah berlawanan arah jarum jam, jadi dengan angin dari belakang, pusat rendah ada di kiri, sedikit di depan.', right: true },
+          { text: 'Lurus di depan', why: 'Itu hanya benar di khatulistiwa, tempat tidak ada yang membelokkan angin.' },
+          { text: 'Di sebelah kananku', why: 'Itu benar di belahan bumi selatan, misalnya di Australia.' },
+        ] },
+        { q: 'Saat mendaki gunung, barometer di jam tanganmu turun 5 hPa ketika kamu beristirahat di tempat yang sama. Apa kesimpulan terbaik?', options: [
+          { text: 'Cuaca pasti tetap cerah', why: 'Pusat tinggi membawa cuaca cerah, tetapi tekanannya turun, bukan naik.' },
+          { text: 'Kita sudah naik lebih tinggi', why: 'Tekanan memang turun saat mendaki, tetapi kamu tidak berpindah.' },
+          { text: 'Pusat rendah mungkin mendekat: bersiaplah untuk angin dan hujan', why: 'Pada ketinggian yang sama, turunnya tekanan berarti udara di atasmu sedang berubah.', right: true },
+        ] },
+      ],
+    },
+    teacher: {
+      en: {
+        goal: 'Pupils explain the strength and direction of wind from measurements and use them to find a hidden storm.',
+        time: '80 minutes',
+        before: 'Blow up a balloon and let the air out. Where does the air go, and why? What would change if there were many small holes instead of one?',
+        during: 'Wind is named after where it comes from. The arrow points to where it goes. Let pupils say both aloud a few times before they fill in the table.',
+        after: 'Look at today\'s weather map of BMKG together. Where are the highs and lows? Why are there so few isobars over Indonesia?',
+        answers: [
+          'Latitude 0, ship in the middle: 1200, 1000, 800 and 600 km apart: 47, 75, 107 and 133 km/h, always from the west (270°), at 1013.0 hPa.',
+          '900 km apart: latitude 0, 15, 30 and 60: from 270°, 298°, 320° and 341°, with 91, 85, 73 and 52 km/h. At −30: from 220°. The wind turns right in the north, left in the south, and becomes weaker.',
+          'Latitude 30, low only, 200 km from its centre: north of it the wind comes from 47°, west of it from 317°, south from 227°, east from 137°: anticlockwise and inwards. Around a high it goes clockwise and outwards.',
+          'White patches lie around the low, because air flows in from all sides and must rise.',
+          'Storm 1: 950 and 600 km, 997.0 hPa. Storm 2: 450 and 350 km, 991.0 hPa, south of the equator. Four to six records are enough if you use the wind.',
+          'Storm 3: 700 and 750 km, 1005.0 hPa. The wind blows almost straight into it, so it lies near the equator (5° north).',
+          'Try this 1: isobars closer, wind from 91 to 133 km/h. Try this 2: right in the north, left in the south. Try this 3: 950 and 600 km.',
+        ],
+        listen: '“Where the pressure is lowest the wind is strongest.” Ask for the wind exactly in the centre of the low.',
+        oneDevice: 'Play it as a hunt: the class chooses the next position of the ship by vote and one pupil marks pressure and wind on a grid on the board.',
+      },
+      id: {
+        goal: 'Siswa menjelaskan kekuatan dan arah angin dari pengukuran dan memakainya untuk menemukan badai tersembunyi.',
+        time: '80 menit',
+        before: 'Tiup balon dan lepaskan udaranya. Ke mana udara pergi, dan mengapa? Apa yang berubah jika ada banyak lubang kecil, bukan satu?',
+        during: 'Angin dinamai menurut asalnya. Panah menunjuk ke arah tujuannya. Minta siswa menyebutkan keduanya beberapa kali sebelum mengisi tabel.',
+        after: 'Lihat bersama peta cuaca BMKG hari ini. Di mana pusat tinggi dan rendahnya? Mengapa isobar di atas Indonesia begitu sedikit?',
+        answers: [
+          'Lintang 0, kapal di tengah: jarak 1200, 1000, 800, dan 600 km: 47, 75, 107, dan 133 km/jam, selalu dari barat (270°), pada 1013,0 hPa.',
+          'Jarak 900 km: lintang 0, 15, 30, dan 60: dari 270°, 298°, 320°, dan 341°, dengan 91, 85, 73, dan 52 km/jam. Pada −30: dari 220°. Angin berbelok ke kanan di utara, ke kiri di selatan, dan melemah.',
+          'Lintang 30, hanya pusat rendah, 200 km dari pusatnya: di utaranya angin datang dari 47°, di baratnya dari 317°, di selatannya dari 227°, di timurnya dari 137°: berlawanan arah jarum jam dan ke dalam. Di sekitar pusat tinggi searah jarum jam dan ke luar.',
+          'Bercak putih ada di sekitar pusat rendah, karena udara mengalir masuk dari semua sisi dan harus naik.',
+          'Badai 1: 950 dan 600 km, 997,0 hPa. Badai 2: 450 dan 350 km, 991,0 hPa, di selatan khatulistiwa. Empat sampai enam catatan cukup jika anginnya dipakai.',
+          'Badai 3: 700 dan 750 km, 1005,0 hPa. Angin bertiup hampir lurus ke dalamnya, jadi letaknya dekat khatulistiwa (5° utara).',
+          'Coba ini 1: isobar lebih rapat, angin dari 91 ke 133 km/jam. Coba ini 2: ke kanan di utara, ke kiri di selatan. Coba ini 3: 950 dan 600 km.',
+        ],
+        listen: '“Di tempat tekanan paling rendah angin paling kencang.” Tanyakan berapa anginnya tepat di pusat rendah.',
+        oneDevice: 'Mainkan sebagai perburuan: kelas memilih posisi kapal berikutnya dengan pemungutan suara dan satu siswa menandai tekanan serta angin pada kisi di papan.',
+      },
     },
   },
 };

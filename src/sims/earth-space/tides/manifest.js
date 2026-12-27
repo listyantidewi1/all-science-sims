@@ -3,8 +3,8 @@ export default {
   subject: 'earth-space',
   title: { en: 'Tides', id: 'Pasang Surut' },
   description: {
-    en: 'Drag the Moon (and the Sun, when shown) around the Earth and see two tidal bulges form along the Moon-Earth line. Spring and neap tides emerge when the Sun aligns with or is perpendicular to the Moon.',
-    id: 'Seret Bulan (dan Matahari, jika ditampilkan) mengelilingi Bumi dan amati dua tonjolan pasang membentuk sumbu Bumi-Bulan. Pasang purnama dan perbani muncul saat Matahari segaris atau tegak lurus dengan Bulan.',
+    en: 'Measure the water level on a coast for two days or a whole month. Let the Moon and the Sun pull alone or together, find the distance of an unknown Moon, and compare with the tides measured in Bagansiapiapi and Tanjung Priok.',
+    id: 'Ukur tinggi air di pantai selama dua hari atau sebulan penuh. Biarkan Bulan dan Matahari menarik sendiri-sendiri atau bersama, tentukan jarak Bulan yang tidak diketahui, dan bandingkan dengan pasang yang diukur di Bagansiapiapi dan Tanjung Priok.',
   },
   details: () => import('./details.js'),
   topics: ['gravity', 'tides'],

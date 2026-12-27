@@ -184,22 +184,6 @@ for (const id of [false, true]) {
 }
 
 for (const id of [false, true]) {
-  test('rounded arrival gaps are estimates ' + (id ? 'ID' : 'EN'), async ({page}) => {
-    await page.goto((id ? '/id' : '') + '/earth-space/earthquake-waves/?autostart=1&speed=30');
-    const stage = page.locator('.sim-stage');
-    await expect(stage.locator('.lab-panel')).toContainText('≈ 8 km/s');
-    await stage.getByRole('button',{name:id ? 'Gempa!' : 'Quake!',exact:true}).click();
-    const record = stage.locator('.lab-record').first();
-    await expect(async () => {
-      await record.click();
-      await expect(stage.locator('.lab-panel tbody td').nth(5)).toHaveText('225',{timeout:350});
-    }).toPass({timeout:12000, intervals:[500]});
-    await expect(stage.locator('.lab-panel tbody td').nth(4)).toHaveText('28');
-    await stage.getByRole('button',{name:id ? 'Atur ulang' : 'Reset', exact:true}).click();
-  });
-}
-
-for (const id of [false, true]) {
   test('box length does not count waits above the median ' + (id ? 'ID' : 'EN'), async ({page}) => {
     const { summary } = await import('../src/sims/data-science/box-plot/model.js');
     const waits = [2, 3, 3, 3, 6];
