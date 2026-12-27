@@ -91,7 +91,7 @@ export function mount(rootEl) {
     ctx.strokeStyle = '#b45309';
     ctx.lineWidth = 3;
     ctx.beginPath();
-    path.forEach(([x, y], i) => (i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y)));
+    path.forEach(([x, y], i) => (i === 0 || i === 2 ? ctx.moveTo(x, y) : ctx.lineTo(x, y))); // the switch bridges points 1 and 2
     ctx.stroke();
     // Switch blade: closed when on, lifted when off
     ctx.strokeStyle = '#e2e8f0';
@@ -105,7 +105,7 @@ export function mount(rootEl) {
     ctx.font = font(11);
     ctx.textAlign = 'center';
     ctx.fillStyle = '#cbd5e1';
-    ctx.fillText(params.on ? L('switch ON', 'sakelar NYALA') : L('switch OFF', 'sakelar MATI'), swX, swY + 26);
+    ctx.fillText(params.on ? L('switch ON', 'sakelar NYALA') : L('switch OFF', 'sakelar MATI'), swX, swY - 28);
 
     // Moving charge dots when current flows
     if (params.on) {
@@ -223,18 +223,7 @@ export function mount(rootEl) {
     // Readout
     ctx.textAlign = 'left';
     ctx.fillStyle = 'rgba(0,0,0,0.55)';
-    ctx.fillRect(W * 0.68, H * 0.62, W * 0.3, H * 0.3);
-    ctx.fillStyle = '#fff';
-    ctx.font = font(13, true);
-    ctx.fillText(L('Magnet strength', 'Kekuatan magnet'), W * 0.7, H * 0.68);
-    ctx.fillStyle = '#334155';
-    ctx.fillRect(W * 0.7, H * 0.71, W * 0.26, 10);
-    ctx.fillStyle = '#38bdf8';
-    ctx.fillRect(W * 0.7, H * 0.71, W * 0.26 * Math.min(1, S / 2000), 10);
-    ctx.fillStyle = '#e2e8f0';
-    ctx.font = font(12);
-    ctx.fillText(`${params.on ? params.turns : 0} × ${params.on ? params.cells : 0} × ${CORES[params.core].factor} = ${S}`, W * 0.7, H * 0.78);
-    ctx.fillText(L('turns × cells × core', 'lilitan × sel × inti'), W * 0.7, H * 0.83);
+    ctx.fillRect(W * 0.68, H * 0.82, W * 0.3, H * 0.12);
     ctx.fillStyle = '#fbbf24';
     ctx.font = font(14, true);
     ctx.fillText(`${clipsLifted()} ${L('clips lifted', 'klip terangkat')}`, W * 0.7, H * 0.895);
@@ -269,6 +258,7 @@ export function mount(rootEl) {
     ],
     predict: L('If you double the number of turns, will the magnet lift about twice as many clips, or more, or fewer?',
       'Jika jumlah lilitan digandakan, apakah klip yang terangkat jadi dua kali lipat, lebih, atau kurang?'),
+    conclude: L('Name three ways to make this magnet stronger. What can it do that a bar magnet cannot?', 'Sebutkan tiga cara memperkuat magnet ini. Apa yang bisa dilakukannya tetapi tidak bisa dilakukan magnet batang?'),
     source: () => ({ turns: params.turns, cells: params.cells, core: L(CORES[params.core].label.en, CORES[params.core].label.id), clips: clipsLifted() }),
   });
   ctrlPanel.appendChild(lab.el);

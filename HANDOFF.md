@@ -438,3 +438,11 @@ Dewi warned that other agents might be working on this repo simultaneously and a
 3. All but Motion Graphs have a model.js; all are checked in tests/physics-measured-labs-3.spec.js. Motion Graphs keeps its own canvas and reads the moments A and B from the recorded run, after the drive.
 4. Old link keys are kept, except the empty lift. The lab tables have new storage names because their columns changed.
 5. Counts: 137 complete, 161 labs without quiz or notes, 109 without a lab. Physics 50, 21, 0.
+
+### Physics labs, batch 4: RLC Resonance, Carnot, Energy Transfers, Electromagnet, Heat Transfer
+
+1. Five more of the 36; 16 remain (`node scripts/learning-queue.mjs physics`). Same branch and pull request.
+2. Rebuilt with model.js and lib/experiment.js: RLC, Carnot, Energy Transfers. Kept in place: Electromagnet (the readout no longer gives turns × cells × core, and the wire is open when the switch is off) and Heat Transfer (rod and cans moved to model.js, captions no longer give the answer, new Stop the clock setting).
+3. Faults found. RLC: the table was the formula for f₀, bandwidth and Q, and nothing was measured. Carnot: one mole in cubic metres, and the table was 1 − Tc/Th. It is now helium in litres and kilopascals, with an animated piston. Energy Transfers: the lab compared mgh at the start with the kinetic energy in a dip that was 5 m high, so the numbers could not match, and speed was calculated from the energy that was left. It now follows from the forces.
+4. Old links: Carnot volumes, the friction switch and the four other track points of Energy Transfers are gone. RLC values outside the new ranges move to the nearest limit.
+5. Checked in tests/physics-measured-labs-4.spec.js. Counts: 142 complete, 156 labs without quiz or notes, 109 without a lab. Physics 55, 16, 0.

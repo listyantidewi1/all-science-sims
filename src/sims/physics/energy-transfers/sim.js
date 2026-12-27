@@ -1,242 +1,65 @@
-import { createCanvas, loop } from '../../../lib/canvas.js';
-import { slider, toggle, button, row } from '../../../lib/controls.js';
-import { dragHandle } from '../../../lib/handle.js';
-import { labPanel } from '../../../lib/lab.js';
-import { getLocale } from '../../../i18n/index.js';
+import { cart, track, LENGTH, END, SECONDS } from './model.js';
+import { experiment, L, T, fmt, range, column, blue, gold, mint, rose, ink, faint, grid } from '../../../lib/experiment.js';
 
-const T = (en, id) => (getLocale() === 'id' ? id : en);
-const G = 9.8, MASS = 1;                 // kg — keeps the numbers small
-const TRACK_W = 100, H_MAX = 45;         // metres shown on screen
-const FONT = 'ui-monospace, Menlo, Consolas, monospace';
+const place = (w, h) => ({ X: (x) => 44 + (x / LENGTH) * (w - 58), Y: (m) => h * 0.62 - (m / 48) * (h * 0.58) });
 
-export function mount(rootEl) {
-  const canvasWrap = document.createElement('div');
-  rootEl.appendChild(canvasWrap);
-  const ctrlPanel = document.createElement('div');
-  ctrlPanel.className = 'sim-controls';
-  rootEl.appendChild(ctrlPanel);
-  const cv = createCanvas(canvasWrap, { aspect: 16 / 9 });
+function draw({ ctx, w, h, line, dot, box, label }, s, r) {
+  const { X, Y } = place(w, h);
+  for (let m = 0; m <= 40; m += 10) { line([[X(0), Y(m)], [X(LENGTH), Y(m)]], grid, 1); label(m + ' m', X(0) - 7, Y(m), faint, 'right', 13); }
+  line(Array.from({ length: 201 }, (_, i) => { const x = i / 200 * LENGTH; return [X(x), Y(track(x, s)[0])]; }), faint, 4);
+  dot(X(50), Y(s.hill), 7, '#11263e', gold, 2.5);
+  // Cart, turned along the track.
+  const [m, slope] = track(r.x, s), dx = X(1) - X(0), dy = Y(1) - Y(0);
+  ctx.save(); ctx.translate(X(r.x), Y(m)); ctx.rotate(Math.atan2(slope * dy, dx));
+  const size = 0.85 + s.mass * 0.09;
+  box(-12 * size, -5 - 13 * size, 24 * size, 13 * size, rose, 3); dot(-7, -5, 4, '#0b1626', ink); dot(7, -5, 4, '#0b1626', ink);
+  ctx.restore();
 
-  // Control points (x fixed, y = height in metres). The first one is the start height.
-  const pts = [
-    { x: 0, h: 30 }, { x: 25, h: 5 }, { x: 50, h: 20 }, { x: 75, h: 8 }, { x: 100, h: 28 },
-  ];
-  const state = {
-    running: false, s: 0, dir: 1, v: 0, thermal: 0, total: 0,
-    friction: false, mu: 0.05, maxV: 0, maxKE: 0,
-  };
-  let path = [];   // sampled track: { x, h, s } with s = arc length (m)
-  let view = null; // screen mapping
+  // One bar for all the energy. Its length never changes, only the shares do.
+  const left = 14, width = w - 28, y = h * 0.78, parts = [[r.kinetic, blue], [r.potential, mint], [r.thermal, gold]];
+  label(T('Shares of the energy', 'Pembagian energi'), left, y - 14, faint, 'left', 14);
+  let x = left; for (const [E, color] of parts) { const len = width * Math.max(0, E) / r.total; if (len > 0.3) box(x, y, Math.min(len, left + width - x), 22, color, 0); x += len; }
+  line([[left, y], [left + width, y], [left + width, y + 22], [left, y + 22], [left, y]], ink, 1.5);
+  [[0.17, T('movement', 'gerak'), blue], [0.5, T('height', 'ketinggian'), mint], [0.83, T('heat', 'panas'), gold]].forEach(([k, text, color]) => { box(left + k * width - 44, y + 34, 12, 12, color, 2); label(text, left + k * width - 27, y + 41, color, 'left', 14); });
+}
 
-  function buildPath() {
-    path = [];
-    const P = (i) => pts[Math.max(0, Math.min(pts.length - 1, i))];
-    let s = 0;
-    for (let i = 0; i < pts.length - 1; i++) {
-      const p0 = P(i - 1), p1 = P(i), p2 = P(i + 1), p3 = P(i + 2);
-      for (let k = 0; k < 24; k++) {
-        const u = k / 24, u2 = u * u, u3 = u2 * u;
-        const cr = (a, b, c, d) => 0.5 * ((2 * b) + (-a + c) * u + (2 * a - 5 * b + 4 * c - d) * u2 + (-a + 3 * b - 3 * c + d) * u3);
-        const x = cr(p0.x, p1.x, p2.x, p3.x);
-        const h = Math.max(0, cr(p0.h, p1.h, p2.h, p3.h));
-        if (path.length) { const q = path[path.length - 1]; s += Math.hypot(x - q.x, h - q.h); }
-        path.push({ x, h, s });
-      }
-    }
-    const last = pts[pts.length - 1], q = path[path.length - 1];
-    path.push({ x: last.x, h: last.h, s: s + Math.hypot(last.x - q.x, last.h - q.h) });
-  }
-  function at(s) {
-    let i = 1;
-    while (i < path.length - 1 && path[i].s < s) i++;
-    const a = path[i - 1], b = path[i];
-    const u = b.s === a.s ? 0 : (s - a.s) / (b.s - a.s);
-    return { x: a.x + (b.x - a.x) * u, h: a.h + (b.h - a.h) * u };
-  }
-  const pe = (h) => MASS * G * h;
-  const ke = () => Math.max(0, state.total - pe(at(state.s).h) - state.thermal);
-
-  function reset() {
-    buildPath();
-    state.s = 0; state.dir = 1; state.v = 0; state.thermal = 0; state.running = false;
-    state.total = pe(pts[0].h); state.maxV = 0; state.maxKE = 0;
-  }
-  reset();
-
-  function step(dt) {
-    if (!state.running) return;
-    const sEnd = path[path.length - 1].s;
-    const v = Math.sqrt(2 * ke() / MASS);
-    const ds = Math.max(v * dt, 0.02); // tiny nudge so a cart at rest can start rolling
-    let next = state.s + state.dir * ds;
-    if (next <= 0 || next >= sEnd) { state.dir = -state.dir; next = Math.max(0, Math.min(sEnd, next)); }
-    const heat = state.friction ? state.mu * MASS * G * ds : 0;
-    const keNext = state.total - pe(at(next).h) - state.thermal - heat;
-    if (keNext <= 0) {
-      // Not enough energy to climb: turn around (or rest if also out of energy).
-      state.dir = -state.dir;
-      state.v = 0;
-      if (ke() < 0.5) { state.running = false; }
-      return;
-    }
-    state.s = next;
-    state.thermal += heat;
-    state.v = Math.sqrt(2 * keNext / MASS);
-    state.maxV = Math.max(state.maxV, state.v);
-    state.maxKE = Math.max(state.maxKE, keNext);
-  }
-
-  function draw() {
-    const ctx = cv.ctx, W = cv.width, H = cv.height;
-    if (W <= 0 || H <= 0) return;
-    ctx.fillStyle = '#0b1220';
-    ctx.fillRect(0, 0, W, H);
-    const left = 30, right = W * 0.7, ground = H - 50, top = 36;
-    const sx = (right - left) / TRACK_W, sy = (ground - top) / H_MAX;
-    view = { left, ground, sx, sy };
-    const X = (x) => left + x * sx, Y = (h) => ground - h * sy;
-
-    // Height grid
-    ctx.strokeStyle = 'rgba(120,130,150,0.2)';
-    ctx.fillStyle = 'rgba(120,130,150,0.8)';
-    ctx.font = `10px ${FONT}`;
-    for (let h = 0; h <= H_MAX; h += 10) {
-      ctx.beginPath(); ctx.moveTo(left, Y(h)); ctx.lineTo(right, Y(h)); ctx.stroke();
-      ctx.fillText(`${h} m`, 2, Y(h) + 3);
-    }
-    // Track
-    ctx.strokeStyle = '#94a3b8';
-    ctx.lineWidth = 4;
-    ctx.beginPath();
-    path.forEach((p, i) => (i ? ctx.lineTo(X(p.x), Y(p.h)) : ctx.moveTo(X(p.x), Y(p.h))));
-    ctx.stroke();
-    ctx.lineWidth = 1;
-    // Control points
-    pts.forEach((p, i) => {
-      ctx.fillStyle = i === 0 ? '#fbbf24' : '#0ea5e9';
-      ctx.beginPath(); ctx.arc(X(p.x), Y(p.h), 7, 0, Math.PI * 2); ctx.fill();
-      ctx.strokeStyle = '#fff'; ctx.stroke();
-    });
-    // Cart
-    const c = at(state.s);
-    const cx = X(c.x), cy = Y(c.h);
-    ctx.fillStyle = '#ef4444';
-    ctx.fillRect(cx - 12, cy - 18, 24, 14);
-    ctx.fillStyle = '#1e293b';
-    ctx.beginPath(); ctx.arc(cx - 7, cy - 3, 4, 0, Math.PI * 2); ctx.arc(cx + 7, cy - 3, 4, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = '#fff';
-    ctx.font = `bold 11px ${FONT}`;
-    ctx.textAlign = 'center';
-    const lx = Math.max(44, Math.min(right - 44, cx));
-    ctx.fillText(`${state.v.toFixed(1)} m/s`, lx, Math.max(14, cy - 26));
-    ctx.fillText(`h = ${c.h.toFixed(1)} m`, lx, cy + 16);
-    ctx.textAlign = 'left';
-
-    // Info strip below the ground line
-    cv.readout(8, H - 42, right - 8, 38);
-    ctx.fillStyle = '#fff';
-    ctx.font = `bold 12px ${FONT}`;
-    ctx.fillText(`${T('Total energy', 'Energi total')} = ${state.total.toFixed(0)} J   (${T('mass', 'massa')} ${MASS} kg, g = ${G} N/kg)`, 16, H - 26);
-    ctx.font = `11px ${FONT}`;
-    ctx.fillStyle = 'rgba(255,255,255,0.8)';
-    ctx.fillText(state.friction
-      ? T(`Friction ON: moving energy slowly turns into heat (μ = ${state.mu.toFixed(2)}).`, `Gesekan NYALA: energi gerak perlahan berubah menjadi panas (μ = ${state.mu.toFixed(2)}).`)
-      : T('Friction OFF: KE + PE always adds up to the total.', 'Gesekan MATI: EK + EP selalu berjumlah sama dengan total.'), 16, H - 10);
-
-    // Energy bars
-    const bx = right + 30, bw = (W - bx - 20) / 3 - 10, bTop = 70, bBot = H - 60;
-    const scale = (bBot - bTop) / Math.max(1, state.total * 1.05);
-    const bars = [
-      [T('Kinetic', 'Kinetik'), ke(), '#0ea5e9'],
-      [T('Potential', 'Potensial'), pe(c.h), '#10b981'],
-      [T('Thermal', 'Panas'), state.thermal, '#f97316'],
-    ];
-    ctx.strokeStyle = '#fbbf24';
-    ctx.setLineDash([4, 4]);
-    ctx.beginPath(); ctx.moveTo(bx - 10, bBot - state.total * scale); ctx.lineTo(W - 10, bBot - state.total * scale); ctx.stroke();
-    ctx.setLineDash([]);
-    ctx.fillStyle = '#fbbf24';
-    ctx.font = `10px ${FONT}`;
-    ctx.fillText(T('total', 'total'), bx - 10, bBot - state.total * scale - 4);
-    bars.forEach(([name, val, col], i) => {
-      const x = bx + i * (bw + 10), hgt = val * scale;
-      ctx.fillStyle = 'rgba(255,255,255,0.05)';
-      ctx.fillRect(x, bTop, bw, bBot - bTop);
-      ctx.fillStyle = col;
-      ctx.fillRect(x, bBot - hgt, bw, hgt);
-      ctx.fillStyle = '#fff';
-      ctx.font = `bold 11px ${FONT}`;
-      ctx.textAlign = 'center';
-      ctx.fillText(name, x + bw / 2, bBot + 14);
-      ctx.fillText(`${val.toFixed(0)} J`, x + bw / 2, bBot + 28);
-      ctx.textAlign = 'left';
-    });
-    ctx.fillStyle = 'rgba(255,255,255,0.8)';
-    ctx.font = `11px ${FONT}`;
-    ctx.fillText(`${(ke() + pe(c.h) + state.thermal).toFixed(0)} J = ${state.total.toFixed(0)} J`, bx, bBot + 46);
-  }
-
-  // ---- Drag the control points up and down ----
-  const drag = dragHandle(cv.canvas, {
-    hitTest(px, py) {
-      if (!view) return null;
-      for (let i = 0; i < pts.length; i++) {
-        if (Math.hypot(px - (view.left + pts[i].x * view.sx), py - (view.ground - pts[i].h * view.sy)) < 14) return i;
-      }
-      return null;
-    },
-    onDrag(i, _px, py) {
-      const h = Math.max(0, Math.min(H_MAX, (view.ground - py) / view.sy));
-      pts[i].h = Math.round(h * 2) / 2;
-      if (i === 0) startS.value = pts[0].h;
-      reset();
-    },
-    handles: () => (view ? pts.map((p, i) => ({
-      id: i, x: view.left + p.x * view.sx, y: view.ground - p.h * view.sy,
-      label: i === 0 ? T('Start height', 'Tinggi awal') : `${T('Track point', 'Titik lintasan')} ${i}`,
-    })) : []),
-    cursor: 'default', hoverCursor: 'grab',
-  });
-
-  // ---- Controls ----
-  const startS = slider({ label: T('Start height (m)', 'Tinggi awal (m)'), key: 'height', min: 1, max: H_MAX, step: 0.5, value: pts[0].h,
-    format: (v) => v.toFixed(1), onInput: (v) => { pts[0].h = v; reset(); } });
-  const fricT = toggle({ label: T('Friction', 'Gesekan'), key: 'friction', value: false, onChange: (v) => { state.friction = v; } });
-  const muS = slider({ label: T('Friction amount μ', 'Besar gesekan μ'), key: 'mu', min: 0.01, max: 0.3, step: 0.01, value: state.mu,
-    format: (v) => v.toFixed(2), onInput: (v) => { state.mu = v; } });
-  const goBtn = button({ label: T('Release / Pause', 'Lepas / Jeda'), primary: true, onClick: () => { state.running = !state.running; } });
-  const resetBtn = button({ label: 'Reset', onClick: reset });
-  ctrlPanel.append(startS.el, row(fricT, goBtn, resetBtn), muS.el);
-
-  const lab = labPanel({
-    title: T('Energy lab', 'Lab energi'),
-    filename: 'energy-transfers-lab.csv',
-    columns: [
-      { key: 'h0', label: T('start height (m)', 'tinggi awal (m)'), format: (v) => v.toFixed(1) },
-      { key: 'fric', label: T('friction', 'gesekan') },
-      { key: 'vmax', label: T('max speed (m/s)', 'kecepatan maks (m/s)'), format: (v) => v.toFixed(1) },
-      { key: 'keBot', label: T('KE at bottom (J)', 'EK di dasar (J)'), format: (v) => v.toFixed(0) },
-      { key: 'heat', label: T('thermal lost (J)', 'hilang jadi panas (J)'), format: (v) => v.toFixed(0) },
+export function mount(root) {
+  return experiment(root, {
+    id: 'energy-transfers', draw, model: cart,
+    timeline: { seconds: SECONDS, initial: 0, keep: ['mass'], label: L('Time of the ride', 'Waktu perjalanan') },
+    fields: [
+      { ...range('start', L('Start height (m)', 'Tinggi awal (m)'), 10, 40, 1, 30, 'm'), paramKey: 'height' },
+      range('hill', L('Height of the middle hill (m)', 'Tinggi bukit tengah (m)'), 5, 45, 1, 20, 'm'),
+      range('mass', L('Mass of the cart (kg)', 'Massa kereta (kg)'), 1, 5, 1, 1, 'kg'),
+      { ...range('mu', L('Friction (part of the weight)', 'Gesekan (bagian dari berat)'), 0, 0.3, 0.01, 0), format: (v) => (v ? v.toFixed(2) : '0') },
     ],
-    procedure: [
-      T('Friction off. Set start height 10 m, press Release, wait for one full trip, record.', 'Gesekan mati. Atur tinggi awal 10 m, tekan Lepas, tunggu satu perjalanan penuh, rekam.'),
-      T('Repeat with 20 m, 30 m and 40 m. How does KE at the bottom change?', 'Ulangi dengan 20 m, 30 m dan 40 m. Bagaimana EK di dasar berubah?'),
-      T('Check: KE at bottom ≈ 1 × 9.8 × start height. Does it match?', 'Periksa: EK di dasar ≈ 1 × 9,8 × tinggi awal. Apakah cocok?'),
-      T('Turn friction on at 30 m. Wait 20 seconds, then record. Where did the energy go?', 'Nyalakan gesekan pada 30 m. Tunggu 20 detik, lalu rekam. Ke mana energinya pergi?'),
-      T('Drag the middle hill above the start height. Record what happens to the cart.', 'Geser bukit tengah lebih tinggi dari tinggi awal. Catat apa yang terjadi pada kereta.'),
+    drag: {
+      handle: (s, r, w, h) => { const { X, Y } = place(w, h); return { x: X(50), y: Y(s.hill), label: L('Top of the middle hill', 'Puncak bukit tengah') }; },
+      move: (x, y, s, w, h) => { const { Y } = place(w, h); return { hill: Math.max(5, Math.min(END, (Y(0) - y) / (Y(0) - Y(1)))) }; },
+    },
+    describe: (s, r) => [
+      [T('Time', 'Waktu') + ': ' + fmt(r.t, 1) + ' s', ink],
+      [T('Height of the cart', 'Ketinggian kereta') + ': ' + fmt(r.height, 1) + ' m', mint],
+      [T('Speed', 'Kelajuan') + ': ' + fmt(r.speed, 1) + ' m/s', blue],
     ],
-    predict: T('If you start twice as high, will the cart go twice as fast at the bottom? Guess the number first.', 'Jika kamu mulai dua kali lebih tinggi, apakah kereta bergerak dua kali lebih cepat di dasar? Tebak angkanya dulu.'),
-    source: () => ({
-      h0: pts[0].h,
-      fric: state.friction ? `μ = ${state.mu.toFixed(2)}` : T('off', 'mati'),
-      vmax: state.maxV,
-      keBot: state.maxKE,
-      heat: state.thermal,
-    }),
+    note: L('Drag the time slider to stop the cart exactly where you want to measure. The first dip is 5 m high and the second one 0 m. The wheels have no weight of their own and there is no wind.',
+      'Geser waktu untuk menghentikan kereta tepat di tempat yang ingin kamu ukur. Lembah pertama setinggi 5 m dan yang kedua 0 m. Roda dianggap tanpa berat dan tidak ada angin.'),
+    lab: {
+      title: L('Keep track of the energy', 'Lacak energinya'),
+      predict: L('You take a cart with 5 times the mass. Will it be faster in the dip, slower, or just as fast?', 'Kamu memakai kereta dengan massa 5 kali. Apakah di lembah kereta itu lebih cepat, lebih lambat, atau sama cepat?'),
+      procedure: [
+        L('Start at 30 m, hill 20 m, 1 kg, friction 0. Record in the first dip, on top of the hill and in the second dip.', 'Mulai dari 30 m, bukit 20 m, 1 kg, gesekan 0. Catat di lembah pertama, di puncak bukit, dan di lembah kedua.'),
+        L('For each row work out energy of height = mass × 9.8 × height, and energy of movement = ½ × mass × speed². Add them.', 'Untuk setiap baris hitung energi potensial = massa × 9,8 × tinggi, dan energi kinetik = ½ × massa × kelajuan². Jumlahkan.'),
+        L('Take 5 kg and record in the first dip again.', 'Gunakan 5 kg dan catat lagi di lembah pertama.'),
+        L('Lower the hill to 10 m. Record in the second dip for a start at 15 m and at 30 m. Is the speed twice as large?', 'Turunkan bukit menjadi 10 m. Catat di lembah kedua untuk mulai dari 15 m dan dari 30 m. Apakah kelajuannya dua kali lipat?'),
+        L('Back to 1 kg, start 30 m, hill 20 m. Set friction to 0.30, play to the end and record. How much energy of height and movement is missing?', 'Kembali ke 1 kg, mulai 30 m, bukit 20 m. Atur gesekan 0,30, putar sampai selesai, lalu catat. Berapa energi potensial dan kinetik yang tidak ada lagi?'),
+      ],
+      columns: [
+        column('start', L('Start (m)', 'Mulai (m)'), 0), column('hill', L('Hill (m)', 'Bukit (m)'), 0), column('mass', L('Mass (kg)', 'Massa (kg)'), 0), column('mu', L('Friction', 'Gesekan'), 2), column('height', L('Height now (m)', 'Tinggi kini (m)'), 1), column('speed', L('Speed (m/s)', 'Kelajuan (m/s)'), 1),
+      ],
+      graph: { x: 'height', y: 'speed' },
+      measure: (s, r) => ({ start: s.start, hill: s.hill, mass: s.mass, mu: s.mu, height: r.height, speed: r.speed }),
+      conclude: L('What stays the same during a ride without friction? Where does the missing energy go when there is friction?', 'Apa yang tetap sama selama perjalanan tanpa gesekan? Ke mana perginya energi yang tidak ada lagi ketika ada gesekan?'),
+    },
   });
-  ctrlPanel.appendChild(lab.el);
-
-  const animator = loop((dt) => { step(dt); draw(); });
-  animator.start();
-  return () => { animator.stop(); drag.destroy(); cv.destroy(); };
 }

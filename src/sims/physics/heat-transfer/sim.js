@@ -2,16 +2,11 @@ import { createCanvas, loop } from '../../../lib/canvas.js';
 import { slider, button, select, toggle, row } from '../../../lib/controls.js';
 import { labPanel } from '../../../lib/lab.js';
 import { tr } from '../../../i18n/index.js';
+import { ROOM, FLAME, CELLS, MATERIALS, CANS, stepRod, stepCan } from './model.js';
 
 const L = (en, id) => tr({ en, id });
 const MONO = 'ui-monospace, Menlo, Consolas, monospace';
-const ROOM = 20, FLAME = 300, CELLS = 40, FLUID = 150;
-const MATERIALS = {
-  copper: { name: { en: 'copper', id: 'tembaga' }, alpha: 1.0,  color: '#b87333' },
-  steel:  { name: { en: 'steel', id: 'baja' },     alpha: 0.18, color: '#94a3b8' },
-  glass:  { name: { en: 'glass', id: 'kaca' },     alpha: 0.03, color: '#bae6fd' },
-  wood:   { name: { en: 'wood', id: 'kayu' },      alpha: 0.006, color: '#a16207' },
-};
+const FLUID = 150;
 const MODES = {
   conduction: { en: 'Conduction', id: 'Konduksi' },
   convection: { en: 'Convection', id: 'Konveksi' },
@@ -30,10 +25,10 @@ export function mount(rootEl) {
   rootEl.appendChild(ctrlPanel);
   const cv = createCanvas(canvasWrap, { aspect: 16 / 9 });
 
-  const st = { mode: 'conduction', mat: 'copper', time: 0, heater: true, lamp: 100, can: 'black' };
+  const st = { mode: 'conduction', mat: 'copper', time: 0, heater: true, lamp: 100, can: 'black', stop: 30 };
   let rod = new Array(CELLS).fill(ROOM);
   let fluid = [];
-  const cans = { black: { T: ROOM, absorb: 0.95 }, shiny: { T: ROOM, absorb: 0.1 } };
+  const cans = { black: ROOM, shiny: ROOM };
   const topTemp = () => {
     const top = fluid.filter((p) => p.y < 0.25);
     return top.length ? top.reduce((s, p) => s + p.T, 0) / top.length : ROOM;
@@ -44,27 +39,11 @@ export function mount(rootEl) {
     rod = new Array(CELLS).fill(ROOM);
     fluid = [];
     for (let i = 0; i < FLUID; i++) fluid.push({ x: Math.random(), y: Math.random(), vx: 0, vy: 0, T: ROOM, dye: 0 });
-    cans.black.T = ROOM; cans.shiny.T = ROOM;
+    cans.black = ROOM; cans.shiny = ROOM;
   }
   reset();
 
   // ---- physics -----------------------------------------------------------
-  function stepRod(dt) {
-    const a = MATERIALS[st.mat].alpha * 60;
-    // Explicit steps stay stable only while a·h < 0.5, so a long frame on a slow device needs more of them.
-    const steps = Math.max(4, Math.ceil(a * dt / 0.25));
-    for (let s = 0; s < steps; s++) {
-      const h = dt / steps;
-      const next = rod.slice();
-      next[0] += (FLAME - rod[0]) * 3 * h;
-      for (let i = 1; i < CELLS - 1; i++) {
-        next[i] += a * (rod[i - 1] - 2 * rod[i] + rod[i + 1]) * h - (rod[i] - ROOM) * 0.05 * h;
-      }
-      next[CELLS - 1] += a * (rod[CELLS - 2] - rod[CELLS - 1]) * h - (rod[CELLS - 1] - ROOM) * 0.05 * h;
-      rod = next;
-    }
-  }
-
   function stepFluid(dt) {
     const mean = fluid.reduce((s, p) => s + p.T, 0) / fluid.length;
     for (const p of fluid) {
@@ -86,7 +65,7 @@ export function mount(rootEl) {
   }
 
   function stepCans(dt) {
-    for (const c of Object.values(cans)) c.T += (c.absorb * st.lamp * 0.03 - (c.T - ROOM) * 0.04) * dt;
+    for (const key of Object.keys(CANS)) cans[key] = stepCan(cans[key], key, st.lamp, dt);
   }
 
   // ---- drawing -----------------------------------------------------------
@@ -128,7 +107,7 @@ export function mount(rootEl) {
     ctx.fillStyle = 'rgba(148,163,184,0.9)';
     ctx.font = `11px ${MONO}`;
     ctx.fillText(`${L('flame', 'api')} ${FLAME} °C`, x0 - 0.04 * W, y + th / 2 + 0.24 * H);
-    ctx.fillText(L('heat travels along the rod, particle to particle', 'kalor merambat sepanjang batang, dari partikel ke partikel'), x0, y - th / 2 - 14);
+    ctx.fillText(L('the colour shows the temperature of each part', 'warna menunjukkan suhu setiap bagian'), x0, y - th / 2 - 14);
     drawThermo(ctx, x1 + 0.06 * W, 0.22 * H, 0.45 * H, rod[CELLS - 1], FLAME, L('far end', 'ujung jauh'));
     // colour legend
     for (let i = 0; i < 40; i++) { ctx.fillStyle = heatColor(ROOM + (i / 39) * (FLAME - ROOM)); ctx.fillRect(x0 + i * 4, 0.86 * H, 4, 10); }
@@ -152,7 +131,7 @@ export function mount(rootEl) {
     ctx.fillStyle = 'rgba(148,163,184,0.9)';
     ctx.font = `11px ${MONO}`;
     ctx.fillText(`${L('heater', 'pemanas')} ${st.heater ? L('ON', 'NYALA') : L('OFF', 'MATI')}`, bx + 0.32 * bw, by + bh + 0.04 * H + 20);
-    ctx.fillText(L('hot water rises, cool water sinks: a convection current', 'air panas naik, air dingin turun: arus konveksi'), bx, by - 14);
+    ctx.fillText(L('blue is cool water, red is warm water', 'biru air dingin, merah air hangat'), bx, by - 14);
     drawThermo(ctx, 0.78 * W, 0.22 * H, 0.45 * H, topTemp(), 100, L('top of beaker', 'bagian atas gelas'));
   }
 
@@ -183,17 +162,18 @@ export function mount(rootEl) {
       ctx.fillStyle = 'rgba(148,163,184,0.9)'; ctx.font = `11px ${MONO}`; ctx.textAlign = 'center';
       ctx.fillText(key === 'black' ? L('black can', 'kaleng hitam') : L('shiny can', 'kaleng mengkilap'), cx, cy + canH / 2 + 16);
       ctx.textAlign = 'left';
-      drawThermo(ctx, cx + canW / 2 + 0.05 * W, cy - canH / 2, canH, cans[key].T, 100);
+      drawThermo(ctx, cx + canW / 2 + 0.05 * W, cy - canH / 2, canH, cans[key], 100);
     }
     ctx.fillStyle = 'rgba(148,163,184,0.9)'; ctx.font = `11px ${MONO}`;
-    ctx.fillText(L('dark surfaces absorb radiation; shiny surfaces reflect it', 'permukaan gelap menyerap radiasi; permukaan mengkilap memantulkannya'), 0.1 * W, 0.9 * H);
+    ctx.fillText(L('both cans stand equally far from the lamp', 'kedua kaleng sama jauhnya dari lampu'), 0.1 * W, 0.9 * H);
   }
 
   function draw(dt) {
     const W = cv.width, H = cv.height;
     if (W < 10 || H < 10) return;
+    if (st.stop) dt = Math.max(0, Math.min(dt, st.stop - st.time)); // the clock stops exactly on time, so that trials can be compared
     st.time += dt;
-    if (st.mode === 'conduction') stepRod(dt);
+    if (st.mode === 'conduction') rod = stepRod(rod, st.mat, dt);
     else if (st.mode === 'convection') stepFluid(dt);
     else stepCans(dt);
     const ctx = cv.ctx;
@@ -223,9 +203,12 @@ export function mount(rootEl) {
   const canSel = select({ label: L('Can to record', 'Kaleng yang direkam'), key: 'can', value: st.can,
     options: [{ value: 'black', label: L('black can', 'kaleng hitam') }, { value: 'shiny', label: L('shiny can', 'kaleng mengkilap') }],
     onChange: (v) => { st.can = v; } });
-  const resetBtn = button({ label: L('Reset timer', 'Atur ulang waktu'), onClick: reset });
+  const stopSel = select({ label: L('Stop the clock after', 'Hentikan waktu setelah'), key: 'stop', value: '30',
+    options: ['10', '20', '30', '60', '0'].map((v) => ({ value: v, label: v === '0' ? L('do not stop', 'jangan berhenti') : v + ' s' })),
+    onChange: (v) => { st.stop = Number(v); } });
+  const resetBtn = button({ label: L('Start again', 'Mulai lagi'), onClick: reset });
   const convRow = row(heaterT, dyeBtn);
-  ctrlPanel.append(row(...modeBtns), matSel.el, convRow, lampS.el, canSel.el, row(resetBtn));
+  ctrlPanel.append(row(...modeBtns), matSel.el, convRow, lampS.el, canSel.el, stopSel.el, row(resetBtn));
   function syncControls() {
     matSel.el.style.display = st.mode === 'conduction' ? '' : 'none';
     convRow.style.display = st.mode === 'convection' ? '' : 'none';
@@ -241,21 +224,22 @@ export function mount(rootEl) {
       { key: 'mode', label: L('mode', 'cara') },
       { key: 'mat', label: L('material / surface', 'bahan / permukaan') },
       { key: 't', label: L('time (s)', 'waktu (s)'), format: (v) => v.toFixed(1) },
-      { key: 'T', label: L('far-end temperature (°C)', 'suhu ujung jauh (°C)'), format: (v) => v.toFixed(1) },
+      { key: 'T', label: L('temperature on the thermometer (°C)', 'suhu pada termometer (°C)'), format: (v) => v.toFixed(1) },
     ],
     procedure: [
-      L('Conduction: choose copper, press Reset, wait 20 s, then Record the far-end temperature.', 'Konduksi: pilih tembaga, tekan Atur ulang, tunggu 20 s, lalu Rekam suhu ujung jauh.'),
-      L('Repeat with steel, glass and wood. Which rod warms up fastest?', 'Ulangi dengan baja, kaca dan kayu. Batang mana yang paling cepat panas?'),
-      L('Convection: switch the heater on, add dye, and Record the top temperature after 20 s.', 'Konveksi: nyalakan pemanas, teteskan pewarna, dan Rekam suhu bagian atas setelah 20 s.'),
-      L('Radiation: set the lamp to 100%. After 30 s, Record the black can, then the shiny can.', 'Radiasi: atur lampu ke 100%. Setelah 30 s, Rekam kaleng hitam, lalu kaleng mengkilap.'),
-      L('Compare all rows. Which way of moving heat was fastest in each setup?', 'Bandingkan semua baris. Cara perpindahan kalor mana yang paling cepat di tiap percobaan?'),
+      L('Stop the clock after 30 s. Conduction: heat the copper rod, wait until the clock stops, and record.', 'Hentikan waktu setelah 30 s. Konduksi: panaskan batang tembaga, tunggu sampai waktunya berhenti, lalu catat.'),
+      L('Do the same with steel, glass and wood.', 'Lakukan hal yang sama dengan baja, kaca, dan kayu.'),
+      L('Convection: press Start again and add dye after a few seconds. Draw the path of the dye. Record after 30 s.', 'Konveksi: tekan Mulai lagi dan teteskan pewarna setelah beberapa detik. Gambarlah jalur pewarnanya. Catat setelah 30 s.'),
+      L('Radiation: use the lamp at 100% for 30 s. Record the black can, then the shiny can.', 'Radiasi: gunakan lampu 100% selama 30 s. Catat kaleng hitam, lalu kaleng mengkilap.'),
+      L('Set the lamp to 50%, press Start again, and record both cans after 30 s.', 'Atur lampu menjadi 50%, tekan Mulai lagi, lalu catat kedua kaleng setelah 30 s.'),
     ],
-    predict: L('Which rod will be hottest at the far end after 20 seconds? Which can will get hotter under the lamp?',
-      'Batang mana yang ujung jauhnya paling panas setelah 20 detik? Kaleng mana yang lebih panas di bawah lampu?'),
+    predict: L('Which rod will be hottest at the far end after 30 seconds? Which can will get hotter under the lamp?',
+      'Batang mana yang ujung jauhnya paling panas setelah 30 detik? Kaleng mana yang lebih panas di bawah lampu?'),
+    conclude: L('In which of the three cases does the warm material itself move? In which case does heat need no material at all?', 'Pada kasus mana bahan yang hangat ikut bergerak? Pada kasus mana kalor tidak memerlukan bahan sama sekali?'),
     source: () => {
       if (st.mode === 'conduction') return { mode: tr(MODES.conduction), mat: tr(MATERIALS[st.mat].name), t: st.time, T: rod[CELLS - 1] };
       if (st.mode === 'convection') return { mode: tr(MODES.convection), mat: `${L('water', 'air')} (${st.heater ? L('heater on', 'pemanas nyala') : L('heater off', 'pemanas mati')})`, t: st.time, T: topTemp() };
-      return { mode: tr(MODES.radiation), mat: st.can === 'black' ? L('black can', 'kaleng hitam') : L('shiny can', 'kaleng mengkilap'), t: st.time, T: cans[st.can].T };
+      return { mode: tr(MODES.radiation), mat: st.can === 'black' ? L('black can', 'kaleng hitam') : L('shiny can', 'kaleng mengkilap'), t: st.time, T: cans[st.can] };
     },
   });
   ctrlPanel.appendChild(lab.el);

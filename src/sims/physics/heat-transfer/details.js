@@ -14,14 +14,14 @@ export default {
   },
   tryThis: {
     en: [
-      'Heat a copper rod and a wood rod for 30 seconds each. How different is the far-end temperature?',
-      'Drop dye into the beaker. Which way does it move above the heater, and which way at the sides?',
-      'Turn the lamp brightness down. Does the black can still end up hotter than the shiny one?',
+      'Let the clock run for 60 s. Which rods are still at room temperature at the far end?',
+      'Switch the heater off after the water has started to turn. How long does the dye keep moving?',
+      'Find a lamp brightness at which the black can is as warm after 30 s as the shiny can is at 100%.',
     ],
     id: [
-      'Panaskan batang tembaga dan batang kayu masing-masing 30 detik. Seberapa beda suhu ujung jauhnya?',
-      'Teteskan pewarna ke gelas kimia. Ke arah mana pewarna bergerak di atas pemanas, dan ke mana di sisi gelas?',
-      'Kecilkan terang lampu. Apakah kaleng hitam tetap lebih panas daripada kaleng mengkilap?',
+      'Biarkan waktunya berjalan 60 s. Batang mana yang ujung jauhnya masih bersuhu ruang?',
+      'Matikan pemanas setelah airnya mulai berputar. Berapa lama pewarna masih bergerak?',
+      'Cari terang lampu yang membuat kaleng hitam setelah 30 s sehangat kaleng mengkilap pada 100%.',
     ],
   },
 
@@ -169,6 +169,78 @@ export default {
         { q: 'Mengapa pewarna di gelas kimia bergerak ke atas di bagian tengah tetapi ke bawah di dekat dinding gelas?', a: 'Pemanas berada di bawah bagian tengah gelas. Air di sana menghangat, memuai dan massa jenisnya mengecil, sehingga air di sekitarnya yang lebih dingin mendorongnya ke atas. Di bagian atas air itu melepas kalor, menjadi lebih rapat dan turun di sisi gelas, melengkapi putaran konveksi.' },
         { q: 'Kamu menurunkan terang lampu ke 50%. Apakah kaleng hitam tetap lebih panas daripada kaleng mengkilap?', a: 'Ya. Kedua kaleng kini menerima radiasi setengahnya, tetapi kaleng hitam tetap menyerap sekitar 95% dari yang datang dan kaleng mengkilap hanya sekitar 10%. Suhu akhir keduanya lebih rendah dan selisihnya lebih kecil, tetapi urutannya tetap sama.' },
       ],
+    },
+    quiz: {
+      en: [
+        { q: 'Heat the steel rod for 30 s, and then the copper rod. Which far ends do you read?', options: [
+          { text: 'Both about 180 °C', why: 'The flame is the same, but steel passes the heat on much more slowly.' },
+          { text: 'Steel about 46 °C and copper about 180 °C', why: 'Yes. Copper conducts heat much better.', right: true },
+          { text: 'Steel about 180 °C and copper about 46 °C', why: 'It is the other way round.' },
+        ] },
+        { q: 'You want to keep a drink cold in the sun. Which cover works best?', options: [
+          { text: 'A shiny one with a layer of air under it', why: 'Yes. It reflects the radiation, and air conducts heat badly.', right: true },
+          { text: 'A black one that touches the can', why: 'Black takes in most of the radiation and passes the heat on to the can.' },
+          { text: 'A copper one that touches the can', why: 'Copper conducts heat very well, straight into the can.' },
+        ] },
+        { q: 'An air conditioner cools a room best when it hangs high on the wall. Why?', options: [
+          { text: 'Heat always rises, so it is only hot at the top.', why: 'Warm air rises, not heat itself. The point is what the cooled air does.' },
+          { text: 'The cooled air is denser and sinks, so the air of the whole room moves round.', why: 'Yes. That is a convection current, driven from the top.', right: true },
+          { text: 'Cold radiation shines down better than up.', why: 'There is no cold radiation. Warm things radiate heat.' },
+        ] },
+      ],
+      id: [
+        { q: 'Panaskan batang baja selama 30 s, lalu batang tembaga. Suhu ujung jauh berapa yang kamu baca?', options: [
+          { text: 'Keduanya sekitar 180 °C', why: 'Apinya sama, tetapi baja meneruskan kalor jauh lebih lambat.' },
+          { text: 'Baja sekitar 46 °C dan tembaga sekitar 180 °C', why: 'Benar. Tembaga menghantarkan kalor jauh lebih baik.', right: true },
+          { text: 'Baja sekitar 180 °C dan tembaga sekitar 46 °C', why: 'Justru sebaliknya.' },
+        ] },
+        { q: 'Kamu ingin minuman tetap dingin di bawah sinar matahari. Penutup mana yang paling baik?', options: [
+          { text: 'Yang mengkilap dengan lapisan udara di bawahnya', why: 'Benar. Penutup itu memantulkan radiasi, dan udara buruk dalam menghantarkan kalor.', right: true },
+          { text: 'Yang hitam dan menempel pada kaleng', why: 'Hitam menyerap sebagian besar radiasi dan meneruskan kalornya ke kaleng.' },
+          { text: 'Yang dari tembaga dan menempel pada kaleng', why: 'Tembaga menghantarkan kalor dengan sangat baik, langsung ke kaleng.' },
+        ] },
+        { q: 'Pendingin ruangan paling baik mendinginkan kamar jika dipasang tinggi di dinding. Mengapa?', options: [
+          { text: 'Kalor selalu naik, jadi hanya bagian atas yang panas.', why: 'Yang naik adalah udara hangat, bukan kalor itu sendiri. Yang penting adalah gerak udara yang sudah didinginkan.' },
+          { text: 'Udara yang didinginkan lebih rapat dan turun, sehingga udara seluruh kamar berputar.', why: 'Benar. Itu arus konveksi, yang digerakkan dari atas.', right: true },
+          { text: 'Radiasi dingin lebih mudah memancar ke bawah.', why: 'Tidak ada radiasi dingin. Benda hangat memancarkan kalor.' },
+        ] },
+      ],
+    },
+    teacher: {
+      en: {
+        goal: 'Pupils tell conduction, convection and radiation apart by what moves, and compare materials in a fair test.',
+        time: '40 minutes',
+        before: 'Put a metal and a wooden spoon in warm, not hot, water. Pupils feel the handles after two minutes. Ask how the heat came there.',
+        during: 'Ask why the clock must stop at the same time for every rod. With the dye, ask pupils to follow it for one full round.',
+        after: 'Let pupils sort examples from home into the three ways: a pan, a kettle, the sun on a roof, a fan. Many of them use more than one.',
+        answers: [
+          'Far ends after 30 s: copper 179 °C, steel 46 °C, glass and wood 20 °C.',
+          'Dye: up above the heater, outward at the top, down at the sides, and back along the bottom. The top reads about 30 to 40 °C and differs a little every time, as in real water.',
+          'Lamp 100%, 30 s: black can 69.8 °C, shiny can 25.2 °C. Lamp 50%: 44.9 and 22.6 °C.',
+          'Try this 1: glass has just begun to warm, 20.4 °C, and wood is still at 20 °C.',
+          'Try this 2: it slows down step by step, because nothing drives the water any more.',
+          'Try this 3: about 10%, because the shiny can takes in about a tenth of the radiation.',
+        ],
+        listen: '“Wood is warm and metal is cold.” Let pupils measure both with a thermometer in the same room.',
+        oneDevice: 'Three groups each take one of the three ways and prepare a prediction. Each group presents its case at the screen, and the class says what moves.',
+      },
+      id: {
+        goal: 'Siswa membedakan konduksi, konveksi, dan radiasi dari apa yang bergerak, dan membandingkan bahan dalam percobaan yang adil.',
+        time: '40 menit',
+        before: 'Masukkan sendok logam dan sendok kayu ke air hangat, bukan air panas. Siswa meraba gagangnya setelah dua menit. Tanyakan bagaimana kalor sampai ke sana.',
+        during: 'Tanyakan mengapa waktu harus berhenti pada saat yang sama untuk setiap batang. Dengan pewarna, minta siswa mengikutinya satu putaran penuh.',
+        after: 'Minta siswa mengelompokkan contoh dari rumah ke dalam tiga cara: wajan, ketel, matahari di atap, kipas. Banyak yang memakai lebih dari satu cara.',
+        answers: [
+          'Ujung jauh setelah 30 s: tembaga 179 °C, baja 46 °C, kaca dan kayu 20 °C.',
+          'Pewarna: naik di atas pemanas, menyebar ke samping di atas, turun di sisi, lalu kembali di dasar. Bagian atas sekitar 30 sampai 40 °C dan sedikit berbeda setiap kali, seperti air sungguhan.',
+          'Lampu 100%, 30 s: kaleng hitam 69,8 °C, kaleng mengkilap 25,2 °C. Lampu 50%: 44,9 dan 22,6 °C.',
+          'Coba ini 1: kaca baru mulai menghangat, 20,4 °C, dan kayu masih 20 °C.',
+          'Coba ini 2: geraknya melambat sedikit demi sedikit, karena tidak ada lagi yang menggerakkan air.',
+          'Coba ini 3: sekitar 10%, karena kaleng mengkilap menyerap sekitar sepersepuluh radiasinya.',
+        ],
+        listen: '“Kayu itu hangat dan logam itu dingin.” Minta siswa mengukur keduanya dengan termometer di ruangan yang sama.',
+        oneDevice: 'Tiga kelompok masing-masing mengambil satu cara dan menyiapkan dugaan. Tiap kelompok menunjukkan kasusnya di layar, dan kelas menyebutkan apa yang bergerak.',
+      },
     },
   },
 };

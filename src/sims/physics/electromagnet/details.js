@@ -32,13 +32,13 @@ export default {
       en: [
         'In 1820 Hans Christian Ørsted noticed that a compass needle twitched whenever he switched on a current in a nearby wire. That was the discovery that electricity and magnetism are linked: every electric current is surrounded by a magnetic field. Around a straight wire the field is weak and wraps in circles, but if you wind the wire into a coil, the fields of all the turns add up inside it and the coil behaves like a bar magnet, with a north pole at one end and a south pole at the other. Reverse the current and the poles swap.',
         'Three things make the field stronger. More turns of wire stack more field together. More current, which in the simulation means adding battery cells to push harder, makes each turn contribute more. And a core of a magnetic material such as iron placed inside the coil becomes magnetized by the coil\'s field and adds its own, much larger field on top; a soft iron core can multiply the strength hundreds of times in a real electromagnet. Air does nothing, so a hollow coil is the weakest arrangement.',
-        'The sim shows a coil on a core, a battery pack, a switch, a compass and a pile of paper clips. The strength readout is simply turns × cells × a core factor (air 1, steel 5, iron 10), and the magnet lifts one clip for every 100 points. When the switch is on, moving dots show the current, field lines appear around the coil, the compass needle swings toward the nearer pole, and clips jump up to the core. Switch off and the current stops, the field vanishes and the clips fall; that on-off control is what makes an electromagnet more useful than a permanent magnet for many jobs.',
+        'The sim shows a coil on a core, a battery pack, a switch, a compass and a pile of paper clips. It uses a simple rule: twice the turns or twice the current makes the magnet twice as strong, and each core has its own factor. When the switch is on, moving dots show the current, field lines appear around the coil, the compass needle swings toward the nearer pole, and clips jump up to the core. Switch off and the current stops, the field vanishes and the clips fall. That on-off control is what makes an electromagnet more useful than a permanent magnet for many jobs.',
         'This is a cartoon of the real physics. Real field strength does grow with turns and current, but an iron core eventually saturates, so doubling the current no longer doubles the pull. Adding turns in a real coil also adds wire, which adds resistance and reduces the current a given battery can supply. The number of clips stands in for the pulling force but is only an illustration, the core factors for steel and iron are chosen for simplicity, and the sim ignores heating of the wire and the small magnetism a steel core keeps after the current stops.',
       ],
       id: [
         'Pada 1820 Hans Christian Ørsted memperhatikan bahwa jarum kompas bergerak setiap kali ia menyalakan arus pada kawat di dekatnya. Itulah penemuan bahwa listrik dan magnet saling berkaitan: setiap arus listrik dikelilingi medan magnet. Di sekitar kawat lurus medannya lemah dan melingkar, tetapi jika kawat digulung menjadi kumparan, medan dari semua lilitan saling menjumlah di dalamnya dan kumparan berperilaku seperti magnet batang, dengan kutub utara di satu ujung dan kutub selatan di ujung lain. Balik arah arusnya, kutubnya bertukar.',
         'Tiga hal membuat medan lebih kuat. Lilitan kawat yang lebih banyak menumpuk lebih banyak medan. Arus yang lebih besar, yang dalam simulasi berarti menambah sel baterai agar dorongannya lebih kuat, membuat setiap lilitan menyumbang lebih banyak. Dan inti dari bahan magnetik seperti besi yang diletakkan di dalam kumparan menjadi termagnetkan oleh medan kumparan dan menambahkan medannya sendiri yang jauh lebih besar; inti besi lunak bisa melipatgandakan kekuatan hingga ratusan kali pada elektromagnet sungguhan. Udara tidak berbuat apa-apa, sehingga kumparan kosong adalah susunan yang paling lemah.',
-        'Sim menampilkan kumparan pada inti, satu paket baterai, sakelar, kompas, dan setumpuk klip kertas. Angka kekuatan hanyalah lilitan × sel × faktor inti (udara 1, baja 5, besi 10), dan magnet mengangkat satu klip untuk setiap 100 poin. Saat sakelar menyala, titik-titik bergerak menunjukkan arus, garis medan muncul di sekitar kumparan, jarum kompas berayun ke arah kutub terdekat, dan klip melompat ke inti. Matikan sakelar, arus berhenti, medan hilang, dan klip berjatuhan; kendali nyala-mati inilah yang membuat elektromagnet lebih berguna daripada magnet permanen untuk banyak keperluan.',
+        'Sim menampilkan kumparan pada inti, satu paket baterai, sakelar, kompas, dan setumpuk klip kertas. Sim memakai aturan sederhana: lilitan dua kali lipat atau arus dua kali lipat membuat magnet dua kali lebih kuat, dan setiap inti punya faktornya sendiri. Saat sakelar menyala, titik-titik bergerak menunjukkan arus, garis medan muncul di sekitar kumparan, jarum kompas berayun ke arah kutub terdekat, dan klip melompat ke inti. Matikan sakelar, arus berhenti, medan hilang, dan klip berjatuhan. Kendali nyala-mati inilah yang membuat elektromagnet lebih berguna daripada magnet permanen untuk banyak keperluan.',
         'Ini adalah gambaran sederhana dari fisika sesungguhnya. Kekuatan medan nyata memang bertambah dengan lilitan dan arus, tetapi inti besi akhirnya jenuh, sehingga menggandakan arus tidak lagi menggandakan tarikan. Menambah lilitan pada kumparan sungguhan juga menambah panjang kawat, yang menambah hambatan dan mengurangi arus yang bisa dipasok baterai. Jumlah klip mewakili gaya tarik tetapi hanya sebagai ilustrasi, faktor inti untuk baja dan besi dipilih demi kesederhanaan, dan sim mengabaikan pemanasan kawat serta sedikit kemagnetan yang tersisa pada inti baja setelah arus berhenti.',
       ],
     },
@@ -157,6 +157,78 @@ export default {
         { q: 'Kamu menggandakan lilitan dari 20 ke 40 dengan yang lain tetap. Apa yang terjadi pada jumlah klip, dan apakah elektromagnet sungguhan berperilaku persis seperti ini?', a: 'Dalam sim kekuatannya menjadi dua kali lipat, sehingga jumlah klip juga dua kali lipat (misalnya dari 4 ke 8 dengan 2 sel dan inti besi). Elektromagnet sungguhan juga menjadi lebih kuat, tetapi tidak persis dua kali: inti besi bisa jenuh, dan kawat tambahan menambah hambatan yang menurunkan arus.' },
         { q: 'Mengapa jarum kompas berayun ke arah kumparan hanya saat sakelar menyala, dan mengapa ia menunjuk ke ujung S kumparan, bukan ujung N-nya?', a: 'Medan hanya ada saat arus mengalir, sehingga jarum kembali ke utara magnetis ketika sakelar terbuka. Ujung jarum kompas yang mencari utara tertarik ke kutub selatan, dan kompas dalam sim berada di samping ujung S kumparan, sehingga ujung merahnya berputar ke arah itu.' },
       ],
+    },
+    quiz: {
+      en: [
+        { q: 'Use the iron core, 30 turns and 3 cells, and switch on. How many clips are lifted?', options: [
+          { text: '6', why: 'That is the number for 2 cells.' },
+          { text: '9', why: 'Yes. One cell with 30 turns lifts 3 clips, and three cells lift 9.', right: true },
+          { text: '20', why: 'That needs 50 turns and 4 cells.' },
+        ] },
+        { q: 'A crane in a scrapyard uses an electromagnet and not a permanent magnet. What is the main reason?', options: [
+          { text: 'It can let go of the steel again.', why: 'Yes. Without current the field is gone and the load drops.', right: true },
+          { text: 'It attracts copper and aluminium as well.', why: 'A steady magnet, electric or not, hardly attracts copper or aluminium.' },
+          { text: 'It works without energy.', why: 'It needs a current all the time while it holds the load.' },
+        ] },
+        { q: 'Two pupils build electromagnets with the same battery and iron nail. Ana lifts 4 clips, Budi lifts 8. What could Budi have done?', options: [
+          { text: 'Replaced the nail by a wooden stick', why: 'Wood is not magnetised, so the magnet would become much weaker.' },
+          { text: 'Used bare wire, so that the turns touch each other', why: 'Then the current takes a short cut from turn to turn, and the magnet becomes weaker.' },
+          { text: 'Wound more turns around the nail', why: 'Yes. The field of every turn adds to the others.', right: true },
+        ] },
+      ],
+      id: [
+        { q: 'Gunakan inti besi, 30 lilitan, dan 3 sel, lalu nyalakan. Berapa klip yang terangkat?', options: [
+          { text: '6', why: 'Itu jumlah untuk 2 sel.' },
+          { text: '9', why: 'Benar. Satu sel dengan 30 lilitan mengangkat 3 klip, dan tiga sel mengangkat 9.', right: true },
+          { text: '20', why: 'Itu memerlukan 50 lilitan dan 4 sel.' },
+        ] },
+        { q: 'Derek di tempat barang rongsokan memakai elektromagnet, bukan magnet permanen. Apa alasan utamanya?', options: [
+          { text: 'Bajanya bisa dilepaskan lagi.', why: 'Benar. Tanpa arus medannya hilang dan beban jatuh.', right: true },
+          { text: 'Tembaga dan aluminium juga tertarik.', why: 'Magnet tetap, listrik atau bukan, hampir tidak menarik tembaga atau aluminium.' },
+          { text: 'Bekerja tanpa energi.', why: 'Elektromagnet memerlukan arus terus-menerus selama menahan beban.' },
+        ] },
+        { q: 'Dua siswa membuat elektromagnet dengan baterai dan paku besi yang sama. Ana mengangkat 4 klip, Budi 8 klip. Apa yang mungkin dilakukan Budi?', options: [
+          { text: 'Mengganti paku dengan batang kayu', why: 'Kayu tidak menjadi magnet, jadi magnetnya akan jauh lebih lemah.' },
+          { text: 'Memakai kawat telanjang, sehingga lilitannya bersentuhan', why: 'Arus akan mengambil jalan pintas dari lilitan ke lilitan, dan magnetnya melemah.' },
+          { text: 'Melilitkan lebih banyak kawat pada paku', why: 'Benar. Medan setiap lilitan menambah medan yang lain.', right: true },
+        ] },
+      ],
+    },
+    teacher: {
+      en: {
+        goal: 'Pupils test turns, current and core one at a time, and see that the magnet works only while a current flows.',
+        time: '35 minutes',
+        before: 'Show a nail, a battery, insulated wire and some paper clips. Ask how you could lift the clips with them, and let them go again.',
+        during: 'Ask before each test: what do you change, and what do you keep the same? Let pupils say the number of clips before they switch on.',
+        after: 'Compare the three series. Then discuss where a real magnet differs: iron saturates, and a longer wire lets less current through.',
+        answers: [
+          'Iron and 2 cells: 2, 4, 6, 8 and 10 clips for 10, 20, 30, 40 and 50 turns.',
+          'Iron and 20 turns: 2, 4, 6 and 8 clips for 1, 2, 3 and 4 cells.',
+          '50 turns and 4 cells: 2 clips with air, 10 with steel, 20 with iron.',
+          'Most ÷ fewest: 5 for the turns, 4 for the cells, 10 for the core.',
+          'Try this 1: from 1 to 10 clips. Try this 2: 5 clips with steel and 1 with air. Try this 3: they fall, and the needle turns back to north.',
+          'With a real nail, use insulated wire and switch on only for a few seconds, because the wire and the battery become hot.',
+        ],
+        listen: '“The electricity sticks to the clips.” Ask whether the clips touch the wire, and what they do near a bar magnet.',
+        oneDevice: 'One group builds a real electromagnet while another sets the same turns and core on the screen. Compare the pattern, not the exact numbers.',
+      },
+      id: {
+        goal: 'Siswa menguji lilitan, arus, dan inti satu per satu, dan melihat bahwa magnet hanya bekerja selama ada arus.',
+        time: '35 menit',
+        before: 'Tunjukkan paku, baterai, kawat berisolasi, dan beberapa klip kertas. Tanyakan bagaimana mengangkat klip dengan benda-benda itu, lalu melepaskannya lagi.',
+        during: 'Tanyakan sebelum setiap percobaan: apa yang kamu ubah, dan apa yang kamu pertahankan? Minta siswa menyebutkan jumlah klipnya sebelum menyalakan sakelar.',
+        after: 'Bandingkan ketiga deret. Lalu bahas perbedaannya dengan magnet sungguhan: besi mencapai kejenuhan, dan kawat yang lebih panjang melewatkan arus lebih kecil.',
+        answers: [
+          'Besi dan 2 sel: 2, 4, 6, 8, dan 10 klip untuk 10, 20, 30, 40, dan 50 lilitan.',
+          'Besi dan 20 lilitan: 2, 4, 6, dan 8 klip untuk 1, 2, 3, dan 4 sel.',
+          '50 lilitan dan 4 sel: 2 klip dengan udara, 10 dengan baja, 20 dengan besi.',
+          'Terbanyak ÷ paling sedikit: 5 untuk lilitan, 4 untuk sel, 10 untuk inti.',
+          'Coba ini 1: dari 1 sampai 10 klip. Coba ini 2: 5 klip dengan baja dan 1 dengan udara. Coba ini 3: klip jatuh, dan jarum kembali menunjuk utara.',
+          'Dengan paku sungguhan, gunakan kawat berisolasi dan nyalakan hanya beberapa detik, karena kawat dan baterai menjadi panas.',
+        ],
+        listen: '“Listriknya menempel pada klip.” Tanyakan apakah klip menyentuh kawat, dan apa yang terjadi di dekat magnet batang.',
+        oneDevice: 'Satu kelompok membuat elektromagnet sungguhan sementara kelompok lain mengatur lilitan dan inti yang sama di layar. Bandingkan polanya, bukan angka tepatnya.',
+      },
     },
   },
 };

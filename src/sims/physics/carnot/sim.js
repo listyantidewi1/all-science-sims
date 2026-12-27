@@ -1,233 +1,78 @@
-import { createCanvas, loop } from '../../../lib/canvas.js';
-import { slider, button, row } from '../../../lib/controls.js';
-import { hoverProbe, drawCrosshair } from '../../../lib/chart.js';
-import { labPanel } from '../../../lib/lab.js';
+import { carnot, R } from './model.js';
+import { experiment, L, T, fmt, range, column, blue, gold, mint, rose, ink, faint, grid } from '../../../lib/experiment.js';
 
-export function mount(rootEl) {
-  const canvasWrap = document.createElement('div');
-  rootEl.appendChild(canvasWrap);
-  const ctrlPanel = document.createElement('div');
-  ctrlPanel.className = 'sim-controls';
-  rootEl.appendChild(ctrlPanel);
+const STEPS = [
+  L('Step 1: on the hot source', 'Langkah 1: di atas sumber panas'), L('Step 2: insulated, still expanding', 'Langkah 2: terisolasi, terus memuai'),
+  L('Step 3: on the cold side', 'Langkah 3: di atas sisi dingin'), L('Step 4: insulated, compressed', 'Langkah 4: terisolasi, dimampatkan'),
+];
+const nice = (max) => [5, 10, 20, 50, 100, 200, 500, 1000].find((v) => max / v <= 5);
 
-  const cv = createCanvas(canvasWrap, { aspect: 4 / 3 });
-  let chartRect = null;
+function draw({ ctx, w, h, line, arrow, box, label }, s, r) {
+  // Cylinder, lying down. The piston stands at the volume of the gas.
+  const x0 = 46, x1 = w - 40, top = h * 0.05, tall = h * 0.13, X = (V) => x0 + (V / r.V3) * (x1 - x0), px = X(r.V);
+  const heat = (r.temp - 200) / 700, mix = (cold, hot) => Math.round(cold + (hot - cold) * heat);
+  box(x0, top, px - x0, tall, `rgb(${mix(50, 225)},${mix(110, 85)},${mix(200, 90)})`, 0);
+  line([[x1 + 8, top], [x0, top], [x0, top + tall], [x1 + 8, top + tall]], faint, 3);
+  box(px, top + 2, 8, tall - 4, ink, 1); line([[px + 8, top + tall / 2], [Math.min(w - 4, px + 40), top + tall / 2]], ink, 4);
+  const below = top + tall + 26, touching = r.step === 0 ? [rose, T('hot source', 'sumber panas') + ' ' + s.Th + ' K'] : r.step === 2 ? [blue, T('cold side', 'sisi dingin') + ' ' + s.Tc + ' K'] : null;
+  if (touching) {
+    box(x0, below, x1 - x0, 22, touching[0]); label(touching[1], (x0 + x1) / 2, below + 11, '#0b1626', 'center', 15);
+    if (!r.done) for (const k of [0.25, 0.5, 0.75]) { const x = x0 + k * (px - x0); arrow(x, r.step ? top + tall + 3 : below - 2, x, r.step ? below - 2 : top + tall + 3, touching[0]); }
+  } else { box(x0, below, x1 - x0, 22, '#33475f'); label(T('insulated: no heat passes', 'terisolasi: tidak ada kalor lewat'), (x0 + x1) / 2, below + 11, ink, 'center', 15); }
 
-  // 1 mole of ideal gas
-  const params = {
-    Th: 600,    // K hot
-    Tc: 300,    // K cold
-    V1: 1,      // m^3
-    V2: 2,      // expansion ratio (1→2 isothermal at Th)
-    gamma: 1.4,
-  };
-
-  const R = 8.314;
-
-  function compute() {
-    const { Th, Tc, V1, V2, gamma } = params;
-    const n = 1;
-    // State 1: V1, Th
-    const P1 = n * R * Th / V1;
-    // State 2: V2, Th (isothermal)
-    const P2 = n * R * Th / V2;
-    // State 3: adiabatic from Th, V2 → Tc, V3 where Tc * V3^(γ-1) = Th * V2^(γ-1)
-    const V3 = V2 * Math.pow(Th / Tc, 1 / (gamma - 1));
-    const P3 = n * R * Tc / V3;
-    // State 4: V4, Tc (isothermal compression to V4 such that adiabatic 4→1 lands at Th, V1)
-    const V4 = V1 * Math.pow(Th / Tc, 1 / (gamma - 1));
-    const P4 = n * R * Tc / V4;
-    return { P1, P2, P3, P4, V3, V4 };
+  // Pressure against volume, on the same volume scale as the cylinder.
+  const t = h * 0.44, b = h * 0.89, maxP = (R * s.Th) / r.V1 * 1.05, Y = (P) => b - (P / maxP) * (b - t), sv = nice(r.V3), sp = nice(maxP);
+  for (let V = 0; V <= r.V3; V += sv) { line([[X(V), t], [X(V), b]], grid, 1); label(String(V), X(V), b + 13, faint, 'center', 13); }
+  for (let P = 0; P <= maxP; P += sp) { line([[x0, Y(P)], [x1, Y(P)]], grid, 1); label(String(P), x0 - 6, Y(P), faint, 'right', 13); }
+  label(T('pressure (kPa)', 'tekanan (kPa)'), x0, t - 14, faint, 'left', 14); label(T('volume (L)', 'volume (L)'), x1, b + 31, faint, 'right', 14);
+  const now = r.done ? 1 : (r.step + share(r)) / 4, path = (from, to) => Array.from({ length: 41 }, (_, i) => { const q = carnot(s, from + (to - from) * i / 40); return [X(q.V), Y(q.P)]; });
+  if (r.done) {
+    ctx.beginPath(); for (let k = 0; k < 4; k++) path(k / 4 + 1e-6, (k + 1) / 4 - 1e-6).forEach(([x, y]) => ctx.lineTo(x, y));
+    ctx.closePath(); ctx.fillStyle = 'rgba(101,231,177,0.25)'; ctx.fill();
   }
+  [rose, gold, blue, gold].forEach((color, k) => { if (now > k / 4) line(path(k / 4 + 1e-6, Math.min(now, (k + 1) / 4 - 1e-6)), color, 3); });
+  line([[px, Y(r.P) - 5], [px, Y(r.P) + 5]], ink, 3); line([[px - 5, Y(r.P)], [px + 5, Y(r.P)]], ink, 3);
+}
+// How far the present step has gone, from 0 to 1.
+function share(r) { const [a, b] = [[r.V1, r.V2], [r.V2, r.V3], [r.V3, r.V4], [r.V4, r.V1]][r.step]; return (r.V - a) / (b - a); }
 
-  function draw() {
-    const ctx = cv.ctx;
-    const W = cv.width, H = cv.height;
-    ctx.fillStyle = '#0b1220';
-    ctx.fillRect(0, 0, W, H);
-
-    const padX = 60, padY = 30;
-    const gW = W - padX - 30, gH = H - padY - 60;
-    ctx.strokeStyle = 'rgba(120,130,150,0.4)';
-    ctx.strokeRect(padX, padY, gW, gH);
-
-    const c = compute();
-    const Vmax = Math.max(c.V3, params.V2) * 1.1;
-    const Vmin = Math.min(params.V1, c.V4) * 0.9;
-    const Pmax = c.P1 * 1.1;
-    const Pmin = c.P3 * 0.9;
-    const x2 = (V) => padX + ((V - Vmin) / (Vmax - Vmin)) * gW;
-    const y2 = (P) => padY + gH - ((P - Pmin) / (Pmax - Pmin)) * gH;
-    chartRect = { x: padX, y: padY, w: gW, h: gH, Vmin, Vmax, Pmin, Pmax, x2, y2 };
-
-    // gridlines
-    ctx.strokeStyle = 'rgba(120,130,150,0.15)';
-    for (let i = 0; i <= 5; i++) {
-      const v = Vmin + (i / 5) * (Vmax - Vmin);
-      ctx.beginPath(); ctx.moveTo(x2(v), padY); ctx.lineTo(x2(v), padY + gH); ctx.stroke();
-    }
-
-    // Cycle: 1→2 isothermal at Th, 2→3 adiabatic, 3→4 isothermal at Tc, 4→1 adiabatic
-    function isotherm(V_a, V_b, T, color) {
-      ctx.strokeStyle = color;
-      ctx.lineWidth = 2.5;
-      ctx.beginPath();
-      const steps = 60;
-      for (let i = 0; i <= steps; i++) {
-        const V = V_a + (V_b - V_a) * i / steps;
-        const P = R * T / V;
-        const sx = x2(V), sy = y2(P);
-        if (i === 0) ctx.moveTo(sx, sy); else ctx.lineTo(sx, sy);
-      }
-      ctx.stroke();
-    }
-    function adiabat(V_a, P_a, V_b, color) {
-      ctx.strokeStyle = color;
-      ctx.lineWidth = 2.5;
-      ctx.beginPath();
-      const steps = 60;
-      for (let i = 0; i <= steps; i++) {
-        const V = V_a + (V_b - V_a) * i / steps;
-        const P = P_a * Math.pow(V_a / V, params.gamma);
-        const sx = x2(V), sy = y2(P);
-        if (i === 0) ctx.moveTo(sx, sy); else ctx.lineTo(sx, sy);
-      }
-      ctx.stroke();
-    }
-
-    // Fill cycle area
-    ctx.fillStyle = 'rgba(251,191,36,0.18)';
-    ctx.beginPath();
-    const steps = 30;
-    // 1→2 isothermal Th
-    for (let i = 0; i <= steps; i++) {
-      const V = params.V1 + (params.V2 - params.V1) * i / steps;
-      const P = R * params.Th / V;
-      if (i === 0) ctx.moveTo(x2(V), y2(P)); else ctx.lineTo(x2(V), y2(P));
-    }
-    // 2→3 adiabat
-    for (let i = 0; i <= steps; i++) {
-      const V = params.V2 + (c.V3 - params.V2) * i / steps;
-      const P = c.P2 * Math.pow(params.V2 / V, params.gamma);
-      ctx.lineTo(x2(V), y2(P));
-    }
-    // 3→4 isothermal Tc
-    for (let i = 0; i <= steps; i++) {
-      const V = c.V3 + (c.V4 - c.V3) * i / steps;
-      const P = R * params.Tc / V;
-      ctx.lineTo(x2(V), y2(P));
-    }
-    // 4→1 adiabat
-    for (let i = 0; i <= steps; i++) {
-      const V = c.V4 + (params.V1 - c.V4) * i / steps;
-      const P = c.P4 * Math.pow(c.V4 / V, params.gamma);
-      ctx.lineTo(x2(V), y2(P));
-    }
-    ctx.closePath();
-    ctx.fill();
-
-    // Curves
-    isotherm(params.V1, params.V2, params.Th, '#ef4444');     // hot
-    adiabat(params.V2, c.P2, c.V3, 'rgba(120,130,150,0.6)');
-    isotherm(c.V3, c.V4, params.Tc, '#3b82f6');               // cold
-    adiabat(c.V4, c.P4, params.V1, 'rgba(120,130,150,0.6)');
-
-    // State points
-    const states = [
-      { name: '1', V: params.V1, P: c.P1 },
-      { name: '2', V: params.V2, P: c.P2 },
-      { name: '3', V: c.V3, P: c.P3 },
-      { name: '4', V: c.V4, P: c.P4 },
-    ];
-    for (const s of states) {
-      ctx.fillStyle = '#fff';
-      ctx.beginPath();
-      ctx.arc(x2(s.V), y2(s.P), 4, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.fillStyle = '#fbbf24';
-      ctx.font = 'bold 12px ui-monospace, Menlo, Consolas, monospace';
-      ctx.fillText(s.name, x2(s.V) + 6, y2(s.P) - 4);
-    }
-
-    // Efficiency
-    const eta = 1 - params.Tc / params.Th;
-    cv.readout(8, 8, 320, 44);
-    ctx.fillStyle = '#fff';
-    ctx.font = 'bold 13px ui-monospace, Menlo, Consolas, monospace';
-    ctx.fillText(`η = 1 − T_c/T_h = ${(eta*100).toFixed(2)}%`, 16, 28);
-    ctx.font = '11px ui-monospace, Menlo, Consolas, monospace';
-    ctx.fillText(`T_h = ${params.Th} K   T_c = ${params.Tc} K`, 16, 46);
-
-    ctx.fillStyle = 'rgba(120,130,150,0.85)';
-    ctx.font = 'bold 11px system-ui, -apple-system, Roboto, sans-serif';
-    ctx.fillText('Volume V →', padX + gW - 80, padY + gH + 14);
-    ctx.save(); ctx.translate(20, padY + gH / 2 + 30); ctx.rotate(-Math.PI / 2);
-    ctx.fillText('Pressure P', 0, 0); ctx.restore();
-
-    const probe = hover.get();
-    if (probe) drawCrosshair(ctx, probe, { bounds: { x: padX, y: padY, w: gW, h: gH }, color: '#fbbf24', label: probe.label });
-  }
-
-  // controls
-  // The cold reservoir must stay colder than the hot one (T_c < T_h), or η ≤ 0 and the
-  // cycle degenerates. Keep a gap of at least one T_h slider step.
-  const MIN_GAP = 10;
-  const ThS = slider({ label: 'Hot reservoir T_h (K)', min: 300, max: 2000, step: 10, value: params.Th,
-    onInput: (v) => {
-      params.Th = v;
-      if (params.Tc > v - MIN_GAP) { params.Tc = v - MIN_GAP; TcS.value = params.Tc; }
-    } });
-  const TcS = slider({ label: 'Cold reservoir T_c (K)', min: 50, max: 500, step: 5, value: params.Tc,
-    onInput: (v) => {
-      params.Tc = Math.min(v, params.Th - MIN_GAP);
-      if (params.Tc !== v) TcS.value = params.Tc;
-    } });
-  const v1S = slider({ label: 'V₁ (m³)', min: 0.5, max: 2, step: 0.05, value: params.V1, format: (v) => v.toFixed(2),
-    onInput: (v) => { params.V1 = v; } });
-  const v2S = slider({ label: 'V₂ (m³)', min: 1, max: 5, step: 0.1, value: params.V2, format: (v) => v.toFixed(2),
-    onInput: (v) => { params.V2 = Math.max(v, params.V1 + 0.1); } });
-  ctrlPanel.append(ThS.el, TcS.el, v1S.el, v2S.el);
-
-  // Lab — verify η_Carnot = 1 − T_c/T_h.
-  const lab = labPanel({
-    title: 'Carnot cycle lab — maximum thermodynamic efficiency',
-    filename: 'carnot-lab.csv',
-    columns: [
-      { key: 'Th',  label: 'T_h (K)',     format: (v) => v.toFixed(0) },
-      { key: 'Tc',  label: 'T_c (K)',     format: (v) => v.toFixed(0) },
-      { key: 'eta', label: 'η = 1−T_c/T_h', format: (v) => (v * 100).toFixed(2) + '%' },
+export function mount(root) {
+  return experiment(root, {
+    id: 'carnot', model: carnot, draw,
+    timeline: { seconds: 12, initial: 0, label: L('Progress of one cycle', 'Kemajuan satu siklus') },
+    fields: [
+      { ...range('Th', L('Hot source (K)', 'Sumber panas (K)'), 400, 900, 10, 600, 'K'), paramKey: 'hot-reservoir-t-h-k' },
+      { ...range('Tc', L('Cold side (K)', 'Sisi dingin (K)'), 200, 500, 10, 300, 'K'), paramKey: 'cold-reservoir-t-c-k' },
+      { ...range('V2', L('Volume after step 1 (L)', 'Volume setelah langkah 1 (L)'), 12, 30, 1, 20, 'L'), paramKey: 'expand' },
     ],
-    procedure: [
-      'Set T_h = 600 K, T_c = 300 K. Predicted η = 50%. Record.',
-      'Crank T_h to 1200 K (T_c still 300). η jumps to 75%.',
-      'Lower T_c to 100 K. η jumps to ~83%.',
-      'No real engine reaches Carnot efficiency — it\'s the thermodynamic upper bound.',
-      'A car engine: T_h ≈ 2000 K, T_c ≈ 600 K → Carnot η = 70%; real engines achieve ~25%.',
+    limit: (s) => ({ Tc: Math.min(s.Tc, s.Th - 50) }),
+    describe: (s, r) => [
+      [r.done ? T('Cycle complete', 'Siklus selesai') : T(STEPS[r.step].en, STEPS[r.step].id), ink],
+      [T('Gas', 'Gas') + ': ' + fmt(r.V, 1) + ' L, ' + fmt(r.P, 0) + ' kPa, ' + fmt(r.temp, 0) + ' K', gold],
+      [T('Heat taken in', 'Kalor yang diserap') + ': ' + fmt(r.Qin, 0) + ' J', rose],
+      [T('Heat given off', 'Kalor yang dibuang') + ': ' + fmt(r.Qout, 0) + ' J', blue],
     ],
-    predict: 'A power plant runs steam at 800 K, condensed at 300 K. What is the Carnot efficiency? Why is it less in practice?',
-    source: () => ({
-      Th: params.Th,
-      Tc: params.Tc,
-      eta: 1 - params.Tc / params.Th,
-    }),
+    note: L('One mole of helium starts at 10 L. A real cycle would have to run very slowly to follow these curves exactly. The film only shows the order of the steps.',
+      'Satu mol helium mulai dari 10 L. Siklus sungguhan harus berjalan sangat lambat supaya tepat mengikuti kurva ini. Film ini hanya menunjukkan urutan langkahnya.'),
+    lab: {
+      title: L('What becomes of the heat?', 'Ke mana perginya kalor?'),
+      predict: L('You let the gas expand further in step 1, with the same two temperatures. Will a larger part of the heat become work?', 'Kamu membiarkan gas memuai lebih jauh pada langkah 1, dengan kedua suhu yang sama. Apakah bagian kalor yang menjadi kerja akan lebih besar?'),
+      procedure: [
+        L('Use 600 K, 300 K and 20 L. Play the whole cycle, watch when heat goes in and out, and record.', 'Gunakan 600 K, 300 K, dan 20 L. Putar seluruh siklus, amati kapan kalor masuk dan keluar, lalu catat.'),
+        L('Change only the volume after step 1 to 15 L and to 30 L. Record each full cycle.', 'Ubah hanya volume setelah langkah 1 menjadi 15 L dan 30 L. Catat setiap siklus penuh.'),
+        L('Work = heat in − heat out. Work it out for each row, and divide it by the heat in.', 'Kerja = kalor masuk − kalor keluar. Hitung untuk setiap baris, lalu bagi dengan kalor masuk.'),
+        L('Go back to 20 L. Try 900 K with 300 K, and 500 K with 200 K. Record, and work out the same two numbers.', 'Kembali ke 20 L. Coba 900 K dengan 300 K, dan 500 K dengan 200 K. Catat, lalu hitung kedua bilangan yang sama.'),
+        L('Compare heat out ÷ heat in with cold temperature ÷ hot temperature.', 'Bandingkan kalor keluar ÷ kalor masuk dengan suhu dingin ÷ suhu panas.'),
+      ],
+      columns: [
+        column('Th', L('Hot (K)', 'Panas (K)'), 0), column('Tc', L('Cold (K)', 'Dingin (K)'), 0), column('V2', L('Volume after step 1 (L)', 'Volume setelah langkah 1 (L)'), 0), column('Qin', L('Heat in (J)', 'Kalor masuk (J)'), 0), column('Qout', L('Heat out (J)', 'Kalor keluar (J)'), 0),
+      ],
+      graph: { x: 'Qin', y: 'Qout' },
+      measure(s, r) {
+        if (!r.done) throw new Error(T('Play the cycle to the end first', 'Putar siklus sampai selesai dahulu'));
+        return { Th: s.Th, Tc: s.Tc, V2: s.V2, Qin: r.Qin, Qout: r.Qout };
+      },
+      conclude: L('What decides which part of the heat can become work? Could an engine manage without step 3?', 'Apa yang menentukan bagian kalor yang bisa menjadi kerja? Bisakah mesin bekerja tanpa langkah 3?'),
+    },
   });
-  ctrlPanel.appendChild(lab.el);
-
-  const hover = hoverProbe(cv.canvas, (sx, sy) => {
-    if (!chartRect) return null;
-    const { x, y, w, h, Vmin, Vmax } = chartRect;
-    if (sx < x || sx > x + w || sy < y || sy > y + h) return null;
-    const V = Vmin + ((sx - x) / w) * (Vmax - Vmin);
-    const P_h = R * params.Th / V;
-    const P_c = R * params.Tc / V;
-    return {
-      x: sx,
-      y: sy,
-      label: [`V = ${V.toFixed(3)} m³`, `Pᴴ(Tʰ) = ${P_h.toFixed(0)} Pa`, `Pᴄ(Tᶜ) = ${P_c.toFixed(0)} Pa`],
-    };
-  });
-
-  const animator = loop(() => draw());
-  animator.start();
-  return () => { animator.stop(); hover.destroy(); cv.destroy(); };
 }

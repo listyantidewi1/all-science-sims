@@ -3,26 +3,26 @@
 export default {
   objectives: {
     en: [
-      'Apply f₀ = 1/(2π√(LC)).',
-      'Compare reactances X_L = 2πfL and X_C = 1/(2πfC).',
-      'See how the Q factor sharpens the resonant peak.',
+      'Find the resonant frequency of a circuit by measuring, and check it with f₀ = 1/(2π√(LC)).',
+      'Compare the voltages on the coil and the capacitor below, at and above resonance.',
+      'Describe what R changes about the current peak, and what it does not change.',
     ],
     id: [
-      'Menerapkan f₀ = 1/(2π√(LC)).',
-      'Membandingkan reaktansi X_L = 2πfL dan X_C = 1/(2πfC).',
-      'Melihat faktor Q menajamkan puncak resonansi.',
+      'Menemukan frekuensi resonansi rangkaian lewat pengukuran, lalu memeriksanya dengan f₀ = 1/(2π√(LC)).',
+      'Membandingkan tegangan kumparan dan kapasitor di bawah, pada, dan di atas resonansi.',
+      'Menjelaskan apa yang diubah R pada puncak arus, dan apa yang tidak diubahnya.',
     ],
   },
   tryThis: {
     en: [
-      'Find resonance — does current peak when X_L = X_C?',
-      'Lower R — does the peak get sharper or wider?',
-      'Double L — what happens to f₀?',
+      'Use 20 µF. Which coil gives the largest current at exactly 100 Hz?',
+      'Go back to 50 Ω, 50 mH and 10 µF. Find the two frequencies at which the current is 71 mA, on either side of the peak. How far apart are they? Do the same for 354 mA with 10 Ω.',
+      'Take 5 Ω at resonance. How large is the voltage on the capacitor, although the source gives only 5 V?',
     ],
     id: [
-      'Cari resonansi — apakah arus memuncak saat X_L = X_C?',
-      'Turunkan R — apakah puncak menjadi lebih tajam atau lebih lebar?',
-      'Gandakan L — apa yang terjadi pada f₀?',
+      'Gunakan 20 µF. Kumparan mana yang memberi arus terbesar tepat pada 100 Hz?',
+      'Kembali ke 50 Ω, 50 mH, dan 10 µF. Cari dua frekuensi dengan arus 71 mA, di kedua sisi puncak. Berapa selisihnya? Lakukan juga untuk 354 mA dengan 10 Ω.',
+      'Gunakan 5 Ω pada resonansi. Berapa besar tegangan kapasitor, padahal sumbernya hanya 5 V?',
     ],
   },
 
@@ -31,13 +31,13 @@ export default {
     background: {
       en: [
         'Connect a resistor, an inductor and a capacitor in series to an AC source and each part fights the current in its own way. The resistor opposes current at every frequency and turns electrical energy into heat. The inductor opposes changes in current, so its reactance X_L = 2πfL grows with frequency. The capacitor opposes changes in voltage, so its reactance X_C = 1/(2πfC) shrinks with frequency. Crucially, the voltages across L and C are half a cycle out of step with each other, so they partly cancel: the circuit only feels the difference X_L − X_C.',
-        'The total opposition is the impedance Z = √(R² + (X_L − X_C)²), and the current amplitude is I = V/Z. At one special frequency the two reactances are equal and cancel completely, leaving Z = R, the smallest it can be, so the current is largest: I = V/R. Setting 2πfL = 1/(2πfC) gives the resonant frequency f₀ = 1/(2π√(LC)). The simulation plots I against frequency on a logarithmic axis, marks f₀ with a dashed line, and shows the current at the drive frequency you choose with a red dot; the animated dots in the circuit speed up as the current grows.',
+        'The total opposition is the impedance Z = √(R² + (X_L − X_C)²), and the current amplitude is I = V/Z. At one special frequency the two reactances are equal and cancel completely, leaving Z = R, the smallest it can be, so the current is largest: I = V/R. Setting 2πfL = 1/(2πfC) gives the resonant frequency f₀ = 1/(2π√(LC)). The simulation shows the current at the frequency you choose as a yellow dot, on a logarithmic axis. The full curve stays hidden until you ask for it. The dots in the circuit swing further when the current is larger.',
         'The sliders show which quantities matter for what. L and C move the peak: quartering C doubles f₀, and so does quartering L, because of the square root. R does not move the peak at all; it only changes its height and width. The bandwidth, the frequency range over which the current stays above 1/√2 of its peak, is Δf = R/(2πL), and the quality factor Q = f₀/Δf = √(L/C)/R says how sharp the peak is. With the default values (R = 50 Ω, L = 50 mH, C = 10 µF) you get f₀ ≈ 225 Hz, Δf ≈ 159 Hz and Q ≈ 1.4; drop R to 5 Ω and Q climbs to about 14.',
         'The model is idealised. The inductor has no resistance of its own, the capacitor does not leak, and the source has no internal resistance, so a real circuit always has a lower Q than the formula predicts. The sim shows only the steady-state current amplitude: in a real circuit the oscillation takes a few cycles to build up after switching on, and the current also lags or leads the voltage by a phase angle that the sim does not display. Energy sloshes back and forth between the capacitor\'s electric field and the inductor\'s magnetic field; only the resistor removes it.',
       ],
       id: [
         'Hubungkan resistor, induktor, dan kapasitor secara seri ke sumber AC, maka tiap komponen melawan arus dengan caranya sendiri. Resistor menghambat arus pada setiap frekuensi dan mengubah energi listrik menjadi kalor. Induktor melawan perubahan arus, sehingga reaktansinya X_L = 2πfL membesar seiring frekuensi. Kapasitor melawan perubahan tegangan, sehingga reaktansinya X_C = 1/(2πfC) mengecil seiring frekuensi. Yang penting, tegangan pada L dan C berselisih setengah siklus satu sama lain, sehingga keduanya saling meniadakan sebagian: rangkaian hanya merasakan selisihnya, X_L − X_C.',
-        'Hambatan totalnya adalah impedansi Z = √(R² + (X_L − X_C)²), dan amplitudo arusnya I = V/Z. Pada satu frekuensi istimewa kedua reaktansi sama besar dan saling meniadakan sepenuhnya, menyisakan Z = R, nilai terkecil yang mungkin, sehingga arus menjadi terbesar: I = V/R. Dari 2πfL = 1/(2πfC) diperoleh frekuensi resonansi f₀ = 1/(2π√(LC)). Simulasi menggambar I terhadap frekuensi pada sumbu logaritmik, menandai f₀ dengan garis putus-putus, dan menunjukkan arus pada frekuensi penggerak yang kamu pilih dengan titik merah; titik-titik yang bergerak di rangkaian makin cepat saat arus membesar.',
+        'Hambatan totalnya adalah impedansi Z = √(R² + (X_L − X_C)²), dan amplitudo arusnya I = V/Z. Pada satu frekuensi istimewa kedua reaktansi sama besar dan saling meniadakan sepenuhnya, menyisakan Z = R, nilai terkecil yang mungkin, sehingga arus menjadi terbesar: I = V/R. Dari 2πfL = 1/(2πfC) diperoleh frekuensi resonansi f₀ = 1/(2π√(LC)). Simulasi menunjukkan arus pada frekuensi yang kamu pilih sebagai titik kuning, pada sumbu logaritmik. Kurva lengkapnya tersembunyi sampai kamu menampilkannya. Titik-titik di rangkaian berayun lebih jauh saat arusnya lebih besar.',
         'Slider-slider memperlihatkan besaran mana yang memengaruhi apa. L dan C menggeser puncak: memperempat C menggandakan f₀, begitu pula memperempat L, karena ada akar kuadrat. R sama sekali tidak menggeser puncak; R hanya mengubah tinggi dan lebarnya. Lebar pita, yaitu rentang frekuensi ketika arus tetap di atas 1/√2 dari puncaknya, adalah Δf = R/(2πL), dan faktor kualitas Q = f₀/Δf = √(L/C)/R menyatakan seberapa tajam puncaknya. Dengan nilai bawaan (R = 50 Ω, L = 50 mH, C = 10 µF) diperoleh f₀ ≈ 225 Hz, Δf ≈ 159 Hz, dan Q ≈ 1,4; turunkan R ke 5 Ω dan Q naik menjadi sekitar 14.',
         'Modelnya ideal. Induktor dianggap tanpa hambatan, kapasitor tidak bocor, dan sumber tidak punya hambatan dalam, sehingga rangkaian sungguhan selalu memiliki Q lebih rendah dari prediksi rumus. Simulasi hanya menampilkan amplitudo arus keadaan tunak: pada rangkaian nyata, osilasi butuh beberapa siklus untuk terbangun setelah dinyalakan, dan arus juga tertinggal atau mendahului tegangan dengan sudut fase yang tidak ditampilkan simulasi. Energi berpindah bolak-balik antara medan listrik kapasitor dan medan magnet induktor; hanya resistor yang membuangnya.',
       ],
@@ -148,6 +148,80 @@ export default {
         { q: 'Dengan R = 50 Ω, L = 50 mH, dan V = 5 V, berapa arus puncak dan berapa lebar pitanya?', a: 'Pada resonansi Z = R, sehingga I = 5/50 = 0,10 A = 100 mA. Lebar pita Δf = R/(2πL) = 50/(2π × 0,05) ≈ 159 Hz, sehingga Q = 225/159 ≈ 1,4.' },
         { q: 'Kamu menggerakkan rangkaian jauh di atas f₀ dan arusnya kecil. Komponen mana yang paling bertanggung jawab, dan mengapa?', a: 'Induktor. Di atas f₀, X_L = 2πfL besar sedangkan X_C = 1/(2πfC) kecil, sehingga X_L − X_C besar dan positif dan Z didominasi induktor. Rangkaian berperilaku seperti induktor yang mencekik frekuensi tinggi.' },
       ],
+    },
+    quiz: {
+      en: [
+        { q: 'Use 50 Ω, 100 mH and 10 µF. At which frequency is the current largest?', options: [
+          { text: '113 Hz', why: 'That is the value for 200 mH.' },
+          { text: '159 Hz', why: 'Yes. There the coil and the capacitor have the same voltage.', right: true },
+          { text: '225 Hz', why: 'That is the value for 50 mH. Twice the coil gives a lower frequency.' },
+        ] },
+        { q: 'You replace the resistor by one that is 5 times smaller. What happens to the frequency with the largest current?', options: [
+          { text: 'It becomes 5 times larger.', why: 'The current at the peak becomes 5 times larger, not the frequency.' },
+          { text: 'It becomes 5 times smaller.', why: 'The resistor has no part in the balance between coil and capacitor.' },
+          { text: 'It stays the same.', why: 'Yes. Only the coil and the capacitor decide it.', right: true },
+        ] },
+        { q: 'An old radio is tuned to a station at 600 kHz. You turn the knob to a station at 1200 kHz. What did the knob do to the capacitor?', options: [
+          { text: 'It made C four times smaller.', why: 'Yes. The frequency goes with 1/√C, and √4 = 2.', right: true },
+          { text: 'It made C half as large.', why: 'That raises the frequency only 1.4 times.' },
+          { text: 'It made C twice as large.', why: 'A larger capacitor lowers the frequency.' },
+        ] },
+      ],
+      id: [
+        { q: 'Gunakan 50 Ω, 100 mH, dan 10 µF. Pada frekuensi berapa arusnya terbesar?', options: [
+          { text: '113 Hz', why: 'Itu nilai untuk 200 mH.' },
+          { text: '159 Hz', why: 'Benar. Di sana kumparan dan kapasitor bertegangan sama.', right: true },
+          { text: '225 Hz', why: 'Itu nilai untuk 50 mH. Kumparan dua kali lebih besar memberi frekuensi lebih rendah.' },
+        ] },
+        { q: 'Kamu mengganti resistor dengan yang 5 kali lebih kecil. Apa yang terjadi pada frekuensi dengan arus terbesar?', options: [
+          { text: 'Menjadi 5 kali lebih besar.', why: 'Yang menjadi 5 kali lebih besar adalah arus puncaknya, bukan frekuensinya.' },
+          { text: 'Menjadi 5 kali lebih kecil.', why: 'Resistor tidak ikut dalam keseimbangan antara kumparan dan kapasitor.' },
+          { text: 'Tetap sama.', why: 'Benar. Hanya kumparan dan kapasitor yang menentukannya.', right: true },
+        ] },
+        { q: 'Radio lama disetel ke stasiun 600 kHz. Kamu memutar tombolnya ke stasiun 1200 kHz. Apa yang dilakukan tombol itu pada kapasitornya?', options: [
+          { text: 'Membuat C empat kali lebih kecil.', why: 'Benar. Frekuensi sebanding dengan 1/√C, dan √4 = 2.', right: true },
+          { text: 'Membuat C setengahnya.', why: 'Itu hanya menaikkan frekuensi 1,4 kali.' },
+          { text: 'Membuat C dua kali lebih besar.', why: 'Kapasitor yang lebih besar menurunkan frekuensi.' },
+        ] },
+      ],
+    },
+    teacher: {
+      en: {
+        goal: 'Pupils find resonance by measuring and see that it is the point where coil and capacitor cancel each other.',
+        time: '45 minutes',
+        before: 'Ask how a radio can pick one station when the signals of all stations reach the aerial at once. Collect predictions about the current when the frequency rises.',
+        during: 'Keep the curve hidden until the table has at least six rows. Tell pupils to watch the two voltages when the current hardly changes near the peak.',
+        after: 'Let pupils derive the formula from the equal voltages: 2πfL = 1/(2πfC). Then check it with their three frequencies.',
+        answers: [
+          '50 Ω, 50 mH, 10 µF: 36.4, 94.8, 50.3 and 16.5 mA at 100, 200, 400 and 1000 Hz. The largest current is 100 mA at 225 Hz.',
+          '2.5 µF: 450 Hz. 40 µF: 113 Hz. 200 mH with 10 µF: 113 Hz as well.',
+          '10 Ω: 500 mA at 225 Hz, but only 57.8 mA at 400 Hz.',
+          'At the peak, coil and capacitor both have 7.1 V with 50 Ω.',
+          'Try this 1: 127 mH.',
+          'Try this 2: about 159 and 318 Hz, 159 Hz apart. With 10 Ω about 210 and 241 Hz, only 32 Hz apart by calculation.',
+          'Try this 3: about 71 V. This is why such circuits need parts for high voltage.',
+        ],
+        listen: '“The voltages must add up to 5 V.” Ask in which direction each of the two voltages points at the same moment.',
+        oneDevice: 'Give each group two frequencies to predict and read from the screen. Put all points on one graph on the board before you show the curve.',
+      },
+      id: {
+        goal: 'Siswa menemukan resonansi lewat pengukuran dan melihat bahwa di titik itu kumparan dan kapasitor saling meniadakan.',
+        time: '45 menit',
+        before: 'Tanyakan bagaimana radio memilih satu stasiun padahal sinyal semua stasiun sampai ke antena bersamaan. Kumpulkan dugaan tentang arus ketika frekuensi naik.',
+        during: 'Biarkan kurvanya tersembunyi sampai tabel berisi paling sedikit enam baris. Minta siswa mengamati kedua tegangan ketika arus hampir tidak berubah di dekat puncak.',
+        after: 'Minta siswa menurunkan rumus dari tegangan yang sama: 2πfL = 1/(2πfC). Lalu periksa dengan ketiga frekuensi mereka.',
+        answers: [
+          '50 Ω, 50 mH, 10 µF: 36,4; 94,8; 50,3; dan 16,5 mA pada 100, 200, 400, dan 1000 Hz. Arus terbesar 100 mA pada 225 Hz.',
+          '2,5 µF: 450 Hz. 40 µF: 113 Hz. 200 mH dengan 10 µF: juga 113 Hz.',
+          '10 Ω: 500 mA pada 225 Hz, tetapi hanya 57,8 mA pada 400 Hz.',
+          'Pada puncak, kumparan dan kapasitor sama-sama 7,1 V dengan 50 Ω.',
+          'Coba ini 1: 127 mH.',
+          'Coba ini 2: sekitar 159 dan 318 Hz, selisih 159 Hz. Dengan 10 Ω sekitar 210 dan 241 Hz, selisih hanya 32 Hz menurut hitungan.',
+          'Coba ini 3: sekitar 71 V. Karena itu rangkaian seperti ini memerlukan komponen tahan tegangan tinggi.',
+        ],
+        listen: '“Jumlah tegangannya harus 5 V.” Tanyakan ke arah mana masing-masing dari kedua tegangan itu pada saat yang sama.',
+        oneDevice: 'Beri tiap kelompok dua frekuensi untuk diprediksi dan dibaca dari layar. Kumpulkan semua titik dalam satu grafik di papan sebelum menampilkan kurvanya.',
+      },
     },
   },
 };
