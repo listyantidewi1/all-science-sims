@@ -16,17 +16,15 @@ export function mount(rootEl) {
   ctrlPanel.className = 'sim-controls';
   rootEl.append(canvasWrap, ctrlPanel);
 
-  const cv = createCanvas(canvasWrap, { aspect: 4 / 3 });
+  const cv = createCanvas(canvasWrap, { aspect: w=>w/Math.min(550,Math.max(465,w*0.65)) });
   cv.canvas.setAttribute('role', 'img');
 
   let deepDepth = 4000;   // m (2000–6000)
-  let initHeight = 1.0;   // m deep-ocean amplitude H0 (0.3–2.5)
+  let initHeight = 1.0;   // m deep-ocean height H0 (0.3–2.5)
   let periodMin = 15;     // minutes (10–30)
   let slopeKind = 'medium'; // 'gentle' | 'medium' | 'steep'
   let probeKm = 180;      // draggable depth sensor position (0..295 km)
 
-  // Live wave packet position (integrated along local c(x) = sqrt(g*d(x)))
-  let frontKm = 65;       // wave crest leading position in km
   let elapsedMin = 0;     // simulated travel minutes since earthquake
   let paused = false;
   let quakeFlash = 0;     // brief seismic pulse highlight at trench
@@ -67,18 +65,17 @@ export function mount(rootEl) {
   }
 
   // Wave surface elevation eta(x) for a realistic leading-trough + shoaling crest train
-  function surfaceEta(xKm) {
+  function surfaceEta(xKm,tauMin=travelTimeMin(xKm)) {
     const w = localWave(xKm);
     // Use travel-time phase tau(x) - t so wavelength naturally compresses as v(x) drops!
-    const tauMin = travelTimeMin(xKm);
     const dtMin = elapsedMin - tauMin; // > 0 means wave has passed xKm
     // Wave train: leading small drawdown trough (sea recedes), then main tall crest + trailing crest
     const u = (dtMin - periodMin * 0.45) / (periodMin * 0.85);
     const env = Math.exp(-(u * u));
     const phase = (2 * Math.PI * dtMin) / periodMin;
     // -sin(phase) gives a leading trough (receding water) followed by a tall surge!
-    const shape = -Math.sin(phase) * env;
-    return shape * (w.H * 0.6);
+    const shape = dtMin<=0 ? 0 : -Math.sin(phase) * env;
+    return shape * (w.H * 0.5);
   }
 
   const depthSlider = slider({
@@ -127,7 +124,6 @@ export function mount(rootEl) {
 
   function triggerQuake() {
     elapsedMin = 0;
-    frontKm = 0;
     quakeFlash = 1.0;
     if (paused) {
       paused = false;
@@ -201,17 +197,17 @@ export function mount(rootEl) {
   );
 
   // Coordinate helpers for canvas
-  const padL = 44, padR = 54, padT = 62, padB = 34;
-  function xToPx(xKm, W) { return padL + (xKm / DOMAIN_KM) * (W - padL - padR); }
-  function pxToX(px, W) { return ((px - padL) / Math.max(1, W - padL - padR)) * DOMAIN_KM; }
-  function depthToPy(dMeters, H) {
-    // Use nonlinear compressed vertical display (sqrt scale) so both 4000 m trench AND 20 m coastal shelf are clearly visible!
-    const seaY = padT + 46;
-    const maxBot = H - padB;
-    const frac = Math.sqrt(Math.max(0, dMeters) / 6000);
-    return seaY + frac * (maxBot - seaY);
-  }
+  const padL=44, padR=53, padT=86, padB=91;
+  const xToPx=(km,w)=>padL+km/DOMAIN_KM*(w-padL-padR);
+  const pxToX=(x,w)=>(x-padL)*DOMAIN_KM/(w-padL-padR);
+  // Separate the exaggerated surface from the compressed bottom even at 5 m.
+  const depthToPy=(d,h)=>padT+46+(d===0?0:39+Math.sqrt(d/6000)*(h-padB-padT-85));
+  const surfaceY=km=>padT+46-5*surfaceEta(km);
 
+  const note=document.createElement('p');
+  note.textContent=T('Drag the yellow buoy. Surface waves are enlarged. Depth markings are non-linear. Compare deep water (H₀) with the buoy (H) on the same bar scale. The bars rescale when H₀ changes. This example begins with a trough. The model stops offshore. Its travel time is not an evacuation countdown.',
+    'Seret pelampung kuning. Gelombang diperbesar. Jarak antartanda kedalaman tidak linier. Bandingkan tinggi di laut dalam (H₀) dan di pelampung (H). Skala kedua batang berubah bersama saat H₀ diubah. Contoh ini diawali lembah gelombang. Model berhenti di lepas pantai. Jangan gunakan waktu tempuhnya untuk menentukan kapan kamu harus mengungsi.');
+  ctrlPanel.insertBefore(note,lab.el);
   const drag = dragHandle(cv.canvas, {
     sideways: true,
     hitTest(x, y) {
@@ -229,7 +225,7 @@ export function mount(rootEl) {
     handles: () => [{
       id: 'buoy',
       x: xToPx(probeKm, cv.width || 560),
-      y: padT + 46,
+      y: surfaceY(probeKm),
       label: T(
         `Sensor buoy at ${probeKm} km. Use Left/Right arrows to move between deep ocean and shore.`,
         `Pelampung sensor di ${probeKm} km. Gunakan panah Kiri/Kanan untuk menggeser antara laut dalam dan pantai.`
@@ -238,236 +234,119 @@ export function mount(rootEl) {
     keyStep: 12,
   });
 
-  function draw() {
-    const { ctx, width: W, height: H } = cv;
-    const seaY = padT + 46;
-    const botY = H - padB;
-    const coastX = xToPx(DOMAIN_KM, W);
-    const totalTravel = travelTimeMin(DOMAIN_KM);
-
-    // Night-to-dusk coastal sky
-    const sky = ctx.createLinearGradient(0, 0, 0, seaY);
-    sky.addColorStop(0, '#0b1220');
-    sky.addColorStop(1, '#162542');
-    ctx.fillStyle = sky;
-    ctx.fillRect(0, 0, W, seaY);
-
-    // Sub-seabed earth background
-    ctx.fillStyle = '#1c1917';
-    ctx.fillRect(0, seaY, W, H - seaY);
-
-    // Build wave surface path across ocean [0..DOMAIN_KM]
-    const samples = 180;
-    const surfPts = [];
-    const waveScale = 6.5; // exaggerated vertical wave scale (m -> px) for clear visual comparison
-    for (let i = 0; i <= samples; i++) {
-      const xk = (i / samples) * DOMAIN_KM;
-      const sx = xToPx(xk, W);
-      const eta = surfaceEta(xk);
-      const sy = seaY - Math.max(-24, Math.min(54, eta * waveScale));
-      surfPts.push([sx, sy, xk]);
+  let profile, signature;
+  function draw(){
+    const {ctx:c,width:w,height:h}=cv;
+    const sea=padT+46, bottom=h-padB, coast=xToPx(DOMAIN_KM,w);
+    const key=[deepDepth,slopeKind,w,h].join('/');
+    // Travel time depends on bathymetry alone. Retain the sampled path during playback.
+    if(key!==signature){
+      const n=Math.max(500,Math.ceil(coast-padL));
+      profile=Array.from({length:n+1},(_,i)=>{
+        const km=i/n*DOMAIN_KM;
+        return {km,x:xToPx(km,w),y:depthToPy(depthAt(km),h),tau:travelTimeMin(km)};
+      });
+      signature=key;
     }
-
-    // Water fill polygon between wave surface and seabed
-    const waterGrad = ctx.createLinearGradient(0, seaY - 20, 0, botY);
-    waterGrad.addColorStop(0, '#0284c7');
-    waterGrad.addColorStop(0.45, '#0369a1');
-    waterGrad.addColorStop(1, '#0c2340');
-    ctx.fillStyle = waterGrad;
-    ctx.beginPath();
-    ctx.moveTo(surfPts[0][0], surfPts[0][1]);
-    for (let i = 1; i < surfPts.length; i++) ctx.lineTo(surfPts[i][0], surfPts[i][1]);
-    for (let i = samples; i >= 0; i--) {
-      const xk = (i / samples) * DOMAIN_KM;
-      ctx.lineTo(xToPx(xk, W), depthToPy(depthAt(xk), H));
+    function text(s,x,y,size=12,col='#eef8ff',align='center'){
+      c.fillStyle=col;c.font='600 '+size+'px system-ui';c.textAlign=align;c.textBaseline='middle';c.fillText(s,x,y);
     }
-    ctx.closePath();
-    ctx.fill();
-
-    // Calm sea level dashed reference line
-    ctx.strokeStyle = 'rgba(226,232,240,0.32)';
-    ctx.lineWidth = 1;
-    ctx.setLineDash([4, 4]);
-    ctx.beginPath();
-    ctx.moveTo(padL, seaY);
-    ctx.lineTo(coastX, seaY);
-    ctx.stroke();
-    ctx.setLineDash([]);
-
-    // Bright tsunami wave crest line
-    ctx.strokeStyle = '#7dd3fc';
-    ctx.lineWidth = 2.6;
-    ctx.beginPath();
-    surfPts.forEach(([sx, sy], i) => { if (i === 0) ctx.moveTo(sx, sy); else ctx.lineTo(sx, sy); });
-    ctx.stroke();
-
-    // Seabed + Coastal land polygon
-    const landGrad = ctx.createLinearGradient(0, seaY, 0, H);
-    landGrad.addColorStop(0, '#57534e');
-    landGrad.addColorStop(1, '#292524');
-    ctx.fillStyle = landGrad;
-    ctx.beginPath();
-    ctx.moveTo(padL, botY);
-    for (let i = 0; i <= samples; i++) {
-      const xk = (i / samples) * DOMAIN_KM;
-      ctx.lineTo(xToPx(xk, W), depthToPy(depthAt(xk), H));
+    function gradient(y1,y2,colours){
+      const g=c.createLinearGradient(0,y1,0,y2);
+      colours.forEach((v,i)=>g.addColorStop(i/(colours.length-1),v));return g;
     }
-    // Rise gently into coastal town & evacuation hill on the right
-    ctx.lineTo(coastX + 18, seaY - 6);
-    ctx.lineTo(W, seaY - 26);
-    ctx.lineTo(W, botY);
-    ctx.closePath();
-    ctx.fill();
-    ctx.strokeStyle = '#a8a29e';
-    ctx.lineWidth = 1.6;
-    ctx.stroke();
-
-    // Little coastal village + high ground marker on right
-    const townX = coastX + 12;
-    ctx.fillStyle = '#e2e8f0';
-    ctx.fillRect(townX, seaY - 15, 11, 9);
-    ctx.fillStyle = '#ef4444';
-    ctx.beginPath();
-    ctx.moveTo(townX - 2, seaY - 15);
-    ctx.lineTo(townX + 5.5, seaY - 22);
-    ctx.lineTo(townX + 13, seaY - 15);
-    ctx.closePath();
-    ctx.fill();
-    ctx.fillStyle = '#86efac';
-    ctx.font = '600 10px system-ui, sans-serif';
-    ctx.textAlign = 'right';
-    ctx.textBaseline = 'bottom';
-    ctx.fillText(T('Coast', 'Pantai'), W - 6, seaY - 28);
-
-    // Undersea earthquake fault marker at trench (x = 0)
-    const faultY = depthToPy(depthAt(15), H);
-    if (quakeFlash > 0.02) {
-      ctx.strokeStyle = `rgba(251,113,133,${quakeFlash.toFixed(2)})`;
-      ctx.lineWidth = 2.5;
-      for (let r = 1; r <= 3; r++) {
-        ctx.beginPath();
-        ctx.arc(padL + 10, faultY, (1.1 - quakeFlash) * 38 * r, 0, Math.PI * 2);
-        ctx.stroke();
-      }
+    function line(points,stroke,width=1,fill=null){
+      c.beginPath();for(const [x,y] of points)c.lineTo(x,y);
+      if(fill){c.closePath();c.fillStyle=fill;c.fill();}
+      if(stroke){c.strokeStyle=stroke;c.lineWidth=width;c.stroke();}
     }
-    ctx.fillStyle = '#fb7185';
-    ctx.beginPath();
-    ctx.arc(padL + 10, faultY, 5.5, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.font = '700 10.5px system-ui, sans-serif';
-    ctx.textAlign = 'left';
-    ctx.textBaseline = 'top';
-    ctx.fillText(T('Fault / Trench', 'Sesar / Palung'), padL + 4, Math.min(botY - 14, faultY + 8));
-
-    // Depth axis ticks on left
-    ctx.fillStyle = '#94a3b8';
-    ctx.font = '500 10.5px system-ui, sans-serif';
-    ctx.textAlign = 'right';
-    ctx.textBaseline = 'middle';
-    for (const dm of [0, 500, 2000, 4000]) {
-      if (dm > deepDepth + 200) continue;
-      const py = depthToPy(dm, H);
-      ctx.fillText(dm === 0 ? '0 m' : `${dm}`, padL - 6, py);
+    function circle(x,y,r,col){
+      c.fillStyle=col;c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fill();
     }
-
-    // Distance ticks along bottom
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'top';
-    for (let xk = 0; xk <= DOMAIN_KM; xk += 50) {
-      const sx = xToPx(xk, W);
-      ctx.fillStyle = '#94a3b8';
-      ctx.fillText(`${xk} km`, sx, botY + 8);
+    c.fillStyle='#0b1e30';c.fillRect(0,0,w,h);
+    c.fillStyle=gradient(40,sea,['#1b455e','#54869c','#ffd599']);c.fillRect(padL,40,w-padL,sea+4);
+    circle(coast-50,sea-24,12,'#ffecb6');
+    for(let i=0;i<2;i++){
+      const ridge=[[coast-115,sea]];
+      for(let u=-115;u<=padR;u+=3)ridge.push([coast+u,sea-(u+115)/170*(22+8*Math.sin(u/14+i)+6*i)]);
+      ridge.push([w,sea]);line(ridge,null,1,i?'#345e63':'#728d8a');
     }
-
-    // Draggable Sensor Buoy & vertical depth line
-    const bx = xToPx(probeKm, W);
-    const wProbe = localWave(probeKm);
-    const buoyY = seaY - Math.max(-24, Math.min(54, surfaceEta(probeKm) * waveScale));
-    const bedY = depthToPy(wProbe.d, H);
-
-    ctx.strokeStyle = 'rgba(250,204,21,0.75)';
-    ctx.lineWidth = 1.6;
-    ctx.setLineDash([4, 3]);
-    ctx.beginPath();
-    ctx.moveTo(bx, buoyY);
-    ctx.lineTo(bx, bedY);
-    ctx.stroke();
-    ctx.setLineDash([]);
-
-    // Buoy body
-    ctx.fillStyle = '#facc15';
-    ctx.strokeStyle = '#0f172a';
-    ctx.lineWidth = 1.8;
-    ctx.beginPath();
-    ctx.arc(bx, buoyY, 7.5, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.stroke();
-
-    // Floating callout above buoy
-    ctx.fillStyle = '#fde047';
-    ctx.font = '700 11px system-ui, sans-serif';
-    ctx.textAlign = 'center';
-    ctx.textBaseline = 'bottom';
-    ctx.fillText(
-      `d = ${num(wProbe.d, 0)} m · H = ${num(wProbe.H, 1)} m`,
-      Math.max(padL + 65, Math.min(W - 70, bx)),
-      buoyY - 12
-    );
-
-    // Top status strip inside canvas
-    ctx.fillStyle = '#e2e8f0';
-    ctx.font = '700 12px system-ui, sans-serif';
-    ctx.textAlign = 'left';
-    ctx.textBaseline = 'top';
-    ctx.fillText(
-      T(
-        `Elapsed: ${num(elapsedMin, 1)} min  ·  ETA to coast (300 km): ${num(totalTravel, 0)} min`,
-        `Waktu tempuh: ${num(elapsedMin, 1)} mnt  ·  Tiba di pantai (300 km): ${num(totalTravel, 0)} mnt`
-      ),
-      12, 10, W - 24
-    );
-    ctx.fillStyle = '#94a3b8';
-    ctx.font = '500 11px system-ui, sans-serif';
-    ctx.fillText(
-      T('Drag the yellow sensor buoy from trench to shore (vertical wave height exaggerated for visibility).', 'Seret pelampung kuning dari palung ke pantai (tinggi gelombang diperbesar secara visual agar jelas).'),
-      12, 28, W - 24
-    );
-
-    // Readout underneath canvas
-    const wDeep = localWave(10);
-    const wShore = localWave(295);
-    cv.readout(10, 10, 320, 92);
-    ctx.font = '700 12px system-ui, sans-serif';
-    ctx.fillStyle = '#fde047';
-    ctx.fillText(
-      T(
-        `At buoy (${probeKm} km): d = ${num(wProbe.d, 0)} m · v = ${num(wProbe.vKmh, 0)} km/h (${num(wProbe.vMs, 1)} m/s)`,
-        `Di pelampung (${probeKm} km): d = ${num(wProbe.d, 0)} m · v = ${num(wProbe.vKmh, 0)} km/jam (${num(wProbe.vMs, 1)} m/s)`
-      ),
-      14, 24
-    );
-    ctx.fillStyle = '#38bdf8';
-    ctx.fillText(
-      T(
-        `Wavelength λ = ${num(wProbe.lambdaKm, 1)} km  ·  Wave height H = ${num(wProbe.H, 2)} m  (period T = ${periodMin} min)`,
-        `Panjang gelombang λ = ${num(wProbe.lambdaKm, 1)} km  ·  Tinggi H = ${num(wProbe.H, 2)} m  (periode T = ${periodMin} mnt)`
-      ),
-      14, 44
-    );
-    ctx.fillStyle = '#cbd5e1';
-    ctx.font = '500 12px system-ui, sans-serif';
-    ctx.fillText(
-      T(
-        `Deep ocean (${num(wDeep.vKmh, 0)} km/h, ${num(wDeep.H, 2)} m) → Near shore (${num(wShore.vKmh, 0)} km/h, ${num(wShore.H, 1)} m)`,
-        `Laut dalam (${num(wDeep.vKmh, 0)} km/jam, ${num(wDeep.H, 2)} m) → Dekat pantai (${num(wShore.vKmh, 0)} km/jam, ${num(wShore.H, 1)} m)`
-      ),
-      14, 66
-    );
-
-    cv.canvas.setAttribute('aria-label', T(
-      `Tsunami wave shoaling cross-section. Buoy at ${probeKm} km where depth is ${num(wProbe.d, 0)} meters, speed ${num(wProbe.vKmh, 0)} km/h, wave height ${num(wProbe.H, 2)} meters.`,
-      `Penampang pendangkalan gelombang tsunami. Pelampung di ${probeKm} km dengan kedalaman ${num(wProbe.d, 0)} meter, laju ${num(wProbe.vKmh, 0)} km/jam, tinggi gelombang ${num(wProbe.H, 2)} meter.`
-    ));
+    const shore=profile.at(-1);
+    line([[coast,sea],[coast+18,sea-7],[coast,shore.y]],null,1,'#249aaf');
+    const surface=profile.map(p=>[p.x,sea-5*surfaceEta(p.km,p.tau)]);
+    const bed=profile.map(p=>[p.x,p.y]);
+    c.save();line([...surface,...bed.slice().reverse()],null,1,gradient(sea-10,bottom,['#27c7c1','#057b9c','#0e4b77','#082b4d']));
+    c.clip();
+    for(let j=0;j<9;j++){
+      const u=padL+j*(coast-padL)/8;
+      line([[u,sea-6],[u+8,sea-6],[u+60,sea+145]],null,1,'#acf8f612');
+    }
+    c.setLineDash([4,5]);line([[padL,sea],[coast,sea]],'#d6f5ff99');c.setLineDash([]);
+    c.restore();
+    // Sediment bands follow the measured depth profile.
+    c.save();
+    line([...bed,[coast+10,sea-4],[w,sea-23],[w,bottom],[padL,bottom]],null,1,gradient(sea,bottom,['#dba961','#8f5845','#432f39']));
+    c.clip();
+    for(let i=1;i<18;i++){
+      const off=i*14;
+      line(profile.map(p=>[p.x,p.y+off+3*Math.sin(p.x/35+i)]).concat([[w,sea+off-30]]),i%2?'#442c373d':'#ffd58d42',i%3?4:9);
+    }
+    c.restore();
+    line(bed,'#e9d39f',2);line(surface,'#d6fffa',2.3);
+    line([[coast+10,sea-4],[w,sea-23]],'#538352',5);
+    // Coastal buildings are symbols. No flooding or run-up model.
+    for(const dx of [18,36]){
+      const u=coast+dx, v=sea-5-(dx-10)*0.44;
+      c.fillStyle='#ffebc2';c.fillRect(u-6,v-10,12,10);
+      line([[u-8,v-10],[u,v-16],[u+8,v-10]],null,1,'#bb543e');
+      c.fillStyle='#36465c';c.fillRect(u-2,v-6,4,6);
+    }
+    text(T('Coast','Pantai'),w-6,sea-49,12,'#fff','right');
+    const faultY=bed[0][1];
+    line([[padL,faultY],[padL+12,Math.min(bottom,faultY+18)],[padL+8,Math.min(bottom,faultY+23)]],'#ff9387',3);
+    circle(padL,faultY,5,'#ff756c');
+    if(quakeFlash>0){
+      c.beginPath();c.arc(padL,faultY,5+30*(1-quakeFlash),0,2*Math.PI);
+      c.strokeStyle='rgba(255,196,152,'+quakeFlash+')';c.stroke();
+    }
+    text(T('Source','Sumber'),padL+10,faultY-16,12,'#fff','left');
+    for(const d of [0,500,2000,4000,6000]){
+      const y=depthToPy(d,h);
+      text(d===0?'0 m':String(d),padL-6,y,12,'#d6e7f5','right');
+      line([[padL-4,y],[padL,y]],'#e4edfa');
+    }
+    for(let km=0;km<=300;km+=w<520?100:50){
+      const x=xToPx(km,w);
+      line([[x,bottom],[x,bottom+6]],'#cedaec');text(String(km),x,bottom+17);
+    }
+    text(T('Distance (km)','Jarak (km)'),(padL+coast)/2,bottom+37,12,'#bce6fa');
+    const x=xToPx(probeKm,w),y=surfaceY(probeKm),r=localWave(probeKm);
+    c.setLineDash([4,4]);line([[x,y],[x,depthToPy(r.d,h)]],'#ffe98c',2);c.setLineDash([]);
+    line([[x,y-4],[x,y-20]],'#102c40',3);
+    circle(x,y-20,3,'#ffdc53');
+    line([[x-10,y-4],[x+10,y-4],[x+6,y+4],[x-6,y+4]],'#233949',1.5,'#ffd24d');
+    line([[x-7,y],[x+7,y]],'#fff9b8',2);
+    const tx=Math.min(coast-75,Math.max(padL+85,x));
+    c.fillStyle='#0a2032ee';c.beginPath();c.roundRect(tx-84,49,168,26,8);c.fill();
+    text('d '+num(r.d,0)+' m   ·   H '+num(r.H,2)+' m',tx,62,13,'#ffe994');
+    // Compare ideal heights on a common vertical scale, independent of the
+    // transient trough at the buoy. This inset represents no extra wave.
+    const length=Math.min(145,w/2-98);
+    for(const [i,name,value,col] of [[0,'H₀',initHeight,'#bbecff'],[1,'H',r.H,'#ffe48c']]){
+      const cy=h-21, left=w*(0.25+i*0.5)-(length+84)/2;
+      text(name,left,cy,13,col,'left');
+      c.fillStyle='#26455a';c.fillRect(left+23,cy-5,length,10);
+      c.fillStyle=col;c.fillRect(left+23,cy-5,length*value/(6*initHeight),10);
+      text(num(value,2)+' m',left+length+30,cy,12,col,'left');
+    }
+    const min=T('min','mnt');
+    text(T('Elapsed','Berlalu')+' '+num(elapsedMin,1)+' '+min,12,20,13,'#f2f8ff','left');
+    text(T('Model trip','Waktu model')+' '+num(profile.at(-1).tau,0)+' '+min,w-12,20,13,'#fff0bf','right');
+    const info=T('At buoy','Di pelampung')+' ('+probeKm+' km) · '+num(r.vKmh,0)+T(' km/h',' km/jam')+' ('+num(r.vMs,1)+' m/s)';
+    const wave='λ = '+num(r.lambdaKm,1)+' km   ·   H = '+num(r.H,2)+' m   ·   T = '+periodMin+' '+min;
+    cv.readout(0,0,900,64);
+    text(info,6,15,14,'#ffe994','left');text(wave,6,39,14,'#91e9ff','left');
+    cv.canvas.setAttribute('aria-label',T('Tsunami cross-section. Depth ','Penampang tsunami. Kedalaman ')+num(r.d,0)+' m. '+info+'. '+wave);
   }
 
   const runner = loop((dt) => {
@@ -488,13 +367,18 @@ export function mount(rootEl) {
     runner.start();
   }
 
-  const ro = new ResizeObserver(() => draw());
+  let redraw;
+  const ro = new ResizeObserver(() => {
+    cancelAnimationFrame(redraw);
+    redraw=requestAnimationFrame(draw);
+  });
   ro.observe(canvasWrap);
 
   return {
     destroy() {
       runner.stop();
       ro.disconnect();
+      cancelAnimationFrame(redraw);
       drag.destroy();
       cv.destroy();
     },

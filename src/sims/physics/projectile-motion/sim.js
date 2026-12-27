@@ -1,6 +1,6 @@
 import { createCanvas, loop } from '../../../lib/canvas.js';
 import { slider, button, row, toggle } from '../../../lib/controls.js';
-import { cssVar } from '../../../lib/color.js';
+import { flight, tickStep } from './model.js';
 import { dragHandle } from '../../../lib/handle.js';
 import { labPanel } from '../../../lib/lab.js';
 import { getLocale, num } from '../../../i18n/index.js';
@@ -9,7 +9,7 @@ const FONT = 'system-ui, -apple-system, Roboto, sans-serif';
 
 export function mount(rootEl) {
   const T = (en, id) => (getLocale() === 'id' ? id : en);
-  const fmt = (v, d = 1) => num(Number(v.toFixed(d)), d).replace('-', '−');
+  const fmt = (v, d = 1) => num(Number(v.toFixed(d)) || 0, d).replace('-', '−');
 
   const canvasWrap = document.createElement('div');
   rootEl.appendChild(canvasWrap);
@@ -17,76 +17,50 @@ export function mount(rootEl) {
   ctrlPanel.className = 'sim-controls';
   rootEl.appendChild(ctrlPanel);
 
-  const cv = createCanvas(canvasWrap, { aspect: 16 / 9 });
+  const cv = createCanvas(canvasWrap, { aspect: w=>w/Math.min(535,Math.max(350,w*0.58)) });
   cv.canvas.setAttribute('role', 'img');
 
-  const WORLD_W = 200;
-  let scale = 1;
-  let originX = 40;
-  let originY = 0;
+  let scale=1, originX=42, originY=0;
+  const params={angle:45,speed:35,gravity:9.8,drag:0,showVectors:true};
+  let proj=null,lastShots=[],paused=false,dirty=true,lastSize=-1;
 
-  const params = {
-    angle: 45,
-    speed: 35,
-    gravity: 9.8,
-    drag: 0,
-    showVectors: true,
-  };
-
-  let proj = null;
-  let lastShots = [];
-  let paused = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  const recomputeScale = () => {
-    scale = (cv.width - 60) / WORLD_W;
-    originX = 40;
-    originY = cv.height - 30;
-  };
-  recomputeScale();
+  // Retain completed shots as grey reference arcs. A new setting must never
+  // label a previous shot in the worksheet.
+  function clearShot() {
+    if(proj && !proj.flying)lastShots=[...lastShots.slice(-3),proj];
+    proj=null;dirty=true;updateAria();
+  }
 
   function launch() {
-    if (proj) lastShots.push(proj.trail);
-    if (lastShots.length > 4) lastShots.shift();
-    const a = (params.angle * Math.PI) / 180;
-    proj = {
-      x: 0, y: 0,
-      vx: params.speed * Math.cos(a),
-      vy: params.speed * Math.sin(a),
-      trail: [{ x: 0, y: 0 }],
-      flying: true,
-      tFlight: 0,
-      range: 0,
-      peak: 0,
-    };
-    if (paused) {
-      paused = false;
-      pauseB.label = { en: 'Pause', id: 'Jeda' };
-    }
-    updateAria();
+    clearShot();
+    const path=flight(params);
+    proj={path,...path.at(0),flying:true,tFlight:0,peak:0,range:0,trail:[]};
+    paused=false;pauseB.label={en:'Pause',id:'Jeda'};
+    step(0);updateAria();
   }
 
-  function reset() {
-    proj = null;
-    lastShots = [];
-    updateAria();
+  function reset(){
+    proj=null;lastShots=[];dirty=true;updateAria();
   }
 
-  function step(dt) {
-    if (paused || !proj || !proj.flying) return;
-    proj.vx += -params.drag * proj.vx * dt;
-    proj.vy += (-params.gravity - params.drag * proj.vy) * dt;
-    proj.x += proj.vx * dt;
-    proj.y += proj.vy * dt;
-    proj.tFlight += dt;
-    if (proj.y > proj.peak) proj.peak = proj.y;
-    if (proj.y <= 0 && proj.tFlight > 0.05) {
-      proj.y = 0;
-      proj.flying = false;
-      proj.range = proj.x;
-      updateAria();
+  function step(dt){
+    if(paused||!proj?.flying)return;
+    const p=proj.path;
+    proj.tFlight=Math.min(p.end,proj.tFlight+dt);
+    Object.assign(proj,p.at(proj.tFlight));
+    proj.peak=proj.tFlight>=p.apex?p.peak:proj.y;
+    proj.trail=Array.from({length:101},(_,i)=>p.at(proj.tFlight*i/100));
+    if(proj.tFlight>=p.end){
+      proj.flying=false;proj.y=0;proj.range=p.range;updateAria();
     }
-    proj.trail.push({ x: proj.x, y: proj.y });
-    if (proj.trail.length > 2000) proj.trail.shift();
+    dirty=true;
+  }
+
+  function recomputeScale(){
+    originY=cv.height-54;
+    const paths=[...lastShots.map(s=>s.path),proj?.path??flight(params)];
+    scale=Math.min((cv.width-originX-51)/Math.max(10,...paths.map(p=>p.range)),
+      (originY-72)/Math.max(5,...paths.map(p=>p.peak)));
   }
 
   const w2sX = (x) => originX + x * scale;
@@ -110,56 +84,88 @@ export function mount(rootEl) {
     const ctx = cv.ctx;
     ctx.clearRect(0, 0, cv.width, cv.height);
 
-    const grd = ctx.createLinearGradient(0, 0, 0, cv.height);
-    grd.addColorStop(0, 'rgba(59,130,246,0.10)');
-    grd.addColorStop(1, 'rgba(59,130,246,0.00)');
-    ctx.fillStyle = grd;
-    ctx.fillRect(0, 0, cv.width, cv.height);
-
-    ctx.strokeStyle = 'rgba(120,130,150,0.18)';
-    ctx.lineWidth = 1;
-    for (let m = 0; m <= WORLD_W; m += 20) {
-      const x = w2sX(m);
-      ctx.beginPath(); ctx.moveTo(x, 10); ctx.lineTo(x, originY); ctx.stroke();
-      if (cv.width < 460 && m % 40 !== 0) continue;
-      ctx.fillStyle = 'rgba(120,130,150,0.8)';
-      ctx.font = `11px ${FONT}`;
-      ctx.fillText(`${m} m`, x + 2, originY - 4);
-    }
-
-    ctx.strokeStyle = cssVar('--color-fg', '#0b1220');
-    ctx.lineWidth = 2;
-    ctx.beginPath(); ctx.moveTo(0, originY); ctx.lineTo(cv.width, originY); ctx.stroke();
-
-    ctx.lineWidth = 1.5;
-    ctx.strokeStyle = 'rgba(120,130,150,0.4)';
-    for (const trail of lastShots) drawTrail(ctx, trail);
-
-    if (proj) {
-      ctx.lineWidth = 2.5;
-      ctx.strokeStyle = cssVar('--subj-physics', '#3b82f6');
-      drawTrail(ctx, proj.trail);
-
-      const px = w2sX(proj.x);
-      const py = w2sY(proj.y);
-      ctx.fillStyle = cssVar('--subj-physics', '#3b82f6');
-      ctx.beginPath(); ctx.arc(px, py, 6, 0, Math.PI * 2); ctx.fill();
-
-      if (params.showVectors && proj.flying) {
-        drawArrow(ctx, px, py, px + proj.vx * 1.5, py, '#ef4444');
-        drawArrow(ctx, px, py, px, py - proj.vy * 1.5, '#10b981');
+    const w=cv.width,h=cv.height;
+    const sky=ctx.createLinearGradient(0,0,0,originY);
+    sky.addColorStop(0,'#112746');sky.addColorStop(0.62,'#286182');sky.addColorStop(1,'#95ced3');
+    ctx.fillStyle=sky;ctx.fillRect(0,0,w,h);
+    // Fixed distant terrain. Only the graduated foreground is a ruler.
+    for(let j=0;j<3;j++){
+      ctx.fillStyle=['#74a4ac','#447983','#285861'][j];
+      ctx.beginPath();ctx.moveTo(0,originY);
+      for(let x=0;x<=w+4;x+=4){
+        const u=x/w;
+        const y=originY-(h*0.055)*(3-j)*(0.83+0.29*Math.sin(11*u+j*4)+0.14*Math.cos(18*u+j)+0.06*Math.sin(x*0.13));
+        ctx.lineTo(x,y);
       }
+      ctx.lineTo(w,originY);ctx.fill();
     }
-
-    // Launcher barrel and aim knob.
-    const a = (params.angle * Math.PI) / 180;
-    const tipX = originX + Math.cos(a) * 40;
-    const tipY = originY - Math.sin(a) * 40;
-    ctx.strokeStyle = cssVar('--color-fg', '#0b1220');
-    ctx.lineWidth = 4;
-    ctx.beginPath(); ctx.moveTo(originX, originY); ctx.lineTo(tipX, tipY); ctx.stroke();
-    ctx.fillStyle = '#3b82f6';
-    ctx.beginPath(); ctx.arc(tipX, tipY, 5.5, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle='#0c2033';ctx.fillRect(0,originY,w,52);
+    ctx.fillStyle='#86c8ab';ctx.fillRect(0,originY,w,3);
+    const tick=tickStep(56/scale);
+    ctx.lineWidth=1;ctx.textAlign='center';
+    for(let i=0;w2sX(i*tick)<=w-23;i++){
+      const x=w2sX(i*tick);
+      ctx.strokeStyle='#cceaff40';ctx.beginPath();ctx.moveTo(x,53);ctx.lineTo(x,originY+10);ctx.stroke();
+      ctx.fillStyle='#ebf7ff';ctx.font='600 12px '+FONT;
+      ctx.fillText(fmt(i*tick,tick<1?1:0),x,originY+26);
+    }
+    ctx.textAlign='left';ctx.fillText('m',10,originY+26);
+    for(let i=1;w2sY(i*tick)>48;i++){
+      const y=w2sY(i*tick);
+      ctx.strokeStyle='#e5faff40';ctx.beginPath();ctx.moveTo(originX,y);ctx.lineTo(w-15,y);ctx.stroke();
+      ctx.textAlign='right';ctx.fillStyle='#102842';ctx.fillRect(0,y-12,37,19);
+      ctx.fillStyle='#fff';ctx.fillText(fmt(i*tick,tick<1?1:0),34,y+2);
+    }
+    ctx.textAlign='left';
+    ctx.font='600 13px '+FONT;ctx.fillStyle='#e0f6ff';
+    ctx.fillText(T('Height','Tinggi')+' (m)',12,24);
+    ctx.textAlign='right';ctx.fillStyle='#ffdc84';
+    ctx.fillText(params.angle+'°   ·   '+fmt(params.speed,0)+' m/s',w-14,24);
+    ctx.textAlign='left';
+    ctx.setLineDash([5,5]);ctx.strokeStyle='#d7e4ee99';ctx.lineWidth=2;
+    for(const shot of lastShots)drawTrail(ctx,shot.trail);
+    ctx.setLineDash([]);
+    // Draw an adjustable launch rail and hinge at the coordinate origin.
+    const a=params.angle*Math.PI/180;
+    if(!proj){
+      ctx.save();ctx.translate(originX,originY);
+      ctx.fillStyle='#0b203784';ctx.beginPath();ctx.moveTo(0,0);ctx.arc(0,0,70,-Math.PI/2,0);ctx.fill();
+      ctx.strokeStyle='#dcf3ff';ctx.lineWidth=1;
+      for(let deg=0;deg<=90;deg+=5){
+        const u=deg*Math.PI/180;
+        const mark=deg%15?65:60;
+        ctx.beginPath();ctx.moveTo(Math.cos(u)*mark,-Math.sin(u)*mark);
+        ctx.lineTo(Math.cos(u)*70,-Math.sin(u)*70);ctx.stroke();
+      }
+      ctx.beginPath();ctx.arc(0,0,56,-a,0);ctx.strokeStyle='#ffde78';ctx.lineWidth=2;ctx.stroke();
+      ctx.rotate(-a);ctx.setLineDash([4,5]);ctx.beginPath();ctx.moveTo(50,0);ctx.lineTo(105,0);ctx.stroke();
+      ctx.restore();
+    }
+    ctx.save();ctx.translate(originX,originY);ctx.rotate(-a);
+    const metal=ctx.createLinearGradient(0,-6,0,6);
+    metal.addColorStop(0,'#c4edff');metal.addColorStop(.4,'#639ab6');metal.addColorStop(1,'#233b55');
+    ctx.fillStyle=metal;ctx.fillRect(-8,-6,48,12);
+    ctx.strokeStyle='#0b243b';ctx.strokeRect(-8,-6,48,12);
+    for(const x of [8,27,32]){ctx.fillStyle='#203e58';ctx.fillRect(x,-7,3,14);}
+    for(const [x,r,col] of [[0,10,'#142639'],[0,5,'#d1e6fa'],[40,8,'#ffcc58']]){
+      ctx.fillStyle=col;ctx.beginPath();ctx.arc(x,0,r,0,2*Math.PI);ctx.fill();ctx.stroke();
+    }
+    ctx.restore();
+    if(proj){
+      ctx.strokeStyle='#10354b';ctx.lineWidth=5;drawTrail(ctx,proj.trail);
+      ctx.strokeStyle='#ffe291';ctx.lineWidth=2.6;drawTrail(ctx,proj.trail);
+      const x=w2sX(proj.x),y=w2sY(proj.y);
+      if(params.showVectors && proj.flying){
+        // Fix one velocity scale for the whole shot so constant vx looks constant.
+        const factor=Math.min(1.8,48/params.speed);
+        if(proj.vx*factor>1)drawArrow(ctx,x,y,x+proj.vx*factor,y,'#fc5265');
+        if(Math.abs(proj.vy)*factor>1)drawArrow(ctx,x,y,x,y-proj.vy*factor,'#31efac');
+      }
+      const ball=ctx.createRadialGradient(x-2,y-3,1,x,y,7);
+      ball.addColorStop(0,'#fff');ball.addColorStop(.35,'#ffd476');ball.addColorStop(1,'#d85d1b');
+      ctx.fillStyle=ball;ctx.beginPath();ctx.arc(x,y,7,0,Math.PI*2);ctx.fill();
+      ctx.strokeStyle='#1e2c43';ctx.lineWidth=1.5;ctx.stroke();
+    }
 
     // Readout below picture via cv.readout.
     cv.readout(8, 8, 520, 44);
@@ -207,21 +213,21 @@ export function mount(rootEl) {
 
   const angleS = slider({
     label: { en: 'Angle (°)', id: 'Sudut (°)' }, key: 'angle', min: 0, max: 90, step: 1, value: params.angle,
-    onInput: (v) => { params.angle = v; updateAria(); },
+    onInput: (v) => { params.angle = v; clearShot(); },
   });
   const speedS = slider({
     label: { en: 'Speed (m/s)', id: 'Kelajuan (m/s)' }, key: 'speed-m-s', min: 5, max: 60, step: 1, value: params.speed,
-    onInput: (v) => { params.speed = v; updateAria(); },
+    onInput: (v) => { params.speed = v; clearShot(); },
   });
   const gravS = slider({
     label: { en: 'Gravity (m/s²)', id: 'Gravitasi (m/s²)' }, key: 'gravity-m-s2', min: 1, max: 25, step: 0.1, value: params.gravity, format: (v) => v.toFixed(1),
-    onInput: (v) => { params.gravity = v; },
+    onInput: (v) => { params.gravity = v; clearShot(); },
   });
   const dragS = slider({
     label: { en: 'Air drag (1/s)', id: 'Hambatan udara (1/s)' }, key: 'air-drag', min: 0, max: 0.5, step: 0.01, value: params.drag, format: (v) => v.toFixed(2),
-    onInput: (v) => { params.drag = v; },
+    onInput: (v) => { params.drag = v; clearShot(); },
   });
-  const vecT = toggle({ label: { en: 'Show velocity vectors', id: 'Tampilkan vektor kecepatan' }, key: 'show-velocity-vectors', value: params.showVectors, onChange: (v) => { params.showVectors = v; } });
+  const vecT = toggle({ label: { en: 'Show velocity vectors', id: 'Tampilkan vektor kecepatan' }, key: 'show-velocity-vectors', value: params.showVectors, onChange: (v) => { params.showVectors = v; dirty=true; } });
   const launchB = button({ label: { en: 'Launch', id: 'Luncurkan' }, primary: true, onClick: launch });
   const pauseB = button({
     label: paused ? { en: 'Resume', id: 'Lanjut' } : { en: 'Pause', id: 'Jeda' },
@@ -275,7 +281,10 @@ export function mount(rootEl) {
       };
     },
   });
-  ctrlPanel.appendChild(lab.el);
+  const note=document.createElement('p');
+  note.textContent=T('Both axes use the same scale. The grid adjusts to fit the shots. Grey trails show earlier landings. Adjusting the launch settings clears the current measurement.',
+    'Kedua sumbu memakai skala yang sama. Kisi menyesuaikan lintasan. Jejak abu-abu menunjukkan peluncuran sebelumnya. Saat kamu mengubah setelan, hasil pengukuran saat ini dihapus.');
+  ctrlPanel.append(note,lab.el);
 
   function aimAt(sx, sy) {
     const dx = sx - originX;
@@ -312,7 +321,7 @@ export function mount(rootEl) {
   updateAria();
   const animator = loop((dt) => {
     step(dt);
-    draw();
+    if(dirty||cv.resizes!==lastSize){draw();dirty=false;lastSize=cv.resizes;}
   });
   animator.start();
   draw();

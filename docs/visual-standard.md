@@ -1,0 +1,54 @@
+# Reviewing simulation visuals
+
+Use this alongside [the simulation standard](sim-standard.md). Start by naming the observation a pupil should be able to make. Compare the original and proposed views at the same setting. Ask a pupil to point to the evidence and explain it in their own words.
+
+## First four comparisons
+
+![Before and after views of the four pilots at phone width](visual-pilots.jpg)
+
+These are canvas captures from Indonesian pages at 360 CSS pixels, with reduced motion requested. The older heart kept playing, so the two frames show different instants. The controls and accessible text readouts remain below or beside the picture.
+
+| Lesson | Try this | What to check |
+|---|---|---|
+| Cardiac Cycle | Select filling and ejection, then each of the two closed-valve phases. | At 90 mL the open valve, direction of flow and pressure differ. The loop closes at 50 mL. The schematic isolates left ventricular flow and keeps stroke volume fixed. |
+| Projectile Motion | At 35 m/s and 9.8 m/s² without drag, compare 30°, 60° and 45°. | The first pair land at about 108.25 m and the last at 125 m. Both axes share a scale. A new launch setting clears the active result. The barrel, ball and distant hills are symbols. |
+| Titration | With HCl, add 25 mL of base and switch from the meter to an indicator. | The meter reads pH 7. The burette reads 25 mL delivered and the flask contains 50 mL total. The indicator gives a named colour only. The glass and suspended drop are illustrative. |
+| Tsunami Wave Shoaling | Hold deep depth at 4,000 m, period at 15 min and initial height at 1 m. Move the sensor from 10 to 295 km. | Speed falls and the height ratio increases. Compare the two bars, which share a scale. The simplified profile compresses depth and magnifies surface displacement. It cannot forecast flooding or guide evacuation timing. |
+
+## Choose the representation
+
+- **Environments.** Give the learner stable landmarks. Keep terrain and weather subordinate to the process being measured. Water Cycle is a reference for layered scenery.
+- **Scientific illustrations.** Identify the structures that move. Connect a cutaway to the corresponding graph or reading. Show flow only where it can physically occur.
+- **Apparatus.** Align graduations, meniscus and units with the numerical reading. A dye or lamp needs a text alternative. Keep unknowns hidden until the intended measurement.
+- **Mechanics.** Compute all positions from the same model as the table. Mark changes of scale. Preserve aspect ratio for angles, trajectories and distances. A velocity vector needs a stable scale throughout the comparison.
+- **Mathematical diagrams.** Favour precise geometry and clear axes. The Function Plotter is a reference for leaving the graph unobstructed.
+
+## Checks before review
+
+1. Compare the starting state, a meaningful change and both ends of each important control. Pause, step or scrub at transitions. Check conservation, units and discontinuities against independent values.
+2. Check English and Indonesian at 360 px and desktop widths. No overlapping text, cut-off markers or squeezed labels. Keep text at least 10 CSS pixels high and touch centres at least 40 pixels apart. Use decimal commas in Indonesian.
+3. Test keyboard, touch and reduced motion. Expose the measurement and meaning of colour in text. Keep the original deep links, labs and exports working where possible.
+4. Check animation and battery use on a real phone. Verify a teacher and a pupil can explain the change without coaching. Record any missing review explicitly.
+5. Reuse existing assets where appropriate. Verify redistribution terms and notices before bringing in a dependency or artwork.
+
+## Catalogue screening
+
+[Visual triage](visual-triage.csv) records baseline fdf96bf. It includes 170 Keep, 177 Polish, 58 Upgrade and 2 Rebuild recommendations. The four pilot rows retain their baseline rating for comparison. Keep preserves a useful representation, Polish calls for a closer look at readability or placement, Upgrade calls for clearer apparatus or spatial relationships, and Rebuild signals that a central measurement or mechanism was obscured. These are starting priorities. Recheck the current lesson before editing.
+
+The first review used paired thumbnails of 407 initial views in two configurations, Indonesian at 360 px and English at 1280 px. The script captures the first substantial canvas or SVG, falling back to a stage crop. A blank task can be intentional. Some diagrams sit below instructions or use several panels. In the CSV, small and edge flag possible canvas text issues. The automated probes cannot reliably detect overlaps, labels drawn as images, symbol semantics, motion, translation errors or hidden states. Empty cells mean no probe fired. This is not a classroom or accessibility certification.
+
+Run after installing dependencies and Playwright. Set PW_CHROMIUM_PATH for an existing test browser. Use a fresh VISUAL_DIR per revision. A rerun resumes missing pairs in that directory.
+
+```sh
+npm run build
+VISUAL_DIR=test-results/visual-$(git rev-parse --short HEAD) node scripts/visual-audit.mjs
+AUDIT_MODES=1 node scripts/audit-phone.mjs cardiac-cycle projectile-motion titration tsunami-waves
+npx playwright test tests/visual-pilots.spec.js
+```
+
+For the next small batch inspect Joints and Muscles, Flame Test, Galvanic Cell and Breathing Lungs. Keep the balloon jar as a physical model when considering how to show the link to human breathing. Review the seven baseline edge warnings at full size before moving labels.
+
+## Model references
+
+- [Pressure–volume loops and cardiac physiology](https://pmc.ncbi.nlm.nih.gov/articles/PMC10813445/). The phase order guides the drawing. Timings and pressure scaling are simplified teaching assumptions.
+- [NOAA tsunami overview](https://oceanservice.noaa.gov/facts/tsunami.html), [BMKG education](https://www.bmkg.go.id/en/gempabumi/mitigasi/edukasi-gempabumi-tsunami) and [NWS tsunami safety](https://www.weather.gov/safety/tsunami-during). Classroom travel time must never imply a safe waiting period.
