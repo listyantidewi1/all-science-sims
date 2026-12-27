@@ -49,7 +49,9 @@ export function registerParam(key, api) {
 export function applyParams(searchParams) {
   if (!searchParams) return 0;
   let applied = 0;
-  for (const [k, v] of searchParams.entries()) {
+  // Moving any other control rewinds the film of a lab, so its position is applied last.
+  const film = (k) => (k === 'progress' ? 1 : 0);
+  for (const [k, v] of [...searchParams.entries()].sort((a, b) => film(a[0]) - film(b[0]))) {
     if (RESERVED_KEYS.has(k)) continue;
     const api = registry.get(k);
     if (!api) continue;

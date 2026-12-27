@@ -3,26 +3,26 @@
 export default {
   objectives: {
     en: [
-      'Predict the expected count N(t) = N₀ · 2^(−t/T₁⁄₂).',
-      'See randomness on individual atoms aggregate to a smooth curve.',
-      'Read half-life from a decay graph.',
+      'Measure a half-life from the number of nuclei that are left.',
+      'Explain why one nucleus is unpredictable although a large sample is predictable.',
+      'Use a half-life to name an isotope or to find an age.',
     ],
     id: [
-      'Memperkirakan nilai harapan N(t) = N₀ · 2^(−t/T₁⁄₂).',
-      'Melihat keacakan tiap atom membentuk kurva halus saat digabung.',
-      'Membaca waktu paruh dari grafik peluruhan.',
+      'Mengukur waktu paruh dari jumlah inti yang tersisa.',
+      'Menjelaskan mengapa satu inti tidak bisa diramalkan padahal sampel besar bisa.',
+      'Memakai waktu paruh untuk mengenali isotop atau mencari umur.',
     ],
   },
   tryThis: {
     en: [
-      'Start with 100 atoms — when do half remain?',
-      'Compare 100 vs 1000 — which curve is smoother?',
-      'Run several times — does the timing of any individual decay vary?',
+      'Iodine-131, 1000 nuclei: how many are left after 30 days?',
+      'Cobalt-60, 100 nuclei: after how many years is the last one gone? Compare three samples.',
+      'Old wood has a quarter of its carbon-14 left. How old is it? Use 1000 nuclei.',
     ],
     id: [
-      'Mulai dengan 100 atom — kapan setengahnya tersisa?',
-      'Bandingkan 100 vs 1000 — kurva mana yang lebih halus?',
-      'Jalankan beberapa kali — apakah waktu peluruhan tiap atom berbeda?',
+      'Iodin-131, 1000 inti: berapa yang tersisa setelah 30 hari?',
+      'Kobalt-60, 100 inti: setelah berapa tahun inti terakhir habis? Bandingkan tiga sampel.',
+      'Kayu kuno masih memiliki seperempat karbon-14-nya. Berapa umurnya? Pakai 1000 inti.',
     ],
   },
 
@@ -31,14 +31,14 @@ export default {
     background: {
       en: [
         'Some atomic nuclei are unstable: sooner or later they rearrange themselves, emitting radiation and turning into a different nucleus. Nobody can say when a particular nucleus will do this. What is fixed is the probability: every nucleus of a given isotope has the same chance of decaying in the next second, no matter how old it is or what the temperature or chemical surroundings are. For a large sample this randomness produces a very regular pattern. The time for half the nuclei to decay is the half-life, T½, and it is the same whether you start with a gram or a tonne: after one half-life half remain, after two a quarter, after three an eighth, so N(t) = N₀ · (1/2)^(t/T½).',
-        'Each reset assigns a fresh random decay time to each nucleus. The probability of decay during the next interval Δt for a surviving nucleus is 1 − exp(−ln 2 · Δt / T½). A dot dims when its nucleus decays. The stepped curve follows this sample. The dashed curve shows the expected number remaining across many samples.',
-        'The N₀ slider sets how many atoms you start with, and it teaches the most important statistical lesson of the topic. With 20 atoms the green curve is a jagged staircase that can wander well away from the formula; with 1000 it hugs the dashed line. The law of large numbers is why the decay of a real sample, with 10²⁰ nuclei, is so smooth and predictable that it can be used as a clock. The half-life slider stretches or compresses the time axis; the sim covers 0.5 to 30 s, while real half-lives range from microseconds to billions of years, with identical mathematics. Hover over the graph to compare the theoretical and actual counts at any time.',
+        'In the sim every sample number stands for a new set of nuclei. When a nucleus decays its dot turns dark, and the yellow line in the graph drops by one. You read how many are left and find the half-life yourself: move the time until only half are left. One nucleus is marked in green. In one sample it is gone after minutes, in another it is still there at the end. Nothing about a nucleus tells you which will happen.',
+        'The number of nuclei at the start matters more than it seems. With 100 nuclei the line has visible steps, and the time until half are left differs clearly from sample to sample. With 1000 nuclei the samples agree much better, and the line runs close to the dashed average of very many samples. A real sample with 10²⁰ nuclei decays so evenly that it can be used as a clock. Half-lives themselves are very different: about 6 hours for technetium-99m, 8 days for iodine-131, 5.3 years for cobalt-60 and 5730 years for carbon-14. The shape of the curve is always the same; only the time axis changes.',
         'The sim ignores what the atoms turn into. In reality a decayed atom is a new nucleus, often of a different element, and that daughter may itself be radioactive and start its own decay with its own half-life, forming a chain. It also does not show the kind of radiation (alpha, beta or gamma) or the energy released, and it treats all atoms as the same isotope. Activity, the number of decays per second, is proportional to the number of atoms left (A = λN with λ = ln 2 / T½), so it halves every half-life too.',
       ],
       id: [
         'Beberapa inti atom tidak stabil: cepat atau lambat inti itu menata ulang dirinya, memancarkan radiasi, dan berubah menjadi inti yang lain. Tidak ada yang dapat mengatakan kapan satu inti tertentu akan melakukannya. Yang pasti adalah peluangnya: setiap inti dari isotop tertentu memiliki peluang yang sama untuk meluruh dalam sekon berikutnya, berapa pun umurnya dan bagaimanapun suhu atau lingkungan kimianya. Untuk sampel yang besar, keacakan ini menghasilkan pola yang sangat teratur. Waktu yang diperlukan agar separuh inti meluruh disebut waktu paruh, T½, dan nilainya sama baik kamu mulai dari satu gram maupun satu ton: setelah satu waktu paruh tersisa setengah, setelah dua tersisa seperempat, setelah tiga seperdelapan, sehingga N(t) = N₀ · (1/2)^(t/T½).',
-        'Setiap kali kamu mengatur ulang simulasi, tiap inti mendapat waktu peluruhan acak yang baru. Peluang inti yang tersisa untuk meluruh dalam selang Δt berikutnya adalah 1 − exp(−ln 2 · Δt / T½). Titik meredup saat intinya meluruh. Kurva bertangga menunjukkan hasil sampel ini. Garis putus-putus menunjukkan nilai harapan jumlah inti yang tersisa dari banyak sampel.',
-        'Slider N₀ mengatur jumlah atom awal, dan inilah pelajaran statistik terpenting dari topik ini. Dengan 20 atom, kurva hijau berupa tangga bergerigi yang bisa menyimpang jauh dari rumus; dengan 1000 atom kurva itu menempel pada garis putus-putus. Hukum bilangan besar inilah sebabnya peluruhan sampel nyata, dengan 10²⁰ inti, begitu mulus dan dapat diramalkan sehingga bisa dipakai sebagai jam. Slider waktu paruh merentangkan atau memampatkan sumbu waktu; simulasi mencakup 0,5 sampai 30 s, sedangkan waktu paruh nyata berkisar dari mikrodetik sampai miliaran tahun, dengan matematika yang sama persis. Arahkan kursor ke grafik untuk membandingkan cacah teoretis dan cacah sebenarnya pada waktu mana pun.',
+        'Di sim ini setiap nomor sampel berarti kumpulan inti yang baru. Saat sebuah inti meluruh, titiknya menjadi gelap dan garis kuning di grafik turun satu. Kamu membaca berapa yang tersisa dan mencari sendiri waktu paruhnya: geser waktu sampai tersisa separuhnya. Satu inti ditandai hijau. Pada satu sampel inti itu habis dalam hitungan menit, pada sampel lain masih ada sampai akhir. Tidak ada apa pun pada sebuah inti yang memberi tahu mana yang akan terjadi.',
+        'Jumlah inti awal lebih penting daripada kelihatannya. Dengan 100 inti garisnya bertangga, dan waktu sampai tersisa separuh jelas berbeda dari sampel ke sampel. Dengan 1000 inti sampel-sampelnya jauh lebih sepakat, dan garisnya dekat dengan garis putus-putus, yaitu rata-rata dari sangat banyak sampel. Sampel nyata dengan 10²⁰ inti meluruh begitu teratur sehingga bisa dipakai sebagai jam. Waktu paruh sendiri sangat beragam: sekitar 6 jam untuk teknesium-99m, 8 hari untuk iodin-131, 5,3 tahun untuk kobalt-60, dan 5730 tahun untuk karbon-14. Bentuk kurvanya selalu sama; hanya sumbu waktunya yang berubah.',
         'Simulasi mengabaikan menjadi apa atom-atom itu. Pada kenyataannya atom yang meluruh adalah inti baru, sering kali unsur yang berbeda, dan inti anak itu bisa saja radioaktif juga dan memulai peluruhannya sendiri dengan waktu paruhnya sendiri, membentuk deret. Simulasi juga tidak menampilkan jenis radiasi (alfa, beta, atau gama) maupun energi yang dilepaskan, dan memperlakukan semua atom sebagai isotop yang sama. Aktivitas, yaitu jumlah peluruhan per sekon, sebanding dengan jumlah atom yang tersisa (A = λN dengan λ = ln 2 / T½), sehingga juga berkurang setengah setiap waktu paruh.',
       ],
     },
@@ -145,15 +145,87 @@ export default {
     },
     questions: {
       en: [
-        { q: 'You start the sim with N₀ = 800 atoms and a half-life of 4 s. About how many atoms should remain after 12 s, and why only "about"?', a: '12 s is three half-lives, so N ≈ 800 × (1/2)³ = 100. The actual count will scatter around 100 (typically within about ±10) because each decay is random; with more atoms the relative scatter would be smaller.' },
+        { q: 'You start with 800 nuclei of cobalt-60, half-life 5.27 years. About how many should remain after 15.8 years, and why only "about"?', a: '15.8 years is three half-lives, so N ≈ 800 × (1/2)³ = 100. The actual count will scatter around 100 (typically within about ±10) because each decay is random; with more atoms the relative scatter would be smaller.' },
         { q: 'A sample has 1/16 of its original ¹⁴C left. How many half-lives have passed, and how old is it if T½ = 5730 years?', a: '1/16 = (1/2)⁴, so four half-lives have passed. Age ≈ 4 × 5730 ≈ 22 900 years.' },
         { q: 'One particular atom in the sim has survived for five half-lives. What is the chance it survives the next half-life, and what does this say about predicting a single decay?', a: 'Exactly 50%, the same as for a brand-new atom. Decay is memoryless: the half-life describes the behaviour of a population, and no measurement can tell you when one specific nucleus will go.' },
       ],
       id: [
-        { q: 'Kamu memulai simulasi dengan N₀ = 800 atom dan waktu paruh 4 s. Kira-kira berapa atom yang tersisa setelah 12 s, dan mengapa hanya "kira-kira"?', a: '12 s adalah tiga waktu paruh, sehingga N ≈ 800 × (1/2)³ = 100. Cacah sebenarnya akan tersebar di sekitar 100 (biasanya dalam kisaran ±10) karena setiap peluruhan bersifat acak; dengan lebih banyak atom sebaran relatifnya akan lebih kecil.' },
+        { q: 'Kamu mulai dengan 800 inti kobalt-60, waktu paruh 5,27 tahun. Kira-kira berapa yang tersisa setelah 15,8 tahun, dan mengapa hanya "kira-kira"?', a: '15,8 tahun adalah tiga waktu paruh, sehingga N ≈ 800 × (1/2)³ = 100. Cacah sebenarnya akan tersebar di sekitar 100 (biasanya dalam kisaran ±10) karena setiap peluruhan bersifat acak; dengan lebih banyak atom sebaran relatifnya akan lebih kecil.' },
         { q: 'Sebuah sampel masih memiliki 1/16 dari ¹⁴C semula. Berapa waktu paruh telah berlalu, dan berapa umurnya jika T½ = 5730 tahun?', a: '1/16 = (1/2)⁴, sehingga empat waktu paruh telah berlalu. Umur ≈ 4 × 5730 ≈ 22.900 tahun.' },
         { q: 'Satu atom tertentu di simulasi telah bertahan lima waktu paruh. Berapa peluangnya bertahan pada waktu paruh berikutnya, dan apa artinya bagi peramalan satu peluruhan tunggal?', a: 'Tepat 50%, sama seperti atom yang baru. Peluruhan tidak punya ingatan: waktu paruh menggambarkan perilaku populasi, dan tidak ada pengukuran yang dapat memberi tahu kapan satu inti tertentu akan meluruh.' },
       ],
+    },
+    quiz: {
+      en: [
+        { q: 'Technetium-99m, 1000 nuclei: how many hours until about 250 are left?', options: [
+          { text: 'About 6 hours', why: 'Then about 500 are left.' },
+          { text: 'About 9 hours', why: 'Look again: more than a third are still there.' },
+          { text: 'About 12 hours', why: 'Yes. Half, and then half of what is left.', right: true },
+        ] },
+        { q: 'In sample 8 of technetium-99m with 400 nuclei the marked nucleus is still there after 36 hours. What can you say about it?', options: [
+          { text: 'It must decay very soon', why: 'A nucleus has no memory of its age.' },
+          { text: 'It has a 50% chance of surviving the next 6 hours', why: 'Yes, exactly the same as on the first day.', right: true },
+          { text: 'It is a stable nucleus', why: 'All the nuclei here are alike.' },
+        ] },
+        { q: 'Food contains 800 Bq of iodine-131 for each kilogram; 100 Bq would be allowed. How long must it be stored? The half-life is 8 days.', options: [
+          { text: 'About 24 days', why: 'Yes. 800, 400, 200, 100: three half-lives.', right: true },
+          { text: 'About 64 days', why: 'Count one half-life for each halving, not eight.' },
+          { text: 'Boil it, then a few minutes are enough', why: 'Heat does not change a nucleus.' },
+        ] },
+      ],
+      id: [
+        { q: 'Teknesium-99m, 1000 inti: berapa jam sampai tersisa sekitar 250?', options: [
+          { text: 'Sekitar 6 jam', why: 'Saat itu masih tersisa sekitar 500.' },
+          { text: 'Sekitar 9 jam', why: 'Lihat lagi: lebih dari sepertiganya masih ada.' },
+          { text: 'Sekitar 12 jam', why: 'Benar. Separuh, lalu separuh dari sisanya.', right: true },
+        ] },
+        { q: 'Pada sampel 8 teknesium-99m dengan 400 inti, inti yang ditandai masih ada setelah 36 jam. Apa yang bisa kamu katakan tentangnya?', options: [
+          { text: 'Inti itu pasti segera meluruh', why: 'Inti tidak punya ingatan tentang umurnya.' },
+          { text: 'Peluangnya bertahan 6 jam berikutnya adalah 50%', why: 'Benar, persis sama seperti pada hari pertama.', right: true },
+          { text: 'Inti itu stabil', why: 'Semua inti di sini sama.' },
+        ] },
+        { q: 'Bahan pangan mengandung 800 Bq iodin-131 per kilogram; yang diizinkan 100 Bq. Berapa lama harus disimpan? Waktu paruhnya 8 hari.', options: [
+          { text: 'Sekitar 24 hari', why: 'Benar. 800, 400, 200, 100: tiga waktu paruh.', right: true },
+          { text: 'Sekitar 64 hari', why: 'Hitung satu waktu paruh untuk setiap kali menjadi separuh, bukan delapan kali.' },
+          { text: 'Rebus saja, beberapa menit cukup', why: 'Panas tidak mengubah inti.' },
+        ] },
+      ],
+    },
+    teacher: {
+      en: {
+        goal: 'Pupils measure a half-life and see that chance and regularity go together.',
+        time: '45 minutes',
+        before: 'Everybody stands and tosses a coin; heads sits down. Count who is left after each toss, and repeat the game once.',
+        during: 'Pupils worry when 200 nuclei are left at 5.8 hours in one sample and at 6.4 in the next. Let them take an average instead of looking for the right sample.',
+        after: 'Ask which isotope they would choose for a scan in hospital, for a machine that should run for years and for dating old wood, and why.',
+        answers: [
+          'Technetium-99m, 400 nuclei, 200 left: about 5.95, 6.40 and 5.80 hours in samples 1 to 3. The accepted value is 6.01 hours.',
+          '100 left after 11 to 13 hours, 50 left after 16 to 19 hours: about 6 hours each time.',
+          'The marked nucleus decays after 3.4, 1.6, 0.3, 1.2, 11.4, 12.0, 0.6, 38.1, 4.1 and 2.9 hours. No rule can be found.',
+          'With 1000 nuclei: 5.55 to 6.50 hours, average 6.05.',
+          'X: between 3.5 and 4.1 days, average 3.8. It is radon-222.',
+          'Try this 1: 80, 73 and 82 in samples 1 to 3; the average of very many is 75. Try this 2: about 43, 31 and 28 years. Try this 3: about 11,100 to 11,700 years; two half-lives are 11,460.',
+        ],
+        listen: '“After two half-lives everything is gone.” Send the pupil back to the graph: what is left at 12 hours?',
+        oneDevice: 'Give each group its own sample number. The groups call out when the teacher should stop at half, and the class averages the ten times.',
+      },
+      id: {
+        goal: 'Siswa mengukur waktu paruh dan melihat bahwa kebetulan dan keteraturan berjalan bersama.',
+        time: '45 menit',
+        before: 'Semua berdiri dan melempar koin; yang mendapat gambar duduk. Hitung yang tersisa setelah tiap lemparan, lalu ulangi permainannya sekali.',
+        during: 'Siswa bingung ketika 200 inti tersisa pada 5,8 jam di satu sampel dan 6,4 jam di sampel lain. Minta mereka merata-ratakan, bukan mencari sampel yang benar.',
+        after: 'Tanyakan isotop mana yang mereka pilih untuk pemindaian di rumah sakit, untuk mesin yang harus bekerja bertahun-tahun, dan untuk menentukan umur kayu kuno, serta alasannya.',
+        answers: [
+          'Teknesium-99m, 400 inti, tersisa 200: sekitar 5,95; 6,40; dan 5,80 jam pada sampel 1 sampai 3. Nilai yang diterima 6,01 jam.',
+          'Tersisa 100 setelah 11 sampai 13 jam, tersisa 50 setelah 16 sampai 19 jam: setiap kali sekitar 6 jam.',
+          'Inti yang ditandai meluruh setelah 3,4; 1,6; 0,3; 1,2; 11,4; 12,0; 0,6; 38,1; 4,1; dan 2,9 jam. Tidak ada aturannya.',
+          'Dengan 1000 inti: 5,55 sampai 6,50 jam, rata-rata 6,05.',
+          'X: antara 3,5 dan 4,1 hari, rata-rata 3,8. Itu radon-222.',
+          'Coba ini 1: 80, 73, dan 82 pada sampel 1 sampai 3; rata-rata dari sangat banyak sampel 75. Coba ini 2: sekitar 43, 31, dan 28 tahun. Coba ini 3: sekitar 11.100 sampai 11.700 tahun; dua waktu paruh adalah 11.460.',
+        ],
+        listen: '“Setelah dua waktu paruh semuanya habis.” Ajak siswa kembali ke grafik: berapa yang tersisa pada 12 jam?',
+        oneDevice: 'Beri setiap kelompok nomor sampelnya sendiri. Kelompok menyebutkan kapan guru harus berhenti di separuh, lalu kelas merata-ratakan sepuluh waktu itu.',
+      },
     },
   },
 };

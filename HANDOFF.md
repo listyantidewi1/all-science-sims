@@ -499,3 +499,14 @@ Dewi warned that other agents might be working on this repo simultaneously and a
 5. Sources: published solubility tables, CRC ionisation energies, EFSA for benzoate, aspartame and caffeine. Amounts in the products are typical values.
 6. Old links: copper sulfate, mercury, ethanol and air are gone, as are the orbit animation and the card on addictive substances (its content is in the text). The lab tables have new storage names.
 7. Checked in tests/chemistry-measured-labs-2.spec.js. Counts: 166 complete, 132 labs without quiz or notes, 109 without a lab. Chemistry 19, 19, 7.
+
+### Chemistry labs, batch 3: Collision Theory, Radioactive Decay, Stoichiometry, Electrolysis
+
+1. Four more; 15 chemistry labs remain.
+2. All four are rebuilt with model.js and lib/experiment.js.
+3. Faults found. Collision Theory: the barrier went up to 200 while a typical collision had about 4,800 in the same units, so nearly every collision reacted and temperature, barrier and catalyst changed almost nothing; it was in English only. Radioactive Decay: pupils set the half-life themselves and the table printed the expected count. Stoichiometry: the sim marked the limiting reagent and did all calculations. Electrolysis: English only, a run of 90 s took 90 s, and the ratio was printed.
+4. New: collisions are elastic between hard disks with walls at temperature T, and the share of successful ones follows exp(−Eₐ/RT) within a few percent (ten runs together). Random numbers are rounded so that every browser shows the same run and the teacher answers hold. Radioactive Decay has four real isotopes and an unknown; Stoichiometry an unknown metal and bars in grams or moles; Electrolysis also deposits copper, silver and an unknown metal.
+5. Stoichiometry works from weighed masses; Limiting Reagent stays the lab that starts from moles and percent yield.
+6. src/lib/params.js applies `progress` last, because every other control rewinds the film. Copied links lost the film position before.
+7. Old links: ammonia, rust and the free half-life are gone. The lab tables have new storage names.
+8. Checked in tests/chemistry-measured-labs-3.spec.js; the decay test in tests/learning-evidence.spec.js follows the new controls. Counts: 170 complete, 128 labs without quiz or notes, 109 without a lab. Chemistry 23, 15, 7.

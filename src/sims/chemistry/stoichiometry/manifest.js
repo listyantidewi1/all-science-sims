@@ -3,8 +3,8 @@ export default {
   subject: 'chemistry',
   title: { en: 'Stoichiometry & Limiting Reagent', id: 'Stoikiometri & Pereaksi Pembatas' },
   description: {
-    en: 'Pick a reaction, set how much of each reactant you have, and watch the kitchen-style block diagram show which one runs out first — the limiting reagent. The other reactant has leftover excess. The product yield is computed from the limiting reagent\'s mole count and the balanced stoichiometric coefficients.',
-    id: 'Pilih reaksi, atur jumlah tiap pereaksi, dan amati diagram blok ala dapur menunjukkan mana yang habis lebih dulu — pereaksi pembatas. Pereaksi lainnya sisa. Hasil produk dihitung dari jumlah mol pereaksi pembatas dan koefisien stoikiometri seimbang.',
+    en: 'Burn metals and methane in a closed jar and weigh what is left and what is made. Find out how much oxygen each fuel needs, turn grams into moles, and work out the molar mass of an unknown metal.',
+    id: 'Bakar logam dan metana di wadah tertutup, lalu timbang yang tersisa dan yang terbentuk. Cari tahu berapa oksigen yang diperlukan tiap bahan, ubah gram menjadi mol, dan hitung massa molar logam misterius.',
   },
   details: () => import('./details.js'),
   topics: ['stoichiometry'],

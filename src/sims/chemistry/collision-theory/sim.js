@@ -1,195 +1,50 @@
-import { createCanvas, loop } from '../../../lib/canvas.js';
-import { slider, button, row } from '../../../lib/controls.js';
-import { labPanel } from '../../../lib/lab.js';
+import { collide, BOX, SIZE } from './model.js';
+import { experiment, L, T, fmt, range, choice, column, blue, gold, mint, rose, ink, faint } from '../../../lib/experiment.js';
 
-export function mount(rootEl) {
-  const canvasWrap = document.createElement('div');
-  rootEl.appendChild(canvasWrap);
-  const ctrlPanel = document.createElement('div');
-  ctrlPanel.className = 'sim-controls';
-  rootEl.appendChild(ctrlPanel);
+function draw({ w, h, ctx, line, dot, box, label }, s, r) {
+  const k = Math.min((w - 20) / BOX.w, h * 0.6 / BOX.h), l = (w - BOX.w * k) / 2, t = 8, b = t + BOX.h * k;
+  box(l, t, BOX.w * k, BOX.h * k, '#0b1a2c', 0); ctx.strokeStyle = '#c9d6e4'; ctx.lineWidth = 3; ctx.strokeRect(l, t, BOX.w * k, BOX.h * k);
+  for (let i = 0; i < s.a + s.b; i++) dot(l + r.place[2 * i] * k, t + r.place[2 * i + 1] * k, Math.max(3, SIZE / 2 * k), i < s.a ? blue : rose);
+  // A ring marks each A–B collision for a moment; a green one means that the pair has reacted.
+  for (let i = r.past.length - 1; i >= 0 && r.t - r.past[i].t < 4; i--) { const q = r.past[i], age = (r.t - q.t) / 4, good = q.e >= r.Ea; ctx.globalAlpha = 1 - age; dot(l + q.x * k, t + q.y * k, (good ? 9 : 5) + 9 * age, null, good ? mint : faint, good ? 3.5 : 1.5); ctx.globalAlpha = 1; }
+  const y0 = b + 34, y1 = h - 38;
+  if (s.reaction === 'x') { label(T('The energies are hidden here', 'Energinya disembunyikan di sini'), w / 2, (y0 + y1) / 2, faint, 'center', 15); return; }
+  const g0 = 40, g1 = w - 16, top = 20, bins = new Array(top).fill(0), X = (e) => g0 + (g1 - g0) * e / top;
+  for (const q of r.past) if (q.e < top) bins[Math.floor(q.e)]++;
+  const most = Math.max(10, ...bins), wide = (g1 - g0) / top;
+  bins.forEach((n, i) => { const high = (y1 - y0) * n / most; if (n) box(X(i) + 1, y1 - high, wide - 2, high, i >= r.Ea ? mint : '#5b7696', 1); });
+  line([[g0, y1], [g1, y1]], faint, 1.5); for (let e = 0; e <= top; e += 5) { line([[X(e), y1], [X(e), y1 + 5]], faint, 1.5); label(String(e), X(e), y1 + 15, faint, 'center', 13); }
+  line([[X(r.Ea), y0 - 8], [X(r.Ea), y1]], gold, 2.5, [6, 4]); label(T('barrier', 'penghalang'), X(r.Ea) + (r.Ea > 12 ? -6 : 6), y0 - 6, gold, r.Ea > 12 ? 'right' : 'left', 13);
+  label(T('energy of the collisions (kJ/mol)', 'energi tumbukan (kJ/mol)'), g1, y1 + 30, faint, 'right', 13); label(T('how many', 'banyaknya'), 6, b + 13, faint, 'left', 13);
+}
 
-  const cv = createCanvas(canvasWrap, { aspect: 4 / 3 });
-
-  const params = {
-    nA: 30,
-    nB: 30,
-    T: 300,           // K
-    Ea: 40,           // arbitrary units
-  };
-
-  const RADIUS = 5;
-  let A = [], B = [], C = [];   // particle lists
-  let collisions = 0;
-  let reactions = 0;
-  let reactionsLast = 0;
-  let collisionsLast = 0;
-  let lastTick = 0;
-  let rateEMA = 0;   // reactions per second, smoothed over recent 0.5 s windows
-  let collsEMA = 0;  // A–B collisions per second, smoothed the same way
-
-  function spawn(arr, n, color) {
-    for (let i = 0; i < n; i++) {
-      arr.push({
-        x: Math.random() * cv.width, y: Math.random() * cv.height,
-        vx: (Math.random() - 0.5) * Math.sqrt(params.T) * 4,
-        vy: (Math.random() - 0.5) * Math.sqrt(params.T) * 4,
-        color,
-      });
-    }
-  }
-  function reset() {
-    A = []; B = []; C = [];
-    collisions = 0; reactions = 0; reactionsLast = 0; collisionsLast = 0;
-    rateEMA = 0; collsEMA = 0; lastTick = 0;
-    spawn(A, params.nA, '#3b82f6');
-    spawn(B, params.nB, '#ef4444');
-  }
-  reset();
-
-  function step(dt) {
-    const meanV = Math.sqrt(params.T) * 4;
-    function rescale(arr) {
-      let s2 = 0;
-      for (const p of arr) s2 += p.vx * p.vx + p.vy * p.vy;
-      const cur = Math.sqrt(s2 / Math.max(1, arr.length));
-      const target = meanV;
-      if (cur < 0.1) return;
-      const r = target / cur;
-      for (const p of arr) { p.vx *= r; p.vy *= r; }
-    }
-    rescale(A); rescale(B);
-
-    // ensure counts
-    while (A.length < params.nA) spawn(A, 1, '#3b82f6');
-    while (B.length < params.nB) spawn(B, 1, '#ef4444');
-    while (A.length > params.nA) A.pop();
-    while (B.length > params.nB) B.pop();
-
-    function move(arr) {
-      for (const p of arr) {
-        p.x += p.vx * dt;
-        p.y += p.vy * dt;
-        if (p.x < RADIUS) { p.x = RADIUS; p.vx = -p.vx; }
-        if (p.x > cv.width - RADIUS) { p.x = cv.width - RADIUS; p.vx = -p.vx; }
-        if (p.y < RADIUS) { p.y = RADIUS; p.vy = -p.vy; }
-        if (p.y > cv.height - RADIUS) { p.y = cv.height - RADIUS; p.vy = -p.vy; }
-      }
-    }
-    move(A); move(B); move(C);
-
-    // collisions A-B
-    for (let i = A.length - 1; i >= 0; i--) {
-      for (let j = B.length - 1; j >= 0; j--) {
-        const a = A[i], b = B[j];
-        if (Math.hypot(a.x - b.x, a.y - b.y) < RADIUS * 2) {
-          collisions++;
-          // kinetic energy of pair
-          const dvx = a.vx - b.vx, dvy = a.vy - b.vy;
-          const ke = 0.5 * (dvx * dvx + dvy * dvy);
-          if (ke > params.Ea) {
-            // react: remove A and B, create C at midpoint
-            C.push({ x: (a.x + b.x) / 2, y: (a.y + b.y) / 2,
-              vx: (a.vx + b.vx) / 2, vy: (a.vy + b.vy) / 2,
-              color: '#10b981' });
-            A.splice(i, 1); B.splice(j, 1);
-            reactions++;
-            break;
-          } else {
-            // bounce
-            a.vx = -a.vx; a.vy = -a.vy;
-            b.vx = -b.vx; b.vy = -b.vy;
-          }
-        }
-      }
-    }
-
-    // running rate (reactions/sec)
-    lastTick += dt;
-    if (lastTick > 0.5) {
-      const r = (reactions - reactionsLast) / lastTick;
-      rateEMA = rateEMA * 0.5 + r * 0.5;
-      reactionsLast = reactions;
-      const rc = (collisions - collisionsLast) / lastTick;
-      collsEMA = collsEMA * 0.5 + rc * 0.5;
-      collisionsLast = collisions;
-      lastTick = 0;
-    }
-  }
-
-  function draw() {
-    const ctx = cv.ctx;
-    ctx.clearRect(0, 0, cv.width, cv.height);
-    ctx.fillStyle = '#0b1220';
-    ctx.fillRect(0, 0, cv.width, cv.height);
-
-    function drawList(arr) {
-      for (const p of arr) {
-        ctx.fillStyle = p.color;
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, RADIUS, 0, Math.PI * 2);
-        ctx.fill();
-      }
-    }
-    drawList(A); drawList(B); drawList(C);
-
-    cv.readout(8, 8, 280, 64);
-    ctx.fillStyle = '#fff';
-    ctx.font = 'bold 12px system-ui, -apple-system, Roboto, sans-serif';
-    ctx.fillText(`A: ${A.length}    B: ${B.length}    C: ${C.length}`, 16, 26);
-    ctx.font = '11px ui-monospace, Menlo, Consolas, monospace';
-    ctx.fillText(`Collisions: ${collisions}    Reactions: ${reactions}`, 16, 44);
-    ctx.fillText(`Rate ≈ ${rateEMA.toFixed(1)} /s    T=${params.T} K   Eₐ=${params.Ea}`, 16, 62);
-  }
-
-  // controls
-  const nAS = slider({ label: '[A] particles', min: 5, max: 100, step: 1, value: params.nA,
-    onInput: (v) => { params.nA = v; } });
-  const nBS = slider({ label: '[B] particles', min: 5, max: 100, step: 1, value: params.nB,
-    onInput: (v) => { params.nB = v; } });
-  const TS = slider({ label: 'Temperature (K)', min: 100, max: 1000, step: 10, value: params.T,
-    onInput: (v) => { params.T = v; } });
-  const eaS = slider({ label: 'Activation energy Eₐ', min: 0, max: 200, step: 1, value: params.Ea,
-    onInput: (v) => { params.Ea = v; } });
-  const catB = button({ label: 'Add catalyst (lower Eₐ)', primary: true, onClick: () => {
-    params.Ea = Math.max(0, params.Ea * 0.5);
-    eaS.value = params.Ea;
-  } });
-  const resetB = button({ label: 'Reset', onClick: reset });
-  ctrlPanel.append(nAS.el, nBS.el, TS.el, eaS.el, row(catB, resetB));
-
-  // Lab — measure rate vs T (Arrhenius), vs concentration (rate law).
-  const lab = labPanel({
-    title: 'Collision theory lab — rate vs T and concentration',
-    filename: 'collision-theory-lab.csv',
-    columns: [
-      { key: 'nA',    label: '[A] (n)' },
-      { key: 'nB',    label: '[B] (n)' },
-      { key: 'T',     label: 'T (K)' },
-      { key: 'Ea',    label: 'Eₐ' },
-      { key: 'rate',  label: 'reactions/s', format: (v) => v.toFixed(2) },
-      { key: 'colls', label: 'collisions/s', format: (v) => v.toFixed(2) },
+export function mount(root) {
+  return experiment(root, {
+    id: 'collision-theory', model: collide, draw,
+    fields: [
+      choice('reaction', L('Reaction', 'Reaksi'), { own: L('Choose the barrier yourself', 'Atur sendiri penghalangnya'), x: L('Reaction X with a hidden barrier', 'Reaksi X dengan penghalang tersembunyi') }),
+      range('temp', L('Temperature (K)', 'Suhu (K)'), 200, 600, 50, 300, 'K'),
+      range('a', L('Number of A (blue)', 'Jumlah A (biru)'), 10, 40, 5, 20), range('b', L('Number of B (red)', 'Jumlah B (merah)'), 10, 40, 5, 20),
+      { ...range('Ea', L('Energy barrier (kJ/mol)', 'Penghalang energi (kJ/mol)'), 0, 15, 1, 5, 'kJ/mol'), visible: (s) => s.reaction === 'own' },
+      range('trial', L('Run number', 'Percobaan ke-'), 1, 10, 1, 1),
     ],
-    procedure: [
-      'Set nA = nB = 30, T = 300 K, Eₐ = 40. Wait ~5 s, then record reaction rate.',
-      'Double nA to 60 — rate should roughly double (first-order in A).',
-      'Restore A and double T to 600 K — rate jumps far more (Arrhenius: k ∝ e^(−Eₐ/RT)).',
-      'Click "Add catalyst" (lowers Eₐ) — rate jumps without changing T or concentrations.',
-      'Plot ln(rate) vs 1/T — slope is −Eₐ/R.',
-    ],
-    predict: 'Increase T from 300 K to 310 K. By what factor does the rate change for Eₐ = 50 kJ/mol? (Hint: ~2.)',
-    source: () => ({
-      nA: params.nA,
-      nB: params.nB,
-      T: params.T,
-      Ea: params.Ea,
-      rate: rateEMA,
-      colls: collsEMA,
-    }),
+    timeline: { seconds: 30, initial: 0, keep: ['Ea'] },
+    describe: (s, r) => [[T('A–B collisions: ', 'Tumbukan A–B: ') + r.collisions, ink], [T('Pairs that reacted: ', 'Pasangan yang bereaksi: ') + r.reactions, mint], ...(r.done ? [] : [[T('Play the film to the end', 'Putar film sampai selesai'), faint]])],
+    note: L('The film shows 300 trillionths of a second. A pair that has reacted is replaced at once by a new A and B, so their numbers stay the same. Real molecules must also hit each other the right way round, and the barriers of most reactions are much higher, about 50 kJ/mol and more.', 'Film ini menunjukkan 300 per satu triliun detik. Pasangan yang sudah bereaksi langsung diganti dengan A dan B baru, jadi jumlahnya tetap. Molekul sungguhan juga harus bertumbukan dengan arah yang tepat, dan penghalang kebanyakan reaksi jauh lebih tinggi, sekitar 50 kJ/mol atau lebih.'),
+    lab: {
+      title: L('What makes a reaction faster?', 'Apa yang membuat reaksi lebih cepat?'),
+      predict: L('You double the temperature from 300 K to 600 K. How will the number of collisions change, and how the number of reactions?', 'Kamu menggandakan suhu dari 300 K menjadi 600 K. Bagaimana perubahan jumlah tumbukan, dan bagaimana jumlah reaksinya?'),
+      procedure: [
+        L('20 A, 20 B, 300 K, barrier 5 kJ/mol. Play the film to the end and record. Do this for runs 1, 2 and 3 and take the average.', '20 A, 20 B, 300 K, penghalang 5 kJ/mol. Putar film sampai selesai dan catat. Lakukan untuk percobaan 1, 2, dan 3, lalu ambil rata-ratanya.'),
+        L('Use 40 A. Again three runs. Then 40 A and 40 B. What happens to collisions and to reactions?', 'Pakai 40 A. Lakukan tiga percobaan lagi. Lalu 40 A dan 40 B. Apa yang terjadi pada tumbukan dan reaksinya?'),
+        L('Go back to 20 A and 20 B and use 600 K, three runs. Compare the averages with step 1.', 'Kembali ke 20 A dan 20 B, lalu pakai 600 K, tiga percobaan. Bandingkan rata-ratanya dengan langkah 1.'),
+        L('A catalyst opens a way with a lower barrier. At 300 K change the barrier from 10 to 5. Which number changes and which does not?', 'Katalis membuka jalan dengan penghalang lebih rendah. Pada 300 K ubah penghalang dari 10 menjadi 5. Angka mana yang berubah dan mana yang tidak?'),
+        L('Reaction X, 600 K, 40 A and 40 B: divide reactions by collisions. Then look for the barrier of your own that gives the same share.', 'Reaksi X, 600 K, 40 A dan 40 B: bagi jumlah reaksi dengan jumlah tumbukan. Lalu cari penghalang buatanmu yang memberi bagian yang sama.'),
+      ],
+      columns: [column('T', L('Temperature (K)', 'Suhu (K)'), 0), column('a', 'A', 0), column('b', 'B', 0), { ...column('Ea', L('Barrier (kJ/mol)', 'Penghalang (kJ/mol)'), 0) }, column('trial', L('Run', 'Percobaan'), 0), column('hits', L('Collisions', 'Tumbukan'), 0), column('good', L('Reactions', 'Reaksi'), 0)],
+      graph: { x: 'T', y: 'good' },
+      measure: (s, r) => !r.done ? null : { T: s.temp, a: s.a, b: s.b, Ea: s.reaction === 'x' ? '?' : s.Ea, trial: s.trial, hits: r.collisions, good: r.reactions },
+      conclude: L('Name three ways to make this reaction faster. Which of them give more collisions, and which make more of the collisions succeed?', 'Sebutkan tiga cara mempercepat reaksi ini. Mana yang menambah tumbukan, dan mana yang membuat lebih banyak tumbukan berhasil?'),
+    },
   });
-  ctrlPanel.appendChild(lab.el);
-
-  const animator = loop((dt) => { step(Math.min(0.05, dt)); draw(); });
-  animator.start();
-  return () => { animator.stop(); cv.destroy(); };
 }

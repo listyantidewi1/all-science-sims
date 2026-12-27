@@ -36,7 +36,7 @@ Counts updated after the Mirrors, Bernoulli, Diffraction, Photoelectric and Doub
 | Subject | Lab, quiz and teacher notes | Lab needing quiz or notes | No dedicated lab |
 |---|---:|---:|---:|
 | Physics | 71 | 0 | 0 |
-| Chemistry | 19 | 19 | 7 |
+| Chemistry | 23 | 15 | 7 |
 | Biology | 18 | 22 | 11 |
 | Earth and space | 14 | 7 | 8 |
 | Computer science | 7 | 18 | 15 |
@@ -49,7 +49,7 @@ Counts updated after the Mirrors, Bernoulli, Diffraction, Photoelectric and Doub
 | Climate | 3 | 6 | 5 |
 | Psychology | 0 | 6 | 4 |
 | Cognitive science | 1 | 5 | 4 |
-| **Total** | **166** | **132** | **109** |
+| **Total** | **170** | **128** | **109** |
 
 Rebuild the work list from the current checkout. Each row carries the path, grades, next structural task, coverage flags and question counts. The two languages currently have 1,249 Challenge questions each. Count parity does not establish translation quality.
 

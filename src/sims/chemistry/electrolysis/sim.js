@@ -1,208 +1,68 @@
-import { createCanvas, loop } from '../../../lib/canvas.js';
-import { slider, button, row, toggle } from '../../../lib/controls.js';
-import { labPanel } from '../../../lib/lab.js';
+import { electrolyse } from './model.js';
+import { experiment, L, T, fmt, range, choice, column, blue, gold, mint, rose, ink, faint } from '../../../lib/experiment.js';
 
-const F = 96485; // Faraday's constant, C/mol
-const Vm = 22.4; // molar volume of ideal gas at STP, L/mol
+const METAL = { Cu: L('Copper sulfate, Cu²⁺', 'Tembaga sulfat, Cu²⁺'), Ag: L('Silver nitrate, Ag⁺', 'Perak nitrat, Ag⁺'), x: L('Unknown metal ion X', 'Ion logam X yang belum dikenal') };
+const FACE = { Cu: '#c97742', Ag: '#dfe6ee', x: '#a7b4c4' }, BATH = { Cu: 'rgba(40,140,240,.4)', Ag: 'rgba(170,200,230,.18)', x: 'rgba(170,200,230,.18)' };
 
-export function mount(rootEl) {
-  const canvasWrap = document.createElement('div');
-  rootEl.appendChild(canvasWrap);
-  const ctrlPanel = document.createElement('div');
-  ctrlPanel.className = 'sim-controls';
-  rootEl.appendChild(ctrlPanel);
-
-  const cv = createCanvas(canvasWrap, { aspect: 16 / 9 });
-
-  const params = {
-    current: 1.0,    // A
-    running: true,
-  };
-
-  let state = { t: 0, qH2: 0, qO2: 0, bubbles: [] }; // mol per gas
-  function reset() { state = { t: 0, qH2: 0, qO2: 0, bubbles: [] }; }
-
-  function step(dt) {
-    if (!params.running) return;
-    state.t += dt;
-    // Cathode: 2 H₂O + 2 e⁻ → H₂ + 2 OH⁻ (z=2)
-    // Anode:   2 H₂O → O₂ + 4 H⁺ + 4 e⁻      (z=4)
-    const dQ = params.current * dt; // charge in C
-    state.qH2 += dQ / (2 * F);
-    state.qO2 += dQ / (4 * F);
-
-    // Spawn bubbles
-    if (Math.random() < params.current * dt * 4) state.bubbles.push({ side: 'cathode', x: 0, y: 0, age: 0 });
-    if (Math.random() < params.current * dt * 2) state.bubbles.push({ side: 'anode',   x: 0, y: 0, age: 0 });
-    state.bubbles = state.bubbles.filter((b) => b.age < 3);
-    for (const b of state.bubbles) b.age += dt;
+function draw({ w, h, line, dot, box, label }, s, r) {
+  const l = w * 0.08, e = w * 0.92, b = h * 0.88, top = h * 0.3, xs = [w * 0.29, w * 0.71], gas = s.part === 'gas', way = r.time / 60;
+  box(l, top, e - l, b - top, gas ? 'rgba(56,150,240,.22)' : BATH[s.metal], 0); line([[l, top - 16], [l, b], [e, b], [e, top - 16]], '#c9d6e4', 3);
+  // Wires pass under the tubes, or down to the metal plates.
+  const wire = (x, side) => gas ? line([[w / 2 + side * 26, h * 0.055], [w / 2 + side * (w * 0.46), h * 0.055], [w / 2 + side * (w * 0.46), b + 10], [x, b + 10], [x, b - h * 0.17]], '#f1b24a', 2.5) : line([[w / 2 + side * 26, h * 0.055], [x, h * 0.055], [x, top + 10]], '#f1b24a', 2.5);
+  xs.forEach((x, i) => wire(x, i ? 1 : -1)); box(w / 2 - 28, h * 0.055 - 14, 56, 28, '#39506d', 5); label('−', w / 2 - 17, h * 0.055, blue, 'center', 20); label('+', w / 2 + 17, h * 0.055, rose, 'center', 20);
+  if (gas) {
+    const y0 = h * 0.16, y1 = b - h * 0.17, full = 250, W = Math.min(46, w * 0.12), Y = (v) => y0 + (y1 - y0) * v / full;
+    xs.forEach((x, i) => {
+      const v = i ? r.plus : r.minus, y = Y(v);
+      box(x - W / 2, y, W, y1 - y, 'rgba(70,165,245,.4)', 0); box(x - W / 2, y0, W, y - y0, 'rgba(235,242,250,.13)', 0);
+      line([[x - W / 2, y1], [x - W / 2, y0], [x + W / 2, y0], [x + W / 2, y1]], '#dbe6f2', 2.5);
+      for (let m = 0; m <= full; m += 25) { const long = m % 50 === 0; line([[x + W / 2 - (long ? 14 : 8), Y(m)], [x + W / 2, Y(m)]], ink, 1.2); if (long && m) label(String(m), x + W / 2 + 6, Y(m), faint, 'left', 13); }
+      line([[x, b - h * 0.17], [x, b - 8]], '#4d5c6e', 8); label(i ? '+' : '−', x - W / 2 - 14, y1 + 12, i ? rose : blue, 'center', 20);
+      if (r.time && !r.done) for (let k = 0, n = Math.ceil((i ? 4 : 8) * s.current) + 1; k < n; k++) { const f = (way * 0.9 + k / n) % 1; dot(x + Math.sin(k * 2.4 + f * 5) * W * 0.3, b - h * 0.15 - (b - h * 0.15 - y) * f, 2.6, null, 'rgba(240,248,255,.9)', 1.3); }
+    });
+    label('mL', xs[0] + W / 2 + 6, y0 - 2, faint, 'left', 13); return;
   }
+  xs.forEach((x, i) => {
+    const y1 = b - h * 0.12, thick = i ? 0 : Math.min(9, 1.4 + r.mass * 1.2) * (r.time ? 1 : 0);
+    if (thick) box(x - 13 - thick, top + 14, 26 + 2 * thick, y1 - top - 14 + thick, FACE[s.metal], 4); box(x - 13, top - 14, 26, y1 - top + 14, i ? '#59616d' : '#8b97a6', 3);
+    if (!i && thick) box(x - 13, top + 14, 26, y1 - top - 14, FACE[s.metal], 3); label(i ? '+' : '−', x + (i ? 34 : -34), top + 26, i ? rose : blue, 'center', 22);
+  });
+  if (r.time && !r.done) for (let k = 0; k < 9; k++) { const f = (way * 0.35 + k / 9) % 1, x = xs[1] - 30 - (xs[1] - xs[0] - 66) * f, y = top + (b - top) * (0.22 + 0.5 * ((k * 0.618) % 1)); dot(x, y, 8, FACE[s.metal]); label('+', x, y + 1, '#16263a', 'center', 14); }
+  label(T('plate that is weighed', 'pelat yang ditimbang'), xs[0], b + 14, faint, 'center', 13); label(T('graphite', 'grafit'), xs[1], b + 14, faint, 'center', 13);
+}
 
-  function draw() {
-    const ctx = cv.ctx;
-    const W = cv.width, H = cv.height;
-    ctx.fillStyle = '#0b1220';
-    ctx.fillRect(0, 0, W, H);
-
-    // Cell layout
-    const cellY = 70, cellH = H - cellY - 80;
-    const cellX = 80, cellW = W - 160;
-
-    // Tank
-    ctx.strokeStyle = '#cbd5e1';
-    ctx.lineWidth = 3;
-    ctx.beginPath();
-    ctx.moveTo(cellX, cellY);
-    ctx.lineTo(cellX, cellY + cellH);
-    ctx.lineTo(cellX + cellW, cellY + cellH);
-    ctx.lineTo(cellX + cellW, cellY);
-    ctx.stroke();
-    // Water fill
-    ctx.fillStyle = 'rgba(59,130,246,0.18)';
-    ctx.fillRect(cellX, cellY + 30, cellW, cellH - 30);
-
-    // Test tubes (gas collection) atop each electrode
-    const tubeW = 60, tubeH = cellH * 0.7;
-    const cathodeX = cellX + cellW * 0.25 - tubeW / 2;
-    const anodeX   = cellX + cellW * 0.75 - tubeW / 2;
-    const tubeTopY = cellY + 30 - 30;
-    drawTestTube(ctx, cathodeX, tubeTopY, tubeW, tubeH, '#0ea5e9', 'H₂', state.qH2);
-    drawTestTube(ctx, anodeX,   tubeTopY, tubeW, tubeH, '#fbbf24', 'O₂', state.qO2);
-
-    // Electrodes
-    ctx.fillStyle = '#475569';
-    ctx.fillRect(cathodeX + tubeW / 2 - 4, tubeTopY + tubeH, 8, cellY + cellH - (tubeTopY + tubeH));
-    ctx.fillRect(anodeX + tubeW / 2 - 4, tubeTopY + tubeH, 8, cellY + cellH - (tubeTopY + tubeH));
-    ctx.fillStyle = '#fff';
-    ctx.font = 'bold 11px ui-monospace, Menlo, Consolas, monospace';
-    ctx.textAlign = 'center';
-    ctx.fillText('cathode (−)', cathodeX + tubeW / 2, cellY + cellH + 18);
-    ctx.fillText('anode (+)',   anodeX + tubeW / 2, cellY + cellH + 18);
-    ctx.textAlign = 'left';
-
-    // Battery + wires
-    const batY = 30, batW = 120, batX = (W - batW) / 2;
-    ctx.strokeStyle = '#fbbf24';
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    ctx.moveTo(batX, batY); ctx.lineTo(cathodeX + tubeW / 2, batY); ctx.lineTo(cathodeX + tubeW / 2, tubeTopY + tubeH);
-    ctx.moveTo(batX + batW, batY); ctx.lineTo(anodeX + tubeW / 2, batY); ctx.lineTo(anodeX + tubeW / 2, tubeTopY + tubeH);
-    ctx.stroke();
-    // Battery body
-    ctx.strokeStyle = '#fff';
-    ctx.lineWidth = 3;
-    ctx.beginPath();
-    ctx.moveTo(batX + batW / 2 - 10, batY - 12); ctx.lineTo(batX + batW / 2 - 10, batY + 12);
-    ctx.moveTo(batX + batW / 2 + 10, batY - 6); ctx.lineTo(batX + batW / 2 + 10, batY + 6);
-    ctx.stroke();
-    ctx.fillStyle = '#fbbf24';
-    ctx.font = 'bold 11px ui-monospace, Menlo, Consolas, monospace';
-    ctx.fillText(`${params.current.toFixed(2)} A`, batX + batW / 2 - 14, batY - 18);
-
-    // Bubbles climbing the electrodes
-    for (const b of state.bubbles) {
-      const baseX = b.side === 'cathode' ? cathodeX + tubeW / 2 : anodeX + tubeW / 2;
-      const baseY = cellY + cellH - 20;
-      const yy = baseY - (b.age / 3) * (baseY - (tubeTopY + 30));
-      ctx.fillStyle = b.side === 'cathode' ? 'rgba(14,165,233,0.7)' : 'rgba(251,191,36,0.7)';
-      ctx.beginPath();
-      ctx.arc(baseX + (b.age * 4 - 2), yy, 3 + b.age * 0.5, 0, Math.PI * 2);
-      ctx.fill();
-    }
-
-    // Readouts
-    const litersH2 = state.qH2 * Vm * 1000; // mL
-    const litersO2 = state.qO2 * Vm * 1000;
-    cv.readout(8, 8, 320, 60);
-    ctx.fillStyle = '#fff';
-    ctx.font = 'bold 13px ui-monospace, Menlo, Consolas, monospace';
-    ctx.fillText(`I = ${params.current.toFixed(2)} A    t = ${state.t.toFixed(1)} s    Q = ${(params.current * state.t).toFixed(1)} C`, 16, 28);
-    ctx.fillStyle = '#0ea5e9';
-    ctx.font = '11px ui-monospace, Menlo, Consolas, monospace';
-    ctx.fillText(`H₂: ${(state.qH2 * 1000).toFixed(2)} mmol = ${litersH2.toFixed(2)} mL @ STP`, 16, 46);
-    ctx.fillStyle = '#fbbf24';
-    ctx.fillText(`O₂: ${(state.qO2 * 1000).toFixed(2)} mmol = ${litersO2.toFixed(2)} mL  (ratio ${state.qO2 > 1e-9 ? (state.qH2 / state.qO2).toFixed(2) : '–'} : 1)`, 16, 62);
-
-    ctx.fillStyle = 'rgba(120,130,150,0.7)';
-    ctx.font = '11px system-ui, -apple-system, Roboto, sans-serif';
-    ctx.fillText('Cathode: 2H₂O + 2e⁻ → H₂ + 2OH⁻      Anode: 2H₂O → O₂ + 4H⁺ + 4e⁻', 16, H - 12);
-  }
-
-  function drawTestTube(ctx, x, y, w, h, color, label, mol) {
-    ctx.strokeStyle = '#cbd5e1';
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    ctx.moveTo(x, y);
-    ctx.lineTo(x, y + h);
-    ctx.arc(x + w / 2, y + h, w / 2, Math.PI, 0, true);
-    ctx.lineTo(x + w, y);
-    ctx.stroke();
-
-    // Gas fills from top down (displaces water).
-    const ml = mol * Vm * 1000;
-    const fillFrac = Math.min(1, ml / 50); // up to 50 mL fills the tube
-    const gasH = fillFrac * (h - 10);
-    ctx.fillStyle = color + '99';
-    ctx.fillRect(x + 1, y + 1, w - 2, gasH);
-
-    ctx.fillStyle = color;
-    ctx.font = 'bold 14px ui-monospace, Menlo, Consolas, monospace';
-    ctx.textAlign = 'center';
-    ctx.fillText(label, x + w / 2, y - 4);
-    ctx.fillStyle = '#fff';
-    ctx.font = '10px ui-monospace, Menlo, Consolas, monospace';
-    ctx.fillText(`${ml.toFixed(2)} mL`, x + w / 2, y + 14);
-    ctx.textAlign = 'left';
-  }
-
-  // controls
-  const iS = slider({ label: 'Current I (A)', min: 0, max: 5, step: 0.05, value: params.current, format: (v) => v.toFixed(2),
-    onInput: (v) => { params.current = v; } });
-  const runT = toggle({ label: 'Running', value: params.running, onChange: (v) => { params.running = v; } });
-  const resetB = button({ label: 'Reset', primary: true, onClick: reset });
-  ctrlPanel.append(iS.el, runT.el, row(resetB));
-
-  // Lab — verify Faraday's law and the 2:1 H₂:O₂ ratio.
-  const lab = labPanel({
-    title: "Electrolysis lab — Faraday's laws and the 2:1 ratio",
-    filename: 'electrolysis-lab.csv',
-    columns: [
-      { key: 'I',      label: 'I (A)',         format: (v) => v.toFixed(2) },
-      { key: 't',      label: 't (s)',         format: (v) => v.toFixed(1) },
-      { key: 'Q',      label: 'Q = I·t (C)',   format: (v) => v.toFixed(2) },
-      { key: 'molH2',  label: 'mol H₂',        format: (v) => v.toExponential(2) },
-      { key: 'molO2',  label: 'mol O₂',        format: (v) => v.toExponential(2) },
-      { key: 'mlH2',   label: 'V H₂ (mL STP)', format: (v) => v.toFixed(2) },
-      { key: 'mlO2',   label: 'V O₂ (mL STP)', format: (v) => v.toFixed(2) },
-      { key: 'ratio',  label: 'H₂/O₂',         format: (v) => v == null ? '–' : v.toFixed(2) },
-    ],
-    graph: { x: 'Q', y: 'mlH2' },
-    procedure: [
-      'Set I = 1 A. Reset. Run for 30 seconds; click Record.',
-      'Reset, run for 60 s. Record. Then 90 s. Verify mol H₂ doubles and triples.',
-      'Now set I = 2 A. Run 30 s. Same charge as 1 A × 60 s — same gas amount.',
-      'Across all rows: H₂ : O₂ should be exactly 2 : 1 (because water is H₂O).',
-      'Compute: predicted mol H₂ = Q / (2F). Compare to your data.',
-    ],
-    predict: 'Predict the mol H₂ produced for I = 1.5 A running for 100 s. Use n = It / (zF), z = 2.',
-    source: () => {
-      const ml1 = state.qH2 * Vm * 1000;
-      const ml2 = state.qO2 * Vm * 1000;
-      return {
-        I: params.current,
-        t: state.t,
-        Q: params.current * state.t,
-        molH2: state.qH2,
-        molO2: state.qO2,
-        mlH2: ml1,
-        mlO2: ml2,
-        ratio: state.qO2 > 1e-9 ? state.qH2 / state.qO2 : null, // no gas yet
-      };
+export function mount(root) {
+  const only = (part) => ({ visible: (s) => s.part === part }), metal = (s) => T(METAL[s.metal].en, METAL[s.metal].id);
+  return experiment(root, {
+    id: 'electrolysis', model: electrolyse, draw,
+    fields: [
+      choice('part', L('Experiment', 'Percobaan'), { gas: L('Split water', 'Uraikan air'), metal: L('Coat a plate with metal', 'Lapisi pelat dengan logam') }),
+      { ...choice('metal', L('Solution', 'Larutan'), METAL), ...only('metal') },
+      range('current', L('Current (A)', 'Arus (A)'), 0.1, 1, 0.1, 0.5, 'A'), range('minutes', L('Time (min)', 'Waktu (menit)'), 5, 30, 5, 10),
+      { ...choice('test', L('Test the gases', 'Uji gasnya'), { no: L('Not yet', 'Belum'), splint: L('Hold a burning stick to each tube', 'Dekatkan lidi menyala ke tiap tabung') }), ...only('gas') },
+    ].map((f) => f.key === 'current' ? { ...f, format: (v) => fmt(v, 1) + ' A' } : f),
+    timeline: { seconds: 8, initial: 0, keep: ['test'] },
+    describe: (s, r) => [[T('After ', 'Setelah ') + fmt(r.time / 60, 1) + T(' min at ', ' menit pada ') + fmt(s.current, 1) + ' A', ink],
+      ...(s.part === 'metal' ? [[metal(s), faint], [r.done ? T('The plate has gained ', 'Massa pelat bertambah ') + fmt(r.mass, 3) + ' g' : T('Play the film to the end', 'Putar film sampai selesai'), r.done ? mint : faint]]
+        : [[T('Tube at −: ', 'Tabung di −: ') + fmt(r.minus, 1) + ' mL', blue], [T('Tube at +: ', 'Tabung di +: ') + fmt(r.plus, 1) + ' mL', rose],
+          ...(s.test === 'splint' ? [[r.done ? T('At −: a pop. At +: the flame grows bright.', 'Di −: bunyi letup. Di +: nyala membesar terang.') : T('Play the film to the end', 'Putar film sampai selesai'), r.done ? mint : faint]] : [])])],
+    note: (s) => s.part === 'gas' ? L('A little sodium sulfate lets the water conduct; it is not used up. One mole of electrons carries 96,485 C. One mole of any gas fills 22.4 L; the volumes are given for 0 °C and 1 atm. The film runs faster than real time.', 'Sedikit natrium sulfat membuat air menghantarkan listrik; zat ini tidak habis. Satu mol elektron membawa 96.485 C. Satu mol gas apa pun mengisi 22,4 L; volumenya diberikan untuk 0 °C dan 1 atm. Film berjalan lebih cepat dari waktu sebenarnya.')
+      : s.metal === 'x' ? L('One mole of electrons carries 96,485 C. X is one of these (molar mass in g/mol): nickel Ni²⁺ 58.7, tin Sn²⁺ 118.7, lead Pb²⁺ 207.2.', 'Satu mol elektron membawa 96.485 C. X adalah salah satu dari ini (massa molar dalam g/mol): nikel Ni²⁺ 58,7; timah Sn²⁺ 118,7; timbal Pb²⁺ 207,2.')
+        : L('One mole of electrons carries 96,485 C. Molar masses in g/mol: copper 63.5, silver 107.9. Here every electron deposits metal; in a real cell a few are lost to other reactions. The coating is drawn far too thick.', 'Satu mol elektron membawa 96.485 C. Massa molar dalam g/mol: tembaga 63,5; perak 107,9. Di sini setiap elektron mengendapkan logam; pada sel sungguhan sebagian kecil terpakai untuk reaksi lain. Lapisannya digambar jauh terlalu tebal.'),
+    lab: {
+      title: L('What do electrons make?', 'Apa yang dihasilkan elektron?'),
+      predict: L('Water is H₂O. The current makes a gas at each pole. Will the two tubes fill equally fast? If not, which one is faster?', 'Air adalah H₂O. Arus menghasilkan gas di tiap kutub. Apakah kedua tabung terisi sama cepat? Jika tidak, mana yang lebih cepat?'),
+      procedure: [
+        L('Split water with 0.5 A for 10 minutes. Play the film to the end and record. Which gas is in which tube? Use the burning stick.', 'Uraikan air dengan 0,5 A selama 10 menit. Putar film sampai selesai dan catat. Gas apa di tabung mana? Gunakan lidi menyala.'),
+        L('Then 0.5 A for 20 minutes, and 1 A for 10 minutes. What do these two have in common?', 'Lalu 0,5 A selama 20 menit, dan 1 A selama 10 menit. Apa persamaan keduanya?'),
+        L('Charge = current × time in seconds. How many moles of electrons made how many moles of gas at the − pole? And at the + pole?', 'Muatan = arus × waktu dalam detik. Berapa mol elektron menghasilkan berapa mol gas di kutub −? Dan di kutub +?'),
+        L('Coat the plate with copper and then with silver, 1 A for 30 minutes each. How many electrons does each atom need?', 'Lapisi pelat dengan tembaga lalu perak, masing-masing 1 A selama 30 menit. Berapa elektron yang diperlukan tiap atom?'),
+        L('Do the same with X and find out which metal it is.', 'Lakukan hal yang sama dengan X dan cari tahu logam apa itu.'),
+      ],
+      columns: [{ ...column('what', L('Cell', 'Sel')), format: String }, column('I', L('Current (A)', 'Arus (A)'), 1), column('t', L('Time (min)', 'Waktu (menit)'), 0), column('minus', L('Gas at − (mL)', 'Gas di − (mL)'), 1), column('plus', L('Gas at + (mL)', 'Gas di + (mL)'), 1), column('mass', L('Metal (g)', 'Logam (g)'), 3)],
+      graph: { x: 't', y: 'minus' },
+      measure: (s, r) => !r.done ? null : { what: s.part === 'gas' ? T('Water', 'Air') : s.metal === 'x' ? 'X' : s.metal, I: s.current, t: s.minutes, minus: s.part === 'gas' ? r.minus : null, plus: s.part === 'gas' ? r.plus : null, mass: s.part === 'metal' ? r.mass : null },
+      conclude: L('What decides how much gas or metal you get? Why is there twice as much of one gas as of the other?', 'Apa yang menentukan banyaknya gas atau logam yang kamu dapat? Mengapa gas yang satu dua kali lebih banyak daripada yang lain?'),
     },
   });
-  ctrlPanel.appendChild(lab.el);
-
-  const animator = loop((dt) => { step(Math.min(0.05, dt)); draw(); });
-  animator.start();
-  return () => { animator.stop(); cv.destroy(); };
 }
