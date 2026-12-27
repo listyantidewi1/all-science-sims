@@ -81,7 +81,7 @@ export function experiment(root, { id, fields, model, draw, describe, note, lab,
   });
   if (timeline) {
     scrub=slider({key:'progress',label:timeline.label ?? L('Progress','Kemajuan'),min:0,max:100,
-      step:0.1,value:time,format:v=>v.toFixed(1)+'%',onInput:v=>{pause();seek(v);}});
+      step:timeline.step ?? 0.1,value:time,format:timeline.format ?? (v=>v.toFixed(1)+'%'),onInput:v=>{pause();seek(v);}});
     play=button({label:L('Play','Putar'),primary:true,onClick:()=>{
       if (playing) return pause();
       if (time>=100) seek(0);
