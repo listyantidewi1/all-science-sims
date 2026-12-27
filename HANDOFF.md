@@ -441,8 +441,33 @@ Dewi warned that other agents might be working on this repo simultaneously and a
 
 ### Physics labs, batch 4: RLC Resonance, Carnot, Energy Transfers, Electromagnet, Heat Transfer
 
-1. Five more of the 36; 16 remain (`node scripts/learning-queue.mjs physics`). Same branch and pull request.
+1. Five more of the 36; 16 remain (`node scripts/learning-queue.mjs physics`). PR 22 was merged with batches 1 to 3; this batch is in PR 23.
 2. Rebuilt with model.js and lib/experiment.js: RLC, Carnot, Energy Transfers. Kept in place: Electromagnet (the readout no longer gives turns × cells × core, and the wire is open when the switch is off) and Heat Transfer (rod and cans moved to model.js, captions no longer give the answer, new Stop the clock setting).
 3. Faults found. RLC: the table was the formula for f₀, bandwidth and Q, and nothing was measured. Carnot: one mole in cubic metres, and the table was 1 − Tc/Th. It is now helium in litres and kilopascals, with an animated piston. Energy Transfers: the lab compared mgh at the start with the kinetic energy in a dip that was 5 m high, so the numbers could not match, and speed was calculated from the energy that was left. It now follows from the forces.
 4. Old links: Carnot volumes, the friction switch and the four other track points of Energy Transfers are gone. RLC values outside the new ranges move to the nearest limit.
 5. Checked in tests/physics-measured-labs-4.spec.js. Counts: 142 complete, 156 labs without quiz or notes, 109 without a lab. Physics 55, 16, 0.
+
+### Physics labs, batch 5: Energy Skate Park, Wave Anatomy, Electromagnetic Induction, Eye and Glasses
+
+1. Four more of the 36; 12 remain (`node scripts/learning-queue.mjs physics`). PR 23 was merged with batch 4; this batch is in the pull request after it.
+2. All four are rebuilt with model.js and lib/experiment.js. Its `drag` option now also takes a list, for several movable parts.
+3. Faults found. Skate park: energy conservation was put in by hand, and the predicted top speed used the ground while the track never went below 1 m. It now follows from the forces, so the constant sum is a result. The draggable track is gone (Energy Transfers has a hill to drag); there are two ramps and three planets. Waves: wavelength and period stood on the picture beside the ruler. Induction: the readout and the table gave the formula; the magnet now moves by itself in three ways, and is no longer dragged. A wrong statement about energy per pass is corrected. Eye: the readout said where the focus was and the condition had a name; both are now for the pupil to say.
+4. Old links: track points, flag and wave speed are gone, as are the auto-sweep and auto-focus switches. Other keys are kept; values outside the new ranges move to the nearest limit.
+5. Checked in tests/physics-measured-labs-5.spec.js. Counts: 146 complete, 152 labs without quiz or notes, 109 without a lab. Physics 59, 12, 0.
+
+### Physics labs, batch 6: Thermal Expansion, Static Electricity, AC Generator, Measurement and Units
+
+1. Four more of the 36; 8 remain (`node scripts/learning-queue.mjs physics`). Same branch as batch 5.
+2. Rebuilt with model.js and lib/experiment.js: Thermal Expansion, Static Electricity, AC Generator. Measurement and Units keeps its own canvas and typed answers.
+3. Faults found. Thermal Expansion: the formula with its result stood on the picture. Static Electricity: English-only controls, and leaves, ball and induced charge followed one invented curve; the ball now follows the inverse square, the sphere holds q·R/d, and a neutral ball replaces the bits of paper. AC Generator: the table was NBAω; the text said that every power station turns 50 times per second. Measurement: the caliper drew a red line through the answer, the picture gave the uncertainty, and a decimal comma was refused.
+4. Old links: the heat-the-ring switch, the commutator switch, the ball sign and ground switch are gone; the other keys are kept. The lab tables have new storage names.
+5. Checked in tests/physics-measured-labs-6.spec.js. Counts: 150 complete, 148 labs without quiz or notes, 109 without a lab. Physics 63, 8, 0.
+
+### Physics labs, batch 7: Coulomb's Law, Capacitor, Charge in a Magnetic Field, Standing Waves
+
+1. Four more of the 36; 4 remain: nuclear-binding-energy, analog-to-digital, blackbody-radiation, special-relativity. Same branch as batches 5 and 6.
+2. All four are rebuilt with model.js and lib/experiment.js, which got `timeline.visible(state)` to hide the film controls where nothing moves.
+3. Faults found. Every one of them printed the formula with its result, and the table contained the quantity to be found (F·r², C, r = mv/qB, v = fλ). The controls and tables were in English only. The magnetic lab used logarithmic sliders, on which a value cannot be doubled exactly.
+4. New physics: the capacitor with the battery taken off, and air that sparks over; exact paths in crossed fields; a pipe or string that is really driven, with 8% loss per trip, so that resonance is found and not chosen.
+5. Old links: the log-log switch, the sliders log-v, log-b, log-e, log-r and log-m-u, the custom particle, the uranium preset, the harmonic buttons, and the resonance tube with its fork and water are gone; a closed pipe at 512 Hz replaces the tube. The lab tables have new storage names.
+6. Checked in tests/physics-measured-labs-7.spec.js. Counts: 154 complete, 144 labs without quiz or notes, 109 without a lab. Physics 67, 4, 0.

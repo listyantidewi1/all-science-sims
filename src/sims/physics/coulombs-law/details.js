@@ -2,28 +2,26 @@
 export default {
   objectives: {
     en: [
-      'Apply F = k·q₁q₂/r² with k = 8.99 × 10⁹ N·m²/C² to calculate the force between two point charges in newtons.',
-      'Show from recorded data that the force follows an inverse-square law: halving r multiplies F by four, and a log-log plot of F against r has slope −2.',
-      'Use the superposition principle to find the net force on a charge from two other charges as a vector sum.',
+      'Measure how the electric force depends on the two charges and on the distance between them.',
+      'Use F = k·q₁q₂/r² to find the size and the sign of an unknown charge.',
+      'Find the total force of two charges on a third as a vector sum.',
     ],
     id: [
-      'Menerapkan F = k·q₁q₂/r² dengan k = 8,99 × 10⁹ N·m²/C² untuk menghitung gaya antara dua muatan titik dalam newton.',
-      'Menunjukkan dari data rekaman bahwa gaya mengikuti hukum kuadrat terbalik: memperpendek r menjadi setengah membuat F empat kali lipat, dan grafik log-log F terhadap r berkemiringan −2.',
-      'Menggunakan prinsip superposisi untuk menentukan gaya total pada sebuah muatan akibat dua muatan lain sebagai jumlah vektor.',
+      'Mengukur bagaimana gaya listrik bergantung pada kedua muatan dan jarak di antaranya.',
+      'Memakai F = k·q₁q₂/r² untuk menemukan besar dan tanda muatan yang tidak diketahui.',
+      'Menentukan gaya total dari dua muatan pada muatan ketiga sebagai jumlah vektor.',
     ],
   },
   tryThis: {
     en: [
-      'Set q₁ = q₂ = +5 μC and drag q₂ so r = 0.20 m, then 0.10 m. Does the force readout become exactly four times larger?',
-      'Flip the sign of one charge. The arrows reverse: like charges repel, unlike charges attract, but the magnitude is unchanged.',
-      'Record F at six separations between 0.10 m and 1.00 m, then switch the plot to log-log. The points should lie on a straight line of slope −2.',
-      'Turn on the third charge, give it −8 μC and drag it above q₂. Watch the two partial forces on q₂ and their vector sum (the bold arrow).',
+      'Take q₁ = q₂ = +10 μC. At which distance do they push each other with 10 N?',
+      'Start with two charges of +5 μC at 0.40 m and halve both. Which distance gives the same force as before?',
+      'Three charges: q₁ = +8 μC, q₂ = +5 μC at 0.40 m, q₃ = +2 μC. Where must q₃ be so that there is no force on q₂?',
     ],
     id: [
-      'Atur q₁ = q₂ = +5 μC dan seret q₂ sehingga r = 0,20 m, lalu 0,10 m. Apakah bacaan gaya menjadi tepat empat kali lebih besar?',
-      'Balik tanda salah satu muatan. Panahnya berbalik: muatan sejenis tolak-menolak, muatan berlawanan tarik-menarik, tetapi besarnya tidak berubah.',
-      'Catat F pada enam jarak antara 0,10 m dan 1,00 m, lalu ganti grafik ke log-log. Titik-titiknya harus membentuk garis lurus dengan kemiringan −2.',
-      'Nyalakan muatan ketiga, beri −8 μC dan seret ke atas q₂. Perhatikan dua gaya parsial pada q₂ dan jumlah vektornya (panah tebal).',
+      'Gunakan q₁ = q₂ = +10 μC. Pada jarak berapa keduanya saling mendorong dengan 10 N?',
+      'Mulai dengan dua muatan +5 μC pada 0,40 m, lalu jadikan keduanya setengah. Jarak berapa yang memberi gaya sama seperti semula?',
+      'Tiga muatan: q₁ = +8 μC, q₂ = +5 μC pada 0,40 m, q₃ = +2 μC. Di mana q₃ harus berada agar tidak ada gaya pada q₂?',
     ],
   },
 
@@ -32,13 +30,13 @@ export default {
       en: [
         'In 1785 Charles-Augustin de Coulomb used a torsion balance to measure the tiny force between two charged spheres. He found that the force is proportional to the product of the charges and inversely proportional to the square of the distance between their centres: F = k·q₁q₂/r². The constant k = 1/(4πε₀) = 8.99 × 10⁹ N·m²/C², where ε₀ = 8.85 × 10⁻¹² C²/(N·m²) is the permittivity of free space. Because k is so large, laboratory charges are tiny: two charges of 1 μC (10⁻⁶ C) at a distance of 0.10 m push each other with 0.90 N, about the weight of an apple.',
         'The sign of the product q₁q₂ tells you the direction. If both charges have the same sign the product is positive and the force is repulsive: the arrow on each charge points away from the other. If the signs differ the product is negative and the force is attractive. Newton\'s third law applies: the force on q₁ due to q₂ has exactly the same magnitude as the force on q₂ due to q₁, even when one charge is much bigger than the other. The simulation draws both arrows to the same scale so you can check this.',
-        'The inverse-square dependence is the heart of the law. Doubling r divides F by 4; tripling r divides F by 9. On a linear F–r graph the curve drops steeply then flattens into a long tail. Taking logarithms gives log F = log(k q₁q₂) − 2 log r, a straight line of slope −2 on log-log axes. That is why the sim offers a log-log view of your recorded points: a straight line with slope −2 is the fingerprint of an inverse-square law, the same shape that gravitation follows.',
+        'The inverse-square dependence is the heart of the law. Doubling r divides F by 4; tripling r divides F by 9. On a linear F–r graph the curve drops steeply then flattens into a long tail. Taking logarithms gives log F = log(k q₁q₂) − 2 log r, a straight line of slope −2 on log-log axes. Draw your recorded points on log-log paper to see it: a straight line with slope −2 is the fingerprint of an inverse-square law, the same shape that gravitation follows.',
         'With more than two charges, the net force on any one of them is the vector sum of the separate Coulomb forces (the superposition principle). Each pair interacts as if the others were not there. When you switch on the third charge the simulation draws the two partial forces on q₂ as thin arrows and their resultant as a bold arrow; the resultant\'s magnitude is found with the parallelogram rule, not by adding the numbers.',
       ],
       id: [
         'Pada tahun 1785 Charles-Augustin de Coulomb memakai neraca puntir untuk mengukur gaya sangat kecil antara dua bola bermuatan. Ia menemukan bahwa gaya sebanding dengan hasil kali muatan dan berbanding terbalik dengan kuadrat jarak antara pusatnya: F = k·q₁q₂/r². Konstanta k = 1/(4πε₀) = 8,99 × 10⁹ N·m²/C², dengan ε₀ = 8,85 × 10⁻¹² C²/(N·m²) adalah permitivitas ruang hampa. Karena k sangat besar, muatan di laboratorium sangat kecil: dua muatan 1 μC (10⁻⁶ C) pada jarak 0,10 m saling mendorong dengan gaya 0,90 N, sekitar berat sebuah apel.',
         'Tanda hasil kali q₁q₂ menentukan arah. Jika kedua muatan sejenis, hasil kalinya positif dan gayanya tolak-menolak: panah pada tiap muatan menjauhi muatan lain. Jika tandanya berbeda, hasil kalinya negatif dan gayanya tarik-menarik. Hukum III Newton berlaku: gaya pada q₁ akibat q₂ besarnya tepat sama dengan gaya pada q₂ akibat q₁, meskipun salah satu muatan jauh lebih besar. Simulasi menggambar kedua panah dengan skala yang sama agar kamu bisa memeriksanya.',
-        'Ketergantungan kuadrat terbalik adalah inti hukum ini. Menggandakan r membagi F dengan 4; melipattigakan r membagi F dengan 9. Pada grafik F–r linear, kurva turun tajam lalu mendatar menjadi ekor panjang. Mengambil logaritma menghasilkan log F = log(k q₁q₂) − 2 log r, garis lurus berkemiringan −2 pada sumbu log-log. Itulah sebabnya simulasi menyediakan tampilan log-log untuk titik rekamanmu: garis lurus berkemiringan −2 adalah sidik jari hukum kuadrat terbalik, bentuk yang sama yang diikuti gravitasi.',
+        'Ketergantungan kuadrat terbalik adalah inti hukum ini. Menggandakan r membagi F dengan 4; melipattigakan r membagi F dengan 9. Pada grafik F–r linear, kurva turun tajam lalu mendatar menjadi ekor panjang. Mengambil logaritma menghasilkan log F = log(k q₁q₂) − 2 log r, garis lurus berkemiringan −2 pada sumbu log-log. Gambarlah titik rekamanmu di kertas log-log untuk melihatnya: garis lurus berkemiringan −2 adalah sidik jari hukum kuadrat terbalik, bentuk yang sama yang diikuti gravitasi.',
         'Dengan lebih dari dua muatan, gaya total pada salah satunya adalah jumlah vektor dari gaya-gaya Coulomb terpisah (prinsip superposisi). Tiap pasangan berinteraksi seolah muatan lain tidak ada. Saat kamu menyalakan muatan ketiga, simulasi menggambar dua gaya parsial pada q₂ sebagai panah tipis dan resultannya sebagai panah tebal; besar resultan dicari dengan aturan jajargenjang, bukan dengan menjumlahkan angkanya begitu saja.',
       ],
     },
@@ -156,6 +154,82 @@ export default {
         { q: 'Gaya 1,8 N bekerja antara dua muatan pada jarak 0,20 m. Berapa gayanya pada jarak 0,60 m?', a: 'Jaraknya 3 kali lebih besar, sehingga gayanya 9 kali lebih kecil: 1,8 N / 9 = 0,20 N.' },
         { q: 'Muatan q₂ merasakan 3,0 N ke kanan dari q₁ dan 4,0 N lurus ke atas dari q₃. Berapa gaya totalnya?', a: 'Jumlah vektor: besarnya √(3,0² + 4,0²) = 5,0 N, mengarah ke kanan atas pada sudut tan⁻¹(4/3) ≈ 53° di atas horizontal.' },
       ],
+    },
+    quiz: {
+      en: [
+        { q: 'Take the unknown charge at 0.30 m from q₁ = +5 μC. How large is it?', options: [
+          { text: '+3.5 μC', why: 'The size is right. But q₂ is pulled towards q₁, so the signs differ.' },
+          { text: '−3.5 μC', why: 'Yes. The force is 1.75 N and q₂ is pulled towards q₁.', right: true },
+          { text: '−5 μC', why: 'That would give 2.50 N.' },
+        ] },
+        { q: 'q₁ = +5 μC and q₂ = +1 μC. Which charge feels the larger force?', options: [
+          { text: 'q₁, because it has more charge', why: 'Read both forces in the sim.' },
+          { text: 'q₂, because it is pushed by the larger charge', why: 'Its own charge counts just as much.' },
+          { text: 'Both feel the same force', why: 'Yes. The two forces are always equal and opposite.', right: true },
+        ] },
+        { q: 'Two small charged beads repel each other with 0.04 N at 20 cm. How large is the force at 40 cm?', options: [
+          { text: '0.02 N', why: 'The distance counts twice: 2 × 2 = 4.' },
+          { text: '0.01 N', why: 'Yes. Twice as far gives a quarter of the force.', right: true },
+          { text: '0.16 N', why: 'The force gets weaker with distance.' },
+        ] },
+      ],
+      id: [
+        { q: 'Letakkan muatan tak dikenal 0,30 m dari q₁ = +5 μC. Berapa besarnya?', options: [
+          { text: '+3,5 μC', why: 'Besarnya benar. Namun q₂ ditarik ke arah q₁, jadi tandanya berbeda.' },
+          { text: '−3,5 μC', why: 'Benar. Gayanya 1,75 N dan q₂ ditarik ke arah q₁.', right: true },
+          { text: '−5 μC', why: 'Itu akan memberi 2,50 N.' },
+        ] },
+        { q: 'q₁ = +5 μC dan q₂ = +1 μC. Muatan mana yang merasakan gaya lebih besar?', options: [
+          { text: 'q₁, karena muatannya lebih besar', why: 'Baca kedua gaya di simulasi.' },
+          { text: 'q₂, karena didorong oleh muatan yang lebih besar', why: 'Muatannya sendiri sama pentingnya.' },
+          { text: 'Keduanya merasakan gaya yang sama', why: 'Benar. Kedua gaya selalu sama besar dan berlawanan arah.', right: true },
+        ] },
+        { q: 'Dua manik kecil bermuatan saling menolak dengan 0,04 N pada 20 cm. Berapa gayanya pada 40 cm?', options: [
+          { text: '0,02 N', why: 'Jarak berpengaruh dua kali: 2 × 2 = 4.' },
+          { text: '0,01 N', why: 'Benar. Dua kali lebih jauh memberi seperempat gaya.', right: true },
+          { text: '0,16 N', why: 'Gaya melemah jika jaraknya bertambah.' },
+        ] },
+      ],
+    },
+    teacher: {
+      en: {
+        goal: 'Pupils find the inverse-square law from their own table and use it to identify a charge.',
+        time: '45 minutes',
+        before: 'Let pupils stick a rubbed balloon to the wall and pull it off slowly. Ask when the pull becomes weak: gradually or suddenly?',
+        during: 'Ask pupils to cover the next row and predict it before they record. Those who expect half the force at twice the distance notice it themselves.',
+        after: 'Multiply force and r² in every row: the product stays the same. Then let pupils draw the 1.5 N and 2.0 N arrows to scale and measure the diagonal.',
+        answers: [
+          '+5 and +1 μC at 0.40 m: 0.281 N on each, in opposite directions.',
+          '+5 and +5 μC: 22.5, 5.62, 2.50, 1.40 and 0.351 N at 0.10, 0.20, 0.30, 0.40 and 0.80 m.',
+          'At 0.30 m: 4.99 N for q₂ = +10 μC, and 2.50 N towards q₁ for −5 μC.',
+          'Unknown charge: 1.75 N towards q₁, so −3.5 μC.',
+          'Three charges: 1.50 N to the right, 2.00 N up, together 2.50 N at 53°.',
+          'Try this 1: 0.30 m.',
+          'Try this 2: 0.20 m. The product of the charges is a quarter, so r² must be a quarter too.',
+          'Try this 3: on the line, 0.20 m to the right of q₂, so 0.60 m from q₁.',
+        ],
+        listen: '“The big charge pushes harder.” Let the pupil read both forces, then swap the two charges and read again.',
+        oneDevice: 'Let groups bet on the force at the next distance before you move the charge. Write the bets beside the real value.',
+      },
+      id: {
+        goal: 'Siswa menemukan hukum kuadrat terbalik dari tabel mereka sendiri dan memakainya untuk mengenali sebuah muatan.',
+        time: '45 menit',
+        before: 'Minta siswa menempelkan balon yang sudah digosok ke dinding lalu menariknya perlahan. Tanyakan kapan tarikannya melemah: sedikit demi sedikit atau tiba-tiba?',
+        during: 'Minta siswa menutup baris berikutnya dan meramalkannya sebelum mencatat. Siswa yang menduga setengah gaya pada jarak dua kali akan menyadarinya sendiri.',
+        after: 'Kalikan gaya dan r² di setiap baris: hasilnya tetap. Lalu minta siswa menggambar panah 1,5 N dan 2,0 N berskala dan mengukur diagonalnya.',
+        answers: [
+          '+5 dan +1 μC pada 0,40 m: 0,281 N pada masing-masing, berlawanan arah.',
+          '+5 dan +5 μC: 22,5; 5,62; 2,50; 1,40; dan 0,351 N pada 0,10; 0,20; 0,30; 0,40; dan 0,80 m.',
+          'Pada 0,30 m: 4,99 N untuk q₂ = +10 μC, dan 2,50 N ke arah q₁ untuk −5 μC.',
+          'Muatan tak dikenal: 1,75 N ke arah q₁, jadi −3,5 μC.',
+          'Tiga muatan: 1,50 N ke kanan, 2,00 N ke atas, bersama-sama 2,50 N pada 53°.',
+          'Coba ini 1: 0,30 m.',
+          'Coba ini 2: 0,20 m. Hasil kali muatannya seperempat, jadi r² juga harus seperempat.',
+          'Coba ini 3: pada garis, 0,20 m di kanan q₂, jadi 0,60 m dari q₁.',
+        ],
+        listen: '“Muatan besar mendorong lebih kuat.” Minta siswa membaca kedua gaya, lalu menukar kedua muatan dan membaca lagi.',
+        oneDevice: 'Minta kelompok menebak gaya pada jarak berikutnya sebelum muatan digeser. Tulis tebakan di samping nilai sebenarnya.',
+      },
     },
   },
 };

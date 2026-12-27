@@ -2,28 +2,26 @@
 export default {
   objectives: {
     en: [
-      'Explain that solids expand when heated and contract when cooled, and that different materials expand by different amounts.',
-      'Use ΔL = α·L·ΔT to calculate how much a rail, ball or strip changes length, with units.',
-      'Explain everyday designs that allow for expansion: rail gaps, bridge joints, bimetal thermostats.',
+      'Measure how the growth of a rail depends on its length, its temperature and its material.',
+      'Use ΔL = α·L·ΔT to identify an unknown metal and to choose an expansion gap.',
+      'Explain why a hole grows when it is heated and why a strip of two metals bends.',
     ],
     id: [
-      'Menjelaskan bahwa zat padat memuai ketika dipanaskan dan menyusut ketika didinginkan, dan bahwa bahan yang berbeda memuai dengan besar yang berbeda.',
-      'Menggunakan ΔL = α·L·ΔT untuk menghitung perubahan panjang rel, bola atau keping, beserta satuannya.',
-      'Menjelaskan rancangan sehari-hari yang memberi ruang pemuaian: celah rel, sambungan jembatan, termostat bimetal.',
+      'Mengukur bagaimana pertambahan panjang rel bergantung pada panjang, suhu, dan bahannya.',
+      'Memakai ΔL = α·L·ΔT untuk mengenali logam yang tidak dikenal dan memilih celah pemuaian.',
+      'Menjelaskan mengapa lubang membesar saat dipanaskan dan mengapa keping dua logam melengkung.',
     ],
   },
   tryThis: {
     en: [
-      'Rail scene: set the gap to 20 mm and heat the steel rail. At what temperature does it buckle? Now try aluminium.',
-      'Keep the temperature fixed and move the rail length slider. Does ΔL change in proportion to L?',
-      'Ring and ball: heat only the ball until it sticks, then turn on "Heat the ring too". Why does it pass again?',
-      'Bimetal strip: find the temperature at which the strip pushes the thermostat switch open. Cool it below 20 °C: which way does it bend?',
+      'A steel rail of 25 m is laid at 20 °C. In summer it can reach 60 °C. Find the smallest gap that stays open.',
+      'Take a rail of 10 m and a gap of 20 mm. At which temperature does the gap close for steel, and for aluminium?',
+      'Take an aluminium ball and heat the steel ring with it. Does the ball still get stuck? Compare with a steel ball and explain.',
     ],
     id: [
-      'Adegan rel: atur celah 20 mm dan panaskan rel baja. Pada suhu berapa rel melengkung? Sekarang coba aluminium.',
-      'Tahan suhu tetap dan geser panjang rel. Apakah ΔL berubah sebanding dengan L?',
-      'Cincin dan bola: panaskan bola saja sampai tersangkut, lalu nyalakan "Panaskan cincin juga". Mengapa bola lolos lagi?',
-      'Keping bimetal: cari suhu saat keping menekan sakelar termostat hingga terbuka. Dinginkan di bawah 20 °C: ke arah mana keping melengkung?',
+      'Rel baja 25 m dipasang pada 20 °C. Di musim panas suhunya bisa mencapai 60 °C. Cari celah terkecil yang tetap terbuka.',
+      'Gunakan rel 10 m dan celah 20 mm. Pada suhu berapa celahnya tertutup untuk baja, dan untuk aluminium?',
+      'Gunakan bola aluminium dan panaskan cincin baja bersamanya. Apakah bola masih tersangkut? Bandingkan dengan bola baja dan jelaskan.',
     ],
   },
 
@@ -32,14 +30,14 @@ export default {
       en: [
         'When a solid is heated, its particles vibrate more strongly and push each other slightly further apart, so the whole object grows a little in every direction. When it cools, the particles settle closer together and the object shrinks back. This is thermal expansion. The effect is small, far too small to see on a rail or a bridge with the naked eye, but the forces involved are enormous if the object is prevented from expanding.',
         'For a change in temperature ΔT, the change in length of a bar of original length L is ΔL = α·L·ΔT. The constant α is the linear expansion coefficient of the material, measured in "per °C". Steel has α ≈ 12×10⁻⁶ /°C, meaning each metre grows by 12 millionths of a metre (0.012 mm) for every degree. Aluminium (23×10⁻⁶ /°C) expands almost twice as much; the alloy invar (1.2×10⁻⁶ /°C) hardly expands at all. A 10 m steel rail heated by 100 °C grows by 12×10⁻⁶ × 10 × 100 = 0.012 m = 12 mm.',
-        'The sim draws the rail\'s expansion 100 times larger than life so you can see it, but the number in the formula box is the real one. If the expansion is bigger than the gap left between the rail and its stop, the rail pushes against the stop and buckles. The ring-and-ball scene shows that a ball that just fits a ring at room temperature cannot pass once it has been heated, because its diameter is also a length that obeys ΔL = α·L·ΔT. Heating the ring as well widens the hole, and the ball passes again.',
-        'A bimetal strip is two metals bonded together, here brass on one side and steel on the other. Heated by the same ΔT, the brass side grows more than the steel side, and the only way both layers can stay bonded is for the strip to curve toward the steel. The sim calculates the curvature as κ = 3(α_brass − α_steel)·ΔT / (2h), where h is the total thickness, and draws the bend to scale. Because the bending is much larger than the expansion itself, a bimetal strip is an excellent temperature switch: in the sim it opens a contact at about 170 °C.',
+        'The sim draws the rail\'s expansion 100 times larger than life so you can see it, but the gap you read is the real one. If the expansion is bigger than the gap left between the rail and its stop, the rail pushes against the stop and buckles. The ring-and-ball scene shows that a ball that just fits a ring at room temperature cannot pass once it has been heated, because its diameter is also a length that obeys ΔL = α·L·ΔT. Heating the ring as well widens the hole, and the ball passes again.',
+        'A bimetal strip is two metals bonded together, here brass on one side and steel on the other. Heated by the same ΔT, the brass side grows more than the steel side, and the only way both layers can stay bonded is for the strip to curve toward the steel. The sim calculates the curvature as κ = 3(α_brass − α_steel)·ΔT / (2h), where h is the total thickness, and draws the bend to scale. Because the bending is much larger than the expansion itself, a bimetal strip is an excellent temperature switch: in the sim it switches the heater off when the tip has risen 4 mm.',
       ],
       id: [
         'Ketika zat padat dipanaskan, partikelnya bergetar lebih kuat dan saling mendorong sedikit lebih jauh, sehingga seluruh benda bertambah sedikit ke segala arah. Ketika didinginkan, partikel kembali merapat dan benda menyusut. Inilah pemuaian. Efeknya kecil, terlalu kecil untuk dilihat pada rel atau jembatan dengan mata telanjang, tetapi gayanya sangat besar jika benda dihalangi memuai.',
         'Untuk perubahan suhu ΔT, perubahan panjang batang berpanjang awal L adalah ΔL = α·L·ΔT. Tetapan α disebut koefisien muai panjang bahan, dengan satuan "per °C". Baja mempunyai α ≈ 12×10⁻⁶ /°C, artinya tiap meter bertambah 12 persejuta meter (0,012 mm) untuk setiap derajat. Aluminium (23×10⁻⁶ /°C) memuai hampir dua kali lebih banyak; paduan invar (1,2×10⁻⁶ /°C) hampir tidak memuai. Rel baja 10 m yang dipanaskan 100 °C bertambah 12×10⁻⁶ × 10 × 100 = 0,012 m = 12 mm.',
-        'Simulasi menggambar pemuaian rel 100 kali lebih besar dari aslinya agar terlihat, tetapi angka di kotak rumus adalah angka sebenarnya. Jika pemuaian lebih besar daripada celah antara rel dan penahannya, rel mendorong penahan dan melengkung. Adegan cincin dan bola menunjukkan bahwa bola yang pas dengan cincin pada suhu kamar tidak bisa lewat setelah dipanaskan, karena diameternya juga sebuah panjang yang mengikuti ΔL = α·L·ΔT. Memanaskan cincin juga melebarkan lubangnya, dan bola lolos lagi.',
-        'Keping bimetal adalah dua logam yang dilekatkan, di sini kuningan di satu sisi dan baja di sisi lain. Dipanaskan dengan ΔT yang sama, sisi kuningan memanjang lebih banyak daripada sisi baja, dan satu-satunya cara kedua lapisan tetap melekat adalah keping melengkung ke arah baja. Simulasi menghitung kelengkungan sebagai κ = 3(α_kuningan − α_baja)·ΔT / (2h), dengan h tebal total, dan menggambar lengkungan sesuai skala. Karena lengkungannya jauh lebih besar daripada pemuaian itu sendiri, keping bimetal menjadi sakelar suhu yang sangat baik: di simulasi, kontaknya terbuka pada sekitar 170 °C.',
+        'Simulasi menggambar pemuaian rel 100 kali lebih besar dari aslinya agar terlihat, tetapi celah yang kamu baca adalah nilai sebenarnya. Jika pemuaian lebih besar daripada celah antara rel dan penahannya, rel mendorong penahan dan melengkung. Adegan cincin dan bola menunjukkan bahwa bola yang pas dengan cincin pada suhu kamar tidak bisa lewat setelah dipanaskan, karena diameternya juga sebuah panjang yang mengikuti ΔL = α·L·ΔT. Memanaskan cincin juga melebarkan lubangnya, dan bola lolos lagi.',
+        'Keping bimetal adalah dua logam yang dilekatkan, di sini kuningan di satu sisi dan baja di sisi lain. Dipanaskan dengan ΔT yang sama, sisi kuningan memanjang lebih banyak daripada sisi baja, dan satu-satunya cara kedua lapisan tetap melekat adalah keping melengkung ke arah baja. Simulasi menghitung kelengkungan sebagai κ = 3(α_kuningan − α_baja)·ΔT / (2h), dengan h tebal total, dan menggambar lengkungan sesuai skala. Karena lengkungannya jauh lebih besar daripada pemuaian itu sendiri, keping bimetal menjadi sakelar suhu yang sangat baik: di simulasi, keping mematikan pemanas saat ujungnya naik 4 mm.',
       ],
     },
     figure: {
@@ -158,6 +156,82 @@ export default {
         { q: 'Bola baja 30,00 mm pas dengan cincin 30,02 mm. Berapa kenaikan suhu yang membuatnya tersangkut?', a: 'Dibutuhkan ΔD = 0,02 mm: ΔT = ΔD / (α·D) = 0,02 / (12×10⁻⁶ × 30) ≈ 56 °C, jadi sekitar 76 °C.' },
         { q: 'Keping bimetal didinginkan di bawah suhu kamar. Ke arah mana keping melengkung?', a: 'Sisi kuningan menyusut lebih banyak daripada sisi baja, sehingga keping melengkung ke arah sebaliknya, ke arah kuningan.' },
       ],
+    },
+    quiz: {
+      en: [
+        { q: 'Take a rail of 20 m at 120 °C with a gap of 60 mm. By how much has the unknown metal grown?', options: [
+          { text: '26 mm', why: 'That is the gap that is left. The growth is what is missing from 60 mm.' },
+          { text: '34 mm', why: 'Yes. 60 − 26 = 34 mm, or 1.7 mm for each metre.', right: true },
+          { text: '17 mm', why: 'That is the growth of a 10 m rail.' },
+        ] },
+        { q: 'A metal ring is heated evenly. What happens to the hole?', options: [
+          { text: 'It gets smaller, because the metal expands inwards.', why: 'Test it in the sim: with a hot ring, the ball that was stuck passes again.' },
+          { text: 'It gets larger.', why: 'Yes. Every length grows by the same fraction, also the edge of the hole.', right: true },
+          { text: 'It stays the same.', why: 'Then heating the ring would not help the ball.' },
+        ] },
+        { q: 'The metal lid of a jam jar is stuck. You hold it under hot water for a short time. Why does it then open more easily?', options: [
+          { text: 'The metal expands more than the glass, and it warms up first.', why: 'Yes. The lid becomes a little wider than the rim.', right: true },
+          { text: 'The glass shrinks when it gets warm.', why: 'Glass expands too, only less.' },
+          { text: 'Hot metal becomes soft.', why: 'Hot water is far too cool for that.' },
+        ] },
+      ],
+      id: [
+        { q: 'Gunakan rel 20 m pada 120 °C dengan celah 60 mm. Berapa pertambahan panjang logam tak dikenal itu?', options: [
+          { text: '26 mm', why: 'Itu celah yang tersisa. Pertambahan panjangnya adalah selisihnya dari 60 mm.' },
+          { text: '34 mm', why: 'Benar. 60 − 26 = 34 mm, atau 1,7 mm untuk setiap meter.', right: true },
+          { text: '17 mm', why: 'Itu pertambahan panjang rel 10 m.' },
+        ] },
+        { q: 'Cincin logam dipanaskan merata. Apa yang terjadi pada lubangnya?', options: [
+          { text: 'Mengecil, karena logam memuai ke dalam.', why: 'Uji di simulasi: dengan cincin panas, bola yang tersangkut lolos lagi.' },
+          { text: 'Membesar.', why: 'Benar. Setiap panjang bertambah dengan bagian yang sama, juga tepi lubangnya.', right: true },
+          { text: 'Tetap sama.', why: 'Kalau begitu memanaskan cincin tidak akan menolong bola.' },
+        ] },
+        { q: 'Tutup logam stoples selai macet. Kamu menyiramnya sebentar dengan air panas. Mengapa tutup itu lebih mudah dibuka?', options: [
+          { text: 'Logam memuai lebih banyak daripada kaca, dan lebih dahulu menjadi hangat.', why: 'Benar. Tutupnya menjadi sedikit lebih lebar daripada bibir stoples.', right: true },
+          { text: 'Kaca menyusut saat hangat.', why: 'Kaca juga memuai, hanya lebih sedikit.' },
+          { text: 'Logam panas menjadi lunak.', why: 'Air panas jauh terlalu dingin untuk itu.' },
+        ] },
+      ],
+    },
+    teacher: {
+      en: {
+        goal: 'Pupils find the three factors of expansion by measuring and use them to make a decision, such as the size of a gap.',
+        time: '45 minutes',
+        before: 'Show a photo of a gap in a bridge or an old railway line. Ask what it is for, and let pupils guess how wide it must be.',
+        during: 'The sim gives the gap, not the growth: pupils have to subtract. Ask them to write the growth in a separate column on paper.',
+        after: 'Compare the growth of one metre for 100 °C across the groups. This number is α. Then return to the bridge and calculate its gap.',
+        answers: [
+          'Steel, 10 m, gap 60 mm: 60.0, 54.0, 48.0 and 36.0 mm are left at 20, 70, 120 and 220 °C. The growth is 0, 6, 12 and 24 mm.',
+          'At 120 °C: 6 mm for 5 m and 24 mm for 20 m. Steel grows 1.2 mm per metre for 100 °C.',
+          'Unknown metal: 1.7 mm per metre for 100 °C. It is copper.',
+          'Steel ball: stuck from 76 °C. With a hot ring it never gets stuck.',
+          'Strip: the heater goes off at 173 °C. At 0 °C the tip is at −0.5 mm.',
+          'Try this 1: 12 mm just closes, so 13 mm.',
+          'Try this 2: 187 °C for steel, 107 °C for aluminium.',
+          'Try this 3: yes, from 81 °C instead of 49 °C. Aluminium grows faster than the steel ring. A steel ball and ring grow by the same fraction.',
+        ],
+        listen: '“The hole closes, because metal expands in all directions.” Let pupils imagine the disc that was cut out of the hole: does it grow too?',
+        oneDevice: 'Give each group one material. Read the gaps from the big screen, and put all results in one table on the board. The group with the unknown metal compares with the others.',
+      },
+      id: {
+        goal: 'Siswa menemukan tiga faktor pemuaian lewat pengukuran dan memakainya untuk mengambil keputusan, misalnya ukuran celah.',
+        time: '45 menit',
+        before: 'Tunjukkan foto celah pada jembatan atau rel lama. Tanyakan gunanya, dan minta siswa menebak seberapa lebar seharusnya.',
+        during: 'Simulasi memberikan celah, bukan pertambahan panjang: siswa harus mengurangkan. Minta mereka menulis pertambahan panjang di kolom tersendiri di kertas.',
+        after: 'Bandingkan pertambahan panjang satu meter untuk 100 °C antar kelompok. Bilangan ini adalah α. Lalu kembali ke jembatan dan hitung celahnya.',
+        answers: [
+          'Baja, 10 m, celah 60 mm: tersisa 60,0; 54,0; 48,0; dan 36,0 mm pada 20, 70, 120, dan 220 °C. Pertambahan panjangnya 0, 6, 12, dan 24 mm.',
+          'Pada 120 °C: 6 mm untuk 5 m dan 24 mm untuk 20 m. Baja bertambah 1,2 mm per meter untuk 100 °C.',
+          'Logam tak dikenal: 1,7 mm per meter untuk 100 °C. Itu tembaga.',
+          'Bola baja: tersangkut mulai 76 °C. Dengan cincin panas, bola tidak pernah tersangkut.',
+          'Keping: pemanas mati pada 173 °C. Pada 0 °C ujungnya di −0,5 mm.',
+          'Coba ini 1: 12 mm tepat tertutup, jadi 13 mm.',
+          'Coba ini 2: 187 °C untuk baja, 107 °C untuk aluminium.',
+          'Coba ini 3: ya, mulai 81 °C, bukan 49 °C. Aluminium memuai lebih cepat daripada cincin baja. Bola dan cincin baja memuai dengan bagian yang sama.',
+        ],
+        listen: '“Lubangnya menutup, karena logam memuai ke segala arah.” Minta siswa membayangkan keping yang dipotong dari lubang itu: apakah ia juga membesar?',
+        oneDevice: 'Beri tiap kelompok satu bahan. Baca celahnya dari layar besar, dan kumpulkan semua hasil dalam satu tabel di papan. Kelompok dengan logam tak dikenal membandingkan dengan yang lain.',
+      },
     },
   },
 };

@@ -53,8 +53,10 @@ function drawing(ctx, w, h) {
 // The time control scrubs the same analytic solution used by playback and Record.
 // Repainting depends only on controls, playback or a canvas resize.
 // `limit(state, key)` keeps two controls consistent: it returns the values to change after `key` has moved.
+// `timeline.visible(state)` hides the film controls in a part of the lab where nothing moves.
 // `drag` makes a part of the picture movable: `handle(state, result, w, h)` gives { x, y, label } or nothing, and
 // `move(x, y, state, w, h)` the new values. They go through the controls, so the range and step stay the same.
+// A list of such objects gives several movable parts.
 // `live: true` is for a flow that never ends: `draw` gets the seconds that have passed as its fourth argument, and there is a
 // Pause button. With reduced motion it starts as a still picture.
 export function experiment(root, { id, fields, model, draw, describe, note, lab, timeline, live, limit, drag }) {
@@ -64,7 +66,7 @@ export function experiment(root, { id, fields, model, draw, describe, note, lab,
   cv.canvas.setAttribute('role','img');
   const state=Object.fromEntries(fields.map(f=>[f.key,f.value]));
   let dirty=true, lastSize=-1, playing=false, time=timeline?.initial ?? 0;
-  let scrub, play, beat=2;
+  let scrub, play, film, beat=2;
   const pause=()=>{ playing=false; if (play) play.label=L('Play','Putar'); };
   const seek=v=>{ time=v; if (scrub) scrub.value=v; dirty=true; };
   const inputs=fields.map(field=>{
@@ -85,7 +87,8 @@ export function experiment(root, { id, fields, model, draw, describe, note, lab,
       if (time>=100) seek(0);
       playing=true; play.label=L('Pause','Jeda');
     }});
-    controls.append(row(play,button({label:L('Rewind','Kembali ke awal'),onClick:()=>{pause();seek(0);}})),scrub.el);
+    film=[row(play,button({label:L('Rewind','Kembali ke awal'),onClick:()=>{pause();seek(0);}})),scrub.el];
+    controls.append(...film);
   }
   if (live) {
     playing=!window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -100,12 +103,16 @@ export function experiment(root, { id, fields, model, draw, describe, note, lab,
   const snapshot=()=>model(state,time/100);
   const panel=labPanel({...lab,filename:id+'.csv',source:()=>lab.measure(state,snapshot())});
   controls.append(panel.el);
-  const grip=()=>drag.handle(state,snapshot(),cv.width,cv.height);
+  const parts=drag ? [drag].flat() : [];
+  const grips=()=>parts.map((part,i)=>({id:'grip'+i,...part.handle(state,snapshot(),cv.width,cv.height)})).filter(at=>'x' in at);
   const handle=drag && dragHandle(cv.canvas,{
-    hitTest(x,y) { const at=grip(); return at && Math.hypot(at.x-x,at.y-y)<26 ? 'grip' : null; },
-    handles:()=>{ const at=grip(); return at ? [{id:'grip',...at}] : []; },
-    onDrag(_,x,y) {
-      const changes=drag.move(x,y,state,cv.width,cv.height);
+    hitTest(x,y) {
+      const far=at=>Math.hypot(at.x-x,at.y-y);
+      return grips().filter(at=>far(at)<26).sort((a,b)=>far(a)-far(b))[0]?.id ?? null;
+    },
+    handles:grips,
+    onDrag(id,x,y) {
+      const changes=parts[Number(id.slice(4))].move(x,y,state,cv.width,cv.height);
       fields.forEach((f,i)=>{ if (f.key in changes) inputs[i].apply(changes[f.key]); });
     },
     keyStep:8,
@@ -117,6 +124,7 @@ export function experiment(root, { id, fields, model, draw, describe, note, lab,
     bg.addColorStop(0,'#11263e'); bg.addColorStop(1,'#091321');
     ctx.fillStyle=bg; ctx.fillRect(0,0,w,h); ctx.lineCap='round'; ctx.lineJoin='round';
     fields.forEach((field,i)=>{ if (field.visible) inputs[i].el.style.display=field.visible(state)?'':'none'; });
+    if (timeline?.visible) for (const el of film) el.style.display=timeline.visible(state)?'':'none';
     draw(drawing(ctx,w,h),state,result,beat);
     ctx.restore();
     const lines=describe(state,result), name=[tr(lab.title),...lines.map(l=>l[0])].join('. ');

@@ -3,8 +3,8 @@ export default {
   subject: 'physics',
   title: { en: 'Static Electricity', id: 'Listrik Statis' },
   description: {
-    en: 'Rub a balloon on wool or a glass rod on silk and watch electrons jump from one to the other. Then drag the charged object around the bench: an electroscope spreads its leaves, paper bits leap up, a hanging ball swings towards or away, and a metal sphere on a stand shows how charging by induction works.',
-    id: 'Gosok balon pada kain wol atau batang kaca pada kain sutra dan lihat elektron berpindah dari satu benda ke benda lain. Lalu geser benda bermuatan itu di atas meja: daun elektroskop membuka, potongan kertas melompat, bola gantung berayun mendekat atau menjauh, dan bola logam di atas penyangga menunjukkan cara pemuatan secara induksi.',
+    en: 'Rub a balloon with wool or a glass rod with silk and test what it does. Measure the leaves of an electroscope, find out which of three hanging balls is positive, negative or neutral, and charge a metal sphere without touching it.',
+    id: 'Gosok balon dengan wol atau batang kaca dengan sutra dan uji pengaruhnya. Ukur daun elektroskop, temukan mana dari tiga bola gantung yang positif, negatif, atau netral, dan beri muatan pada bola logam tanpa menyentuhnya.',
   },
   topics: ['electrostatics', 'charge', 'forces'],
   grade: [9],

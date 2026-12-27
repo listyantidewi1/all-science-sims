@@ -2,28 +2,26 @@
 export default {
   objectives: {
     en: [
-      'Calculate the capacitance of a parallel-plate capacitor with C = κε₀A/d, using ε₀ = 8.85 × 10⁻¹² F/m, and predict how C changes when A, d or the dielectric changes.',
-      'Relate charge, voltage, field and energy: Q = CV, E = V/d and U = ½CV² = ½QV = Q²/(2C).',
-      'Describe RC charging with V(t) = V₀(1 − e^(−t/RC)) and read the time constant τ = RC from a graph (63% of V₀ after one τ).',
+      'Measure how the charge on two plates depends on the voltage, the area, the gap and the material between them.',
+      'Explain what stays the same when a battery is connected and what stays the same when it has been taken off.',
+      'Read from a graph how a resistor slows down the charging, and compare it with τ = RC.',
     ],
     id: [
-      'Menghitung kapasitansi kapasitor keping sejajar dengan C = κε₀A/d, memakai ε₀ = 8,85 × 10⁻¹² F/m, dan memprediksi perubahan C saat A, d, atau dielektrik diubah.',
-      'Menghubungkan muatan, tegangan, medan, dan energi: Q = CV, E = V/d, dan U = ½CV² = ½QV = Q²/(2C).',
-      'Menjelaskan pengisian RC dengan V(t) = V₀(1 − e^(−t/RC)) dan membaca tetapan waktu τ = RC dari grafik (63% dari V₀ setelah satu τ).',
+      'Mengukur bagaimana muatan pada dua keping bergantung pada tegangan, luas, celah, dan bahan di antaranya.',
+      'Menjelaskan apa yang tetap saat baterai terhubung dan apa yang tetap setelah baterai dilepas.',
+      'Membaca dari grafik bagaimana resistor memperlambat pengisian, dan membandingkannya dengan τ = RC.',
     ],
   },
   tryThis: {
     en: [
-      'Set A = 100 cm², d = 1.0 mm and air. Check that C ≈ 88.5 pF. Halve the gap: does C double?',
-      'Keep A and d fixed and switch the dielectric from air to water (κ ≈ 80). C and Q jump 80 times, but the field lines do not change. Why?',
-      'With 200 V across a 0.1 mm air gap, E = 2 × 10⁶ V/m. Raise the voltage past 300 V: the sim warns when E passes the 3 × 10⁶ V/m breakdown field of air.',
-      'Switch on RC mode with R = 1 MΩ and C ≈ 88.5 pF. Read τ from the graph (where V reaches 63% of V₀) and compare it with R × C = 88.5 μs.',
+      'Start connected, with 100 V, 100 cm², 1.0 mm and air. Find three different ways to double the charge, each by changing one setting.',
+      'Take the battery off and slide glass between the plates. Why does the voltmeter fall, although no charge has left?',
+      'Connect a battery of 400 V, with air. What is the smallest gap without a spark?',
     ],
     id: [
-      'Atur A = 100 cm², d = 1,0 mm, dan udara. Periksa bahwa C ≈ 88,5 pF. Perkecil celah menjadi setengah: apakah C menjadi dua kali lipat?',
-      'Pertahankan A dan d, lalu ganti dielektrik dari udara ke air (κ ≈ 80). C dan Q melonjak 80 kali, tetapi garis medannya tidak berubah. Mengapa?',
-      'Dengan 200 V pada celah udara 0,1 mm, E = 2 × 10⁶ V/m. Naikkan tegangan melewati 300 V: simulasi memberi peringatan saat E melewati medan tembus udara 3 × 10⁶ V/m.',
-      'Nyalakan mode RC dengan R = 1 MΩ dan C ≈ 88,5 pF. Baca τ dari grafik (saat V mencapai 63% dari V₀) dan bandingkan dengan R × C = 88,5 μs.',
+      'Mulai dengan baterai terhubung, 100 V, 100 cm², 1,0 mm, dan udara. Temukan tiga cara berbeda untuk membuat muatan dua kali lipat, masing-masing dengan mengubah satu pengaturan.',
+      'Lepas baterainya dan selipkan kaca di antara keping. Mengapa voltmeter turun, padahal tidak ada muatan yang pergi?',
+      'Hubungkan baterai 400 V, dengan udara. Berapa celah terkecil tanpa bunga api?',
     ],
   },
 
@@ -32,14 +30,14 @@ export default {
       en: [
         'A capacitor stores charge and energy in an electric field. The simplest kind is two parallel metal plates of area A separated by a small gap d. Connected to a battery of voltage V, one plate collects +Q and the other −Q, and a nearly uniform field E = V/d fills the gap. The ratio of charge to voltage is the capacitance, C = Q/V, measured in farads (F). For parallel plates C = κε₀A/d, where ε₀ = 8.85 × 10⁻¹² F/m is the permittivity of free space and κ (kappa) is the relative permittivity, or dielectric constant, of whatever fills the gap: 1 for vacuum or air, about 3.7 for paper, 5 to 10 for glass, and about 80 for water.',
         'Typical school numbers are tiny. Two plates of 100 cm² (0.01 m²) separated by 1 mm of air give C = 8.85 × 10⁻¹² × 0.01 / 0.001 = 88.5 pF; at 100 V they hold Q = CV = 8.85 nC, about 5.5 × 10¹⁰ electrons. Doubling the area doubles C because there is twice as much room for charge; halving the gap doubles C because the attraction across the gap is stronger so more charge fits at the same voltage. A dielectric raises C by the factor κ: the field polarises its molecules, their surface charge partly cancels the field of the plates, and the battery pushes in κ times more charge to restore V.',
-        'The stored energy is the work done moving charge against the growing voltage: U = ½QV = ½CV² = Q²/(2C). A 88.5 pF capacitor at 100 V holds only 0.44 μJ, which is why real capacitors use very thin dielectrics and huge rolled-up areas. The field cannot be increased without limit: air breaks down at about 3 × 10⁶ V/m (3 kV per mm) and a spark jumps across the gap. The sim shows the field strength and warns when the air limit is passed.',
-        'A capacitor never charges instantly. Through a resistor R the charging current I = (V₀ − V)/R falls as the capacitor voltage V rises, so V approaches V₀ exponentially: V(t) = V₀(1 − e^(−t/RC)). The product τ = RC is the time constant: after one τ the capacitor reaches 63.2% of V₀, after 3τ it reaches 95%, and after 5τ it is within 1% of full. Discharging follows V = V₀e^(−t/RC). With R = 1 MΩ and C = 88.5 pF, τ = 88.5 μs; with a 1000 μF capacitor and 10 kΩ, τ = 10 s. The sim scales its clock so that one τ always takes about one second on screen, whatever its real value.',
+        'The stored energy is the work done moving charge against the growing voltage: U = ½QV = ½CV² = Q²/(2C). A 88.5 pF capacitor at 100 V holds only 0.44 μJ, which is why real capacitors use very thin dielectrics and huge rolled-up areas. The field cannot be increased without limit: air breaks down at about 3 × 10⁶ V/m (3 kV per mm) and a spark jumps across the gap. In the sim, a spark jumps as soon as the air limit is passed.',
+        'A capacitor never charges instantly. Through a resistor R the charging current I = (V₀ − V)/R falls as the capacitor voltage V rises, so V approaches V₀ exponentially: V(t) = V₀(1 − e^(−t/RC)). The product τ = RC is the time constant: after one τ the capacitor reaches 63.2% of V₀, after 3τ it reaches 95%, and after 5τ it is within 1% of full. Discharging follows V = V₀e^(−t/RC). With R = 1 MΩ and C = 88.5 pF, τ = 88.5 μs; with a 1000 μF capacitor and 10 kΩ, τ = 10 s. The sim fits its time axis to R and C, so the curve always looks alike and you have to read the numbers.',
       ],
       id: [
         'Kapasitor menyimpan muatan dan energi dalam medan listrik. Jenis paling sederhana adalah dua keping logam sejajar berluas A yang dipisahkan celah kecil d. Saat dihubungkan ke baterai bertegangan V, satu keping mengumpulkan +Q dan keping lain −Q, dan medan hampir seragam E = V/d mengisi celah. Perbandingan muatan terhadap tegangan disebut kapasitansi, C = Q/V, dalam satuan farad (F). Untuk keping sejajar C = κε₀A/d, dengan ε₀ = 8,85 × 10⁻¹² F/m adalah permitivitas ruang hampa dan κ (kappa) adalah permitivitas relatif, atau tetapan dielektrik, bahan pengisi celah: 1 untuk vakum atau udara, sekitar 3,7 untuk kertas, 5 sampai 10 untuk kaca, dan sekitar 80 untuk air.',
         'Angka khas di sekolah sangat kecil. Dua keping 100 cm² (0,01 m²) yang dipisahkan 1 mm udara menghasilkan C = 8,85 × 10⁻¹² × 0,01 / 0,001 = 88,5 pF; pada 100 V keduanya menyimpan Q = CV = 8,85 nC, sekitar 5,5 × 10¹⁰ elektron. Menggandakan luas menggandakan C karena ruang untuk muatan dua kali lebih banyak; mengecilkan celah menjadi setengah menggandakan C karena tarikan melintasi celah lebih kuat sehingga lebih banyak muatan muat pada tegangan yang sama. Dielektrik menaikkan C sebesar faktor κ: medan mempolarisasi molekulnya, muatan permukaannya sebagian meniadakan medan keping, dan baterai mendorong masuk κ kali lebih banyak muatan untuk memulihkan V.',
-        'Energi tersimpan adalah usaha untuk memindahkan muatan melawan tegangan yang terus naik: U = ½QV = ½CV² = Q²/(2C). Kapasitor 88,5 pF pada 100 V hanya menyimpan 0,44 μJ, itulah sebabnya kapasitor nyata memakai dielektrik sangat tipis dan luas gulungan yang sangat besar. Medan tidak dapat diperbesar tanpa batas: udara tembus pada sekitar 3 × 10⁶ V/m (3 kV per mm) dan percikan melompati celah. Simulasi menampilkan kuat medan dan memberi peringatan saat batas udara dilewati.',
-        'Kapasitor tidak pernah terisi seketika. Melalui resistor R, arus pengisian I = (V₀ − V)/R mengecil ketika tegangan kapasitor V naik, sehingga V mendekati V₀ secara eksponensial: V(t) = V₀(1 − e^(−t/RC)). Hasil kali τ = RC disebut tetapan waktu: setelah satu τ kapasitor mencapai 63,2% dari V₀, setelah 3τ mencapai 95%, dan setelah 5τ sudah dalam 1% dari penuh. Pengosongan mengikuti V = V₀e^(−t/RC). Dengan R = 1 MΩ dan C = 88,5 pF, τ = 88,5 μs; dengan kapasitor 1000 μF dan 10 kΩ, τ = 10 s. Simulasi menyesuaikan jamnya sehingga satu τ selalu memakan waktu sekitar satu detik di layar, berapa pun nilai sebenarnya.',
+        'Energi tersimpan adalah usaha untuk memindahkan muatan melawan tegangan yang terus naik: U = ½QV = ½CV² = Q²/(2C). Kapasitor 88,5 pF pada 100 V hanya menyimpan 0,44 μJ, itulah sebabnya kapasitor nyata memakai dielektrik sangat tipis dan luas gulungan yang sangat besar. Medan tidak dapat diperbesar tanpa batas: udara tembus pada sekitar 3 × 10⁶ V/m (3 kV per mm) dan percikan melompati celah. Di simulasi, bunga api melompat begitu batas udara dilewati.',
+        'Kapasitor tidak pernah terisi seketika. Melalui resistor R, arus pengisian I = (V₀ − V)/R mengecil ketika tegangan kapasitor V naik, sehingga V mendekati V₀ secara eksponensial: V(t) = V₀(1 − e^(−t/RC)). Hasil kali τ = RC disebut tetapan waktu: setelah satu τ kapasitor mencapai 63,2% dari V₀, setelah 3τ mencapai 95%, dan setelah 5τ sudah dalam 1% dari penuh. Pengosongan mengikuti V = V₀e^(−t/RC). Dengan R = 1 MΩ dan C = 88,5 pF, τ = 88,5 μs; dengan kapasitor 1000 μF dan 10 kΩ, τ = 10 s. Simulasi menyesuaikan sumbu waktunya dengan R dan C, jadi kurvanya selalu tampak mirip dan kamu harus membaca angkanya.',
       ],
     },
     figure: {
@@ -170,6 +168,82 @@ export default {
         { q: 'Kapasitor itu dihubungkan ke 12 V. Tentukan Q, E, dan U.', a: 'Q = CV = 1,31 × 10⁻⁹ × 12 = 15,7 nC; E = V/d = 12 / 0,0005 = 2,4 × 10⁴ V/m; U = ½CV² = 0,5 × 1,31 × 10⁻⁹ × 144 = 9,4 × 10⁻⁸ J.' },
         { q: 'Kapasitor 100 μF diisi melalui 47 kΩ dari sumber 9 V. Berapa τ, dan berapa tegangannya setelah 4,7 s?', a: 'τ = RC = 47 000 × 100 × 10⁻⁶ = 4,7 s. Setelah satu τ, V = 9 × (1 − e⁻¹) = 9 × 0,632 = 5,7 V.' },
       ],
+    },
+    quiz: {
+      en: [
+        { q: 'Charge the plates at 100 V, take the battery off and then double the gap to 2.0 mm (air). What does the voltmeter show?', options: [
+          { text: '50 V', why: 'The charge cannot leave, so the voltage rises instead.' },
+          { text: '100 V', why: 'Only a connected battery keeps the voltage at 100 V.' },
+          { text: '200 V', why: 'Yes. The charge stays 8.86 nC, and the plates now need twice the voltage for it.', right: true },
+        ] },
+        { q: '100 V, 100 cm², 1.0 mm, air. With 1 MΩ the plates reach 50 V after about 61 μs. When do they reach it with 2 MΩ?', options: [
+          { text: 'After about 31 μs', why: 'A larger resistor lets less current through.' },
+          { text: 'After about 122 μs', why: 'Yes. Half the current needs twice the time.', right: true },
+          { text: 'Never, it only reaches 25 V', why: 'The resistor changes the time, not the final voltage.' },
+        ] },
+        { q: 'Under some computer keys sit two small plates. How does the computer notice that you press the key?', options: [
+          { text: 'The plates move closer, so they hold more charge at the same voltage.', why: 'Yes. The computer measures this change.', right: true },
+          { text: 'The plates move closer, so they hold less charge at the same voltage.', why: 'Try a gap of 0.5 mm with the battery connected.' },
+          { text: 'Your finger puts new charge on the plates.', why: 'That is not needed. The distance alone changes the charge that they hold.' },
+        ] },
+      ],
+      id: [
+        { q: 'Isi keping pada 100 V, lepas baterainya, lalu jadikan celahnya dua kali, 2,0 mm (udara). Berapa yang ditunjukkan voltmeter?', options: [
+          { text: '50 V', why: 'Muatannya tidak bisa pergi, jadi tegangannya justru naik.' },
+          { text: '100 V', why: 'Hanya baterai yang terhubung yang menjaga tegangan 100 V.' },
+          { text: '200 V', why: 'Benar. Muatannya tetap 8,86 nC, dan keping sekarang memerlukan tegangan dua kali.', right: true },
+        ] },
+        { q: '100 V, 100 cm², 1,0 mm, udara. Dengan 1 MΩ keping mencapai 50 V setelah sekitar 61 μs. Kapan dicapai dengan 2 MΩ?', options: [
+          { text: 'Setelah sekitar 31 μs', why: 'Resistor lebih besar melewatkan arus lebih kecil.' },
+          { text: 'Setelah sekitar 122 μs', why: 'Benar. Setengah arus memerlukan dua kali waktu.', right: true },
+          { text: 'Tidak pernah, hanya mencapai 25 V', why: 'Resistor mengubah waktu, bukan tegangan akhirnya.' },
+        ] },
+        { q: 'Di bawah beberapa tombol komputer ada dua keping kecil. Bagaimana komputer mengetahui bahwa kamu menekan tombolnya?', options: [
+          { text: 'Kepingnya mendekat, jadi menampung lebih banyak muatan pada tegangan yang sama.', why: 'Benar. Komputer mengukur perubahan ini.', right: true },
+          { text: 'Kepingnya mendekat, jadi menampung lebih sedikit muatan pada tegangan yang sama.', why: 'Coba celah 0,5 mm dengan baterai terhubung.' },
+          { text: 'Jarimu menaruh muatan baru pada keping.', why: 'Itu tidak perlu. Jaraknya saja sudah mengubah muatan yang ditampung.' },
+        ] },
+      ],
+    },
+    teacher: {
+      en: {
+        goal: 'Pupils find what decides the charge for each volt, and learn to ask first what is held constant.',
+        time: '60 minutes, or two short lessons (step 5 in the second)',
+        before: 'Show a camera flash or a photo of one. Ask where the energy for the short flash comes from, when a small battery cannot give it so fast.',
+        during: 'Before each change ask: is the battery on or off? Which of the two readings cannot change now?',
+        after: 'Calculate the energy ½QV before and after the gap was doubled with the battery off. It doubles. Ask who did the work: the hand that pulled the plates apart.',
+        answers: [
+          '8.86, 17.72 and 26.58 nC at 100, 200 and 300 V. Always 0.0886 nC per volt, which is 88.6 pF.',
+          '200 cm²: 17.72 nC. Gap 0.5 mm: 17.72 nC. Gap 2.0 mm: 4.43 nC.',
+          'Unknown sheet: 20.36 nC, 2.3 times as much as air. It is polythene.',
+          'Battery off: 100, 200 and 400 V. The charge stays 8.86 nC.',
+          '50 V after about 61 μs with 1 MΩ, 122 μs with 2 MΩ, and 122 μs with 200 cm². This is 0.69 × RC.',
+          'Try this 1: 200 V, or 200 cm², or 0.5 mm.',
+          'Try this 2: it falls to 16.7 V. The glass weakens the field between the plates.',
+          'Try this 3: 0.2 mm. At 0.1 mm the field is 4 million V/m, more than the 3 million that air can stand.',
+        ],
+        listen: '“The capacitor makes charge.” Ask how much charge both plates have together. Charge is only moved from one plate to the other.',
+        oneDevice: 'Split the class: one half predicts the voltmeter, the other half the charge. After each change both halves show their answer with thumbs up, level or down.',
+      },
+      id: {
+        goal: 'Siswa menemukan apa yang menentukan muatan untuk setiap volt, dan belajar bertanya dahulu apa yang dijaga tetap.',
+        time: '60 menit, atau dua pelajaran singkat (langkah 5 di pelajaran kedua)',
+        before: 'Tunjukkan lampu kilat kamera atau fotonya. Tanyakan dari mana energi untuk kilatan singkat itu, padahal baterai kecil tidak bisa memberikannya secepat itu.',
+        during: 'Sebelum setiap perubahan tanyakan: baterainya terhubung atau dilepas? Bacaan mana yang sekarang tidak bisa berubah?',
+        after: 'Hitung energi ½QV sebelum dan sesudah celah dijadikan dua kali dengan baterai dilepas. Energinya dua kali lipat. Tanyakan siapa yang melakukan usaha: tangan yang menarik keping.',
+        answers: [
+          '8,86; 17,72; dan 26,58 nC pada 100, 200, dan 300 V. Selalu 0,0886 nC per volt, yaitu 88,6 pF.',
+          '200 cm²: 17,72 nC. Celah 0,5 mm: 17,72 nC. Celah 2,0 mm: 4,43 nC.',
+          'Lembar tak dikenal: 20,36 nC, 2,3 kali udara. Itu polietilena.',
+          'Baterai dilepas: 100, 200, dan 400 V. Muatannya tetap 8,86 nC.',
+          '50 V setelah sekitar 61 μs dengan 1 MΩ, 122 μs dengan 2 MΩ, dan 122 μs dengan 200 cm². Ini 0,69 × RC.',
+          'Coba ini 1: 200 V, atau 200 cm², atau 0,5 mm.',
+          'Coba ini 2: turun menjadi 16,7 V. Kaca melemahkan medan di antara keping.',
+          'Coba ini 3: 0,2 mm. Pada 0,1 mm medannya 4 juta V/m, lebih dari 3 juta yang bisa ditahan udara.',
+        ],
+        listen: '“Kapasitor membuat muatan.” Tanyakan berapa muatan kedua keping bersama-sama. Muatan hanya dipindahkan dari satu keping ke keping lain.',
+        oneDevice: 'Bagi kelas: separuh meramalkan voltmeter, separuh lagi muatan. Setelah setiap perubahan, kedua kelompok menunjukkan jawabannya dengan ibu jari ke atas, datar, atau ke bawah.',
+      },
     },
   },
 };

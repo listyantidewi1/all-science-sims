@@ -3,8 +3,8 @@ export default {
   subject: 'physics',
   title: { en: 'The Eye and Corrective Lenses', id: 'Mata dan Kacamata' },
   description: {
-    en: 'Look inside an eye as it tries to focus light from an object onto the retina. Stretch or shrink the eyeball to create short-sightedness or long-sightedness and watch the focus land in front of or behind the retina. Then choose a pair of glasses, in dioptres from −6 to +6, until the image is sharp again.',
-    id: 'Lihat ke dalam mata yang berusaha memfokuskan cahaya dari sebuah benda ke retina. Panjangkan atau pendekkan bola mata untuk membuat rabun jauh atau rabun dekat, dan lihat titik fokus jatuh di depan atau di belakang retina. Lalu pilih kacamata, dalam dioptri dari −6 sampai +6, sampai bayangannya tajam kembali.',
+    en: 'Look inside an eye. Make the eyeball too long or too short, see where the rays meet, and find the glasses that bring them together on the retina. Then see what the focus muscles can do for a book at 25 cm, in a young eye and in an older one.',
+    id: 'Lihat ke dalam mata. Buat bola mata terlalu panjang atau terlalu pendek, lihat di mana sinar bertemu, dan temukan kacamata yang mempertemukannya di retina. Lalu lihat apa yang bisa dilakukan otot fokus untuk buku pada jarak 25 cm, pada mata muda dan mata tua.',
   },
   topics: ['optics', 'lenses', 'human body'],
   grade: [8, 9, 10],
