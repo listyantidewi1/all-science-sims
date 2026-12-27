@@ -667,6 +667,9 @@ Dewi warned that other agents might be working on this repo simultaneously and a
 7. PW_CHROMIUM_PATH=/tmp/chromium npm test -- tests/earth-measured-labs-1.spec.js tests/biology-measured-labs-6.spec.js tests/learning-evidence.spec.js --workers=3 built 846 pages and passed all 44 tests in 38.1 s. No full catalog browser run for this documentation resolution.
 8. The resolution commit has ad2fa2b as its first parent and 19a274e as its second. Update only the PR #35 head after checking live refs and matching the Git tree. Verify mergeability and Actions independently. Do not merge the PR into main or publish.
 
+9. GitHub resolution commit [fe88f09](https://github.com/listyantidewi1/all-science-sims/commit/fe88f09f759a512f2fefd70e6ef9716684c5cd9d) matched local 62a33f4 at tree 501ba91e119965a64c1f36ea628bbb0a890576ab. Verified both parents and unchanged refs before a non-forced PR branch update. GitHub then reported #35 open and mergeable against 19a274e with 21 changed files. No changes to main.
+10. The [push](https://github.com/listyantidewi1/all-science-sims/actions/runs/52147403050) and [PR](https://github.com/listyantidewi1/all-science-sims/actions/runs/52147409318) Actions jobs both failed with zero steps. Vercel Preview Comments passed. The local tests above are independent of those checks. This last documentation-only checkpoint records the outcome. Recheck current refs and CI before continuing.
+
 ## Current state and next action • 28 December 2026 WIB
 
 Replace this section when the state changes; keep the batch entries above.
