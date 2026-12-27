@@ -3,25 +3,26 @@
 export default {
   objectives: {
     en: [
-      'Derive a and T from the two free-body equations.',
-      'Verify a = (m₁ − m₂)g/(m₁ + m₂) and T = 2 m₁ m₂ g / (m₁ + m₂).',
-      'See that equal masses give a = 0, T = mg.',
+      'Measure the acceleration of two connected masses from a distance and a time.',
+      'Separate the effect of the difference between the masses from the effect of their total.',
+      'Explain why the force in the string lies between the two weights.',
     ],
     id: [
-      'Menurunkan a dan T dari dua persamaan benda bebas.',
-      'Memverifikasi a = (m₁ − m₂)g/(m₁ + m₂) dan T = 2 m₁ m₂ g / (m₁ + m₂).',
-      'Melihat bahwa massa sama memberi a = 0, T = mg.',
+      'Mengukur percepatan dua massa yang terhubung dari jarak dan waktu.',
+      'Membedakan pengaruh selisih massa dari pengaruh jumlah massa.',
+      'Menjelaskan mengapa gaya pada tali berada di antara kedua berat.',
     ],
-  },  tryThis: {
+  },
+  tryThis: {
     en: [
-      'Equal masses — system is balanced; T = mg.',
-      'm₁ = 2·m₂ — heavier side falls at g/3; T = (4/3)·m₂·g.',
-      'Tiny mass difference — slow acceleration; tension barely above each weight.',
+      'Make one mass twice the other, for example 10 kg and 5 kg. What fraction of g is the acceleration? Try a second pair with the same ratio.',
+      'Set 5.1 kg and 5.0 kg. How long does the fall over 1.5 m take?',
+      'Find two masses that make the system accelerate at more than 9 m/s².',
     ],
     id: [
-      'Massa sama — sistem seimbang; T = mg.',
-      'm₁ = 2·m₂ — sisi lebih berat jatuh g/3; T = (4/3)·m₂·g.',
-      'Selisih massa kecil — percepatan lambat; tegangan sedikit di atas berat masing-masing.',
+      'Buat satu massa dua kali massa lain, misalnya 10 kg dan 5 kg. Berapa bagian dari g percepatannya? Coba pasangan kedua dengan perbandingan yang sama.',
+      'Atur 5,1 kg dan 5,0 kg. Berapa lama massa jatuh sejauh 1,5 m?',
+      'Cari dua massa yang membuat sistem dipercepat lebih dari 9 m/s².',
     ],
   },
 
@@ -31,13 +32,13 @@ export default {
       en: [
         'An Atwood machine is two masses hanging from a string that passes over a pulley. George Atwood built it in 1784 to study motion under gravity at a controllable, slow pace: because the two weights nearly cancel, the system accelerates much more gently than a dropped stone, which made it possible to time with the clocks of the day. The same idea makes it a favourite classroom example of Newton\'s second law applied to two connected bodies.',
         'Each mass feels two forces: its weight pulling down and the string tension T pulling up. If the pulley is massless and frictionless and the string is light and does not stretch, the tension is the same on both sides and both masses move with the same acceleration a, one down and the other up. Newton\'s second law for the heavier mass gives m1·g − T = m1·a, and for the lighter one T − m2·g = m2·a. Adding the two equations eliminates T: a = (m1 − m2)·g / (m1 + m2). The difference of the weights is the net force, and the sum of the masses is what must be accelerated. Substituting back gives T = 2·m1·m2·g / (m1 + m2).',
-        'The simulation shows both masses hanging from a pulley and lets you set m1 and m2 from 0.5 to 15 kg with g = 9.8 m/s². It computes a and T from the formulas above, moves the masses with that constant acceleration, and prints a, T, the two weights and the current speed. Notice that when the masses differ, the tension sits between the two weights: less than the heavier weight, so that mass accelerates downward, and more than the lighter weight, so that one accelerates upward. Equal masses give a = 0 and T = mg; the system stays at rest wherever it is, because nothing is pulling it either way.',
+        'The simulation shows both masses hanging from a pulley and lets you set m1 and m2 from 0.5 to 15 kg with g = 9.8 m/s². It starts them from rest and shows the time, the distance, the speed and the force in the string. From the time and the distance you can work out the acceleration yourself, a = 2s/t². When the masses differ, the tension sits between the two weights: less than the heavier weight, so that mass accelerates downward, and more than the lighter weight, so that one accelerates upward. Equal masses give a = 0 and T = mg; the system stays at rest wherever it is, because nothing is pulling it either way.',
         'The sim is the idealized textbook version. It ignores the pulley\'s mass and bearing friction, which in a real machine make the acceleration smaller than the formula predicts and make the tensions on the two sides differ. It also ignores the mass of the string and air resistance. The string has a finite length, so when one mass has moved 1.5 m the sim simply stops it; a real machine would also stop when a mass hits the floor or the pulley. Changing a slider resets the masses to their starting positions.',
       ],
       id: [
         'Mesin Atwood adalah dua massa yang digantung pada tali yang melewati sebuah katrol. George Atwood membuatnya pada 1784 untuk mempelajari gerak akibat gravitasi dengan laju yang lambat dan terkendali: karena kedua berat hampir saling meniadakan, sistem ini dipercepat jauh lebih lembut daripada batu yang dijatuhkan, sehingga bisa diukur waktunya dengan jam pada zaman itu. Gagasan yang sama menjadikannya contoh favorit di kelas untuk hukum kedua Newton pada dua benda yang terhubung.',
         'Setiap massa mengalami dua gaya: beratnya yang menarik ke bawah dan tegangan tali T yang menarik ke atas. Jika katrol tak bermassa dan tanpa gesekan serta tali ringan dan tidak mulur, tegangannya sama di kedua sisi dan kedua massa bergerak dengan percepatan a yang sama, satu ke bawah dan satu ke atas. Hukum kedua Newton untuk massa yang lebih berat memberi m1·g − T = m1·a, dan untuk yang lebih ringan T − m2·g = m2·a. Menjumlahkan kedua persamaan menghilangkan T: a = (m1 − m2)·g / (m1 + m2). Selisih berat adalah gaya total, dan jumlah massa adalah yang harus dipercepat. Substitusi kembali memberi T = 2·m1·m2·g / (m1 + m2).',
-        'Simulasi menampilkan kedua massa yang menggantung pada katrol dan membolehkan kamu mengatur m1 dan m2 dari 0,5 sampai 15 kg dengan g = 9,8 m/s². Sim menghitung a dan T dari rumus di atas, menggerakkan massa dengan percepatan tetap itu, dan mencetak a, T, kedua berat, serta kecepatan saat ini. Perhatikan bahwa ketika massanya berbeda, tegangan berada di antara kedua berat: lebih kecil dari berat yang lebih besar, sehingga massa itu dipercepat ke bawah, dan lebih besar dari berat yang lebih kecil, sehingga massa itu dipercepat ke atas. Massa yang sama memberi a = 0 dan T = mg; sistem tetap diam di mana pun posisinya, karena tidak ada yang menariknya ke salah satu arah.',
+        'Simulasi menampilkan kedua massa yang menggantung pada katrol dan membolehkan kamu mengatur m1 dan m2 dari 0,5 sampai 15 kg dengan g = 9,8 m/s². Sim melepaskan keduanya dari keadaan diam dan menampilkan waktu, jarak, kelajuan, serta gaya pada tali. Dari waktu dan jarak kamu bisa menghitung sendiri percepatannya, a = 2s/t². Ketika massanya berbeda, tegangan berada di antara kedua berat: lebih kecil dari berat yang lebih besar, sehingga massa itu dipercepat ke bawah, dan lebih besar dari berat yang lebih kecil, sehingga massa itu dipercepat ke atas. Massa yang sama memberi a = 0 dan T = mg; sistem tetap diam di mana pun posisinya, karena tidak ada yang menariknya ke salah satu arah.',
         'Sim ini adalah versi ideal seperti di buku teks. Ia mengabaikan massa katrol dan gesekan porosnya, yang pada mesin sungguhan membuat percepatan lebih kecil dari prediksi rumus dan membuat tegangan di kedua sisi berbeda. Ia juga mengabaikan massa tali dan hambatan udara. Talinya berhingga, jadi ketika satu massa telah bergerak 1,5 m sim menghentikannya begitu saja; mesin sungguhan juga berhenti ketika massa menyentuh lantai atau katrol. Mengubah slider mengembalikan massa ke posisi awalnya.',
       ],
     },
@@ -148,15 +149,85 @@ export default {
     },
     questions: {
       en: [
-        { q: 'Set m1 = 6 kg and m2 = 4 kg. Predict a and T before reading them off the sim.', a: 'a = (6 − 4)·9.8 / (6 + 4) = 1.96 m/s². T = 2·6·4·9.8 / 10 = 47.04 N, which lies between m2·g = 39.2 N and m1·g = 58.8 N, as it must.' },
-        { q: 'Why does the "Tiny diff" preset (5.1 kg and 5 kg) accelerate so slowly, even though both masses are fairly large?', a: 'The net force is only the difference of the weights, (5.1 − 5)·9.8 ≈ 0.98 N, but it has to accelerate the whole 10.1 kg. So a ≈ 0.097 m/s², about 1% of g. Large total mass with a small difference is exactly what Atwood wanted for slow, measurable motion.' },
-        { q: 'A real Atwood machine with the same masses as the "2:1" preset is found to accelerate at less than g/3. Give two reasons.', a: 'The pulley has mass, so part of the net force goes into spinning it, and bearing friction opposes the motion. Both reduce a below (m1 − m2)·g / (m1 + m2); the sim ignores them.' },
+        { q: 'Set m1 = 6 kg and m2 = 4 kg. Work out a and T before you measure them in the sim.', a: 'a = (6 − 4)·9.8 / (6 + 4) = 1.96 m/s². T = 2·6·4·9.8 / 10 = 47.04 N, which lies between m2·g = 39.2 N and m1·g = 58.8 N, as it must.' },
+        { q: 'Why do masses of 5.1 kg and 5 kg accelerate so slowly, even though both masses are fairly large?', a: 'The net force is only the difference of the weights, (5.1 − 5)·9.8 ≈ 0.98 N, but it has to accelerate the whole 10.1 kg. So a ≈ 0.097 m/s², about 1% of g. Large total mass with a small difference is exactly what Atwood wanted for slow, measurable motion.' },
+        { q: 'A real Atwood machine with masses of 10 kg and 5 kg is found to accelerate at less than g/3. Give two reasons.', a: 'The pulley has mass, so part of the net force goes into spinning it, and bearing friction opposes the motion. Both reduce a below (m1 − m2)·g / (m1 + m2); the sim ignores them.' },
       ],
       id: [
-        { q: 'Atur m1 = 6 kg dan m2 = 4 kg. Prediksi a dan T sebelum membacanya di sim.', a: 'a = (6 − 4)·9,8 / (6 + 4) = 1,96 m/s². T = 2·6·4·9,8 / 10 = 47,04 N, yang berada di antara m2·g = 39,2 N dan m1·g = 58,8 N, seperti seharusnya.' },
-        { q: 'Mengapa preset "Tiny diff" (5,1 kg dan 5 kg) dipercepat begitu lambat, padahal kedua massanya cukup besar?', a: 'Gaya totalnya hanya selisih berat, (5,1 − 5)·9,8 ≈ 0,98 N, tetapi harus mempercepat seluruh 10,1 kg. Jadi a ≈ 0,097 m/s², sekitar 1% dari g. Massa total besar dengan selisih kecil persis yang diinginkan Atwood untuk gerak lambat yang bisa diukur.' },
-        { q: 'Mesin Atwood sungguhan dengan massa seperti preset "2:1" ternyata dipercepat kurang dari g/3. Berikan dua alasan.', a: 'Katrol bermassa, sehingga sebagian gaya total dipakai untuk memutarnya, dan gesekan poros melawan gerak. Keduanya membuat a lebih kecil dari (m1 − m2)·g / (m1 + m2); sim mengabaikan keduanya.' },
+        { q: 'Atur m1 = 6 kg dan m2 = 4 kg. Hitung a dan T sebelum mengukurnya di sim.', a: 'a = (6 − 4)·9,8 / (6 + 4) = 1,96 m/s². T = 2·6·4·9,8 / 10 = 47,04 N, yang berada di antara m2·g = 39,2 N dan m1·g = 58,8 N, seperti seharusnya.' },
+        { q: 'Mengapa massa 5,1 kg dan 5 kg dipercepat begitu lambat, padahal kedua massanya cukup besar?', a: 'Gaya totalnya hanya selisih berat, (5,1 − 5)·9,8 ≈ 0,98 N, tetapi harus mempercepat seluruh 10,1 kg. Jadi a ≈ 0,097 m/s², sekitar 1% dari g. Massa total besar dengan selisih kecil persis yang diinginkan Atwood untuk gerak lambat yang bisa diukur.' },
+        { q: 'Mesin Atwood sungguhan dengan massa 10 kg dan 5 kg ternyata dipercepat kurang dari g/3. Berikan dua alasan.', a: 'Katrol bermassa, sehingga sebagian gaya total dipakai untuk memutarnya, dan gesekan poros melawan gerak. Keduanya membuat a lebih kecil dari (m1 − m2)·g / (m1 + m2); sim mengabaikan keduanya.' },
       ],
+    },
+    quiz: {
+      en: [
+        { q: 'Set 8 kg and 2 kg. Play and read the force in the string. What do you find?', options: [
+          { text: '19.6 N', why: 'That is the weight of 2 kg. With this force the light mass would not speed up.' },
+          { text: '31.4 N', why: 'Yes. It is more than the 19.6 N of the light side and less than the 78.4 N of the heavy side.', right: true },
+          { text: '98.0 N', why: 'That is the weight of both together. Then both would speed upwards.' },
+        ] },
+        { q: 'You add 5 kg to each side of a machine with 3 kg and 1 kg. What happens to the acceleration?', options: [
+          { text: 'It stays the same, because the difference is still 2 kg.', why: 'The net force is the same, but it now has to move 14 kg instead of 4 kg.' },
+          { text: 'It becomes larger, because there is more weight.', why: 'The added weights balance each other. Only the mass to be moved grows.' },
+          { text: 'It becomes smaller.', why: 'Yes. The same net force moves more mass, so 4.9 m/s² becomes 1.4 m/s².', right: true },
+        ] },
+        { q: 'A lift of 1000 kg hangs on a cable with a counterweight of 1000 kg on the other side. What does the motor have to do to keep the lift moving at a steady speed, apart from friction?', options: [
+          { text: 'Nothing. The two weights balance.', why: 'Yes. With equal masses the net force is zero, and a steady speed needs no net force.', right: true },
+          { text: 'Carry the full weight of the lift, 9800 N.', why: 'The counterweight already does that.' },
+          { text: 'Pull harder the faster the lift moves.', why: 'Without friction, only a change of speed needs a net force.' },
+        ] },
+      ],
+      id: [
+        { q: 'Atur 8 kg dan 2 kg. Putar lalu baca gaya pada tali. Berapa hasilnya?', options: [
+          { text: '19,6 N', why: 'Itu berat 2 kg. Dengan gaya ini massa yang ringan tidak akan bertambah cepat.' },
+          { text: '31,4 N', why: 'Benar. Lebih besar dari 19,6 N di sisi ringan dan lebih kecil dari 78,4 N di sisi berat.', right: true },
+          { text: '98,0 N', why: 'Itu berat keduanya bersama. Kalau begitu keduanya akan dipercepat ke atas.' },
+        ] },
+        { q: 'Kamu menambah 5 kg di tiap sisi mesin dengan 3 kg dan 1 kg. Apa yang terjadi pada percepatannya?', options: [
+          { text: 'Tetap sama, karena selisihnya masih 2 kg.', why: 'Gaya totalnya sama, tetapi kini harus menggerakkan 14 kg, bukan 4 kg.' },
+          { text: 'Menjadi lebih besar, karena beratnya bertambah.', why: 'Berat tambahannya saling mengimbangi. Hanya massa yang harus digerakkan yang bertambah.' },
+          { text: 'Menjadi lebih kecil.', why: 'Benar. Gaya total yang sama menggerakkan massa lebih besar, jadi 4,9 m/s² menjadi 1,4 m/s².', right: true },
+        ] },
+        { q: 'Lift 1000 kg tergantung pada kabel dengan pemberat 1000 kg di sisi lain. Apa yang harus dilakukan motor agar lift bergerak dengan kelajuan tetap, selain mengatasi gesekan?', options: [
+          { text: 'Tidak ada. Kedua berat saling mengimbangi.', why: 'Benar. Dengan massa yang sama gaya totalnya nol, dan kelajuan tetap tidak memerlukan gaya total.', right: true },
+          { text: 'Menahan seluruh berat lift, 9800 N.', why: 'Pemberat sudah melakukannya.' },
+          { text: 'Menarik makin kuat jika lift makin cepat.', why: 'Tanpa gesekan, hanya perubahan kelajuan yang memerlukan gaya total.' },
+        ] },
+      ],
+    },
+    teacher: {
+      en: {
+        goal: 'Pupils see that the difference between the weights drives the motion and that the total mass resists it.',
+        time: '30 minutes',
+        before: 'Hold up two equal bottles on a string over a smooth bar. Ask what happens if you pour a little water from one into the other. Let everyone predict the force in the string as well.',
+        during: 'Check that the total really stays at 10 kg in the first series. In the second series only the difference stays the same.',
+        after: 'Let pupils draw the forces on each mass for the 6 kg and 4 kg row and check Newton’s second law on both sides with the measured numbers.',
+        answers: [
+          'With a total of 10 kg, differences of 0, 2, 4, 6 and 8 kg give 0, 1.96, 3.92, 5.88 and 7.84 m/s². The graph is a straight line through the origin.',
+          'The force in the string is then 49.0, 47.0, 41.2, 31.4 and 17.6 N. It falls as the masses become less equal.',
+          'With a difference of 2 kg, 3 and 1 kg give 4.90 m/s² and 13 and 11 kg give 0.82 m/s².',
+          'Check for 6 and 4 kg: 58.8 − 47.0 = 11.8 N on 6 kg, and 47.0 − 39.2 = 7.8 N on 4 kg. Both give 1.96 m/s².',
+          'Try this: 2 to 1 gives g/3 = 3.27 m/s² for every such pair. The masses 5.1 and 5.0 kg need 5.56 s. For more than 9 m/s² use for example 15 kg and 0.5 kg (9.17 m/s²).',
+        ],
+        listen: '“The string carries both weights.” Ask what the light mass would do if the string pulled with that much force.',
+        oneDevice: 'Half of the class watches the left mass and the other half the right one. Each half says whether the net force on its mass points up or down.',
+      },
+      id: {
+        goal: 'Siswa melihat bahwa selisih berat menggerakkan sistem dan jumlah massa melawan perubahan geraknya.',
+        time: '30 menit',
+        before: 'Gantungkan dua botol yang sama pada tali di atas batang licin. Tanyakan apa yang terjadi jika sedikit air dituang dari satu botol ke botol lain. Minta semua siswa menduga gaya pada tali juga.',
+        during: 'Pastikan jumlahnya benar-benar tetap 10 kg pada rangkaian pertama. Pada rangkaian kedua hanya selisihnya yang tetap.',
+        after: 'Minta siswa menggambar gaya pada tiap massa untuk baris 6 kg dan 4 kg, lalu memeriksa hukum kedua Newton di kedua sisi dengan angka hasil pengukuran.',
+        answers: [
+          'Dengan jumlah 10 kg, selisih 0, 2, 4, 6, dan 8 kg memberi 0; 1,96; 3,92; 5,88; dan 7,84 m/s². Grafiknya garis lurus melalui titik asal.',
+          'Gaya pada tali berturut-turut 49,0; 47,0; 41,2; 31,4; dan 17,6 N. Nilainya turun saat kedua massa makin berbeda.',
+          'Dengan selisih 2 kg, 3 dan 1 kg memberi 4,90 m/s², sedangkan 13 dan 11 kg memberi 0,82 m/s².',
+          'Periksa untuk 6 dan 4 kg: 58,8 − 47,0 = 11,8 N pada 6 kg, dan 47,0 − 39,2 = 7,8 N pada 4 kg. Keduanya memberi 1,96 m/s².',
+          'Coba ini: perbandingan 2 banding 1 memberi g/3 = 3,27 m/s² untuk setiap pasangan. Massa 5,1 dan 5,0 kg memerlukan 5,56 s. Untuk lebih dari 9 m/s² gunakan misalnya 15 kg dan 0,5 kg (9,17 m/s²).',
+        ],
+        listen: '“Tali menahan kedua berat.” Tanyakan apa yang terjadi pada massa yang ringan jika tali menarik sekuat itu.',
+        oneDevice: 'Setengah kelas mengamati massa kiri dan setengah lainnya massa kanan. Tiap kelompok menyebutkan apakah gaya total pada massanya ke atas atau ke bawah.',
+      },
     },
   },
 };

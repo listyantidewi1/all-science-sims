@@ -1,9 +1,9 @@
 import { createCanvas, loop } from '../../../lib/canvas.js';
 import { slider, button, select, row } from '../../../lib/controls.js';
 import { labPanel } from '../../../lib/lab.js';
-import { getLocale } from '../../../i18n/index.js';
+import { num, tr } from '../../../i18n/index.js';
 
-const T = (en, id) => (getLocale() === 'id' ? id : en);
+const T = (en, id) => tr({ en, id });
 const MONO = 'ui-monospace, Menlo, Consolas, monospace';
 const SANS = 'system-ui, -apple-system, Roboto, sans-serif';
 const TMAX = 20;       // s, length of one run
@@ -30,12 +30,22 @@ export function mount(rootEl) {
   const ctrlPanel = document.createElement('div'); ctrlPanel.className = 'sim-controls'; rootEl.appendChild(ctrlPanel);
   const cv = createCanvas(canvasWrap, { aspect: 16 / 9 });
 
-  const p = { v: 8, preset: 'manual', target: 'none' };
-  const st = { running: false, t: 0, x: 0, v: 8, hist: [], nextSample: 0, marks: [], errSum: 0, errN: 0, sampleAcc: 0 };
-  const fmt = (v, dp) => (getLocale() === 'id' ? v.toFixed(dp).replace('.', ',') : v.toFixed(dp));
+  const p = { v: 8, preset: 'manual', target: 'none', a: 4, b: 10 };
+  const st = { running: false, t: 0, x: 0, v: 8, hist: [], errSum: 0, errN: 0, sampleAcc: 0 };
+  const fmt = (v, dp) => num(Number(v.toFixed(dp)) || 0, dp); // no "-0"
+  // Position and velocity at time t, read from the finished part of the run; nothing for a time that has not come yet.
+  function at(t) {
+    if (t > st.t + 1e-6) return null;
+    const i = st.hist.findIndex((q) => q.t >= t), b = st.hist[i], a = st.hist[i - 1];
+    if (!b) return { t, x: st.x, v: st.v };
+    if (!a || b.t - a.t < 1e-9) return { t, x: b.x, v: b.v };
+    const k = (t - a.t) / (b.t - a.t);
+    return { t, x: a.x + k * (b.x - a.x), v: a.v + k * (b.v - a.v) };
+  }
+  const marks = () => [p.a, p.b].map(at);
 
   function reset() {
-    st.running = false; st.t = 0; st.x = 0; st.marks = []; st.errSum = 0; st.errN = 0; st.sampleAcc = 0;
+    st.running = false; st.t = 0; st.x = 0; st.errSum = 0; st.errN = 0; st.sampleAcc = 0;
     st.v = p.preset === 'manual' ? p.v : PRESETS[p.preset](0);
     st.hist = [{ t: 0, x: 0, v: st.v }];
     startBtn.label = T('Start', 'Mulai');
@@ -122,11 +132,13 @@ export function mount(rootEl) {
     ctx.restore();
     // readout line
     ctx.fillStyle = '#e2e8f0'; ctx.font = `${fs}px ${MONO}`; ctx.textAlign = 'left';
-    ctx.fillText(`t = ${fmt(st.t, 1)} s    x = ${fmt(st.x, 1)} m    v = ${fmt(st.v, 1)} m/s`, rx0, H * 0.08);
+    ctx.fillText(`t = ${fmt(st.t, 1)} s    x = ${fmt(st.x, 1)} m    v = ${fmt(st.v, 1)} m/s`, rx0, H * 0.06);
+    ctx.fillStyle = '#f472b6';
+    ctx.fillText(marks().map((m, i) => (m ? `${'AB'[i]}: ${fmt(m.t, 1)} s, ${fmt(m.x, 1)} m` : '')).filter(Boolean).join('    '), rx0, H * 0.06 + fs * 1.4);
     if (p.target !== 'none') {
       const sc = score();
       ctx.fillStyle = '#fbbf24'; ctx.textAlign = 'left';
-      ctx.fillText(`${T(TARGETS[p.target].en, TARGETS[p.target].id)}  ${sc == null ? '' : `${T('match', 'kecocokan')} ${fmt(sc, 0)}%`}`, rx0, H * 0.08 + fs * 1.4);
+      ctx.fillText(`${T(TARGETS[p.target].en, TARGETS[p.target].id)}  ${sc == null ? '' : `${T('match', 'kecocokan')} ${fmt(sc, 0)}%`}`, rx0, H * 0.06 + fs * 2.8);
     }
 
     // ---- speedometer ----
@@ -159,7 +171,8 @@ export function mount(rootEl) {
     const y0v = Y2(0);
     for (let i = 1; i < st.hist.length; i++) {
       const a = st.hist[i - 1], b = st.hist[i];
-      ctx.fillStyle = a.v >= 0 ? 'rgba(56,189,248,0.3)' : 'rgba(248,113,113,0.35)';
+      const between = a.t >= Math.min(p.a, p.b) - 1e-6 && b.t <= Math.max(p.a, p.b) + 1e-6;
+      ctx.fillStyle = a.v >= 0 ? `rgba(56,189,248,${between ? 0.5 : 0.18})` : `rgba(248,113,113,${between ? 0.55 : 0.2})`;
       ctx.fillRect(X2(a.t), Math.min(y0v, Y2(a.v)), Math.max(1, X2(b.t) - X2(a.t)), Math.abs(Y2(a.v) - y0v));
     }
     // v–t line (step-wise: v held over each sample)
@@ -173,25 +186,17 @@ export function mount(rootEl) {
     // current points
     ctx.fillStyle = '#34d399'; ctx.beginPath(); ctx.arc(X1(st.t), Y1(st.x), 4, 0, Math.PI * 2); ctx.fill();
     ctx.fillStyle = '#38bdf8'; ctx.beginPath(); ctx.arc(X2(st.t), Y2(st.v), 4, 0, Math.PI * 2); ctx.fill();
-    // marks and the segment slope
-    ctx.font = `${fs * 0.85}px ${MONO}`;
-    st.marks.forEach((m, i) => {
-      ctx.fillStyle = '#f472b6'; ctx.beginPath(); ctx.arc(X1(m.t), Y1(m.x), 5, 0, Math.PI * 2); ctx.fill();
-      ctx.textAlign = 'left'; ctx.fillText(i === 0 ? 'A' : 'B', X1(m.t) + 7, Y1(m.x) - 6);
-      ctx.strokeStyle = 'rgba(244,114,182,0.6)'; ctx.setLineDash([3, 3]); ctx.lineWidth = 1;
-      ctx.beginPath(); ctx.moveTo(X2(m.t), g2.y); ctx.lineTo(X2(m.t), g2.y + g2.h); ctx.stroke(); ctx.setLineDash([]);
+    // the two moments that the student compares
+    ctx.font = `bold ${fs}px ${MONO}`;
+    marks().forEach((m, i) => {
+      if (!m) return;
+      ctx.fillStyle = '#f472b6'; ctx.strokeStyle = 'rgba(244,114,182,0.7)'; ctx.setLineDash([3, 3]); ctx.lineWidth = 1;
+      for (const [X0, g] of [[X1(m.t), g1], [X2(m.t), g2]]) { ctx.beginPath(); ctx.moveTo(X0, g.y); ctx.lineTo(X0, g.y + g.h); ctx.stroke(); }
+      ctx.setLineDash([]);
+      ctx.beginPath(); ctx.arc(X1(m.t), Y1(m.x), 5, 0, Math.PI * 2); ctx.fill();
+      ctx.textAlign = 'center';
+      for (const X0 of [X1(m.t), X2(m.t)]) ctx.fillText('AB'[i], X0, g1.y + fs * 1.1);
     });
-    if (st.marks.length === 2) {
-      const [A, B] = st.marks, dt = B.t - A.t, dx = B.x - A.x;
-      ctx.strokeStyle = '#f472b6'; ctx.lineWidth = 1.5;
-      ctx.beginPath(); ctx.moveTo(X1(A.t), Y1(A.x)); ctx.lineTo(X1(B.t), Y1(A.x)); ctx.lineTo(X1(B.t), Y1(B.x)); ctx.stroke();
-      ctx.fillStyle = '#f472b6'; ctx.textAlign = 'left';
-      const slope = Math.abs(dt) > 1e-6 ? dx / dt : 0;
-      ctx.fillText(W < 640 ? `Δx/Δt = ${fmt(dx, 1)}/${fmt(dt, 1)} = ${fmt(slope, 1)} m/s` : `${T('slope', 'kemiringan')} = Δx/Δt = ${fmt(dx, 1)}/${fmt(dt, 1)} = ${fmt(slope, 1)} m/s`, g1.x + 4, g1.y + fs * 1.1);
-    }
-    // area readout
-    ctx.fillStyle = '#38bdf8'; ctx.textAlign = 'left'; ctx.font = `${fs * 0.85}px ${MONO}`;
-    ctx.fillText(W < 640 ? `${T('area', 'luas')} = ${fmt(st.x, 1)} m = Δx` : `${T('shaded area', 'luas arsiran')} = Σ v·Δt = ${fmt(st.x, 1)} m = Δx`, g2.x + 4, g2.y + fs * 1.1);
     ctx.textAlign = 'left';
   }
 
@@ -229,37 +234,39 @@ export function mount(rootEl) {
     st.running = !st.running;
     startBtn.label = st.running ? T('Pause', 'Jeda') : T('Start', 'Mulai');
   } });
-  const resetBtn = button({ label: 'Reset', onClick: reset });
-  const markBtn = button({ label: T('Mark point (A, B)', 'Tandai titik (A, B)'), onClick: () => {
-    if (st.marks.length >= 2) st.marks = [];
-    st.marks.push({ t: st.t, x: st.x, v: st.v });
-  } });
-  ctrlPanel.append(vS.el, presetSel.el, targetSel.el, row(startBtn, resetBtn, markBtn));
+  const resetBtn = button({ label: T('Reset', 'Ulangi'), onClick: reset });
+  const time = (key, en, id) => slider({ label: T(en, id), key: `time-${key}`, min: 0, max: TMAX, step: 0.5, value: p[key], format: (v) => `${v.toFixed(1)} s`, onInput: (v) => { p[key] = v; } });
+  const aS = time('a', 'Moment A on the graphs', 'Saat A pada grafik'), bS = time('b', 'Moment B on the graphs', 'Saat B pada grafik');
+  ctrlPanel.append(vS.el, presetSel.el, targetSel.el, row(startBtn, resetBtn), aS.el, bS.el);
 
   const lab = labPanel({
-    title: 'Lab — slope of x–t = velocity',
-    filename: 'motion-graphs-data.csv',
+    title: T('Read a journey from its graphs', 'Baca perjalanan dari grafiknya'),
+    filename: 'motion-graphs.csv',
     columns: [
-      { key: 'segment', label: 'Segment (s)' },
-      { key: 'dx', label: 'Δx (m)', format: (v) => v.toFixed(1) },
-      { key: 'dt', label: 'Δt (s)', format: (v) => v.toFixed(1) },
-      { key: 'slope', label: 'Δx/Δt (m/s)', format: (v) => v.toFixed(2) },
-      { key: 'vEnd', label: 'speedometer at B (m/s)', format: (v) => v.toFixed(1) },
+      { key: 'drive', label: T('Drive', 'Cara mengemudi') },
+      { key: 'tA', label: T('Time A (s)', 'Waktu A (s)'), format: (v) => v.toFixed(1) },
+      { key: 'xA', label: T('Position A (m)', 'Posisi A (m)'), format: (v) => v.toFixed(1) },
+      { key: 'vA', label: T('Velocity A (m/s)', 'Kecepatan A (m/s)'), format: (v) => v.toFixed(1) },
+      { key: 'tB', label: T('Time B (s)', 'Waktu B (s)'), format: (v) => v.toFixed(1) },
+      { key: 'xB', label: T('Position B (m)', 'Posisi B (m)'), format: (v) => v.toFixed(1) },
+      { key: 'vB', label: T('Velocity B (m/s)', 'Kecepatan B (m/s)'), format: (v) => v.toFixed(1) },
     ],
+    graph: { x: 'tB', y: 'xB' },
     procedure: [
-      'Choose "Constant speed 8 m/s" and Start. Press Mark point at about 2 s and again at about 10 s. Record.',
-      'Compare Δx/Δt with the speedometer. Then check: is the shaded area under v–t equal to x?',
-      'Choose "Speeding up". Mark a segment near the start and record; then a segment near the end. Which slope is bigger?',
-      'Choose "Stop and go". Mark A and B inside a flat part of x–t. What is the slope?',
-      'Pick a Match-the-graph target and drive with the slider. Try to score above 80%.',
+      T('Choose “Constant speed 8 m/s” and let the car drive for 20 s. Record with A at 4 s and B at 10 s.', 'Pilih “Kelajuan tetap 8 m/s” dan biarkan mobil melaju 20 s. Catat dengan A pada 4 s dan B pada 10 s.'),
+      T('Choose “Speeding up” and drive for 20 s. Record from 2 to 4 s, and from 16 to 18 s.', 'Pilih “Makin cepat” dan jalankan 20 s. Catat dari 2 sampai 4 s, dan dari 16 sampai 18 s.'),
+      T('Work out (position B − position A) ÷ (time B − time A) for each row. Compare it with the velocities.', 'Hitung (posisi B − posisi A) ÷ (waktu B − waktu A) untuk setiap baris. Bandingkan dengan kecepatannya.'),
+      T('Choose “Stop and go”. Find two moments with the same position, and record.', 'Pilih “Jalan–berhenti”. Cari dua saat dengan posisi yang sama, lalu catat.'),
+      T('Count the squares of the brighter area between A and B in the right graph. One square is 5 m/s × 5 s = 25 m. Compare it with the distance from A to B.', 'Hitung kotak daerah yang lebih terang di antara A dan B pada grafik kanan. Satu kotak adalah 5 m/s × 5 s = 25 m. Bandingkan dengan jarak dari A ke B.'),
     ],
-    predict: 'For a car speeding up, how will the x–t graph look: straight, curving upward, or curving downward?',
+    predict: T('A car starts from rest and drives faster and faster. Draw its position graph: is it straight, does it bend upwards, or does it bend downwards?', 'Mobil mulai dari diam dan melaju makin cepat. Gambarlah grafik posisinya: lurus, melengkung ke atas, atau melengkung ke bawah?'),
+    conclude: T('What does the steepness of the position graph tell you, and what does the area under the velocity graph tell you?', 'Apa yang ditunjukkan oleh kecuraman grafik posisi, dan apa yang ditunjukkan oleh luas di bawah grafik kecepatan?'),
     source: () => {
-      if (st.marks.length < 2) return null;
-      const [A, B] = st.marks;
-      const dt = B.t - A.t, dx = B.x - A.x;
-      if (Math.abs(dt) < 1e-6) return null;
-      return { segment: `${A.t.toFixed(1)}–${B.t.toFixed(1)}`, dx, dt, slope: dx / dt, vEnd: B.v };
+      const [A, B] = marks();
+      if (!A || !B) throw new Error(T('Let the car drive past A and B first', 'Biarkan mobil melewati A dan B dahulu'));
+      if (A.t >= B.t) throw new Error(T('B must be later than A', 'B harus lebih lambat daripada A'));
+      const drive = { manual: T('manual', 'manual'), constant: T('constant', 'tetap'), speeding: T('speeding up', 'makin cepat'), slowing: T('slowing down', 'melambat'), stopgo: T('stop and go', 'jalan–berhenti') }[p.preset];
+      return { drive, tA: A.t, xA: A.x, vA: A.v, tB: B.t, xB: B.x, vB: B.v };
     },
   });
   ctrlPanel.appendChild(lab.el);

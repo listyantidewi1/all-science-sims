@@ -1,6 +1,6 @@
 # All-Science Sims — working hand-off
 
-> **Start here, 27 December 2026 WIB** — The work of drafts #19 and #20 continues on claude/project-thread-y0zzgo, in one pull request to main that contains both. Continue there, not on the older branches. Read the last entries of this file and [the roadmap](docs/learning-roadmap.md), and check the live refs before editing. Do not merge or publish without Dewi.
+> **Start here, 27 December 2026 WIB** — Drafts #19 and #20 reached main in #21. The work continues on claude/project-thread-y0zzgo, with one pull request to main per batch. Continue there, not on the older branches. Read the last entries of this file and [the roadmap](docs/learning-roadmap.md), and check the live refs before editing. Do not merge or publish without Dewi.
 
 This is the living hand-off for Dewi (project owner) and any assistant who takes over. Update it **on the working branch after each small task, test attempt, discovered blocker, and change of direction**. Include the branch/base, files changed, actual commands and results (including failed attempts), decisions, and the next concrete action. Preserve older entries; do not assert an unrun test passed. If a task is interrupted, leave the current work and a clear stopping point here.
 
@@ -414,3 +414,27 @@ Dewi warned that other agents might be working on this repo simultaneously and a
 4. Added bilingual labs, quizzes and teacher notes. The numbers in them were computed with the models and compared with exact results in tests/physics-investigations.spec.js. Corrected a leftover "50 pixels" in the Magnetic Field self-check.
 5. Counts are now 122 lessons with lab, quiz and teacher notes, 176 labs without quiz or notes, and 109 without a dedicated lab. Physics has 35, 36 and 0.
 6. Still open, as before: review by a teacher and a health professional, real phones, trials with pupils, and GitHub Actions, which stop at the account's billing lock.
+
+### Physics labs, batch 1: Springs, Doppler, Snell, Inclined Plane, Atwood
+
+1. Dewi approved the 36 physics labs without quiz or teacher notes. This batch does five; 31 remain (`node scripts/learning-queue.mjs physics`).
+2. Faults found. Springs: the damping ignored the mass, a step asked for k = 32 on a slider that ends at 30, and the lab copied T from the formula. Doppler: the pitch used the place of the source now instead of when the sound was sent, and jumped before the sound could arrive; speeds were pixels per second. Snell: the arc of the angle of incidence was drawn on the wrong side, the slider did not follow the ray, and the picture blocked scrolling on phones. Inclined Plane: a block at the bottom recorded an acceleration of 0, and the text called an angle "tan θ". Atwood: the mass difference lost its sign, and the text put the tension above both weights. All five had English-only controls.
+3. Each has a model.js, checked in tests/physics-measured-labs.spec.js. They use lib/experiment.js, which gained two options: `drag` (one movable point, also by keyboard) and `limit` (two controls that depend on each other). `select` fields now respect `paramKey`.
+4. Old link keys are kept, except the Doppler toggle "auto-orbit-source", which has no meaning any more. The lab tables have new storage names because their columns changed.
+5. Counts: 127 complete, 171 labs without quiz or notes, 109 without a lab. Physics 40, 31, 0.
+
+### Physics labs, batch 2: Mirrors, Bernoulli, Diffraction, Photoelectric, Double Slit
+
+1. Five more of the 36; 26 remain (`node scripts/learning-queue.mjs physics`). Same branch and pull request as batch 1.
+2. Faults found. Mirrors: lengths in pixels, and an object at F stored Infinity. Bernoulli: negative pressures went into the table, and column B was always section A. Diffraction: 0 ÷ 0 near a fringe gave a spike, slits could overlap, and the screen had no scale. Photoelectric: nothing could be measured, the readout gave the answer. Double Slit: the calculated spacing stood beside the measured one, slits could overlap, and white light was recorded as a number. All had English-only controls.
+3. Each but Double Slit has a model.js; all are checked in tests/physics-measured-labs-2.spec.js. lib/experiment.js gained `live: true` for a flow that never ends, with a Pause button; it starts paused for reduced motion.
+4. Old link keys are kept, except the ripples switch of Diffraction, which is gone. Old mirror links now mean centimetres instead of pixels. The lab tables have new storage names because their columns changed.
+5. Counts: 132 complete, 166 labs without quiz or notes, 109 without a lab. Physics 45, 26, 0.
+
+### Physics labs, batch 3: Hydraulic Lift, Lever Classes, Pressure in Solids, Speed Distance Time, Motion Graphs
+
+1. Five more of the 36; 21 remain (`node scripts/learning-queue.mjs physics`). Same branch and pull request as batches 1 and 2.
+2. Main change: the readouts no longer give the answer (output force and work, advantage and class, pressure, speed, slope and area). Pupils find the smallest force or read distances and times, and do the arithmetic themselves. The tweezers of Lever Classes became a fishing rod, because an arm of centimetres could not be compared with the other levers. The speed-time graph of Speed Distance Time is gone; Motion Graphs covers it.
+3. All but Motion Graphs have a model.js; all are checked in tests/physics-measured-labs-3.spec.js. Motion Graphs keeps its own canvas and reads the moments A and B from the recorded run, after the drive.
+4. Old link keys are kept, except the empty lift. The lab tables have new storage names because their columns changed.
+5. Counts: 137 complete, 161 labs without quiz or notes, 109 without a lab. Physics 50, 21, 0.

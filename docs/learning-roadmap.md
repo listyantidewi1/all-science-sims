@@ -31,11 +31,11 @@ Keep human observations anonymous. The owner decides what to merge or publish. C
 
 ## Review checkpoint
 
-Counts updated after the Newton's Cradle, Double Pendulum and Orbital Mechanics investigations. Use the review reports as a historical baseline. The following counts come from the lesson files on this branch. A lab, quiz and teacher block can still contain an error. A notebook or Challenge question alone does not qualify as a dedicated lab or quiz.
+Counts updated after the Mirrors, Bernoulli, Diffraction, Photoelectric and Double Slit labs. Use the review reports as a historical baseline. The following counts come from the lesson files on this branch. A lab, quiz and teacher block can still contain an error. A notebook or Challenge question alone does not qualify as a dedicated lab or quiz.
 
 | Subject | Lab, quiz and teacher notes | Lab needing quiz or notes | No dedicated lab |
 |---|---:|---:|---:|
-| Physics | 35 | 36 | 0 |
+| Physics | 50 | 21 | 0 |
 | Chemistry | 11 | 27 | 7 |
 | Biology | 18 | 22 | 11 |
 | Earth and space | 14 | 7 | 8 |
@@ -49,7 +49,7 @@ Counts updated after the Newton's Cradle, Double Pendulum and Orbital Mechanics 
 | Climate | 3 | 6 | 5 |
 | Psychology | 0 | 6 | 4 |
 | Cognitive science | 1 | 5 | 4 |
-| **Total** | **122** | **176** | **109** |
+| **Total** | **137** | **161** | **109** |
 
 Rebuild the work list from the current checkout. Each row carries the path, grades, next structural task, coverage flags and question counts. The two languages currently have 1,249 Challenge questions each. Count parity does not establish translation quality.
 
@@ -73,6 +73,6 @@ node scripts/audit-catalog.mjs /tmp/learning-phones.jsonl > /tmp/learning-catalo
 
 ### Next evidence to collect
 
-1. Every physics lesson has a dedicated lab. The 36 physics labs without a quiz or teacher notes come next. Run `node scripts/learning-queue.mjs physics` for the list, and start with Springs, Doppler and Snell. Check the science before writing the quiz: the last six lessons each had an error in the model or the text.
-2. After physics, the largest groups without a dedicated lab are Mathematics, Computer Science and Social Science.
+1. Every physics lesson has a dedicated lab. The 21 physics labs without a quiz or teacher notes come next. Run `node scripts/learning-queue.mjs physics` for the list. Check the science before writing the quiz: most of the older lessons had an error in the model, the lab or the text, and many labs copied a formula into the table instead of a measurement.
+2. After physics, give the labs of the other subjects quizzes and teacher notes. Then add investigations: the largest groups without a dedicated lab are Mathematics, Computer Science and Social Science.
 3. Ask an independent teacher to try an unfamiliar transfer question in each language. Follow the [human review protocol](review-2026-12-26/README.md) for real phones, pupils, specialist review and consent. Keep the blood lesson's clinical sign-off, sound listening, tuning and school textbook checks open.

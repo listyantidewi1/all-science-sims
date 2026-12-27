@@ -3,8 +3,8 @@ export default {
   subject: 'physics',
   title: { en: 'Atwood Machine', id: 'Mesin Atwood' },
   description: {
-    en: 'Two masses on a string over a frictionless pulley — the textbook setup for Newton\'s second law applied to a system. Adjust both masses, watch the heavier one fall while the lighter one rises, and read the live tension and acceleration. The classic formula a = (m₁ − m₂) g / (m₁ + m₂) becomes obvious here.',
-    id: 'Dua massa pada tali melewati katrol tanpa gesekan — peraga buku teks untuk hukum kedua Newton pada sistem. Atur kedua massa, amati yang lebih berat jatuh sementara yang lebih ringan naik, dan baca tegangan serta percepatan langsung. Rumus klasik a = (m₁ − m₂) g / (m₁ + m₂) menjadi jelas di sini.',
+    en: 'Two masses hang on one string over a pulley. Let them go, time the fall and read the force in the string. Find out what the difference and the total of the masses do to the motion.',
+    id: 'Dua massa tergantung pada satu tali yang melewati katrol. Lepaskan, ukur waktu jatuhnya, dan baca gaya pada tali. Cari tahu pengaruh selisih dan jumlah massa terhadap gerak.',
   },
   details: () => import('./details.js'),
   topics: ['mechanics', 'forces'],

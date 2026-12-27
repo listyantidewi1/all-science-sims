@@ -14,16 +14,14 @@ export default {
   },
   tryThis: {
     en: [
-      'Set d = 0.50 mm, λ = 550 nm, L = 1.00 m. Drag the markers onto two neighbouring bright fringes: the spacing should be 1.10 mm. Then halve d and watch the spacing double.',
-      'Keep everything fixed and slide the wavelength from 400 nm to 700 nm. Red fringes are wider apart than violet ones; this is why white light gives coloured edges.',
-      'Make the slit width 100 μm with d = 0.50 mm. Every 5th bright fringe disappears, because d/a = 5 puts a diffraction minimum on top of it.',
-      'Switch on white light. Only the central fringe is white. Count how many fringes you can distinguish before the colours smear together.',
+      'Set d = 0.50 mm, 550 nm and 1.00 m, and make the slit width 100 μm. Which bright fringes are missing, counted from the middle?',
+      'Keep 550 nm and 1.00 m. Find a slit separation for which one fringe step is 2.5 mm.',
+      'Switch on white light with d = 0.25 mm. How many fringes can you count on one side of the middle before the colours run together? Which edge of each fringe is red?',
     ],
     id: [
-      'Atur d = 0,50 mm, λ = 550 nm, L = 1,00 m. Geser penanda ke dua pita terang yang berdekatan: jaraknya seharusnya 1,10 mm. Lalu perkecil d menjadi setengahnya dan amati jaraknya menjadi dua kali.',
-      'Tahan semua tetap dan geser panjang gelombang dari 400 nm ke 700 nm. Pita merah lebih berjauhan daripada pita ungu; inilah sebabnya cahaya putih memberi tepi berwarna.',
-      'Buat lebar celah 100 μm dengan d = 0,50 mm. Setiap pita terang ke-5 hilang, karena d/a = 5 menempatkan minimum difraksi tepat di atasnya.',
-      'Nyalakan cahaya putih. Hanya pita pusat yang putih. Hitung berapa pita yang masih bisa dibedakan sebelum warnanya saling tumpang tindih.',
+      'Atur d = 0,50 mm, 550 nm, dan 1,00 m, lalu buat lebar celah 100 μm. Pita terang ke berapa saja yang hilang, dihitung dari tengah?',
+      'Tetap pada 550 nm dan 1,00 m. Cari jarak antarcelah yang membuat satu jarak pita 2,5 mm.',
+      'Nyalakan cahaya putih dengan d = 0,25 mm. Berapa pita yang bisa kamu hitung di satu sisi bagian tengah sebelum warnanya bercampur? Tepi mana dari setiap pita yang merah?',
     ],
   },
 
@@ -159,6 +157,78 @@ export default {
         { q: 'Celah selebar 0,10 mm berjarak 0,50 mm. Orde celah ganda mana yang hilang?', a: 'Nol selubung berada di sin θ = kλ/a dan maksimum di sin θ = mλ/d, sehingga berimpit ketika m = k·d/a = 5k. Orde 5, 10, 15, … hilang.' },
         { q: 'Mengapa pola cahaya putih memperlihatkan pita pusat putih tetapi pita berwarna di tempat lain?', a: 'Pada y = 0 beda lintasannya nol untuk setiap panjang gelombang, sehingga semua warna terang bersamaan. Di posisi lain setiap λ memiliki Δy = λL/d sendiri, sehingga merah memuncak lebih jauh daripada ungu dan warnanya terpisah.' },
       ],
+    },
+    quiz: {
+      en: [
+        { q: 'Set d = 0.25 mm, λ = 500 nm and L = 1.00 m. Measure four fringe steps. How far apart are neighbouring bright fringes?', options: [
+          { text: '0.5 mm', why: 'That is the value for slits 1.00 mm apart.' },
+          { text: '2.0 mm', why: 'Yes. 500 nm × 1 m ÷ 0.25 mm = 2.0 mm.', right: true },
+          { text: '8.0 mm', why: 'That is the length of all four steps together.' },
+        ] },
+        { q: 'At a dark fringe, light arrives from both slits. You cover one slit. What happens at that place?', options: [
+          { text: 'It becomes brighter.', why: 'Yes. The light of the open slit is no longer cancelled by the other.', right: true },
+          { text: 'It stays dark.', why: 'It was dark only because two waves cancelled each other. One wave alone gives light.' },
+          { text: 'It becomes darker than before.', why: 'It was already dark. Now there is light without its opposite.' },
+        ] },
+        { q: 'Two loudspeakers side by side play the same steady tone. You walk past them and hear loud, soft, loud, soft. How can you make the soft places lie further apart?', options: [
+          { text: 'Move the loudspeakers further apart.', why: 'That brings the soft places closer together, as with the slits.' },
+          { text: 'Play a higher tone.', why: 'A higher tone has a shorter wavelength, so the places come closer together.' },
+          { text: 'Play a lower tone.', why: 'Yes. A longer wavelength spreads the pattern, just like red light compared with blue.', right: true },
+        ] },
+      ],
+      id: [
+        { q: 'Atur d = 0,25 mm, λ = 500 nm, dan L = 1,00 m. Ukur empat jarak pita. Berapa jarak antara pita terang yang berdekatan?', options: [
+          { text: '0,5 mm', why: 'Nilai itu untuk jarak antarcelah 1,00 mm.' },
+          { text: '2,0 mm', why: 'Benar. 500 nm × 1 m ÷ 0,25 mm = 2,0 mm.', right: true },
+          { text: '8,0 mm', why: 'Itu panjang keempat jarak pita bersama-sama.' },
+        ] },
+        { q: 'Pada pita gelap, cahaya datang dari kedua celah. Kamu menutup satu celah. Apa yang terjadi di tempat itu?', options: [
+          { text: 'Menjadi lebih terang.', why: 'Benar. Cahaya dari celah yang terbuka tidak lagi ditiadakan oleh yang lain.', right: true },
+          { text: 'Tetap gelap.', why: 'Tempat itu gelap hanya karena dua gelombang saling meniadakan. Satu gelombang saja memberi cahaya.' },
+          { text: 'Menjadi lebih gelap daripada sebelumnya.', why: 'Tempat itu sudah gelap. Sekarang ada cahaya tanpa lawannya.' },
+        ] },
+        { q: 'Dua pengeras suara berdampingan memainkan nada tetap yang sama. Kamu berjalan melewatinya dan mendengar keras, pelan, keras, pelan. Bagaimana membuat tempat-tempat pelan lebih berjauhan?', options: [
+          { text: 'Menjauhkan kedua pengeras suara.', why: 'Itu membuat tempat pelan lebih rapat, seperti pada celah.' },
+          { text: 'Memainkan nada yang lebih tinggi.', why: 'Nada lebih tinggi memiliki panjang gelombang lebih pendek, jadi tempatnya lebih rapat.' },
+          { text: 'Memainkan nada yang lebih rendah.', why: 'Benar. Panjang gelombang lebih besar merenggangkan pola, seperti cahaya merah dibandingkan biru.', right: true },
+        ] },
+      ],
+    },
+    teacher: {
+      en: {
+        goal: 'Pupils measure fringe spacing and use it to find a wavelength that no ruler could measure.',
+        time: '40 minutes',
+        before: 'Ask how two openings can make more than two bright patches. Collect the predictions for slits that are closer together.',
+        during: 'Check that pupils count steps and not fringes: from the middle to the 4th fringe beside it is four steps. For d = 1.00 mm, let them show a narrower part of the screen.',
+        after: 'Let pupils work out step × d ÷ L for each row. The result is the wavelength each time. Compare how much it varies when they measure one step and when they measure four.',
+        answers: [
+          'At 550 nm and 1.00 m, slits 0.25, 0.50 and 1.00 mm apart give steps of 2.20, 1.10 and 0.55 mm.',
+          'With 0.50 mm, a screen at 2.00 m gives 2.20 mm. At 1.00 m, 450 nm gives 0.90 mm and 650 nm gives 1.30 mm.',
+          'Marker readings vary by a few hundredths of a millimetre.',
+          'Try this 1: the 5th, 10th and so on, since 500 ÷ 100 = 5.',
+          'Try this 2: 0.22 mm, since 550 nm × 1 m ÷ 0.22 mm = 2.5 mm.',
+          'Try this 3: about three. The outer edge is red, because red has the widest spacing.',
+        ],
+        listen: '“Closer slits, closer fringes.” Ask pupils to compare their rows for 0.25 mm and 1.00 mm.',
+        oneDevice: 'Project the pattern on a wall or whiteboard. Groups measure the fringes with paper rulers and use the scale below the picture to convert.',
+      },
+      id: {
+        goal: 'Siswa mengukur jarak pita dan memakainya untuk mencari panjang gelombang yang tidak bisa diukur mistar.',
+        time: '40 menit',
+        before: 'Tanyakan bagaimana dua lubang bisa membuat lebih dari dua bercak terang. Kumpulkan dugaan untuk celah yang lebih rapat.',
+        during: 'Periksa bahwa siswa menghitung jarak, bukan pita: dari tengah ke pita ke-4 di sampingnya ada empat jarak. Untuk d = 1,00 mm, minta mereka memperkecil lebar layar yang tampak.',
+        after: 'Minta siswa menghitung jarak pita × d ÷ L untuk setiap baris. Hasilnya selalu panjang gelombang. Bandingkan seberapa besar perbedaannya jika mengukur satu dan empat jarak pita.',
+        answers: [
+          'Pada 550 nm dan 1,00 m, celah berjarak 0,25; 0,50; dan 1,00 mm memberi jarak pita 2,20; 1,10; dan 0,55 mm.',
+          'Dengan 0,50 mm, layar pada 2,00 m memberi 2,20 mm. Pada 1,00 m, 450 nm memberi 0,90 mm dan 650 nm memberi 1,30 mm.',
+          'Bacaan penanda berbeda beberapa perseratus milimeter.',
+          'Coba ini 1: pita ke-5, ke-10, dan seterusnya, karena 500 ÷ 100 = 5.',
+          'Coba ini 2: 0,22 mm, karena 550 nm × 1 m ÷ 0,22 mm = 2,5 mm.',
+          'Coba ini 3: sekitar tiga. Tepi luarnya merah, karena jarak pita merah paling lebar.',
+        ],
+        listen: '“Celah lebih rapat, pita lebih rapat.” Minta siswa membandingkan barisnya untuk 0,25 mm dan 1,00 mm.',
+        oneDevice: 'Proyeksikan pola ke dinding atau papan tulis. Kelompok mengukur pita dengan mistar kertas dan memakai skala di bawah gambar untuk mengubahnya.',
+      },
     },
   },
 };

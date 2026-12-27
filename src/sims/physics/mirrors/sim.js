@@ -1,269 +1,105 @@
-import { createCanvas, loop } from '../../../lib/canvas.js';
-import { slider, select, button, row } from '../../../lib/controls.js';
-import { dragHandle } from '../../../lib/handle.js';
-import { labPanel } from '../../../lib/lab.js';
+import { mirror, REACH } from './model.js';
+import { experiment, L, T, fmt, range, choice, column, blue, gold, mint, ink, grid, faint, rose } from '../../../lib/experiment.js';
 
-export function mount(rootEl) {
-  const canvasWrap = document.createElement('div');
-  rootEl.appendChild(canvasWrap);
-  const ctrlPanel = document.createElement('div');
-  ctrlPanel.className = 'sim-controls';
-  rootEl.appendChild(ctrlPanel);
+const TYPES = { concave: L('Concave (hollow side to the light)', 'Cekung (sisi cekung ke arah cahaya)'), convex: L('Convex (bulging side to the light)', 'Cembung (sisi cembung ke arah cahaya)') };
+const LEFT = 620, RIGHT = 270; // cm shown in front of the mirror and behind it
 
-  const cv = createCanvas(canvasWrap, { aspect: 16 / 9 });
+const layout = (w, h) => ({ x: (cm) => ((LEFT - cm) / (LEFT + RIGHT)) * w, cm: (x) => LEFT - (x / w) * (LEFT + RIGHT), axis: h * 0.5, tall: (h * 0.4) / 160 });
 
-  const params = {
-    type: 'concave',  // concave | convex
-    f: 80,            // focal length, in canvas px (sign chosen by type)
-    d_o: 200,         // object distance from mirror (px)
-    objectHeight: 60, // px
-  };
+function draw({ ctx, w, h, line, arrow, dot, label }, s, r) {
+  const { x, axis, tall } = layout(w, h), Y = (cm) => axis - cm * tall, X0 = x(0);
+  ctx.beginPath(); ctx.rect(0, 0, w, h); ctx.clip();
+  line([[0, axis], [w, axis]], grid, 1.5);
+  for (const [cm, name] of [[r.focal, 'F'], [2 * r.focal, 'C']]) if (cm < LEFT && cm > -RIGHT) { dot(x(cm), axis, 4, gold); label(name, x(cm), axis + 17, gold, 'center', 15); }
 
-  function focal() { return params.type === 'concave' ? params.f : -params.f; }
-  function imageDist() {
-    const f = focal();
-    if (params.d_o === f) return Infinity;
-    return 1 / (1 / f - 1 / params.d_o);
-  }
-  function magnification() {
-    const di = imageDist();
-    return -di / params.d_o;
+  // Rays from the tip: parallel to the axis, along the line through F, and to the middle of the mirror.
+  const tip = [x(s.object), Y(s.height)], hits = [[s.height, gold], [0, blue]];
+  const viaF = s.object === r.focal ? null : (-s.height * r.focal) / (s.object - r.focal);
+  if (viaF !== null && Math.abs(viaF) < 170) hits.push([viaF, '#c4b5fd']);
+  const at = (cm, hit) => hit + (r.image === null ? (-s.height / r.focal) * cm : ((r.tall - hit) / r.image) * cm); // height of the reflected ray cm in front
+  for (const [hit, color] of hits) {
+    line([tip, [X0, Y(hit)]], color, 1.6);
+    line([[X0, Y(hit)], [0, Y(at(LEFT, hit))]], color, 1.6);
+    if (r.image !== null && !r.real) line([[X0, Y(hit)], [x(r.image), Y(r.tall)]], color, 1.2, [4, 5]);
   }
 
-  let geom = null;
+  // The bend of the mirror is only a sign of its type: the rays turn at the straight line, as in the textbook picture.
+  const bend = s.type === 'concave' ? -16 : 16, high = h * 0.4;
+  ctx.beginPath(); ctx.moveTo(X0 + bend, axis - high); ctx.quadraticCurveTo(X0 - bend, axis, X0 + bend, axis + high);
+  ctx.strokeStyle = ink; ctx.lineWidth = 4; ctx.stroke();
+  line([[X0, axis - high], [X0, axis + high]], faint, 1, [3, 4]);
 
-  function draw() {
-    const ctx = cv.ctx;
-    const W = cv.width, H = cv.height;
-    ctx.fillStyle = '#0b1220';
-    ctx.fillRect(0, 0, W, H);
-
-    const cx = W * 0.65;
-    const cy = H / 2;
-    const f = focal();
-    geom = { cx, cy };
-
-    // Principal axis
-    ctx.strokeStyle = 'rgba(120,130,150,0.4)';
-    ctx.lineWidth = 1;
-    ctx.beginPath(); ctx.moveTo(20, cy); ctx.lineTo(W - 20, cy); ctx.stroke();
-
-    // Mirror — draw as an arc with center on axis at (cx + R, cy) for concave (R = 2f), faces left.
-    drawMirror(ctx, cx, cy);
-
-    // Focal point and center of curvature markers
-    const fx = cx - f;     // for concave (f>0) this is to the left; for convex (f<0) to the right
-    const cx_ = cx - 2 * f;
-    ctx.fillStyle = '#fbbf24';
-    dotLabel(ctx, fx, cy, 'F');
-    dotLabel(ctx, cx_, cy, 'C');   // behind the mirror for a convex one
-
-    // Object — vertical arrow
-    const objX = cx - params.d_o;
-    const objY = cy - params.objectHeight;
-    drawArrow(ctx, objX, cy, objX, objY, '#0ea5e9', 'object');
-
-    // Image
-    const di = imageDist();
-    const m = magnification();
-    const imgX = cx - di;
-    const imgH = params.objectHeight * m;
-    if (Number.isFinite(di)) {
-      drawArrow(ctx, imgX, cy, imgX, cy - imgH, di > 0 ? '#10b981' : '#a855f7', di > 0 ? 'real' : 'virtual');
-    }
-
-    // Principal rays: parallel, through F, through C (virtual extensions dashed for convex)
-    drawPrincipalRays(ctx, cx, cy, objX, objY, fx, cx_, di, imgX);
-
-    // Readout
-    cv.readout(8, 8, 320, 90);
-    ctx.fillStyle = '#fff';
-    ctx.font = 'bold 13px ui-monospace, Menlo, Consolas, monospace';
-    ctx.fillText(`${params.type} mirror   f = ${f.toFixed(1)} px`, 16, 28);
-    ctx.font = '11px ui-monospace, Menlo, Consolas, monospace';
-    ctx.fillText(`d_o = ${params.d_o.toFixed(1)} px`, 16, 46);
-    ctx.fillStyle = di > 0 ? '#10b981' : '#a855f7';
-    ctx.fillText(`d_i = ${Number.isFinite(di) ? di.toFixed(1) : '∞'} px (${di > 0 ? 'real' : 'virtual'})`, 16, 62);
-    ctx.fillStyle = '#fbbf24';
-    ctx.fillText(`m = -d_i/d_o = ${Number.isFinite(m) ? m.toFixed(3) : '∞'}    ${m < 0 ? 'inverted' : 'upright'}`, 16, 78);
-    ctx.fillStyle = 'rgba(120,130,150,0.85)';
-    ctx.fillText(`|m| > 1 ⇒ enlarged   |m| < 1 ⇒ reduced`, 16, 94);
-
-    // Hint
-    ctx.fillStyle = 'rgba(120,130,150,0.7)';
-    ctx.font = '11px system-ui, -apple-system, Roboto, sans-serif';
-    ctx.fillText('Drag the object arrow horizontally · drag tip vertically to change height', 16, H - 12);
+  arrow(tip[0], axis, ...tip, rose, 4);
+  dot(tip[0], tip[1], 5, rose);
+  label(T('object', 'benda'), tip[0], axis + 34, rose, 'center', 14);
+  if (r.image !== null && !r.real) {
+    ctx.globalAlpha = 0.75; arrow(x(r.image), axis, x(r.image), Y(r.tall), mint, 4); ctx.globalAlpha = 1;
+    if (x(r.image) < w) label(T('image', 'bayangan'), x(r.image), axis + 52, mint, 'center', 14);
   }
-
-  function drawMirror(ctx, cx, cy) {
-    const R = Math.abs(2 * params.f);
-    // The reflecting face points left (toward the object). A concave mirror is the right-hand
-    // part of a circle centred at C on the left (shape ")"); a convex mirror is the left-hand
-    // part of a circle centred behind the mirror (shape "(").
-    const arcX = params.type === 'concave' ? cx - R : cx + R;
-    const halfAng = 0.5;
-    ctx.strokeStyle = '#cbd5e1';
-    ctx.lineWidth = 4;
-    ctx.beginPath();
-    if (params.type === 'concave') {
-      ctx.arc(arcX, cy, R, -halfAng, halfAng);
-    } else {
-      ctx.arc(arcX, cy, R, Math.PI - halfAng, Math.PI + halfAng);
-    }
-    ctx.stroke();
-    // hatching on the back side
-    ctx.strokeStyle = 'rgba(120,130,150,0.5)';
-    ctx.lineWidth = 1;
-    for (let i = 0; i < 8; i++) {
-      const yy = cy - 70 + i * 18;
-      const x1 = cx + 4;
-      ctx.beginPath();
-      ctx.moveTo(x1, yy); ctx.lineTo(x1 + 12, yy + 8);
-      ctx.stroke();
-    }
+  const sx = x(s.screen);
+  line([[sx, axis - high], [sx, axis + high]], r.sharp ? mint : ink, 3);
+  label(T('screen', 'layar'), sx, axis + high + 14, r.sharp ? mint : ink, 'center', 14);
+  if (r.sharp) arrow(sx, axis, sx, Y(r.tall), mint, 5);
+  else {
+    const middle = Y(at(s.screen, 0)), spread = Math.max(4, r.spot * tall);
+    ctx.globalAlpha = 0.45; ctx.fillStyle = mint; 
+    const from = Math.max(axis - high, middle - spread / 2), to = Math.min(axis + high, middle + spread / 2);
+    if (to > from) ctx.fillRect(sx - 4, from, 8, to - from);
+    ctx.globalAlpha = 1;
   }
+  const unit = (w * 100) / (LEFT + RIGHT);
+  line([[w - 12 - unit, h - 14], [w - 12, h - 14]], faint, 3);
+  label('100 cm', w - 12, h - 28, faint, 'right', 13);
+}
 
-  function drawArrow(ctx, x1, y1, x2, y2, color, label) {
-    ctx.strokeStyle = color;
-    ctx.fillStyle = color;
-    ctx.lineWidth = 2;
-    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
-    const ang = Math.atan2(y2 - y1, x2 - x1);
-    const sz = 8;
-    ctx.beginPath();
-    ctx.moveTo(x2, y2);
-    ctx.lineTo(x2 - sz * Math.cos(ang - 0.4), y2 - sz * Math.sin(ang - 0.4));
-    ctx.lineTo(x2 - sz * Math.cos(ang + 0.4), y2 - sz * Math.sin(ang + 0.4));
-    ctx.closePath();
-    ctx.fill();
-    ctx.font = 'bold 10px ui-monospace, Menlo, Consolas, monospace';
-    ctx.fillText(label, x2 + 6, y2 - 2);
-  }
+const kind = (r) => (r.real ? T('real, upside down', 'nyata, terbalik') : T('virtual, upright', 'maya, tegak'));
 
-  function drawPrincipalRays(ctx, cx, cy, objX, objY, fx, cX, di, imgX) {
-    const convex = params.type === 'convex';
-    const imgY = Number.isFinite(di) ? cy - params.objectHeight * magnification() : null;
-    const seg = (color, x1, y1, x2, y2, dash = false) => {
-      ctx.strokeStyle = color;
-      ctx.lineWidth = dash ? 1.2 : 1.4;
-      ctx.setLineDash(dash ? [4, 4] : []);
-      ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
-      ctx.setLineDash([]);
-    };
-    const dashColor = (c) => c.replace(/0\.7\)$/, '0.45)');
-
-    // Ray 1 — parallel to the axis, reflects through F (concave) or as if coming from F (convex).
-    const c1 = 'rgba(251,191,36,0.7)';
-    seg(c1, objX, objY, cx, objY);
-    const sl1 = (cy - objY) / (fx - cx);               // slope of the line through (cx, objY) and F
-    seg(c1, cx, objY, 0, objY + sl1 * (0 - cx));       // reflected ray travels left along that line
-    if (convex) seg(dashColor(c1), cx, objY, fx, cy, true);   // virtual extension back to F
-
-    // Ray 2 — along the line through the tip and F (aimed at F behind a convex mirror), reflects parallel.
-    const c2 = 'rgba(168,139,250,0.7)';
-    if (Math.abs(fx - objX) > 1) {
-      const sl2 = (cy - objY) / (fx - objX);
-      const yM = objY + sl2 * (cx - objX);
-      seg(c2, objX, objY, cx, yM);
-      seg(c2, cx, yM, 0, yM);
-      if (convex) {
-        seg(dashColor(c2), cx, yM, fx, cy, true);                       // where the incident ray was heading
-        if (imgY != null) seg(dashColor(c2), cx, yM, imgX, yM, true);   // extension back to the virtual image
-      }
-    }
-
-    // Ray 3 — along the line through the tip and C; it meets the mirror normally and retraces its path.
-    const c3 = 'rgba(56,189,248,0.7)';
-    if (Math.abs(cX - objX) > 1) {
-      const sl3 = (cy - objY) / (cX - objX);
-      const yM = objY + sl3 * (cx - objX);
-      seg(c3, objX, objY, cx, yM);
-      seg(c3, cx, yM, 0, objY + sl3 * (0 - objX));
-      if (convex) seg(dashColor(c3), cx, yM, cX, cy, true);            // virtual extension back to C
-    }
-  }
-
-  function dotLabel(ctx, x, y, label) {
-    ctx.fillStyle = '#fbbf24';
-    ctx.beginPath();
-    ctx.arc(x, y, 4, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.font = 'bold 11px ui-monospace, Menlo, Consolas, monospace';
-    ctx.fillText(label, x - 4, y + 18);
-  }
-
-  // Drag the object
-  const drag = dragHandle(cv.canvas, {
-    hitTest(sx, sy) {
-      if (!geom) return null;
-      const objX = geom.cx - params.d_o;
-      // hit-test the arrow line
-      if (sx < geom.cx - 20 && Math.abs(sx - objX) < 24 && sy > geom.cy - params.objectHeight - 10 && sy < geom.cy + 10) return 'obj';
-      return null;
-    },
-    onDrag(_id, sx, sy) {
-      if (!geom) return;
-      params.d_o = Math.max(20, geom.cx - sx);
-      params.objectHeight = Math.max(10, geom.cy - sy);
-      doS.value = params.d_o;
-      hS.value = params.objectHeight;
-    },
-    handles: () => {
-      if (!geom) return [];
-      return [{ id: 'obj', x: geom.cx - params.d_o, y: geom.cy - params.objectHeight, label: 'Object arrow tip (distance and height)' }];
-    },
-    cursor: 'grab',
-    hoverCursor: 'grab',
-  });
-
-  // controls
-  const typeSel = select({
-    label: 'Mirror type',
-    options: [
-      { value: 'concave', label: 'Concave (converging)' },
-      { value: 'convex',  label: 'Convex (diverging)' },
+export function mount(root) {
+  return experiment(root, {
+    id: 'mirrors', model: mirror, draw,
+    fields: [
+      { ...choice('type', L('Mirror type', 'Jenis cermin'), TYPES), paramKey: 'mirror-type' },
+      { ...range('f', L('Focal length (cm)', 'Jarak fokus (cm)'), 30, 250, 1, 80, 'cm'), paramKey: 'focal-length-f-px' },
+      { ...range('object', L('Object distance (cm)', 'Jarak benda (cm)'), 20, 500, 1, 240, 'cm'), paramKey: 'object-distance-d-o-px' },
+      { ...range('height', L('Object height (cm)', 'Tinggi benda (cm)'), 10, 150, 1, 40, 'cm'), paramKey: 'object-height-px' },
+      range('screen', L('Screen distance (cm)', 'Jarak layar (cm)'), 10, REACH, 1, 320, 'cm'),
     ],
-    value: params.type,
-    onChange: (v) => { params.type = v; },
-  });
-  const fS = slider({ label: 'Focal length |f| (px)', min: 30, max: 250, step: 1, value: params.f,
-    onInput: (v) => { params.f = v; } });
-  const doS = slider({ label: 'Object distance d_o (px)', min: 20, max: 500, step: 1, value: params.d_o,
-    onInput: (v) => { params.d_o = v; } });
-  const hS = slider({ label: 'Object height (px)', min: 10, max: 150, step: 1, value: params.objectHeight,
-    onInput: (v) => { params.objectHeight = v; } });
-
-  ctrlPanel.append(typeSel.el, fS.el, doS.el, hS.el);
-
-  // Lab — verify the mirror equation 1/d_o + 1/d_i = 1/f.
-  const lab = labPanel({
-    title: 'Curved mirrors lab — mirror equation',
-    filename: 'mirrors-lab.csv',
-    columns: [
-      { key: 'type', label: 'mirror' },
-      { key: 'f',    label: 'f (px)',  format: (v) => v.toFixed(0) },
-      { key: 'do',   label: 'd_o (px)', format: (v) => v.toFixed(0) },
-      { key: 'di',   label: 'd_i (px)', format: (v) => Number.isFinite(v) ? v.toFixed(1) : '∞' },
-      { key: 'm',    label: 'magnif.',  format: (v) => Number.isFinite(v) ? v.toFixed(3) : '–' },
+    drag: {
+      handle: (s, r, w, h) => { const g = layout(w, h); return { x: g.x(s.object), y: g.axis - s.height * g.tall, label: T('Tip of the object', 'Ujung benda') }; },
+      move: (x, y, s, w, h) => { const g = layout(w, h); return { object: Math.round(g.cm(x)), height: Math.round((g.axis - y) / g.tall) }; },
+    },
+    describe: (s, r) => [
+      [T('Object', 'Benda') + ': ' + s.object + ' cm · ' + T('screen', 'layar') + ': ' + s.screen + ' cm', ink],
+      r.sharp ? [T('Sharp image on the screen', 'Bayangan tajam di layar') + ': ' + fmt(Math.abs(r.tall), 0) + ' cm, ' + T('upside down', 'terbalik'), mint]
+        : [T('The screen is blurred: each point is a spot of', 'Layar tampak kabur: setiap titik menjadi bercak') + ' ' + fmt(r.spot, 1) + ' cm', gold],
+      ...(r.image === null ? [[T('The reflected rays run parallel and never meet.', 'Sinar pantul sejajar dan tidak pernah bertemu.'), rose]]
+        : r.real ? [] : [[T('Looking into the mirror you see an upright image', 'Jika melihat ke cermin, tampak bayangan tegak') + ' ' + fmt(-r.image, 0) + ' ' + T('cm behind it,', 'cm di belakangnya,') + ' ' + fmt(r.tall, 0) + ' ' + T('cm tall', 'cm tingginya'), rose]]),
     ],
-    procedure: [
-      'Concave mirror, f = 80. Set d_o = 200 (well beyond C). Record — image small, real, inverted.',
-      'd_o = 160 (= 2f, at C): image at 2f, m = −1.',
-      'd_o = 120 (between f and C): image larger than object, real.',
-      'd_o = 60 (inside f): image is virtual (negative d_i), upright, magnified — that\'s a makeup mirror.',
-      'Switch to convex: image is always virtual, upright, smaller (a car side mirror).',
-    ],
-    predict: 'A concave mirror with f = 50 cm and an object 100 cm away. Where is the image? What is its magnification?',
-    source: () => {
-      const f = params.type === 'concave' ? params.f : -params.f;
-      const di = imageDist();
-      const m = magnification();
-      return { type: params.type, f, do: params.d_o, di, m };
+    note: L('Drag the tip of the object. Move the screen to catch the image. Heights are drawn larger than distances so that you can see them. The rays turn at the dashed line, which is accurate only close to the axis.',
+      'Seret ujung benda. Geser layar untuk menangkap bayangan. Tinggi digambar lebih besar daripada jarak supaya terlihat. Sinar berbelok di garis putus-putus, dan itu hanya tepat di dekat sumbu.'),
+    lab: {
+      title: L('Catch the image on a screen', 'Tangkap bayangan di layar'),
+      predict: L('You move the object towards a concave mirror. Where does the sharp image go: closer to the mirror or further away? Does it become larger or smaller? Is there always an image on the screen?',
+        'Kamu mendekatkan benda ke cermin cekung. Ke mana bayangan tajamnya bergerak: mendekati cermin atau menjauh? Apakah menjadi lebih besar atau lebih kecil? Apakah selalu ada bayangan di layar?'),
+      procedure: [
+        L('Use a concave mirror of 80 cm and an object of 40 cm at 240 cm. Move the screen until the image is sharp, then record.', 'Gunakan cermin cekung 80 cm dan benda setinggi 40 cm pada 240 cm. Geser layar sampai bayangan tajam, lalu catat.'),
+        L('Repeat with the object at 160, 120 and 100 cm.', 'Ulangi dengan benda pada 160, 120, dan 100 cm.'),
+        L('Move the object to 60 cm. Try every place for the screen, then record what you see.', 'Pindahkan benda ke 60 cm. Coba semua tempat layar, lalu catat apa yang kamu lihat.'),
+        L('Change to a convex mirror. Record at 240 cm and at 60 cm.', 'Ganti dengan cermin cembung. Catat pada 240 cm dan 60 cm.'),
+      ],
+      columns: [
+        { key: 'type', label: L('Mirror', 'Cermin') }, column('f', L('Focal length (cm)', 'Jarak fokus (cm)'), 0), column('object', L('Object distance (cm)', 'Jarak benda (cm)'), 0), column('height', L('Object height (cm)', 'Tinggi benda (cm)'), 0),
+        column('screen', L('Screen, sharp (cm)', 'Layar, tajam (cm)'), 0), column('behind', L('Seen behind mirror (cm)', 'Tampak di belakang (cm)'), 0), column('tall', L('Image height (cm)', 'Tinggi bayangan (cm)'), 0), { key: 'kind', label: L('Image', 'Bayangan') },
+      ],
+      graph: { x: 'object', y: 'tall' },
+      measure(s, r) {
+        if (r.image === null) throw new Error(T('The rays never meet here', 'Sinar tidak bertemu di sini'));
+        if (r.real && r.image > REACH) throw new Error(T('The image is beyond the screen’s reach', 'Bayangan di luar jangkauan layar'));
+        if (r.real && !r.sharp) throw new Error(T('Move the screen until it is sharp', 'Geser layar sampai tajam'));
+        return { type: s.type === 'concave' ? T('concave', 'cekung') : T('convex', 'cembung'), f: s.f, object: s.object, height: s.height, screen: r.real ? s.screen : null, behind: r.real ? null : -r.image, tall: Math.abs(r.tall), kind: kind(r) };
+      },
+      conclude: L('Test 1/object distance + 1/screen distance = 1/focal length with two of your rows. Then explain why no screen can catch the image when the object is at 60 cm.',
+        'Uji 1/jarak benda + 1/jarak layar = 1/jarak fokus dengan dua barismu. Lalu jelaskan mengapa tidak ada layar yang bisa menangkap bayangan saat benda pada 60 cm.'),
     },
   });
-  ctrlPanel.appendChild(lab.el);
-
-  const animator = loop(() => draw());
-  animator.start();
-  return () => { animator.stop(); drag.destroy(); cv.destroy(); };
 }

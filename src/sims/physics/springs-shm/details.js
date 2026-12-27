@@ -3,26 +3,26 @@
 export default {
   objectives: {
     en: [
-      'Apply T = 2π√(m/k) for an ideal spring.',
-      'Identify amplitude, period, and frequency from the graph.',
-      'See how damping changes amplitude over time.',
+      'Measure the period of a mass on a spring from several full swings.',
+      'Find how the period depends on the mass and the stiffness, and that the amplitude does not matter.',
+      'Describe what damping does to the size and the time of the swings.',
     ],
     id: [
-      'Menerapkan T = 2π√(m/k) untuk pegas ideal.',
-      'Mengenali amplitudo, periode, dan frekuensi dari grafik.',
-      'Melihat redaman mengurangi amplitudo seiring waktu.',
+      'Mengukur periode beban pada pegas dari beberapa getaran penuh.',
+      'Menemukan bagaimana periode bergantung pada massa dan kekakuan, dan bahwa amplitudo tidak berpengaruh.',
+      'Menjelaskan pengaruh redaman terhadap besar dan waktu getaran.',
     ],
   },
   tryThis: {
     en: [
-      'Quadruple the mass — does the period double?',
-      'Increase damping until the system barely oscillates.',
-      'Drag the mass while it bobs to add energy.',
+      'Set 1 kg and 8 N/m. Raise the damping from 0 to 1 N·s/m. What happens to the lowest points, and what to the time of one swing?',
+      'Keep 1 kg and 8 N/m, and raise the damping to 6 N·s/m. Does the mass still pass the dashed line?',
+      'Find another mass and stiffness with the same time per swing as 1 kg on 8 N/m.',
     ],
     id: [
-      'Lipat empat massa — apakah periode menjadi dua kali lipat?',
-      'Tambah redaman sampai sistem hampir tidak berosilasi.',
-      'Tarik massa sambil bergerak untuk menambah energi.',
+      'Atur 1 kg dan 8 N/m. Naikkan redaman dari 0 menjadi 1 N·s/m. Apa yang terjadi pada titik terendah, dan pada waktu satu getaran?',
+      'Tetap gunakan 1 kg dan 8 N/m, lalu naikkan redaman menjadi 6 N·s/m. Apakah beban masih melewati garis putus-putus?',
+      'Cari massa dan kekakuan lain yang waktu satu getarannya sama dengan 1 kg pada 8 N/m.',
     ],
   },
 
@@ -32,14 +32,14 @@ export default {
       en: [
         'Stretch or compress a spring and it pushes back with a force proportional to how far you moved it: F = −k x, Hooke\'s law, where k is the spring constant in newtons per metre and the minus sign says the force always points back toward the rest position. Hang a mass on the spring and pull it down; when you let go, the restoring force accelerates it upward, it overshoots the rest position, the spring compresses and pushes it back down, and the cycle repeats. Because the force is proportional to displacement, this is simple harmonic motion, the same kind of motion as a pendulum at small angles.',
         'Newton\'s second law gives m a = −k x, so the acceleration is always −(k/m) times the displacement. The solution is a sine wave, x(t) = A cos(ωt), with angular frequency ω = √(k/m) and period T = 2π√(m/k). A heavier mass is harder to turn around, so T grows with √m; a stiffer spring pulls harder, so T shrinks with √k. The amplitude A does not appear at all: a bigger swing means a bigger restoring force, and the two effects cancel exactly, so the mass takes the same time per cycle whether it moves a little or a lot.',
-        'The sim integrates exactly this equation. The displacement y is measured from the equilibrium position, where the spring force already balances the weight; gravity just sets where that point is and does not change the period, so it is not shown separately. The mass and stiffness sliders change ω, and the readout prints T = 2π√(m/k) for comparison with the graph, where one period is the distance between neighbouring peaks. The initial-displacement slider sets A, and dragging the mass sets a new starting position by hand. Energy sloshes back and forth: all elastic potential energy (½ k x²) at the extremes, all kinetic energy (½ m v²) as the mass whips through the centre.',
-        'The damping slider adds a force proportional to velocity, like moving through thick air or oil. Energy leaks away, so the peaks on the graph shrink in a smooth exponential envelope while the period stays almost unchanged for light damping; turn damping far up and the mass creeps back to rest without oscillating at all. The sim ignores the spring\'s own mass, assumes the spring is never stretched beyond its linear range, and treats the mass as a point, so very large amplitudes behave more neatly here than they would in the lab.',
+        'In the sim you pull the mass down from its resting point and let it go. All distances are measured from that point, where the spring force balances the weight. Gravity decides where the point is, but it does not change the period, so the picture leaves it out. The graph beside the mass has the same scale: down is down. Without damping the energy goes back and forth, from the spring to the motion and back again. At the lowest and highest points the mass stands still for a moment, and it is fastest as it passes the resting point.',
+        'The damping slider adds a force that grows with the speed and works against the motion, F = −b v, like thick oil. Energy leaks away and the swings shrink. With light damping the period becomes only a little longer. Once b reaches 2√(k m) the mass no longer swings: it creeps back to the resting point. The model ignores the mass of the spring and assumes that Hooke’s law holds for every stretch, which a real spring does only up to a limit.',
       ],
       id: [
         'Regangkan atau tekan sebuah pegas, maka pegas mendorong balik dengan gaya yang sebanding dengan seberapa jauh pegas digeser: F = −k x, hukum Hooke, dengan k tetapan pegas dalam newton per meter dan tanda minus menyatakan gaya selalu mengarah kembali ke posisi setimbang. Gantungkan beban pada pegas lalu tarik ke bawah; saat dilepas, gaya pemulih mempercepat beban ke atas, beban melewati posisi setimbang, pegas tertekan dan mendorongnya kembali ke bawah, dan siklusnya berulang. Karena gayanya sebanding dengan simpangan, ini adalah gerak harmonik sederhana, gerak yang sama jenisnya dengan bandul pada sudut kecil.',
         'Hukum kedua Newton memberi m a = −k x, sehingga percepatan selalu −(k/m) kali simpangan. Penyelesaiannya adalah gelombang sinus, x(t) = A cos(ωt), dengan frekuensi sudut ω = √(k/m) dan periode T = 2π√(m/k). Massa yang lebih besar lebih sulit dibalikkan arahnya, sehingga T bertambah mengikuti √m; pegas yang lebih kaku menarik lebih kuat, sehingga T berkurang mengikuti √k. Amplitudo A sama sekali tidak muncul: simpangan yang lebih besar berarti gaya pemulih lebih besar, dan kedua efek itu saling meniadakan, sehingga waktu tiap siklus sama baik beban bergerak sedikit maupun banyak.',
-        'Simulasi mengintegrasikan persamaan ini secara langsung. Simpangan y diukur dari posisi setimbang, tempat gaya pegas sudah mengimbangi berat; gravitasi hanya menentukan letak titik itu dan tidak mengubah periode, sehingga tidak ditampilkan terpisah. Slider massa dan kekakuan mengubah ω, dan tampilan mencetak T = 2π√(m/k) untuk dibandingkan dengan grafik, tempat satu periode adalah jarak antara dua puncak berurutan. Slider simpangan awal mengatur A, dan menyeret beban menetapkan posisi awal baru secara langsung. Energi berpindah bolak-balik: seluruhnya energi potensial elastis (½ k x²) di titik terjauh, seluruhnya energi kinetik (½ m v²) saat beban melesat melewati titik tengah.',
-        'Slider redaman menambahkan gaya yang sebanding dengan kecepatan, seperti bergerak di dalam udara kental atau minyak. Energi bocor keluar, sehingga puncak-puncak pada grafik mengecil mengikuti amplop eksponensial yang mulus sementara periode hampir tidak berubah untuk redaman ringan; naikkan redaman jauh lebih besar dan beban merayap kembali ke posisi diam tanpa berosilasi sama sekali. Simulasi mengabaikan massa pegas itu sendiri, menganggap pegas tidak pernah diregangkan melampaui daerah linearnya, dan memperlakukan beban sebagai titik, sehingga amplitudo yang sangat besar berperilaku lebih rapi di sini dibanding di laboratorium.',
+        'Di simulasi kamu menarik beban ke bawah dari titik setimbang lalu melepaskannya. Semua jarak diukur dari titik itu, tempat gaya pegas mengimbangi berat. Gravitasi menentukan letak titik tersebut tetapi tidak mengubah periode, sehingga tidak digambar. Grafik di samping beban memakai skala yang sama: bawah berarti bawah. Tanpa redaman, energi berpindah bolak-balik, dari pegas menjadi gerak dan kembali lagi. Di titik terendah dan tertinggi beban berhenti sesaat, dan beban paling cepat saat melewati titik setimbang.',
+        'Penggeser redaman menambahkan gaya yang membesar seiring kelajuan dan melawan gerak, F = −b v, seperti minyak kental. Energi bocor keluar dan getaran mengecil. Pada redaman ringan, periode hanya sedikit lebih panjang. Setelah b mencapai 2√(k m), beban tidak lagi berayun, tetapi merayap kembali ke titik setimbang. Model ini mengabaikan massa pegas dan menganggap hukum Hooke berlaku untuk setiap regangan, padahal pegas sungguhan hanya mengikutinya sampai batas tertentu.',
       ],
     },
     figure: {
@@ -172,6 +172,78 @@ export default {
         { q: 'Beban 2 kg tergantung pada pegas dengan k = 50 N/m. Hitung T. Lalu m dan k keduanya digandakan; apa yang terjadi pada T?', a: 'T = 2π√(2/50) = 2π√0,04 = 2π × 0,2 ≈ 1,26 s. Menggandakan keduanya tidak mengubah rasio m/k, sehingga T tetap 1,26 s.' },
         { q: 'Di bagian siklus mana energi kinetik terbesar, di mana energi potensial elastis terbesar, dan apa yang tetap sepanjang gerak (tanpa redaman)?', a: 'Energi kinetik terbesar saat beban melewati titik setimbang, tempat kelajuannya maksimum. Energi potensial elastis ½ k x² terbesar di titik terjauh, x = ±A. Jumlah keduanya, energi mekanik total ½ k A², tetap sepanjang gerak.' },
       ],
+    },
+    quiz: {
+      en: [
+        { q: 'Set 1 kg, 18 N/m and no damping. Play to the end. How long does one full swing take?', options: [
+          { text: '0.74 s', why: 'That is from the lowest point to the highest. A full swing goes back to the lowest point.' },
+          { text: '1.48 s', why: 'Yes. Six swings take 8.89 s, and 8.89 ÷ 6 = 1.48 s.', right: true },
+          { text: '8.89 s', why: 'That is the time of all six swings together.' },
+        ] },
+        { q: 'Two equal masses hang on equal springs. One is pulled down 10 cm and the other 20 cm, and they are let go at the same moment. Which one is back at its lowest point first?', options: [
+          { text: 'The one pulled 10 cm, since its path is shorter.', why: 'Its path is shorter, but the smaller stretch also gives a smaller force, so it moves more slowly.' },
+          { text: 'The one pulled 20 cm, since its force is larger.', why: 'Its force is larger, but it also has twice as far to go.' },
+          { text: 'Both at the same moment.', why: 'Yes. Twice the distance and twice the force cancel out.', right: true },
+        ] },
+        { q: 'An empty trolley on a spring swings once in 1.0 s. With a load, trolley and load swing once in 2.0 s. How does the total mass compare with the empty trolley?', options: [
+          { text: 'Four times the mass of the trolley.', why: 'Yes. The time grows with the square root of the mass, and √4 = 2.', right: true },
+          { text: 'Twice the mass of the trolley.', why: 'Twice the mass gives only √2 = 1.4 times the time.' },
+          { text: 'The mass cannot be found without gravity.', why: 'Gravity does not affect the swing time. Astronauts measure their mass this way.' },
+        ] },
+      ],
+      id: [
+        { q: 'Atur 1 kg, 18 N/m, tanpa redaman. Putar sampai selesai. Berapa lama satu getaran penuh?', options: [
+          { text: '0,74 s', why: 'Itu dari titik terendah ke titik tertinggi. Satu getaran penuh kembali ke titik terendah.' },
+          { text: '1,48 s', why: 'Benar. Enam getaran memakan waktu 8,89 s, dan 8,89 ÷ 6 = 1,48 s.', right: true },
+          { text: '8,89 s', why: 'Itu waktu keenam getaran bersama-sama.' },
+        ] },
+        { q: 'Dua beban sama tergantung pada pegas yang sama. Satu ditarik 10 cm, yang lain 20 cm, lalu dilepas bersamaan. Mana yang lebih dulu kembali ke titik terendahnya?', options: [
+          { text: 'Yang ditarik 10 cm, karena lintasannya lebih pendek.', why: 'Lintasannya memang lebih pendek, tetapi regangan yang lebih kecil memberi gaya lebih kecil, jadi geraknya lebih lambat.' },
+          { text: 'Yang ditarik 20 cm, karena gayanya lebih besar.', why: 'Gayanya memang lebih besar, tetapi jaraknya juga dua kali lebih jauh.' },
+          { text: 'Keduanya pada saat yang sama.', why: 'Benar. Jarak dua kali lipat dan gaya dua kali lipat saling mengimbangi.', right: true },
+        ] },
+        { q: 'Troli kosong pada pegas bergetar sekali dalam 1,0 s. Dengan muatan, troli dan muatannya bergetar sekali dalam 2,0 s. Berapa kali massa totalnya dibandingkan troli kosong?', options: [
+          { text: 'Empat kali massa troli.', why: 'Benar. Waktu bertambah menurut akar massa, dan √4 = 2.', right: true },
+          { text: 'Dua kali massa troli.', why: 'Massa dua kali lipat hanya memberi √2 = 1,4 kali waktu.' },
+          { text: 'Massanya tidak bisa ditentukan tanpa gravitasi.', why: 'Gravitasi tidak memengaruhi waktu getaran. Astronaut mengukur massanya dengan cara ini.' },
+        ] },
+      ],
+    },
+    teacher: {
+      en: {
+        goal: 'Pupils change one quantity at a time and find a square-root rule for the period.',
+        time: '30 minutes',
+        before: 'Let pupils predict all three changes separately: mass, stiffness and how far you pull. Many expect a larger pull to take longer.',
+        during: 'Ask why it is better to time six swings than one. In the lab graph, let pupils choose mass and then stiffness for the horizontal axis.',
+        after: 'Compare the rows with 1 kg and 4 kg, and with 2 N/m and 18 N/m. Only then write down T = 2π√(m/k) and test it on a new pair.',
+        answers: [
+          'On 8 N/m, 1, 2, 3 and 4 kg take 2.22, 3.14, 3.85 and 4.44 s per swing. Four times the mass doubles the time.',
+          'Pulling 0.5 m, 1 m or 2 m gives 2.22 s each time.',
+          'With 1 kg, 2 N/m gives 4.44 s and 18 N/m gives 1.48 s. Nine times the stiffness makes the time three times shorter.',
+          'Try this 1: at 1 N·s/m each lowest point is about a third of the one before, but one swing takes 2.26 s instead of 2.22 s.',
+          'Try this 2: at 6 N·s/m the mass creeps back and does not pass the line. The limit is 2√(k m) = 5.66 N·s/m.',
+          'Try this 3: any pair with k/m = 8, such as 2 kg on 16 N/m or 3 kg on 24 N/m.',
+        ],
+        listen: '“It has further to go, so it takes longer.” Ask how the force has changed as well.',
+        oneDevice: 'Hide the readout. The class counts six swings aloud while pupils time them with their own watches, and then compares with the screen.',
+      },
+      id: {
+        goal: 'Siswa mengubah satu besaran setiap kali dan menemukan aturan akar kuadrat untuk periode.',
+        time: '30 menit',
+        before: 'Minta siswa menduga ketiga perubahan secara terpisah: massa, kekakuan, dan jauhnya tarikan. Banyak yang mengira tarikan lebih jauh memerlukan waktu lebih lama.',
+        during: 'Tanyakan mengapa lebih baik mengukur enam getaran daripada satu. Pada grafik lab, minta siswa memilih massa lalu kekakuan untuk sumbu mendatar.',
+        after: 'Bandingkan baris 1 kg dan 4 kg, lalu 2 N/m dan 18 N/m. Baru setelah itu tuliskan T = 2π√(m/k) dan uji pada pasangan baru.',
+        answers: [
+          'Pada 8 N/m, massa 1, 2, 3, dan 4 kg memerlukan 2,22; 3,14; 3,85; dan 4,44 s per getaran. Massa empat kali lipat menggandakan waktu.',
+          'Tarikan 0,5 m, 1 m, atau 2 m selalu memberi 2,22 s.',
+          'Dengan 1 kg, 2 N/m memberi 4,44 s dan 18 N/m memberi 1,48 s. Kekakuan sembilan kali lipat membuat waktu tiga kali lebih singkat.',
+          'Coba ini 1: pada 1 N·s/m setiap titik terendah kira-kira sepertiga dari yang sebelumnya, tetapi satu getaran menjadi 2,26 s, bukan 2,22 s.',
+          'Coba ini 2: pada 6 N·s/m beban merayap kembali dan tidak melewati garis. Batasnya 2√(k m) = 5,66 N·s/m.',
+          'Coba ini 3: semua pasangan dengan k/m = 8, misalnya 2 kg pada 16 N/m atau 3 kg pada 24 N/m.',
+        ],
+        listen: '“Jaraknya lebih jauh, jadi lebih lama.” Tanyakan juga bagaimana gayanya berubah.',
+        oneDevice: 'Tutup bacaan di bawah gambar. Kelas menghitung enam getaran keras-keras sambil mengukur dengan jam masing-masing, lalu membandingkannya dengan layar.',
+      },
     },
   },
 };

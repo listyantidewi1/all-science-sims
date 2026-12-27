@@ -3,8 +3,8 @@ export default {
   subject: 'physics',
   title: { en: 'Doppler Effect', id: 'Efek Doppler' },
   description: {
-    en: 'Drag a moving sound source around a stationary observer and watch wavefronts compress in front and stretch behind. The pitch the observer hears drops as the source flies past.',
-    id: 'Seret sumber suara yang bergerak di sekitar pengamat yang diam lalu amati muka gelombang mampat di depan dan teregang di belakang. Frekuensi yang didengar pengamat turun saat sumber melintas.',
+    en: 'A source drives past a listener and sends out sound crests on the way. Watch the circles crowd together in front and spread out behind, and time the crests that arrive to find the pitch the listener hears.',
+    id: 'Sumber bunyi melaju melewati pendengar sambil mengirim puncak gelombang. Amati lingkaran yang merapat di depan dan merenggang di belakang, lalu gunakan waktu tibanya puncak untuk menemukan frekuensi yang didengar.',
   },
   details: () => import('./details.js'),
   topics: ['waves', 'sound'],

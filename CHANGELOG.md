@@ -10,6 +10,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Changed
+- **Hydraulic Lift, Lever Classes, Pressure in Solids, Speed Distance Time and Motion Graphs** are now measured instead of read from a formula, fully in English and Indonesian, with quizzes and teacher notes. Pupils find the smallest force that lifts a car, the smallest effort on a crowbar, wheelbarrow, fishing rod and forearm, the depth of a heel in soft ground, and the hidden speed of a runner, cyclist or bus from a stopwatch. Motion Graphs lets pupils choose two moments on both graphs after the drive.
+
+- **Curved Mirrors, Bernoulli, Diffraction, Photoelectric Effect and Double Slit** are now measured instead of read from a formula, fully in English and Indonesian, with quizzes and teacher notes. Mirrors use centimetres and a movable screen that shows when the image is sharp. Diffraction has a light meter and a millimetre scale. The photoelectric tube has a stopping voltage and a current, so pupils can measure electron energies and Planck's constant. Bernoulli shows equal volumes of water and gives no reading where water would boil. Existing links keep working.
+
+- **Springs, Doppler Effect, Snell's Law, Inclined Plane and Atwood Machine** are now measured instead of read from a formula, fully in English and Indonesian, with quizzes and teacher notes. Pupils time swings, crests, slides and falls and work out the rule themselves. Doppler uses metres and seconds and times each crest as it arrives, so the pitch is right at every speed and beside the road. Snell has an unknown block to identify. Existing links keep working. In Doppler the source now drives past instead of being dragged.
+
 - **Newton's Cradle, Double Pendulum and Orbital Mechanics** now have bilingual investigations, quizzes and teacher notes, so every physics lesson has a dedicated lab. The cradle measures speed, momentum and energy before and after the impact. The double pendulum measures how long two almost equal starts stay together, with a graph of their separation. Orbits use AU, years, km/s and Sun masses, and show the areas swept in equal times. Existing links keep working.
 
 - **Electric Field and Magnetic Field around a Wire** now have dedicated bilingual investigations with fixed probes, numeric measurements, keyboard controls, quizzes and worked teacher notes.
@@ -33,6 +39,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **Diffraction** no longer shows false bright spikes beside some fringes, and slits can no longer overlap there or in **Double Slit**. Double Slit no longer shows the calculated fringe spacing beside the pupil's own measurement. **Bernoulli** no longer records negative pressures, and its lesson no longer explains the shower curtain with a doubtful claim.
 - **Orbital Mechanics** no longer weakens gravity near the star, which made ellipses turn. **Newton's Cradle** no longer adds energy by pushing touching balls apart, and its lesson no longer claims that the conservation laws alone allow just one outcome. **Magnetic Field** gives the probe distance in metres in its self-check.
 - **Earthquake Waves** explains why estimates from rounded arrival times may differ from the displayed distance. Students compare the first two circles with the third.
 - **Linear Regression** now supports exact keyboard entry, editing and removal of points in both languages. Hiding the fitted line also hides its equation and measurements. The graph flags equal x values where the slope is not unique.

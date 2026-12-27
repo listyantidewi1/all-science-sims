@@ -3,26 +3,26 @@
 export default {
   objectives: {
     en: [
-      'Resolve gravity into parallel (mg sin θ) and perpendicular (mg cos θ) components.',
-      'Find the angle at which the block first starts to slide: tan θ = μ_s.',
-      'Compute acceleration when sliding: a = g(sin θ − μ_k cos θ).',
+      'Find the angle at which a block begins to slide.',
+      'Measure the acceleration from a distance and a time.',
+      'Use the forces along the ramp to explain why the mass does not matter.',
     ],
     id: [
-      'Menguraikan gravitasi ke komponen sejajar (mg sin θ) dan tegak lurus (mg cos θ).',
-      'Mencari sudut saat balok mulai meluncur: tan θ = μ_s.',
-      'Menghitung percepatan saat meluncur: a = g(sin θ − μ_k cos θ).',
+      'Menemukan sudut saat balok mulai meluncur.',
+      'Mengukur percepatan dari jarak dan waktu.',
+      'Menggunakan gaya-gaya sepanjang bidang untuk menjelaskan mengapa massa tidak berpengaruh.',
     ],
   },
   tryThis: {
     en: [
-      'μ_s = 0.4 — block stays put until tan θ ≈ 21.8°.',
-      'Frictionless — even tiny angle accelerates the block.',
-      'μ_s > tan θ — block sticks regardless of mass.',
+      'Set μₛ to 0.40. At which angle does the block begin to slide?',
+      'Set both kinds of friction to 0. Does the block slide on a ramp of 0.5°?',
+      'Set the angle to 0° and raise it slowly while the block stays put. How does the friction arrow change?',
     ],
     id: [
-      'μ_s = 0,4 — balok tetap diam sampai tan θ ≈ 21,8°.',
-      'Tanpa gesekan — sudut sekecil apa pun memercepat balok.',
-      'μ_s > tan θ — balok tetap diam, tak peduli massa.',
+      'Atur μₛ menjadi 0,40. Pada sudut berapa balok mulai meluncur?',
+      'Atur kedua jenis gesekan menjadi 0. Apakah balok meluncur di bidang miring 0,5°?',
+      'Atur sudut 0° lalu naikkan perlahan selama balok masih diam. Bagaimana panah gesekannya berubah?',
     ],
   },
 
@@ -31,15 +31,15 @@ export default {
     background: {
       en: [
         'A block resting on a ramp feels three forces: its weight mg pulling straight down, the normal force N from the surface pushing perpendicular to the ramp, and friction f acting along the surface. The trick that makes the problem easy is to split the weight into two components along axes tied to the ramp. The component mg sin θ points down the slope and tries to make the block slide; the component mg cos θ presses the block into the surface. Because nothing moves perpendicular to the ramp, N = mg cos θ.',
-        'Whether the block slides depends on a contest between mg sin θ and the largest friction the surface can provide. Static friction adjusts itself to hold the block still, up to a maximum of μ_s N = μ_s mg cos θ. The block starts to slip when mg sin θ exceeds this, that is when sin θ ÷ cos θ = tan θ is bigger than μ_s. The mass cancels out: the slipping angle θ_s = arctan(μ_s) is the same for a 0.5 kg block and a 50 kg block, which you can confirm with the mass slider. The sim reports this threshold angle and shows the current state, stuck or sliding.',
+        'Whether the block slides depends on a contest between mg sin θ and the largest friction the surface can provide. Static friction adjusts itself to hold the block still, up to a maximum of μ_s N = μ_s mg cos θ. The block starts to slip when mg sin θ exceeds this, that is when sin θ ÷ cos θ = tan θ is bigger than μ_s. The mass cancels out: the slipping angle θ_s = arctan(μ_s) is the same for a 0.5 kg block and a 50 kg block, which you can test with the mass slider. The readout compares the friction at work with the most that static friction can reach.',
         'Once the block is moving, friction switches to kinetic friction, which has a fixed size μ_k N and opposes the motion. Newton\'s second law along the slope then gives ma = mg sin θ − μ_k mg cos θ, so a = g(sin θ − μ_k cos θ), again independent of mass. The sim keeps μ_k no larger than μ_s, as for real surfaces, and this is why a block that has just started to slip speeds up rather than creeping: the friction holding it drops the moment it moves.',
-        'The free-body diagram overlay draws mg, N and f to scale, with the friction arrow shrinking or growing as the angle changes while the block is stuck. The simulation uses the simplest textbook model: a rigid block, a uniform surface with constant coefficients, no air resistance, and friction that is either fully static or fully kinetic with nothing in between. Real contacts are messier, with coefficients that vary with speed and surface condition, but the model predicts the slip angle of everyday objects remarkably well.',
+        'The arrows show the weight mg, the normal force N and the friction f. They start at the middle of the block, and the weight is always drawn with the same length, so you can compare the others with it. While the block is stuck, the friction arrow grows with the angle. The model uses the simplest rules: a rigid block, constant coefficients, no air resistance, and friction that is either static or kinetic. Real surfaces vary from place to place, so a real slip angle differs a little each time you measure it.',
       ],
       id: [
         'Balok yang diam di bidang miring mengalami tiga gaya: beratnya mg yang menarik lurus ke bawah, gaya normal N dari permukaan yang mendorong tegak lurus bidang, dan gesekan f yang bekerja sepanjang permukaan. Kunci yang membuat soal ini mudah adalah mengurai berat menjadi dua komponen pada sumbu yang mengikuti bidang miring. Komponen mg sin θ mengarah menuruni bidang dan berusaha membuat balok meluncur; komponen mg cos θ menekan balok ke permukaan. Karena tidak ada gerak tegak lurus bidang, N = mg cos θ.',
-        'Apakah balok meluncur bergantung pada perlombaan antara mg sin θ dan gesekan terbesar yang dapat diberikan permukaan. Gesekan statis menyesuaikan diri untuk menahan balok diam, sampai nilai maksimum μ_s N = μ_s mg cos θ. Balok mulai tergelincir ketika mg sin θ melebihi nilai itu, yaitu ketika sin θ ÷ cos θ = tan θ lebih besar daripada μ_s. Massanya saling meniadakan: sudut gelincir θ_s = arctan(μ_s) sama untuk balok 0,5 kg maupun 50 kg, dan ini bisa kamu buktikan dengan slider massa. Simulasi menampilkan sudut ambang ini dan keadaan balok saat itu, diam atau meluncur.',
+        'Apakah balok meluncur bergantung pada perlombaan antara mg sin θ dan gesekan terbesar yang dapat diberikan permukaan. Gesekan statis menyesuaikan diri untuk menahan balok diam, sampai nilai maksimum μ_s N = μ_s mg cos θ. Balok mulai tergelincir ketika mg sin θ melebihi nilai itu, yaitu ketika sin θ ÷ cos θ = tan θ lebih besar daripada μ_s. Massanya saling meniadakan: sudut gelincir θ_s = arctan(μ_s) sama untuk balok 0,5 kg maupun 50 kg, dan ini bisa kamu uji dengan penggeser massa. Bacaan membandingkan gesekan yang bekerja dengan nilai terbesar yang bisa dicapai gesekan statis.',
         'Begitu balok bergerak, gesekan berganti menjadi gesekan kinetis yang besarnya tetap μ_k N dan melawan arah gerak. Hukum kedua Newton sepanjang bidang memberikan ma = mg sin θ − μ_k mg cos θ, sehingga a = g(sin θ − μ_k cos θ), yang juga tidak bergantung pada massa. Simulasi menjaga μ_k tidak lebih besar dari μ_s, seperti pada permukaan sungguhan, dan inilah sebabnya balok yang baru tergelincir langsung bertambah cepat alih-alih merayap: gesekan yang menahannya berkurang begitu balok bergerak.',
-        'Lapisan diagram benda bebas menggambar mg, N dan f sesuai skala, dengan panah gesekan yang mengecil atau membesar saat sudut berubah selama balok masih diam. Simulasi memakai model buku teks yang paling sederhana: balok tegar, permukaan seragam dengan koefisien tetap, tanpa hambatan udara, dan gesekan yang sepenuhnya statis atau sepenuhnya kinetis tanpa keadaan antara. Kontak sungguhan lebih rumit, dengan koefisien yang berubah terhadap kelajuan dan kondisi permukaan, tetapi model ini memprediksi sudut gelincir benda sehari-hari dengan sangat baik.',
+        'Panah menunjukkan berat mg, gaya normal N, dan gesekan f. Panah dimulai dari tengah balok, dan berat selalu digambar sama panjang, sehingga kamu bisa membandingkan yang lain dengannya. Selama balok diam, panah gesekan membesar seiring sudut. Model memakai aturan paling sederhana: balok tegar, koefisien tetap, tanpa hambatan udara, dan gesekan yang statis atau kinetis. Permukaan sungguhan tidak seragam, jadi sudut gelincir sungguhan sedikit berbeda setiap kali diukur.',
       ],
     },
     figure: {
@@ -86,14 +86,14 @@ export default {
         'Static friction adjusts to hold the block, up to a maximum of μ_s N; the block slips when tan θ exceeds μ_s.',
         'The slipping angle θ_s = arctan(μ_s) does not depend on the mass of the block.',
         'While sliding, friction is μ_k N and the acceleration is a = g(sin θ − μ_k cos θ), also independent of mass.',
-        'Because μ_k is less than μ_s, a block that has just begun to slip accelerates instead of creeping.',
+        'When μ_k is less than μ_s, a block that has just begun to slip accelerates instead of creeping.',
       ],
       id: [
         'Di bidang miring, berat terurai menjadi mg sin θ sepanjang permukaan dan mg cos θ tegak lurus permukaan, sehingga N = mg cos θ.',
         'Gesekan statis menyesuaikan diri untuk menahan balok, sampai maksimum μ_s N; balok tergelincir ketika tan θ melebihi μ_s.',
         'Sudut gelincir θ_s = arctan(μ_s) tidak bergantung pada massa balok.',
         'Saat meluncur, gesekannya μ_k N dan percepatannya a = g(sin θ − μ_k cos θ), juga tidak bergantung pada massa.',
-        'Karena μ_k lebih kecil dari μ_s, balok yang baru mulai tergelincir langsung dipercepat, bukan merayap.',
+        'Jika μ_k lebih kecil dari μ_s, balok yang baru mulai tergelincir langsung dipercepat, bukan merayap.',
       ],
     },
     vocabulary: {
@@ -147,14 +147,82 @@ export default {
     questions: {
       en: [
         { q: 'With μ_s = 0.50, at what angle does the block start to slide? Does changing the mass from 5 kg to 40 kg move that angle?', a: 'At about 26.6°, since tan θ_s = μ_s gives θ_s = arctan(0.50). The mass makes no difference: both the pull down the slope and the maximum friction are proportional to mg, so it cancels out of the condition.' },
-        { q: 'The ramp is at 30° and the block is sliding with μ_k = 0.25. What acceleration does the sim report?', a: 'a = g(sin 30° − 0.25 cos 30°) = 9.8 × (0.500 − 0.217) ≈ 2.8 m/s². Without friction it would be 4.9 m/s², so kinetic friction removes almost half the acceleration here.' },
+        { q: 'The ramp is at 30° and the block is sliding with μ_k = 0.25. What is its acceleration?', a: 'a = g(sin 30° − 0.25 cos 30°) = 9.8 × (0.500 − 0.217) ≈ 2.8 m/s². Without friction it would be 4.9 m/s², so kinetic friction removes almost half the acceleration here.' },
         { q: 'Set θ = 10° with μ_s = 0.30. The friction arrow in the free-body diagram is shorter than the maximum static friction shown in the readout. Why?', a: 'Static friction only supplies what is needed. At 10° the pull down the slope is mg sin 10° ≈ 0.17 mg, while the maximum available is 0.30 × mg cos 10° ≈ 0.30 mg. Friction equals the smaller value, 0.17 mg, so the block stays at rest with friction to spare.' },
       ],
       id: [
         { q: 'Dengan μ_s = 0,50, pada sudut berapa balok mulai meluncur? Apakah mengubah massa dari 5 kg menjadi 40 kg menggeser sudut itu?', a: 'Pada sekitar 26,6°, karena tan θ_s = μ_s memberikan θ_s = arctan(0,50). Massa tidak berpengaruh: tarikan menuruni bidang dan gesekan maksimum sama-sama sebanding dengan mg, sehingga massa hilang dari syaratnya.' },
-        { q: 'Bidang miring bersudut 30° dan balok meluncur dengan μ_k = 0,25. Berapa percepatan yang ditampilkan simulasi?', a: 'a = g(sin 30° − 0,25 cos 30°) = 9,8 × (0,500 − 0,217) ≈ 2,8 m/s². Tanpa gesekan nilainya 4,9 m/s², jadi gesekan kinetis di sini menghilangkan hampir setengah percepatannya.' },
+        { q: 'Bidang miring bersudut 30° dan balok meluncur dengan μ_k = 0,25. Berapa percepatannya?', a: 'a = g(sin 30° − 0,25 cos 30°) = 9,8 × (0,500 − 0,217) ≈ 2,8 m/s². Tanpa gesekan nilainya 4,9 m/s², jadi gesekan kinetis di sini menghilangkan hampir setengah percepatannya.' },
         { q: 'Atur θ = 10° dengan μ_s = 0,30. Panah gesekan pada diagram benda bebas lebih pendek daripada gesekan statis maksimum yang tertulis di panel. Mengapa?', a: 'Gesekan statis hanya memberi sebesar yang diperlukan. Pada 10° tarikan menuruni bidang adalah mg sin 10° ≈ 0,17 mg, sedangkan maksimum yang tersedia 0,30 × mg cos 10° ≈ 0,30 mg. Gesekan sama dengan nilai yang lebih kecil, 0,17 mg, sehingga balok tetap diam dengan gesekan yang masih tersisa.' },
       ],
+    },
+    quiz: {
+      en: [
+        { q: 'Use 5 kg, μₛ = 0.30 and μₖ = 0.25. Set 40° and play to the end. What acceleration do you find from 10 m and the time?', options: [
+          { text: '2.2 m/s²', why: 'You divided s by t². The distance is half of a t², so a = 2s/t².' },
+          { text: '4.4 m/s²', why: 'Yes. 2 × 10 m ÷ (2.13 s)² = 4.4 m/s².', right: true },
+          { text: '6.3 m/s²', why: 'That is g sin 40°, the value without friction.' },
+        ] },
+        { q: 'A block lies still on a gentle slope. How large is the friction on it?', options: [
+          { text: 'Exactly as large as the pull along the slope.', why: 'Yes. The block does not accelerate, so the two are equal.', right: true },
+          { text: 'Always μₛ times the normal force.', why: 'That is the most it can reach. If it were that large now, it would push the block uphill.' },
+          { text: 'Zero, because nothing is moving.', why: 'Without friction the block would slide down.' },
+        ] },
+        { q: 'A tray of cups begins to slide when you tilt it to 20°. You put twice as many cups on it. When does it slide now?', options: [
+          { text: 'At a smaller angle, because it is pulled harder.', why: 'The pull doubles, but so does the friction it can get.' },
+          { text: 'At a larger angle, because it is pressed on harder.', why: 'The friction doubles, but so does the pull along the tray.' },
+          { text: 'At 20° again.', why: 'Yes. The pull and the largest friction both double, so the angle stays the same.', right: true },
+        ] },
+      ],
+      id: [
+        { q: 'Gunakan 5 kg, μₛ = 0,30, dan μₖ = 0,25. Atur 40° dan putar sampai selesai. Berapa percepatan yang kamu peroleh dari 10 m dan waktunya?', options: [
+          { text: '2,2 m/s²', why: 'Kamu membagi s dengan t². Jarak adalah setengah dari a t², jadi a = 2s/t².' },
+          { text: '4,4 m/s²', why: 'Benar. 2 × 10 m ÷ (2,13 s)² = 4,4 m/s².', right: true },
+          { text: '6,3 m/s²', why: 'Itu g sin 40°, nilai tanpa gesekan.' },
+        ] },
+        { q: 'Sebuah balok diam di bidang yang landai. Berapa besar gesekan yang bekerja padanya?', options: [
+          { text: 'Tepat sebesar tarikan sepanjang bidang.', why: 'Benar. Balok tidak dipercepat, jadi keduanya sama besar.', right: true },
+          { text: 'Selalu μₛ kali gaya normal.', why: 'Itu nilai terbesarnya. Jika sekarang sebesar itu, balok akan terdorong naik.' },
+          { text: 'Nol, karena tidak ada yang bergerak.', why: 'Tanpa gesekan balok akan meluncur turun.' },
+        ] },
+        { q: 'Nampan berisi gelas mulai meluncur saat dimiringkan 20°. Kamu menaruh gelas dua kali lebih banyak di atasnya. Kapan nampan meluncur sekarang?', options: [
+          { text: 'Pada sudut lebih kecil, karena tarikannya lebih kuat.', why: 'Tarikannya memang dua kali lipat, tetapi gesekan yang tersedia juga.' },
+          { text: 'Pada sudut lebih besar, karena ditekan lebih kuat.', why: 'Gesekannya memang dua kali lipat, tetapi tarikan sepanjang bidang juga.' },
+          { text: 'Tetap pada 20°.', why: 'Benar. Tarikan dan gesekan terbesar sama-sama menjadi dua kali, jadi sudutnya tetap.', right: true },
+        ] },
+      ],
+    },
+    teacher: {
+      en: {
+        goal: 'Pupils separate the question “does it slide?” from “how fast?”, and find that the mass matters for neither.',
+        time: '35 minutes',
+        before: 'Tilt a book with a coin and a coin stack on it. Vote: which slides first? Then let pupils write the same prediction for 5 kg and 50 kg.',
+        during: 'Ask pupils to read the pull and the largest static friction just before and just after the block begins to slide.',
+        after: 'Work out N = mg cos θ and the pull mg sin θ on the board. Let pupils cross out the mass themselves, for the slip angle and for the acceleration.',
+        answers: [
+          'With μₛ = 0.30 the block stays at 16.5° and slides at 17.0°, for 5 kg and for 50 kg. The exact angle is 16.7°.',
+          'At 17°, 25°, 30°, 40° and 50° the slide takes 6.19, 3.23, 2.68, 2.13 and 1.84 s. The accelerations are 0.52, 1.92, 2.78, 4.42 and 5.93 m/s².',
+          'At 30° without kinetic friction it is 4.90 m/s², which is g sin 30°.',
+          'Try this: with μₛ = 0.40 the block slides from 22.0° (exact: 21.8°). Without friction it slides even at 0.5°, in 15.3 s. The friction arrow grows with the angle until the block slips, and then becomes shorter.',
+        ],
+        listen: '“Heavy things slide more easily.” Ask what the extra weight does to the friction.',
+        oneDevice: 'Raise the angle one step at a time. Pupils stand up when they think the block will slide at the next step, and explain their choice.',
+      },
+      id: {
+        goal: 'Siswa membedakan pertanyaan “apakah meluncur?” dan “secepat apa?”, lalu menemukan bahwa massa tidak memengaruhi keduanya.',
+        time: '35 menit',
+        before: 'Miringkan buku yang di atasnya ada satu koin dan setumpuk koin. Tanyakan: mana yang meluncur lebih dulu? Lalu minta siswa menulis dugaan yang sama untuk 5 kg dan 50 kg.',
+        during: 'Minta siswa membaca tarikan dan gesekan statis terbesar tepat sebelum dan tepat sesudah balok mulai meluncur.',
+        after: 'Uraikan N = mg cos θ dan tarikan mg sin θ di papan tulis. Biarkan siswa mencoret massa sendiri, untuk sudut gelincir dan untuk percepatan.',
+        answers: [
+          'Dengan μₛ = 0,30 balok diam pada 16,5° dan meluncur pada 17,0°, untuk 5 kg maupun 50 kg. Sudut tepatnya 16,7°.',
+          'Pada 17°, 25°, 30°, 40°, dan 50° waktunya 6,19; 3,23; 2,68; 2,13; dan 1,84 s. Percepatannya 0,52; 1,92; 2,78; 4,42; dan 5,93 m/s².',
+          'Pada 30° tanpa gesekan kinetis hasilnya 4,90 m/s², yaitu g sin 30°.',
+          'Coba ini: dengan μₛ = 0,40 balok meluncur mulai 22,0° (tepatnya 21,8°). Tanpa gesekan balok meluncur bahkan pada 0,5°, dalam 15,3 s. Panah gesekan membesar seiring sudut sampai balok tergelincir, lalu memendek.',
+        ],
+        listen: '“Benda berat lebih mudah meluncur.” Tanyakan apa pengaruh berat tambahan itu terhadap gesekan.',
+        oneDevice: 'Naikkan sudut satu langkah setiap kali. Siswa berdiri saat mengira balok akan meluncur pada langkah berikutnya, lalu menjelaskan alasannya.',
+      },
     },
   },
 };

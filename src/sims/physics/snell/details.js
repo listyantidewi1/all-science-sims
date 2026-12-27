@@ -3,26 +3,26 @@
 export default {
   objectives: {
     en: [
-      'Apply n₁ sin θ₁ = n₂ sin θ₂.',
-      'See light bending toward / away from normal as n changes.',
-      'Identify the critical angle for total internal reflection.',
+      'Measure how the angle of refraction changes with the angle of incidence.',
+      'Find the refractive index of an unknown material from measured angles.',
+      'Find by experiment when total internal reflection begins.',
     ],
     id: [
-      'Menerapkan n₁ sin θ₁ = n₂ sin θ₂.',
-      'Melihat cahaya membelok mendekati / menjauhi normal saat n berubah.',
-      'Mengenali sudut kritis untuk pemantulan internal total.',
+      'Mengukur bagaimana sudut bias berubah terhadap sudut datang.',
+      'Menentukan indeks bias bahan yang tidak dikenal dari sudut hasil pengukuran.',
+      'Menemukan lewat percobaan kapan pemantulan internal total mulai terjadi.',
     ],
   },
   tryThis: {
     en: [
-      'Air → glass (n=1.5) — does light bend toward or away from normal?',
-      'Glass → air, angle 50° — total internal reflection?',
-      'Find the critical angle for water (n=1.33) → air.',
+      'Send light from glass into water, and then from water into glass. In which direction can the light be trapped?',
+      'Choose water on top and olive oil below. Why does the ray hardly bend?',
+      'From diamond into air, find the largest angle at which light still gets out.',
     ],
     id: [
-      'Udara → kaca (n=1,5) — cahaya membelok ke arah atau menjauhi normal?',
-      'Kaca → udara, sudut 50° — pemantulan internal total?',
-      'Cari sudut kritis air (n=1,33) → udara.',
+      'Kirim cahaya dari kaca ke air, lalu dari air ke kaca. Ke arah mana cahaya bisa terperangkap?',
+      'Pilih air di atas dan minyak zaitun di bawah. Mengapa sinarnya hampir tidak membelok?',
+      'Dari berlian ke udara, cari sudut terbesar ketika cahaya masih bisa keluar.',
     ],
   },
 
@@ -107,7 +107,7 @@ export default {
         ['Refractive index (n)', 'The ratio of the speed of light in vacuum to its speed in a material; air ≈ 1.00, water 1.33, glass about 1.5, diamond 2.42.'],
         ['Normal', 'The imaginary line perpendicular to the surface at the point where the ray hits; all angles are measured from it.'],
         ['Angle of incidence / refraction', 'The angle between the incoming ray and the normal (θ₁), and between the outgoing ray and the normal (θ₂).'],
-        ['Critical angle (θ_c)', 'The angle of incidence, going from high n to low n, at which the refracted ray grazes the surface at 90°.'],
+        ['Critical angle (θ_c)', 'The angle of incidence, going from high n to low n, at which the refracted ray would graze the surface at 90°.'],
         ['Total internal reflection', 'What happens beyond the critical angle: all the light is reflected back into the denser material.'],
         ['Dispersion', 'The slight dependence of n on colour, which splits white light into a spectrum.'],
       ],
@@ -160,6 +160,76 @@ export default {
         { q: 'Berapa sudut kritis cahaya dari kaca (n = 1,5) ke udara? Apa yang terjadi pada berkas yang mengenai batas pada 50°?', a: 'sin θ_c = 1,0/1,5 = 0,667, sehingga θ_c ≈ 41,8°. Berkas pada 50° melampaui nilai ini, sehingga hukum Snell menuntut sin θ₂ = 1,5 × sin 50° = 1,15, yang tidak mungkin: berkas dipantulkan internal total, seperti ditunjukkan simulasi dengan warna merah.' },
         { q: 'Atur kedua medium di simulasi ke bahan yang sama. Apa yang kamu amati, dan mengapa?', a: 'Berkas lurus menembus dengan θ₂ = θ₁. Hukum Snell dengan n₁ = n₂ memberi sin θ₂ = sin θ₁. Tidak ada perubahan kecepatan, sehingga tidak ada yang membelokkan berkas. Pembiasan membutuhkan perbedaan indeks bias, bukan sekadar adanya batas.' },
       ],
+    },
+    quiz: {
+      en: [
+        { q: 'Send light from air into the unknown block at 45°. What is the angle in the block?', options: [
+          { text: '25.2°', why: 'Yes. From sin 45° ÷ sin 25.2° you find n = 1.66.', right: true },
+          { text: '28.1°', why: 'That is the angle in ordinary glass, with n = 1.50.' },
+          { text: '45.0°', why: 'The light would go straight on only if both materials had the same n.' },
+        ] },
+        { q: 'Light in water reaches the surface at 60°, measured from the normal. What happens?', options: [
+          { text: 'It leaves the water and bends towards the normal.', why: 'Leaving a slower material, light bends away from the normal. Here even that is impossible.' },
+          { text: 'It leaves the water along the surface, at 90°.', why: 'That happens only at the critical angle, about 48.6°.' },
+          { text: 'It is reflected back into the water.', why: 'Yes. The rule would need a sine larger than 1, so no light gets out.', right: true },
+        ] },
+        { q: 'You look down at a coin in a pond, a little from the side. Where should you reach to grab it?', options: [
+          { text: 'Exactly where you see it.', why: 'The light from the coin bends at the surface, but your eye assumes that it came straight.' },
+          { text: 'Deeper than where you see it.', why: 'Yes. Light bends away from the normal as it leaves the water, so the coin seems higher than it is.', right: true },
+          { text: 'Less deep than where you see it.', why: 'Then the pond would look deeper than it is. It looks shallower.' },
+        ] },
+      ],
+      id: [
+        { q: 'Kirim cahaya dari udara ke balok misterius pada 45°. Berapa sudut di dalam balok?', options: [
+          { text: '25,2°', why: 'Benar. Dari sin 45° ÷ sin 25,2° kamu memperoleh n = 1,66.', right: true },
+          { text: '28,1°', why: 'Itu sudut di dalam kaca biasa, dengan n = 1,50.' },
+          { text: '45,0°', why: 'Cahaya berjalan lurus hanya jika kedua bahan memiliki n yang sama.' },
+        ] },
+        { q: 'Cahaya di dalam air sampai di permukaan pada 60°, diukur dari garis normal. Apa yang terjadi?', options: [
+          { text: 'Cahaya keluar dari air dan membelok mendekati normal.', why: 'Saat keluar dari bahan yang lebih lambat, cahaya membelok menjauhi normal. Di sini itu pun tidak mungkin.' },
+          { text: 'Cahaya keluar menyusuri permukaan, pada 90°.', why: 'Itu hanya terjadi pada sudut kritis, sekitar 48,6°.' },
+          { text: 'Cahaya dipantulkan kembali ke dalam air.', why: 'Benar. Aturannya memerlukan sinus yang lebih besar dari 1, jadi tidak ada cahaya yang keluar.', right: true },
+        ] },
+        { q: 'Kamu melihat koin di kolam dari atas, agak dari samping. Ke mana tanganmu harus meraih?', options: [
+          { text: 'Tepat di tempat kamu melihatnya.', why: 'Cahaya dari koin membelok di permukaan, tetapi matamu menganggapnya datang lurus.' },
+          { text: 'Lebih dalam daripada tempat kamu melihatnya.', why: 'Benar. Cahaya membelok menjauhi normal saat keluar dari air, sehingga koin tampak lebih tinggi dari letak sebenarnya.', right: true },
+          { text: 'Lebih dangkal daripada tempat kamu melihatnya.', why: 'Kalau begitu kolam akan tampak lebih dalam. Padahal kolam tampak lebih dangkal.' },
+        ] },
+      ],
+    },
+    teacher: {
+      en: {
+        goal: 'Pupils find that a ratio of sines stays constant, and use it to identify a material.',
+        time: '35 minutes',
+        before: 'Show a pencil in a glass of water and let pupils draw the path of the light. Check that they measure angles from the normal. Pupils who have not met the sine yet can draw the angles and skip the unknown block.',
+        during: 'First let pupils test θ₁ ÷ θ₂. It seems constant at small angles and fails at large ones. Then move on to the sines.',
+        after: 'Collect the values of n for the block from all groups. Discuss why they differ slightly: the angles are rounded to 0.1°.',
+        answers: [
+          'From air into glass, 15°, 30°, 45°, 60° and 75° become 9.9°, 19.5°, 28.1°, 35.3° and 40.1°. Doubling 30° does not double 19.5°.',
+          'sin θ₁ ÷ sin θ₂ is 1.50 in every row.',
+          'At 60° the block gives 31.5°, so n = 0.866 ÷ 0.522 = 1.66. This is typical of dense flint glass.',
+          'From water into air the refracted ray is there at 48.5° (θ₂ = 86.4°) and gone at 49.0°.',
+          'Try this: light can be trapped going from glass into water, beyond 62.7°, but never from water into glass. Water and oil have almost the same n, 1.333 and 1.47. From diamond the last angle is 24.0°.',
+        ],
+        listen: '“The angle is measured from the surface.” Ask for the angle of a ray that goes straight down.',
+        oneDevice: 'Each row of pupils predicts one angle by drawing it. Then show the ray on the screen and see who came closest.',
+      },
+      id: {
+        goal: 'Siswa menemukan bahwa perbandingan sinus selalu tetap, lalu menggunakannya untuk mengenali suatu bahan.',
+        time: '35 menit',
+        before: 'Tunjukkan pensil di dalam gelas berisi air dan minta siswa menggambar jalan cahayanya. Pastikan mereka mengukur sudut dari garis normal. Siswa yang belum mengenal sinus dapat menggambar sudutnya dan melewati bagian balok misterius.',
+        during: 'Mula-mula biarkan siswa menguji θ₁ ÷ θ₂. Hasilnya tampak tetap pada sudut kecil tetapi gagal pada sudut besar. Lalu lanjutkan ke sinus.',
+        after: 'Kumpulkan nilai n balok dari semua kelompok. Bahas mengapa nilainya sedikit berbeda: sudut dibulatkan sampai 0,1°.',
+        answers: [
+          'Dari udara ke kaca, 15°, 30°, 45°, 60°, dan 75° menjadi 9,9°; 19,5°; 28,1°; 35,3°; dan 40,1°. Menggandakan 30° tidak menggandakan 19,5°.',
+          'sin θ₁ ÷ sin θ₂ bernilai 1,50 pada setiap baris.',
+          'Pada 60° balok memberi 31,5°, jadi n = 0,866 ÷ 0,522 = 1,66. Nilai ini khas untuk kaca flinta padat.',
+          'Dari air ke udara sinar bias masih ada pada 48,5° (θ₂ = 86,4°) dan hilang pada 49,0°.',
+          'Coba ini: cahaya bisa terperangkap dari kaca ke air, di atas 62,7°, tetapi tidak pernah dari air ke kaca. Air dan minyak memiliki n yang hampir sama, 1,333 dan 1,47. Dari berlian sudut terakhirnya 24,0°.',
+        ],
+        listen: '“Sudutnya diukur dari permukaan.” Tanyakan berapa sudut sinar yang datang tegak lurus ke bawah.',
+        oneDevice: 'Setiap baris siswa menduga satu sudut dengan menggambarnya. Lalu tampilkan sinar di layar dan lihat siapa yang paling dekat.',
+      },
     },
   },
 };

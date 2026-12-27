@@ -3,8 +3,8 @@ export default {
   subject: 'physics',
   title: { en: 'Pressure: Pins and Snowshoes', id: 'Tekanan Zat Padat' },
   description: {
-    en: 'Press the same weight into sand through a pin tip, a stiletto heel, a flat shoe or a snowshoe and watch how deep each one sinks. Sliders for force and contact area let you test the rule P = F/A, with the pressure shown in pascals and kilopascals and compared across all four objects at once.',
-    id: 'Tekan berat yang sama ke pasir melalui ujung jarum, hak sepatu runcing, sepatu datar atau sepatu salju, lalu lihat seberapa dalam masing-masing tenggelam. Slider gaya dan luas bidang sentuh membantumu menguji aturan P = F/A, dengan tekanan ditampilkan dalam pascal dan kilopascal serta dibandingkan untuk keempat benda sekaligus.',
+    en: 'Press a weight into soft ground through a pin, a heel, a shoe or a snowshoe and read how deep it sinks. Change the force and the area, and find the one number that decides the depth.',
+    id: 'Tekan beban ke tanah lunak melalui jarum, hak sepatu, sepatu, atau sepatu salju, lalu baca seberapa dalam tenggelamnya. Ubah gaya dan luasnya, lalu temukan satu bilangan yang menentukan kedalamannya.',
   },
   topics: ['pressure', 'force', 'area'],
   grade: [7, 8, 9],

@@ -3,26 +3,26 @@
 export default {
   objectives: {
     en: [
-      'Apply the mirror equation 1/d_o + 1/d_i = 1/f.',
-      'Distinguish real (in front) from virtual (behind) images.',
-      'Connect the magnification m = -d_i/d_o to image size and orientation.',
+      'Find a real image with a screen and measure its distance and height.',
+      'Test the mirror equation 1/d_o + 1/d_i = 1/f with your own measurements.',
+      'Tell a real image from a virtual one, and say which mirrors and object places give each.',
     ],
     id: [
-      'Menerapkan persamaan cermin 1/d_o + 1/d_i = 1/f.',
-      'Membedakan bayangan nyata (di depan) dari maya (di belakang).',
-      'Menghubungkan perbesaran m = -d_i/d_o dengan ukuran dan orientasi bayangan.',
+      'Menemukan bayangan nyata dengan layar serta mengukur jarak dan tingginya.',
+      'Menguji persamaan cermin 1/d_o + 1/d_i = 1/f dengan hasil ukurmu sendiri.',
+      'Membedakan bayangan nyata dan maya, serta menyebutkan cermin dan letak benda yang menghasilkan masing-masing.',
     ],
   },
   tryThis: {
     en: [
-      'Concave, object beyond C — real, inverted, smaller image.',
-      'Concave, object between F and mirror — virtual, upright, magnified.',
-      'Convex — always virtual, upright, smaller. (Used in car side mirrors.)',
+      'Use a concave mirror of 100 cm. Find a place for the object where the sharp image on the screen is exactly as tall as the object.',
+      'Use the concave mirror of 80 cm and move the object from 90 to 80 and then to 75 cm. What happens to the reflected rays?',
+      'Use a convex mirror. Can you find any object distance for which the image in the mirror is taller than the object?',
     ],
     id: [
-      'Cekung, objek di luar C — bayangan nyata, terbalik, lebih kecil.',
-      'Cekung, objek antara F dan cermin — bayangan maya, tegak, diperbesar.',
-      'Cembung — selalu maya, tegak, lebih kecil. (Digunakan di kaca spion.)',
+      'Gunakan cermin cekung 100 cm. Cari letak benda yang membuat bayangan tajam di layar persis setinggi bendanya.',
+      'Gunakan cermin cekung 80 cm dan geser benda dari 90 ke 80, lalu ke 75 cm. Apa yang terjadi pada sinar pantulnya?',
+      'Gunakan cermin cembung. Bisakah kamu menemukan jarak benda yang membuat bayangan di cermin lebih tinggi daripada bendanya?',
     ],
   },
 
@@ -31,15 +31,15 @@ export default {
     background: {
       en: [
         'A curved mirror obeys the same law as a flat one, the angle of reflection equals the angle of incidence, but because the surface curves, rays that arrive parallel to the principal axis are all sent through (or appear to come from) one point, the focal point F. For a spherical mirror F lies halfway between the mirror and its centre of curvature C, so the focal length is f = R/2. A concave mirror curves towards the light and converges rays to a real focus in front of it; a convex mirror bulges towards the light and spreads rays out as if they came from a focus behind it.',
-        'The simulation locates the image with three principal rays from the tip of the object arrow. The first travels parallel to the axis and reflects through F. The second passes through F on its way to the mirror and reflects parallel to the axis. The third heads along the line through C, meets the mirror head-on and bounces straight back along its own path. Where the reflected rays cross, light from the tip really comes together, so a screen placed there would show a sharp, real image. If the reflected rays diverge, your eye traces them back to a crossing point behind the mirror: that is a virtual image, which can be seen but not projected. For the convex mirror F and C lie behind the mirror, so the sim draws the same three rays and adds dashed extensions behind the mirror to F, to C and to the virtual image.',
-        'All of this is captured by the mirror equation 1/d_o + 1/d_i = 1/f, with the sign convention the sim uses: f is positive for a concave mirror and negative for a convex one, and d_i is positive for a real image in front of the mirror and negative for a virtual image behind it. The magnification m = −d_i/d_o gives the image height relative to the object height; a negative m means the image is inverted, and |m| greater than 1 means it is enlarged. Drag the object along the axis and watch d_i, m and the real/virtual label update together.',
-        'Sliding the object through the special points of a concave mirror tells the whole story: beyond C the image is real, inverted and smaller; at C it is the same size; between C and F it is real, inverted and enlarged; at F the reflected rays are parallel and the image is at infinity; inside F the image becomes virtual, upright and enlarged, which is how a shaving mirror works. The sim uses paraxial optics, so rays reflect at the mirror\'s vertical plane and the image is perfectly sharp. Real spherical mirrors blur rays far from the axis, and the arrows here are measured in screen pixels rather than metres.',
+        'The simulation draws three rays from the tip of the object. The first travels parallel to the axis and reflects through F. The second heads for F and reflects parallel to the axis. The third meets the middle of the mirror and leaves at the same angle on the other side of the axis. Where the reflected rays cross, light from the tip really comes together, so a screen placed there shows a sharp, real image. If the reflected rays spread out, your eye traces them back to a crossing point behind the mirror. That is a virtual image, which can be seen but not caught on a screen. The sim draws those traced lines dashed.',
+        'All of this is captured by the mirror equation 1/d_o + 1/d_i = 1/f. Count f as positive for a concave mirror and negative for a convex one. Count d_i as positive for a real image in front of the mirror and negative for a virtual image behind it. The magnification m = −d_i/d_o gives the image height divided by the object height. A negative m means that the image is upside down, and |m| greater than 1 means that it is enlarged.',
+        'A concave mirror gives a different image for each part of the axis. Beyond C the image is real, upside down and smaller. At C it is the same size. Between C and F it is real, upside down and enlarged. At F the reflected rays are parallel and there is no image at any distance. Closer than F the image is virtual, upright and enlarged, which is how a shaving mirror works. The sim treats rays as if they all turned at one flat line, which is accurate only close to the axis. A real spherical mirror blurs rays that hit it far from the axis. A screen in front of a real mirror also blocks part of the light; the sim leaves that out.',
       ],
       id: [
         'Cermin lengkung mengikuti hukum yang sama dengan cermin datar, sudut pantul sama dengan sudut datang, tetapi karena permukaannya melengkung, sinar-sinar yang datang sejajar sumbu utama semuanya diarahkan melewati (atau tampak berasal dari) satu titik, yaitu titik fokus F. Pada cermin sferis, F terletak di tengah antara cermin dan pusat kelengkungannya C, sehingga jarak fokus f = R/2. Cermin cekung melengkung ke arah cahaya dan mengumpulkan sinar ke fokus nyata di depannya; cermin cembung menonjol ke arah cahaya dan menyebarkan sinar seolah-olah berasal dari fokus di belakangnya.',
-        'Simulasi menentukan letak bayangan dengan tiga sinar istimewa dari ujung panah objek. Sinar pertama merambat sejajar sumbu dan dipantulkan melalui F. Sinar kedua melewati F dalam perjalanannya ke cermin dan dipantulkan sejajar sumbu. Sinar ketiga menyusuri garis melalui C, mengenai cermin tegak lurus dan dipantulkan kembali menyusuri jalurnya sendiri. Di tempat sinar-sinar pantul berpotongan, cahaya dari ujung objek benar-benar berkumpul, sehingga layar yang diletakkan di sana akan menampilkan bayangan nyata yang tajam. Jika sinar pantul menyebar, mata kita menelusurinya ke belakang sampai titik potong di balik cermin: itulah bayangan maya, yang dapat dilihat tetapi tidak dapat ditangkap layar. Untuk cermin cembung, F dan C berada di belakang cermin, sehingga simulasi menggambar ketiga sinar yang sama dan menambahkan perpanjangan putus-putus di belakang cermin ke F, ke C dan ke bayangan maya.',
-        'Semua ini terangkum dalam persamaan cermin 1/d_o + 1/d_i = 1/f, dengan perjanjian tanda yang dipakai simulasi: f positif untuk cermin cekung dan negatif untuk cermin cembung, dan d_i positif untuk bayangan nyata di depan cermin dan negatif untuk bayangan maya di belakangnya. Perbesaran m = −d_i/d_o menyatakan tinggi bayangan dibandingkan tinggi objek; m negatif berarti bayangan terbalik, dan |m| lebih dari 1 berarti bayangan diperbesar. Seret objek sepanjang sumbu dan lihat d_i, m dan label nyata/maya berubah bersama-sama.',
-        'Menggeser objek melewati titik-titik istimewa cermin cekung menceritakan seluruh kisahnya: di luar C bayangan nyata, terbalik dan lebih kecil; di C bayangan sama besar; antara C dan F bayangan nyata, terbalik dan diperbesar; di F sinar pantul sejajar dan bayangan berada di tak hingga; di dalam F bayangan menjadi maya, tegak dan diperbesar, seperti cara kerja cermin cukur. Simulasi memakai optika paraksial, sehingga sinar dipantulkan di bidang tegak cermin dan bayangannya tajam sempurna. Cermin sferis sungguhan mengaburkan sinar yang jauh dari sumbu, dan panah di sini diukur dalam piksel layar, bukan meter.',
+        'Simulasi menggambar tiga sinar dari ujung benda. Sinar pertama merambat sejajar sumbu dan dipantulkan melalui F. Sinar kedua menuju F dan dipantulkan sejajar sumbu. Sinar ketiga mengenai bagian tengah cermin dan pergi dengan sudut yang sama di sisi lain sumbu. Di tempat sinar-sinar pantul berpotongan, cahaya dari ujung benda benar-benar berkumpul, sehingga layar yang diletakkan di sana menampilkan bayangan nyata yang tajam. Jika sinar pantul menyebar, mata menelusurinya kembali ke titik potong di belakang cermin. Itulah bayangan maya, yang dapat dilihat tetapi tidak dapat ditangkap layar. Simulasi menggambar garis telusur itu putus-putus.',
+        'Semua ini terangkum dalam persamaan cermin 1/d_o + 1/d_i = 1/f. Nilai f positif untuk cermin cekung dan negatif untuk cermin cembung. Nilai d_i positif untuk bayangan nyata di depan cermin dan negatif untuk bayangan maya di belakangnya. Perbesaran m = −d_i/d_o adalah tinggi bayangan dibagi tinggi benda. Nilai m negatif berarti bayangan terbalik, dan |m| lebih dari 1 berarti bayangan diperbesar.',
+        'Cermin cekung memberi bayangan yang berbeda untuk tiap bagian sumbu. Di luar C bayangan nyata, terbalik, dan lebih kecil. Di C bayangan sama besar. Di antara C dan F bayangan nyata, terbalik, dan diperbesar. Di F sinar pantul sejajar dan tidak ada bayangan pada jarak berapa pun. Lebih dekat daripada F bayangan maya, tegak, dan diperbesar, seperti pada cermin cukur. Simulasi menganggap semua sinar berbelok di satu garis lurus, dan itu hanya tepat di dekat sumbu. Cermin sferis sungguhan mengaburkan sinar yang mengenainya jauh dari sumbu. Layar di depan cermin sungguhan juga menghalangi sebagian cahaya; simulasi mengabaikannya.',
       ],
     },
     figure: {
@@ -120,13 +120,13 @@ export default {
     misconceptions: {
       en: [
         ['A virtual image is not really there, so it cannot be seen.', 'It can be seen perfectly well; what you see in a bathroom mirror is a virtual image. "Virtual" only means the rays do not actually pass through the image, so it cannot be caught on a screen.'],
-        ['The image forms on the surface of the mirror.', 'The image forms where the reflected rays cross, which may be well in front of the mirror or apparently behind it. The sim\'s image arrow moves along the axis as you drag the object, while the mirror stays put.'],
+        ['The image forms on the surface of the mirror.', 'The image forms where the reflected rays cross, which may be well in front of the mirror or apparently behind it. In the sim you have to move the screen to catch it, while the mirror stays put.'],
         ['A concave mirror always magnifies.', 'Only when the object is closer than C. With the object far beyond C the real image is smaller than the object, which is why concave mirrors are also used in telescopes.'],
         ['Rays really reflect from the vertical line drawn through the mirror.', 'That is a textbook simplification used in this sim. Real rays reflect from the curved surface, and for rays far from the axis that produces blurring called spherical aberration.'],
       ],
       id: [
         ['Bayangan maya tidak benar-benar ada, jadi tidak bisa dilihat.', 'Bayangan maya bisa dilihat dengan jelas; yang kamu lihat di cermin kamar mandi adalah bayangan maya. "Maya" hanya berarti sinar tidak benar-benar melewati bayangan itu, sehingga tidak bisa ditangkap layar.'],
-        ['Bayangan terbentuk di permukaan cermin.', 'Bayangan terbentuk di tempat sinar pantul berpotongan, yang bisa jauh di depan cermin atau tampak di belakangnya. Panah bayangan di simulasi bergeser sepanjang sumbu saat objek diseret, sementara cermin tetap di tempat.'],
+        ['Bayangan terbentuk di permukaan cermin.', 'Bayangan terbentuk di tempat sinar pantul berpotongan, yang bisa jauh di depan cermin atau tampak di belakangnya. Di simulasi kamu harus menggeser layar untuk menangkapnya, sementara cermin tetap di tempat.'],
         ['Cermin cekung selalu memperbesar.', 'Hanya jika objek lebih dekat daripada C. Jika objek jauh di luar C, bayangan nyatanya lebih kecil daripada objek, dan karena itulah cermin cekung juga dipakai pada teleskop.'],
         ['Sinar sungguh-sungguh dipantulkan oleh garis tegak yang digambar melalui cermin.', 'Itu penyederhanaan buku teks yang dipakai simulasi ini. Sinar sungguhan dipantulkan oleh permukaan lengkung, dan untuk sinar yang jauh dari sumbu hal itu menimbulkan kekaburan yang disebut aberasi sferis.'],
       ],
@@ -147,15 +147,87 @@ export default {
     },
     questions: {
       en: [
-        { q: 'A concave mirror has f = 80 px and the object is at d_o = 200 px. Where is the image, and what does it look like?', a: '1/d_i = 1/80 − 1/200 = 0.0125 − 0.005 = 0.0075, so d_i ≈ 133 px in front of the mirror: a real image. m = −133/200 ≈ −0.67, so it is inverted and about two-thirds the object\'s height.' },
-        { q: 'With the same mirror (f = 80 px) you drag the object in to d_o = 60 px. Why does the sim now label the image virtual, and how big is it?', a: 'The object is inside F, so 1/d_i = 1/80 − 1/60 is negative: d_i = −240 px, meaning the reflected rays diverge and only appear to meet 240 px behind the mirror. m = −(−240)/60 = +4, so the image is upright and four times as tall. This is the makeup-mirror case.' },
-        { q: 'Switch to a convex mirror with |f| = 80 px and d_o = 200 px. Predict d_i and m before reading them off.', a: 'With f = −80 px, 1/d_i = −1/80 − 1/200 = −0.0175, so d_i ≈ −57 px: virtual, behind the mirror. m = −(−57)/200 ≈ +0.29, upright and much smaller. Every object position gives this kind of image for a convex mirror.' },
+        { q: 'A concave mirror has f = 80 cm and the object is at d_o = 200 cm. Where is the image, and what does it look like?', a: '1/d_i = 1/80 − 1/200 = 0.0125 − 0.005 = 0.0075, so d_i ≈ 133 px in front of the mirror: a real image. m = −133/200 ≈ −0.67, so it is inverted and about two-thirds the object\'s height.' },
+        { q: 'With the same mirror (f = 80 cm) you drag the object in to d_o = 60 cm. Why can no screen catch the image now, and how big is it?', a: 'The object is inside F, so 1/d_i = 1/80 − 1/60 is negative: d_i = −240 cm, meaning the reflected rays diverge and only appear to meet 240 cm behind the mirror. m = −(−240)/60 = +4, so the image is upright and four times as tall. This is the makeup-mirror case.' },
+        { q: 'Switch to a convex mirror with |f| = 80 cm and d_o = 200 cm. Predict d_i and m, then check them in the sim.', a: 'With f = −80 cm, 1/d_i = −1/80 − 1/200 = −0.0175, so d_i ≈ −57 cm: virtual, behind the mirror. m = −(−57)/200 ≈ +0.29, upright and much smaller. Every object position gives this kind of image for a convex mirror.' },
       ],
       id: [
-        { q: 'Cermin cekung memiliki f = 80 px dan objek berada pada d_o = 200 px. Di mana bayangannya, dan bagaimana rupanya?', a: '1/d_i = 1/80 − 1/200 = 0,0125 − 0,005 = 0,0075, sehingga d_i ≈ 133 px di depan cermin: bayangan nyata. m = −133/200 ≈ −0,67, jadi bayangan terbalik dan tingginya sekitar dua pertiga objek.' },
-        { q: 'Dengan cermin yang sama (f = 80 px) kamu menyeret objek mendekat ke d_o = 60 px. Mengapa simulasi kini melabeli bayangan sebagai maya, dan seberapa besar bayangannya?', a: 'Objek berada di dalam F, sehingga 1/d_i = 1/80 − 1/60 bernilai negatif: d_i = −240 px, artinya sinar pantul menyebar dan hanya tampak bertemu 240 px di belakang cermin. m = −(−240)/60 = +4, jadi bayangan tegak dan empat kali lebih tinggi. Inilah kasus cermin rias.' },
-        { q: 'Ganti ke cermin cembung dengan |f| = 80 px dan d_o = 200 px. Prediksikan d_i dan m sebelum membacanya di layar.', a: 'Dengan f = −80 px, 1/d_i = −1/80 − 1/200 = −0,0175, sehingga d_i ≈ −57 px: maya, di belakang cermin. m = −(−57)/200 ≈ +0,29, tegak dan jauh lebih kecil. Setiap posisi objek memberi bayangan seperti ini pada cermin cembung.' },
+        { q: 'Cermin cekung memiliki f = 80 cm dan objek berada pada d_o = 200 cm. Di mana bayangannya, dan bagaimana rupanya?', a: '1/d_i = 1/80 − 1/200 = 0,0125 − 0,005 = 0,0075, sehingga d_i ≈ 133 px di depan cermin: bayangan nyata. m = −133/200 ≈ −0,67, jadi bayangan terbalik dan tingginya sekitar dua pertiga objek.' },
+        { q: 'Dengan cermin yang sama (f = 80 cm) kamu menyeret objek mendekat ke d_o = 60 cm. Mengapa sekarang tidak ada layar yang bisa menangkap bayangan, dan seberapa besar bayangannya?', a: 'Objek berada di dalam F, sehingga 1/d_i = 1/80 − 1/60 bernilai negatif: d_i = −240 cm, artinya sinar pantul menyebar dan hanya tampak bertemu 240 cm di belakang cermin. m = −(−240)/60 = +4, jadi bayangan tegak dan empat kali lebih tinggi. Inilah kasus cermin rias.' },
+        { q: 'Ganti ke cermin cembung dengan |f| = 80 cm dan d_o = 200 cm. Prediksikan d_i dan m, lalu periksa di simulasi.', a: 'Dengan f = −80 cm, 1/d_i = −1/80 − 1/200 = −0,0175, sehingga d_i ≈ −57 cm: maya, di belakang cermin. m = −(−57)/200 ≈ +0,29, tegak dan jauh lebih kecil. Setiap posisi objek memberi bayangan seperti ini pada cermin cembung.' },
       ],
+    },
+    quiz: {
+      en: [
+        { q: 'Use a concave mirror with a focal length of 100 cm and an object of 40 cm at 300 cm. Move the screen until the image is sharp. What do you find?', options: [
+          { text: 'At 100 cm, a tiny image', why: 'Only light from very far away comes together at the focal point.' },
+          { text: 'At 150 cm, an image of 20 cm', why: 'Yes. 1/300 + 1/150 = 1/100, and the image is half as far away and half as tall.', right: true },
+          { text: 'At 300 cm, an image of 40 cm', why: 'That happens when the object is at twice the focal length, here 200 cm.' },
+        ] },
+        { q: 'A sharp image of a lamp stands on the screen. You cover the lower half of the mirror with paper. What do you see on the screen?', options: [
+          { text: 'Only half of the lamp', why: 'Each point of the lamp sends light to the whole mirror, so the open half still makes an image of every point.' },
+          { text: 'Nothing', why: 'The upper half still reflects light to the same place.' },
+          { text: 'The whole lamp, but dimmer', why: 'Yes. Half of the light is missing for each point, but every point is still there.', right: true },
+        ] },
+        { q: 'In a shiny spoon you see yourself upright and small, at any distance. Which side are you looking at?', options: [
+          { text: 'The back, which bulges towards you', why: 'Yes. A convex mirror always gives an upright, smaller, virtual image.', right: true },
+          { text: 'The hollow side that holds the soup', why: 'From a normal distance the hollow side shows you upside down.' },
+          { text: 'It could be either side', why: 'Far away the hollow side turns the image upside down, so the two sides can be told apart.' },
+        ] },
+      ],
+      id: [
+        { q: 'Gunakan cermin cekung dengan jarak fokus 100 cm dan benda setinggi 40 cm pada 300 cm. Geser layar sampai bayangannya tajam. Apa yang kamu temukan?', options: [
+          { text: 'Pada 100 cm, bayangan sangat kecil', why: 'Hanya cahaya dari tempat yang sangat jauh yang berkumpul di titik fokus.' },
+          { text: 'Pada 150 cm, bayangan 20 cm', why: 'Benar. 1/300 + 1/150 = 1/100, dan bayangan setengah kali lebih jauh serta setengah kali lebih tinggi.', right: true },
+          { text: 'Pada 300 cm, bayangan 40 cm', why: 'Itu terjadi jika benda berada pada dua kali jarak fokus, di sini 200 cm.' },
+        ] },
+        { q: 'Bayangan tajam sebuah lampu tampak di layar. Kamu menutup separuh bawah cermin dengan kertas. Apa yang tampak di layar?', options: [
+          { text: 'Hanya separuh lampu', why: 'Setiap titik lampu mengirim cahaya ke seluruh cermin, jadi bagian yang terbuka tetap membentuk bayangan setiap titik.' },
+          { text: 'Tidak ada apa-apa', why: 'Separuh atas tetap memantulkan cahaya ke tempat yang sama.' },
+          { text: 'Seluruh lampu, tetapi lebih redup', why: 'Benar. Separuh cahaya untuk setiap titik hilang, tetapi semua titik tetap ada.', right: true },
+        ] },
+        { q: 'Pada sendok mengilap kamu melihat dirimu tegak dan kecil, pada jarak berapa pun. Sisi mana yang kamu lihat?', options: [
+          { text: 'Sisi belakang, yang cembung ke arahmu', why: 'Benar. Cermin cembung selalu memberi bayangan maya yang tegak dan lebih kecil.', right: true },
+          { text: 'Sisi cekung tempat sup', why: 'Dari jarak biasa, sisi cekung memperlihatkan dirimu terbalik.' },
+          { text: 'Bisa sisi mana saja', why: 'Dari jauh, sisi cekung membalik bayangan, jadi kedua sisi bisa dibedakan.' },
+        ] },
+      ],
+    },
+    teacher: {
+      en: {
+        goal: 'Pupils find images with a screen, and discover from their own table that the reciprocals add up.',
+        time: '35 minutes',
+        before: 'Let pupils draw where they expect the image for a far object and for a near one. Keep the drawings.',
+        during: 'Ask what the blurred spot tells you: is the screen too close or too far? At 60 cm let pupils move the screen over its whole range before they record.',
+        after: 'Let pupils add 1/object distance and 1/screen distance for each real image. The sums agree. Then compare this number with 1/80.',
+        answers: [
+          'Objects at 240, 160, 120 and 100 cm give sharp images at 120, 160, 240 and 400 cm, with heights of 20, 40, 80 and 160 cm. The screen looks sharp within about 2% of these places.',
+          'At 60 cm no screen helps. In the mirror the image is 240 cm behind it and 160 cm tall.',
+          'The convex mirror gives 60 cm behind and 10 cm tall for 240 cm, and 34 cm behind and 23 cm tall for 60 cm.',
+          'Try this 1: object and screen both at 200 cm.',
+          'Try this 2: at 90 cm the rays meet 720 cm away, beyond the picture. At 80 cm they are parallel, and at 75 cm they spread out.',
+          'Try this 3: no. The image is always smaller than the object.',
+        ],
+        listen: '“The image is at the focal point.” Ask where the screen stood when the object came closer.',
+        oneDevice: 'One pupil moves the screen while the class says “closer” or “further”. A shiny spoon for each group lets everyone check both kinds of mirror.',
+      },
+      id: {
+        goal: 'Siswa menemukan bayangan dengan layar, lalu melihat dari tabelnya sendiri bahwa kebalikan jaraknya dapat dijumlahkan.',
+        time: '35 menit',
+        before: 'Minta siswa menggambar letak bayangan yang mereka duga untuk benda jauh dan benda dekat. Simpan gambarnya.',
+        during: 'Tanyakan apa arti bercak kabur: layarnya terlalu dekat atau terlalu jauh? Pada 60 cm, minta siswa menggeser layar ke semua tempat sebelum mencatat.',
+        after: 'Minta siswa menjumlahkan 1/jarak benda dan 1/jarak layar untuk setiap bayangan nyata. Jumlahnya sama. Lalu bandingkan dengan 1/80.',
+        answers: [
+          'Benda pada 240, 160, 120, dan 100 cm memberi bayangan tajam pada 120, 160, 240, dan 400 cm, dengan tinggi 20, 40, 80, dan 160 cm. Layar tampak tajam dalam rentang sekitar 2% dari tempat itu.',
+          'Pada 60 cm tidak ada layar yang membantu. Di cermin, bayangan tampak 240 cm di belakangnya dengan tinggi 160 cm.',
+          'Cermin cembung memberi 60 cm di belakang dan tinggi 10 cm untuk 240 cm, serta 34 cm di belakang dan tinggi 23 cm untuk 60 cm.',
+          'Coba ini 1: benda dan layar sama-sama pada 200 cm.',
+          'Coba ini 2: pada 90 cm sinar bertemu sejauh 720 cm, di luar gambar. Pada 80 cm sinar sejajar, dan pada 75 cm menyebar.',
+          'Coba ini 3: tidak. Bayangan selalu lebih kecil daripada benda.',
+        ],
+        listen: '“Bayangan ada di titik fokus.” Tanyakan di mana letak layar ketika benda didekatkan.',
+        oneDevice: 'Satu siswa menggeser layar sementara kelas berkata “dekatkan” atau “jauhkan”. Sendok mengilap untuk tiap kelompok membuat semua siswa bisa memeriksa kedua jenis cermin.',
+      },
     },
   },
 };

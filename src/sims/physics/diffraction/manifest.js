@@ -3,8 +3,8 @@ export default {
   subject: 'physics',
   title: { en: 'Diffraction & Interference', id: 'Difraksi & Interferensi' },
   description: {
-    en: 'Send a wave through one or many slits and watch the bands of light and dark form on a screen. Slide slit width, separation, and wavelength to make patterns sharpen, spread, or wash out.',
-    id: 'Kirimkan gelombang melalui satu atau banyak celah dan amati pita terang dan gelap terbentuk di layar. Atur lebar celah, jarak antar celah, dan panjang gelombang untuk membuat pola menajam, melebar, atau memudar.',
+    en: 'Send light through one or more narrow slits and search the screen with a light meter for the dark and bright places. Find out what the slit width does, and what the distance between slits does.',
+    id: 'Lewatkan cahaya melalui satu atau beberapa celah sempit, lalu cari tempat gelap dan terang di layar dengan pengukur cahaya. Cari tahu apa pengaruh lebar celah dan jarak antarcelah.',
   },
   details: () => import('./details.js'),
   topics: ['waves', 'optics'],

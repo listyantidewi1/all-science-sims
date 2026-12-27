@@ -3,8 +3,8 @@ export default {
   subject: 'physics',
   title: { en: "Snell's Law (Refraction)", id: 'Hukum Snell (Pembiasan)' },
   description: {
-    en: 'A light ray crosses from one material to another. Drag the incoming ray and watch the refracted ray bend according to n₁ sin θ₁ = n₂ sin θ₂. Crank the angle past the critical value and total internal reflection appears.',
-    id: 'Berkas cahaya melintasi dua medium. Seret berkas datang dan amati berkas bias membelok mengikuti n₁ sin θ₁ = n₂ sin θ₂. Naikkan sudut melewati nilai kritis dan pemantulan internal total muncul.',
+    en: 'Send a light ray from one material into another and measure how it bends. Look for the rule behind the angles, use it to identify an unknown block, and find out when light cannot get out at all.',
+    id: 'Kirim sinar cahaya dari satu bahan ke bahan lain dan ukur pembelokannya. Temukan aturan di balik sudut-sudutnya, gunakan untuk mengenali balok misterius, dan cari tahu kapan cahaya sama sekali tidak bisa keluar.',
   },
   details: () => import('./details.js'),
   topics: ['optics', 'refraction'],

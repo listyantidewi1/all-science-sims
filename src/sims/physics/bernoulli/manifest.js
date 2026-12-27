@@ -3,8 +3,8 @@ export default {
   subject: 'physics',
   title: { en: "Bernoulli's Principle", id: 'Prinsip Bernoulli' },
   description: {
-    en: 'A pipe narrows in the middle — the fluid speeds up to maintain volume flow, and pressure drops. Drag the constriction width and watch fluid speed and pressure swap inversely. Same principle that holds airplanes up and pulls shower curtains in.',
-    id: 'Pipa menyempit di tengah — fluida memercepat untuk menjaga laju volume, dan tekanan turun. Geser lebar penyempitan dan amati kecepatan fluida dan tekanan saling berganti. Prinsip yang sama yang menahan pesawat terbang dan menarik tirai mandi.',
+    en: 'Water flows through a pipe with a narrow part, and three gauges show the pressure. Change the narrow part and the flow, and measure how speed and pressure are linked.',
+    id: 'Air mengalir melalui pipa yang memiliki bagian sempit, dan tiga alat ukur menunjukkan tekanannya. Ubah bagian sempit dan alirannya, lalu ukur hubungan kelajuan dan tekanan.',
   },
   details: () => import('./details.js'),
   topics: ['fluid-dynamics'],
