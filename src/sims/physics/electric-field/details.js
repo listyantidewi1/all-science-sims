@@ -32,14 +32,14 @@ export default {
       en: [
         'Electric charges push and pull on each other across empty space. Coulomb\'s law gives the force between two point charges, F = k q1 q2 / r², and the field concept turns this into a property of space itself: the electric field E at a point is the force a small positive test charge would feel there, divided by its charge. A single point charge q therefore produces a field of magnitude E = k q / r² that points away from a positive charge and toward a negative one. Fields from several charges simply add as vectors; this is the superposition principle, and it is the whole engine of the simulation.',
         'Three pictures of the same field are offered. Field lines start on positive charges and end on negative ones (or run off to infinity); at every point the line is tangent to E, and lines are drawn closer together where the field is stronger. The vector grid shows E directly, with arrow length growing with strength. The potential heatmap shows the electric potential V, the energy per unit charge, which for point charges adds as V = k q / r. Equipotential contours join points of equal V, and the field is always perpendicular to them, pointing from high V to low V and strongest where contours are packed tightly.',
-        'In the sim, clicking adds a charge of the chosen sign, dragging moves it, right-clicking removes it, and scrolling over a charge changes its magnitude from 0.5 to 5 units. The field probe at the cursor shows the direction and size of E at that point in the sim\'s own units. Two equal positive charges produce a point midway between them where the two fields cancel exactly, while a positive and a negative charge (a dipole) produce the classic looped pattern whose lines leave the positive charge and curve round to the negative one.',
-        'The simulation is a static, two-dimensional snapshot: charges do not move in response to the forces on them, and there are no units, so the numbers are relative. Each charge is drawn with a number of field lines proportional to its magnitude (8 per unit of charge), so line density reflects field strength both around one charge and between charges, but remember that in a flat drawing of a three-dimensional 1/r² field the line spacing only grows roughly in proportion to distance. The field is slightly softened very close to each charge to avoid infinite values.',
+        "Select a preset or tap empty space to add a charge. Drag charges, or focus a handle and use the arrow keys. The ring is a persistent probe. Change a selected charge with the magnitude slider or scroll over it. You can reverse its sign or remove it.",
+        "This is a plane through stationary point charges in three-dimensional space. The model uses metres, nanocoulombs and k ≈ 8.99 × 10⁹ N m²/C². Potential is zero at infinity. At the charge itself both readings are undefined. Field lines are illustrative. Use the probe for quantitative comparisons.",
       ],
       id: [
         'Muatan listrik saling mendorong dan menarik melintasi ruang kosong. Hukum Coulomb memberikan gaya antara dua muatan titik, F = k q1 q2 / r², dan konsep medan mengubahnya menjadi sifat ruang itu sendiri: medan listrik E di suatu titik adalah gaya yang akan dirasakan muatan uji positif kecil di titik itu, dibagi muatannya. Sebuah muatan titik q menghasilkan medan sebesar E = k q / r² yang mengarah menjauhi muatan positif dan menuju muatan negatif. Medan dari beberapa muatan dijumlahkan sebagai vektor; inilah prinsip superposisi, dan inilah mesin utama simulasi ini.',
         'Tersedia tiga gambaran untuk medan yang sama. Garis medan berawal di muatan positif dan berakhir di muatan negatif (atau menuju tak hingga); di setiap titik garis menyinggung E, dan garis digambar lebih rapat di tempat medan lebih kuat. Kisi vektor menampilkan E secara langsung, dengan panjang panah yang bertambah sesuai kekuatan medan. Peta panas potensial menampilkan potensial listrik V, yaitu energi per satuan muatan, yang untuk muatan titik dijumlahkan sebagai V = k q / r. Kontur ekipotensial menghubungkan titik-titik dengan V sama, dan medan selalu tegak lurus terhadapnya, mengarah dari V tinggi ke V rendah serta paling kuat di tempat kontur paling rapat.',
-        'Di simulasi, klik menambahkan muatan dengan tanda yang dipilih, menyeret memindahkannya, klik kanan menghapusnya, dan menggulir di atas muatan mengubah besarnya dari 0,5 sampai 5 satuan. Probe medan di kursor menunjukkan arah dan besar E di titik itu dalam satuan simulasi. Dua muatan positif sama besar menghasilkan satu titik di tengah-tengahnya tempat kedua medan saling meniadakan, sedangkan muatan positif dan negatif (dipol) menghasilkan pola lengkung klasik yang garisnya keluar dari muatan positif dan melengkung menuju muatan negatif.',
-        'Simulasi ini adalah potret statis dua dimensi: muatan tidak bergerak menanggapi gaya yang bekerja padanya, dan tidak ada satuan, sehingga angkanya bersifat relatif. Setiap muatan digambar dengan jumlah garis medan yang sebanding dengan besarnya (8 garis per satuan muatan), sehingga kerapatan garis mencerminkan kuat medan baik di sekitar satu muatan maupun antarmuatan, tetapi ingat bahwa pada gambar datar dari medan 1/r² tiga dimensi, jarak antargaris hanya bertambah kira-kira sebanding dengan jarak. Medan sedikit dihaluskan sangat dekat dengan tiap muatan untuk menghindari nilai tak hingga.',
+        "Pilih susunan awal atau ketuk tempat kosong untuk menambah muatan. Seret muatan atau pilih titik dengan Tab lalu gunakan tombol panah. Cincin adalah sensor yang tetap di tempatnya. Ubah besar muatan dengan penggeser atau roda tetikus. Kamu juga bisa membalik tandanya atau menghapus muatan.",
+        "Ini adalah irisan ruang tiga dimensi yang memuat muatan titik diam. Model memakai meter, nanocoulomb dan k ≈ 8,99 × 10⁹ N m²/C². Potensial nol di tak hingga. Tepat pada muatan, kedua nilai tidak terdefinisi. Garis medan hanya ilustrasi. Gunakan sensor untuk membandingkan nilai.",
       ],
     },
     figure: {
@@ -151,14 +151,80 @@ export default {
     questions: {
       en: [
         { q: 'Two equal positive charges sit a distance apart. Where is the total field zero, and is the potential zero there as well?', a: 'Exactly midway between them: the two fields are equal in size and opposite in direction, so they cancel. The potential is not zero; both charges contribute positive k q / r, so V there is 4 k q / d for separation d.' },
-        { q: 'You scroll over a charge to double its magnitude, then drag it to twice the distance from the probe. How does the probe reading change?', a: 'It halves. E = k q / r², so doubling q doubles E but doubling r divides it by four. The net factor is 2/4 = 1/2.' },
+        { q: 'With one charge present, you scroll over it to double its magnitude, then drag it to twice the distance from the probe. How does the probe reading change?', a: 'It halves. E = k q / r², so doubling q doubles E but doubling r divides it by four. The net factor is 2/4 = 1/2.' },
         { q: 'In the potential heatmap, why are the contour lines packed tightly near each charge and widely spaced far away?', a: 'The spacing between equipotential lines is inversely related to the field strength: a strong field means V changes quickly over a short distance. Near a charge E is large (1/r² grows fast), so equally spaced values of V are crowded together.' },
       ],
       id: [
         { q: 'Dua muatan positif sama besar berjarak tertentu. Di mana medan totalnya nol, dan apakah potensial di sana juga nol?', a: 'Tepat di tengah-tengah keduanya: kedua medan sama besar dan berlawanan arah, sehingga saling meniadakan. Potensialnya tidak nol; kedua muatan menyumbang k q / r positif, sehingga V di sana 4 k q / d untuk jarak pisah d.' },
-        { q: 'Kamu menggulir di atas muatan untuk menggandakan besarnya, lalu menyeretnya ke jarak dua kali lipat dari probe. Bagaimana pembacaan probe berubah?', a: 'Menjadi setengahnya. E = k q / r², sehingga menggandakan q menggandakan E tetapi menggandakan r membaginya dengan empat. Faktor bersihnya 2/4 = 1/2.' },
+        { q: 'Jika hanya ada satu muatan, kamu menggulir di atasnya untuk menggandakan besarnya, lalu menyeretnya ke jarak dua kali lipat dari probe. Bagaimana pembacaan probe berubah?', a: 'Menjadi setengahnya. E = k q / r², sehingga menggandakan q menggandakan E tetapi menggandakan r membaginya dengan empat. Faktor bersihnya 2/4 = 1/2.' },
         { q: 'Pada peta panas potensial, mengapa garis kontur rapat di dekat tiap muatan dan renggang jauh darinya?', a: 'Jarak antargaris ekipotensial berbanding terbalik dengan kuat medan: medan kuat berarti V berubah cepat dalam jarak pendek. Di dekat muatan E besar (1/r² tumbuh cepat), sehingga nilai-nilai V yang berselang sama menjadi berdesakan.' },
       ],
+    },
+    quiz: {
+      en: [
+        { q: "Choose Equal positives and leave the ring at the centre. What are the readings?", options: [
+          { text: "Both zero", why: "The potential contributions have the same sign." },
+          { text: "0 N/C and about 8.99 V", why: "The two equal fields point opposite ways. The scalar potentials add.", right: true },
+          { text: "About 4.50 N/C and 0 V", why: "This pair belongs to the dipole. Check the signs." },
+        ] },
+        { q: "Why can the centre of a dipole have zero potential but a nonzero field?", options: [
+          { text: "Potential contributions cancel while the fields point the same way.", why: "At the centre, both fields point from the positive charge towards the negative one.", right: true },
+          { text: "A zero voltage switches the field off.", why: "Field depends on how potential changes with position, not on one value." },
+          { text: "Field has no direction.", why: "Reverse both charges. The field reverses direction." },
+        ] },
+        { q: "A single point charge is unchanged. At three times the distance, what fraction of the field magnitude remains?", options: [
+          { text: "One third", why: "That is the ratio for the potential." },
+          { text: "Three times", why: "Greater distance weakens the field." },
+          { text: "One ninth", why: "E is proportional to 1/r². Tripling r divides the field by nine.", right: true },
+        ] },
+      ],
+      id: [
+        { q: "Pilih Dua positif sama dan biarkan cincin di pusat. Berapa hasilnya?", options: [
+          { text: "Keduanya nol", why: "Kedua sumbangan potensial bertanda sama." },
+          { text: "0 N/C dan sekitar 8,99 V", why: "Kedua medan sama kuat dan berlawanan arah. Potensial skalarnya dijumlahkan.", right: true },
+          { text: "Sekitar 4,50 N/C dan 0 V", why: "Pasangan ini milik dipol. Periksa tanda muatannya." },
+        ] },
+        { q: "Mengapa di tengah dipol potensial bisa nol tetapi medannya tidak nol?", options: [
+          { text: "Potensial saling meniadakan sedangkan medan searah.", why: "Di tengah, kedua medan mengarah dari muatan positif ke muatan negatif.", right: true },
+          { text: "Potensial nol mematikan medan.", why: "Medan bergantung pada perubahan potensial terhadap posisi, bukan satu nilai saja." },
+          { text: "Medan tidak punya arah.", why: "Balik kedua tanda muatan. Arah medan juga berbalik." },
+        ] },
+        { q: "Satu muatan titik tetap. Jika jarak menjadi tiga kali lipat, berapa bagian besar medan yang tersisa?", options: [
+          { text: "Sepertiga", why: "Itu perbandingan untuk potensial." },
+          { text: "Tiga kali lipat", why: "Jarak lebih jauh memperlemah medan." },
+          { text: "Sepersembilan", why: "E sebanding dengan 1/r². Jika r menjadi tiga kali lipat, medan dibagi sembilan.", right: true },
+        ] },
+      ],
+    },
+    teacher: {
+      en: {
+        goal: "Compare vector addition of electric fields with scalar addition of potentials.",
+        time: "15 minutes",
+        before: "Draw the two charges 4 m apart. Ask learners to predict two arrows at the centre.",
+        during: "Record the midpoint with each preset. Use the x component to check the arrow direction.",
+        after: "Replace the pair by a single source. Ask for predictions at 1, 2 and 4 m.",
+        answers: [
+          "At the midpoint equal positive charges give zero field and 8.99 V. The dipole gives 4.495 N/C towards the negative charge and 0 V.",
+          "Rotating the pair about the probe rotates the resultant. The potential contours crowd near point sources, where the field is strong.",
+          "For +1 nC at 1, 2 and 4 m the field magnitudes are about 8.990, 2.248 and 0.562 N/C. Each doubling quarters the field and halves the potential.",
+        ],
+        listen: "If zero potential is treated as zero field, ask what a small positive test charge would do at the dipole midpoint.",
+        oneDevice: "One group adds arrows while a second group adds signed potentials. Compare with the probe.",
+      },
+      id: {
+        goal: "Bandingkan penjumlahan vektor medan listrik dengan penjumlahan skalar potensial.",
+        time: "15 menit",
+        before: "Gambar dua muatan berjarak 4 m. Minta siswa menebak dua arah panah di pusat.",
+        during: "Catat titik tengah tiap susunan. Gunakan komponen x untuk memeriksa arah panah.",
+        after: "Ganti pasangan dengan satu sumber. Minta prediksi pada 1, 2 dan 4 m.",
+        answers: [
+          "Di titik tengah dua muatan positif sama, medan nol dan potensial 8,99 V. Dipol menghasilkan 4,495 N/C ke arah muatan negatif dan 0 V.",
+          "Memutar pasangan terhadap sensor memutar arah resultan. Kontur potensial rapat di dekat muatan titik karena medannya kuat.",
+          "Untuk +1 nC pada 1, 2 dan 4 m, besar medan sekitar 8,990 lalu 2,248 dan 0,562 N/C. Tiap jarak berlipat dua, medan menjadi seperempat dan potensial separuh.",
+        ],
+        listen: "Jika potensial nol dianggap berarti medan nol, tanyakan apa yang terjadi pada muatan uji positif kecil di tengah dipol.",
+        oneDevice: "Satu kelompok menjumlahkan panah dan kelompok kedua menjumlahkan potensial beserta tandanya. Bandingkan dengan sensor.",
+      },
     },
   },
 };

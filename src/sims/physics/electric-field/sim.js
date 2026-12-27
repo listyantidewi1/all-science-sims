@@ -1,309 +1,228 @@
-import { createCanvas, loop } from '../../../lib/canvas.js';
+import { createCanvas } from '../../../lib/canvas.js';
 import { raster } from '../../../lib/raster.js';
 import { slider, select, button, row, toggle } from '../../../lib/controls.js';
+import { dragHandle } from '../../../lib/handle.js';
+import { labPanel } from '../../../lib/lab.js';
+import { tr, num } from '../../../i18n/index.js';
+import { fieldAt } from './model.js';
 
-export function mount(rootEl) {
-  const canvasWrap = document.createElement('div');
-  rootEl.appendChild(canvasWrap);
-  const ctrlPanel = document.createElement('div');
-  ctrlPanel.className = 'sim-controls';
-  rootEl.appendChild(ctrlPanel);
+const T = (en,id) => tr({en,id});
+const fmt = v => num(Math.abs(v)<0.0005 ? 0 : v,3);
+const clamp = v => Math.max(-4.5,Math.min(4.5,Math.round(v*10)/10));
+const dipole = () => [{x:-2,y:0,q:1},{x:2,y:0,q:-1}];
 
-  const cv = createCanvas(canvasWrap, { aspect: 4 / 3 });
+export function mount(root) {
+  const stage=document.createElement('div'), controls=document.createElement('div');
+  controls.className='sim-controls';
+  root.append(stage,controls);
+  const cv=createCanvas(stage,{aspect:1});
+  cv.canvas.setAttribute('role','img');
+  const out=document.createElement('div');
+  out.className='sim-readout';
+  stage.append(out);
+  const cells=raster();
+  let charges=dipole(), mode='lines', sign=1, active=0, visible=true;
+  const probe={x:0,y:0};
+  const X=x=>(x+5)*cv.width/10, Y=y=>(5-y)*cv.height/10;
+  const point=(x,y)=>({x:clamp(x*10/cv.width-5),y:clamp(5-y*10/cv.height)});
+  const field=(x,y)=>fieldAt(charges,x,y);
+  const address=c=>'('+num(c.x)+' m, '+num(c.y)+' m)';
+  const chargeText=c=>num(c.q)+' nC '+address(c);
+  const atProbe=()=>field(probe.x,probe.y);
+  const singular=()=>T('Move the probe off the point charge. There is no finite field here.','Geser sensor dari muatan titik. Medan di sini tidak terdefinisi.');
 
-  const state = {
-    charges: [
-      { x: 0.35, y: 0.5, q: +1 },
-      { x: 0.65, y: 0.5, q: -1 },
-    ],
-    mode: 'lines',     // 'lines' | 'vectors' | 'potential'
-    addSign: +1,
-    showCursor: true,
-    dragging: null,    // index into charges
-    cursor: { x: 0.5, y: 0.5, inside: false },
-  };
-
-  const RADIUS_PX = 16;
-
-  // World <-> screen
-  const w2s = (p) => ({ x: p.x * cv.width, y: p.y * cv.height });
-  const s2w = (sx, sy) => ({ x: sx / cv.width, y: sy / cv.height });
-
-  function E(x, y) {
-    let ex = 0, ey = 0;
-    for (const c of state.charges) {
-      const dx = x - c.x;
-      const dy = y - c.y;
-      const r2 = dx * dx + dy * dy + 0.0008;
-      const r = Math.sqrt(r2);
-      const k = c.q / (r2 * r); // 1/r^2 magnitude, divided by r to normalize the dx,dy
-      ex += k * dx;
-      ey += k * dy;
+  function arrow(x,y,ex,ey,length,color) {
+    const r=Math.hypot(ex,ey);
+    if (r<1e-10) return;
+    const dx=ex/r, dy=-ey/r;
+    const {ctx}=cv;
+    const tx=x+dx*length, ty=y+dy*length;
+    ctx.strokeStyle=color;ctx.lineWidth=1.8;
+    ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(tx,ty);
+    for (const s of [-1,1]) {
+      ctx.moveTo(tx,ty);ctx.lineTo(tx-5*dx+s*3*dy,ty-5*dy-s*3*dx);
     }
-    return { ex, ey };
+    ctx.stroke();
   }
 
-  function potential(x, y) {
-    let v = 0;
-    for (const c of state.charges) {
-      const r = Math.hypot(x - c.x, y - c.y) + 0.02;
-      v += c.q / r;
+  function drawLines() {
+    const {ctx}=cv;
+    for(const c of charges) {
+      const sign=Math.sign(c.q), count=8*Math.abs(c.q);
+      for(let i=0;i<count;i++) {
+        const a=i*2*Math.PI/count;
+        let x=c.x+0.06*Math.cos(a), y=c.y+0.06*Math.sin(a);
+        ctx.beginPath();ctx.moveTo(X(x),Y(y));
+        let direction;
+        for(let k=0;k<420;k++) {
+          const e=field(x,y);
+          if (!e || e.magnitude<1e-7) break;
+          x+=sign*0.04*e.ex/e.magnitude;
+          y+=sign*0.04*e.ey/e.magnitude;
+          ctx.lineTo(X(x),Y(y));
+          if (k===17) direction={x,y,e};
+          if (Math.max(Math.abs(x),Math.abs(y))>5 || charges.some(q=>Math.hypot(q.x-x,q.y-y)<0.055)) break;
+        }
+        ctx.strokeStyle='#7dd3fc99';ctx.lineWidth=1.2;ctx.stroke();
+        if(direction) arrow(X(direction.x),Y(direction.y),direction.e.ex,direction.e.ey,9,'#bae6fd');
+      }
     }
-    return v;
+  }
+
+  function drawPotential() {
+    const n=140;
+    const values=new Float64Array(n*n);
+    for(let i=0;i<n;i++) for(let j=0;j<n;j++) {
+      const f=field((i+0.5)*10/n-5,5-(j+0.5)*10/n);
+      values[i+j*n]=f?.potential ?? 0;
+    }
+    cells.paint(n,n,(i,j)=>{
+      const k=i+j*n, v=values[k], hue=Math.tanh(v/8);
+      // Equipotential bands every 2 V near zero, with a bounded colour scale.
+      if (Math.abs(v)<20 && ((i && Math.floor(values[k-1]/2)!==Math.floor(v/2)) ||
+          (j && Math.floor(values[k-n]/2)!==Math.floor(v/2)))) return [210,224,242,0.65];
+      return hue>0 ? [248,82,67,hue*0.85] : [58,126,255,-hue*0.85];
+    });
+    cells.draw(cv.ctx,0,0,cv.width,cv.height);
   }
 
   function draw() {
-    const ctx = cv.ctx;
-    const W = cv.width, H = cv.height;
-    ctx.clearRect(0, 0, W, H);
-
-    if (state.mode === 'potential') drawPotential(ctx, W, H);
-    if (state.mode === 'vectors') drawVectors(ctx, W, H);
-    if (state.mode === 'lines') drawFieldLines(ctx, W, H);
-
-    // charges — radius scales with magnitude so you can see strength at a glance
-    for (let i = 0; i < state.charges.length; i++) {
-      const c = state.charges[i];
-      const p = w2s(c);
-      const mag = Math.abs(c.q);
-      const r = RADIUS_PX * (0.7 + Math.min(2, mag) * 0.35);
-      ctx.fillStyle = c.q > 0 ? '#ef4444' : '#3b82f6';
-      ctx.strokeStyle = '#fff';
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, r, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.stroke();
-      ctx.fillStyle = '#fff';
-      ctx.font = `bold ${Math.round(11 + Math.min(2, mag) * 3)}px system-ui, -apple-system, Roboto, sans-serif`;
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      const sign = c.q > 0 ? '+' : '−';
-      const label = mag === 1 ? sign : `${sign}${mag.toFixed(mag === Math.round(mag) ? 0 : 1)}`;
-      ctx.fillText(label, p.x, p.y + 1);
-      ctx.textAlign = 'left';
-      ctx.textBaseline = 'alphabetic';
+    const {ctx,width:W,height:H}=cv;
+    ctx.fillStyle='#0b1220';ctx.fillRect(0,0,W,H);
+    if (mode==='potential') drawPotential();
+    for(let i=-4;i<=4;i++) {
+      ctx.fillStyle=i===0?'#94a3b8':'#cbd5e12b';
+      ctx.fillRect(X(i),0,1,H);ctx.fillRect(0,Y(i),W,1);
     }
-
-    // cursor field probe
-    if (state.showCursor && state.cursor.inside) {
-      const cs = w2s(state.cursor);
-      const f = E(state.cursor.x, state.cursor.y);
-      const mag = Math.hypot(f.ex, f.ey);
-      const len = Math.min(40, Math.log10(mag + 1) * 30);
-      const nx = mag > 0 ? f.ex / mag : 0;
-      const ny = mag > 0 ? f.ey / mag : 0;
-      drawArrow(ctx, cs.x, cs.y, cs.x + nx * len, cs.y + ny * len, '#10b981');
-      ctx.fillStyle = 'rgba(0,0,0,0.65)';
-      ctx.fillRect(cs.x + 12, cs.y + 12, 110, 18);
-      ctx.fillStyle = '#fff';
-      ctx.font = '11px ui-monospace, Menlo, Consolas, monospace';
-      ctx.fillText(`|E| = ${mag.toFixed(2)}`, cs.x + 18, cs.y + 25);
-    }
-
-    // hint
-    ctx.fillStyle = 'rgba(120,130,150,0.7)';
-    ctx.font = '12px system-ui, -apple-system, Roboto, sans-serif';
-    ctx.fillText('Click empty space to add · drag to move · right-click to remove · scroll over a charge to change |q|', 12, H - 12);
-  }
-
-  function drawVectors(ctx, W, H) {
-    const grid = 22;
-    for (let gy = 0; gy < H; gy += grid) {
-      for (let gx = 0; gx < W; gx += grid) {
-        const wx = gx / W, wy = gy / H;
-        const f = E(wx, wy);
-        const mag = Math.hypot(f.ex, f.ey);
-        if (mag < 0.05) continue;
-        const len = Math.min(grid * 0.7, Math.log10(mag + 1) * grid * 0.6);
-        const nx = f.ex / mag, ny = f.ey / mag;
-        const cx = gx + grid / 2, cy = gy + grid / 2;
-        const hue = Math.min(60, mag * 5);
-        ctx.strokeStyle = `hsla(${260 - hue * 4}, 80%, 60%, 0.9)`;
-        ctx.lineWidth = 1.4;
-        ctx.beginPath();
-        ctx.moveTo(cx - nx * len / 2, cy - ny * len / 2);
-        ctx.lineTo(cx + nx * len / 2, cy + ny * len / 2);
-        ctx.stroke();
+    if (mode==='lines') drawLines();
+    if (mode==='vectors') {
+      for(let x=-4.5;x<=4.5;x+=0.75) for(let y=-4.5;y<=4.5;y+=0.75) {
+        const e=field(x,y);
+        if (e) arrow(X(x),Y(y),e.ex,e.ey,Math.min(W*0.055,7+6*Math.log1p(e.magnitude)),'#7dd3fc');
       }
     }
-  }
-
-  const cells = raster();
-  function drawPotential(ctx, W, H) {
-    const cell = 4;
-    cells.paint(Math.ceil(W / cell), Math.ceil(H / cell), (col, row) => {
-      const t = Math.tanh(potential((col * cell) / W, (row * cell) / H) * 0.3);
-      return t > 0 ? [239, 68 + (1 - t) * 100, 68 + (1 - t) * 100, 0.51] : [130 + (1 + t) * 80, 130 + (1 + t) * 80, 239, 0.51];
+    ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='bold 13px system-ui';
+    charges.forEach((c,i)=>{
+      ctx.beginPath();ctx.arc(X(c.x),Y(c.y),15,0,2*Math.PI);
+      ctx.fillStyle=c.q>0?'#b91c1c':'#1d4ed8';ctx.fill();
+      ctx.strokeStyle=i===active?'#fde68a':'#fff';ctx.lineWidth=i===active?3:1;ctx.stroke();
+      ctx.fillStyle='#fff';ctx.fillText((c.q>0?'+':'')+num(c.q),X(c.x),Y(c.y),27);
     });
-    cells.draw(ctx, 0, 0, Math.ceil(W / cell) * cell, Math.ceil(H / cell) * cell);
-
-    // contour lines (rough)
-    ctx.strokeStyle = 'rgba(255,255,255,0.45)';
-    ctx.lineWidth = 1;
-    const levels = [-3, -2, -1, -0.5, 0.5, 1, 2, 3];
-    for (const L of levels) {
-      ctx.beginPath();
-      for (let y = 0; y < H; y += 6) {
-        let prev = potential(0, y / H);
-        for (let x = 6; x < W; x += 6) {
-          const cur = potential(x / W, y / H);
-          if ((prev - L) * (cur - L) < 0) {
-            ctx.moveTo(x - 3, y);
-            ctx.lineTo(x + 1, y);
-          }
-          prev = cur;
-        }
-      }
-      ctx.stroke();
+    const e=atProbe();
+    if(visible) {
+      const x=X(probe.x), y=Y(probe.y);
+      ctx.beginPath();ctx.arc(x,y,7,0,Math.PI*2);
+      ctx.lineWidth=3;ctx.strokeStyle='#fde047';ctx.stroke();
+      if(e) arrow(x,y,e.ex,e.ey,Math.min(38,W/10),'#fde047');
     }
+    const lines=[T('Probe ','Sensor ')+address(probe)];
+    if (e) lines.push('Eₓ = '+fmt(e.ex)+' N/C · Eᵧ = '+fmt(e.ey)+' N/C',
+      '|E| = '+fmt(e.magnitude)+' N/C · V = '+fmt(e.potential)+' V');
+    else lines.push(singular());
+    out.replaceChildren(...lines.map(s=>{const p=document.createElement('p');p.textContent=s;return p;}));
+    cv.canvas.setAttribute('aria-label',T('Charges. ','Muatan. ')+charges.map(chargeText).join(', ')+'. '+lines.join('. '));
   }
 
-  function drawFieldLines(ctx, W, H) {
-    ctx.lineWidth = 1.2;
-    for (const c of state.charges) {
-      if (c.q === 0) continue;
-      // Line density represents field strength: 8 lines per unit charge, at least 4.
-      const linesPerCharge = Math.max(4, Math.round(8 * Math.abs(c.q)));
-      const sign = c.q > 0 ? 1 : -1;
-      ctx.strokeStyle = c.q > 0 ? 'rgba(239,68,68,0.85)' : 'rgba(59,130,246,0.85)';
-      for (let i = 0; i < linesPerCharge; i++) {
-        const ang = (i / linesPerCharge) * Math.PI * 2;
-        let x = c.x + Math.cos(ang) * 0.02;
-        let y = c.y + Math.sin(ang) * 0.02;
-        ctx.beginPath();
-        const startS = w2s({ x, y });
-        ctx.moveTo(startS.x, startS.y);
-        for (let step = 0; step < 600; step++) {
-          const f = E(x, y);
-          const mag = Math.hypot(f.ex, f.ey);
-          if (mag < 0.001) break;
-          const dx = sign * f.ex / mag * 0.004;
-          const dy = sign * f.ey / mag * 0.004;
-          x += dx; y += dy;
-          if (x < -0.05 || x > 1.05 || y < -0.05 || y > 1.05) break;
-          // stop if we hit another charge
-          let stop = false;
-          for (const c2 of state.charges) {
-            if (c2 === c) continue;
-            if (Math.hypot(x - c2.x, y - c2.y) < 0.025) { stop = true; break; }
-          }
-          ctx.lineTo(x * W, y * H);
-          if (stop) break;
-        }
-        ctx.stroke();
-      }
-    }
+  function sync() {
+    xp.value=probe.x; yp.value=probe.y;
+    if (active>=charges.length) active=Math.max(0,charges.length-1);
+    const c=charges[active];
+    selected.textContent=c ? T('Selected ','Terpilih ')+(active+1)+' / '+charges.length+' · '+chargeText(c) : T('No charges','Tidak ada muatan');
+    for (const control of [amount, flip, remove, next]) control.el.disabled=!c;
+    amount.el.querySelector('input').disabled=!c;
+    if (c) amount.value=Math.abs(c.q);
+    draw();
   }
-
-  function drawArrow(ctx, x1, y1, x2, y2, color) {
-    ctx.strokeStyle = color;
-    ctx.fillStyle = color;
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    ctx.moveTo(x1, y1);
-    ctx.lineTo(x2, y2);
-    ctx.stroke();
-    const ang = Math.atan2(y2 - y1, x2 - x1);
-    const sz = 6;
-    ctx.beginPath();
-    ctx.moveTo(x2, y2);
-    ctx.lineTo(x2 - sz * Math.cos(ang - 0.5), y2 - sz * Math.sin(ang - 0.5));
-    ctx.lineTo(x2 - sz * Math.cos(ang + 0.5), y2 - sz * Math.sin(ang + 0.5));
-    ctx.closePath();
-    ctx.fill();
+  function setScene(list,x=0) {
+    charges=list;active=0;probe.x=x;probe.y=0;visible=true;probeToggle.value=true;sync();
   }
-
-  // Mouse handlers
-  function findCharge(sx, sy) {
-    for (let i = 0; i < state.charges.length; i++) {
-      const p = w2s(state.charges[i]);
-      if (Math.hypot(sx - p.x, sy - p.y) <= RADIUS_PX + 4) return i;
-    }
-    return -1;
-  }
-
-  cv.canvas.style.cursor = 'crosshair';
-  cv.canvas.addEventListener('contextmenu', (e) => e.preventDefault());
-  cv.canvas.style.touchAction = 'none'; // let touch drags reach the canvas instead of scrolling
-  cv.canvas.addEventListener('pointerdown', (e) => {
-    const rect = cv.canvas.getBoundingClientRect();
-    const sx = (e.clientX - rect.left) * cv.width / rect.width;
-    const sy = (e.clientY - rect.top) * cv.height / rect.height;
-    const idx = findCharge(sx, sy);
-    if (e.button === 2) {
-      if (idx >= 0) state.charges.splice(idx, 1);
-      return;
-    }
-    if (idx >= 0) {
-      state.dragging = idx;
-      cv.canvas.style.cursor = 'grabbing';
-    } else {
-      const w = s2w(sx, sy);
-      state.charges.push({ x: w.x, y: w.y, q: state.addSign });
-      state.dragging = state.charges.length - 1;
-    }
+  const view=select({label:{en:'Visualization',id:'Tampilan'},value:mode,options:[
+    {value:'lines',label:{en:'Field lines',id:'Garis medan'}},
+    {value:'vectors',label:{en:'Vector grid',id:'Kisi vektor'}},
+    {value:'potential',label:{en:'Electric potential',id:'Potensial listrik'}},
+  ],onChange:v=>{mode=v;draw();}});
+  const addSign=select({label:{en:'Add charge',id:'Tambah muatan'},value:'1',options:[
+    {value:'1',label:{en:'Positive (+)',id:'Positif (+)'}},
+    {value:'-1',label:{en:'Negative (−)',id:'Negatif (−)'}},
+  ],onChange:v=>{sign=Number(v);}});
+  const coordinate=(axis,label)=>slider({label,key:'probe-'+axis,min:-4.5,max:4.5,step:0.1,value:0,
+    format:v=>num(v,1),onInput:v=>{probe[axis]=v;draw();}});
+  const xp=coordinate('x',{en:'Probe x (m)',id:'Sensor x (m)'}), yp=coordinate('y',{en:'Probe y (m)',id:'Sensor y (m)'});
+  const probeToggle=toggle({key:'show-field-probe-at-cursor',label:{en:'Show probe marker',id:'Tampilkan penanda sensor'},value:true,onChange:v=>{visible=v;draw();}});
+  const selected=document.createElement('p');
+  const amount=slider({label:{en:'Selected magnitude (nC)',id:'Besar muatan terpilih (nC)'},min:0.5,max:5,step:0.5,value:1,
+    format:v=>num(v),onInput:v=>{const c=charges[active];if(c){c.q=Math.sign(c.q)*v;sync();}}});
+  const flip=button({label:{en:'Reverse sign',id:'Balik tanda'},onClick(){charges[active].q*=-1;sync();}});
+  const next=button({label:{en:'Next charge',id:'Muatan berikutnya'},onClick(){active=(active+1)%charges.length;sync();}});
+  const remove=button({label:{en:'Remove',id:'Hapus'},onClick(){charges.splice(active,1);sync();}});
+  const preset=row(
+    button({label:{en:'Single +1 nC',id:'Tunggal +1 nC'},onClick:()=>setScene([{x:0,y:0,q:1}],1)}),
+    button({label:{en:'Equal positives',id:'Dua positif sama'},onClick:()=>setScene([{x:-2,y:0,q:1},{x:2,y:0,q:1}])}),
+    button({label:{en:'Reset to dipole',id:'Atur ulang dipol'},onClick:()=>setScene(dipole())}),
+  );
+  const add=pos=>{charges.push({...pos,q:sign});active=charges.length-1;sync();};
+  const find=(x,y)=>charges.findIndex(c=>Math.hypot(X(c.x)-x,Y(c.y)-y)<17);
+  const drag=dragHandle(cv.canvas,{
+    hitTest(x,y){
+      const i=find(x,y);
+      if (i>=0) return i;
+      return visible && Math.hypot(X(probe.x)-x,Y(probe.y)-y)<15 ? 'probe' : null;
+    },
+    onStart(i){if(i!=='probe')active=i;sync();},
+    onDrag(i,x,y){const target=i==='probe'?probe:charges[i];if(target)Object.assign(target,point(x,y));sync();},
+    handles:()=>[
+      ...charges.map((c,i)=>({id:i,x:X(c.x),y:Y(c.y),label:T('Move charge ','Geser muatan ')+(i+1)+' · '+chargeText(c)})),
+      ...(visible?[{id:'probe',x:X(probe.x),y:Y(probe.y),label:T('Move probe','Geser sensor')}]:[]),
+    ],
+    keyStep:8,
   });
-  window.addEventListener('pointermove', (e) => {
-    const rect = cv.canvas.getBoundingClientRect();
-    const sx = (e.clientX - rect.left) * cv.width / rect.width;
-    const sy = (e.clientY - rect.top) * cv.height / rect.height;
-    state.cursor = { x: sx / cv.width, y: sy / cv.height, inside: sx >= 0 && sx <= cv.width && sy >= 0 && sy <= cv.height };
-    if (state.dragging != null) {
-      const c = state.charges[state.dragging];
-      if (c) { c.x = state.cursor.x; c.y = state.cursor.y; }
-    }
+  cv.canvas.addEventListener('click',e=>{
+    const {x,y}=cv.at(e);
+    if (find(x,y)<0 && (!visible || Math.hypot(X(probe.x)-x,Y(probe.y)-y)>15)) add(point(x,y));
   });
-  window.addEventListener('pointerup', () => {
-    state.dragging = null;
-    cv.canvas.style.cursor = 'crosshair';
-  });
-
-  // Scroll over a charge to adjust its magnitude (sign-preserving) in 0.5 increments.
-  cv.canvas.addEventListener('wheel', (e) => {
-    const rect = cv.canvas.getBoundingClientRect();
-    const sx = (e.clientX - rect.left) * cv.width / rect.width;
-    const sy = (e.clientY - rect.top) * cv.height / rect.height;
-    const idx = findCharge(sx, sy);
-    if (idx < 0) return;
+  cv.canvas.addEventListener('contextmenu',e=>{
     e.preventDefault();
-    const c = state.charges[idx];
-    const sign = c.q >= 0 ? 1 : -1;
-    const mag = Math.abs(c.q);
-    const delta = e.deltaY > 0 ? -0.5 : 0.5;
-    const next = Math.max(0.5, Math.min(5, mag + delta));
-    c.q = sign * next;
-  }, { passive: false });
-
-  // controls
-  const modeSel = select({
-    label: 'Visualization',
-    options: [
-      { value: 'lines',     label: 'Field lines' },
-      { value: 'vectors',   label: 'Vector grid' },
-      { value: 'potential', label: 'Potential heatmap' },
-    ],
-    value: state.mode,
-    onChange: (v) => { state.mode = v; },
+    const {x,y}=cv.at(e),i=find(x,y);
+    if(i>=0){charges.splice(i,1);sync();}
   });
-  const signSel = select({
-    label: 'Add charge',
-    options: [
-      { value: '1',  label: 'Positive (+)' },
-      { value: '-1', label: 'Negative (−)' },
+  cv.canvas.addEventListener('wheel',e=>{
+    const {x,y}=cv.at(e),i=find(x,y);
+    if(i<0)return;
+    e.preventDefault();active=i;
+    amount.apply(Math.abs(charges[i].q)+(e.deltaY>0?-0.5:0.5));
+  },{passive:false});
+  const note=document.createElement('p');
+  note.textContent=T('Grid spacing 1 m. Right is +x, up is +y. Tap empty space to add a charge. Drag the ring or use the probe sliders. Arrows show direction, not a linear scale. Red potential is positive, blue negative.',
+    'Jarak kisi 1 m. Kanan +x, atas +y. Ketuk tempat kosong untuk menambah muatan. Geser cincin atau gunakan penggeser sensor. Panah menunjukkan arah tanpa skala linear. Potensial merah positif, biru negatif.');
+  controls.append(preset,view.el,xp.el,yp.el,probeToggle.el,note,addSign.el,row(
+    button({label:{en:'Add at probe',id:'Tambah di sensor'},onClick:()=>add(probe)}),
+    button({label:{en:'Clear',id:'Kosongkan'},onClick:()=>setScene([])})),selected,amount.el,row(next,flip,remove));
+  const lab=labPanel({
+    title:{en:'A zero field or a zero potential?',id:'Medan nol atau potensial nol?'},
+    filename:'electric-field-probe.csv',
+    predict:{en:'At the midpoint of two equal positive charges, which readings do you expect to be zero? What if you reverse one charge?',id:'Di titik tengah dua muatan positif sama besar, nilai mana yang menurutmu nol? Bagaimana jika satu tanda muatan dibalik?'},
+    procedure:[
+      {en:'Choose Equal positives. Leave the probe at the centre and record. Sketch both contributions to the field.',id:'Pilih Dua positif sama. Biarkan sensor di pusat lalu catat. Gambar arah medan dari tiap muatan.'},
+      {en:'Choose Reset to dipole. Keep the probe at the centre. Record again and compare Eₓ and V.',id:'Pilih Atur ulang dipol. Pertahankan sensor di pusat. Catat lagi dan bandingkan Eₓ dan V.'},
+      {en:'Choose Single +1 nC. Keep y = 0 and record at x = 1, 2 and 4 m. Compare only these three rows for distance.',id:'Pilih Tunggal +1 nC. Pertahankan y = 0 dan catat pada x = 1, 2 dan 4 m. Untuk pengaruh jarak, bandingkan hanya ketiga baris ini.'},
     ],
-    value: String(state.addSign),
-    onChange: (v) => { state.addSign = Number(v); },
+    conclude:{en:'Use both midpoint rows to explain how fields and potentials add. For a single charge, compare the ratios when distance doubles.',id:'Gunakan kedua baris titik tengah untuk menjelaskan penjumlahan medan dan potensial. Untuk muatan tunggal, bandingkan rasio saat jarak menjadi dua kali lipat.'},
+    columns:[
+      {key:'sources',label:{en:'Charges and positions',id:'Muatan dan posisi'}},
+      {key:'x',label:'x (m)'},{key:'y',label:'y (m)'},
+      {key:'ex',label:'Eₓ (N/C)',format:fmt},{key:'ey',label:'Eᵧ (N/C)',format:fmt},
+      {key:'magnitude',label:'|E| (N/C)',format:fmt},{key:'potential',label:'V (V)',format:fmt},
+    ],
+    graph:{x:'x',y:'magnitude'},
+    source(){
+      const e=atProbe();
+      if(!e) throw new Error(singular());
+      return {sources:charges.map(chargeText).join(' · ') || T('None','Tidak ada'), ...probe,...e};
+    },
   });
-  const probeT = toggle({ label: 'Show field probe at cursor', value: state.showCursor, onChange: (v) => { state.showCursor = v; } });
-  const dipoleB = button({ label: 'Reset to dipole', primary: true, onClick: () => {
-    state.charges = [{ x: 0.35, y: 0.5, q: +1 }, { x: 0.65, y: 0.5, q: -1 }];
-  } });
-  const clearB = button({ label: 'Clear', onClick: () => { state.charges = []; } });
-
-  ctrlPanel.append(modeSel.el, signSel.el, probeT.el, row(dipoleB, clearB));
-
-  const animator = loop(() => draw());
-  animator.start();
-  return () => { animator.stop(); cv.destroy(); };
+  controls.append(lab.el);
+  const observer=new ResizeObserver(draw);
+  observer.observe(cv.canvas);
+  sync();
+  return ()=>{observer.disconnect();drag.destroy();cv.destroy();};
 }

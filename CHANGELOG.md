@@ -10,6 +10,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Changed
+- **Electric Field and Magnetic Field around a Wire** now have dedicated bilingual investigations with fixed probes, numeric measurements, keyboard controls, quizzes and worked teacher notes.
+
 - **Lenses and Waves on a String** now trace parallel rays at the focal point, distinguish equal-size images and measure a fixed six-second string response. Both include bilingual lab instructions, diagnostic quizzes and worked teacher guidance.
 
 - **Force, Mass, Acceleration** distinguishes actual friction from its limit, fits the velocity slope only to the current trial and includes a bilingual investigation, feedback and teacher guidance.

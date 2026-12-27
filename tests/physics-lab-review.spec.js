@@ -152,3 +152,60 @@ for(const locale of ['en','id']) test(locale + ' string records only complete, c
   await expect(rows).toHaveCount(3);
   await screen();
 });
+
+test('superposition in SI units includes the singular point and a 3-4-5 triangle',async()=>{
+  const {fieldAt}=await import('../src/sims/physics/electric-field/model.js');
+  const q=[{q:1,x:0,y:0}];
+  expect(fieldAt(q,0,0)).toBeNull();
+  expect(fieldAt(q,3,4).ex).toBeCloseTo(8.99*3/125,8);
+  expect(fieldAt(q,3,4).ey).toBeCloseTo(8.99*4/125,8);
+  for(const r of [1,2,4]) {
+    expect(fieldAt(q,r,0).magnitude).toBeCloseTo(8.99/r**2,8);
+    expect(fieldAt(q,r,0).potential).toBeCloseTo(8.99/r,8);
+  }
+});
+for (const locale of ['en','id']) test(locale+' probe distinguishes zero potential from zero field',async({page})=>{
+  const {controls,click,record,rows,screen,output}=await open(page,locale,'electric-field');
+  const id=locale==='id', n=s=>id?s.replace('.',','):s;
+  await record();
+  const cell=i=>rows.last().locator('td').nth(i);
+  await expect(cell(6)).toHaveText(n('4.495'));
+  await expect(cell(7)).toHaveText(n('0.000'));
+  await click(controls.getByRole('button',{name:id?'Dua positif sama':'Equal positives'}));
+  await record();
+  await expect(cell(6)).toHaveText(n('0.000'));
+  await expect(cell(7)).toHaveText(n('8.990'));
+  await click(controls.getByRole('button',{name:/1 nC/}));
+  const x=controls.locator('input[type=range]').first();
+  await x.fill('0');
+  await expect(output).toContainText(id?'tidak terdefinisi':'no finite field');
+  await record();
+  await expect(rows).toHaveCount(2);
+  await x.fill('2');
+  await record();
+  await expect(cell(6)).toHaveText(n('2.248'));
+  await controls.locator('select').first().selectOption('potential');
+  await screen();
+});
+
+for(const locale of ['en','id']) test(locale+' wire strength and direction change independently',async ({page})=>{
+  const {controls,record,rows,screen}=await open(page,locale,'magnetic-field');
+  const id=locale==='id', n=v=>id?v.replace('.',','):v;
+  const cell=i=>rows.last().locator('td').nth(i);
+  const sliders=controls.locator('input[type=range]');
+  for(const [r,b] of [['0.5','2.000'],['1','1.000'],['2','0.500']]){
+    await sliders.nth(1).fill(r);
+    await record();
+    await expect(cell(3)).toHaveText(n(b));
+  }
+  await sliders.first().fill('20');
+  await controls.locator('select').first().selectOption('in');
+  await record();
+  await expect(cell(3)).toHaveText(n('2.000'));
+  await expect(cell(5)).toHaveText(id?'Searah jarum jam':'Clockwise');
+  await sliders.first().fill('0');
+  await record();
+  await expect(cell(3)).toHaveText(n('0.000'));
+  await expect(cell(5)).toHaveText(id?'Tidak ada medan':'No field');
+  await screen();
+});
