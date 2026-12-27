@@ -7,7 +7,7 @@ Approved by Dewi on 27 December 2026. Work in small, reviewable batches. Verify 
 | Phase | Evidence required | Next work |
 |---|---|---|
 | 1. Scientific and teaching review | Cite independent values, assumptions, invalid cases, quantities, units, accessibility and both language journeys. Check predictions against what the worksheet actually records. | 1D Collisions, Rotational Dynamics and Circular Motion have an initial tested pass. Follow the findings in the review folder. |
-| 2. Complete the existing labs | Each needs its own quiz, feedback on misconceptions, at least one measured result, one new situation, and teacher notes with numerical answers or defensible criteria. | Baseline 181 lab-only lessons. 1D Collisions and Pressure and Depth now have both blocks. Continue with physics. |
+| 2. Complete the existing labs | Each needs its own quiz, feedback on misconceptions, at least one measured result, one new situation, and teacher notes with numerical answers or defensible criteria. | Physics, chemistry and biology now have both teaching blocks in every existing lab. Continue with the three remaining Earth and space labs. |
 | 3. Investigations | Decide which observations can be measured, compared, repeated and exported for each lesson. Preserve useful qualitative tasks where a number would be misleading. | 114 lessons lacked dedicated labs in the baseline. A general notebook alone does not close a lesson. |
 | 4. Learning modes | Explore, Investigate and Challenge must use the same live simulation. Check keyboard, touch, switching without losing observations and local privacy. | Modes implemented. Recheck keyboard, touch and embed isolation on each change. Keep dedicated quiz counts separate. |
 | 5. Visual and physical accuracy | Compare movement against the underlying equations and show any scale changes, reference frames and model limits. Check labels at 360 px, motion preferences and performance on devices. | Start with the physics pilot. Avoid decorative motion that implies a false cause. |
@@ -31,13 +31,13 @@ Keep human observations anonymous. The owner decides what to merge or publish. C
 
 ## Review checkpoint
 
-Counts updated after the Mirrors, Bernoulli, Diffraction, Photoelectric and Double Slit labs. Use the review reports as a historical baseline. The following counts come from the lesson files on this branch. A lab, quiz and teacher block can still contain an error. A notebook or Challenge question alone does not qualify as a dedicated lab or quiz.
+Counts updated after biology batch 6 and Earth and space batch 1 on 28 December 2026. Use the review reports as a historical baseline. The following counts come from the lesson files on this branch. A lab, quiz and teacher block can still contain an error. A notebook or Challenge question alone does not qualify as a dedicated lab or quiz.
 
 | Subject | Lab, quiz and teacher notes | Lab needing quiz or notes | No dedicated lab |
 |---|---:|---:|---:|
 | Physics | 71 | 0 | 0 |
 | Chemistry | 38 | 0 | 7 |
-| Biology | 36 | 4 | 11 |
+| Biology | 40 | 0 | 11 |
 | Earth and space | 18 | 3 | 8 |
 | Computer science | 7 | 18 | 15 |
 | Data science | 3 | 12 | 9 |
@@ -49,13 +49,13 @@ Counts updated after the Mirrors, Bernoulli, Diffraction, Photoelectric and Doub
 | Climate | 3 | 6 | 5 |
 | Psychology | 0 | 6 | 4 |
 | Cognitive science | 1 | 5 | 4 |
-| **Total** | **207** | **91** | **109** |
+| **Total** | **211** | **87** | **109** |
 
 Rebuild the work list from the current checkout. Each row carries the path, grades, next structural task, coverage flags and question counts. The two languages currently have 1,249 Challenge questions each. Count parity does not establish translation quality.
 
 ```sh
 node scripts/learning-queue.mjs > /tmp/learning-queue.csv
-node scripts/learning-queue.mjs physics > /tmp/physics-queue.csv
+node scripts/learning-queue.mjs earth-space > /tmp/earth-space-queue.csv
 node scripts/validate-learn.mjs src/sims/*/*/details.js
 npm run build
 AUDIT_MODES=1 node scripts/audit-phone.mjs > /tmp/learning-phones.jsonl
@@ -71,8 +71,19 @@ node scripts/audit-catalog.mjs /tmp/learning-phones.jsonl > /tmp/learning-catalo
 - **How AI Predicts the Next Word** distinguishes supplied scores from calculated probabilities. Compare relative frequencies at 10 and 20 draws. Change a setting and check that the tally restarts. To test a confident error, give “four” the highest score for a triangle and set Top-k to 1.
 - **Seed dispersal** requires the dispersal view. At a height of 3 m, obtain two rows per method at winds of 0 and 6 m/s. Compare the change for each method. For fractions, check both 2/3 and 1/16. The first has repeating digits, the second terminates exactly.
 
+### Biology batch 6
+
+The four previously held labs now have bilingual measurement tasks, an unknown to infer, diagnostic feedback and worked teacher notes. The following checks use fictional examples. The numeric values are model outputs, with no intended clinical application.
+
+| Lesson | Reproducible observation | Interpretation to check |
+|---|---|---|
+| Immune Response | On day 2, previous A gives a total of 6 and a rise of 4. Previous B gives 0. | A matching vaccination and prior A cannot be distinguished from these curves. No illness outcome follows from an antibody reading alone. |
+| Menstrual Cycle | Compare the LH peak on days 13.5 and 17.5 in the two windows. Compare the shorter example on day 28 with and without implantation. | Hormones have separate scales. The timing is chosen for each example. |
+| Blood Sugar Control | With 30 g at rest, compare the usual and reduced responses at minutes 15, 28 and 180. | The model accounts for the input through gut, pool, liver store and use. It cannot advise treatment. |
+| Reflex Arc | Compare knee reflexes at 80 and 40 m/s in both directions, then switch to the hand. | The spinal delays remain fixed. The hand changes distance and relay count together. Use only the onscreen stimulus. |
+
 ### Next evidence to collect
 
-1. Every physics lesson has a dedicated lab, a quiz and teacher notes. The labs of the other subjects without a quiz or teacher notes come next. Run `node scripts/learning-queue.mjs <subject>` for the list. Check the science before writing the quiz: most of the older lessons had an error in the model, the lab or the text, and many labs copied a formula into the table instead of a measurement.
-2. After physics, give the labs of the other subjects quizzes and teacher notes. Then add investigations: the largest groups without a dedicated lab are Mathematics, Computer Science and Social Science.
+1. Check the active branches and run `node scripts/learning-queue.mjs earth-space`. The remaining three labs are Earth, Moon and Sun Positions, Stellar Parallax and Hohmann Transfer. Start with the lowest grades. Keep each batch small. Verify actual measurements and model limits before writing questions.
+2. After the remaining 87 labs, add investigations for the 109 lessons without one. Mathematics, computer science and social science have the largest gaps. Biology still needs 11 investigations.
 3. Ask an independent teacher to try an unfamiliar transfer question in each language. Follow the [human review protocol](review-2026-12-26/README.md) for real phones, pupils, specialist review and consent. Keep the blood lesson's clinical sign-off, sound listening, tuning and school textbook checks open.

@@ -1,63 +1,54 @@
-// Long-form text for the Hormones of the Menstrual Cycle sim (grade 11–12).
+import { cycle } from './model.js';
+
 export default {
   objectives: {
-    en: [
-      'Describe the order and timing of the four hormones of the cycle: FSH stimulates follicle growth, the follicle secretes oestrogen, the oestrogen peak triggers the LH surge and ovulation on about day 14, and the corpus luteum secretes progesterone.',
-      'Relate each hormone to its effect on the ovary (follicle, ovulation, corpus luteum) and on the endometrium (shedding, proliferation to 8 mm, secretory thickening to 12 mm).',
-      'Explain the negative and positive feedback between the ovary and the pituitary, and why progesterone staying high after fertilisation prevents menstruation.',
+    "en": [
+      "Use the order of hormone peaks to explain changes in the ovary and uterus.",
+      "Explain why these examples cannot predict an individual cycle."
     ],
-    id: [
-      'Menjelaskan urutan dan waktu empat hormon siklus: FSH merangsang pertumbuhan folikel, folikel menyekresi estrogen, puncak estrogen memicu lonjakan LH dan ovulasi pada sekitar hari ke-14, dan korpus luteum menyekresi progesteron.',
-      'Mengaitkan tiap hormon dengan efeknya pada ovarium (folikel, ovulasi, korpus luteum) dan pada endometrium (peluruhan, proliferasi sampai 8 mm, penebalan sekresi sampai 12 mm).',
-      'Menjelaskan umpan balik negatif dan positif antara ovarium dan hipofisis, dan mengapa progesteron yang tetap tinggi setelah fertilisasi mencegah menstruasi.',
-    ],
+    "id": [
+      "Gunakan urutan puncak hormon untuk menjelaskan perubahan ovarium dan rahim.",
+      "Jelaskan mengapa contoh ini tidak dapat memprediksi siklus seseorang."
+    ]
   },
   tryThis: {
-    en: [
-      'Drag the day marker slowly from day 1 to day 28 and write down the day each hormone reaches its peak. Which comes first: the oestrogen peak or the LH surge?',
-      'Stop on day 14. What has just happened in the ovary, and how thick is the endometrium?',
-      'Compare the endometrium at day 5, day 14 and day 24. Which hormone is high during each growth spurt?',
-      'Turn on "Fertilisation occurs" and go to day 28. What is different about progesterone and the endometrium, and why?',
+    "en": [
+      "Predict which comes first in the 28-day example, the LH peak or the progesterone peak.",
+      "Find the peaks with the day marker. Compare the two windows and then compare day 28 with and without implantation in the shorter example.",
+      "A hidden example has LH at its peak on day 17.5. Which window fits? Can you already tell whether implantation will occur?"
     ],
-    id: [
-      'Geser penanda hari perlahan dari hari 1 ke hari 28 dan catat hari saat tiap hormon mencapai puncak. Mana yang lebih dulu: puncak estrogen atau lonjakan LH?',
-      'Berhenti di hari 14. Apa yang baru saja terjadi di ovarium, dan seberapa tebal endometrium?',
-      'Bandingkan endometrium pada hari 5, hari 14 dan hari 24. Hormon mana yang tinggi selama tiap fase pertumbuhan?',
-      'Nyalakan "Fertilisasi terjadi" dan pergi ke hari 28. Apa yang berbeda pada progesteron dan endometrium, dan mengapa?',
-    ],
+    "id": [
+      "Duga puncak mana yang lebih dahulu dalam contoh 28 hari, LH atau progesteron.",
+      "Cari puncak dengan penanda hari. Bandingkan kedua rentang lalu bandingkan hari 28 dengan dan tanpa implantasi pada contoh yang lebih singkat.",
+      "Pada contoh X, LH memuncak pada hari 17,5. Rentang mana yang cocok? Apakah kamu sudah dapat mengetahui apakah implantasi akan terjadi?"
+    ]
   },
-
   learn: {
     background: {
-      en: [
-        'The menstrual cycle is a roughly 28-day loop controlled by two hormones from the anterior pituitary, follicle-stimulating hormone (FSH) and luteinising hormone (LH), and two from the ovary, oestrogen (mainly oestradiol) and progesterone. Day 1 is the first day of menstruation, when the thick lining of the uterus (endometrium) breaks down because progesterone and oestrogen have fallen. FSH, which is relatively high in these first days, stimulates several follicles in the ovary to grow; by about day 7 one dominant follicle takes over and swells from about 5 mm to 20 mm in diameter by day 13.',
-        'The growing follicle secretes more and more oestrogen. Oestrogen makes the endometrium proliferate again (from 2 mm to about 8 mm by day 14) and, at low levels, inhibits FSH and LH by negative feedback, which is why FSH dips in the middle of the follicular phase and only one follicle survives. When oestrogen rises above a threshold for about two days (its peak on day 12–13, roughly 1000 pmol/L), the feedback flips to positive: the pituitary releases a brief, very large surge of LH (and a smaller surge of FSH). The LH surge peaks about 36 hours before ovulation and causes the follicle to rupture on day 14, releasing the oocyte into the oviduct.',
-        'The emptied follicle becomes the corpus luteum, a yellow endocrine body that secretes progesterone (peak 30–60 nmol/L around day 21) and some oestrogen. Progesterone turns the endometrium into a secretory tissue rich in glands and blood vessels, thickening it to 10–14 mm, raises basal body temperature by about 0.3–0.5 °C, and strongly inhibits FSH and LH so that no new follicles develop. If no embryo arrives, the corpus luteum degenerates after about 10–12 days; progesterone and oestrogen fall, the endometrium loses its blood supply and is shed, FSH is released from inhibition, and the next cycle begins.',
-        'If the oocyte is fertilised, the embryo implants in the endometrium around day 21 and begins to secrete human chorionic gonadotrophin (hCG), the hormone pregnancy tests detect. hCG acts like LH and rescues the corpus luteum, so progesterone stays high, the endometrium stays thick and menstruation does not occur. Hormonal contraceptive pills use the same logic in reverse: steady doses of synthetic progesterone (and oestrogen) keep FSH and LH suppressed so no follicle matures and there is no LH surge.',
+      "en": [
+        "Day 1 marks the start of menstrual bleeding, during the early follicular phase of the ovary. FSH supports follicle growth. Oestradiol from the growing follicle helps rebuild the uterine lining. Sustained high oestradiol can switch feedback to positive and promote an LH surge.",
+        "The surge triggers ovulation. The remaining follicle forms the corpus luteum, which produces progesterone. This hormone helps maintain a secretory lining. Without continuing support the corpus luteum regresses, hormone levels fall and another period can begin.",
+        "Fertilisation and implantation are separate events. In one scenario, implantation is followed by hCG support of the corpus luteum. Both examples assume ovulation 14 days before the end of the observation window. Actual timing varies and some cycles have no ovulation. Never use these curves for contraception or pregnancy prediction."
       ],
-      id: [
-        'Siklus menstruasi adalah putaran sekitar 28 hari yang dikendalikan dua hormon dari hipofisis anterior, hormon perangsang folikel (FSH) dan hormon luteinisasi (LH), serta dua dari ovarium, estrogen (terutama estradiol) dan progesteron. Hari 1 adalah hari pertama menstruasi, ketika lapisan tebal rahim (endometrium) rusak karena progesteron dan estrogen telah turun. FSH, yang relatif tinggi pada hari-hari pertama ini, merangsang beberapa folikel di ovarium untuk tumbuh; sekitar hari ke-7 satu folikel dominan mengambil alih dan membesar dari sekitar 5 mm menjadi 20 mm diameter pada hari ke-13.',
-        'Folikel yang tumbuh menyekresi estrogen yang semakin banyak. Estrogen membuat endometrium berproliferasi lagi (dari 2 mm menjadi sekitar 8 mm pada hari 14) dan, pada kadar rendah, menghambat FSH dan LH lewat umpan balik negatif, itulah sebabnya FSH menurun di tengah fase folikular dan hanya satu folikel yang bertahan. Ketika estrogen naik di atas ambang selama sekitar dua hari (puncaknya pada hari 12–13, kira-kira 1000 pmol/L), umpan baliknya berbalik menjadi positif: hipofisis melepaskan lonjakan LH yang singkat dan sangat besar (dan lonjakan FSH yang lebih kecil). Lonjakan LH memuncak sekitar 36 jam sebelum ovulasi dan menyebabkan folikel pecah pada hari 14, melepaskan oosit ke tuba falopi.',
-        'Folikel yang kosong menjadi korpus luteum, badan endokrin kuning yang menyekresi progesteron (puncak 30–60 nmol/L sekitar hari 21) dan sedikit estrogen. Progesteron mengubah endometrium menjadi jaringan sekretori yang kaya kelenjar dan pembuluh darah, menebalkannya sampai 10–14 mm, menaikkan suhu tubuh basal sekitar 0,3–0,5 °C, dan menghambat kuat FSH dan LH sehingga tidak ada folikel baru yang berkembang. Jika tidak ada embrio yang datang, korpus luteum berdegenerasi setelah sekitar 10–12 hari; progesteron dan estrogen turun, endometrium kehilangan pasokan darah dan luruh, FSH lepas dari hambatan, dan siklus berikutnya dimulai.',
-        'Jika oosit dibuahi, embrio berimplantasi di endometrium sekitar hari 21 dan mulai menyekresi human chorionic gonadotrophin (hCG), hormon yang dideteksi tes kehamilan. hCG bekerja seperti LH dan menyelamatkan korpus luteum, sehingga progesteron tetap tinggi, endometrium tetap tebal dan menstruasi tidak terjadi. Pil kontrasepsi hormonal memakai logika yang sama secara terbalik: dosis tetap progesteron sintetis (dan estrogen) menjaga FSH dan LH tertekan sehingga tidak ada folikel yang matang dan tidak ada lonjakan LH.',
-      ],
+      "id": [
+        "Hari 1 menandai awal menstruasi saat ovarium berada pada awal fase folikular. FSH mendukung pertumbuhan folikel. Estradiol dari folikel membantu membangun kembali lapisan rahim. Kadar estradiol tinggi yang bertahan dapat mengubah umpan balik menjadi positif dan mendorong lonjakan LH.",
+        "Lonjakan LH memicu ovulasi. Sisa folikel membentuk korpus luteum penghasil progesteron. Hormon ini membantu mempertahankan lapisan rahim dalam fase sekresi. Tanpa dukungan lanjutan, korpus luteum menyusut, kadar hormon turun dan menstruasi dapat dimulai lagi.",
+        "Pembuahan dan implantasi adalah dua peristiwa berbeda. Dalam satu skenario, setelah implantasi hormon hCG mendukung korpus luteum. Kedua contoh mengasumsikan ovulasi 14 hari sebelum akhir rentang pengamatan. Waktu sebenarnya beragam dan sebagian siklus tidak disertai ovulasi. Jangan gunakan kurva ini untuk kontrasepsi atau prediksi kehamilan."
+      ]
     },
     figure: {
       caption: {
-        en: 'Schematic hormone levels over a 28-day cycle (each curve scaled to its own peak). FSH is highest early; oestrogen from the growing follicle peaks on day 12–13; the LH surge follows and ovulation occurs on day 14; progesterone from the corpus luteum peaks around day 21. Below: follicle → ovulation → corpus luteum, and the endometrium thinning (menstruation), proliferating and thickening.',
-        id: 'Kadar hormon skematik selama siklus 28 hari (tiap kurva diskalakan ke puncaknya sendiri). FSH tertinggi di awal; estrogen dari folikel yang tumbuh memuncak pada hari 12–13; lonjakan LH menyusul dan ovulasi terjadi pada hari 14; progesteron dari korpus luteum memuncak sekitar hari 21. Bawah: folikel → ovulasi → korpus luteum, dan endometrium yang menipis (menstruasi), berproliferasi dan menebal.',
+        "en": "The 28-day example without implantation. The curves have separate relative scales. Below them are follicle development, the corpus luteum and the lining.",
+        "id": "Contoh 28 hari tanpa implantasi. Kurva memiliki skala relatif tersendiri. Di bawahnya terlihat perkembangan folikel, korpus luteum dan lapisan rahim."
       },
       svg: (lang) => {
         const L = (en, id) => (lang === 'id' ? id : en);
-        const g = (d, mu, sg) => Math.exp(-0.5 * ((d - mu) / sg) ** 2);
         const X = (d) => 30 + (d - 1) / 27 * 300;
         const Y = (v) => 150 - Math.max(0, Math.min(1, v)) * 120;
         const path = (f) => { let s = ''; for (let d = 1; d <= 28; d += 0.25) { s += `${s ? 'L' : 'M'}${X(d).toFixed(1)} ${Y(f(d)).toFixed(1)} `; } return s; };
-        const lh = (d) => Math.min(1, 0.12 + 0.88 * g(d, 13.5, 0.7));
-        const fsh = (d) => Math.max(0.08, 0.30 + 0.22 * g(d, 3, 2.5) - 0.08 * g(d, 10, 2) + 0.35 * g(d, 13.5, 0.9) - 0.12 * Math.max(0, Math.min(1, (d - 15) / 6)) + 0.15 * g(d, 28, 1.5));
-        const e2 = (d) => 0.12 + 0.78 * g(d, 12.2, 1.9) + 0.42 * g(d, 21.5, 3.2);
-        const p4 = (d) => 0.04 + 0.96 * g(d, 21.5, 3.4);
-        const endo = (d) => (d <= 5 ? 10 - 8 * (d - 1) / 4 : d <= 14 ? 2 + 6 * (d - 5) / 9 : d <= 24 ? 8 + 4 * (d - 14) / 10 : 12 - 2 * (d - 24) / 4);
+        const lh = d=>cycle(d).lh, fsh = d=>cycle(d).fsh;
+        const e2 = d=>cycle(d).e2, p4 = d=>cycle(d).p4;
+        const endo = d=>cycle(d).lining;
         let endoPath = '';
         for (let d = 1; d <= 28; d += 0.5) endoPath += `${endoPath ? 'L' : 'M'}${X(d).toFixed(1)} ${(232 - endo(d) * 2.2).toFixed(1)} `;
         return `
@@ -98,20 +89,16 @@ export default {
       },
     },
     keyIdeas: {
-      en: [
-        'FSH (pituitary) starts follicle growth; the follicle makes oestrogen; oestrogen rebuilds the endometrium and, at its peak, triggers the LH surge.',
-        'The LH surge (day 13) causes ovulation (day 14) and turns the ruptured follicle into the corpus luteum.',
-        'The corpus luteum makes progesterone (peak about day 21), which thickens the endometrium to 10–14 mm and inhibits FSH and LH.',
-        'Low oestrogen gives negative feedback on the pituitary, but a sustained high oestrogen peak gives positive feedback; this switch produces the sharp LH surge.',
-        'If no embryo implants, the corpus luteum dies, progesterone falls and the endometrium is shed; if an embryo implants, its hCG keeps the corpus luteum and progesterone going.',
+      "en": [
+        "Bleeding can overlap the follicular phase.",
+        "The LH surge precedes ovulation in these examples.",
+        "Compare timing across curves and relative changes within each curve."
       ],
-      id: [
-        'FSH (hipofisis) memulai pertumbuhan folikel; folikel membuat estrogen; estrogen membangun kembali endometrium dan, pada puncaknya, memicu lonjakan LH.',
-        'Lonjakan LH (hari 13) menyebabkan ovulasi (hari 14) dan mengubah folikel yang pecah menjadi korpus luteum.',
-        'Korpus luteum membuat progesteron (puncak sekitar hari 21), yang menebalkan endometrium sampai 10–14 mm dan menghambat FSH dan LH.',
-        'Estrogen rendah memberi umpan balik negatif pada hipofisis, tetapi puncak estrogen tinggi yang bertahan memberi umpan balik positif; peralihan ini menghasilkan lonjakan LH yang tajam.',
-        'Jika tidak ada embrio yang berimplantasi, korpus luteum mati, progesteron turun dan endometrium luruh; jika embrio berimplantasi, hCG-nya menjaga korpus luteum dan progesteron terus berjalan.',
-      ],
+      "id": [
+        "Menstruasi dapat berlangsung saat fase folikular.",
+        "Lonjakan LH mendahului ovulasi pada kedua contoh.",
+        "Bandingkan waktu antarkurva dan perubahan relatif pada tiap kurva."
+      ]
     },
     vocabulary: {
       en: [
@@ -120,7 +107,7 @@ export default {
         ['Oestrogen', 'Ovarian hormone from the follicle that rebuilds the endometrium and controls FSH and LH by feedback.'],
         ['Progesterone', 'Hormone of the corpus luteum that makes the endometrium secretory and maintains it; its fall causes menstruation.'],
         ['Follicle', 'A fluid-filled sac in the ovary containing a developing oocyte; the dominant follicle reaches about 20 mm before ovulation.'],
-        ['Corpus luteum', 'The yellow body formed from the follicle after ovulation; it secretes progesterone for 10–12 days unless rescued by hCG.'],
+        ['Corpus luteum', 'Tissue formed from the follicle after ovulation that releases progesterone.'],
         ['Endometrium', 'The lining of the uterus, 2 mm after menstruation and 10–14 mm in the secretory phase.'],
         ['hCG', 'Human chorionic gonadotrophin, secreted by the embryo; it keeps the corpus luteum alive and is detected by pregnancy tests.'],
       ],
@@ -130,52 +117,218 @@ export default {
         ['Estrogen', 'Hormon ovarium dari folikel yang membangun kembali endometrium dan mengendalikan FSH dan LH lewat umpan balik.'],
         ['Progesteron', 'Hormon korpus luteum yang membuat endometrium sekretori dan mempertahankannya; penurunannya menyebabkan menstruasi.'],
         ['Folikel', 'Kantung berisi cairan di ovarium yang mengandung oosit yang berkembang; folikel dominan mencapai sekitar 20 mm sebelum ovulasi.'],
-        ['Korpus luteum', 'Badan kuning yang terbentuk dari folikel setelah ovulasi; menyekresi progesteron selama 10–12 hari kecuali diselamatkan hCG.'],
+        ['Korpus luteum', 'Jaringan penghasil progesteron yang terbentuk dari folikel setelah ovulasi.'],
         ['Endometrium', 'Lapisan rahim, 2 mm setelah menstruasi dan 10–14 mm pada fase sekresi.'],
         ['hCG', 'Human chorionic gonadotrophin, disekresi embrio; menjaga korpus luteum tetap hidup dan dideteksi tes kehamilan.'],
       ],
     },
     misconceptions: {
-      en: [
-        ['Ovulation happens during menstruation.', 'Menstruation (days 1–5) is the shedding of the lining; ovulation happens about day 14, two weeks later, triggered by the LH surge.'],
-        ['The LH surge is caused by progesterone.', 'It is triggered by the sustained high oestrogen from the mature follicle (positive feedback). Progesterone only rises after ovulation, from the corpus luteum.'],
-        ['Menstruation is caused by a rise in hormones.', 'It is caused by a fall: when the corpus luteum degenerates, progesterone and oestrogen drop and the endometrium can no longer be maintained.'],
-        ['Every cycle is exactly 28 days with ovulation on day 14.', 'Cycles of 21–35 days are normal. The luteal phase is fairly fixed at about 14 days; it is the follicular phase that varies, so ovulation is about 14 days before the next period, not necessarily on day 14.'],
+      "en": [
+        [
+          "Day 14 always means ovulation.",
+          "In the longer example it occurs on day 18. A model assumption cannot identify a real ovulation day."
+        ],
+        [
+          "Equal graph heights mean equal concentrations.",
+          "Each curve uses its own relative units. The heights cannot rank concentrations."
+        ]
       ],
-      id: [
-        ['Ovulasi terjadi selama menstruasi.', 'Menstruasi (hari 1–5) adalah peluruhan lapisan rahim; ovulasi terjadi sekitar hari 14, dua minggu kemudian, dipicu lonjakan LH.'],
-        ['Lonjakan LH disebabkan progesteron.', 'Lonjakan dipicu estrogen tinggi yang bertahan dari folikel matang (umpan balik positif). Progesteron baru naik setelah ovulasi, dari korpus luteum.'],
-        ['Menstruasi disebabkan kenaikan hormon.', 'Menstruasi disebabkan penurunan: ketika korpus luteum berdegenerasi, progesteron dan estrogen turun dan endometrium tidak lagi bisa dipertahankan.'],
-        ['Setiap siklus tepat 28 hari dengan ovulasi pada hari 14.', 'Siklus 21–35 hari itu normal. Fase luteal cukup tetap sekitar 14 hari; fase folikularlah yang bervariasi, sehingga ovulasi terjadi sekitar 14 hari sebelum haid berikutnya, tidak selalu pada hari 14.'],
-      ],
+      "id": [
+        [
+          "Hari 14 selalu berarti ovulasi.",
+          "Pada contoh lebih panjang ovulasi terjadi pada hari 18. Asumsi model tidak dapat menentukan hari ovulasi sebenarnya."
+        ],
+        [
+          "Garis sama tinggi berarti konsentrasi sama.",
+          "Setiap kurva memakai satuan relatif sendiri. Tinggi garis tidak menentukan urutan konsentrasi."
+        ]
+      ]
     },
     realWorld: {
-      en: [
-        'Ovulation test strips detect the LH surge in urine, signalling that ovulation will follow within about 24–36 hours.',
-        'Pregnancy tests detect hCG, the embryo\'s hormone that rescues the corpus luteum; it is detectable about 10–14 days after fertilisation.',
-        'Basal body temperature charting uses the 0.3–0.5 °C rise caused by progesterone to confirm that ovulation has occurred.',
-        'Combined contraceptive pills supply steady oestrogen and progestogen so that FSH and LH stay suppressed and no LH surge or ovulation occurs.',
-        'In IVF, injected FSH is used to make many follicles mature at once, and an injection mimicking the LH surge times egg collection.',
+      "en": [
+        "Researchers align hormone samples to events such as an LH surge to compare cycles of different lengths.",
+        "Measuring once a day can miss the highest point of a brief surge."
       ],
-      id: [
-        'Strip tes ovulasi mendeteksi lonjakan LH di urine, menandakan ovulasi akan menyusul dalam sekitar 24–36 jam.',
-        'Tes kehamilan mendeteksi hCG, hormon embrio yang menyelamatkan korpus luteum; terdeteksi sekitar 10–14 hari setelah fertilisasi.',
-        'Pencatatan suhu tubuh basal memakai kenaikan 0,3–0,5 °C akibat progesteron untuk memastikan ovulasi telah terjadi.',
-        'Pil kontrasepsi kombinasi memasok estrogen dan progestogen secara tetap sehingga FSH dan LH tetap tertekan dan tidak ada lonjakan LH atau ovulasi.',
-        'Pada bayi tabung (IVF), FSH suntikan dipakai agar banyak folikel matang sekaligus, dan suntikan yang meniru lonjakan LH mengatur waktu pengambilan sel telur.',
-      ],
+      "id": [
+        "Peneliti menyelaraskan sampel hormon dengan peristiwa seperti lonjakan LH untuk membandingkan siklus yang panjangnya berbeda.",
+        "Pengukuran sekali sehari dapat melewatkan puncak lonjakan singkat."
+      ]
     },
     questions: {
-      en: [
-        { q: 'A woman has a regular 32-day cycle. On about which day does she ovulate, and why?', a: 'About day 18. The luteal phase is nearly constant at about 14 days, so ovulation is roughly 14 days before the next period: 32 − 14 = 18. The extra length is in the follicular phase.' },
-        { q: 'Explain how the same hormone, oestrogen, can first lower LH and then cause the LH surge.', a: 'At low and moderate levels oestrogen exerts negative feedback on the hypothalamus and pituitary, keeping LH low. When the mature follicle holds oestrogen above a threshold for about two days, the feedback switches to positive and the pituitary releases a large burst of LH.' },
-        { q: 'In the sim with "Fertilisation occurs" on, progesterone is still at its peak on day 28 and the endometrium is 13 mm thick. What hormone from the embryo is responsible, and what would happen without it?', a: 'hCG from the implanted embryo keeps the corpus luteum alive so it continues to secrete progesterone. Without hCG the corpus luteum degenerates around day 26, progesterone falls, the endometrium is shed and the embryo would be lost.' },
+      "en": [
+        {
+          "q": "Which peaks bracket ovulation in the shorter example without implantation?",
+          "a": "At half-day resolution E₂ peaks on day 12 and LH on 13.5. Ovulation is on day 14 and P₄ peaks on 21.5."
+        },
+        {
+          "q": "How does the implantation scenario affect day 28 in the shorter example?",
+          "a": "P₄ is 1.000 instead of 0.194 on its own scale. The lining is 12.8 instead of 10.0 mm, a difference of 2.8 mm. hCG supports the corpus luteum."
+        },
+        {
+          "q": "A student predicts the same LH peak day for both examples. How would you check?",
+          "a": "Sample around days 13.5 and 17.5. The peak shifts four days and still precedes ovulation by half a day here. That interval was chosen for these examples."
+        }
       ],
-      id: [
-        { q: 'Seorang wanita memiliki siklus teratur 32 hari. Pada sekitar hari ke berapa ia berovulasi, dan mengapa?', a: 'Sekitar hari 18. Fase luteal hampir tetap sekitar 14 hari, sehingga ovulasi terjadi kira-kira 14 hari sebelum haid berikutnya: 32 − 14 = 18. Panjang tambahannya ada pada fase folikular.' },
-        { q: 'Jelaskan bagaimana hormon yang sama, estrogen, mula-mula menurunkan LH lalu menyebabkan lonjakan LH.', a: 'Pada kadar rendah dan sedang estrogen memberi umpan balik negatif pada hipotalamus dan hipofisis, menjaga LH rendah. Ketika folikel matang mempertahankan estrogen di atas ambang selama sekitar dua hari, umpan balik berubah menjadi positif dan hipofisis melepaskan letupan LH yang besar.' },
-        { q: 'Di simulasi dengan "Fertilisasi terjadi" menyala, progesteron masih di puncak pada hari 28 dan endometrium setebal 13 mm. Hormon apa dari embrio yang bertanggung jawab, dan apa yang terjadi tanpanya?', a: 'hCG dari embrio yang berimplantasi menjaga korpus luteum tetap hidup sehingga terus menyekresi progesteron. Tanpa hCG korpus luteum berdegenerasi sekitar hari 26, progesteron turun, endometrium luruh dan embrio akan hilang.' },
+      "id": [
+        {
+          "q": "Puncak mana yang mengapit ovulasi pada contoh singkat tanpa implantasi?",
+          "a": "Dengan pengamatan tiap setengah hari, E₂ memuncak pada hari 12 dan LH pada 13,5. Ovulasi terjadi pada hari 14 dan P₄ memuncak pada 21,5."
+        },
+        {
+          "q": "Apa pengaruh skenario implantasi pada hari 28 dalam contoh singkat?",
+          "a": "P₄ bernilai 1,000 dibandingkan 0,194 pada skalanya sendiri. Ketebalan lapisan 12,8 dibandingkan 10,0 mm, selisih 2,8 mm. hCG mendukung korpus luteum."
+        },
+        {
+          "q": "Seorang siswa menduga hari puncak LH sama pada kedua contoh. Bagaimana kamu mengujinya?",
+          "a": "Amati sekitar hari 13,5 dan 17,5. Puncak bergeser empat hari dan tetap mendahului ovulasi setengah hari di sini. Selang itu dipilih untuk contoh ini."
+        }
+      ]
+    },
+    quiz: {
+      "en": [
+        {
+          "q": "Which event follows the LH peak most closely in the 32-day example?",
+          "options": [
+            {
+              "text": "Menstruation on day 1",
+              "why": "That day came earlier."
+            },
+            {
+              "text": "Ovulation on day 18",
+              "why": "The LH peak is on day 17.5.",
+              "right": true
+            },
+            {
+              "text": "The P₄ peak",
+              "why": "That occurs later in the luteal phase."
+            }
+          ]
+        },
+        {
+          "q": "Why does progesterone stay high in the implantation example?",
+          "options": [
+            {
+              "text": "hCG supports the corpus luteum.",
+              "why": "It continues secreting progesterone.",
+              "right": true
+            },
+            {
+              "text": "FSH becomes progesterone.",
+              "why": "They are different hormones."
+            },
+            {
+              "text": "The lining releases LH.",
+              "why": "LH comes from the pituitary."
+            }
+          ]
+        },
+        {
+          "q": "A new graph uses separate scales. Two curves cross. What can you infer?",
+          "options": [
+            {
+              "text": "The concentrations match.",
+              "why": "Units are missing."
+            },
+            {
+              "text": "Ovulation is certain.",
+              "why": "Crossing does not establish that event."
+            },
+            {
+              "text": "The plotted relative values match.",
+              "why": "Each curve still has its own scale.",
+              "right": true
+            }
+          ]
+        }
       ],
+      "id": [
+        {
+          "q": "Peristiwa mana yang paling dekat setelah puncak LH pada contoh 32 hari?",
+          "options": [
+            {
+              "text": "Menstruasi hari 1",
+              "why": "Hari itu sudah berlalu."
+            },
+            {
+              "text": "Ovulasi hari 18",
+              "why": "Puncak LH pada hari 17,5.",
+              "right": true
+            },
+            {
+              "text": "Puncak P₄",
+              "why": "Itu terjadi kemudian pada fase luteal."
+            }
+          ]
+        },
+        {
+          "q": "Mengapa progesteron tetap tinggi pada contoh implantasi?",
+          "options": [
+            {
+              "text": "hCG mendukung korpus luteum.",
+              "why": "Progesteron terus disekresikan.",
+              "right": true
+            },
+            {
+              "text": "FSH berubah menjadi progesteron.",
+              "why": "Keduanya hormon berbeda."
+            },
+            {
+              "text": "Lapisan rahim melepaskan LH.",
+              "why": "LH berasal dari hipofisis."
+            }
+          ]
+        },
+        {
+          "q": "Grafik baru memakai skala terpisah. Dua kurva berpotongan. Apa kesimpulanmu?",
+          "options": [
+            {
+              "text": "Konsentrasi sama.",
+              "why": "Satuan tidak tersedia."
+            },
+            {
+              "text": "Ovulasi pasti terjadi.",
+              "why": "Perpotongan tidak membuktikan peristiwa itu."
+            },
+            {
+              "text": "Nilai relatif yang digambar sama.",
+              "why": "Tiap kurva tetap memakai skalanya sendiri.",
+              "right": true
+            }
+          ]
+        }
+      ]
+    },
+    teacher: {
+      "en": {
+        "goal": "Use the order of hormone peaks to explain changes in the ovary and uterus.",
+        "time": "20 min",
+        "before": "Predict which comes first in the 28-day example, the LH peak or the progesterone peak.",
+        "during": "Find the peaks with the day marker. Compare the two windows and then compare day 28 with and without implantation in the shorter example.",
+        "after": "Have groups align the two examples by ovulation instead of day 1. Ask which delay was built into the model.",
+        "answers": [
+          "At half-day resolution E₂ peaks on day 12 and LH on 13.5. Ovulation is on day 14 and P₄ peaks on 21.5.",
+          "P₄ is 1.000 instead of 0.194 on its own scale. The lining is 12.8 instead of 10.0 mm, a difference of 2.8 mm. hCG supports the corpus luteum.",
+          "Sample around days 13.5 and 17.5. The peak shifts four days and still precedes ovulation by half a day here. That interval was chosen for these examples.",
+          "The 32-day example fits. Its two scenarios agree before day 25, so the LH observation cannot distinguish them."
+        ],
+        "listen": "Keep discussion on fictional cycles. Never request dates or personal histories. Check that timing and concentration are distinguished.",
+        "oneDevice": "One pupil moves the marker, one reads the table and one sketches the event order. Rotate roles."
+      },
+      "id": {
+        "goal": "Gunakan urutan puncak hormon untuk menjelaskan perubahan ovarium dan rahim.",
+        "time": "20 menit",
+        "before": "Duga puncak mana yang lebih dahulu dalam contoh 28 hari, LH atau progesteron.",
+        "during": "Cari puncak dengan penanda hari. Bandingkan kedua rentang lalu bandingkan hari 28 dengan dan tanpa implantasi pada contoh yang lebih singkat.",
+        "after": "Minta kelompok menyelaraskan kedua contoh berdasarkan ovulasi. Tanyakan jeda mana yang ditetapkan dalam model.",
+        "answers": [
+          "Dengan pengamatan tiap setengah hari, E₂ memuncak pada hari 12 dan LH pada 13,5. Ovulasi terjadi pada hari 14 dan P₄ memuncak pada 21,5.",
+          "P₄ bernilai 1,000 dibandingkan 0,194 pada skalanya sendiri. Ketebalan lapisan 12,8 dibandingkan 10,0 mm, selisih 2,8 mm. hCG mendukung korpus luteum.",
+          "Amati sekitar hari 13,5 dan 17,5. Puncak bergeser empat hari dan tetap mendahului ovulasi setengah hari di sini. Selang itu dipilih untuk contoh ini.",
+          "Contoh 32 hari cocok. Kedua skenarionya sama sebelum hari 25 sehingga data LH tidak dapat membedakannya."
+        ],
+        "listen": "Bahas siklus rekaan saja. Jangan meminta tanggal atau riwayat pribadi. Periksa apakah siswa membedakan waktu dan konsentrasi.",
+        "oneDevice": "Satu siswa menggeser penanda, satu membaca tabel dan satu menggambar urutan peristiwa. Tukar peran."
+      }
     },
   },
 };

@@ -1,51 +1,43 @@
-// Long-form text for the Blood Sugar Control sim (grade 11–12).
 export default {
   objectives: {
-    en: [
-      'Describe the negative-feedback loop that keeps blood glucose near 4–7 mmol/L: pancreatic β cells release insulin when glucose is high and α cells release glucagon when it is low.',
-      'Explain the roles of the liver (glycogen storage and release) and body cells (glucose uptake) as the effectors of the loop, using measured peak values and recovery times.',
-      'Predict what happens to blood glucose after a meal, exercise or an insulin injection in a healthy person and in a person with type 1 diabetes.',
+    "en": [
+      "Use two curves and liver storage to explain negative feedback.",
+      "Distinguish the highest value from the last reading."
     ],
-    id: [
-      'Menjelaskan lingkar umpan balik negatif yang menjaga glukosa darah sekitar 4–7 mmol/L: sel β pankreas melepaskan insulin saat glukosa tinggi dan sel α melepaskan glukagon saat rendah.',
-      'Menjelaskan peran hati (penyimpanan dan pelepasan glikogen) dan sel tubuh (penyerapan glukosa) sebagai efektor lingkar itu, menggunakan nilai puncak dan waktu pulih yang terukur.',
-      'Memprediksi perubahan glukosa darah setelah makan, olahraga atau suntikan insulin pada orang sehat dan pada penderita diabetes tipe 1.',
-    ],
+    "id": [
+      "Gunakan dua kurva dan cadangan hati untuk menjelaskan umpan balik negatif.",
+      "Bedakan nilai tertinggi dari pembacaan terakhir."
+    ]
   },
   tryThis: {
-    en: [
-      'Eat a large meal and watch the insulin arrow light up. How high does glucose peak, and how many minutes until it is back under 7 mmol/L?',
-      'Let the body fast and sleep through the night. Which hormone is active, and how fast does the liver glycogen bar fall?',
-      'Turn on type 1 diabetes and eat a large meal. Then try the same meal with one insulin injection at the same time.',
-      'With type 1 diabetes, inject insulin without eating. What happens, and why is this dangerous in real life?',
+    "en": [
+      "Predict what reducing the insulin response will do to the peak after the same 30 g input.",
+      "At rest, compare the two responses at 15, 30 and 180 minutes. Then test activity with zero input and the reference response.",
+      "An unknown rest trial used 30 g. The store ends at 85.86 g after 180 minutes. Which response fits? Check using a second reading."
     ],
-    id: [
-      'Makan porsi besar dan lihat panah insulin menyala. Seberapa tinggi puncak glukosa, dan berapa menit sampai kembali di bawah 7 mmol/L?',
-      'Biarkan tubuh berpuasa dan tidur semalaman. Hormon mana yang aktif, dan seberapa cepat batang glikogen hati turun?',
-      'Nyalakan diabetes tipe 1 dan makan porsi besar. Lalu coba makanan yang sama dengan satu suntikan insulin pada saat yang sama.',
-      'Dengan diabetes tipe 1, suntikkan insulin tanpa makan. Apa yang terjadi, dan mengapa ini berbahaya di dunia nyata?',
-    ],
+    "id": [
+      "Duga pengaruh pengurangan respons insulin pada puncak setelah masukan 30 g yang sama.",
+      "Saat istirahat, bandingkan kedua respons pada menit 15, 30 dan 180. Lalu uji aktivitas dengan masukan nol dan respons acuan.",
+      "Percobaan X memakai 30 g saat istirahat. Cadangan akhir 85,86 g setelah 180 menit. Respons mana yang cocok? Periksa dengan data kedua."
+    ]
   },
-
   learn: {
     background: {
-      en: [
-        'Blood glucose is kept remarkably steady, normally between about 4 and 7 mmol/L (72–126 mg/dL), even though we eat in bursts and use glucose continuously. The brain alone burns about 120 g of glucose a day and cannot store it, so a fall below 3 mmol/L causes confusion and fainting, while prolonged values above 10 mmol/L damage blood vessels, nerves and kidneys. The control system is a classic negative-feedback loop: a change in glucose is detected by the pancreas, which releases a hormone that drives glucose back the other way.',
-        'When glucose rises after a meal, β cells in the islets of Langerhans release insulin. Insulin makes muscle and fat cells insert extra glucose transporters into their membranes so they take up glucose faster, and it tells the liver to convert glucose into glycogen (glycogenesis) and to stop releasing glucose. Glucose therefore falls. When glucose drops, during fasting or exercise, α cells release glucagon instead. Glucagon makes the liver break glycogen down into glucose (glycogenolysis) and, when glycogen runs low, make new glucose from amino acids and lactate (gluconeogenesis). The liver can hold about 100 g of glycogen, enough for roughly a day of fasting, which is why the glycogen bar in the simulation falls overnight and refills after meals.',
-        'The model follows a 15 L pool of body fluid: 1 g of glucose added to it raises the concentration by about 0.37 mmol/L. Carbohydrate from a meal leaves the stomach and is absorbed over 1–2 h, insulin and glucagon respond within minutes, and the result is the familiar curve: a peak of 6–8 mmol/L about 30–60 min after eating and a return to the fasting level within about 2 h. In type 1 diabetes the β cells have been destroyed by the immune system, so the insulin arrow never lights. After a meal glucose climbs past 10 mmol/L and stays high for hours, and the kidneys start to lose glucose into the urine. Injected insulin restores the missing signal, but it does not sense glucose: too large a dose, or a dose without food, drives glucose below 4 mmol/L (hypoglycaemia).',
-        'Managing diabetes is therefore a matter of matching insulin doses to carbohydrate intake and activity, which is exactly what the Lab asks you to practise: record the glucose before each event, the peak or trough it causes, and how long it takes to get back into the 4–7 mmol/L band.',
+      "en": [
+        "After absorption, rising blood glucose stimulates pancreatic beta cells to release insulin. Insulin promotes uptake in muscle and fat, encourages storage as glycogen and reduces glucose output from the liver.",
+        "When glucose falls, glucagon from alpha cells helps the liver release glucose. This model uses only the store for that release. A real liver can also make new glucose. The two plotted signals represent increases above a resting background. Zero means no extra signal.",
+        "The model starts at 5 mmol/L in a 15 L distribution volume with 80 g stored as glucose equivalents. Each minute some input leaves the gut. Uptake, storage and release change the circulating amount. The reduced setting uses one fifth of the usual signal target for the same rise. These invented settings cannot diagnose diabetes or guide treatment."
       ],
-      id: [
-        'Glukosa darah dijaga sangat stabil, normalnya antara sekitar 4 dan 7 mmol/L (72–126 mg/dL), walaupun kita makan sesekali dan memakai glukosa terus-menerus. Otak saja membakar sekitar 120 g glukosa sehari dan tidak bisa menyimpannya, sehingga penurunan di bawah 3 mmol/L menyebabkan kebingungan dan pingsan, sementara nilai di atas 10 mmol/L yang berkepanjangan merusak pembuluh darah, saraf dan ginjal. Sistem kendalinya adalah lingkar umpan balik negatif klasik: perubahan glukosa dideteksi pankreas, yang melepaskan hormon yang mendorong glukosa kembali ke arah sebaliknya.',
-        'Ketika glukosa naik setelah makan, sel β di pulau Langerhans melepaskan insulin. Insulin membuat sel otot dan lemak menyisipkan lebih banyak pengangkut glukosa ke membrannya sehingga menyerap glukosa lebih cepat, dan memberi tahu hati untuk mengubah glukosa menjadi glikogen (glikogenesis) serta berhenti melepaskan glukosa. Glukosa pun turun. Ketika glukosa turun, saat puasa atau olahraga, sel α melepaskan glukagon. Glukagon membuat hati memecah glikogen menjadi glukosa (glikogenolisis) dan, ketika glikogen menipis, membuat glukosa baru dari asam amino dan laktat (glukoneogenesis). Hati dapat menyimpan sekitar 100 g glikogen, cukup untuk kira-kira satu hari puasa, itulah sebabnya batang glikogen di simulasi turun semalaman dan terisi lagi setelah makan.',
-        'Model ini mengikuti 15 L cairan tubuh: 1 g glukosa yang ditambahkan menaikkan konsentrasi sekitar 0,37 mmol/L. Karbohidrat dari makanan meninggalkan lambung dan diserap selama 1–2 jam, insulin dan glukagon merespons dalam hitungan menit, dan hasilnya kurva yang akrab: puncak 6–8 mmol/L sekitar 30–60 menit setelah makan dan kembali ke kadar puasa dalam sekitar 2 jam. Pada diabetes tipe 1 sel β telah dihancurkan sistem imun, sehingga panah insulin tidak pernah menyala. Setelah makan glukosa naik melewati 10 mmol/L dan tetap tinggi berjam-jam, dan ginjal mulai membuang glukosa ke urine. Insulin suntikan memulihkan sinyal yang hilang, tetapi tidak merasakan glukosa: dosis terlalu besar, atau dosis tanpa makan, mendorong glukosa di bawah 4 mmol/L (hipoglikemia).',
-        'Mengelola diabetes karena itu adalah soal menyesuaikan dosis insulin dengan asupan karbohidrat dan aktivitas, persis yang diminta Lab untuk kamu latih: catat glukosa sebelum tiap peristiwa, puncak atau lembah yang ditimbulkannya, dan berapa lama sampai kembali ke pita 4–7 mmol/L.',
-      ],
+      "id": [
+        "Setelah penyerapan, kenaikan glukosa darah merangsang sel beta pankreas untuk melepaskan insulin. Insulin mendorong penyerapan oleh otot dan jaringan lemak, penyimpanan sebagai glikogen serta mengurangi pelepasan glukosa oleh hati.",
+        "Saat glukosa turun, glukagon dari sel alfa membantu hati melepaskan glukosa. Model hanya memakai cadangan untuk pelepasan itu. Hati sebenarnya juga dapat membuat glukosa baru. Kedua sinyal menunjukkan kenaikan dari keadaan istirahat. Nol berarti tidak ada tambahan sinyal.",
+        "Model dimulai pada 5 mmol/L dalam volume distribusi 15 L dengan cadangan setara 80 g glukosa. Tiap menit sebagian masukan meninggalkan usus. Penyerapan oleh sel, penyimpanan dan pelepasan mengubah jumlah yang beredar. Pada pengaturan berkurang, target sinyal menjadi seperlima acuan untuk kenaikan yang sama. Pengaturan rekaan ini tidak dapat mendiagnosis diabetes atau menentukan pengobatan."
+      ]
     },
     figure: {
       caption: {
-        en: 'The negative-feedback loop. High glucose (above about 7 mmol/L) stimulates β cells to release insulin, which makes cells take up glucose and the liver store it as glycogen, so glucose falls. Low glucose (below about 4 mmol/L) stimulates α cells to release glucagon, which makes the liver release glucose from glycogen, so glucose rises.',
-        id: 'Lingkar umpan balik negatif. Glukosa tinggi (di atas sekitar 7 mmol/L) merangsang sel β melepaskan insulin, yang membuat sel menyerap glukosa dan hati menyimpannya sebagai glikogen, sehingga glukosa turun. Glukosa rendah (di bawah sekitar 4 mmol/L) merangsang sel α melepaskan glukagon, yang membuat hati melepaskan glukosa dari glikogen, sehingga glukosa naik.',
+        "en": "Two feedback paths. A rise can stimulate insulin release. A fall can stimulate glucagon release. Each response tends to oppose the initial change.",
+        "id": "Dua jalur umpan balik. Kenaikan dapat merangsang pelepasan insulin. Penurunan dapat merangsang pelepasan glukagon. Tiap respons cenderung melawan perubahan awal."
       },
       svg: (lang) => {
         const L = (en, id) => (lang === 'id' ? id : en);
@@ -58,7 +50,7 @@ export default {
   </defs>
   <rect x="130" y="100" width="100" height="40" rx="8" fill="#22c55e" opacity=".2" stroke="#22c55e"/>
   <text x="180" y="117" text-anchor="middle">${L('Blood glucose', 'Glukosa darah')}</text>
-  <text x="180" y="131" text-anchor="middle" class="s">${L('set point 4–7 mmol/L', 'titik acuan 4–7 mmol/L')}</text>
+  <text x="180" y="131" text-anchor="middle" class="s">${L('feedback', 'umpan balik')}</text>
   <rect x="20" y="20" width="110" height="34" rx="6" class="b"/>
   <text x="75" y="34" text-anchor="middle">${L('Glucose HIGH', 'Glukosa TINGGI')}</text>
   <text x="75" y="47" text-anchor="middle" class="s">${L('after a meal', 'setelah makan')}</text>
@@ -87,22 +79,16 @@ export default {
       },
     },
     keyIdeas: {
-      en: [
-        'Normal blood glucose is about 4–7 mmol/L; the brain needs a steady supply and cannot store glucose.',
-        'Insulin (from β cells) lowers glucose by increasing uptake into cells and converting glucose to glycogen in the liver.',
-        'Glucagon (from α cells) raises glucose by making the liver break glycogen down and make new glucose.',
-        'Because the response opposes the change, the loop is negative feedback; it overshoots slightly, which is why glucose oscillates around the set point.',
-        'Liver glycogen (~100 g) is the overnight glucose reserve; it refills after meals and empties after about a day of fasting.',
-        'In type 1 diabetes no insulin is made: glucose climbs above 10 mmol/L after meals, and injected insulin must be matched to food and exercise to avoid hypoglycaemia.',
+      "en": [
+        "Negative feedback can act with a delay.",
+        "A concentration and a stored mass have different units.",
+        "Compare the same time window and change one input."
       ],
-      id: [
-        'Glukosa darah normal sekitar 4–7 mmol/L; otak membutuhkan pasokan stabil dan tidak bisa menyimpan glukosa.',
-        'Insulin (dari sel β) menurunkan glukosa dengan meningkatkan penyerapan ke sel dan mengubah glukosa menjadi glikogen di hati.',
-        'Glukagon (dari sel α) menaikkan glukosa dengan membuat hati memecah glikogen dan membuat glukosa baru.',
-        'Karena respons melawan perubahan, lingkar ini adalah umpan balik negatif; ia sedikit melampaui target, itulah sebabnya glukosa berosilasi di sekitar titik acuan.',
-        'Glikogen hati (~100 g) adalah cadangan glukosa semalaman; terisi lagi setelah makan dan habis setelah sekitar satu hari puasa.',
-        'Pada diabetes tipe 1 insulin tidak dibuat: glukosa naik di atas 10 mmol/L setelah makan, dan insulin suntikan harus disesuaikan dengan makanan dan olahraga agar tidak hipoglikemia.',
-      ],
+      "id": [
+        "Umpan balik negatif dapat bekerja dengan jeda.",
+        "Konsentrasi dan massa cadangan mempunyai satuan berbeda.",
+        "Bandingkan selang waktu yang sama dan ubah satu masukan."
+      ]
     },
     vocabulary: {
       en: [
@@ -111,8 +97,8 @@ export default {
         ['Insulin', 'Hormone from pancreatic β cells that lowers blood glucose by stimulating uptake and glycogen synthesis.'],
         ['Glucagon', 'Hormone from pancreatic α cells that raises blood glucose by stimulating glycogen breakdown and gluconeogenesis.'],
         ['Glycogen', 'A branched polymer of glucose stored in the liver and muscles; the liver\'s store is about 100 g.'],
-        ['Hypoglycaemia', 'Blood glucose below about 4 mmol/L; causes shaking, confusion and, if severe, loss of consciousness.'],
-        ['Type 1 diabetes', 'An autoimmune disease that destroys β cells, so no insulin is produced and it must be injected.'],
+        ['Hypoglycaemia', 'Abnormally low blood glucose.'],
+        ['Type 1 diabetes', 'An autoimmune condition in which the pancreas makes little or no insulin.'],
       ],
       id: [
         ['Homeostasis', 'Menjaga kondisi internal, seperti glukosa darah, dalam rentang sempit meski lingkungan berubah.'],
@@ -120,51 +106,217 @@ export default {
         ['Insulin', 'Hormon dari sel β pankreas yang menurunkan glukosa darah dengan merangsang penyerapan dan sintesis glikogen.'],
         ['Glukagon', 'Hormon dari sel α pankreas yang menaikkan glukosa darah dengan merangsang pemecahan glikogen dan glukoneogenesis.'],
         ['Glikogen', 'Polimer bercabang dari glukosa yang disimpan di hati dan otot; simpanan hati sekitar 100 g.'],
-        ['Hipoglikemia', 'Glukosa darah di bawah sekitar 4 mmol/L; menyebabkan gemetar, bingung dan, jika parah, hilang kesadaran.'],
-        ['Diabetes tipe 1', 'Penyakit autoimun yang menghancurkan sel β, sehingga insulin tidak diproduksi dan harus disuntikkan.'],
+        ['Hipoglikemia', 'Kadar glukosa darah yang terlalu rendah.'],
+        ['Diabetes tipe 1', 'Kondisi autoimun ketika pankreas menghasilkan sedikit insulin atau tidak sama sekali.'],
       ],
     },
     misconceptions: {
-      en: [
-        ['Insulin is "the sugar hormone" and glucagon is unimportant.', 'Both are essential. Between meals and overnight glucagon keeps glucose from falling too low by releasing glucose from the liver; without it you would become hypoglycaemic while sleeping.'],
-        ['Eating sugar causes diabetes.', 'Type 1 diabetes is an autoimmune destruction of β cells and is not caused by diet. Type 2 is linked to obesity and insulin resistance, in which cells respond poorly to insulin, not simply to eating sugar.'],
-        ['For a person with diabetes, more insulin is always safer.', 'Too much insulin drives glucose below 4 mmol/L, which is immediately dangerous. The dose must match the carbohydrate eaten and the exercise done.'],
-        ['Blood glucose stays exactly constant in a healthy person.', 'It rises to 6–8 mmol/L after meals and drifts to about 4–5 mmol/L when fasting. Homeostasis means a narrow range, not a fixed value.'],
+      "en": [
+        [
+          "Stable means perfectly flat.",
+          "Delayed feedback allows a temporary rise or fall."
+        ],
+        [
+          "A smaller signal means a smaller glucose peak.",
+          "Less insulin action can leave more glucose in circulation."
+        ]
       ],
-      id: [
-        ['Insulin adalah "hormon gula" dan glukagon tidak penting.', 'Keduanya penting. Di antara waktu makan dan semalaman glukagon mencegah glukosa turun terlalu rendah dengan melepaskan glukosa dari hati; tanpanya kamu akan hipoglikemia saat tidur.'],
-        ['Makan gula menyebabkan diabetes.', 'Diabetes tipe 1 adalah penghancuran sel β oleh autoimun dan tidak disebabkan pola makan. Tipe 2 terkait obesitas dan resistansi insulin, ketika sel kurang merespons insulin, bukan sekadar makan gula.'],
-        ['Bagi penderita diabetes, lebih banyak insulin selalu lebih aman.', 'Insulin berlebih mendorong glukosa di bawah 4 mmol/L, yang langsung berbahaya. Dosis harus sesuai karbohidrat yang dimakan dan olahraga yang dilakukan.'],
-        ['Glukosa darah orang sehat tetap persis konstan.', 'Ia naik ke 6–8 mmol/L setelah makan dan turun ke sekitar 4–5 mmol/L saat puasa. Homeostasis berarti rentang sempit, bukan nilai tetap.'],
-      ],
+      "id": [
+        [
+          "Stabil berarti selalu datar.",
+          "Umpan balik dengan jeda memungkinkan kenaikan atau penurunan sementara."
+        ],
+        [
+          "Sinyal lebih kecil berarti puncak glukosa lebih kecil.",
+          "Kerja insulin yang lebih kecil dapat menyisakan lebih banyak glukosa dalam peredaran."
+        ]
+      ]
     },
     realWorld: {
-      en: [
-        'A fasting blood glucose of 7.0 mmol/L or more, or an HbA1c of 6.5% or more, is used to diagnose diabetes.',
-        'People with type 1 diabetes count the carbohydrate in each meal and inject a matching dose of rapid-acting insulin, or wear a pump that does so automatically.',
-        'Continuous glucose monitors draw exactly the kind of 24-hour trace shown in this simulation, with alarms when the value leaves the target band.',
-        'Marathon runners "hit the wall" after about 30 km when liver and muscle glycogen are exhausted and glucose supply to the brain falls.',
-        'Glucagon injection kits are carried by people with diabetes to treat severe hypoglycaemia when they cannot eat.',
+      "en": [
+        "Muscles can increase glucose uptake during activity. Actual responses vary with circumstances.",
+        "In type 1 diabetes the immune system attacks insulin-producing cells. The reduced setting isolates one effect and cannot represent an individual."
       ],
-      id: [
-        'Glukosa darah puasa 7,0 mmol/L atau lebih, atau HbA1c 6,5% atau lebih, dipakai untuk mendiagnosis diabetes.',
-        'Penderita diabetes tipe 1 menghitung karbohidrat tiap makanan dan menyuntikkan dosis insulin kerja cepat yang sesuai, atau memakai pompa yang melakukannya otomatis.',
-        'Pemantau glukosa kontinu menggambar jejak 24 jam persis seperti yang ditampilkan simulasi ini, dengan alarm saat nilai keluar dari pita target.',
-        'Pelari maraton "menabrak tembok" setelah sekitar 30 km ketika glikogen hati dan otot habis dan pasokan glukosa ke otak turun.',
-        'Kit suntik glukagon dibawa penderita diabetes untuk mengatasi hipoglikemia berat saat mereka tidak bisa makan.',
-      ],
+      "id": [
+        "Otot dapat meningkatkan penyerapan glukosa saat beraktivitas. Respons sebenarnya bergantung pada keadaan.",
+        "Pada diabetes tipe 1 sistem imun menyerang sel penghasil insulin. Pengaturan berkurang memisahkan satu efek dan tidak mewakili seseorang."
+      ]
     },
     questions: {
-      en: [
-        { q: 'A meal adds 60 g of glucose to a 15 L fluid pool. If none were removed, by how much would the concentration rise? (1 g glucose = 5.55 mmol.)', a: '60 g × 5.55 mmol/g = 333 mmol; 333 mmol / 15 L = 22 mmol/L. In reality the peak is only 1–3 mmol/L above fasting because insulin drives uptake and storage as fast as the glucose is absorbed.' },
-        { q: 'In the simulation the glycogen bar falls from 100 g to about 25 g during a 16-hour fast while glucose stays near 5 mmol/L. What two processes keep glucose up, and which hormone drives them?', a: 'Glycogenolysis (breaking liver glycogen into glucose) and gluconeogenesis (making glucose from amino acids and lactate). Both are stimulated by glucagon from the α cells.' },
-        { q: 'With type 1 diabetes switched on, a large meal sent glucose to about 13 mmol/L for three hours. Explain why, and what an injection at mealtime changes.', a: 'Without insulin, cells do not increase glucose uptake and the liver does not store glycogen, so absorbed glucose accumulates until slow insulin-independent uptake and urinary loss remove it. Injected insulin supplies the missing signal: uptake and storage switch on and the peak drops to about 6 mmol/L.' },
+      "en": [
+        {
+          "q": "What changes at rest with 30 g when the insulin response is reduced?",
+          "a": "The peak moves from about 7.09 mmol/L at minute 15 to 8.35 at minute 28. At minute 180 the stores are 89.87 and 85.86 g respectively."
+        },
+        {
+          "q": "With zero input and the reference response, what supports glucose during activity?",
+          "a": "Glucose dips to about 4.55 mmol/L. The extra glucagon signal rises and the store falls from 80 to about 72.94 g by minute 180. At rest it stays at 80 g."
+        },
+        {
+          "q": "If 2.7 g entered the 15 L pool instantly with no removal, how much would concentration rise? Use 0.18 g per mmol.",
+          "a": "2.7 ÷ 0.18 = 15 mmol. Divide by 15 L to get 1 mmol/L. In the experiment absorption and removal overlap."
+        }
       ],
-      id: [
-        { q: 'Sebuah makanan menambahkan 60 g glukosa ke 15 L cairan tubuh. Jika tidak ada yang dibuang, berapa kenaikan konsentrasinya? (1 g glukosa = 5,55 mmol.)', a: '60 g × 5,55 mmol/g = 333 mmol; 333 mmol / 15 L = 22 mmol/L. Kenyataannya puncaknya hanya 1–3 mmol/L di atas kadar puasa karena insulin mendorong penyerapan dan penyimpanan secepat glukosa diserap.' },
-        { q: 'Di simulasi batang glikogen turun dari 100 g ke sekitar 25 g selama puasa 16 jam sementara glukosa tetap sekitar 5 mmol/L. Dua proses apa yang menjaga glukosa, dan hormon mana yang mendorongnya?', a: 'Glikogenolisis (memecah glikogen hati menjadi glukosa) dan glukoneogenesis (membuat glukosa dari asam amino dan laktat). Keduanya dirangsang glukagon dari sel α.' },
-        { q: 'Dengan diabetes tipe 1 menyala, makan porsi besar membuat glukosa sekitar 13 mmol/L selama tiga jam. Jelaskan mengapa, dan apa yang diubah suntikan saat makan.', a: 'Tanpa insulin, sel tidak meningkatkan penyerapan glukosa dan hati tidak menyimpan glikogen, sehingga glukosa yang diserap menumpuk sampai penyerapan lambat yang tak bergantung insulin dan pembuangan lewat urine mengeluarkannya. Insulin suntikan memasok sinyal yang hilang: penyerapan dan penyimpanan menyala dan puncaknya turun ke sekitar 6 mmol/L.' },
+      "id": [
+        {
+          "q": "Apa yang berubah saat istirahat dengan 30 g jika respons insulin berkurang?",
+          "a": "Puncak bergeser dari sekitar 7,09 mmol/L pada menit 15 ke 8,35 pada menit 28. Pada menit 180 cadangannya berturut-turut 89,87 dan 85,86 g."
+        },
+        {
+          "q": "Dengan masukan nol dan respons acuan, apa yang menopang glukosa selama aktivitas?",
+          "a": "Glukosa turun hingga sekitar 4,55 mmol/L. Tambahan sinyal glukagon naik dan cadangan turun dari 80 ke sekitar 72,94 g pada menit 180. Saat istirahat cadangan tetap 80 g."
+        },
+        {
+          "q": "Jika 2,7 g langsung masuk ke wadah 15 L tanpa ada yang keluar, berapa kenaikan konsentrasi? Gunakan 0,18 g per mmol.",
+          "a": "2,7 ÷ 0,18 = 15 mmol. Bagi dengan 15 L sehingga hasilnya 1 mmol/L. Dalam percobaan penyerapan dan pengeluaran berlangsung bersamaan."
+        }
+      ]
+    },
+    quiz: {
+      "en": [
+        {
+          "q": "Which 30 g rest trial peaks later?",
+          "options": [
+            {
+              "text": "Reference",
+              "why": "It peaks near minute 15."
+            },
+            {
+              "text": "Reduced response",
+              "why": "Its peak is near minute 28.",
+              "right": true
+            },
+            {
+              "text": "Both at minute 180",
+              "why": "The last point need not be the peak."
+            }
+          ]
+        },
+        {
+          "q": "Glucose falls while muscles take up more. What can oppose this?",
+          "options": [
+            {
+              "text": "Release from liver stores",
+              "why": "Glucose returns to circulation.",
+              "right": true
+            },
+            {
+              "text": "More storage",
+              "why": "This removes circulating glucose."
+            },
+            {
+              "text": "Stopping release",
+              "why": "This removes a source."
+            }
+          ]
+        },
+        {
+          "q": "Two curves end together. What else would test whether they behaved alike?",
+          "options": [
+            {
+              "text": "Only the final minute",
+              "why": "It misses earlier differences."
+            },
+            {
+              "text": "The line colour",
+              "why": "Colour labels a series."
+            },
+            {
+              "text": "Peak height and timing",
+              "why": "Different paths can end together.",
+              "right": true
+            }
+          ]
+        }
       ],
+      "id": [
+        {
+          "q": "Percobaan istirahat 30 g mana yang memuncak lebih lambat?",
+          "options": [
+            {
+              "text": "Acuan",
+              "why": "Puncaknya sekitar menit 15."
+            },
+            {
+              "text": "Respons berkurang",
+              "why": "Puncaknya sekitar menit 28.",
+              "right": true
+            },
+            {
+              "text": "Keduanya pada menit 180",
+              "why": "Titik terakhir belum tentu puncak."
+            }
+          ]
+        },
+        {
+          "q": "Glukosa turun saat otot menyerap lebih banyak. Apa yang dapat melawan penurunan?",
+          "options": [
+            {
+              "text": "Pelepasan dari cadangan hati",
+              "why": "Glukosa kembali ke peredaran.",
+              "right": true
+            },
+            {
+              "text": "Penyimpanan bertambah",
+              "why": "Ini mengurangi glukosa yang beredar."
+            },
+            {
+              "text": "Pelepasan berhenti",
+              "why": "Ini menghilangkan sumber."
+            }
+          ]
+        },
+        {
+          "q": "Dua kurva berakhir bersama. Apa lagi yang perlu diuji untuk membandingkan keduanya?",
+          "options": [
+            {
+              "text": "Hanya menit terakhir",
+              "why": "Perbedaan awal terlewat."
+            },
+            {
+              "text": "Warna garis",
+              "why": "Warna menandai seri."
+            },
+            {
+              "text": "Tinggi dan waktu puncak",
+              "why": "Lintasan berbeda dapat berakhir bersama.",
+              "right": true
+            }
+          ]
+        }
+      ]
+    },
+    teacher: {
+      "en": {
+        "goal": "Use two curves and liver storage to explain negative feedback.",
+        "time": "20 min",
+        "before": "Predict what reducing the insulin response will do to the peak after the same 30 g input.",
+        "during": "At rest, compare the two responses at 15, 30 and 180 minutes. Then test activity with zero input and the reference response.",
+        "after": "Ask pairs to use units and explain how a change in stores supports their account.",
+        "answers": [
+          "The peak moves from about 7.09 mmol/L at minute 15 to 8.35 at minute 28. At minute 180 the stores are 89.87 and 85.86 g respectively.",
+          "Glucose dips to about 4.55 mmol/L. The extra glucagon signal rises and the store falls from 80 to about 72.94 g by minute 180. At rest it stays at 80 g.",
+          "2.7 ÷ 0.18 = 15 mmol. Divide by 15 L to get 1 mmol/L. In the experiment absorption and removal overlap.",
+          "Trial X has the reduced response. Check its minute-28 peak of 8.35 mmol/L."
+        ],
+        "listen": "Use fictional inputs only. Reject dose or diet recommendations and avoid personal health disclosures.",
+        "oneDevice": "Alternate the operator and recorder. Give another pair only the measurements and ask which trial produced them."
+      },
+      "id": {
+        "goal": "Gunakan dua kurva dan cadangan hati untuk menjelaskan umpan balik negatif.",
+        "time": "20 menit",
+        "before": "Duga pengaruh pengurangan respons insulin pada puncak setelah masukan 30 g yang sama.",
+        "during": "Saat istirahat, bandingkan kedua respons pada menit 15, 30 dan 180. Lalu uji aktivitas dengan masukan nol dan respons acuan.",
+        "after": "Minta pasangan memakai satuan dan menjelaskan bagaimana perubahan cadangan mendukung jawaban.",
+        "answers": [
+          "Puncak bergeser dari sekitar 7,09 mmol/L pada menit 15 ke 8,35 pada menit 28. Pada menit 180 cadangannya berturut-turut 89,87 dan 85,86 g.",
+          "Glukosa turun hingga sekitar 4,55 mmol/L. Tambahan sinyal glukagon naik dan cadangan turun dari 80 ke sekitar 72,94 g pada menit 180. Saat istirahat cadangan tetap 80 g.",
+          "2,7 ÷ 0,18 = 15 mmol. Bagi dengan 15 L sehingga hasilnya 1 mmol/L. Dalam percobaan penyerapan dan pengeluaran berlangsung bersamaan.",
+          "Percobaan X memakai respons berkurang. Periksa puncak 8,35 mmol/L pada menit 28."
+        ],
+        "listen": "Gunakan masukan rekaan saja. Hindari saran dosis atau diet dan jangan meminta data kesehatan pribadi.",
+        "oneDevice": "Tukar peran pengatur dan pencatat. Berikan data saja kepada pasangan lain dan minta mereka mengenali percobaannya."
+      }
     },
   },
 };

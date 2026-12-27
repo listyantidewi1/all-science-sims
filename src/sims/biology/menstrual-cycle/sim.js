@@ -1,263 +1,134 @@
 import { createCanvas, loop } from '../../../lib/canvas.js';
-import { slider, toggle, button, row } from '../../../lib/controls.js';
+import { slider, toggle, button, row, select } from '../../../lib/controls.js';
 import { dragHandle } from '../../../lib/handle.js';
 import { labPanel } from '../../../lib/lab.js';
-import { getLocale } from '../../../i18n/index.js';
+import { num, tr } from '../../../i18n/index.js';
+import { L, T, column, blue, gold, mint, rose, ink, faint, grid } from '../../../lib/experiment.js';
+import { cycle } from './model.js';
 
-// Schematic hormone curves (each scaled 0..1 to its own cycle peak) for a 28-day cycle.
-const gauss = (d, mu, sg) => Math.exp(-0.5 * ((d - mu) / sg) ** 2);
-const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
-function hormones(d, fert) {
-  const lh = clamp(0.12 + 0.88 * gauss(d, 13.5, 0.7) + 0.05 * gauss(d, 13.5, 2.5), 0, 1);
-  // FSH: highest in the early follicular phase (scaled to 1 at ~day 3), a smaller mid-cycle bump with the LH surge,
-  // low in the luteal phase, rising again at the end of the cycle unless hCG (fertilisation) keeps it suppressed.
-  const fsh = clamp((0.30 + 0.30 * gauss(d, 3, 2.5) - 0.08 * gauss(d, 10, 2) + 0.22 * gauss(d, 13.5, 0.9) - 0.12 * clamp((d - 15) / 6, 0, 1) + (fert ? 0 : 0.15 * gauss(d, 28, 1.5))) / 0.60, 0.08, 1);
-  let e2 = 0.12 + 0.78 * gauss(d, 12.2, 1.9) + 0.42 * gauss(d, 21.5, 3.2);
-  let p4 = 0.04 + 0.96 * gauss(d, 21.5, 3.4);
-  if (fert && d > 21.5) { p4 = 0.04 + 0.96 * (1 + 0.04 * (d - 21.5)); e2 = 0.12 + 0.42 * (1 + 0.03 * (d - 21.5)); }
-  return { fsh, lh, e2, p4 };
-}
-function endometrium(d, fert) {
-  if (d <= 5) return 10 - 8 * (d - 1) / 4;
-  if (d <= 14) return 2 + 6 * (d - 5) / 9;
-  if (d <= 24) return 8 + 4 * (d - 14) / 10;
-  return fert ? 12 + 0.2 * (d - 24) : 12 - 2 * (d - 24) / 4;
-}
-// Representative clinical units (for the readout only).
-const units = (h) => ({ fsh: 3 + 12 * h.fsh, lh: 4 + 56 * h.lh, e2: 100 + 1200 * h.e2, p4: 1 + 50 * h.p4 });
+const curves = [
+  ['fsh','FSH',blue,[2,4]],['lh','LH',gold,[]],['e2','E₂',rose,[8,4]],['p4','P₄',mint,[9,3,2,3]],
+];
 
-const C = {
-  bg: '#0b1220', text: '#e5e7eb', dim: '#94a3b8', grid: 'rgba(148,163,184,0.18)',
-  fsh: '#38bdf8', lh: '#f59e0b', e2: '#ec4899', p4: '#a78bfa',
-  mens: 'rgba(239,68,68,0.12)', lut: 'rgba(167,139,250,0.08)', ovul: 'rgba(250,204,21,0.6)',
-  tissue: '#7f1d1d', endo: '#f87171', follicle: '#fbcfe8', luteum: '#facc15',
-};
-
-export function mount(rootEl) {
-  const canvasWrap = document.createElement('div');
-  rootEl.appendChild(canvasWrap);
-  const ctrlPanel = document.createElement('div');
-  ctrlPanel.className = 'sim-controls';
-  rootEl.appendChild(ctrlPanel);
-  const cv = createCanvas(canvasWrap, { aspect: 16 / 9 });
-  const T = (en, id) => (getLocale() === 'id' ? id : en);
-
-  const state = { day: 1, playing: false, rate: 1.5, fert: false };
-  let now = 0;
-  let chart = { x: 0, y: 0, w: 1, h: 1 };
-  const X = (d) => chart.x + (d - 1) / 27 * chart.w;
-  const dayAt = (x) => clamp(1 + (x - chart.x) / chart.w * 27, 1, 28);
-
-  function phase(d) {
-    if (d <= 5) return { key: 'menstrual', en: 'Menstrual phase (days 1–5)', id: 'Fase menstruasi (hari 1–5)' };
-    if (d < 13.5) return { key: 'follicular', en: 'Follicular / proliferative phase', id: 'Fase folikular / proliferasi' };
-    if (d <= 14.5) return { key: 'ovulation', en: 'Ovulation (LH surge → follicle ruptures)', id: 'Ovulasi (lonjakan LH → folikel pecah)' };
-    if (state.fert && d >= 21) return { key: 'pregnant', en: 'Luteal phase — embryo implanted (hCG)', id: 'Fase luteal — embrio berimplantasi (hCG)' };
-    return { key: 'luteal', en: 'Luteal / secretory phase', id: 'Fase luteal / sekresi' };
+export function mount(root) {
+  const stage=document.createElement('div'), controls=document.createElement('div');
+  controls.className='sim-controls';
+  root.append(stage,controls);
+  const cv=createCanvas(stage,{aspect:w=>Math.min(w/380,1.6)});
+  cv.canvas.setAttribute('role','img');
+  let length=28, day=1, playing=false, elapsed=0, implant=false, dirty=true, size=-1;
+  const X=v=>33+(v-1)/(length-1)*(cv.width-53);
+  const current=()=>cycle(day,length,implant);
+  const phase=r=>r.supported ? T('Luteal + hCG','Luteal + hCG')
+    : r.d<0 ? T('Follicular','Folikular') : r.d===0 ? T('Ovulation','Ovulasi') : T('Luteal','Luteal');
+  function seek(v) {
+    playing=false;play.value=false;elapsed=0;
+    marker.value=v;
+    day=marker.value;dirty=true;
   }
-  function dominant(h) {
-    const arr = [['FSH', h.fsh], ['LH', h.lh], [T('oestrogen', 'estrogen'), h.e2], [T('progesterone', 'progesteron'), h.p4]];
-    arr.sort((a, b) => b[1] - a[1]); return arr[0][0];
-  }
-  const bbt = (h) => 36.4 + 0.4 * clamp((h.p4 - 0.1) / 0.3, 0, 1);
-
-  function step(dt) {
-    if (!state.playing) return;
-    state.day += dt * state.rate;
-    if (state.day > 28) {
-      if (state.fert) { state.day = 28; state.playing = false; playT.value = false; }
-      else state.day -= 27;
-    }
-    daySlider.value = Math.round(state.day * 2) / 2;
-  }
-
-  const font = (px, bold) => `${bold ? 'bold ' : ''}${Math.max(9, Math.round(px))}px system-ui, -apple-system, Roboto, sans-serif`;
-  const mono = (px, bold) => `${bold ? 'bold ' : ''}${Math.max(9, Math.round(px))}px ui-monospace, SFMono-Regular, Menlo, monospace`;
-
-  function drawChart(ctx, fs) {
-    const { x, y, w, h } = chart;
-    const Y = (v) => y + h - clamp(v, 0, 1.3) / 1.3 * h;
-    ctx.fillStyle = 'rgba(255,255,255,0.03)'; ctx.fillRect(x, y, w, h);
-    ctx.fillStyle = C.mens; ctx.fillRect(X(1), y, X(5) - X(1), h);
-    ctx.fillStyle = C.lut; ctx.fillRect(X(15), y, X(28) - X(15), h);
-    ctx.fillStyle = C.ovul; ctx.fillRect(X(14) - 1.5, y, 3, h);
-    ctx.strokeStyle = C.grid; ctx.fillStyle = C.dim; ctx.font = font(fs * 0.85); ctx.textAlign = 'center';
-    for (let d = 1; d <= 28; d++) {
-      if (d % 7 === 1 || d === 28 || d === 14) { ctx.beginPath(); ctx.moveTo(X(d), y); ctx.lineTo(X(d), y + h); ctx.stroke(); }
-      if (d % 2 === 1 || d === 28 || d === 14) ctx.fillText(String(d), X(d), y + h + fs * 1.1);
-    }
-    ctx.fillText(T('day of cycle', 'hari siklus'), x + w / 2, y + h + fs * 2.3);
-    ctx.font = font(fs * 0.85);
-    ctx.fillText(T('menstrual', 'menstruasi'), X(3), y + fs); ctx.fillText(T('follicular', 'folikular'), X(9.5), y + fs);
-    ctx.fillText(T('ovulation', 'ovulasi'), X(14), y - fs * 0.4); ctx.fillText(T('luteal', 'luteal'), X(21.5), y + fs);
-    ctx.textAlign = 'left';
-    const curves = [['fsh', C.fsh, 'FSH'], ['lh', C.lh, 'LH'], ['e2', C.e2, T('oestrogen', 'estrogen')], ['p4', C.p4, T('progesterone', 'progesteron')]];
-    for (const [k, col, lab] of curves) {
-      ctx.strokeStyle = col; ctx.lineWidth = 2.2; ctx.beginPath();
-      for (let d = 1; d <= 28.001; d += 0.1) { const v = hormones(d, state.fert)[k]; d <= 1.05 ? ctx.moveTo(X(d), Y(v)) : ctx.lineTo(X(d), Y(v)); }
-      ctx.stroke();
-    }
-    // legend
-    ctx.font = font(fs * 0.9);
-    // legend laid out from the right edge using measured label widths so nothing is clipped
-    let lx = x + w;
-    for (let i = curves.length - 1; i >= 0; i--) {
-      const [k, col, lab] = curves[i];
-      const tw = ctx.measureText(lab).width;
-      lx -= tw + fs * 1.7;
-      ctx.fillStyle = col; ctx.fillRect(lx, y - fs * 1.35, fs * 1.4, fs * 0.35); ctx.fillText(lab, lx + fs * 1.7, y - fs * 1.0);
-      lx -= fs * 1.2;
-    }
-    ctx.fillStyle = C.dim; ctx.save(); ctx.translate(x - fs * 1.1, y + h / 2); ctx.rotate(-Math.PI / 2); ctx.textAlign = 'center'; ctx.fillText(T('relative level (each scaled to own peak)', 'kadar relatif (tiap diskalakan ke puncaknya)'), 0, 0); ctx.restore();
-    // day marker
-    const mx = X(state.day), h0 = hormones(state.day, state.fert);
-    ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.5; ctx.setLineDash([5, 4]); ctx.beginPath(); ctx.moveTo(mx, y - fs * 0.6); ctx.lineTo(mx, y + h); ctx.stroke(); ctx.setLineDash([]);
-    for (const [k, col] of curves) { ctx.fillStyle = col; ctx.beginPath(); ctx.arc(mx, Y(h0[k]), 4, 0, Math.PI * 2); ctx.fill(); }
-    ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.moveTo(mx, y - fs * 0.5); ctx.lineTo(mx - 7, y - fs * 1.4); ctx.lineTo(mx + 7, y - fs * 1.4); ctx.closePath(); ctx.fill();
-  }
-
-  function drawOvary(ctx, x, y, w, h, fs) {
-    const d = state.day;
-    ctx.fillStyle = C.dim; ctx.font = font(fs, true); ctx.fillText(T('Ovary', 'Ovarium'), x, y + fs);
-    const cx = x + w / 2, cy = y + h * 0.55, rx = w * 0.42, ry = h * 0.3;
-    ctx.fillStyle = 'rgba(251,207,232,0.12)'; ctx.strokeStyle = '#f9a8d4'; ctx.lineWidth = 2;
-    ctx.beginPath(); ctx.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-    const mmToPx = ry * 1.4 / 24;
-    let label = '';
-    if (d < 14) {
-      const diam = 2 + 18 * clamp((d - 1) / 12.5, 0, 1); const r = diam * mmToPx;
-      ctx.fillStyle = C.follicle; ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = '#be185d'; ctx.beginPath(); ctx.arc(cx + r * 0.45, cy - r * 0.3, Math.max(2, r * 0.18), 0, Math.PI * 2); ctx.fill();
-      for (let i = 0; i < 3; i++) { ctx.fillStyle = 'rgba(251,207,232,0.5)'; ctx.beginPath(); ctx.arc(cx + Math.cos(i * 2.1) * rx * 0.65, cy + Math.sin(i * 2.1) * ry * 0.6, 2.5 * mmToPx, 0, Math.PI * 2); ctx.fill(); }
-      label = T(`follicle ${diam.toFixed(0)} mm (oocyte inside)`, `folikel ${diam.toFixed(0)} mm (oosit di dalam)`);
-    } else if (d <= 14.5) {
-      const r = 20 * mmToPx;
-      ctx.fillStyle = C.follicle; ctx.beginPath(); ctx.arc(cx, cy, r, 0.5, Math.PI * 2 - 0.5); ctx.lineTo(cx, cy); ctx.fill();
-      const k = (d - 14) / 0.5; const ox = cx + r + 6 + k * w * 0.12, oy = cy - k * h * 0.15;
-      ctx.fillStyle = '#be185d'; ctx.beginPath(); ctx.arc(ox, oy, Math.max(3, r * 0.2), 0, Math.PI * 2); ctx.fill();
-      ctx.strokeStyle = C.lh; ctx.lineWidth = 2;
-      for (let i = -1; i <= 1; i++) { ctx.beginPath(); ctx.moveTo(cx + r * 0.9, cy + i * 8); ctx.lineTo(cx + r * 1.3, cy + i * 14); ctx.stroke(); }
-      label = T('ovulation: oocyte released', 'ovulasi: oosit dilepaskan');
-    } else {
-      const alive = state.fert || d <= 26;
-      const fade = state.fert ? 1 : clamp(1 - (d - 24) / 4, 0.25, 1);
-      const r = (state.fert ? 20 + (d - 14) * 0.3 : 18 * fade + 3) * mmToPx;
-      ctx.fillStyle = `rgba(250,204,21,${0.35 + 0.6 * fade})`; ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.fill();
-      ctx.strokeStyle = `rgba(234,179,8,${fade})`; ctx.lineWidth = 2; ctx.stroke();
-      label = alive && fade > 0.5 ? T('corpus luteum → progesterone', 'korpus luteum → progesteron') : T('corpus luteum degenerating', 'korpus luteum berdegenerasi');
-      if (state.fert && d >= 21) label = T('corpus luteum kept alive by hCG', 'korpus luteum dijaga hCG');
-    }
-    ctx.fillStyle = C.text; ctx.font = font(fs * 0.9); ctx.textAlign = 'center'; ctx.fillText(label, cx, y + h - fs * 0.3); ctx.textAlign = 'left';
-  }
-
-  function drawUterus(ctx, x, y, w, h, fs) {
-    const d = state.day, mm = endometrium(d, state.fert);
-    ctx.fillStyle = C.dim; ctx.font = font(fs, true); ctx.fillText(T('Uterus (section)', 'Uterus (penampang)'), x, y + fs);
-    const bx = x + w * 0.2, by = y + fs * 1.8, bw = w * 0.6, bh = h - fs * 3.2;
-    // muscle wall
-    ctx.fillStyle = C.tissue; ctx.beginPath(); ctx.roundRect(bx, by, bw, bh, 14); ctx.fill();
-    const wall = bw * 0.12;
-    const px = (bw / 2 - wall) * clamp(mm / 14, 0, 1) * 0.9;
-    // endometrium lining on both sides of the cavity
-    ctx.fillStyle = C.endo;
-    ctx.fillRect(bx + wall, by + wall, px, bh - 2 * wall);
-    ctx.fillRect(bx + bw - wall - px, by + wall, px, bh - 2 * wall);
-    if (state.fert && d >= 21) { ctx.fillStyle = '#fde68a'; ctx.beginPath(); ctx.arc(bx + wall + px + 4, by + bh * 0.35, Math.max(4, fs * 0.5), 0, Math.PI * 2); ctx.fill(); ctx.fillStyle = C.text; ctx.font = font(fs * 0.8); ctx.fillText(T('embryo', 'embrio'), bx + wall + px + 10, by + bh * 0.35 - fs * 0.6); }
-    // cavity
-    ctx.fillStyle = '#0b1220'; ctx.fillRect(bx + wall + px, by + wall, bw - 2 * wall - 2 * px, bh - 2 * wall);
-    if (d <= 5) { ctx.fillStyle = '#ef4444'; for (let i = 0; i < 4; i++) { const k = ((now * 0.6 + i * 0.25) % 1); ctx.beginPath(); ctx.arc(bx + bw / 2 + (i - 1.5) * fs * 0.6, by + bh * 0.4 + k * bh * 0.6, 3, 0, Math.PI * 2); ctx.fill(); } }
-    ctx.fillStyle = C.text; ctx.font = font(fs * 0.9); ctx.textAlign = 'center';
-    ctx.fillText(T(`endometrium ${mm.toFixed(1)} mm`, `endometrium ${mm.toFixed(1)} mm`), x + w / 2, y + h - fs * 0.3);
-    ctx.textAlign = 'left';
-    // thickness scale bar
-    ctx.strokeStyle = C.dim; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(bx + bw + 6, by + wall); ctx.lineTo(bx + bw + 6, by + wall + (bw / 2 - wall) * 0.9); ctx.stroke();
-    ctx.fillStyle = C.dim; ctx.font = font(fs * 0.75); ctx.fillText('14 mm', bx + bw + 9, by + wall + (bw / 2 - wall) * 0.9 + fs * 0.3); ctx.fillText('0', bx + bw + 9, by + wall + fs * 0.3);
-  }
-
-  function drawReadout(ctx, x, y, w, h, fs) {
-    const d = state.day, hh = hormones(d, state.fert), u = units(hh), ph = phase(d);
-    ctx.fillStyle = C.text; ctx.font = mono(fs * 1.6, true); ctx.fillText(`${T('Day', 'Hari')} ${d.toFixed(1)}`, x, y + fs * 1.5);
-    ctx.fillStyle = ph.key === 'ovulation' ? C.lh : ph.key === 'menstrual' ? '#f87171' : ph.key === 'pregnant' ? '#fde68a' : C.text; ctx.font = font(fs, true);
-    ctx.fillText(T(ph.en, ph.id), x, y + fs * 3);
-    const rows = [[C.fsh, 'FSH', `${u.fsh.toFixed(1)} IU/L`, hh.fsh], [C.lh, 'LH', `${u.lh.toFixed(1)} IU/L`, hh.lh], [C.e2, T('Oestrogen', 'Estrogen'), `${u.e2.toFixed(0)} pmol/L`, hh.e2], [C.p4, T('Progesterone', 'Progesteron'), `${u.p4.toFixed(1)} nmol/L`, hh.p4]];
-    let yy = y + fs * 4.6; const barW = w * 0.35;
-    ctx.font = font(fs * 0.9);
-    for (const [col, lab, val, rel] of rows) {
-      ctx.fillStyle = col; ctx.fillText(lab, x, yy);
-      ctx.fillStyle = 'rgba(255,255,255,0.08)'; ctx.fillRect(x + w * 0.32, yy - fs * 0.75, barW, fs * 0.8);
-      ctx.fillStyle = col; ctx.fillRect(x + w * 0.32, yy - fs * 0.75, barW * clamp(rel / 1.3, 0, 1), fs * 0.8);
-      ctx.fillStyle = C.text; ctx.font = mono(fs * 0.85); ctx.fillText(val, x + w * 0.32 + barW + 6, yy); ctx.font = font(fs * 0.9);
-      yy += fs * 1.5;
-    }
-    ctx.fillStyle = C.dim;
-    ctx.fillText(T(`highest (relative): ${dominant(hh)}`, `tertinggi (relatif): ${dominant(hh)}`), x, yy + fs * 0.2);
-    ctx.fillText(T(`endometrium ${endometrium(d, state.fert).toFixed(1)} mm · basal temp ${bbt(hh).toFixed(1)} °C`, `endometrium ${endometrium(d, state.fert).toFixed(1)} mm · suhu basal ${bbt(hh).toFixed(1)} °C`), x, yy + fs * 1.6);
-    if (state.fert) { ctx.fillStyle = '#fde68a'; ctx.fillText(d >= 21 ? T('fertilisation on: hCG keeps progesterone high, no menstruation', 'fertilisasi: hCG menjaga progesteron tinggi, tidak ada menstruasi') : T('fertilisation on: embryo implants ~day 21', 'fertilisasi: embrio berimplantasi ~hari 21'), x, yy + fs * 3); }
-  }
-
-  function draw() {
-    const ctx = cv.ctx, W = cv.width, H = cv.height;
-    if (W < 10 || H < 10) return;
-    ctx.fillStyle = C.bg; ctx.fillRect(0, 0, W, H);
-    const fs = clamp(W * 0.014, 9, 14);
-    chart = { x: fs * 3, y: fs * 2.4, w: W - fs * 4.5, h: H * 0.42 };
-    drawChart(ctx, fs);
-    const by = chart.y + chart.h + fs * 3.2, bh = H - by - fs * 0.6;
-    drawOvary(ctx, fs * 1.5, by, W * 0.27, bh, fs);
-    drawUterus(ctx, W * 0.30, by, W * 0.27, bh, fs);
-    drawReadout(ctx, W * 0.60, by, W * 0.39, bh, fs);
-  }
-
-  // Drag the day marker on the chart (also keyboard-accessible through handles()).
-  const drag = dragHandle(cv.canvas, {
-    sideways: true,
-    hitTest(x, y) { return y >= chart.y - 20 && y <= chart.y + chart.h && Math.abs(x - X(state.day)) < 18 ? 'day' : (y >= chart.y && y <= chart.y + chart.h ? 'day' : null); },
-    onStart(id, x) { setDay(dayAt(x)); },
-    onDrag(id, x) { setDay(dayAt(x)); },
-    handles: () => [{ id: 'day', x: X(state.day), y: chart.y - 10, label: `Day marker (day ${state.day.toFixed(1)})` }],
-    cursor: 'ew-resize', hoverCursor: 'ew-resize',
+  const marker=slider({key:'day',label:L('Day','Hari'),min:1,max:28,step:0.5,value:1,
+    format:v=>num(v,1),onInput:seek});
+  const example=select({key:'example',label:L('Observation window','Rentang pengamatan'),value:'28',
+    options:[28,32].map(v=>({value:String(v),label:L(v+' days',v+' hari')})),
+    onChange:v=>{length=Number(v);marker.el.querySelector('input').max=length;seek(1);}});
+  const play=toggle({key:'play',label:L('Play','Putar'),value:false,onChange:v=>{
+    if(v && day===length){day=1;marker.value=1;dirty=true;}
+    playing=v;
+  }});
+  const rate=slider({key:'rate',label:L('Days per second','Hari per detik'),min:0.5,max:4,step:0.5,value:1.5});
+  const support=toggle({key:'fert',label:L('Example with implantation 7 days after ovulation','Contoh dengan implantasi 7 hari setelah ovulasi'),
+    value:false,onChange:v=>{implant=v;seek(day);}});
+  const drag=dragHandle(cv.canvas,{
+    sideways:true,hitTest:(x,y)=>y<0.55*cv.height?'day':null,
+    handles:()=>[{id:'day',x:X(day),y:37,label:T('Day marker','Penanda hari')}],
+    onStart:(_,x)=>seek(1+(x-33)*(length-1)/(cv.width-53)),
+    onDrag:(_,x)=>seek(1+(x-33)*(length-1)/(cv.width-53)),
+    keyStep:9,
   });
-  function setDay(d) { state.day = clamp(Math.round(d * 2) / 2, 1, 28); daySlider.value = state.day; }
-
-  const daySlider = slider({ label: 'Day of cycle', key: 'day', min: 1, max: 28, step: 0.5, value: 1, format: (v) => v.toFixed(1), onInput: (v) => { state.day = v; } });
-  const playT = toggle({ label: 'Play (auto-advance)', key: 'play', value: false, onChange: (v) => { state.playing = v; } });
-  const rateS = slider({ label: 'Play speed (days per second)', key: 'rate', min: 0.5, max: 4, step: 0.5, value: 1.5, format: (v) => v.toFixed(1), onInput: (v) => { state.rate = v; } });
-  const fertT = toggle({ label: 'Fertilisation occurs (embryo implants ~day 21)', key: 'fert', value: false, onChange: (v) => { state.fert = v; } });
-  const resetB = button({ label: 'Back to day 1', onClick: () => setDay(1) });
-  const ovB = button({ label: 'Jump to ovulation (day 14)', onClick: () => setDay(14) });
-  ctrlPanel.append(daySlider.el, row(playT, rateS), fertT.el, row(resetB, ovB));
-
-  const lab = labPanel({
-    title: 'Cycle lab — day, phase, hormones, endometrium',
-    filename: 'menstrual-cycle-data.csv',
-    columns: [
-      { key: 'day', label: 'Day', format: (v) => v.toFixed(1) },
-      { key: 'phase', label: 'Phase' },
-      { key: 'dominant', label: 'Highest hormone (relative)' },
-      { key: 'fsh', label: 'FSH (%)', format: (v) => v.toFixed(0) },
-      { key: 'lh', label: 'LH (%)', format: (v) => v.toFixed(0) },
-      { key: 'e2', label: 'Oestrogen (%)', format: (v) => v.toFixed(0) },
-      { key: 'p4', label: 'Progesterone (%)', format: (v) => v.toFixed(0) },
-      { key: 'endo', label: 'Endometrium (mm)', format: (v) => v.toFixed(1) },
-      { key: 'bbt', label: 'Basal temp (°C)', format: (v) => v.toFixed(1) },
-      { key: 'fert', label: 'Fertilised?' },
+  const note=document.createElement('p');
+  note.textContent=T('Illustrative cycles. Drawings not to scale. E₂ = oestradiol, P₄ = progesterone. Each curve has its own relative scale from 0 to 1. Compare timing within a curve. The dashed vertical line marks example ovulation. These examples cannot predict fertility or pregnancy.',
+    'Contoh siklus. Gambar tidak berskala. E₂ = estradiol, P₄ = progesteron. Tiap kurva memakai skala sendiri dari 0 sampai 1. Bandingkan waktu pada kurva yang sama. Garis vertikal putus-putus menandai contoh ovulasi. Contoh ini tidak dapat memprediksi kesuburan atau kehamilan.');
+  const lab=labPanel({
+    title:L('Which peak comes first?','Puncak mana yang lebih dahulu?'),filename:'cycle-observations-v2.csv',
+    predict:L('Does the LH peak stay on the same day in both examples?','Apakah puncak LH terjadi pada hari yang sama pada kedua contoh?'),
+    procedure:[
+      L('Use 28 days without implantation. Drag across days 11–15. Record the highest E₂ and LH readings and the ovulation day.','Pilih 28 hari tanpa implantasi. Geser dari hari 11 hingga 15. Catat nilai tertinggi E₂ dan LH serta hari ovulasi.'),
+      L('Record days 21.5 and 28. At day 28 switch on implantation and repeat. Compare P₄ and lining thickness.','Catat hari 21,5 dan 28. Pada hari 28 aktifkan implantasi lalu catat lagi. Bandingkan P₄ dan ketebalan lapisan rahim.'),
+      L('Switch implantation off and use 32 days. Find the LH peak and ovulation again.','Matikan implantasi dan pilih 32 hari. Temukan lagi puncak LH dan ovulasi.'),
     ],
-    procedure: [
-      'Set the day to 1, 3, 5. Record each. Which hormone is highest, and what is happening to the endometrium?',
-      'Record days 8, 11, 12 and 13. Which hormone rises first, and which one surges?',
-      'Record day 14 (ovulation) and days 17, 21, 24, 28.',
-      'Switch on Fertilisation and record days 24 and 28 again. Compare progesterone and endometrium with the earlier rows.',
-      'From your table, state the day of each hormone\'s peak and the order in which they occur.',
-    ],
-    predict: 'Which hormone will peak first: oestrogen, LH or progesterone? On which day will the endometrium be thickest?',
-    source: () => {
-      const d = state.day, hh = hormones(d, state.fert), ph = phase(d);
-      return { day: d, phase: ph.en, dominant: dominant(hh), fsh: hh.fsh * 100, lh: hh.lh * 100, e2: hh.e2 * 100, p4: hh.p4 * 100, endo: endometrium(d, state.fert), bbt: bbt(hh), fert: state.fert ? 'yes' : 'no' };
+    conclude:L('Which event moved and which order stayed the same? Why would calendar dates alone be insufficient?', 'Peristiwa mana yang bergeser dan urutan mana yang tetap? Mengapa tanggal saja tidak cukup?'),
+    columns:[column('length',L('Window (days)','Rentang (hari)'),0),column('day',L('Day','Hari'),1),
+      column('scenario',L('Implantation scenario','Skenario implantasi')),column('phase',L('Ovarian stage','Tahap ovarium')),
+      ...curves.map(([k,label])=>column(k,label,3)),column('lining',L('Lining (mm)','Lapisan (mm)'),1)],
+    graph:{x:'day',y:'p4'},
+    source:()=>{
+      const r=current();
+      return {length,day,scenario:implant?T('Yes','Ya'):T('No','Tidak'),phase:phase(r),
+        fsh:r.fsh,lh:r.lh,e2:r.e2,p4:r.p4,lining:r.lining};
     },
   });
-  ctrlPanel.appendChild(lab.el);
-
-  const animator = loop((dt, t) => { now = t; step(dt); draw(); });
-  animator.start();
-  return () => { animator.stop(); drag.destroy(); cv.destroy(); };
+  controls.append(example.el,marker.el,row(button({label:L('Day 1','Hari 1'),onClick:()=>seek(1)}),
+    button({label:L('Go to ovulation','Ke ovulasi'),onClick:()=>seek(length-14)})),support.el,play.el,rate.el,note,lab.el);
+  function draw() {
+    const {ctx:c,width:w,height:h}=cv,r=current(),end=h*0.53;
+    const Y=v=>end-v*(end-48);
+    const label=(s,x,y,color=ink)=>{
+      c.font='600 13px system-ui';c.fillStyle=color;c.textAlign='center';c.fillText(s,x,y);
+    };
+    const line=(a,b,x,y,color,dash=[])=>{
+      c.setLineDash(dash);c.strokeStyle=color;c.lineWidth=1.5;c.beginPath();c.moveTo(a,b);c.lineTo(x,y);c.stroke();c.setLineDash([]);
+    };
+    const disk=(x,y,rad,color)=>{c.fillStyle=color;c.beginPath();c.arc(x,y,rad,0,2*Math.PI);c.fill();};
+    c.fillStyle='#0b192b';c.fillRect(0,0,w,h);
+    c.fillStyle='#462336';c.fillRect(X(1),48,X(5)-X(1),end-48);
+    for(const v of [0,0.5,1]) {
+      line(X(1),Y(v),X(length),Y(v),grid);
+      label(num(v,Number.isInteger(v)?0:1),15,Y(v)+4,faint);
+    }
+    for(const t of [1,5,10,15,20,24,length]) label(String(t),X(t),end+19);
+    line(X(r.ovulation),42,X(r.ovulation),end,gold,[4,4]);
+    line(X(day),37,X(day),end,ink);
+    disk(X(day),37,5,ink);
+    curves.forEach(([key,name,color,dash],i)=>{
+      const x=(i+0.5)*w/4;
+      line(x-30,17,x-10,17,color,dash);label(name,x+9,22,color);
+      c.strokeStyle=color;c.lineWidth=2.5;c.setLineDash(dash);c.beginPath();
+      for(let d=1;d<=length;d+=0.125)c.lineTo(X(d),Y(cycle(d,length,implant)[key]));
+      c.stroke();c.setLineDash([]);disk(X(day),Y(r[key]),4,color);
+    });
+    const y=(end+36+h)/2, x=w/4, u=w*0.75;
+    label(T('Ovary','Ovarium'),x,end+48);label(T('Uterine lining','Lapisan rahim'),u,end+48);
+    c.fillStyle='#573249';c.beginPath();c.ellipse(x,y,52,34,0,0,2*Math.PI);c.fill();
+    if(r.d<0) {
+      const radius=6+20*(day-1)/(r.ovulation-1);
+      disk(x,y,radius,rose);disk(x+radius/3,y,4,ink);
+    } else if(r.d===0) {
+      disk(x,y,23,rose);disk(x+10,y,20,'#573249');disk(x+58,y,5,ink);
+    } else disk(x,y,24*(r.supported?1:Math.max(0.25,1-Math.max(0,r.d-9)*0.15)),gold);
+    c.fillStyle='#7f263d';c.fillRect(u-48,y-36,96,72);
+    c.fillStyle=rose;
+    const thickness=r.lining*2.5;
+    c.fillRect(u-40,y-30,thickness,60);c.fillRect(u+40-thickness,y-30,thickness,60);
+    if(r.supported)disk(u-41+thickness,y-12,5,gold);
+    label(r.d<0?T('Follicle','Folikel'):r.d===0?T('Release','Pelepasan'):T('Corpus luteum','Korpus luteum'),x,h-11);
+    label(num(r.lining,1)+' mm',u,h-11);
+    const lines=[T('Day ','Hari ')+num(day,1)+' · '+phase(r)+(day<=5?T(' · Bleeding',' · Menstruasi'):''),
+      ...[0,2].map(i=>curves.slice(i,i+2).map(([k,n])=>n+' '+num(r[k],3)).join(' · ')),
+      T('Uterine lining ','Lapisan rahim ')+num(r.lining,1)+' mm'];
+    cv.canvas.setAttribute('aria-label',lines.join('. '));
+    cv.readout(0,0,1500,120);c.textAlign='left';c.font='600 15px system-ui';c.fillStyle=ink;
+    lines.forEach((s,i)=>c.fillText(s,4,15+i*24));
+  }
+  const clock=loop(dt=>{
+    if(playing){
+      elapsed+=dt*rate.value;
+      if(elapsed>=0.5) {
+        elapsed-=0.5;day+=0.5;marker.value=day;dirty=true;
+        if(day>=length)seek(length);
+      }
+    }
+    if(dirty || cv.resizes!==size){draw();dirty=false;size=cv.resizes;}
+  });
+  draw();clock.start();
+  return ()=>{clock.stop();drag.destroy();cv.destroy();};
 }
