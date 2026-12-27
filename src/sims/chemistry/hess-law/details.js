@@ -1,28 +1,26 @@
 export default {
   objectives: {
     en: [
-      "State Hess's law and use it to add the ΔH values of steps that lead from the same reactants to the same products.",
-      'Reverse and combine thermochemical equations, changing the sign of ΔH when a step is reversed.',
-      'Calculate ΔH°rxn from standard enthalpies of formation using ΣΔH°f(products) − ΣΔH°f(reactants) and read an enthalpy level diagram.',
+      'Combine reaction steps so that their sum is the wanted reaction.',
+      'Handle ΔH correctly when a step is reversed or multiplied.',
+      'Explain why the total heat does not depend on the way taken.',
     ],
     id: [
-      'Menyatakan hukum Hess dan menggunakannya untuk menjumlahkan ΔH tahap-tahap yang berawal dari pereaksi yang sama menuju produk yang sama.',
-      'Membalik dan menggabungkan persamaan termokimia, dengan mengubah tanda ΔH ketika suatu tahap dibalik.',
-      'Menghitung ΔH°reaksi dari entalpi pembentukan standar dengan ΣΔH°f(produk) − ΣΔH°f(pereaksi) dan membaca diagram tingkat entalpi.',
+      'Menggabungkan langkah reaksi sehingga jumlahnya menjadi reaksi yang dicari.',
+      'Memperlakukan ΔH dengan benar saat langkah dibalik atau dikalikan.',
+      'Menjelaskan mengapa jumlah kalornya tidak bergantung pada jalan yang ditempuh.',
     ],
   },
   tryThis: {
     en: [
-      'Target C + O₂ → CO₂: drag in C + ½O₂ → CO and CO + ½O₂ → CO₂. Does the sum equal −393.5 kJ? What happens if you add the decoy step?',
-      'Target C + 2H₂ → CH₄: add the methane combustion step and tap ⇄ to reverse it. Watch its arrow flip from orange (down) to blue (up).',
-      'Target N₂ + 2O₂ → 2NO₂: build the path and explain why the overall reaction is endothermic even though one step is exothermic.',
-      'Switch to the calculator and compare ΔH° for burning methane with burning ethanol. Which is more exothermic per mole?',
+      'Nitrogen and oxygen to 2 NO₂: which step is of no use, and what is the heat?',
+      'Use the limestone steps for 2 mol of CaCO₃. What happens to the heat?',
+      'Choose methane as the wanted reaction, but build the burning of 3 mol of methane. How much heat is given off?',
     ],
     id: [
-      'Target C + O₂ → CO₂: seret C + ½O₂ → CO dan CO + ½O₂ → CO₂. Apakah jumlahnya −393,5 kJ? Apa yang terjadi jika tahap pengecoh ditambahkan?',
-      'Target C + 2H₂ → CH₄: tambahkan tahap pembakaran metana dan ketuk ⇄ untuk membaliknya. Lihat panahnya berubah dari oranye (turun) menjadi biru (naik).',
-      'Target N₂ + 2O₂ → 2NO₂: susun lintasannya dan jelaskan mengapa reaksi keseluruhan endoterm meskipun satu tahapnya eksoterm.',
-      'Beralih ke kalkulator dan bandingkan ΔH° pembakaran metana dengan pembakaran etanol. Mana yang lebih eksoterm per mol?',
+      'Nitrogen dan oksigen menjadi 2 NO₂: langkah mana yang tidak berguna, dan berapa kalornya?',
+      'Pakai langkah batu kapur untuk 2 mol CaCO₃. Apa yang terjadi pada kalornya?',
+      'Pilih metana sebagai reaksi yang dicari, tetapi susun pembakaran 3 mol metana. Berapa kalor yang dilepas?',
     ],
   },
 
@@ -31,13 +29,13 @@ export default {
       en: [
         'Enthalpy, H, is the heat content of a system at constant pressure. We can never measure H itself, only changes in it: ΔH = H(products) − H(reactants). A negative ΔH means heat flows out to the surroundings (exothermic, drawn as a downward arrow on an enthalpy level diagram); a positive ΔH means heat is absorbed (endothermic, upward arrow). Burning one mole of carbon to CO₂ releases 393.5 kJ, so ΔH = −393.5 kJ.',
         "Hess's law (Germain Hess, 1840) states that ΔH for a reaction is the same whichever route is taken from reactants to products, because enthalpy depends only on the state of the system, not on its history. Carbon can burn straight to CO₂ (−393.5 kJ) or first to CO (−110.5 kJ) and then on to CO₂ (−283.0 kJ): the two-step total is −393.5 kJ, exactly the same. This lets chemists find ΔH for reactions that are impossible to measure directly, such as the formation of methane from carbon and hydrogen, by adding up reactions that can be measured in a calorimeter.",
-        'Combining equations follows three rules. Reversing a step changes the sign of ΔH. Multiplying a step by a factor multiplies ΔH by the same factor. The species that appear on both sides of the combined steps cancel, and whatever remains must be the target equation. In the simulation each step is a card; dragging it into the pathway adds its ΔH, the ⇄ button reverses it, and the "net so far" line shows which species have not yet cancelled.',
+        'Combining equations follows three rules. Reversing a step changes the sign of ΔH. Multiplying a step by a factor multiplies ΔH by the same factor. The species that appear on both sides of the combined steps cancel, and whatever remains must be the target equation. In the simulation each step has a slider: to the right it is used once, twice or three times, to the left the other way round. The line "your steps together" shows what is left after cancelling.',
         'The most systematic route goes through the elements. The standard enthalpy of formation ΔH°f is the ΔH when one mole of a compound forms from its elements in their standard states at 298 K and 1 bar; for an element in its standard state ΔH°f = 0 by definition. Imagine taking the reactants apart into elements (−ΣΔH°f of reactants) and reassembling the elements into products (+ΣΔH°f of products). Hess\'s law then gives ΔH°rxn = ΣΔH°f(products) − ΣΔH°f(reactants). For methane combustion: [−393.5 + 2(−285.8)] − [−74.8 + 0] = −890.3 kJ/mol.',
       ],
       id: [
         'Entalpi, H, adalah kandungan kalor suatu sistem pada tekanan tetap. Kita tidak pernah bisa mengukur H itu sendiri, hanya perubahannya: ΔH = H(produk) − H(pereaksi). ΔH negatif berarti kalor mengalir keluar ke lingkungan (eksoterm, digambar sebagai panah ke bawah pada diagram tingkat entalpi); ΔH positif berarti kalor diserap (endoterm, panah ke atas). Pembakaran satu mol karbon menjadi CO₂ melepaskan 393,5 kJ, sehingga ΔH = −393,5 kJ.',
         'Hukum Hess (Germain Hess, 1840) menyatakan bahwa ΔH suatu reaksi sama berapa pun jalur yang ditempuh dari pereaksi ke produk, karena entalpi hanya bergantung pada keadaan sistem, bukan pada riwayatnya. Karbon dapat terbakar langsung menjadi CO₂ (−393,5 kJ) atau lebih dulu menjadi CO (−110,5 kJ) lalu menjadi CO₂ (−283,0 kJ): jumlah dua tahap itu −393,5 kJ, tepat sama. Hal ini memungkinkan kimiawan menentukan ΔH reaksi yang tidak mungkin diukur langsung, seperti pembentukan metana dari karbon dan hidrogen, dengan menjumlahkan reaksi-reaksi yang dapat diukur dalam kalorimeter.',
-        'Menggabungkan persamaan mengikuti tiga aturan. Membalik suatu tahap mengubah tanda ΔH. Mengalikan tahap dengan suatu faktor mengalikan ΔH dengan faktor yang sama. Spesi yang muncul di kedua ruas tahap-tahap gabungan saling meniadakan, dan yang tersisa harus menjadi persamaan target. Dalam simulasi, tiap tahap berupa kartu; menyeretnya ke lintasan menambahkan ΔH-nya, tombol ⇄ membaliknya, dan baris "hasil bersih" menunjukkan spesi mana yang belum saling meniadakan.',
+        'Menggabungkan persamaan mengikuti tiga aturan. Membalik suatu tahap mengubah tanda ΔH. Mengalikan tahap dengan suatu faktor mengalikan ΔH dengan faktor yang sama. Spesi yang muncul di kedua ruas tahap-tahap gabungan saling meniadakan, dan yang tersisa harus menjadi persamaan target. Dalam simulasi, tiap tahap memiliki slider: ke kanan tahap itu dipakai satu, dua, atau tiga kali, ke kiri dipakai terbalik. Baris "gabungan langkahmu" menunjukkan apa yang tersisa setelah saling meniadakan.',
         'Jalur yang paling sistematis melewati unsur-unsur. Entalpi pembentukan standar ΔH°f adalah ΔH ketika satu mol senyawa terbentuk dari unsur-unsurnya dalam keadaan standar pada 298 K dan 1 bar; untuk unsur dalam keadaan standar ΔH°f = 0 menurut definisi. Bayangkan pereaksi diurai menjadi unsur (−ΣΔH°f pereaksi) lalu unsur dirakit kembali menjadi produk (+ΣΔH°f produk). Hukum Hess memberikan ΔH°reaksi = ΣΔH°f(produk) − ΣΔH°f(pereaksi). Untuk pembakaran metana: [−393,5 + 2(−285,8)] − [−74,8 + 0] = −890,3 kJ/mol.',
       ],
     },
@@ -137,15 +135,87 @@ export default {
     },
     questions: {
       en: [
-        { q: 'Given C + O₂ → CO₂ (ΔH = −393.5 kJ) and CO + ½O₂ → CO₂ (ΔH = −283.0 kJ), find ΔH for C + ½O₂ → CO.', a: 'Reverse the second equation (+283.0 kJ) and add it to the first: C + O₂ + CO₂ → CO₂ + CO + ½O₂, which simplifies to C + ½O₂ → CO with ΔH = −393.5 + 283.0 = −110.5 kJ.' },
-        { q: 'Use ΔH°f values (CaCO₃ −1206.9, CaO −635.1, CO₂ −393.5 kJ/mol) to find ΔH° for CaCO₃ → CaO + CO₂. Is the reaction exothermic?', a: 'ΔH° = [−635.1 + (−393.5)] − [−1206.9] = +178.3 kJ/mol. Positive, so it is endothermic: limestone must be heated strongly to decompose.' },
+        { q: 'Given S + O₂ → SO₂ (ΔH = −296.8 kJ) and S + 1½O₂ → SO₃ (ΔH = −395.7 kJ), find ΔH for SO₂ + ½O₂ → SO₃.', a: 'Reverse the first equation (+296.8 kJ) and add it to the second: SO₂ + S + 1½O₂ → S + O₂ + SO₃, which simplifies to SO₂ + ½O₂ → SO₃ with ΔH = +296.8 − 395.7 = −98.9 kJ.' },
+        { q: 'Use ΔH°f values (Fe₂O₃ −824.2, CO −110.5, CO₂ −393.5 kJ/mol) to find ΔH° for Fe₂O₃ + 3CO → 2Fe + 3CO₂ in a blast furnace. Is the reaction exothermic?', a: 'ΔH° = 3(−393.5) − [−824.2 + 3(−110.5)] = −1180.5 + 1155.7 = −24.8 kJ. Negative, so it is slightly exothermic. Iron is an element, so its ΔH°f is zero.' },
         { q: 'Why must water be written as H₂O(l), not H₂O(g), when using −285.8 kJ/mol as its enthalpy of formation?', a: 'The two states have different enthalpies: ΔH°f of H₂O(g) is −241.8 kJ/mol. The 44.0 kJ difference is the enthalpy of vaporisation, so mixing up the states gives a wrong ΔH°rxn.' },
       ],
       id: [
-        { q: 'Diketahui C + O₂ → CO₂ (ΔH = −393,5 kJ) dan CO + ½O₂ → CO₂ (ΔH = −283,0 kJ), tentukan ΔH untuk C + ½O₂ → CO.', a: 'Balik persamaan kedua (+283,0 kJ) dan jumlahkan dengan yang pertama: C + O₂ + CO₂ → CO₂ + CO + ½O₂, yang disederhanakan menjadi C + ½O₂ → CO dengan ΔH = −393,5 + 283,0 = −110,5 kJ.' },
-        { q: 'Gunakan nilai ΔH°f (CaCO₃ −1206,9, CaO −635,1, CO₂ −393,5 kJ/mol) untuk menentukan ΔH° reaksi CaCO₃ → CaO + CO₂. Apakah reaksinya eksoterm?', a: 'ΔH° = [−635,1 + (−393,5)] − [−1206,9] = +178,3 kJ/mol. Positif, berarti endoterm: batu kapur harus dipanaskan kuat agar terurai.' },
+        { q: 'Diketahui S + O₂ → SO₂ (ΔH = −296,8 kJ) dan S + 1½O₂ → SO₃ (ΔH = −395,7 kJ), tentukan ΔH untuk SO₂ + ½O₂ → SO₃.', a: 'Balik persamaan pertama (+296,8 kJ) dan jumlahkan dengan yang kedua: SO₂ + S + 1½O₂ → S + O₂ + SO₃, yang disederhanakan menjadi SO₂ + ½O₂ → SO₃ dengan ΔH = +296,8 − 395,7 = −98,9 kJ.' },
+        { q: 'Gunakan nilai ΔH°f (Fe₂O₃ −824,2, CO −110,5, CO₂ −393,5 kJ/mol) untuk menentukan ΔH° reaksi Fe₂O₃ + 3CO → 2Fe + 3CO₂ dalam tanur tinggi. Apakah reaksinya eksoterm?', a: 'ΔH° = 3(−393,5) − [−824,2 + 3(−110,5)] = −1180,5 + 1155,7 = −24,8 kJ. Negatif, berarti sedikit eksoterm. Besi adalah unsur, jadi ΔH°f-nya nol.' },
         { q: 'Mengapa air harus ditulis H₂O(l), bukan H₂O(g), ketika memakai −285,8 kJ/mol sebagai entalpi pembentukannya?', a: 'Kedua wujud memiliki entalpi berbeda: ΔH°f H₂O(g) adalah −241,8 kJ/mol. Selisih 44,0 kJ adalah entalpi penguapan, sehingga tertukar wujud memberikan ΔH°reaksi yang salah.' },
       ],
+    },
+    quiz: {
+      en: [
+        { q: 'Build CaCO₃ → CaO + CO₂. What does the result tell you about a lime kiln?', options: [
+          { text: 'It must be heated all the time: each mole takes in 178.3 kJ', why: 'Yes. The last level lies above the start.', right: true },
+          { text: 'Once started it keeps itself hot, because 178.3 kJ are given off', why: 'Look at the sign and at the last level in the picture.' },
+          { text: 'No heat is needed, because the steps cancel', why: 'Substances cancel, but the heats leave a sum.' },
+        ] },
+        { q: 'Burning methane has ΔH = −890.3 kJ. For making methane you need this step the other way round. Which value do you use?', options: [
+          { text: '−890.3 kJ, it is the same reaction', why: 'The heat now flows the other way.' },
+          { text: '+890.3 kJ', why: 'Yes. What was given off must be put back in.', right: true },
+          { text: '0 kJ, because it does not happen by itself', why: 'You may still use it in the sum. Heat depends only on start and end.' },
+        ] },
+        { q: 'At 0 °C melting 1 mol of ice takes 6 kJ and evaporating 1 mol of water takes 45 kJ. In a dry frost, ice turns straight into vapour. How much heat does that take?', options: [
+          { text: '39 kJ', why: 'Both steps go up. You subtracted.' },
+          { text: '45 kJ, because it never becomes water', why: 'The start is ice, so the 6 kJ are needed as well.' },
+          { text: '51 kJ', why: 'Yes. Start and end are the same, so the heat is the same.', right: true },
+        ] },
+      ],
+      id: [
+        { q: 'Susun CaCO₃ → CaO + CO₂. Apa arti hasilnya bagi tungku kapur?', options: [
+          { text: 'Tungkunya harus terus dipanaskan: setiap mol menyerap 178,3 kJ', why: 'Benar. Tingkat terakhirnya di atas tingkat awal.', right: true },
+          { text: 'Setelah mulai, tungku tetap panas sendiri karena 178,3 kJ dilepas', why: 'Lihat tandanya dan tingkat terakhir di gambar.' },
+          { text: 'Tidak perlu kalor, karena langkahnya saling meniadakan', why: 'Yang saling meniadakan zatnya; kalornya menyisakan jumlah.' },
+        ] },
+        { q: 'Pembakaran metana memiliki ΔH = −890,3 kJ. Untuk membuat metana kamu memerlukan langkah ini terbalik. Nilai mana yang dipakai?', options: [
+          { text: '−890,3 kJ, reaksinya sama', why: 'Kalornya kini mengalir ke arah sebaliknya.' },
+          { text: '+890,3 kJ', why: 'Benar. Yang tadi dilepas harus dimasukkan kembali.', right: true },
+          { text: '0 kJ, karena tidak terjadi sendiri', why: 'Langkah ini tetap boleh dipakai dalam penjumlahan. Kalor hanya bergantung pada awal dan akhir.' },
+        ] },
+        { q: 'Pada 0 °C mencairkan 1 mol es memerlukan 6 kJ dan menguapkan 1 mol air memerlukan 45 kJ. Saat beku kering, es langsung menjadi uap. Berapa kalornya?', options: [
+          { text: '39 kJ', why: 'Kedua langkahnya naik. Kamu menguranginya.' },
+          { text: '45 kJ, karena tidak pernah menjadi air', why: 'Awalnya es, jadi 6 kJ itu juga diperlukan.' },
+          { text: '51 kJ', why: 'Benar. Awal dan akhirnya sama, jadi kalornya sama.', right: true },
+        ] },
+      ],
+    },
+    teacher: {
+      en: {
+        goal: 'Pupils treat reactions like steps on a staircase: only the difference between the first and the last level counts.',
+        time: '45 to 60 minutes',
+        before: 'Two pupils walk from the ground floor to the first floor, one by a detour through the second. Compare how much higher each of them is at the end.',
+        during: 'Let pupils write the steps under each other on paper and cross out what stands on both sides before they move a slider.',
+        after: 'Compare alcohol and methane per gram. Which fuel is better, and what does the table not tell you?',
+        answers: [
+          'C + ½ O₂ → CO: C + O₂ once and CO + ½ O₂ reversed, −393.5 + 283.0 = −110.5 kJ.',
+          'Methane: burning of methane reversed, C + O₂ once, H₂ + ½ O₂ twice: +890.3 − 393.5 − 571.6 = −74.8 kJ.',
+          'Limestone: first step reversed, the other two once: +178.3 kJ, heat is taken in.',
+          'Alcohol: first step reversed, carbon twice, hydrogen three times: −1366.7 kJ, or 29.6 kJ per gram.',
+          'Diamond: +1.9 kJ. Diamond holds slightly more energy than graphite.',
+          'Try this 1: the step with ammonia; +66.4 kJ. Try this 2: it doubles, +356.6 kJ. Try this 3: −2,670.9 kJ.',
+        ],
+        listen: '“More steps give more heat.” Let these pupils add up both ways from carbon to CO₂.',
+        oneDevice: 'Give each group one step on a card. The groups line up, turn their card round if needed, and the class checks the sum on the screen.',
+      },
+      id: {
+        goal: 'Siswa memperlakukan reaksi seperti anak tangga: yang dihitung hanya selisih tingkat pertama dan terakhir.',
+        time: '45 sampai 60 menit',
+        before: 'Dua siswa naik dari lantai dasar ke lantai satu, salah satunya memutar lewat lantai dua. Bandingkan berapa lebih tinggi masing-masing di akhir.',
+        during: 'Minta siswa menulis langkahnya bersusun di kertas dan mencoret zat yang ada di kedua sisi sebelum menggeser slider.',
+        after: 'Bandingkan alkohol dan metana per gram. Bahan bakar mana yang lebih baik, dan apa yang tidak dikatakan tabel?',
+        answers: [
+          'C + ½ O₂ → CO: C + O₂ satu kali dan CO + ½ O₂ dibalik, −393,5 + 283,0 = −110,5 kJ.',
+          'Metana: pembakaran metana dibalik, C + O₂ satu kali, H₂ + ½ O₂ dua kali: +890,3 − 393,5 − 571,6 = −74,8 kJ.',
+          'Batu kapur: langkah pertama dibalik, dua lainnya satu kali: +178,3 kJ, kalor diserap.',
+          'Alkohol: langkah pertama dibalik, karbon dua kali, hidrogen tiga kali: −1366,7 kJ, atau 29,6 kJ per gram.',
+          'Intan: +1,9 kJ. Intan menyimpan sedikit lebih banyak energi daripada grafit.',
+          'Coba ini 1: langkah dengan amonia; +66,4 kJ. Coba ini 2: menjadi dua kali, +356,6 kJ. Coba ini 3: −2.670,9 kJ.',
+        ],
+        listen: '“Makin banyak langkah, makin banyak kalor.” Minta siswa ini menjumlahkan kedua jalan dari karbon ke CO₂.',
+        oneDevice: 'Beri setiap kelompok satu langkah di kartu. Kelompok berbaris, membalik kartunya bila perlu, dan kelas memeriksa jumlahnya di layar.',
+      },
     },
   },
 };

@@ -3,8 +3,8 @@ export default {
   subject: 'chemistry',
   title: { en: 'Activation Energy & Catalysis', id: 'Energi Aktivasi & Katalisis' },
   description: {
-    en: 'Drag the energy diagram to set the activation barrier and the heat of reaction. The Arrhenius equation k = A exp(−Eₐ/RT) gives the rate. Add a catalyst to lower Eₐ — the rate jumps without changing the overall energy change. Compare exothermic and endothermic reactions on the same plot.',
-    id: 'Geser diagram energi untuk mengatur tinggi penghalang aktivasi dan kalor reaksi. Persamaan Arrhenius k = A exp(−Eₐ/RT) memberi laju. Tambah katalis untuk menurunkan Eₐ — laju melonjak tanpa mengubah perubahan energi total. Bandingkan reaksi eksotermik dan endotermik pada plot yang sama.',
+    en: 'Let two flasks race and time how long it takes until half of the colour is gone. Change temperature, energy barrier, heat of reaction and catalyst one at a time, and work out the barrier of an unknown reaction from a straight line.',
+    id: 'Balapkan dua labu dan ukur berapa lama sampai separuh warnanya hilang. Ubah suhu, penghalang energi, kalor reaksi, dan katalis satu per satu, lalu hitung penghalang reaksi misterius dari sebuah garis lurus.',
   },
   details: () => import('./details.js'),
   topics: ['kinetics', 'thermodynamics'],

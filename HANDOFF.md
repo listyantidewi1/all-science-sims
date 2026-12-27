@@ -520,3 +520,13 @@ Dewi warned that other agents might be working on this repo simultaneously and a
 5. lib/experiment.js: a movable part can have `sideways: true`, which leaves up and down swipes to the page. Titration uses it for the point on the curve.
 6. Old links: the yield slider, free acid and base concentrations, the Ka slider and the relative temperature and pressure are gone. The lab tables have new storage names.
 7. Checked in tests/chemistry-measured-labs-4.spec.js. Counts: 174 complete, 124 labs without quiz or notes, 109 without a lab. Chemistry 27, 11, 7.
+
+### Chemistry labs, batch 5: Activation Energy, Electrolyte Conductivity, Hess's Law, Galvanic Cell
+
+1. Four more; 7 chemistry labs remain.
+2. All four are rebuilt with model.js and lib/experiment.js.
+3. Faults found. All four labs had tables and procedures in English only. Activation Energy printed the rate constant and had nothing to time. Electrolyte Conductivity named each solution strong or weak and printed the degree of ionisation and the formula with numbers. Hess's Law printed the wanted ΔH and had a button with the solution. Galvanic Cell printed every potential and the calculation, always showed a positive voltage in the picture but a sign in the table, and was in English only.
+4. New: Activation Energy times two flasks and has a hidden barrier; the ln(1/t) graph gives it. Electrolyte Conductivity uses measured molar conductivities for the strong ones and K for the weak ones, tap water, and an unlabelled weak acid. Hess's Law has a slider for each step (times 1 to 3, or reversed) and two more reactions, burning alcohol and graphite to diamond. Galvanic Cell has weaker solutions (Nernst), a motor that changes the masses, and nickel as metal X.
+5. Text corrected: in an alkaline battery the zinc is a powder inside, not the can.
+6. Old links: lithium, gold, the free concentration slider, the calculator of Hess's Law and barriers outside 75 to 100 kJ/mol are gone. The lab tables have new storage names.
+7. Checked in tests/chemistry-measured-labs-5.spec.js. Counts: 178 complete, 120 labs without quiz or notes, 109 without a lab. Chemistry 31, 7, 7.

@@ -3,26 +3,26 @@
 export default {
   objectives: {
     en: [
-      'Apply E°_cell = E°_cathode − E°_anode.',
-      'Identify oxidation (anode) and reduction (cathode).',
-      'Connect electron flow direction to which metal is "more active".',
+      'Rank metals by the voltages they give.',
+      'Predict the voltage of a pair from two other measurements.',
+      'Explain with electrons why one metal strip gets lighter and the other heavier.',
     ],
     id: [
-      'Menerapkan E°_sel = E°_katoda − E°_anoda.',
-      'Mengenali oksidasi (anoda) dan reduksi (katoda).',
-      'Mengaitkan arah aliran elektron dengan logam mana yang lebih aktif.',
+      'Mengurutkan logam menurut tegangan yang dihasilkannya.',
+      'Meramalkan tegangan suatu pasangan dari dua pengukuran lain.',
+      'Menjelaskan dengan elektron mengapa satu lempeng menjadi lebih ringan dan yang lain lebih berat.',
     ],
   },
   tryThis: {
     en: [
-      'Zn anode + Cu cathode → 1.10 V (Daniell cell).',
-      'Mg + Ag → big voltage; what is it?',
-      'Same metal on both sides — voltage zero?',
+      'Which two metals give the highest voltage of all?',
+      'Run the motor with iron and copper, then with lead and copper. Does the copper strip gain more with the higher voltage?',
+      'Find two different metals that do not turn the motor.',
     ],
     id: [
-      'Anoda Zn + katoda Cu → 1,10 V (sel Daniell).',
-      'Mg + Ag → tegangan besar; berapa?',
-      'Logam sama di kedua sisi — tegangan nol?',
+      'Dua logam mana yang memberi tegangan paling tinggi?',
+      'Jalankan motor dengan besi dan tembaga, lalu timbal dan tembaga. Apakah lempeng tembaga bertambah lebih banyak pada tegangan yang lebih tinggi?',
+      'Cari dua logam berbeda yang tidak memutar motor.',
     ],
   },
 
@@ -30,16 +30,16 @@ export default {
   learn: {
     background: {
       en: [
-        'A galvanic (voltaic) cell turns a spontaneous redox reaction into an electric current by keeping the two halves of the reaction apart. Each beaker is a half-cell: a strip of metal standing in a solution of its own ions. In the Daniell cell, zinc atoms at the left electrode give up electrons (oxidation, Zn → Zn²⁺ + 2e⁻) while copper ions at the right electrode take electrons (reduction, Cu²⁺ + 2e⁻ → Cu). The electrons cannot cross the solution, so they travel through the wire, and the LED in the sim glows as they pass.',
+        'A galvanic (voltaic) cell turns a spontaneous redox reaction into an electric current by keeping the two halves of the reaction apart. Each beaker is a half-cell: a strip of metal standing in a solution of its own ions. In the Daniell cell, zinc atoms at the left electrode give up electrons (oxidation, Zn → Zn²⁺ + 2e⁻) while copper ions at the right electrode take electrons (reduction, Cu²⁺ + 2e⁻ → Cu). The electrons cannot cross the solution, so they travel through the wire, and in the sim they drive a small motor on their way.',
         'How hard each metal "pushes" electrons is measured by its standard reduction potential, E°, which is tabulated against the hydrogen electrode at 25 °C and 1 mol/L. A very negative E° (magnesium, −2.37 V) means the metal readily loses electrons; a positive E° (silver, +0.80 V) means its ions readily gain them. The electrode with the lower E° becomes the anode, the one with the higher E° becomes the cathode, and the cell voltage is simply the difference: E°_cell = E°_cathode − E°_anode. For Zn and Cu that gives 0.34 − (−0.76) = 1.10 V.',
-        'The purple salt bridge is what lets the cell keep running. As Zn²⁺ ions appear at the anode and Cu²⁺ ions disappear at the cathode, charge would build up and stop the reaction within an instant; ions from the bridge drift into each beaker to neutralise that charge and complete the circuit. Notice that the bridge carries ions, never electrons. The two half-cell menus let you pair any two of nine metals; whichever has the lower E° is relabelled "Anode" and the electron dots reverse direction accordingly.',
-        'The sim shows only the standard voltage, so it ignores several things a real battery experiences. Concentrations are assumed to be 1 mol/L; in reality the voltage shifts as ions are used up (the Nernst equation describes this), and it falls further when current flows because of internal resistance. Some listed metals, such as lithium and aluminium, cannot actually be used in water-based cells because they react with water or form an oxide skin. Finally, the cell never runs down here: a real zinc electrode is slowly eaten away until the battery dies.',
+        'The purple salt bridge is what lets the cell keep running. As Zn²⁺ ions appear at the anode and Cu²⁺ ions disappear at the cathode, charge would build up and stop the reaction within an instant; ions from the bridge drift into each beaker to neutralise that charge and complete the circuit. Notice that the bridge carries ions, never electrons. In the simulation the minus lead of the voltmeter is on the left metal. A positive reading therefore means that the left metal is the anode, and a negative one that it is the cathode.',
+        'The voltage also depends on the solutions. When the ions around the metal that dissolves are more dilute, the voltage rises a little; the Nernst equation describes this, and at 25 °C a factor of ten changes it by 0.059 V divided by the charge of the ion. That is why even two strips of the same metal give a small voltage when their solutions differ. The sim leaves some things out. A real voltage falls when current flows, because of the resistance inside the cell. Magnesium and aluminium give less than their tabulated values in water, because they react with it or have an oxide skin. And the concentrations here stay the same while the motor runs, so the cell never runs down.',
       ],
       id: [
-        'Sel galvanik (sel volta) mengubah reaksi redoks spontan menjadi arus listrik dengan memisahkan kedua paruh reaksinya. Setiap gelas kimia adalah sebuah sel-setengah: lempeng logam yang tercelup dalam larutan ionnya sendiri. Pada sel Daniell, atom seng di elektrode kiri melepaskan elektron (oksidasi, Zn → Zn²⁺ + 2e⁻) sementara ion tembaga di elektrode kanan menerima elektron (reduksi, Cu²⁺ + 2e⁻ → Cu). Elektron tidak bisa menyeberangi larutan, sehingga mengalir lewat kawat, dan LED di simulasi menyala saat elektron melewatinya.',
+        'Sel galvanik (sel volta) mengubah reaksi redoks spontan menjadi arus listrik dengan memisahkan kedua paruh reaksinya. Setiap gelas kimia adalah sebuah sel-setengah: lempeng logam yang tercelup dalam larutan ionnya sendiri. Pada sel Daniell, atom seng di elektrode kiri melepaskan elektron (oksidasi, Zn → Zn²⁺ + 2e⁻) sementara ion tembaga di elektrode kanan menerima elektron (reduksi, Cu²⁺ + 2e⁻ → Cu). Elektron tidak bisa menyeberangi larutan, sehingga mengalir lewat kawat, dan di simulasi elektron itu memutar motor kecil di perjalanannya.',
         'Seberapa kuat tiap logam "mendorong" elektron dinyatakan oleh potensial reduksi standarnya, E°, yang ditabulasikan terhadap elektrode hidrogen pada 25 °C dan 1 mol/L. E° yang sangat negatif (magnesium, −2,37 V) berarti logam itu mudah melepas elektron; E° positif (perak, +0,80 V) berarti ionnya mudah menerima elektron. Elektrode dengan E° lebih rendah menjadi anoda, yang lebih tinggi menjadi katoda, dan tegangan sel adalah selisihnya: E°_sel = E°_katoda − E°_anoda. Untuk Zn dan Cu hasilnya 0,34 − (−0,76) = 1,10 V.',
-        'Jembatan garam berwarna ungu itulah yang membuat sel bisa terus bekerja. Ketika ion Zn²⁺ bertambah di anoda dan ion Cu²⁺ berkurang di katoda, muatan akan menumpuk dan menghentikan reaksi dalam sekejap; ion dari jembatan garam berpindah ke tiap gelas untuk menetralkan muatan itu dan menutup rangkaian. Perhatikan bahwa jembatan garam menghantarkan ion, bukan elektron. Dua menu sel-setengah memungkinkanmu memasangkan dua dari sembilan logam; logam yang E°-nya lebih rendah otomatis diberi label "Anode" dan titik-titik elektron berbalik arah.',
-        'Simulasi ini hanya menampilkan tegangan standar, sehingga mengabaikan beberapa hal yang dialami baterai sungguhan. Konsentrasi dianggap 1 mol/L; pada kenyataannya tegangan bergeser saat ion terpakai (dijelaskan oleh persamaan Nernst), dan turun lagi ketika arus mengalir karena hambatan dalam. Beberapa logam dalam daftar, seperti litium dan aluminium, sebenarnya tidak bisa dipakai dalam sel berbasis air karena bereaksi dengan air atau membentuk lapisan oksida. Terakhir, sel di sini tidak pernah habis: elektrode seng sungguhan perlahan terkikis sampai baterainya mati.',
+        'Jembatan garam berwarna ungu itulah yang membuat sel bisa terus bekerja. Ketika ion Zn²⁺ bertambah di anoda dan ion Cu²⁺ berkurang di katoda, muatan akan menumpuk dan menghentikan reaksi dalam sekejap; ion dari jembatan garam berpindah ke tiap gelas untuk menetralkan muatan itu dan menutup rangkaian. Perhatikan bahwa jembatan garam menghantarkan ion, bukan elektron. Dalam simulasi kabel minus voltmeter ada di logam kiri. Bacaan positif berarti logam kiri adalah anoda, dan bacaan negatif berarti logam kiri adalah katoda.',
+        'Tegangan juga bergantung pada larutannya. Jika ion di sekitar logam yang larut lebih encer, tegangannya naik sedikit; persamaan Nernst menggambarkannya, dan pada 25 °C faktor sepuluh mengubahnya sebesar 0,059 V dibagi muatan ionnya. Karena itu dua lempeng logam yang sama pun memberi tegangan kecil bila larutannya berbeda. Sim mengabaikan beberapa hal. Tegangan sungguhan turun saat arus mengalir, karena hambatan di dalam sel. Magnesium dan aluminium memberi lebih kecil daripada nilai tabelnya di dalam air, karena bereaksi dengan air atau memiliki lapisan oksida. Konsentrasi di sini juga tetap selama motor berjalan, jadi selnya tidak pernah habis.',
       ],
     },
     figure: {
@@ -133,13 +133,13 @@ export default {
     },
     realWorld: {
       en: [
-        'An ordinary 1.5 V alkaline battery is a zinc–manganese dioxide cell; the zinc can is the anode and is slowly consumed as the battery discharges.',
+        'An ordinary 1.5 V alkaline battery is a zinc–manganese dioxide cell; the zinc powder inside is the anode and is slowly consumed as the battery discharges.',
         'Lithium-ion batteries in phones reach about 3.7 V per cell because lithium has an extremely negative potential, but they need water-free electrolytes to do so.',
         'Galvanised steel is coated with zinc on purpose: zinc has the lower potential, so it corrodes (is oxidised) first and protects the iron underneath.',
         'Ship hulls and pipelines are fitted with "sacrificial anodes" of magnesium or zinc that are replaced regularly, which is cheaper than replacing the steel.',
       ],
       id: [
-        'Baterai alkalin 1,5 V biasa adalah sel seng–mangan dioksida; kaleng sengnya adalah anoda dan perlahan habis saat baterai dipakai.',
+        'Baterai alkalin 1,5 V biasa adalah sel seng–mangan dioksida; serbuk seng di dalamnya adalah anoda dan perlahan habis saat baterai dipakai.',
         'Baterai litium-ion di ponsel mencapai sekitar 3,7 V per sel karena potensial litium sangat negatif, tetapi membutuhkan elektrolit bebas air.',
         'Baja galvanis sengaja dilapisi seng: potensial seng lebih rendah, sehingga seng terkorosi (teroksidasi) lebih dulu dan melindungi besi di bawahnya.',
         'Lambung kapal dan pipa dipasangi "anoda tumbal" dari magnesium atau seng yang diganti secara berkala, yang lebih murah daripada mengganti bajanya.',
@@ -148,14 +148,88 @@ export default {
     questions: {
       en: [
         { q: 'A cell uses iron (E° = −0.44 V) and silver (E° = +0.80 V). Which metal is the anode, and what is E°_cell?', a: 'Iron has the lower potential, so it is the anode and is oxidised. E°_cell = 0.80 − (−0.44) = 1.24 V.' },
-        { q: 'You want a cell of about 2 V from the metals in the sim. Which pair would you choose?', a: 'Look for a difference close to 2 V: Mg (−2.37) with Pb (−0.13) gives 2.24 V, and Al (−1.66) with Cu (+0.34) gives 2.00 V exactly. Several pairs work; the voltage depends only on the difference.' },
+        { q: 'You want a cell of about 1.5 V from the metals in the sim. Which pair would you choose?', a: 'Look for a difference close to 1.5 V: Al (−1.66) with Pb (−0.13) gives 1.53 V, and Zn (−0.76) with Ag (+0.80) gives 1.56 V. Several pairs work; the voltage depends only on the difference.' },
         { q: 'In the Daniell cell, what happens to the mass of the zinc electrode and the copper electrode as the cell runs, and why?', a: 'The zinc electrode gets lighter because Zn atoms dissolve as Zn²⁺ ions. The copper electrode gets heavier because Cu²⁺ ions from the solution are deposited as copper metal.' },
       ],
       id: [
         { q: 'Sebuah sel memakai besi (E° = −0,44 V) dan perak (E° = +0,80 V). Logam mana yang menjadi anoda, dan berapa E°_sel?', a: 'Besi memiliki potensial lebih rendah, jadi besi menjadi anoda dan teroksidasi. E°_sel = 0,80 − (−0,44) = 1,24 V.' },
-        { q: 'Kamu ingin sel bertegangan sekitar 2 V dari logam-logam di simulasi. Pasangan mana yang kamu pilih?', a: 'Cari selisih yang mendekati 2 V: Mg (−2,37) dengan Pb (−0,13) memberi 2,24 V, dan Al (−1,66) dengan Cu (+0,34) memberi tepat 2,00 V. Beberapa pasangan bisa; tegangan hanya bergantung pada selisihnya.' },
+        { q: 'Kamu ingin sel bertegangan sekitar 1,5 V dari logam-logam di simulasi. Pasangan mana yang kamu pilih?', a: 'Cari selisih yang mendekati 1,5 V: Al (−1,66) dengan Pb (−0,13) memberi 1,53 V, dan Zn (−0,76) dengan Ag (+0,80) memberi 1,56 V. Beberapa pasangan bisa; tegangan hanya bergantung pada selisihnya.' },
         { q: 'Pada sel Daniell, apa yang terjadi pada massa elektrode seng dan elektrode tembaga saat sel bekerja, dan mengapa?', a: 'Elektrode seng menjadi lebih ringan karena atom Zn larut sebagai ion Zn²⁺. Elektrode tembaga menjadi lebih berat karena ion Cu²⁺ dari larutan mengendap sebagai logam tembaga.' },
       ],
+    },
+    quiz: {
+      en: [
+        { q: 'Zinc | copper gives +1.10 V and copper | silver +0.46 V. What do you expect for zinc | silver? Check it.', options: [
+          { text: '+0.64 V', why: 'That is the difference. Silver lies on the far side of copper, seen from zinc.' },
+          { text: '+0.78 V', why: 'An average does not help here. Think of a ladder.' },
+          { text: '+1.56 V', why: 'Yes. The steps on the ladder add up.', right: true },
+        ] },
+        { q: 'Silver on the left, copper on the right, and the motor runs for 10 hours. Which strip gets lighter?', options: [
+          { text: 'Silver, because it stands on the left', why: 'The side does not matter. Swap the metals and see.' },
+          { text: 'Copper', why: 'Yes. Copper gives up electrons more easily, and its atoms go into solution as ions.', right: true },
+          { text: 'Neither, only electrons move', why: 'Atoms that lose electrons become ions and leave the strip.' },
+        ] },
+        { q: 'Blocks of zinc are fixed to the steel hull of a ship. Why?', options: [
+          { text: 'Zinc gives up its electrons before iron does, so it is eaten away instead', why: 'Yes. The blocks are replaced, the hull stays whole.', right: true },
+          { text: 'Zinc does not react with sea water', why: 'It does, and that is just what it is there for.' },
+          { text: 'The voltage between them holds the zinc in place', why: 'The voltage does something else: it decides which metal dissolves.' },
+        ] },
+      ],
+      id: [
+        { q: 'Seng | tembaga memberi +1,10 V dan tembaga | perak +0,46 V. Berapa dugaanmu untuk seng | perak? Periksalah.', options: [
+          { text: '+0,64 V', why: 'Itu selisihnya. Dilihat dari seng, perak berada di seberang tembaga.' },
+          { text: '+0,78 V', why: 'Rata-rata tidak membantu di sini. Bayangkan sebuah tangga.' },
+          { text: '+1,56 V', why: 'Benar. Langkah-langkah pada tangga itu dijumlahkan.', right: true },
+        ] },
+        { q: 'Perak di kiri, tembaga di kanan, dan motor berjalan 10 jam. Lempeng mana yang menjadi lebih ringan?', options: [
+          { text: 'Perak, karena berada di kiri', why: 'Sisinya tidak penting. Tukar logamnya dan lihat.' },
+          { text: 'Tembaga', why: 'Benar. Tembaga lebih mudah melepas elektron, dan atomnya masuk ke larutan sebagai ion.', right: true },
+          { text: 'Tidak ada, yang bergerak hanya elektron', why: 'Atom yang kehilangan elektron menjadi ion dan meninggalkan lempengnya.' },
+        ] },
+        { q: 'Balok seng dipasang pada lambung kapal yang terbuat dari baja. Mengapa?', options: [
+          { text: 'Seng melepas elektron lebih dulu daripada besi, jadi senglah yang termakan', why: 'Benar. Baloknya diganti, lambungnya tetap utuh.', right: true },
+          { text: 'Seng tidak bereaksi dengan air laut', why: 'Justru bereaksi, dan memang untuk itulah seng dipasang.' },
+          { text: 'Tegangan di antara keduanya menahan sengnya', why: 'Tegangannya berperan lain: menentukan logam mana yang larut.' },
+        ] },
+      ],
+    },
+    teacher: {
+      en: {
+        goal: 'Pupils build their own ladder of metals from voltages and use it to predict.',
+        time: '60 minutes',
+        before: 'Stick a galvanised nail and a copper coin or wire into a lemon and measure the voltage. Ask whether the lemon or the metals make it.',
+        during: 'Let pupils draw the ladder on squared paper, 1 cm for 0.2 V, with copper as a fixed rung. Predictions are then distances on the paper.',
+        after: 'Where does hydrogen belong on the ladder if copper is at +0.34 V? Which metals would then dissolve in dilute acid?',
+        answers: [
+          'Zinc | copper +1.100 V, copper | silver +0.460 V, zinc | silver +1.560 V.',
+          'Against copper on the right: magnesium 2.71, aluminium 2.00, zinc 1.10, iron 0.78, X 0.60, lead 0.47, silver −0.46 V. A minus sign means that the metal on the left takes up electrons.',
+          'About 2 V: aluminium | copper 2.00 V, magnesium | iron 1.93 V.',
+          'Zinc | copper after 10 hours: zinc 18.78 g, copper 21.19 g. After swapping the sides it is still zinc that gets lighter.',
+          'X is nickel: 0.34 − 0.60 = −0.26 V.',
+          'Copper on both sides: 0 V, then +0.030 V and +0.059 V.',
+          'Try this 1: magnesium and silver, 3.17 V. Try this 2: no, 21.19 g both times; the same charge has passed. Try this 3: X and lead (0.13 V) or iron and X (0.18 V).',
+        ],
+        listen: '“The electrons go back through the salt bridge.” Ask what would then happen to the voltage, and what really moves in the bridge.',
+        oneDevice: 'Hang cards with the metals on a string across the room. After each measurement a pupil moves a card to its place, and the class predicts the next pair from the distance.',
+      },
+      id: {
+        goal: 'Siswa menyusun sendiri tangga logam dari tegangan dan memakainya untuk meramalkan.',
+        time: '60 menit',
+        before: 'Tancapkan paku galvanis dan koin atau kawat tembaga ke jeruk nipis lalu ukur tegangannya. Tanyakan apakah jeruk atau logamnya yang membuat tegangan.',
+        during: 'Minta siswa menggambar tangga di kertas berpetak, 1 cm untuk 0,2 V, dengan tembaga sebagai anak tangga tetap. Ramalannya menjadi jarak di kertas.',
+        after: 'Di mana letak hidrogen pada tangga jika tembaga di +0,34 V? Logam mana yang akan larut dalam asam encer?',
+        answers: [
+          'Seng | tembaga +1,100 V, tembaga | perak +0,460 V, seng | perak +1,560 V.',
+          'Dengan tembaga di kanan: magnesium 2,71; aluminium 2,00; seng 1,10; besi 0,78; X 0,60; timbal 0,47; perak −0,46 V. Tanda minus berarti logam kiri menerima elektron.',
+          'Sekitar 2 V: aluminium | tembaga 2,00 V, magnesium | besi 1,93 V.',
+          'Seng | tembaga setelah 10 jam: seng 18,78 g, tembaga 21,19 g. Setelah sisinya ditukar, tetap seng yang menjadi lebih ringan.',
+          'X adalah nikel: 0,34 − 0,60 = −0,26 V.',
+          'Tembaga di kedua sisi: 0 V, lalu +0,030 V dan +0,059 V.',
+          'Coba ini 1: magnesium dan perak, 3,17 V. Coba ini 2: tidak, 21,19 g keduanya; muatan yang lewat sama. Coba ini 3: X dan timbal (0,13 V) atau besi dan X (0,18 V).',
+        ],
+        listen: '“Elektronnya kembali lewat jembatan garam.” Tanyakan apa yang akan terjadi pada tegangannya, dan apa yang sebenarnya bergerak di jembatan itu.',
+        oneDevice: 'Gantung kartu nama logam pada tali di kelas. Setelah tiap pengukuran seorang siswa memindahkan kartu ke tempatnya, dan kelas meramalkan pasangan berikutnya dari jaraknya.',
+      },
     },
   },
 };
