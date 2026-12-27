@@ -1,209 +1,57 @@
-import { createCanvas, loop } from '../../../lib/canvas.js';
-import { slider, select, button, row } from '../../../lib/controls.js';
-import { labPanel } from '../../../lib/lab.js';
+import { mix, SECONDS } from './model.js';
+import { experiment, L, T, fmt, range, choice, column, blue, gold, rose, ink, faint, grid } from '../../../lib/experiment.js';
 
-const SUBSTANCES = {
-  water:    { name: 'Water',    c: 4.184 },
-  iron:     { name: 'Iron',     c: 0.449 },
-  copper:   { name: 'Copper',   c: 0.385 },
-  aluminum: { name: 'Aluminum', c: 0.897 },
-  lead:     { name: 'Lead',     c: 0.129 },
-  mercury:  { name: 'Mercury',  c: 0.140 },
-  ethanol:  { name: 'Ethanol',  c: 2.46 },
-  air:      { name: 'Air',      c: 1.005 },
-};
+const SAMPLE = { water: L('Hot water', 'Air panas'), aluminium: L('Aluminium', 'Aluminium'), iron: L('Iron', 'Besi'), copper: L('Copper', 'Tembaga'), lead: L('Lead', 'Timbal'), x: L('Unknown metal X', 'Logam X yang belum dikenal'), oil: L('Hot cooking oil', 'Minyak goreng panas') };
+const DENSE = { aluminium: 2.7, iron: 7.9, copper: 8.96, lead: 11.3, x: 7.3 }, FACE = { aluminium: [203, 213, 225], iron: [122, 136, 155], copper: [201, 119, 66], lead: [104, 116, 139], x: [167, 139, 250] };
 
-export function mount(rootEl) {
-  const canvasWrap = document.createElement('div');
-  rootEl.appendChild(canvasWrap);
-  const ctrlPanel = document.createElement('div');
-  ctrlPanel.className = 'sim-controls';
-  rootEl.appendChild(ctrlPanel);
-
-  const cv = createCanvas(canvasWrap, { aspect: 16 / 9 });
-
-  const params = {
-    sub1: 'iron',
-    m1: 100,    // g (hot)
-    T1: 200,    // °C
-    sub2: 'water',
-    m2: 200,    // g (cool)
-    T2: 20,     // °C
-    running: true,
-  };
-
-  let state = { T1: 200, T2: 20, t: 0 };
-  function reset() { state = { T1: params.T1, T2: params.T2, t: 0 }; }
-  reset();
-
-  function step(dt) {
-    if (!params.running) return;
-    // Newton-style coupling — both temperatures relax toward the equilibrium temperature.
-    // Q1 = -Q2 instantaneous: dT1/dt = -k (T1 - Tf), dT2/dt = -k (T2 - Tf)
-    // where Tf = (m1 c1 T1 + m2 c2 T2) / (m1 c1 + m2 c2).
-    const c1 = SUBSTANCES[params.sub1].c;
-    const c2 = SUBSTANCES[params.sub2].c;
-    const Tf = (params.m1 * c1 * state.T1 + params.m2 * c2 * state.T2) / (params.m1 * c1 + params.m2 * c2);
-    const k = 1.5;
-    state.T1 += -k * (state.T1 - Tf) * dt;
-    state.T2 += -k * (state.T2 - Tf) * dt;
-    state.t += dt;
+function draw({ w, h, ctx, line, dot, box, label }, s, r) {
+  const l = w * 0.3, e = w * 0.66, b = h * 0.5, started = r.time > 0, more = started && r.liquid ? s.m1 : 0, level = b - h * (0.09 + 0.24 * (s.m2 + more) / 600), glow = (temp) => Math.max(0, Math.min(1, temp / 100));
+  const water = (temp) => `rgba(${Math.round(56 + 170 * glow(temp))},${Math.round(150 - 40 * glow(temp))},${Math.round(240 - 110 * glow(temp))},.5)`;
+  if (s.cup === 'foam') line([[l - 7, h * 0.1], [l - 7, b + 7], [e + 7, b + 7], [e + 7, h * 0.1]], '#e8edf3', 11); else line([[l - 2, h * 0.1], [l - 2, b + 2], [e + 2, b + 2], [e + 2, h * 0.1]], '#9cc4e4', 4);
+  if (r.liquid && s.sample === 'oil' && started) { const film = (b - level) * (s.m1 / 0.92) / (s.m1 / 0.92 + s.m2); box(l, level, e - l, film, 'rgba(250,204,21,.55)', 0); box(l, level + film, e - l, b - level - film, water(r.cool), 0); }
+  else box(l, level, e - l, b - level, water(r.cool), 0);
+  if (r.liquid) { if (!started) { const x = w * 0.14, k = h * 0.2 * s.m1 / 300 + h * 0.03; box(x - w * 0.08, h * 0.38 - k, w * 0.16, k, s.sample === 'oil' ? 'rgba(250,204,21,.6)' : water(s.T1), 0); line([[x - w * 0.08, h * 0.1], [x - w * 0.08, h * 0.38], [x + w * 0.08, h * 0.38], [x + w * 0.08, h * 0.1]], '#9cc4e4', 3); label(s.T1 + ' °C', x, h * 0.44, rose, 'center', 15); } }
+  else {
+    const a = Math.cbrt(s.m1 / DENSE[s.sample]) * h * 0.031, x = started ? (l + e) / 2 - w * 0.05 : w * 0.14, y = started ? b - a / 2 - 4 : h * 0.26, f = FACE[s.sample], k = 0.55 * glow(r.hot);
+    line([[x, 0], [x, y - a / 2]], '#9fb0c3', 2); box(x - a / 2, y - a / 2, a, a, `rgb(${Math.round(f[0] + (255 - f[0]) * k)},${Math.round(f[1] + (90 - f[1]) * k)},${Math.round(f[2] + (70 - f[2]) * k)})`, 3); ctx.strokeStyle = 'rgba(255,255,255,.5)'; ctx.lineWidth = 1.5; ctx.strokeRect(x - a / 2, y - a / 2, a, a);
+    if (!started) label(s.T1 + ' °C', x, h * 0.44, rose, 'center', 15);
   }
+  const u = e - w * 0.045, base = b - 14, top = h * 0.05; box(u - 5, top, 10, base - top, '#1c2c40', 5); box(u - 3, base - (base - top) * glow(r.cool), 6, (base - top) * glow(r.cool) + 2, rose, 3); dot(u, base, 8, rose); label(fmt(r.cool, 1) + ' °C', e + w * 0.05, h * 0.13, gold, 'left', 19); label(T('in the water', 'di dalam air'), e + w * 0.05, h * 0.21, faint, 'left', 13);
+  const g0 = 46, g1 = w - 18, y0 = h * 0.6, y1 = h * 0.88, low = s.T2 - 2, range10 = Math.max(10, Math.ceil((r.end - low) / 10) * 10), step = range10 > 40 ? 20 : range10 > 20 ? 10 : range10 > 10 ? 5 : 2, X = (t) => g0 + (g1 - g0) * t / SECONDS, Y = (v) => y1 - (y1 - y0) * (v - low) / range10;
+  for (let v = Math.ceil(low / step) * step; v <= low + range10; v += step) { line([[g0, Y(v)], [g1, Y(v)]], grid, 1); label(String(v), g0 - 6, Y(v), faint, 'right', 13); }
+  for (let t = 0; t <= SECONDS; t += 60) { line([[X(t), y1], [X(t), y1 + 5]], faint, 1.5); label(String(t), X(t), y1 + 14, faint, 'center', 13); } label('°C', g0 - 6, y0 - 14, faint, 'right', 13); label(T('time (s)', 'waktu (s)'), g1, y1 + 29, faint, 'right', 13);
+  if (started) line(Array.from({ length: 201 }, (_, i) => [X(r.time * i / 200), Y(r.at(r.time * i / 200))]), gold, 2.5); dot(X(r.time), Y(r.cool), 5, gold);
+}
 
-  function draw() {
-    const ctx = cv.ctx;
-    const W = cv.width, H = cv.height;
-    ctx.fillStyle = '#0b1220';
-    ctx.fillRect(0, 0, W, H);
-
-    const padX = 30;
-    const cupY = 80;
-    const cupH = H - cupY - 100;
-    const cupW = (W - padX * 3) / 2;
-
-    drawCup(ctx, padX,             cupY, cupW, cupH, params.sub1, params.m1, state.T1, params.T1, '#ef4444');
-    drawCup(ctx, padX * 2 + cupW,  cupY, cupW, cupH, params.sub2, params.m2, state.T2, params.T2, '#0ea5e9');
-
-    // Predicted equilibrium
-    const c1 = SUBSTANCES[params.sub1].c;
-    const c2 = SUBSTANCES[params.sub2].c;
-    const Tf = (params.m1 * c1 * params.T1 + params.m2 * c2 * params.T2) / (params.m1 * c1 + params.m2 * c2);
-
-    cv.readout(8, 8, 320, 60);
-    ctx.fillStyle = '#fff';
-    ctx.font = 'bold 14px ui-monospace, Menlo, Consolas, monospace';
-    ctx.fillText(`Predicted T_f = ${Tf.toFixed(2)} °C`, 16, 28);
-    ctx.font = '11px ui-monospace, Menlo, Consolas, monospace';
-    ctx.fillStyle = 'rgba(120,130,150,0.85)';
-    ctx.fillText(`(m₁ c₁ T₁ + m₂ c₂ T₂) / (m₁ c₁ + m₂ c₂)`, 16, 46);
-    ctx.fillStyle = '#fbbf24';
-    ctx.fillText(`Live: T₁ = ${state.T1.toFixed(1)} °C, T₂ = ${state.T2.toFixed(1)} °C`, 16, 62);
-
-    ctx.fillStyle = 'rgba(120,130,150,0.7)';
-    ctx.font = '11px system-ui, -apple-system, Roboto, sans-serif';
-    ctx.fillText('Both objects are in thermal contact and exchange heat until T₁ = T₂ = T_f.', padX, H - 12);
-  }
-
-  function drawCup(ctx, x, y, w, h, subKey, m, T, T0, color) {
-    const sub = SUBSTANCES[subKey];
-    ctx.strokeStyle = '#cbd5e1';
-    ctx.lineWidth = 2;
-    ctx.strokeRect(x, y, w, h);
-
-    // Heat color overlay — interpolate between blue (cold) and red (hot)
-    const tNorm = Math.max(0, Math.min(1, (T - 0) / 250));
-    const r = 30 + tNorm * 200;
-    const g = 100 + (1 - Math.abs(tNorm - 0.5) * 2) * 80;
-    const b = 200 - tNorm * 180;
-    ctx.fillStyle = `rgba(${r}, ${g}, ${b}, 0.5)`;
-    ctx.fillRect(x + 1, y + 1, w - 2, h - 2);
-
-    // Wisps suggesting heat
-    if (T > 50) {
-      ctx.strokeStyle = `rgba(239,68,68,${Math.min(0.5, T / 300)})`;
-      ctx.lineWidth = 1.5;
-      const tphase = Date.now() / 600;
-      for (let i = 0; i < 5; i++) {
-        ctx.beginPath();
-        ctx.moveTo(x + 30 + i * (w - 60) / 4, y + h * 0.3);
-        for (let j = 0; j < 8; j++) {
-          const ph = (tphase + i * 0.3 + j * 0.2);
-          const xx = x + 30 + i * (w - 60) / 4 + Math.sin(ph) * 5;
-          const yy = y + h * 0.3 - j * 8;
-          ctx.lineTo(xx, yy);
-        }
-        ctx.stroke();
-      }
-    }
-
-    // Header card
-    ctx.fillStyle = 'rgba(0,0,0,0.55)';
-    ctx.fillRect(x + 8, y + 8, w - 16, 70);
-    ctx.fillStyle = color;
-    ctx.font = 'bold 16px ui-monospace, Menlo, Consolas, monospace';
-    ctx.fillText(sub.name, x + 16, y + 28);
-    ctx.fillStyle = '#fff';
-    ctx.font = '12px ui-monospace, Menlo, Consolas, monospace';
-    ctx.fillText(`mass: ${m} g`, x + 16, y + 46);
-    ctx.fillText(`c = ${sub.c} J/g·°C`, x + 16, y + 62);
-
-    // Big temperature readout
-    ctx.fillStyle = 'rgba(0,0,0,0.55)';
-    ctx.fillRect(x + 8, y + h - 60, w - 16, 50);
-    ctx.fillStyle = color;
-    ctx.font = 'bold 24px ui-monospace, Menlo, Consolas, monospace';
-    ctx.fillText(`${T.toFixed(1)} °C`, x + 16, y + h - 30);
-    ctx.fillStyle = 'rgba(120,130,150,0.85)';
-    ctx.font = '11px ui-monospace, Menlo, Consolas, monospace';
-    ctx.fillText(`(started at ${T0.toFixed(0)} °C)`, x + 16, y + h - 14);
-  }
-
-  // controls
-  function makeSubSel(label, key, slot) {
-    return select({
-      label, options: Object.entries(SUBSTANCES).map(([k, v]) => ({ value: k, label: `${v.name} (c=${v.c})` })),
-      value: params[key],
-      onChange: (v) => { params[key] = v; reset(); },
-    });
-  }
-  const sub1Sel = makeSubSel('Hot object substance', 'sub1', 1);
-  const sub2Sel = makeSubSel('Cool object substance', 'sub2', 2);
-  const m1S = slider({ label: 'Hot mass (g)', min: 1, max: 1000, step: 1, value: params.m1,
-    onInput: (v) => { params.m1 = v; reset(); } });
-  const T1S = slider({ label: 'Hot start T (°C)', min: -50, max: 500, step: 1, value: params.T1,
-    onInput: (v) => { params.T1 = v; reset(); } });
-  const m2S = slider({ label: 'Cool mass (g)', min: 1, max: 1000, step: 1, value: params.m2,
-    onInput: (v) => { params.m2 = v; reset(); } });
-  const T2S = slider({ label: 'Cool start T (°C)', min: -50, max: 500, step: 1, value: params.T2,
-    onInput: (v) => { params.T2 = v; reset(); } });
-  const resetB = button({ label: 'Reset', primary: true, onClick: reset });
-  ctrlPanel.append(sub1Sel.el, m1S.el, T1S.el, sub2Sel.el, m2S.el, T2S.el, row(resetB));
-
-  // Lab — predict T_f, then run, and record the live equilibrium.
-  function predictedTf() {
-    const c1 = SUBSTANCES[params.sub1].c, c2 = SUBSTANCES[params.sub2].c;
-    return (params.m1 * c1 * params.T1 + params.m2 * c2 * params.T2) / (params.m1 * c1 + params.m2 * c2);
-  }
-  const lab = labPanel({
-    title: 'Calorimetry lab — heat exchange and T_f',
-    filename: 'calorimetry-lab.csv',
-    columns: [
-      { key: 'hot',     label: 'hot' },
-      { key: 'm1',      label: 'm₁ (g)',  format: (v) => v.toFixed(0) },
-      { key: 'T1_0',    label: 'T₁ start (°C)', format: (v) => v.toFixed(1) },
-      { key: 'cold',    label: 'cold' },
-      { key: 'm2',      label: 'm₂ (g)',  format: (v) => v.toFixed(0) },
-      { key: 'T2_0',    label: 'T₂ start (°C)', format: (v) => v.toFixed(1) },
-      { key: 'Tf_pred', label: 'T_f predicted', format: (v) => v.toFixed(2) },
-      { key: 'Tf_meas', label: 'T_f live',      format: (v) => v.toFixed(2) },
-      { key: 'Q',       label: 'Q exchanged (J)', format: (v) => v.toFixed(0) },
+export function mount(root) {
+  const name = (s) => T(SAMPLE[s.sample].en, SAMPLE[s.sample].id), CUP = { foam: L('Foam cup with lid', 'Gelas busa bertutup'), glass: L('Glass beaker (100 g)', 'Gelas kaca (100 g)') };
+  return experiment(root, {
+    id: 'calorimetry', model: mix, draw,
+    fields: [
+      choice('sample', L('Hot sample', 'Benda panas'), SAMPLE),
+      range('m1', L('Mass of the hot sample (g)', 'Massa benda panas (g)'), 50, 300, 50, 100, 'g'), range('T1', L('Its temperature (°C)', 'Suhunya (°C)'), 40, 100, 5, 100, '°C'),
+      range('m2', L('Mass of the cool water (g)', 'Massa air dingin (g)'), 50, 300, 50, 100, 'g'), range('T2', L('Temperature of the cool water (°C)', 'Suhu air dingin (°C)'), 5, 30, 5, 20, '°C'),
+      choice('cup', L('Cup', 'Wadah'), CUP),
     ],
-    procedure: [
-      'Set up: 100 g iron at 200 °C into 200 g water at 20 °C. Reset, wait, record.',
-      'Verify Q_lost (hot) = Q_gained (cold): m₁c₁ΔT₁ = m₂c₂ΔT₂.',
-      'Swap iron for aluminum (higher c). Predict T_f; record actual.',
-      'Try mercury (very low c) into the same water — T_f shifts toward 20 °C.',
-      'Equal substances: T_f is the mass-weighted mean of the two temperatures.',
-    ],
-    predict: 'Two equal-mass cups, water at 20 °C and oil at 80 °C. Will T_f be exactly 50 °C? Why or why not?',
-    source: () => {
-      const Q = params.m1 * SUBSTANCES[params.sub1].c * (params.T1 - state.T1);
-      return {
-        hot:  SUBSTANCES[params.sub1].name,
-        m1:   params.m1,
-        T1_0: params.T1,
-        cold: SUBSTANCES[params.sub2].name,
-        m2:   params.m2,
-        T2_0: params.T2,
-        Tf_pred: predictedTf(),
-        Tf_meas: (state.T1 + state.T2) / 2,
-        Q,
-      };
+    timeline: { seconds: 6, initial: 0 },
+    describe: (s, r) => [[r.time ? T('After ', 'Setelah ') + fmt(r.time, 0) + ' s' : name(s) + ': ' + s.m1 + ' g', ink], [T('Water: ', 'Air: ') + fmt(r.cool, 1) + ' °C', gold], ...(r.done ? [] : [[T('Play the film to the end', 'Putar film sampai selesai'), faint]])],
+    note: (s) => s.sample === 'x' ? L('One gram of water takes in 4.18 J for each °C. For metals, in J for each gram and °C: magnesium 1.02, titanium 0.52, copper 0.39, tin 0.23, lead 0.13.', 'Satu gram air menyerap 4,18 J untuk setiap °C. Untuk logam, dalam J untuk setiap gram dan °C: magnesium 1,02; titanium 0,52; tembaga 0,39; timah 0,23; timbal 0,13.')
+      : s.sample === 'oil' ? L('One gram of water takes in 4.18 J for each °C. Oil and water do not mix, but stirring lets them exchange heat. Real hot oil can burn you.', 'Satu gram air menyerap 4,18 J untuk setiap °C. Minyak dan air tidak bercampur, tetapi pengadukan membuat keduanya bertukar kalor. Minyak panas sungguhan bisa melukai kulitmu.')
+        : L('One gram of water takes in 4.18 J for each °C. The cup has a lid and is stirred; heat lost to the room is left out. The foam cup itself takes in almost nothing, and how fast the water warms is only a rough value.', 'Satu gram air menyerap 4,18 J untuk setiap °C. Wadahnya bertutup dan diaduk; kalor yang hilang ke ruangan diabaikan. Gelas busa sendiri hampir tidak menyerap kalor, dan cepatnya air menghangat hanya nilai kasar.'),
+    lab: {
+      title: L('Who gives off more heat?', 'Mana yang melepas lebih banyak kalor?'),
+      predict: L('200 g of iron at 100 °C goes into 100 g of water at 20 °C. Will the water end up closer to 100 °C or to 20 °C?', '200 g besi bersuhu 100 °C masuk ke 100 g air bersuhu 20 °C. Apakah suhu akhir air lebih dekat ke 100 °C atau ke 20 °C?'),
+      procedure: [
+        L('Hot water first: 100 g at 100 °C into 100 g at 20 °C. Predict the final temperature, play the film to the end and record. Then use 200 g of hot water.', 'Mulai dengan air panas: 100 g pada 100 °C ke 100 g pada 20 °C. Ramalkan suhu akhirnya, putar film sampai selesai, dan catat. Lalu gunakan 200 g air panas.'),
+        L('Now 200 g of iron at 100 °C into 100 g of water at 20 °C. Record.', 'Sekarang 200 g besi 100 °C ke 100 g air 20 °C. Catat.'),
+        L('Heat taken in by the water = 4.18 × mass of the water × its rise in temperature. Calculate it. How much heat does each gram of iron give off for each °C it cools?', 'Kalor yang diserap air = 4,18 × massa air × kenaikan suhunya. Hitunglah. Berapa kalor yang dilepas tiap gram besi untuk setiap °C penurunan suhunya?'),
+        L('Do the same with aluminium, copper and lead, and then with metal X. What is X?', 'Lakukan hal yang sama dengan aluminium, tembaga, dan timbal, lalu dengan logam X. Apa X itu?'),
+        L('Repeat iron in the glass beaker. Why does your calculation now give too small a number?', 'Ulangi besi di gelas kaca. Mengapa hitunganmu sekarang menghasilkan angka yang terlalu kecil?'),
+      ],
+      columns: [{ ...column('what', L('Hot sample', 'Benda panas')), format: String }, column('m1', L('Its mass (g)', 'Massanya (g)'), 0), column('T1', L('Its start (°C)', 'Suhu awalnya (°C)'), 0), column('m2', L('Water (g)', 'Air (g)'), 0), column('T2', L('Water, start (°C)', 'Air, awal (°C)'), 0), column('end', L('Water, end (°C)', 'Air, akhir (°C)'), 1), { ...column('cup', L('Cup', 'Wadah')), format: String }],
+      graph: { x: 'm1', y: 'end' },
+      measure: (s, r) => !r.done ? null : { what: name(s), m1: s.m1, T1: s.T1, m2: s.m2, T2: s.T2, end: r.cool, cup: T(CUP[s.cup].en, CUP[s.cup].id) },
+      conclude: L('Which has to give off more heat to cool by 1 °C: one gram of water or one gram of metal? What does that mean for the final temperature?', 'Mana yang harus melepas lebih banyak kalor untuk turun 1 °C: satu gram air atau satu gram logam? Apa artinya bagi suhu akhir?'),
     },
   });
-  ctrlPanel.appendChild(lab.el);
-
-  const animator = loop((dt) => { step(Math.min(0.05, dt)); draw(); });
-  animator.start();
-  return () => { animator.stop(); cv.destroy(); };
 }

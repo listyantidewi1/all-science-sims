@@ -10,6 +10,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Changed
+- **Food Label Detective, Bohr Atom Model, Calorimetry and Solubility** now have bilingual quizzes and teacher notes, and let pupils find the result. They sort the ingredients on nine labels and add up sugar, salt and caffeine for a day, pull electrons off atoms to see that there are shells, name a metal from the temperature of the water it warms, and weigh what does not dissolve to draw a solubility curve. Solubility now uses published values. Some settings in older links no longer apply.
+
 - **Density, Particle Model, Separating Mixtures and Physical or Chemical Change** now have bilingual quizzes and teacher notes, and let pupils find the result. They name two unknown blocks with a balance and a measuring cylinder and float an egg in salt water, identify a substance from its heating curve and squeeze a gas, plan up to three steps to get salt out of sand, and test ten everyday changes before they compare the particles. Older links to these labs open the lab, but some of their settings no longer apply.
 
 - **Fission and Fusion, Blackbody Radiation, Analog to Digital and Special Relativity** now have bilingual quizzes and teacher notes, so every physics lesson has a lab, a quiz and teacher notes. Pupils weigh an atom against its separate parts to find the missing mass, search for the peak of a glowing oven and take the temperature of an unknown star, find the true tone of a whistle that was sampled too rarely, and measure slow clocks, short rods and falling muons.

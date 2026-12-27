@@ -489,3 +489,13 @@ Dewi warned that other agents might be working on this repo simultaneously and a
 4. New: half blocks and an egg in salt water; heating with a fixed power and rounded real heat values, with an unknown substance; masses after each of up to three separating steps; open and closed weighing, and molecules with conserved atoms.
 5. Old links open the lab, but settings that belonged to the old controls are ignored. The lab tables have new storage names.
 6. Checked in tests/chemistry-measured-labs-1.spec.js. Counts: 162 complete, 136 labs without quiz or notes, 109 without a lab. Chemistry 15, 23, 7.
+
+### Chemistry labs, batch 2: Food Label Detective, Bohr Atom Model, Calorimetry, Solubility
+
+1. Four more; 19 chemistry labs remain.
+2. All four are rebuilt with model.js and lib/experiment.js.
+3. Faults found. Solubility: the curves were rough formulas (potassium nitrate at 20 °C was 38.8 g instead of 31.6 g, sugar at 100 °C 350 g instead of 476 g), and the table read the limit straight from the formula. Calorimetry: water stayed liquid beside metal at up to 500 °C, the predicted temperature stood on the picture, and everything was in English only. Bohr Atom: English only, the valence number was printed, and a task asked pupils to click electrons, which did nothing. Food labels: citric acid (made by microbes) was natural but MSG (made by microbes) synthetic; "made in a factory" now covers both, and the ADI figures that were out of date are gone.
+4. New: filtering and weighing what is left over, and an unknown salt; an unknown metal and a glass beaker that takes in heat; measured ionisation energies for Z = 1 to 36 and one electron after another for Na, Mg, C and an unknown atom; an energy drink, and amounts for a whole day with a body mass.
+5. Sources: published solubility tables, CRC ionisation energies, EFSA for benzoate, aspartame and caffeine. Amounts in the products are typical values.
+6. Old links: copper sulfate, mercury, ethanol and air are gone, as are the orbit animation and the card on addictive substances (its content is in the text). The lab tables have new storage names.
+7. Checked in tests/chemistry-measured-labs-2.spec.js. Counts: 166 complete, 132 labs without quiz or notes, 109 without a lab. Chemistry 19, 19, 7.

@@ -3,26 +3,26 @@
 export default {
   objectives: {
     en: [
-      'Distinguish unsaturated, saturated, and supersaturated solutions.',
-      'Predict how temperature changes solubility.',
-      'Read solubility from a curve at a chosen temperature.',
+      'Find out by weighing how much of a substance dissolves in a given amount of water.',
+      'Draw and read a solubility curve.',
+      'Predict how many crystals appear when a saturated solution cools.',
     ],
     id: [
-      'Membedakan larutan tidak jenuh, jenuh, dan lewat jenuh.',
-      'Memprediksi perubahan kelarutan terhadap suhu.',
-      'Membaca kelarutan dari kurva pada suhu tertentu.',
+      'Mencari dengan penimbangan berapa banyak zat yang larut dalam sejumlah air.',
+      'Menggambar dan membaca kurva kelarutan.',
+      'Memprediksi berapa banyak kristal yang muncul saat larutan jenuh mendingin.',
     ],
   },
   tryThis: {
     en: [
-      'Add solute past the saturation point — does the rest sink?',
-      'Heat the water from 20 °C to 80 °C — what happens to the deposit?',
-      'Compare KNO₃ vs NaCl curves — which is more sensitive to temperature?',
+      'How much sugar dissolves in 100 g of water at 20 °C?',
+      'Put 60 g of potassium nitrate into 100 g of water at 20 °C and warm it in steps of 5 °C. At which temperature are all crystals gone?',
+      'Put 30 g of table salt into 50 g of water at 40 °C. How much is left over?',
     ],
     id: [
-      'Tambahkan zat terlarut melebihi batas jenuh — apakah sisanya mengendap?',
-      'Panaskan air dari 20 °C ke 80 °C — apa yang terjadi pada endapan?',
-      'Bandingkan kurva KNO₃ vs NaCl — mana yang lebih peka suhu?',
+      'Berapa banyak gula yang larut dalam 100 g air pada 20 °C?',
+      'Masukkan 60 g kalium nitrat ke 100 g air pada 20 °C dan hangatkan dengan langkah 5 °C. Pada suhu berapa semua kristal habis?',
+      'Masukkan 30 g garam dapur ke 50 g air pada 40 °C. Berapa sisanya?',
     ],
   },
 
@@ -31,15 +31,15 @@ export default {
     background: {
       en: [
         'Stir a spoon of sugar into a glass of water and it disappears: the sugar has dissolved. Water molecules surround each sugar particle and pull it away from the crystal, spreading it evenly through the liquid. Keep adding sugar and at some point no more will dissolve, however long you stir; the extra sinks and sits at the bottom. The solution is now saturated. The amount that can dissolve is called the solubility, and chemists measure it in grams of solute per 100 grams of water at a given temperature.',
-        'The simulation uses a solubility curve for each substance: a line showing how many grams dissolve in 100 g of water at each temperature. The limit for your beaker is the curve value scaled by how much water you have; with 200 g of water you can dissolve twice as much as with 100 g. As long as you add less than the limit, everything dissolves and the solution is unsaturated. Add more and the excess appears as a deposit on the bottom, while the water above it holds exactly the limit and is saturated. The water tint deepens as the solution approaches saturation.',
-        'The temperature slider is the most interesting control. For most solids, hot water dissolves more than cold water, but by very different amounts. Potassium nitrate (KNO₃) is extremely sensitive: its curve climbs steeply, so warming a beaker that has a deposit makes the deposit shrink and vanish, and cooling it makes crystals come back. Table salt (NaCl) is nearly flat, so heating hardly helps. Sugar dissolves in huge amounts at any temperature. The spoon button adds 5 g at a time, which is handy for creeping up to the limit and watching the status change from unsaturated to saturated.',
-        'The simulation keeps things simple. Dissolving happens instantly, whereas real crystals take time and stirring. The curves are smooth approximations of measured data, so the numbers are close but not exact. Real solutions can also become supersaturated for a while: if a hot saturated solution cools slowly without dust or a seed crystal, it can hold more than the limit until something triggers sudden crystallisation. The sim never does this; excess always drops out at once. Gases behave the opposite way to these solids, dissolving less in warm water, and that is not shown here.',
+        'In the sim you find this limit as a chemist would. Add crystals until some stay at the bottom. Then filter them off, dry them and weigh them. Everything that is not on the scale has dissolved: dissolved = added − left over. If nothing is left over, you only know that the limit is higher, so add more. With 200 g of water you can dissolve twice as much as with 100 g, because every 100 g takes up its own share. Do this at several temperatures and you can draw a solubility curve: a line that shows how many grams dissolve in 100 g of water at each temperature.',
+        'Temperature is the most interesting control. For most solids, hot water dissolves more than cold water, but by very different amounts. Potassium nitrate (KNO₃) is extremely sensitive: warm a beaker with leftover crystals and they vanish, cool it and crystals come back. For table salt (NaCl) heating hardly helps. Sugar dissolves in huge amounts at any temperature. Such curves are like fingerprints: if you measure how much of a white powder dissolves at two temperatures, you can often tell what it is.',
+        'The sim keeps things simple. It always waits until nothing changes any more, whereas real crystals need time and stirring, and some solution always clings to the filter. The curves join published values with straight lines. Real solutions can also become supersaturated for a while: if a hot saturated solution cools slowly without dust or a seed crystal, it can hold more than the limit until something triggers sudden crystallisation. The sim never does this. Gases behave the opposite way to these solids, dissolving less in warm water, and that is not shown here.',
       ],
       id: [
         'Aduk sesendok gula ke dalam segelas air dan gula itu menghilang: gula telah larut. Molekul air mengerumuni tiap partikel gula dan menariknya lepas dari kristal, lalu menyebarkannya merata di seluruh cairan. Terus tambahkan gula, dan pada suatu titik tidak ada lagi yang mau larut walau diaduk berapa lama pun; sisanya tenggelam dan mengendap di dasar. Larutan kini jenuh. Banyaknya zat yang dapat larut disebut kelarutan, dan kimiawan mengukurnya dalam gram zat terlarut per 100 gram air pada suhu tertentu.',
-        'Simulasi memakai kurva kelarutan untuk setiap zat: garis yang menunjukkan berapa gram larut dalam 100 g air pada tiap suhu. Batas untuk gelasmu adalah nilai kurva yang disesuaikan dengan banyaknya air; dengan 200 g air kamu dapat melarutkan dua kali lebih banyak daripada dengan 100 g. Selama yang ditambahkan kurang dari batas, semuanya larut dan larutan tidak jenuh. Tambahkan lebih banyak, maka kelebihannya muncul sebagai endapan di dasar, sementara air di atasnya menampung tepat sebesar batas dan bersifat jenuh. Warna air makin pekat saat larutan mendekati jenuh.',
-        'Slider suhu adalah kontrol yang paling menarik. Untuk kebanyakan zat padat, air panas melarutkan lebih banyak daripada air dingin, tetapi besarnya sangat berbeda. Kalium nitrat (KNO₃) sangat peka: kurvanya menanjak tajam, sehingga memanaskan gelas yang berendapan membuat endapan menyusut dan hilang, dan mendinginkannya membuat kristal muncul kembali. Garam dapur (NaCl) hampir datar, sehingga pemanasan hampir tidak membantu. Gula larut dalam jumlah sangat besar pada suhu apa pun. Tombol sendok menambahkan 5 g setiap kali, cocok untuk mendekati batas pelan-pelan sambil mengamati status berubah dari tidak jenuh menjadi jenuh.',
-        'Simulasi ini dibuat sederhana. Pelarutan terjadi seketika, padahal kristal sungguhan butuh waktu dan pengadukan. Kurvanya adalah pendekatan halus dari data pengukuran, sehingga angkanya mendekati tetapi tidak persis. Larutan nyata juga bisa lewat jenuh untuk sementara: jika larutan jenuh yang panas didinginkan perlahan tanpa debu atau kristal bibit, ia dapat menampung lebih dari batas sampai sesuatu memicu pengkristalan mendadak. Simulasi tidak pernah melakukannya; kelebihan selalu langsung mengendap. Gas berperilaku berlawanan dengan zat padat ini, lebih sedikit larut dalam air hangat, dan itu tidak ditampilkan di sini.',
+        'Di sim kamu mencari batas ini seperti seorang ahli kimia. Masukkan kristal sampai ada yang tersisa di dasar. Lalu saring, keringkan, dan timbang. Semua yang tidak ada di timbangan sudah larut: yang larut = yang dimasukkan − sisanya. Jika tidak ada sisa, kamu hanya tahu bahwa batasnya lebih tinggi, jadi tambahkan lagi. Dengan 200 g air kamu dapat melarutkan dua kali lebih banyak daripada dengan 100 g, karena setiap 100 g menampung bagiannya sendiri. Lakukan ini pada beberapa suhu dan kamu bisa menggambar kurva kelarutan: garis yang menunjukkan berapa gram larut dalam 100 g air pada tiap suhu.',
+        'Suhu adalah pengatur yang paling menarik. Untuk kebanyakan zat padat, air panas melarutkan lebih banyak daripada air dingin, tetapi besarnya sangat berbeda. Kalium nitrat (KNO₃) sangat peka: hangatkan gelas yang berisi sisa kristal dan kristalnya hilang, dinginkan dan kristalnya muncul kembali. Untuk garam dapur (NaCl) pemanasan hampir tidak membantu. Gula larut dalam jumlah sangat besar pada suhu apa pun. Kurva seperti ini mirip sidik jari: jika kamu mengukur berapa banyak serbuk putih yang larut pada dua suhu, sering kali kamu bisa mengenali zatnya.',
+        'Sim ini dibuat sederhana. Sim selalu menunggu sampai tidak ada lagi yang berubah, padahal kristal sungguhan butuh waktu dan pengadukan, dan sedikit larutan selalu menempel di saringan. Kurvanya menghubungkan data terbitan dengan garis lurus. Larutan nyata juga bisa lewat jenuh untuk sementara: jika larutan jenuh yang panas didinginkan perlahan tanpa debu atau kristal bibit, ia dapat menampung lebih dari batas sampai sesuatu memicu pengkristalan mendadak. Sim tidak pernah melakukannya. Gas berperilaku berlawanan dengan zat padat ini, lebih sedikit larut dalam air hangat, dan itu tidak ditampilkan di sini.',
       ],
     },
     figure: {
@@ -146,14 +146,90 @@ export default {
     questions: {
       en: [
         { q: 'At 20 °C about 36 g of NaCl dissolves in 100 g of water. How much NaCl can you dissolve in 300 g of water at the same temperature?', a: 'About 108 g. Three times as much water dissolves three times as much salt, because every 100 g of water takes its own 36 g.' },
-        { q: 'You make a saturated KNO₃ solution in 100 g of water at 60 °C and let it cool to 20 °C. What will you see, and how would you work out how much?', a: 'Crystals of KNO₃ appear on the bottom as the solution cools, because the limit at 20 °C is much lower than at 60 °C. The mass that crystallises is the difference between the two curve readings: solubility at 60 °C minus solubility at 20 °C (roughly 80 g for the curve in the sim).' },
+        { q: 'You make a saturated KNO₃ solution in 100 g of water at 60 °C and let it cool to 20 °C. What will you see, and how would you work out how much?', a: 'Crystals of KNO₃ appear on the bottom as the solution cools, because the limit at 20 °C is much lower than at 60 °C. The mass that crystallises is the difference between the two curve readings: solubility at 60 °C minus solubility at 20 °C (110 − 32 = 78 g).' },
         { q: 'A beaker of NaCl solution has a deposit on the bottom. Will heating the water from 20 °C to 80 °C make the deposit dissolve? Compare with KNO₃.', a: 'Hardly at all. The NaCl curve is almost flat, so the limit rises only a few grams over that range and most of the deposit stays. A KNO₃ deposit would dissolve easily, because its limit rises by well over 100 g per 100 g of water between 20 °C and 80 °C.' },
       ],
       id: [
         { q: 'Pada 20 °C sekitar 36 g NaCl larut dalam 100 g air. Berapa NaCl yang dapat kamu larutkan dalam 300 g air pada suhu yang sama?', a: 'Sekitar 108 g. Air tiga kali lebih banyak melarutkan garam tiga kali lebih banyak, karena setiap 100 g air menampung 36 g-nya sendiri.' },
-        { q: 'Kamu membuat larutan KNO₃ jenuh dalam 100 g air pada 60 °C lalu membiarkannya mendingin sampai 20 °C. Apa yang akan terlihat, dan bagaimana menghitung banyaknya?', a: 'Kristal KNO₃ muncul di dasar saat larutan mendingin, karena batas pada 20 °C jauh lebih rendah daripada pada 60 °C. Massa yang mengkristal adalah selisih dua pembacaan kurva: kelarutan pada 60 °C dikurangi kelarutan pada 20 °C (kira-kira 80 g untuk kurva di simulasi).' },
+        { q: 'Kamu membuat larutan KNO₃ jenuh dalam 100 g air pada 60 °C lalu membiarkannya mendingin sampai 20 °C. Apa yang akan terlihat, dan bagaimana menghitung banyaknya?', a: 'Kristal KNO₃ muncul di dasar saat larutan mendingin, karena batas pada 20 °C jauh lebih rendah daripada pada 60 °C. Massa yang mengkristal adalah selisih dua pembacaan kurva: kelarutan pada 60 °C dikurangi kelarutan pada 20 °C (110 − 32 = 78 g).' },
         { q: 'Sebuah gelas larutan NaCl memiliki endapan di dasar. Apakah memanaskan air dari 20 °C ke 80 °C akan melarutkan endapannya? Bandingkan dengan KNO₃.', a: 'Hampir tidak. Kurva NaCl hampir datar, sehingga batasnya hanya naik beberapa gram pada rentang itu dan sebagian besar endapan tetap ada. Endapan KNO₃ akan larut dengan mudah, karena batasnya naik lebih dari 100 g per 100 g air antara 20 °C dan 80 °C.' },
       ],
+    },
+    quiz: {
+      en: [
+        { q: 'Put 50 g of potassium nitrate into 100 g of water at 20 °C and weigh what is left over. How much has dissolved?', options: [
+          { text: '18.4 g', why: 'That is what is left over on the scale.' },
+          { text: '31.6 g', why: 'Yes. 50 g − 18.4 g.', right: true },
+          { text: '50 g', why: 'Then nothing would lie at the bottom.' },
+        ] },
+        { q: 'Measure X at 20 °C and at 80 °C. What is it?', options: [
+          { text: 'Table salt', why: 'At 20 °C they are close, but at 80 °C only 38 g of table salt dissolves in 100 g of water.' },
+          { text: 'Ammonium chloride', why: '66 g of it would dissolve at 80 °C. Did you add enough?' },
+          { text: 'Potassium chloride', why: 'Yes. 34 g dissolve at 20 °C and 51 g at 80 °C.', right: true },
+        ] },
+        { q: 'In a salt pond the sun dries up sea water, and salt crystals appear although the water does not cool. Why?', options: [
+          { text: 'Less water is left, and it can hold only part of the salt', why: 'Yes. The limit counts for each 100 g of water.', right: true },
+          { text: 'Warm water dissolves less salt', why: 'It dissolves slightly more.' },
+          { text: 'The sun makes new salt', why: 'The salt was there all the time, dissolved.' },
+        ] },
+      ],
+      id: [
+        { q: 'Masukkan 50 g kalium nitrat ke 100 g air pada 20 °C dan timbang sisanya. Berapa yang larut?', options: [
+          { text: '18,4 g', why: 'Itu adalah sisanya di timbangan.' },
+          { text: '31,6 g', why: 'Benar. 50 g − 18,4 g.', right: true },
+          { text: '50 g', why: 'Maka tidak akan ada yang tersisa di dasar.' },
+        ] },
+        { q: 'Ukur X pada 20 °C dan 80 °C. Zat apakah itu?', options: [
+          { text: 'Garam dapur', why: 'Pada 20 °C hampir sama, tetapi pada 80 °C hanya 38 g garam dapur yang larut dalam 100 g air.' },
+          { text: 'Amonium klorida', why: 'Pada 80 °C zat ini larut 66 g. Apakah yang kamu masukkan cukup banyak?' },
+          { text: 'Kalium klorida', why: 'Benar. Larut 34 g pada 20 °C dan 51 g pada 80 °C.', right: true },
+        ] },
+        { q: 'Di tambak garam, matahari menguapkan air laut dan kristal garam muncul padahal airnya tidak mendingin. Mengapa?', options: [
+          { text: 'Airnya tinggal sedikit dan hanya bisa menampung sebagian garam', why: 'Benar. Batasnya berlaku untuk setiap 100 g air.', right: true },
+          { text: 'Air hangat melarutkan lebih sedikit garam', why: 'Air hangat justru melarutkan sedikit lebih banyak.' },
+          { text: 'Matahari membuat garam baru', why: 'Garamnya sudah ada sejak awal, dalam keadaan larut.' },
+        ] },
+      ],
+    },
+    teacher: {
+      en: {
+        goal: 'Pupils measure a solubility curve and use it to predict.',
+        time: '45 to 60 minutes',
+        before: 'Stir sugar into iced tea and into hot tea, spoon by spoon. Let pupils guess how many spoons will dissolve in each.',
+        during: 'Pupils often write down what is left over as the solubility. Ask: where are the grams that are not on the scale?',
+        after: 'Compare the hand-drawn curves of several groups. Use them to plan how to get pure potassium nitrate out of a mixture with a little table salt.',
+        answers: [
+          'Potassium nitrate in 100 g of water: 13.3 g at 0 °C, 31.6 g at 20 °C, 63.9 g at 40 °C, 110 g at 60 °C.',
+          'Table salt: 35.7, 35.9, 36.4 and 37.0 g at the same temperatures.',
+          'At 20 °C more table salt dissolves, at 60 °C far more potassium nitrate.',
+          'Cooling 100 g of potassium nitrate from 60 to 20 °C: 68.4 g of crystals.',
+          'Twice the water dissolves twice as much. X: 34.2 g at 20 °C and 51.3 g at 80 °C, potassium chloride.',
+          'Try this 1: 201.9 g (add 250 g, 48.1 g are left).',
+          'Try this 2: at 40 °C.',
+          'Try this 3: 11.8 g.',
+        ],
+        listen: '“Stirring longer dissolves more.” In the sim stirring is already finished. Ask what else could be changed to dissolve the rest.',
+        oneDevice: 'Give each group one temperature. The class calls out what to add, each group works out its value, and together they draw the curve on the board.',
+      },
+      id: {
+        goal: 'Siswa mengukur kurva kelarutan dan memakainya untuk meramal.',
+        time: '45 sampai 60 menit',
+        before: 'Aduk gula ke dalam es teh dan teh panas, sesendok demi sesendok. Minta siswa menebak berapa sendok yang larut di masing-masing.',
+        during: 'Siswa sering menuliskan sisanya sebagai kelarutan. Tanyakan: di mana gram yang tidak ada di timbangan?',
+        after: 'Bandingkan kurva buatan tangan beberapa kelompok. Gunakan untuk merencanakan cara mendapatkan kalium nitrat murni dari campuran dengan sedikit garam dapur.',
+        answers: [
+          'Kalium nitrat dalam 100 g air: 13,3 g pada 0 °C, 31,6 g pada 20 °C, 63,9 g pada 40 °C, 110 g pada 60 °C.',
+          'Garam dapur: 35,7; 35,9; 36,4; dan 37,0 g pada suhu yang sama.',
+          'Pada 20 °C garam dapur larut lebih banyak, pada 60 °C kalium nitrat jauh lebih banyak.',
+          'Mendinginkan 100 g kalium nitrat dari 60 ke 20 °C: 68,4 g kristal.',
+          'Air dua kali lebih banyak melarutkan dua kali lebih banyak. X: 34,2 g pada 20 °C dan 51,3 g pada 80 °C, kalium klorida.',
+          'Coba ini 1: 201,9 g (masukkan 250 g, sisanya 48,1 g).',
+          'Coba ini 2: pada 40 °C.',
+          'Coba ini 3: 11,8 g.',
+        ],
+        listen: '“Mengaduk lebih lama melarutkan lebih banyak.” Di sim pengadukannya sudah selesai. Tanyakan apa lagi yang bisa diubah untuk melarutkan sisanya.',
+        oneDevice: 'Beri setiap kelompok satu suhu. Kelas menyebutkan berapa yang dimasukkan, tiap kelompok menghitung nilainya, dan bersama-sama menggambar kurvanya di papan tulis.',
+      },
     },
   },
 };

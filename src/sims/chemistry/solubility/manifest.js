@@ -3,8 +3,8 @@ export default {
   subject: 'chemistry',
   title: { en: 'Solubility & Saturation', id: 'Kelarutan & Kejenuhan' },
   description: {
-    en: 'Spoon solute crystals into a beaker of water. Up to a temperature-dependent limit they dissolve; beyond it, the excess settles to the bottom. Heat the water and watch the limit rise.',
-    id: 'Sendokkan kristal zat terlarut ke dalam gelas berisi air. Hingga batas yang bergantung suhu, kristal larut; di luar batas itu, sisa kristal mengendap di dasar. Panaskan air dan amati batas naik.',
+    en: 'Stir crystals into water until no more will dissolve, then filter, dry and weigh what is left. Draw your own solubility curves for table salt, potassium nitrate and sugar, grow crystals by cooling, and name an unknown white substance.',
+    id: 'Aduk kristal ke dalam air sampai tidak ada lagi yang larut, lalu saring, keringkan, dan timbang sisanya. Gambar sendiri kurva kelarutan garam dapur, kalium nitrat, dan gula, tumbuhkan kristal dengan pendinginan, dan kenali zat putih misterius.',
   },
   details: () => import('./details.js'),
   topics: ['solutions', 'saturation'],
