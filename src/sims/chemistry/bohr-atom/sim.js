@@ -1,185 +1,50 @@
-import { createCanvas, loop } from '../../../lib/canvas.js';
-import { slider, select, button, row, toggle } from '../../../lib/controls.js';
-import { labPanel } from '../../../lib/lab.js';
+import { atom, NEXT, SYMBOLS } from './model.js';
+import { experiment, L, T, fmt, range, choice, column, blue, gold, mint, rose, ink, faint } from '../../../lib/experiment.js';
 
-// Element symbols up to Kr
-const ELEMENTS = [
-  null, 'H', 'He', 'Li', 'Be', 'B', 'C', 'N', 'O', 'F', 'Ne',
-  'Na', 'Mg', 'Al', 'Si', 'P', 'S', 'Cl', 'Ar',
-  'K', 'Ca', 'Sc', 'Ti', 'V', 'Cr', 'Mn', 'Fe', 'Co', 'Ni', 'Cu', 'Zn',
-  'Ga', 'Ge', 'As', 'Se', 'Br', 'Kr',
-];
+const EN = ['', 'hydrogen', 'helium', 'lithium', 'beryllium', 'boron', 'carbon', 'nitrogen', 'oxygen', 'fluorine', 'neon', 'sodium', 'magnesium', 'aluminium', 'silicon', 'phosphorus', 'sulfur', 'chlorine', 'argon', 'potassium', 'calcium', 'scandium', 'titanium', 'vanadium', 'chromium', 'manganese', 'iron', 'cobalt', 'nickel', 'copper', 'zinc', 'gallium', 'germanium', 'arsenic', 'selenium', 'bromine', 'krypton'];
+const ID = ['', 'hidrogen', 'helium', 'litium', 'berilium', 'boron', 'karbon', 'nitrogen', 'oksigen', 'fluorin', 'neon', 'natrium', 'magnesium', 'aluminium', 'silikon', 'fosfor', 'belerang', 'klorin', 'argon', 'kalium', 'kalsium', 'skandium', 'titanium', 'vanadium', 'kromium', 'mangan', 'besi', 'kobalt', 'nikel', 'tembaga', 'seng', 'galium', 'germanium', 'arsen', 'selenium', 'bromin', 'kripton'];
+const hidden = (s) => s.part === 'next' && s.element === 'x', name = (s, r) => hidden(s) ? T('Unknown atom X', 'Atom X yang belum dikenal') : `${T(EN[r.z], ID[r.z])} (${SYMBOLS[r.z]})`;
 
-// Shell occupancies are derived from the real ground-state electron
-// configuration: fill subshells in Aufbau order (1s 2s 2p 3s 3p 4s 3d 4p), apply
-// the Cr and Cu exceptions (4s¹ 3d⁵, 4s¹ 3d¹⁰), then sum electrons per principal
-// quantum number n. Gives 2,8,8,1 for K, 2,8,14,2 for Fe, 2,8,18,1 for Cu,
-// 2,8,18,8 for Kr. Covers Z = 1..36 (the slider range).
-const SUBSHELLS = [
-  { n: 1, cap: 2 }, { n: 2, cap: 2 }, { n: 2, cap: 6 }, { n: 3, cap: 2 }, { n: 3, cap: 6 },
-  { n: 4, cap: 2 }, { n: 3, cap: 10 }, { n: 4, cap: 6 },
-];
-const EXCEPTIONS = { 24: [4, 3], 29: [4, 3] }; // Cr, Cu: move one electron from n=4 (4s) to n=3 (3d)
-
-function shellsForZ(z) {
-  const perN = [];
-  let remaining = z;
-  for (const sub of SUBSHELLS) {
-    if (remaining <= 0) break;
-    const take = Math.min(remaining, sub.cap);
-    perN[sub.n - 1] = (perN[sub.n - 1] || 0) + take;
-    remaining -= take;
+function draw({ w, h, line, arrow, dot, box, label }, s, r) {
+  const cx = w / 2, cy = h * 0.42, R = h * 0.36, n = r.shells.length, first = h * 0.13, gap = n > 1 ? Math.min((R - first) / (n - 1), h * 0.09) : 0, secret = hidden(s);
+  if (secret) { dot(cx, cy, R * 0.8, 'rgba(142,168,198,.14)', faint, 1.5); label('?', cx, cy, ink, 'center', 44); }
+  else {
+    r.shells.forEach((count, i) => { const q = first + i * gap; dot(cx, cy, q, null, 'rgba(142,168,198,.55)', 1.5); for (let k = 0; k < count; k++) { const a = -Math.PI / 4 + 2 * Math.PI * k / count; dot(cx + q * Math.cos(a), cy + q * Math.sin(a), 6.5, blue, '#0b2a45', 1.5); } });
+    dot(cx, cy, h * 0.07, '#c93f4f'); label('+' + r.z, cx, cy, '#fff', 'center', 18);
   }
-  const ex = EXCEPTIONS[z];
-  if (ex) { perN[ex[0] - 1] -= 1; perN[ex[1] - 1] += 1; }
-  return perN.map((c) => c || 0);
+  // The electron that is pulled off.
+  const q = secret ? R * 0.8 : first + (n - 1) * gap, d = Math.SQRT1_2; arrow(cx + (q + 10) * d, cy - (q + 10) * d, cx + (q + 42) * d, cy - (q + 42) * d, gold, 3); dot(cx + (q + 50) * d, cy - (q + 50) * d, 6.5, gold, '#0b2a45', 1.5);
+  const y = h * 0.9, bw = Math.min(w - 24, 340); box(cx - bw / 2, y - 24, bw, 48, '#062617', 6); label(T('energy for this electron', 'energi untuk elektron ini'), cx - bw / 2 + 12, y, faint, 'left', 14); label(fmt(r.energy, r.energy < 100 ? 2 : 0) + ' eV', cx + bw / 2 - 12, y, mint, 'right', 20);
 }
 
-export function mount(rootEl) {
-  const canvasWrap = document.createElement('div');
-  rootEl.appendChild(canvasWrap);
-  const ctrlPanel = document.createElement('div');
-  ctrlPanel.className = 'sim-controls';
-  rootEl.appendChild(ctrlPanel);
-
-  const cv = createCanvas(canvasWrap, { aspect: 1 });
-
-  const params = { z: 11, animate: true, speed: 0.6 };
-  let t = 0;
-
-  function draw() {
-    const ctx = cv.ctx;
-    const W = cv.width, H = cv.height;
-    ctx.clearRect(0, 0, W, H);
-
-    const cx = W / 2, cy = H / 2;
-    const shells = shellsForZ(params.z);
-    const maxShell = shells.length;
-    const baseR = 50;
-    const stepR = Math.min(60, (Math.min(W, H) / 2 - 80) / maxShell);
-
-    // glow background
-    const grad = ctx.createRadialGradient(cx, cy, 0, cx, cy, Math.min(W, H) / 2);
-    grad.addColorStop(0, 'rgba(16,185,129,0.06)');
-    grad.addColorStop(1, 'rgba(11,18,32,0)');
-    ctx.fillStyle = grad;
-    ctx.fillRect(0, 0, W, H);
-
-    // shells
-    for (let i = 0; i < maxShell; i++) {
-      const r = baseR + i * stepR;
-      ctx.strokeStyle = 'rgba(120,130,150,0.35)';
-      ctx.lineWidth = 1;
-      ctx.beginPath();
-      ctx.arc(cx, cy, r, 0, Math.PI * 2);
-      ctx.stroke();
-      // shell label (n)
-      ctx.fillStyle = 'rgba(120,130,150,0.6)';
-      ctx.font = '10px ui-monospace, Menlo, Consolas, monospace';
-      ctx.fillText(`n=${i + 1}`, cx + r + 4, cy + 3);
-    }
-
-    // electrons
-    for (let s = 0; s < shells.length; s++) {
-      const r = baseR + s * stepR;
-      const count = shells[s];
-      const phase = t * params.speed * (s % 2 === 0 ? 1 : -1) / (s + 1);
-      const isOuter = s === shells.length - 1;
-      for (let e = 0; e < count; e++) {
-        const ang = (e / count) * Math.PI * 2 + phase;
-        const x = cx + Math.cos(ang) * r;
-        const y = cy + Math.sin(ang) * r;
-        ctx.fillStyle = isOuter ? '#fbbf24' : '#3b82f6';
-        ctx.beginPath();
-        ctx.arc(x, y, 6, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.strokeStyle = isOuter ? '#b45309' : '#1e3a8a';
-        ctx.lineWidth = 1.5;
-        ctx.stroke();
-      }
-    }
-
-    // nucleus
-    const nucGrad = ctx.createRadialGradient(cx, cy, 1, cx, cy, 30);
-    nucGrad.addColorStop(0, '#fde047');
-    nucGrad.addColorStop(0.5, '#ef4444');
-    nucGrad.addColorStop(1, '#7f1d1d');
-    ctx.fillStyle = nucGrad;
-    ctx.beginPath();
-    ctx.arc(cx, cy, 28, 0, Math.PI * 2);
-    ctx.fill();
-    // labels
-    ctx.fillStyle = '#fff';
-    ctx.font = 'bold 16px system-ui, -apple-system, Roboto, sans-serif';
-    ctx.textAlign = 'center';
-    ctx.fillText(ELEMENTS[params.z] || '?', cx, cy + 5);
-    ctx.textAlign = 'left';
-
-    // info
-    cv.readout(8, 8, 280, 70);
-    ctx.fillStyle = '#fff';
-    ctx.font = 'bold 13px system-ui, -apple-system, Roboto, sans-serif';
-    ctx.fillText(`${ELEMENTS[params.z]}    Z = ${params.z}`, 14, 26);
-    ctx.font = '12px system-ui, -apple-system, Roboto, sans-serif';
-    ctx.fillText(`Shells: ${shells.join(', ')}`, 14, 44);
-    const valence = shells[shells.length - 1] || 0;
-    const noble = [2, 10, 18, 36].includes(params.z);
-    ctx.fillText(`Valence: ${valence}${noble ? '   ✓ noble (full)' : ''}`, 14, 62);
-  }
-
-  // controls
-  const zS = slider({
-    label: 'Atomic number Z', min: 1, max: 36, step: 1, value: params.z,
-    onInput: (v) => { params.z = v; },
-  });
-  const animT = toggle({ label: 'Animate orbits', value: params.animate, onChange: (v) => { params.animate = v; } });
-
-  const presetRow = document.createElement('div');
-  presetRow.className = 'ctrl-row';
-  for (const [name, z] of [['H', 1], ['He', 2], ['Na', 11], ['Cl', 17], ['Ar', 18], ['Fe', 26]]) {
-    const b = button({ label: name, onClick: () => { params.z = z; zS.value = z; } });
-    presetRow.appendChild(b.el);
-  }
-
-  ctrlPanel.append(zS.el, animT.el, presetRow);
-
-  // Lab — atomic number vs shell structure (number of shells, valence electrons, periodicity).
-  const lab = labPanel({
-    title: 'Bohr shells lab — Z vs electron shells',
-    filename: 'bohr-atom-lab.csv',
-    columns: [
-      { key: 'z',       label: 'Z' },
-      { key: 'element', label: 'element' },
-      { key: 'shells',  label: 'shells (e⁻ per n)' },
-      { key: 'valence', label: 'valence e⁻' },
-      { key: 'noble',   label: 'full outer shell?' },
+export function mount(root) {
+  const PART = { first: L('Pull one electron off an atom', 'Lepaskan satu elektron dari atom'), next: L('Pull off one electron after another', 'Lepaskan elektron satu per satu') }, only = (part) => ({ visible: (s) => s.part === part });
+  return experiment(root, {
+    id: 'bohr-atom', model: atom, draw,
+    fields: [
+      choice('part', L('Experiment', 'Percobaan'), PART),
+      { ...range('z', L('Protons in the nucleus (Z)', 'Proton di inti (Z)'), 1, 36, 1, 11), paramKey: 'z', format: String, ...only('first') },
+      { ...choice('element', L('Element', 'Unsur'), { Na: L('Sodium (Na)', 'Natrium (Na)'), Mg: L('Magnesium (Mg)', 'Magnesium (Mg)'), C: L('Carbon (C)', 'Karbon (C)'), x: L('Unknown atom X', 'Atom X yang belum dikenal') }), ...only('next') },
+      { ...range('pull', L('Which electron is pulled off now', 'Elektron ke berapa yang dilepas'), 1, 11, 1, 1), format: String, ...only('next') },
     ],
-    procedure: [
-      'Set Z = 1 and Record. Step Z up one at a time to Z = 10, recording each element.',
-      'Look at the valence column: it counts 1, 2 ... up to 8, then a new shell opens. Where does it reset?',
-      'Record Z = 11 to 18. Compare each row with the row 8 above it (e.g. Na vs Li). What repeats?',
-      'Record the noble gases He, Ne, Ar, Kr (Z = 2, 10, 18, 36). What do they have in common?',
-      'Plot valence electrons vs Z. The sawtooth is the origin of the periodic table columns.',
-    ],
-    predict: 'Which elements will have the same number of valence electrons as sodium (Z = 11)?',
-    source: () => {
-      const shells = shellsForZ(params.z);
-      const valence = shells[shells.length - 1] || 0;
-      return {
-        z: params.z,
-        element: ELEMENTS[params.z] || '?',
-        shells: shells.join(', '),
-        valence,
-        noble: [2, 10, 18, 36].includes(params.z) ? 'yes' : 'no',
-      };
+    limit: (s) => s.pull > NEXT[s.element].length ? { pull: NEXT[s.element].length } : {},
+    describe: (s, r) => [[name(s, r) + (r.charge ? T(', charge ', ', muatan ') + '+' + r.charge : ''), ink], [hidden(s) ? T('Its shells are hidden', 'Kulitnya disembunyikan') : T('Electrons, from the inside: ', 'Elektron, dari dalam: ') + r.shells.join(', '), hidden(s) ? rose : blue]],
+    note: (s) => s.part === 'first' ? L('The energies were measured. One electronvolt (eV) is a very small energy, just right for single electrons. The rings show how the electrons are grouped, not real paths, and nothing is to scale.', 'Energinya adalah hasil pengukuran. Satu elektronvolt (eV) adalah energi yang sangat kecil, pas untuk satu elektron. Cincinnya menunjukkan pengelompokan elektron, bukan lintasan sebenarnya, dan gambarnya tidak sesuai skala.')
+      : L('After each pull the atom has one electron fewer, and its charge rises by one. X is one of the first 20 elements. Large energies are shown without decimals.', 'Setelah setiap tarikan, atom kehilangan satu elektron dan muatannya naik satu. X adalah salah satu dari 20 unsur pertama. Energi yang besar ditampilkan tanpa desimal.'),
+    lab: {
+      title: L('How do we know that atoms have shells?', 'Dari mana kita tahu atom memiliki kulit?'),
+      predict: L('Neon has 10 protons, sodium has 11. From which atom is it harder to pull off an electron?', 'Neon memiliki 10 proton, natrium 11. Dari atom mana elektron lebih sulit dilepas?'),
+      procedure: [
+        L('Pull one electron off every atom from Z = 1 to Z = 20. Record each one and look at the graph.', 'Lepaskan satu elektron dari setiap atom dari Z = 1 sampai Z = 20. Catat masing-masing dan lihat grafiknya.'),
+        L('Which atoms are at the peaks and which are at the bottom? Compare their outer shells.', 'Atom mana yang ada di puncak dan mana yang di dasar? Bandingkan kulit terluarnya.'),
+        L('Find all atoms up to Z = 36 with one electron in the outer shell. How much energy does it take each time?', 'Cari semua atom sampai Z = 36 yang memiliki satu elektron di kulit terluar. Berapa energi yang diperlukan masing-masing?'),
+        L('Sodium: pull off the electrons one after another. Between which two electrons is the first large jump? And the second?', 'Natrium: lepaskan elektronnya satu per satu. Di antara dua elektron mana lompatan besar pertama? Dan yang kedua?'),
+        L('Do the same with magnesium and carbon, then with X. How many outer electrons does X have? Which element is it?', 'Lakukan hal yang sama dengan magnesium dan karbon, lalu dengan X. Berapa elektron terluar X? Unsur apakah itu?'),
+      ],
+      columns: [{ ...column('what', L('Atom', 'Atom')), format: String }, column('z', 'Z', 0), column('pull', L('Electron number', 'Elektron ke-'), 0), { ...column('shells', L('Shells before', 'Kulit sebelumnya')), format: String }, column('energy', L('Energy (eV)', 'Energi (eV)'), 2)],
+      graph: { x: 'z', y: 'energy' },
+      measure: (s, r) => ({ what: hidden(s) ? 'X' : SYMBOLS[r.z], z: hidden(s) ? '?' : r.z, pull: r.charge + 1, shells: hidden(s) ? '?' : r.shells.join(', '), energy: r.energy }),
+      conclude: L('How do the measured energies show that electrons are arranged in shells? What do atoms in one column of the periodic table have in common?', 'Bagaimana energi hasil pengukuran menunjukkan bahwa elektron tersusun dalam kulit? Apa kesamaan atom-atom dalam satu kolom tabel periodik?'),
     },
   });
-  ctrlPanel.appendChild(lab.el);
-
-  const animator = loop((dt) => {
-    if (params.animate) t += dt;
-    draw();
-  });
-  animator.start();
-  return () => { animator.stop(); cv.destroy(); };
 }

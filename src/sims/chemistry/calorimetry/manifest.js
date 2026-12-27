@@ -3,8 +3,8 @@ export default {
   subject: 'chemistry',
   title: { en: 'Calorimetry', id: 'Kalorimetri' },
   description: {
-    en: 'Drop a hot metal block into a cup of cool water and watch the temperatures equilibrate. Q = m·c·ΔT for both objects, with Q gained by the cool one equal to Q lost by the hot one. Compare specific heats — water\'s huge c is why it stabilizes climate and why metals heat your hand fast.',
-    id: 'Jatuhkan balok logam panas ke dalam cangkir air dingin dan amati suhu menyamakan diri. Q = m·c·ΔT untuk kedua benda, dengan Q yang diperoleh dingin sama dengan Q yang dilepas panas. Bandingkan kalor jenis — c air yang besar adalah alasan air menstabilkan iklim dan logam memanaskan tangan Anda dengan cepat.',
+    en: 'Put hot water, oil or a hot metal block into cool water and read the thermometer until nothing changes any more. Work out how much heat each gram gives off, name an unknown metal, and find out how the cup can spoil your result.',
+    id: 'Masukkan air panas, minyak, atau balok logam panas ke air dingin dan baca termometer sampai tidak ada lagi yang berubah. Hitung berapa kalor yang dilepas tiap gram, kenali logam misterius, dan cari tahu bagaimana wadahnya bisa mengacaukan hasilmu.',
   },
   details: () => import('./details.js'),
   topics: ['thermodynamics'],

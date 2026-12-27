@@ -3,8 +3,8 @@ export default {
   subject: 'chemistry',
   title: { en: 'Bohr Atom Model', id: 'Model Atom Bohr' },
   description: {
-    en: 'Pick an element and watch electrons fill shells around the nucleus. Each ring obeys the 2n² rule, and the outermost shell shows valence — the chemistry of an atom in one image.',
-    id: 'Pilih sebuah unsur dan amati elektron mengisi kulit-kulit di sekeliling inti. Setiap kulit mengikuti aturan 2n², dan kulit terluar menunjukkan valensi — kimia atom dalam satu gambar.',
+    en: 'Pull electrons off atoms and read how much energy it takes. The measured values rise, drop and jump, and show that electrons sit in shells. Compare the first 36 elements, find the outer electrons, and name an unknown atom.',
+    id: 'Lepaskan elektron dari atom dan baca berapa energi yang diperlukan. Nilai hasil pengukuran naik, turun, dan melompat, dan menunjukkan bahwa elektron berada dalam kulit. Bandingkan 36 unsur pertama, temukan elektron terluarnya, dan kenali atom misterius.',
   },
   details: () => import('./details.js'),
   topics: ['atoms', 'electrons'],
