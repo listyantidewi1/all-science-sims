@@ -8,6 +8,25 @@
 | [Inclusion](inclusion.md) | 16 sims across 14 subjects in both languages. All 28 sampled sliders responded to arrow keys. Seven sampled Indonesian stages retained substantial English. | Repeat 12 Record attempts after completing the required trials. Check language, screen reader access and touch on real phones. |
 | [Blood lesson](transfusion.md) | The original lesson conflated a model prediction with visible clumping. This branch revises both languages and tests 64 ordered pairs, 11 marker patterns and two localized user journeys. | Obtain a transfusion specialist's review of the revised lesson and a bilingual educator's review of its wording. |
 
+## Follow-up on the review branch
+
+The reports and CSV above preserve the initial findings. The following corrections came later. Run `npm test -- tests/learning-evidence.spec.js` to exercise the interactive cases in both languages at 360 px. The Box Plot change is an explanation in Learn. The model and textbook comparison are separate checks.
+
+| Lesson | What to check on the revised branch |
+|---|---|
+| Digit Span | The list and direction lock until recall. Submit a full answer once. Compare the two direction totals. |
+| Stroop | Change mode before answering. Start a new block. Incorrect answers count toward the error rate and are excluded from the mean time. |
+| Natural Indicators | Compare the mystery with known liquids. Check that Record, reloading and the CSV keep the mystery classification blank. |
+| Supply and Demand | At a = 30 and c = 60, no positive trade exists. With the default curves and ceiling 30, demand is 70, supply is 25 and the gap is 45. |
+| 2D Collisions | Stop before contact. The outgoing components should appear only from 50% onward. Compare vertical momenta with unequal masses. |
+| Beat Frequencies | Compare 217, 220 and 223 Hz with the first tone at 220 Hz. Unison has no beat period. Listening checks remain open. |
+| Radioactive Decay | Record the initial sample, then step one half-life at a time. Compare observed counts with expectations across repeated runs. |
+| Linear Regression | Enter the five lab points by keyboard. Check slope 1.5, intercept 0.3 and SSR 0.30. Equal x values do not identify one slope. |
+| Box Plot | With 2, 3, 3, 3 and 8 the median is 3. Exactly one observation is strictly above it. |
+| Earthquake Waves | Compare the initial station A gap of 28 s with the displayed 225 km. The 224 km estimate uses rounded seconds. |
+
+Separate worksheet keys keep older records out of revised tasks where columns or the interpretation changed. Existing local records were left in place. No human evaluation is implied by passing these checks.
+
 ## Reading the inventory
 
 - All 407 paths appeared in the expected curriculum sections for their grade lists. All supplied objectives, at least three Try This activities and two misconception pairs in each language. This checks structure only. It cannot certify accuracy or grade suitability.
@@ -32,7 +51,7 @@ Use a fresh scan for each revision. The inventory rejects missing, duplicate and
 
 ## Next review sessions
 
-1. **Subject teachers** — start with Digit Span (empty trial), Natural Indicators (revealed answer), Supply and Demand (negative quantity), Stroop (language) and Radioactive Decay (pause). Reproduce each finding before changing code. Then work by subject using the inventory. For each lesson in both languages, identify a prediction, change one variable, cite an observation that tests the prediction, try a wrong answer and test transfer to a new example. Record evidence against [the sim standard](../sim-standard.md) and any missing opportunities.
+1. **Subject teachers** — verify the follow-up cases above. Then work by subject using the inventory. For each lesson in both languages, identify a prediction, change one variable, cite an observation that tests the prediction, try a wrong answer and test transfer to a new example. Record evidence against [the sim standard](../sim-standard.md) and any missing opportunities.
 2. **Medical reviewer** — inspect both lesson modes, figure, worksheet, quiz explanations and teacher notes on the same revision. Check the scope of the red-cell model, the distinction between virtual observations and predictions, and whether the teaching text could imply a real-world safety decision. Record the reviewer's role, date, revision, concerns and disposition. Leave open until a qualified reviewer responds.
 3. **Physical devices** — try a small Android phone and iPhone in both languages. Check portrait and landscape, browser zoom, external keyboard, screen reader, reduced motion, taps, dragging, pausing, recording and resetting. Capture device, OS, browser, build and reproduction steps. Include sound checks and note any delay or label clipping.
 4. **Pupil sessions** — with school permission, let a learner predict, explore and explain without prompting. Try Floating and Sinking for primary and Circular Motion for secondary. Ask what evidence changed their mind and what they would expect in a new case. Record only anonymous observations, help needed and misconceptions. Keep names, images and recordings out of the repository.

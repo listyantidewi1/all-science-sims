@@ -17,6 +17,42 @@ for (const id of [false, true]) {
   const record = stage => stage.locator('.lab-record').first().click();
   const table = stage => stage.locator('.lab-panel tbody');
   test.describe(id ? 'Indonesian' : 'English', () => {
+    test('exact points, hidden fit and nonunique slope', async ({page}) => {
+      const stage = await open(page,'data-science/linear-regression');
+      const controls = stage.locator('.sim-controls');
+      const readout = stage.locator('.sim-readout');
+      const clear = controls.getByRole('button',{name:local('Clear','Kosongkan'),exact:true});
+      await clear.press('Enter');
+      const add = controls.getByRole('button',{name:local('Add point','Tambah titik')});
+      const x = controls.getByRole('textbox',{name:local('New x','x baru')});
+      const y = controls.getByRole('textbox',{name:local('New y','y baru')});
+      await expect(add).toBeVisible({timeout:1200});
+      async function point(a,b) {
+        await x.fill(String(a));
+        await y.fill(String(b));
+        await add.press('Enter');
+      }
+      for (const [i,j] of [[1,2],[2,3],[3,5],[4,6],[5,8]]) await point(i,j);
+      const show = controls.getByRole('checkbox').last();
+      await show.uncheck();
+      await expect(readout).not.toContainText(/1[.,]50x/);
+      await show.check();
+      await expect(readout).toContainText(local('1.50x + 0.30','1,50x + 0,30'));
+      await record(stage);
+      await expect(table(stage).locator('td').nth(7)).toHaveText(local('0.300','0,300'));
+      await clear.click();
+      await point(2,1);
+      await point(2,5);
+      await expect(readout).toContainText(local('different x','x berbeda'));
+      await record(stage);
+      await expect(table(stage).locator('tr').last().locator('td').nth(5)).toHaveText('–');
+      await controls.getByRole('textbox',{name:'x 2',exact:true}).fill(local('2.5','2,5'));
+      await controls.getByRole('textbox',{name:'x 2',exact:true}).press('Tab');
+      await expect(readout).toContainText(local('8.00x','8,00x'));
+      await controls.getByRole('button',{name:local('Remove point 2','Hapus titik 2')}).click();
+      await expect(controls.getByRole('textbox',{name:'x 2',exact:true})).toHaveCount(0);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(1);
+    });
     test('hidden sample keeps its class out of records and CSV', async ({page}) => {
       const stage = await open(page, 'chemistry/natural-indicators');
       await stage.locator('.sim-controls select').nth(1).selectOption('mystery');
@@ -144,5 +180,21 @@ for (const id of [false, true]) {
       await stage.getByRole('button',{name:/Reset trials|Atur ulang/}).click();
       await expect(red).toBeDisabled();
     });
+  });
+}
+
+for (const id of [false, true]) {
+  test('rounded arrival gaps are estimates ' + (id ? 'ID' : 'EN'), async ({page}) => {
+    await page.goto((id ? '/id' : '') + '/earth-space/earthquake-waves/?autostart=1&speed=30');
+    const stage = page.locator('.sim-stage');
+    await expect(stage.locator('.lab-panel')).toContainText('≈ 8 km/s');
+    await stage.getByRole('button',{name:id ? 'Gempa!' : 'Quake!',exact:true}).click();
+    const record = stage.locator('.lab-record').first();
+    await expect(async () => {
+      await record.click();
+      await expect(stage.locator('.lab-panel tbody td').nth(5)).toHaveText('225',{timeout:350});
+    }).toPass({timeout:12000, intervals:[500]});
+    await expect(stage.locator('.lab-panel tbody td').nth(4)).toHaveText('28');
+    await stage.getByRole('button',{name:id ? 'Atur ulang' : 'Reset', exact:true}).click();
   });
 }

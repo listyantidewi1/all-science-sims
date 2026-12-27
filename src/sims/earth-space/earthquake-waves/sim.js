@@ -138,7 +138,7 @@ export function mount(rootEl) {
         ? T('Mystery: drag each circle handle until all three cross.', 'Misteri: geser pegangan lingkaran sampai ketiganya berpotongan.')
         : T('Click the map to move the quake. P wave 8 km/s, S wave 4 km/s.', 'Klik peta untuk memindahkan gempa. Gelombang P 8 km/s, S 4 km/s.');
     ctx.fillText(line, map.x + 8, map.y + map.h + 20);
-    ctx.fillText(`t = ${state.t.toFixed(0)} s     ${T('distance = 8 km/s × (S − P)', 'jarak = 8 km/s × (S − P)')}`, map.x + 8, map.y + map.h + 34);
+    ctx.fillText(`t = ${state.t.toFixed(0)} s     ${T('distance ≈ 8 km/s × (S − P)', 'jarak ≈ 8 km/s × (S − P)')}`, map.x + 8, map.y + map.h + 34);
 
     // ---- Seismograms ----
     const sx = map.x + map.w + 24, sw = W - sx - 16;
@@ -224,7 +224,7 @@ export function mount(rootEl) {
     state.epi = { x: 60 + Math.random() * (MAP_W - 120), y: 50 + Math.random() * (MAP_H - 100) };
     state.mystery = true; mysteryT.value = true; resetQuake();
   } });
-  const resetBtn = button({ label: 'Reset', onClick: resetQuake });
+  const resetBtn = button({ label: { en: 'Reset', id: 'Atur ulang' }, onClick: resetQuake });
   const mysteryT = toggle({ label: T('Mystery mode (hide epicentre)', 'Mode misteri (sembunyikan episentrum)'), key: 'mystery', value: false,
     onChange: (v) => { state.mystery = v; state.found = false; } });
   const speedS = slider({ label: T('Playback speed (×)', 'Kecepatan putar (×)'), key: 'speed', min: 2, max: 30, step: 1, value: 10,
@@ -247,11 +247,12 @@ export function mount(rootEl) {
     procedure: [
       T('Press Quake! and watch the red P ring race ahead of the purple S ring.', 'Tekan Gempa! dan lihat lingkaran P merah berlari mendahului lingkaran S ungu.'),
       T('Wait until both waves reach station A. Pick station A and record.', 'Tunggu sampai kedua gelombang tiba di stasiun A. Pilih stasiun A dan rekam.'),
-      T('Repeat for stations B and C. Check: distance = 8 × (S − P).', 'Ulangi untuk stasiun B dan C. Periksa: jarak = 8 × (S − P).'),
-      T('Drag each circle handle to the distance you recorded. Where do the circles cross?', 'Geser pegangan tiap lingkaran ke jarak yang kamu rekam. Di mana lingkaran berpotongan?'),
-      T('Turn on mystery mode, press New mystery quake, and find the hidden epicentre.', 'Nyalakan mode misteri, tekan Gempa misteri baru, dan temukan episentrum tersembunyi.'),
+      T('Repeat for B and C. Estimate distance ≈ 8 km/s × (S − P). Times and distances are rounded separately, so your estimate may differ by a few kilometres.', 'Ulangi untuk B dan C. Taksir jarak ≈ 8 km/s × (S − P). Waktu dan jarak dibulatkan terpisah sehingga hasilmu bisa berbeda beberapa kilometer.'),
+      T('Set the radii for A and B. How many crossing points do you see? Add C to test your choices.', 'Atur jari-jari untuk A dan B. Berapa titik potong yang kamu lihat? Tambahkan C untuk menguji pilihanmu.'),
+      T('Press New mystery quake, then Quake! Find the hidden epicentre.', 'Tekan Gempa misteri baru, lalu Gempa! Temukan episentrum tersembunyi.'),
     ],
     predict: T('If a station is twice as far away, will the S − P gap be twice as long? Why?', 'Jika sebuah stasiun dua kali lebih jauh, apakah selisih S − P menjadi dua kali lebih lama? Mengapa?'),
+    conclude: T('Use your three distances to explain your choice. Can the map tell you the depth of the focus?', 'Gunakan ketiga jarak untuk menjelaskan pilihanmu. Apakah peta menunjukkan kedalaman hiposentrum?'),
     source: () => {
       const st = STATIONS[state.labIdx];
       if (state.t < tS(st)) return null;

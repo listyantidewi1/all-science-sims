@@ -52,7 +52,7 @@ export function mount(rootEl) {
   }
 
   function w2sX(q, W) { return 60 + (q / Q_MAX) * (W - 80); }
-  function w2sY(p, H) { return H - 50 - (p / P_MAX) * (H - 70); }
+  function w2sY(p, H) { return H - 50 - (p / P_MAX) * (H - 84); }
 
   function draw() {
     const ctx = cv.ctx;
@@ -89,7 +89,7 @@ export function mount(rootEl) {
     ctx.fillStyle = 'rgba(120,130,150,0.9)';
     ctx.font = '12px system-ui, -apple-system, Roboto, sans-serif';
     ctx.fillText(tr(L('Q (quantity)', 'Q (jumlah)')), W - 100, w2sY(0, H) + 32);
-    ctx.fillText(tr(L('P (price)', 'P (harga)')), 10, w2sY(P_MAX, H) - 4);
+    ctx.fillText(tr(L('P (price)', 'P (harga)')), 10, w2sY(P_MAX, H) - 15);
     for (let i=0; i<=4; i++) {
       ctx.fillText(String(i*Q_MAX/4), w2sX(i*Q_MAX/4,W)-6, w2sY(0,H)+15);
       ctx.fillText(String(i*P_MAX/4), 30, w2sY(i*P_MAX/4,H)+4);
@@ -143,11 +143,12 @@ export function mount(rootEl) {
     }
 
     const lines = [
+      tr(L('D = demand · S = supply', 'D = permintaan · S = penawaran')),
       eq.P == null ? tr(noTrade) + ' · Q* = 0' : tr(L('Free market', 'Pasar bebas')) + ' · P* = ' + num(eq.P,2) + ' · Q* = ' + num(eq.Q,2),
       eq.status + (eq.gap ? ' ' + num(eq.gap,2) : '') + ' · ' + tr(L('Traded','Terjual')) + ' = ' + num(eq.traded,2),
     ];
     cv.canvas.setAttribute('aria-label', lines.join('. '));
-    cv.readout(0,0,W,52);
+    cv.readout(0,0,W,76);
     ctx.fillStyle = '#fff';
     ctx.font = '14px system-ui';
     lines.forEach((line,i) => ctx.fillText(line, 5, 16 + i*22));

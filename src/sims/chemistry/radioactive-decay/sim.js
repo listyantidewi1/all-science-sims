@@ -91,10 +91,10 @@ export function mount(rootEl) {
       ctx.moveTo(x2(ht), gy); ctx.lineTo(x2(ht), gy + gh);
       ctx.stroke();
       const yy = y2(params.N0 * Math.pow(0.5, k));
-      ctx.fillStyle = 'rgba(245,158,11,0.7)';
+      ctx.fillStyle = '#fbbf24';
       ctx.font = '10px ui-monospace, Menlo, Consolas, monospace';
       ctx.fillText(`${k}T`, x2(ht) + 2, gy + 10);
-      if (gh > 240 || k < 3) ctx.fillText(`N₀/${1 << k}`, gx + 4, yy + 4);
+      if (gh / (1 << k) >= 13) ctx.fillText(`N₀/${1 << k}`, gx + 4, yy + 4);
     }
     ctx.setLineDash([]);
 
@@ -129,7 +129,7 @@ export function mount(rootEl) {
     ctx.stroke();
 
     // axis labels
-    ctx.fillStyle = 'rgba(120,130,150,0.85)';
+    ctx.fillStyle = '#cbd5e1';
     ctx.font = '11px system-ui, -apple-system, Roboto, sans-serif';
     ctx.fillText(tr({ en: 'Atoms remaining', id: 'Atom tersisa' }), gx + 6, gy - 4);
     const timeText = tr({ en: 'time (s) →', id: 'waktu (s) →' });

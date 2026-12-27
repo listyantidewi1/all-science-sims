@@ -2,6 +2,11 @@ import { createCanvas } from '../../../lib/canvas.js';
 import { slider, button, row, toggle } from '../../../lib/controls.js';
 import { labPanel } from '../../../lib/lab.js';
 
+import { num, tr } from '../../../i18n/index.js';
+
+const L = (en, id) => ({ en, id });
+const round = v => Math.round(v * 100) / 100;
+
 export function mount(rootEl) {
   const canvasWrap = document.createElement('div');
   rootEl.appendChild(canvasWrap);
@@ -28,7 +33,7 @@ export function mount(rootEl) {
     for (let i = 0; i < 8; i++) {
       const x = 1 + Math.random() * 8;
       const y = 0.7 * x + 1.5 + (Math.random() - 0.5) * 1.5;
-      pts.push({ x, y });
+      pts.push({ x: round(x), y: round(y) });
     }
     return pts;
   }
@@ -40,7 +45,7 @@ export function mount(rootEl) {
     for (const p of pts) { sx += p.x; sy += p.y; sxy += p.x * p.y; sxx += p.x * p.x; }
     const mx = sx / n, my = sy / n;
     const denom = sxx - n * mx * mx;
-    if (Math.abs(denom) < 1e-9) return { m: 0, b: my };
+    if (Math.abs(denom) < 1e-9) return null;
     const m = (sxy - n * mx * my) / denom;
     const b = my - m * mx;
     return { m, b };
@@ -89,6 +94,18 @@ export function mount(rootEl) {
     ctx.lineTo(w2sX(0, W), w2sY(10, H));
     ctx.stroke();
 
+    ctx.fillStyle = '#94a3b8';
+    ctx.font = '12px system-ui';
+    for (let i = 0; i <= 10; i+=2) {
+      ctx.fillText(String(i), w2sX(i,W)-4, w2sY(0,H)+16);
+      ctx.fillText(String(i), w2sX(0,W)-22, w2sY(i,H)+4);
+    }
+    ctx.fillText('x', W-16, H-15);
+    ctx.fillText('y', 26, 18);
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(w2sX(0,W),w2sY(10,H),W-80,H-60);
+    ctx.clip();
     // residuals (user line)
     if (state.showResiduals) {
       ctx.strokeStyle = 'rgba(236,72,153,0.4)';
@@ -111,6 +128,7 @@ export function mount(rootEl) {
       drawLine(ctx, bf.m, bf.b, '#10b981', W, H, 2.5, [6, 4]);
     }
 
+    ctx.restore();
     // points
     ctx.fillStyle = getComputedStyle(cv.canvas).getPropertyValue('--color-fg').trim() || '#e5e7eb';
     for (const p of state.points) {
@@ -119,19 +137,17 @@ export function mount(rootEl) {
       ctx.fill();
     }
 
-    // readout
-    ctx.fillStyle = 'rgba(120,130,150,0.9)';
-    ctx.font = '13px system-ui, -apple-system, Roboto, sans-serif';
-    const myErr = ssr(state.points, state.userSlope, state.userIntercept).toFixed(2);
-    let txt = `Your line: y = ${state.userSlope.toFixed(2)}x + ${state.userIntercept.toFixed(2)}    SSR = ${myErr}`;
-    ctx.fillText(txt, 12, 18);
-    if (bf) {
-      const bestErr = ssr(state.points, bf.m, bf.b).toFixed(2);
-      ctx.fillStyle = 'rgba(16,185,129,0.95)';
-      ctx.fillText(`Best fit:  y = ${bf.m.toFixed(2)}x + ${bf.b.toFixed(2)}    SSR = ${bestErr}`, 12, 36);
-    }
-    ctx.fillStyle = 'rgba(120,130,150,0.7)';
-    ctx.fillText('Click to add point   ·   Right-click to remove nearest', 12, H - 12);
+    const equation = (m,b) => 'y = ' + num(m,2) + 'x ' + (b < 0 ? '− ' : '+ ') +
+      num(Math.abs(b),2) + ' · SSR = ' + (state.points.length ? num(ssr(state.points,m,b),2) : '–');
+    const lines = [tr(L('Your line','Garismu')) + ' · ' + equation(state.userSlope,state.userIntercept)];
+    if (!bf) lines.push(tr(L('Use two different x values', 'Gunakan dua nilai x berbeda')));
+    else if (state.showBestFit) lines.push(tr(L('Best fit','Garis terbaik')) + ' · ' + equation(bf.m,bf.b));
+    cv.canvas.setAttribute('aria-label', lines.join('. '));
+    cv.readout(0,0,W,56);
+    ctx.fillStyle = '#fff';
+    ctx.font = '14px system-ui';
+    lines.forEach((text,i) => ctx.fillText(text,8,16+i*24));
+    matchB.el.disabled = !bf || !state.showBestFit;
   }
 
   function drawLine(ctx, m, b, color, W, H, lw = 2, dash = []) {
@@ -171,82 +187,155 @@ export function mount(rootEl) {
   cv.canvas.addEventListener('pointerdown', (e) => {
     const c = cursor(e);
     if (c.x < X_MIN || c.x > X_MAX || c.y < Y_MIN || c.y > Y_MAX) return;
+    if (!e.isPrimary) return;
     if (e.button === 2) {
       const idx = findNearest(c.x, c.y, 0.5);
-      if (idx >= 0) state.points.splice(idx, 1);
+      if (idx >= 0) { state.points.splice(idx, 1); refresh(); }
       return;
     }
+    cv.canvas.setPointerCapture(e.pointerId);
     const idx = findNearest(c.x, c.y, 0.4);
     if (idx >= 0) {
       draggingIdx = idx;
       cv.canvas.style.cursor = 'grabbing';
     } else {
-      state.points.push({ x: c.x, y: c.y });
+      state.points.push({ x: round(c.x), y: round(c.y) });
       draggingIdx = state.points.length - 1;
       cv.canvas.style.cursor = 'grabbing';
     }
   });
-  window.addEventListener('pointermove', (e) => {
-    if (draggingIdx < 0) return;
+  cv.canvas.addEventListener('pointermove', (e) => {
+    if (!e.isPrimary || draggingIdx < 0) return;
     const c = cursor(e);
     state.points[draggingIdx] = {
-      x: Math.max(X_MIN, Math.min(X_MAX, c.x)),
-      y: Math.max(Y_MIN, Math.min(Y_MAX, c.y)),
+      x: round(Math.max(X_MIN, Math.min(X_MAX, c.x))),
+      y: round(Math.max(Y_MIN, Math.min(Y_MAX, c.y))),
     };
   });
-  window.addEventListener('pointerup', () => {
-    draggingIdx = -1;
+  cv.canvas.addEventListener('lostpointercapture', () => {
+    refresh();
     cv.canvas.style.cursor = 'crosshair';
   });
 
+  // A keyboard alternative to tapping and dragging. Each edit updates the same points.
+  const editors = document.createElement('div');
+  editors.style.cssText = 'display:grid;gap:6px';
+  const message = document.createElement('p');
+  message.setAttribute('role', 'status');
+  function field(label, value = '') {
+    const input = document.createElement('input');
+    input.setAttribute('aria-label', label);
+    input.inputMode = 'decimal';
+    input.placeholder = label;
+    input.style.cssText = 'min-width:0;width:5rem;min-height:42px;font:inherit';
+    input.value = value;
+    return input;
+  }
+  function coordinate(input) {
+    const text = input.value.trim().replace(',', '.');
+    const value = Number(text);
+    if (/^(?:\d+\.?\d*|\.\d+)$/.test(text) && value >= 0 && value <= 10) {
+      message.textContent = '';
+      return round(value);
+    }
+    message.textContent = tr(L('Enter a coordinate from 0 to 10.', 'Masukkan koordinat dari 0 sampai 10.'));
+    return null;
+  }
+  function pointRow(p,i) {
+    const fields = ['x','y'].map(axis => {
+      const input = field(axis + ' ' + (i+1),num(p[axis]));
+      input.addEventListener('change', () => {
+        p[axis] = coordinate(input) ?? p[axis];
+        input.value = num(p[axis]);
+      });
+      input.addEventListener('keydown', e => { if (e.key === 'Enter') input.blur(); });
+      return input;
+    });
+    const remove = button({label: '×', onClick: () => {
+      state.points.splice(i,1);
+      refresh();
+      (editors.children[i]?.querySelector('button') || newX).focus();
+    }});
+    remove.el.style.minWidth = remove.el.style.minHeight = '42px';
+    remove.el.setAttribute('aria-label', tr(L('Remove point ', 'Hapus titik ')) + (i+1));
+    return row(...fields,remove);
+  }
+  function refresh() {
+    draggingIdx = -1;
+    editors.replaceChildren(...state.points.map(pointRow));
+    message.textContent = '';
+  }
+  const newX = field(tr(L('New x','x baru')));
+  const newY = field(tr(L('New y','y baru')));
+  const add = button({label:L('Add point','Tambah titik'),onClick: () => {
+    const x = coordinate(newX);
+    if (x == null) return newX.focus();
+    const y = coordinate(newY);
+    if (y == null) return newY.focus();
+    state.points.push({x,y});
+    refresh();
+    newX.value = newY.value = '';
+    newX.focus();
+  }});
+  const hint = document.createElement('p');
+  hint.textContent = tr(L(
+    'Tap to add or drag a point. You can also edit x and y below (0 to 10, two decimal places).',
+    'Ketuk untuk menambah atau geser titik. Kamu juga bisa mengubah x dan y di bawah (0 sampai 10, dua angka desimal).'
+  ));
+  const list = document.createElement('details');
+  const heading = document.createElement('summary');
+  heading.textContent = tr(L('Edit points (x, y)', 'Ubah titik (x; y)'));
+  heading.style.cssText = 'cursor:pointer;min-height:44px;line-height:44px';
+  list.open = true;
+  list.append(heading, editors);
+  ctrlPanel.append(hint, row(newX,newY,add), message, list);
+  refresh();
+
   // Controls
   const slopeS = slider({
-    label: 'Your slope (m)', min: -2, max: 3, step: 0.05, value: state.userSlope, format: (v) => v.toFixed(2),
+    label: L('Your slope (m)', 'Kemiringanmu (m)'), min: -2, max: 3, step: 0.05, value: state.userSlope, format: (v) => v.toFixed(2),
     onInput: (v) => { state.userSlope = v; },
   });
   const intS = slider({
-    label: 'Your intercept (b)', min: -3, max: 8, step: 0.05, value: state.userIntercept, format: (v) => v.toFixed(2),
+    label: L('Your intercept (b)', 'Titik potongmu (b)'), min: -3, max: 8, step: 0.05, value: state.userIntercept, format: (v) => v.toFixed(2),
     onInput: (v) => { state.userIntercept = v; },
   });
-  const resT = toggle({ label: 'Show residuals', value: state.showResiduals, onChange: (v) => { state.showResiduals = v; } });
-  const bfT = toggle({ label: 'Show best-fit line', value: state.showBestFit, onChange: (v) => { state.showBestFit = v; } });
-  const newB = button({ label: 'New random points', onClick: () => { state.points = seedPoints(); } });
-  const clearB = button({ label: 'Clear', onClick: () => { state.points = []; } });
-  const matchB = button({ label: 'Match best fit', primary: true, onClick: () => {
+  const resT = toggle({ label: L('Show residuals','Tampilkan residu'), value: state.showResiduals, onChange: (v) => { state.showResiduals = v; } });
+  const bfT = toggle({ label: L('Show best-fit line','Tampilkan garis terbaik'), value: state.showBestFit, onChange: (v) => { state.showBestFit = v; } });
+  resT.el.style.minHeight = bfT.el.style.minHeight = '44px';
+  const newB = button({ label: L('New random points','Titik acak baru'), onClick: () => { state.points = seedPoints(); refresh(); } });
+  const clearB = button({ label: L('Clear','Kosongkan'), onClick: () => { state.points = []; refresh(); } });
+  const matchB = button({ label: L('Approximate fit with sliders','Dekati garis terbaik dengan penggeser'), primary: true, onClick: () => {
     const bf = bestFit(state.points);
-    if (bf) { state.userSlope = bf.m; state.userIntercept = bf.b; slopeS.value = bf.m; intS.value = bf.b; }
+    if (bf) { slopeS.apply(bf.m); intS.apply(bf.b); }
   } });
 
   ctrlPanel.append(slopeS.el, intS.el, resT.el, bfT.el, row(newB, clearB, matchB));
 
-  // Lab — find the line that minimizes SSR; compare your fit to least squares.
-  function ssr(pts, m, b) {
-    let s = 0;
-    for (const p of pts) { const e = p.y - (m * p.x + b); s += e * e; }
-    return s;
-  }
   const lab = labPanel({
-    title: 'Linear regression lab — least-squares fit',
-    filename: 'linear-regression-lab.csv',
+    title: L('Least squares','Kuadrat terkecil'),
+    filename: 'linear-regression-points.csv',
     columns: [
-      { key: 'n',     label: 'n points' },
-      { key: 'mUser', label: 'your slope', format: (v) => v.toFixed(3) },
-      { key: 'bUser', label: 'your int',   format: (v) => v.toFixed(3) },
-      { key: 'ssrUser', label: 'your SSR', format: (v) => v.toFixed(1) },
-      { key: 'mBest', label: 'OLS slope', format: (v) => v == null ? '–' : v.toFixed(3) },
-      { key: 'bBest', label: 'OLS int',   format: (v) => v == null ? '–' : v.toFixed(3) },
-      { key: 'ssrBest', label: 'OLS SSR', format: (v) => v == null ? '–' : v.toFixed(1) },
+      {key:'n',label:L('Points','Titik')},
+      ...[
+        ['mUser',L('Your slope','Kemiringanmu')], ['bUser',L('Your intercept','Titik potongmu')],
+        ['ssrUser',L('Your SSR','SSR kamu')], ['mBest',L('Best slope','Kemiringan terbaik')],
+        ['bBest',L('Best intercept','Titik potong terbaik')], ['ssrBest',L('Minimum SSR','SSR minimum')],
+      ].map(([key,label]) => ({key,label,format:v=>v.toFixed(3)})),
     ],
     procedure: [
-      'Click "New" to generate scatter data. Adjust your slope/intercept to minimize SSR.',
-      'Record your best attempt. Then click "Match best fit" — the OLS line.',
-      'Notice: SSR_OLS ≤ SSR_yours always. Least squares is the unique minimum.',
-      'Generate scatterier data — eyeballing gets harder; the math still works.',
-      'Plot residuals to check for patterns; ideal residuals are random.',
+      L('Clear the points and hide the best-fit line. Enter (1, 2), (2, 3), (3, 5), (4, 6) and (5, 8).',
+        'Kosongkan titik lalu sembunyikan garis terbaik. Masukkan (1; 2), (2; 3), (3; 5), (4; 6) dan (5; 8).'),
+      L('Try three slopes with the same intercept. Record each sum of squared residuals (SSR).',
+        'Coba tiga kemiringan dengan titik potong yang sama. Catat tiap jumlah kuadrat residu (SSR).'),
+      L('Show the best-fit line and record again. The sliders can only approximate some fits.',
+        'Tampilkan garis terbaik lalu catat lagi. Penggeser hanya bisa mendekati beberapa garis terbaik.'),
     ],
-    predict: 'Five points: (1,2), (2,3), (3,5), (4,6), (5,8). Estimate the slope by eye, then compute OLS.',
+    predict: L('What slope would you choose for the five points below?', 'Berapa kemiringan yang kamu pilih untuk kelima titik di bawah?'),
+    conclude: L('Compare two rows. How close did your SSR come to the minimum?', 'Bandingkan dua baris. Seberapa dekat SSR kamu dengan nilai minimum?'),
     source: () => {
-      const bf = bestFit(state.points);
+      if (!state.points.length) return null;
+      const bf = state.showBestFit && bestFit(state.points);
       return {
         n: state.points.length,
         mUser: state.userSlope,
