@@ -462,3 +462,12 @@ Dewi warned that other agents might be working on this repo simultaneously and a
 3. Faults found. Thermal Expansion: the formula with its result stood on the picture. Static Electricity: English-only controls, and leaves, ball and induced charge followed one invented curve; the ball now follows the inverse square, the sphere holds q·R/d, and a neutral ball replaces the bits of paper. AC Generator: the table was NBAω; the text said that every power station turns 50 times per second. Measurement: the caliper drew a red line through the answer, the picture gave the uncertainty, and a decimal comma was refused.
 4. Old links: the heat-the-ring switch, the commutator switch, the ball sign and ground switch are gone; the other keys are kept. The lab tables have new storage names.
 5. Checked in tests/physics-measured-labs-6.spec.js. Counts: 150 complete, 148 labs without quiz or notes, 109 without a lab. Physics 63, 8, 0.
+
+### Physics labs, batch 7: Coulomb's Law, Capacitor, Charge in a Magnetic Field, Standing Waves
+
+1. Four more of the 36; 4 remain: nuclear-binding-energy, analog-to-digital, blackbody-radiation, special-relativity. Same branch as batches 5 and 6.
+2. All four are rebuilt with model.js and lib/experiment.js, which got `timeline.visible(state)` to hide the film controls where nothing moves.
+3. Faults found. Every one of them printed the formula with its result, and the table contained the quantity to be found (F·r², C, r = mv/qB, v = fλ). The controls and tables were in English only. The magnetic lab used logarithmic sliders, on which a value cannot be doubled exactly.
+4. New physics: the capacitor with the battery taken off, and air that sparks over; exact paths in crossed fields; a pipe or string that is really driven, with 8% loss per trip, so that resonance is found and not chosen.
+5. Old links: the log-log switch, the sliders log-v, log-b, log-e, log-r and log-m-u, the custom particle, the uranium preset, the harmonic buttons, and the resonance tube with its fork and water are gone; a closed pipe at 512 Hz replaces the tube. The lab tables have new storage names.
+6. Checked in tests/physics-measured-labs-7.spec.js. Counts: 154 complete, 144 labs without quiz or notes, 109 without a lab. Physics 67, 4, 0.

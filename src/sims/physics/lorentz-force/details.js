@@ -2,28 +2,26 @@
 export default {
   objectives: {
     en: [
-      'Use F = qvB sin θ and the right-hand rule to find the size and direction of the magnetic force on a moving charge.',
-      'Derive and apply r = mv/(qB) for circular motion in a uniform field, and show that the period T = 2πm/(qB) does not depend on speed.',
-      'Explain how crossed E and B fields select one speed (v = E/B) and how a mass spectrometer separates isotopes by radius.',
+      'Predict to which side a magnetic field bends a moving charge.',
+      'Measure how the size and the time of the half circle depend on speed, field, mass and charge, and compare with r = mv/(qB).',
+      'Use crossed fields to measure a speed (v = E/B), and a magnetic field to compare masses.',
     ],
     id: [
-      'Menggunakan F = qvB sin θ dan kaidah tangan kanan untuk menentukan besar dan arah gaya magnet pada muatan yang bergerak.',
-      'Menurunkan dan menerapkan r = mv/(qB) untuk gerak melingkar dalam medan seragam, dan menunjukkan bahwa periode T = 2πm/(qB) tidak bergantung pada kelajuan.',
-      'Menjelaskan bagaimana medan E dan B bersilangan memilih satu kelajuan (v = E/B) dan bagaimana spektrometer massa memisahkan isotop berdasarkan jari-jari.',
+      'Meramalkan ke sisi mana medan magnet membelokkan muatan yang bergerak.',
+      'Mengukur bagaimana ukuran dan waktu setengah lingkaran bergantung pada kelajuan, medan, massa, dan muatan, serta membandingkannya dengan r = mv/(qB).',
+      'Memakai medan bersilangan untuk mengukur kelajuan (v = E/B), dan medan magnet untuk membandingkan massa.',
     ],
   },
   tryThis: {
     en: [
-      'Choose the proton with v = 1.0 × 10⁵ m/s and B = 0.10 T. Check that r = 1.04 cm. Double B: the radius halves. Double v: the radius doubles.',
-      'Switch from the proton to the electron without changing v or B. The circle flips to the other side and shrinks about 1836 times; turn off Auto-fit view to see both on one scale.',
-      'Flip B from "out of page" to "into page" and watch the particle curve the other way. Use the right-hand rule to predict the direction before you flip.',
-      'Turn on the velocity selector, press "Set E = vB" so the particle flies straight, then change v slightly: it bends up or down. Load the Ne isotopes preset and read the landing spots.',
+      'Make the proton land above the entrance instead of below it. Which setting do you need?',
+      'A proton at 4 × 10⁵ m/s in 0.10 T lands 8.35 cm from the entrance. Make an alpha particle land there too, almost exactly. Find two ways.',
+      'Neon ions, 0.50 T. At which speed do the two kinds land farthest apart while both still hit the detector?',
     ],
     id: [
-      'Pilih proton dengan v = 1,0 × 10⁵ m/s dan B = 0,10 T. Periksa bahwa r = 1,04 cm. Gandakan B: jari-jari menjadi setengah. Gandakan v: jari-jari menjadi dua kali.',
-      'Ganti proton dengan elektron tanpa mengubah v atau B. Lingkarannya berpindah ke sisi lain dan mengecil sekitar 1836 kali; matikan Auto-fit view untuk melihat keduanya pada skala yang sama.',
-      'Balik B dari "keluar bidang" ke "masuk bidang" dan lihat partikel melengkung ke arah lain. Gunakan kaidah tangan kanan untuk memprediksi arahnya sebelum membalik.',
-      'Nyalakan pemilih kecepatan, tekan "Set E = vB" agar partikel lurus, lalu ubah v sedikit: lintasan membelok ke atas atau bawah. Muat preset isotop Ne dan baca titik pendaratannya.',
+      'Buat proton mendarat di atas lubang masuk, bukan di bawahnya. Pengaturan mana yang kamu perlukan?',
+      'Proton dengan 4 × 10⁵ m/s dalam 0,10 T mendarat 8,35 cm dari lubang masuk. Buat partikel alfa juga mendarat hampir tepat di sana. Temukan dua cara.',
+      'Ion neon, 0,50 T. Pada kelajuan berapa kedua jenisnya mendarat paling berjauhan sementara keduanya masih mengenai detektor?',
     ],
   },
 
@@ -156,6 +154,82 @@ export default {
         { q: 'Elektron dan proton memasuki medan yang sama dengan kelajuan sama. Bandingkan jari-jari dan arah lengkungannya.', a: 'Jari-jari proton sekitar 1836 kali lebih besar karena r ∝ m. Keduanya melengkung ke arah berlawanan karena tanda muatannya berlawanan.' },
         { q: 'Pemilih kecepatan memiliki E = 2,0 × 10⁴ V/m dan B = 0,20 T. Kelajuan berapa yang lolos lurus? Apa yang terjadi pada ion yang lebih cepat?', a: 'v = E/B = 1,0 × 10⁵ m/s. Ion yang lebih cepat merasakan gaya magnet qvB lebih besar daripada gaya listrik qE, sehingga dibelokkan ke sisi gaya magnet.' },
       ],
+    },
+    quiz: {
+      en: [
+        { q: 'A proton in 0.10 T flies at 2 × 10⁵ m/s and then at 4 × 10⁵ m/s. What do you measure for the half circle?', options: [
+          { text: 'Twice as large, in half the time', why: 'The path is also twice as long.' },
+          { text: 'Twice as large, in the same time', why: 'Yes. It takes 328 ns both times.', right: true },
+          { text: 'The same size, in half the time', why: 'Look where the faster proton lands.' },
+        ] },
+        { q: 'Which electric field keeps the unknown beam in the middle at 0.10 T, and how fast is the beam?', options: [
+          { text: '42 kV/m, so 4.2 × 10⁵ m/s', why: 'Yes. Divide the electric field by the magnetic field.', right: true },
+          { text: '42 kV/m, so 4.2 × 10³ m/s', why: 'Divide by 0.10 T, do not multiply by it.' },
+          { text: '84 kV/m, so 8.4 × 10⁵ m/s', why: 'That field belongs to 0.20 T.' },
+        ] },
+        { q: 'A neutron flies into the same magnetic field. What does it do?', options: [
+          { text: 'It bends like a proton, because it is almost as heavy.', why: 'Mass alone does not bend a path. It needs a force first.' },
+          { text: 'It bends the other way.', why: 'That is what negative particles do.' },
+          { text: 'It flies straight on.', why: 'Yes. It has no charge, so this force does not act on it.', right: true },
+        ] },
+      ],
+      id: [
+        { q: 'Proton dalam 0,10 T terbang dengan 2 × 10⁵ m/s, lalu 4 × 10⁵ m/s. Apa yang kamu ukur untuk setengah lingkarannya?', options: [
+          { text: 'Dua kali lebih besar, dalam setengah waktu', why: 'Lintasannya juga dua kali lebih panjang.' },
+          { text: 'Dua kali lebih besar, dalam waktu yang sama', why: 'Benar. Keduanya memerlukan 328 ns.', right: true },
+          { text: 'Sama besar, dalam setengah waktu', why: 'Lihat di mana proton yang lebih cepat mendarat.' },
+        ] },
+        { q: 'Medan listrik mana yang membuat berkas tak dikenal tetap di tengah pada 0,10 T, dan seberapa cepat berkas itu?', options: [
+          { text: '42 kV/m, jadi 4,2 × 10⁵ m/s', why: 'Benar. Bagi medan listrik dengan medan magnet.', right: true },
+          { text: '42 kV/m, jadi 4,2 × 10³ m/s', why: 'Bagi dengan 0,10 T, jangan dikalikan.' },
+          { text: '84 kV/m, jadi 8,4 × 10⁵ m/s', why: 'Medan itu untuk 0,20 T.' },
+        ] },
+        { q: 'Neutron terbang masuk ke medan magnet yang sama. Apa yang terjadi?', options: [
+          { text: 'Berbelok seperti proton, karena hampir sama beratnya.', why: 'Massa saja tidak membelokkan lintasan. Harus ada gaya dahulu.' },
+          { text: 'Berbelok ke arah sebaliknya.', why: 'Itu yang terjadi pada partikel negatif.' },
+          { text: 'Terbang lurus terus.', why: 'Benar. Neutron tidak bermuatan, jadi gaya ini tidak bekerja padanya.', right: true },
+        ] },
+      ],
+    },
+    teacher: {
+      en: {
+        goal: 'Pupils discover that a faster particle makes a larger circle in the same time, and use circles to compare masses.',
+        time: '45 to 60 minutes',
+        before: 'Practise the direction with hands: fingers along the velocity, curl them along the field, the thumb shows the force on a positive charge. Then let pupils predict the first shot.',
+        during: 'The detector shows the diameter, not the radius. Pupils who compare with r = mv/(qB) must halve it.',
+        after: 'Ask why the time stays the same. Then explain the cyclotron: because each turn takes the same time, a steady beat can speed the particles up.',
+        answers: [
+          'Proton, 0.10 T: 4.18, 8.35 and 16.70 cm at 2, 4 and 8 × 10⁵ m/s. The time is 328 ns every time.',
+          'At 4 × 10⁵ m/s: 4.18 cm in 164 ns at 0.20 T, 2.09 cm in 82 ns at 0.40 T.',
+          'Alpha particle: 16.59 cm on the same side. Electron: 45 μm (0.0045 cm) on the other side, because it is 1836 times lighter.',
+          'Unknown ion at 2 × 10⁵ m/s: 12.5 cm, 3 times the proton. It is hydrogen-3 (tritium).',
+          'Straight beam at 42 kV/m, so v = 42 000 ÷ 0.10 = 4.2 × 10⁵ m/s. The alpha particle also stays in the middle.',
+          'Try this 1: turn the magnetic field around.',
+          'Try this 2: half the speed (2 × 10⁵ m/s) or twice the field (0.20 T). Both give 8.29 cm.',
+          'Try this 3: 2.5 × 10⁵ m/s. They land at 20.7 and 22.8 cm. At 3 × 10⁵ m/s both miss.',
+        ],
+        listen: '“The magnet makes the particle faster.” Compare the times: equal steps of time give equal pieces of the arc all the way round.',
+        oneDevice: 'Before each shot, pupils mark on paper where the particle will land. Whoever is closest chooses the next setting.',
+      },
+      id: {
+        goal: 'Siswa menemukan bahwa partikel yang lebih cepat membuat lingkaran lebih besar dalam waktu yang sama, dan memakai lingkaran untuk membandingkan massa.',
+        time: '45 sampai 60 menit',
+        before: 'Latih arahnya dengan tangan: jari searah kecepatan, tekuk searah medan, ibu jari menunjukkan gaya pada muatan positif. Lalu minta siswa meramalkan tembakan pertama.',
+        during: 'Detektor menunjukkan diameter, bukan jari-jari. Siswa yang membandingkan dengan r = mv/(qB) harus membaginya dua.',
+        after: 'Tanyakan mengapa waktunya tetap. Lalu jelaskan siklotron: karena setiap putaran memerlukan waktu sama, dorongan berirama tetap bisa mempercepat partikel.',
+        answers: [
+          'Proton, 0,10 T: 4,18; 8,35; dan 16,70 cm pada 2, 4, dan 8 × 10⁵ m/s. Waktunya selalu 328 ns.',
+          'Pada 4 × 10⁵ m/s: 4,18 cm dalam 164 ns pada 0,20 T, 2,09 cm dalam 82 ns pada 0,40 T.',
+          'Partikel alfa: 16,59 cm di sisi yang sama. Elektron: 45 μm (0,0045 cm) di sisi lain, karena 1836 kali lebih ringan.',
+          'Ion tak dikenal pada 2 × 10⁵ m/s: 12,5 cm, 3 kali proton. Itu hidrogen-3 (tritium).',
+          'Berkas lurus pada 42 kV/m, jadi v = 42.000 ÷ 0,10 = 4,2 × 10⁵ m/s. Partikel alfa juga tetap di tengah.',
+          'Coba ini 1: balik arah medan magnet.',
+          'Coba ini 2: setengah kelajuan (2 × 10⁵ m/s) atau dua kali medan (0,20 T). Keduanya memberi 8,29 cm.',
+          'Coba ini 3: 2,5 × 10⁵ m/s. Mereka mendarat di 20,7 dan 22,8 cm. Pada 3 × 10⁵ m/s keduanya meleset.',
+        ],
+        listen: '“Magnet membuat partikel lebih cepat.” Bandingkan waktunya: selang waktu yang sama memberi potongan busur yang sama sepanjang lintasan.',
+        oneDevice: 'Sebelum setiap tembakan, siswa menandai di kertas di mana partikel akan mendarat. Yang paling dekat memilih pengaturan berikutnya.',
+      },
     },
   },
 };

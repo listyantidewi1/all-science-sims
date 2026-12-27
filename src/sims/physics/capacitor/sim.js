@@ -1,331 +1,95 @@
-import { createCanvas, loop } from '../../../lib/canvas.js';
-import { slider, toggle, button, select, row } from '../../../lib/controls.js';
-import { labPanel } from '../../../lib/lab.js';
-import { getLocale } from '../../../i18n/index.js';
+import { capacitor } from './model.js';
+import { experiment, L, T, fmt, range, choice, column, gold, mint, rose, ink, faint, grid } from '../../../lib/experiment.js';
 
-const EPS0 = 8.85e-12;          // F/m
-const E_BREAK_AIR = 3e6;        // V/m
-const DIELECTRICS = [
-  { id: 'air', k: 1.0006, label: { en: 'Air (κ = 1.0006)', id: 'Udara (κ = 1,0006)' }, color: 'rgba(148,163,184,0.08)' },
-  { id: 'paper', k: 3.7, label: { en: 'Paper (κ = 3.7)', id: 'Kertas (κ = 3,7)' }, color: 'rgba(250,204,21,0.22)' },
-  { id: 'glass', k: 6.0, label: { en: 'Glass (κ = 6.0)', id: 'Kaca (κ = 6,0)' }, color: 'rgba(56,189,248,0.22)' },
-  { id: 'water', k: 80.4, label: { en: 'Water (κ = 80.4)', id: 'Air murni (κ = 80,4)' }, color: 'rgba(59,130,246,0.35)' },
-];
+const sig = (v) => fmt(v, v < 1e-9 ? 0 : Math.max(0, Math.min(6, 2 - Math.floor(Math.log10(v) + 1e-9))));
+const unit = (seconds) => seconds < 2e-3 ? [1e6, 'μs'] : seconds < 2 ? [1e3, 'ms'] : [1, 's'];
+const SHEET = { air: L('Air', 'Udara'), paper: L('Paper', 'Kertas'), glass: L('Glass', 'Kaca'), water: L('Pure water', 'Air murni'), unknown: L('Unknown sheet', 'Lembar tak dikenal') };
+const TINT = { air: 'rgba(148,163,184,.07)', paper: 'rgba(250,214,120,.32)', glass: 'rgba(120,220,240,.28)', water: 'rgba(59,130,246,.4)', unknown: 'rgba(160,130,220,.4)' };
 
-function fmtSI(v, unit, digits = 3) {
-  if (!Number.isFinite(v)) return '—';
-  const a = Math.abs(v);
-  if (a === 0) return `0 ${unit}`;
-  const table = [[1e9, 'G'], [1e6, 'M'], [1e3, 'k'], [1, ''], [1e-3, 'm'], [1e-6, 'μ'], [1e-9, 'n'], [1e-12, 'p'], [1e-15, 'f']];
-  for (const [f, p] of table) if (a >= f * 0.9995) {
-    const n = v / f;
-    // toPrecision would print 100 with 2 digits as "1.0e+2"; never show an exponent here
-    return `${Math.abs(n) >= 10 ** digits ? n.toFixed(0) : n.toPrecision(digits)} ${p}${unit}`;
-  }
-  return `${v.toExponential(2)} ${unit}`;
+function plates(g, s, r, x, y, wide, high) {
+  const { line, box, arrow } = g, half = wide * (0.16 + 0.34 * Math.sqrt(s.area / 1000)), open = high * (0.1 + 0.36 * (Math.log10(s.gap) + 1) / 2);
+  const top = y - open, low = y + open;
+  box(x - half, top, 2 * half, 2 * open, TINT[s.sheet], 0);
+  if (!r.spark) {
+    const lines = Math.min(16, Math.round(half / 60 * 9 * Math.sqrt((r.V / s.gap) / 400)));
+    for (let i = 0; i < lines && open > 9; i++) { const u = x - half + 2 * half * (i + 0.5) / lines; arrow(u, top + 7, u, low - 7, 'rgba(255,212,121,.75)', 1.4); }
+  } else line([[x - 4, top], [x + 7, y - open * 0.3], [x - 7, y + open * 0.2], [x + 4, low]], '#fff', 3.5);
+  box(x - half, top - 9, 2 * half, 9, '#d8485c', 2); box(x - half, low, 2 * half, 9, '#3f86e0', 2);
+  return { top: top - 5, low: low + 5 };
+}
+function meter({ dot, label }, x, y, letter, color) { dot(x, y, 15, '#12243a', color, 2); label(letter, x, y + 1, color, 'center', 15); }
+function battery({ line, label }, x, y, volts) {
+  line([[x - 13, y - 5], [x + 13, y - 5]], ink, 2.5); line([[x - 7, y + 5], [x + 7, y + 5]], ink, 4); label(volts + ' V', x + 19, y, ink, 'left', 15);
 }
 
-/** 4 significant figures without scientific notation (lab table). */
-function fmtNum(v) {
-  if (!Number.isFinite(v)) return '—';
-  if (v === 0) return '0';
-  const a = Math.abs(v);
-  if (a >= 1e4) return v.toFixed(0);
-  if (a < 1e-3) return v.toExponential(3);
-  return Number(v.toPrecision(4)).toString();
+function draw(g, s, r) {
+  const { w, h, line, dot, box, label } = g, left = 34, right = w - 34;
+  if (s.rc !== '1') {
+    const x = w / 2 + 14, y = h * 0.47, p = plates(g, s, r, x, y, w * 0.62, h * 0.78), on = s.battery === 'on', wire = on ? '#c98d4b' : '#47566b';
+    line([[x, p.top - 5], [x, h * 0.05], [left, h * 0.05], [left, y - 5]], wire, 2.5); line([[x, p.low + 5], [x, h * 0.92], [left, h * 0.92], [left, y + 5]], wire, 2.5);
+    if (on) battery(g, left, y, s.volts); else { box(left - 14, y - 24, 28, 48, '#10233a', 0); line([[left - 7, y - 24], [left + 9, y - 30]], faint, 2); line([[left - 7, y + 24], [left + 9, y + 30]], faint, 2); }
+    line([[x, h * 0.05], [right, h * 0.05], [right, h * 0.92], [x, h * 0.92]], '#8ea8c6', 1.5); meter(g, right, y, 'V', mint);
+    if (!on) label(T('battery taken off', 'baterai dilepas'), left - 10, h * 0.97, faint, 'left', 14);
+    return;
+  }
+  // Charging and discharging through a resistor: the circuit above, the recorder below.
+  const x = w * 0.66, y = h * 0.2, p = plates(g, s, r, x, y, w * 0.36, h * 0.2), topY = h * 0.05, lowY = h * 0.36, sw = [w * 0.24, topY];
+  line([[x, p.top - 5], [x, topY], [w * 0.5, topY]], '#c98d4b', 2.5); line([[x, p.low + 5], [x, lowY], [left, lowY], [left, y + 5]], '#c98d4b', 2.5); line([[left, y - 5], [left, topY], [w * 0.16, topY]], '#c98d4b', 2.5);
+  battery(g, left, y, s.volts); box(w * 0.36, topY - 7, w * 0.14, 14, gold, 3); label(s.resistor + ' MΩ', w * 0.43, topY + 20, gold, 'center', 14);
+  line([[w * 0.36, topY], sw], '#c98d4b', 2.5); line([sw, r.charging ? [w * 0.16, topY] : [w * 0.24, topY + 24]], ink, 3); dot(...sw, 4, ink); line([[w * 0.24, topY + 24], [w * 0.24, lowY]], '#c98d4b', 2.5);
+  label(r.charging ? T('charging', 'pengisian') : T('discharging', 'pengosongan'), w * 0.27, topY + 44, ink, 'left', 14);
+  line([[x, topY], [w - 40, topY], [w - 40, lowY], [x, lowY]], '#8ea8c6', 1.5); meter(g, w - 40, y, 'V', mint);
+  const l = 44, rr = w - 24, t0 = h * 0.49, b = h * 0.9, full = 2 * r.half, X = (t) => l + (rr - l) * t / full, most = Math.max(1, s.volts), Y = (v) => b - (b - t0) * v / most, [k, name] = unit(r.half);
+  for (let i = 0; i <= 10; i++) { const u = X(full * i / 10); line([[u, t0], [u, b]], grid, 1); if (i % 2 === 0) label(fmt(full * k * i / 10, full * k < 10 ? 1 : 0), u, b + 14, faint, 'center', 13); }
+  for (let i = 0; i <= 4; i++) { line([[l, Y(most * i / 4)], [rr, Y(most * i / 4)]], grid, 1); label(fmt(most * i / 4, most < 8 ? 1 : 0), l - 6, Y(most * i / 4), faint, 'right', 13); }
+  label('V', l - 6, t0 - 15, faint, 'right', 13); label(T('time', 'waktu') + ' (' + name + ')', rr, t0 - 13, faint, 'right', 13);
+  const pts = []; for (let i = 0; i <= 200; i++) { const t = r.t * i / 200; pts.push([X(t), Y(r.at(t))]); }
+  line(pts, mint, 2.5); dot(X(r.t), Y(r.V), 5, mint);
 }
 
-export function mount(rootEl) {
-  const canvasWrap = document.createElement('div');
-  rootEl.appendChild(canvasWrap);
-  const ctrlPanel = document.createElement('div');
-  ctrlPanel.className = 'sim-controls';
-  rootEl.appendChild(ctrlPanel);
-
-  const cv = createCanvas(canvasWrap, { aspect: 16 / 9 });
-  const T = (en, id) => (getLocale() === 'id' ? id : en);
-  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
-
-  const params = { A_cm2: 100, d_mm: 1.0, diel: 'air', V: 100, rc: false, logR: 6 };
-  // RC state: physical time t (s), capacitor voltage follows analytic solution from (Vstart, target)
-  const rc = { t: 0, Vstart: 0, target: 0, running: false, trace: [] };
-
-  const diel = () => DIELECTRICS.find((d) => d.id === params.diel) || DIELECTRICS[0];
-  function calc() {
-    const A = params.A_cm2 * 1e-4, d = params.d_mm * 1e-3, k = diel().k;
-    const C = k * EPS0 * A / Math.max(d, 1e-9);
-    const R = 10 ** params.logR;
-    const tau = R * C;
-    const Vc = params.rc ? rcVoltage() : params.V;
-    const Q = C * Vc, U = 0.5 * C * Vc * Vc, E = Vc / Math.max(d, 1e-9);
-    const I = params.rc ? (rc.target - Vc) / R : 0;
-    return { A, d, k, C, R, tau, Vc, Q, U, E, I };
-  }
-  function rcVoltage() {
-    const { tau } = tauOnly();
-    const x = tau > 0 ? rc.t / tau : 1e9;
-    return rc.target + (rc.Vstart - rc.target) * Math.exp(-Math.min(x, 700));
-  }
-  function tauOnly() {
-    const A = params.A_cm2 * 1e-4, d = params.d_mm * 1e-3, k = diel().k;
-    const C = k * EPS0 * A / Math.max(d, 1e-9);
-    return { C, tau: 10 ** params.logR * C };
-  }
-  function startRC(target) {
-    rc.Vstart = params.rc ? rcVoltage() : 0;
-    rc.target = target;
-    rc.t = 0;
-    rc.running = true;
-    rc.trace = [];
-  }
-  function resetRC() { rc.Vstart = 0; rc.target = 0; rc.t = 0; rc.running = false; rc.trace = []; }
-
-  function step(dt) {
-    if (!params.rc || !rc.running) return;
-    const { tau } = tauOnly();
-    rc.t += dt * tau;                       // one τ per real second
-    const Vc = rcVoltage();
-    rc.trace.push({ t: rc.t, V: Vc });
-    if (rc.trace.length > 1200) rc.trace.shift();
-    if (rc.t > 6.5 * tau) rc.running = false;
-  }
-
-  // ---- drawing -----------------------------------------------------------
-  function drawArrow(ctx, x0, y0, x1, y1, color, width = 1.5) {
-    const dx = x1 - x0, dy = y1 - y0, len = Math.hypot(dx, dy);
-    if (len < 2) return;
-    const ux = dx / len, uy = dy / len, hs = 6;
-    ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = width;
-    ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1 - ux * hs * 0.6, y1 - uy * hs * 0.6); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x1 - ux * hs - uy * hs * 0.5, y1 - uy * hs + ux * hs * 0.5);
-    ctx.lineTo(x1 - ux * hs + uy * hs * 0.5, y1 - uy * hs - ux * hs * 0.5); ctx.closePath(); ctx.fill();
-  }
-
-  function draw() {
-    const ctx = cv.ctx;
-    const W = cv.width, H = cv.height;
-    if (W < 10 || H < 10) return;
-    const c = calc();
-    const fs = clamp(W * 0.024, 10, 14);
-    const lh = fs * 1.4;
-    ctx.fillStyle = '#0b1220'; ctx.fillRect(0, 0, W, H);
-
-    // ---- left: capacitor side view --------------------------------------
-    const leftW = W * 0.54;
-    const cx = leftW * 0.5;
-    const plateW = leftW * (0.35 + 0.4 * (Math.sqrt(params.A_cm2) - Math.sqrt(10)) / (Math.sqrt(1000) - Math.sqrt(10)));
-    const gap = H * (0.08 + 0.3 * (Math.log10(params.d_mm) + 1) / 2);     // 0.1 mm → 0.08H, 10 mm → 0.38H
-    const plateT = clamp(H * 0.025, 6, 14);
-    const midY = H * 0.46;
-    const topY = midY - gap / 2 - plateT, botY = midY + gap / 2;
-    const x0 = cx - plateW / 2, x1 = cx + plateW / 2;
-
-    // dielectric
-    ctx.fillStyle = diel().color; ctx.fillRect(x0, topY + plateT, plateW, gap);
-    // field lines, density ∝ E
-    const nLines = clamp(Math.round(c.E / 2.5e4), 0, 40);
-    if (nLines > 0 && gap > 14) {
-      for (let i = 0; i < nLines; i++) {
-        const x = x0 + plateW * (i + 0.5) / nLines;
-        drawArrow(ctx, x, topY + plateT + 3, x, botY - 3, 'rgba(245,158,11,0.85)', 1.3);
-      }
-    }
-    // plates
-    const pos = c.Vc >= 0;
-    ctx.fillStyle = pos ? '#ef4444' : '#3b82f6'; ctx.fillRect(x0, topY, plateW, plateT);
-    ctx.fillStyle = pos ? '#3b82f6' : '#ef4444'; ctx.fillRect(x0, botY, plateW, plateT);
-    // charges: count ∝ Q (κ·E), capped
-    const nQ = clamp(Math.round(c.E / 2.5e4 * Math.min(c.k, 12)), 0, 60);
-    ctx.fillStyle = '#fff'; ctx.font = `bold ${Math.max(8, plateT * 0.9)}px system-ui, sans-serif`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    for (let i = 0; i < nQ; i++) {
-      const x = x0 + plateW * (i + 0.5) / nQ;
-      ctx.fillText('+', x, topY + plateT / 2 + 0.5);
-      ctx.fillText('−', x, botY + plateT / 2 + 0.5);
-    }
-    ctx.textBaseline = 'alphabetic';
-    // dimension labels
-    ctx.strokeStyle = 'rgba(148,163,184,0.7)'; ctx.lineWidth = 1; ctx.fillStyle = '#cbd5e1'; ctx.font = `${fs}px system-ui, sans-serif`;
-    ctx.beginPath(); ctx.moveTo(x0, topY - fs); ctx.lineTo(x1, topY - fs); ctx.moveTo(x0, topY - fs - 4); ctx.lineTo(x0, topY - fs + 4); ctx.moveTo(x1, topY - fs - 4); ctx.lineTo(x1, topY - fs + 4); ctx.stroke();
-    ctx.textAlign = 'center';
-    ctx.fillText(`A = ${params.A_cm2} cm²`, cx, topY - fs * 1.4);
-    const dx = x1 + fs * 0.9;
-    ctx.beginPath(); ctx.moveTo(dx, topY + plateT); ctx.lineTo(dx, botY); ctx.moveTo(dx - 4, topY + plateT); ctx.lineTo(dx + 4, topY + plateT); ctx.moveTo(dx - 4, botY); ctx.lineTo(dx + 4, botY); ctx.stroke();
-    ctx.textAlign = 'left';
-    ctx.fillText(`d = ${params.d_mm.toFixed(1)} mm`, dx + 6, midY + fs * 0.35);
-    ctx.fillStyle = '#94a3b8'; ctx.font = `${fs * 0.85}px system-ui, sans-serif`;
-    ctx.fillText(`κ = ${c.k}`, x0 + 6, botY - 6);
-    ctx.textAlign = 'right';
-    ctx.fillText(T('not to scale', 'tidak sesuai skala'), leftW - 8, H - 8);
-
-    // circuit wires: battery (and resistor) to the left of the plates
-    const wx = leftW * 0.08;
-    // battery half-height: never taller than the wire gap, so the symbol stays between the two wires
-    const bh = Math.min(H * 0.08, (botY - topY) / 2 - 2);
-    ctx.strokeStyle = '#94a3b8'; ctx.lineWidth = 2;
-    ctx.beginPath();
-    ctx.moveTo(x0, topY + plateT / 2); ctx.lineTo(wx, topY + plateT / 2); ctx.lineTo(wx, midY - bh);
-    ctx.moveTo(x0, botY + plateT / 2); ctx.lineTo(wx, botY + plateT / 2); ctx.lineTo(wx, midY + bh);
-    ctx.stroke();
-    // battery symbol
-    const bl = H * 0.028;
-    ctx.beginPath();
-    ctx.moveTo(wx - bl, midY - bh); ctx.lineTo(wx + bl, midY - bh);
-    ctx.moveTo(wx - bl * 0.5, midY - bh + 6); ctx.lineTo(wx + bl * 0.5, midY - bh + 6);
-    ctx.stroke();
-    ctx.fillStyle = '#e2e8f0'; ctx.textAlign = 'left'; ctx.font = `${fs * 0.9}px system-ui, sans-serif`;
-    ctx.fillText(`${params.rc ? 'V₀' : 'V'} = ${params.V} V`, wx + bl + 4, midY + fs * 0.35);
-    if (params.rc) {
-      // resistor zigzag on the top wire
-      const rx0 = wx + (x0 - wx) * 0.35, rx1 = wx + (x0 - wx) * 0.65, ry = topY + plateT / 2;
-      ctx.strokeStyle = '#0b1220'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(rx0, ry); ctx.lineTo(rx1, ry); ctx.stroke();
-      ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(rx0, ry);
-      const n = 6, seg = (rx1 - rx0) / n;
-      for (let i = 0; i < n; i++) ctx.lineTo(rx0 + seg * (i + 0.5), ry + (i % 2 ? 6 : -6));
-      ctx.lineTo(rx1, ry); ctx.stroke();
-      ctx.fillStyle = '#fbbf24'; ctx.textAlign = 'center';
-      ctx.fillText(`R = ${fmtSI(c.R, 'Ω', 3)}`, (rx0 + rx1) / 2, ry - 10);
-      // switch state / current arrow
-      if (rc.running && Math.abs(c.I) > 1e-15) {
-        const dir = c.I > 0 ? 1 : -1;
-        const ax = wx + (x0 - wx) * 0.85;
-        drawArrow(ctx, ax - dir * 12, ry + 12, ax + dir * 12, ry + 12, '#22c55e', 2);
-        ctx.fillStyle = '#22c55e'; ctx.textAlign = 'right';
-        ctx.fillText(`I = ${fmtSI(c.I, 'A')}`, x0 - 6, ry + 12 + fs);
-      }
-    } else {
-      // gap between battery and the lower wire (the "connected" state is implied)
-      ctx.fillStyle = '#94a3b8'; ctx.textAlign = 'left';
-    }
-    ctx.lineWidth = 1;
-
-    // ---- right: readouts and graph ----------------------------------------
-    const rx = leftW + W * 0.03, rw = W - rx - W * 0.03;
-    ctx.textAlign = 'left'; ctx.font = `${fs}px system-ui, sans-serif`;
-    let ty = lh;
-    const line = (txt, color = '#e2e8f0') => { ctx.fillStyle = color; ctx.fillText(txt, rx, ty); ty += lh; };
-    line(`C = κε₀A/d = ${fmtSI(c.C, 'F')}`, '#fbbf24');
-    const narrow = rw < 330;
-    if (narrow) { line(`ε₀ = 8.85×10⁻¹² F/m`, '#94a3b8'); line(`A = ${c.A.toExponential(2)} m², d = ${c.d.toExponential(1)} m`, '#94a3b8'); }
-    else line(`ε₀ = 8.85×10⁻¹² F/m, A = ${c.A.toExponential(2)} m², d = ${c.d.toExponential(1)} m`, '#94a3b8');
-    line(`Q = CV = ${fmtSI(c.Q, 'C')}`);
-    line(`E = V/d = ${fmtSI(c.E, 'V/m')}` + (c.E > E_BREAK_AIR && params.diel === 'air' ? '  ' + T('⚠ air breaks down!', '⚠ udara tembus!') : ''), c.E > E_BREAK_AIR && params.diel === 'air' ? '#ef4444' : '#e2e8f0');
-    line(`U = ½CV² = ${fmtSI(c.U, 'J')}`);
-    if (params.rc) {
-      if (narrow) { line(`τ = RC = ${fmtSI(c.tau, 's')}`, '#38bdf8'); line(`V_C = ${c.Vc.toFixed(2)} V   t = ${fmtSI(rc.t, 's')}`, '#38bdf8'); }
-      else line(`τ = RC = ${fmtSI(c.tau, 's')}   V_C = ${c.Vc.toFixed(2)} V   t = ${fmtSI(rc.t, 's')}`, '#38bdf8');
-      // graph
-      const gx = rx, gy = ty + fs * 0.6, gw = rw, gh = H - gy - fs * 2.6;
-      if (gh > 30) drawGraph(ctx, c, gx, gy, gw, gh, fs);
-    } else {
-      // energy bar relative to 1 mJ log scale? show simple bars: C, Q, U as log bars with values
-      const gx = rx, gy = ty + fs * 0.8, gw = rw;
-      ctx.fillStyle = '#94a3b8'; ctx.font = `${fs * 0.9}px system-ui, sans-serif`;
-      ctx.fillText(T('Stored energy (log scale, 1 pJ … 1 J)', 'Energi tersimpan (skala log, 1 pJ … 1 J)'), gx, gy);
-      const frac = clamp((Math.log10(Math.max(c.U, 1e-13)) + 12) / 12, 0, 1);
-      ctx.fillStyle = '#1e293b'; ctx.fillRect(gx, gy + 8, gw, fs * 1.1);
-      ctx.fillStyle = '#22c55e'; ctx.fillRect(gx, gy + 8, gw * frac, fs * 1.1);
-      ctx.fillStyle = '#e2e8f0'; ctx.fillText(fmtSI(c.U, 'J'), gx + 4, gy + 8 + fs * 0.85);
-      let yy = gy + fs * 3.2;
-      ctx.fillStyle = '#94a3b8';
-      const notes = [
-        T('• Double A → C doubles. Halve d → C doubles.', '• Gandakan A → C dua kali. Perkecil d setengah → C dua kali.'),
-        T('• Dielectric κ → C and Q grow ×κ; E = V/d unchanged.', '• Dielektrik κ → C dan Q naik ×κ; E = V/d tetap.'),
-        T('• Double V → Q doubles, U quadruples.', '• Gandakan V → Q dua kali, U empat kali.'),
-        T('• Field-line count ∝ E; ± count ∝ Q.', '• Jumlah garis medan ∝ E; jumlah ± ∝ Q.'),
-      ];
-      for (const n of notes) { if (yy < H - fs) ctx.fillText(n, gx, yy); yy += lh; }
-    }
-    ctx.textAlign = 'left';
-  }
-
-  function drawGraph(ctx, c, gx, gy, gw, gh, fs) {
-    const tau = c.tau, tMax = 6 * tau, Vmax = Math.max(params.V, rc.Vstart, 1);
-    const X = (t) => gx + clamp(t / tMax, 0, 1) * gw;
-    const Y = (V) => gy + gh - clamp(V / Vmax, 0, 1.05) * gh;
-    ctx.strokeStyle = 'rgba(148,163,184,0.6)'; ctx.lineWidth = 1;
-    ctx.beginPath(); ctx.moveTo(gx, gy); ctx.lineTo(gx, gy + gh); ctx.lineTo(gx + gw, gy + gh); ctx.stroke();
-    ctx.fillStyle = '#94a3b8'; ctx.font = `${fs * 0.8}px system-ui, sans-serif`; ctx.textAlign = 'center';
-    for (let i = 0; i <= 6; i++) { const x = X(i * tau); ctx.beginPath(); ctx.moveTo(x, gy + gh); ctx.lineTo(x, gy + gh + 4); ctx.stroke(); ctx.fillText(i === 0 ? '0' : `${i}τ`, x, gy + gh + fs); }
-    ctx.textAlign = 'left';
-    ctx.fillText(`V (V)   ${T('t axis in units of τ', 'sumbu t dalam satuan τ')} = ${fmtSI(tau, 's')}`, gx + 4, gy - 4);
-    // V0 line and 63% marker
-    ctx.setLineDash([4, 4]); ctx.strokeStyle = 'rgba(148,163,184,0.5)';
-    ctx.beginPath(); ctx.moveTo(gx, Y(params.V)); ctx.lineTo(gx + gw, Y(params.V)); ctx.stroke();
-    const V63 = rc.target + (rc.Vstart - rc.target) * Math.exp(-1);
-    ctx.strokeStyle = 'rgba(56,189,248,0.7)';
-    ctx.beginPath(); ctx.moveTo(X(tau), gy + gh); ctx.lineTo(X(tau), Y(V63)); ctx.lineTo(gx, Y(V63)); ctx.stroke();
-    ctx.setLineDash([]);
-    ctx.fillStyle = '#38bdf8'; ctx.textAlign = 'left';
-    ctx.fillText(`${rc.target > rc.Vstart ? '63%' : '37%'}: ${V63.toFixed(1)} V`, X(tau) + 4, Y(V63) - 3);
-    ctx.fillStyle = '#94a3b8'; ctx.textAlign = 'right'; ctx.fillText(`V₀ = ${params.V} V`, gx + gw - 2, Y(params.V) - 3);
-    // theoretical curve for the current run
-    if (rc.trace.length || rc.running) {
-      ctx.strokeStyle = 'rgba(251,191,36,0.4)'; ctx.lineWidth = 1; ctx.beginPath();
-      for (let i = 0; i <= 100; i++) { const t = tMax * i / 100; const V = rc.target + (rc.Vstart - rc.target) * Math.exp(-t / Math.max(tau, 1e-30)); i ? ctx.lineTo(X(t), Y(V)) : ctx.moveTo(X(t), Y(V)); }
-      ctx.stroke();
-    }
-    // live trace
-    if (rc.trace.length > 1) {
-      ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 2.5; ctx.beginPath();
-      rc.trace.forEach((p, i) => { i ? ctx.lineTo(X(p.t), Y(p.V)) : ctx.moveTo(X(p.t), Y(p.V)); });
-      ctx.stroke();
-      const last = rc.trace[rc.trace.length - 1];
-      ctx.fillStyle = '#fbbf24'; ctx.beginPath(); ctx.arc(X(last.t), Y(last.V), 4, 0, Math.PI * 2); ctx.fill();
-    } else {
-      ctx.fillStyle = '#64748b'; ctx.textAlign = 'center'; ctx.font = `${fs * 0.9}px system-ui, sans-serif`;
-      ctx.fillText(T('Press Charge to start', 'Tekan Charge untuk mulai'), gx + gw / 2, gy + gh / 2);
-    }
-    ctx.textAlign = 'left';
-  }
-
-  // ---- controls ----------------------------------------------------------
-  const aS = slider({ label: 'Plate area A (cm²)', key: 'area-cm2', min: 10, max: 1000, step: 10, value: params.A_cm2, onInput: (v) => { params.A_cm2 = v; } });
-  const dS = slider({ label: 'Gap d (mm)', key: 'gap-mm', min: 0.1, max: 10, step: 0.1, value: params.d_mm, format: (v) => v.toFixed(1), onInput: (v) => { params.d_mm = v; } });
-  const kSel = select({
-    label: 'Dielectric', key: 'dielectric', value: params.diel,
-    options: DIELECTRICS.map((d) => ({ value: d.id, label: d.label[getLocale() === 'id' ? 'id' : 'en'] })),
-    onChange: (v) => { params.diel = v; },
-  });
-  const vS = slider({ label: 'Battery V (V)', key: 'volts', min: 0, max: 400, step: 1, value: params.V, onInput: (v) => { params.V = v; if (params.rc && rc.running && rc.target > 0) startRC(v); } });
-  const rcT = toggle({ label: 'RC charging mode', key: 'rc', value: false, onChange: (v) => { params.rc = v; rcRow.style.display = v ? '' : 'none'; rS.el.style.display = v ? '' : 'none'; resetRC(); } });
-  const rS = slider({ label: 'Resistor R', key: 'log-r', min: 3, max: 8, step: 0.1, value: params.logR, format: (v) => fmtSI(10 ** v, 'Ω', 2), onInput: (v) => { params.logR = v; } });
-  const chargeB = button({ label: 'Charge', primary: true, onClick: () => { if (params.rc) startRC(params.V); } });
-  const dischargeB = button({ label: 'Discharge', onClick: () => { if (params.rc) startRC(0); } });
-  const resetB = button({ label: 'Reset', onClick: resetRC });
-  const rcRow = row(chargeB, dischargeB, resetB);
-  rcRow.style.display = 'none'; rS.el.style.display = 'none';
-  ctrlPanel.append(aS.el, dS.el, kSel.el, vS.el, row(rcT), rS.el, rcRow);
-
-  const lab = labPanel({
-    title: 'Capacitor lab — what sets C?',
-    filename: 'capacitor-data.csv',
-    columns: [
-      { key: 'A', label: 'A (cm²)', format: (v) => v.toFixed(0) },
-      { key: 'd', label: 'd (mm)', format: (v) => v.toFixed(1) },
-      { key: 'k', label: 'κ', format: (v) => v.toFixed(1) },
-      { key: 'V', label: 'V (V)', format: (v) => v.toFixed(0) },
-      { key: 'C', label: 'C (pF)', format: fmtNum },
-      { key: 'Q', label: 'Q (nC)', format: fmtNum },
-      { key: 'U', label: 'U (μJ)', format: fmtNum },
-      { key: 'tau', label: 'τ = RC (μs)', format: fmtNum },
+export function mount(root) {
+  const still = { visible: (s) => s.rc !== '1' };
+  return experiment(root, {
+    id: 'capacitor', model: capacitor, draw,
+    fields: [
+      choice('rc', L('Experiment', 'Percobaan'), { 0: L('Charge and voltage', 'Muatan dan tegangan'), 1: L('Charging through a resistor', 'Pengisian lewat resistor') }),
+      { ...choice('battery', L('Battery', 'Baterai'), { on: L('Connected', 'Terhubung'), off: L('Taken off after charging', 'Dilepas setelah pengisian') }), ...still },
+      range('volts', L('Battery voltage (V)', 'Tegangan baterai (V)'), 0, 400, 1, 100, 'V'),
+      { ...range('area', L('Plate area (cm²)', 'Luas keping (cm²)'), 10, 1000, 10, 100, 'cm²'), paramKey: 'area-cm2' },
+      { ...range('gap', L('Gap between the plates (mm)', 'Celah antarkeping (mm)'), 0.1, 10, 0.1, 1), paramKey: 'gap-mm', format: (v) => fmt(v, 1) + ' mm' },
+      { ...choice('sheet', L('Between the plates', 'Di antara keping'), SHEET), paramKey: 'dielectric' },
+      { ...range('resistor', L('Resistor (MΩ)', 'Resistor (MΩ)'), 1, 20, 1, 1, 'MΩ'), visible: (s) => s.rc === '1' },
     ],
-    procedure: [
-      'Air, d = 1.0 mm, V = 100 V. Record C at A = 100, 200, 400 and 800 cm². Is C ∝ A?',
-      'A = 200 cm². Record C at d = 0.5, 1.0, 2.0 and 4.0 mm. Is C ∝ 1/d?',
-      'A = 200 cm², d = 1.0 mm. Record for air, paper, glass and water. Divide each C by the air value: do you get κ?',
-      'Keep one capacitor and record at V = 50, 100, 200 V. How do Q and U scale with V?',
-      'Switch on RC mode with R = 1 MΩ. Record τ for two different capacitors and check τ = R × C.',
-    ],
-    predict: 'If you double the plate area AND double the gap, what happens to C? What happens to the stored energy if you double only V?',
-    source: () => {
-      const c = calc();
-      if (!Number.isFinite(c.C)) return null;
-      return { A: params.A_cm2, d: params.d_mm, k: c.k, V: params.V, C: c.C * 1e12, Q: c.C * params.V * 1e9, U: 0.5 * c.C * params.V * params.V * 1e6, tau: c.tau * 1e6 };
+    timeline: { seconds: 9, initial: 0, keep: ['volts', 'area', 'gap', 'sheet', 'resistor'], visible: (s) => s.rc === '1', label: L('Time', 'Waktu') },
+    describe: (s, r) => {
+      const now = [T('Voltmeter', 'Voltmeter') + ': ' + (r.spark ? '–' : fmt(r.V, 1) + ' V'), mint], q = [T('Charge on each plate', 'Muatan tiap keping') + ': ' + (r.spark ? '–' : sig(r.Q * 1e9) + ' nC'), gold];
+      if (r.spark) return [[T('A spark jumps: the air conducts', 'Bunga api melompat: udara menghantarkan'), rose], now, q];
+      if (s.rc !== '1') return [now, q];
+      const [k, name] = unit(r.half); return [[T('Time', 'Waktu') + ': ' + sig(r.t * k) + ' ' + name, ink], now, q];
+    },
+    note: (s) => s.rc === '1' ? L('The switch changes over halfway through the film. The scale of the time axis follows the resistor and the plates, so read the numbers. The voltmeter takes no current.', 'Sakelar berpindah di tengah film. Skala sumbu waktu mengikuti resistor dan keping, jadi baca angkanya. Voltmeter tidak menarik arus.')
+      : s.battery === 'off' ? L('The plates were charged with an area of 100 cm², a gap of 1.0 mm and air. Then the battery was taken off, and only then the plates were changed. The voltmeter takes no charge.', 'Keping diisi dengan luas 100 cm², celah 1,0 mm, dan udara. Lalu baterai dilepas, dan baru setelah itu keping diubah. Voltmeter tidak mengambil muatan.')
+        : L('The sheet fills the whole gap. The gap is drawn much larger than it is. Relative permittivity: air 1.0, polythene 2.3, paper 3.7, glass 6.0, pure water 80.', 'Lembar mengisi seluruh celah. Celah digambar jauh lebih besar daripada aslinya. Permitivitas relatif: udara 1,0; polietilena 2,3; kertas 3,7; kaca 6,0; air murni 80.'),
+    lab: {
+      title: L('How much charge do the plates hold?', 'Berapa muatan yang ditampung keping?'),
+      predict: L('The battery stays connected and you halve the gap. What happens to the charge? What if you had taken the battery off first?', 'Baterai tetap terhubung dan celahnya kamu jadikan setengah. Apa yang terjadi pada muatan? Bagaimana jika baterainya dilepas dahulu?'),
+      procedure: [
+        L('Connected, 100 cm², 1.0 mm, air. Record at 100, 200 and 300 V. Divide each charge by its voltage.', 'Terhubung, 100 cm², 1,0 mm, udara. Catat pada 100, 200, dan 300 V. Bagi tiap muatan dengan tegangannya.'),
+        L('Go back to 100 V. Record for 200 cm², then for 100 cm² with gaps of 0.5 and 2.0 mm.', 'Kembali ke 100 V. Catat untuk 200 cm², lalu untuk 100 cm² dengan celah 0,5 dan 2,0 mm.'),
+        L('Set 1.0 mm. Put in the unknown sheet and record. Compare with air and name the material.', 'Atur 1,0 mm. Masukkan lembar tak dikenal dan catat. Bandingkan dengan udara dan sebutkan bahannya.'),
+        L('Take the battery off. Record with air at 1.0, 2.0 and 4.0 mm. What stays the same now?', 'Lepas baterainya. Catat dengan udara pada 1,0; 2,0; dan 4,0 mm. Apa yang sekarang tetap?'),
+        L('Charging through a resistor, 100 V. Find the time at which the voltmeter shows 50 V, for 1 MΩ, for 2 MΩ, and for 1 MΩ with 200 cm².', 'Pengisian lewat resistor, 100 V. Cari waktu saat voltmeter menunjukkan 50 V, untuk 1 MΩ, untuk 2 MΩ, dan untuk 1 MΩ dengan 200 cm².'),
+      ],
+      columns: [
+        { ...column('case', L('Experiment', 'Percobaan')), format: String }, column('area', L('Area (cm²)', 'Luas (cm²)'), 0), column('gap', L('Gap (mm)', 'Celah (mm)'), 1), { ...column('sheet', L('Between', 'Di antara')), format: String },
+        column('V', L('Voltmeter (V)', 'Voltmeter (V)'), 1), column('Q', L('Charge (nC)', 'Muatan (nC)'), 2), column('time', L('Time (μs)', 'Waktu (μs)'), 1),
+      ],
+      graph: { x: 'V', y: 'Q' },
+      measure: (s, r) => ({
+        case: s.rc === '1' ? s.resistor + ' MΩ, ' + (r.charging ? T('charging', 'pengisian') : T('discharging', 'pengosongan')) : r.spark ? T('spark', 'bunga api') : s.battery === 'on' ? T('connected', 'terhubung') : T('battery off', 'baterai dilepas'),
+        area: s.area, gap: s.gap, sheet: s.sheet === 'unknown' ? '?' : T(SHEET[s.sheet].en, SHEET[s.sheet].id).toLowerCase(), V: r.spark ? '–' : r.V, Q: r.spark ? '–' : r.Q * 1e9, time: s.rc === '1' ? r.t * 1e6 : '–',
+      }),
+      conclude: L('What decides how much charge the plates hold for each volt? What stays fixed with the battery connected, and what with the battery off? What decides how fast they charge?', 'Apa yang menentukan banyaknya muatan pada keping untuk setiap volt? Apa yang tetap saat baterai terhubung, dan apa saat baterai dilepas? Apa yang menentukan seberapa cepat pengisiannya?'),
     },
   });
-  ctrlPanel.appendChild(lab.el);
-
-  const animator = loop((dt) => { step(dt); draw(); });
-  animator.start();
-  return () => { animator.stop(); cv.destroy(); };
 }
