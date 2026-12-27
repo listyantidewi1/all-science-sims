@@ -1,6 +1,6 @@
 # All-Science Sims — working hand-off
 
-> **Start here, 27 December 2026 WIB** — Drafts #19 and #20 reached main in #21. The work continues on claude/project-thread-y0zzgo, with one pull request to main per batch. Continue there, not on the older branches. Read the last entries of this file and [the roadmap](docs/learning-roadmap.md), and check the live refs before editing. Do not merge or publish without Dewi.
+> **Start here, 28 December 2026 WIB** — Go to [Current state and next action](#current-state-and-next-action--28-december-2026-wib) at the end of this file, then read [the roadmap](docs/learning-roadmap.md). Work goes on claude/project-thread-y0zzgo, with one pull request to main per batch; do not continue on older branches. Check the live refs and open pull requests before editing. Do not merge or publish without Dewi.
 
 This is the living hand-off for Dewi (project owner) and any assistant who takes over. Update it **on the working branch after each small task, test attempt, discovered blocker, and change of direction**. Include the branch/base, files changed, actual commands and results (including failed attempts), decisions, and the next concrete action. Preserve older entries; do not assert an unrun test passed. If a task is interrupted, leave the current work and a clear stopping point here.
 
@@ -593,3 +593,16 @@ Dewi warned that other agents might be working on this repo simultaneously and a
 6. Chosen examples, not measured values: growth of 1 mm per hour and the thickness of shoot and root, the auxin of half a dark tip (60 µg/L), full doubling in PCR and its limit, the family, valleys A and B. The speed formula is used a little beyond the measured gels for 2 % agarose. The exact base change at codon 15 (TGG to TAG) is the usual one, not stated in the source.
 7. Old links: light angle and chamber rotation, base position 1 to 30, the suspects, and population size and fitness up to 2 are gone. The lab tables have new storage names.
 8. Checked in tests/biology-measured-labs-4.spec.js. Counts: 201 complete, 97 labs without quiz or notes, 109 without a lab. Biology 34, 6, 11.
+9. Result: `npx vite build`, then the shared, numbers and lab tests for biology (142 passed) and every other spec file (479 passed), 621 in all, none failed. `node scripts/validate-learn.mjs` says all good. `node scripts/audit-phone.mjs` on the four labs: no sideways scrolling at 360 px in either language.
+
+## Current state and next action • 28 December 2026 WIB
+
+Replace this section when the state changes; keep the batch entries above.
+
+1. **Merged**: pull requests 21 to 31. Biology batch 4 is on main.
+2. **In progress**: biology batch 5, Neuron Action Potential and Epidemic on a Network, on claude/project-thread-y0zzgo; its pull request follows when the tests pass. Action potential moves to the Hodgkin-Huxley equations at 6.3 °C (threshold, second pulse, sodium outside, two substances, steady current). The epidemic moves to numbered, repeatable villages of 200 people with four patterns of contact and three ways to share out vaccine.
+3. **On hold**: Immune Response, Menstrual Cycle, Blood Glucose, Reflex Arc. The assistant's safety filter stopped the work on them without giving a reason. The labs on the site are unchanged. Unfinished draft models exist outside the repository, in the project files (`patches/bio-batch-4-models-wip.patch`). Do not try to get around the filter; ask Dewi how to go on.
+4. **Next, in this order** (approved by Dewi on 27 December): Earth and space 7, Computer science 18, Data science 12, Social science 6, Mathematics 13, Finance 8, Engineering 8, Music 2, Climate 6, Psychology 6, Cognitive science 5. Lowest grades first, about four labs per pull request. `node scripts/learning-queue.mjs <subject>` lists them. After that, investigations for the 109 lessons without a lab.
+5. **How a batch is done**: read the old lab and lesson; check the science against published sources; rebuild with `model.js` and `src/lib/experiment.js`; add an unknown to find, three tasks, a quiz of three questions and teacher notes in English and Indonesian; write a spec such as `tests/biology-measured-labs-4.spec.js`; update CHANGELOG, this file and the roadmap counts.
+6. **Tests in a container**: `export PW_CHROMIUM_PATH=/opt/pw-browsers/chromium`, `npx vite build`, then Playwright. GitHub Actions does not start because of the account's billing lock, so every pull request shows a red check. Only Dewi can unlock billing.
+7. **Still open for people**: review by subject teachers and pupils, and a check on real phones. Only copper sulfate's absorption strength and four peak widths (chemistry batch 7), and the values named as chosen or unconfirmed in the biology entries, are without a published source.
