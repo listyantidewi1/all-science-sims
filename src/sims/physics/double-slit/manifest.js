@@ -3,8 +3,8 @@ export default {
   subject: 'physics',
   title: { en: "Young's Double Slit", id: 'Celah Ganda Young' },
   description: {
-    en: 'Shine monochromatic light of a chosen wavelength through two narrow slits and watch the interference fringes build up on a screen, column by column, from the real intensity formula. Change the slit separation d, the wavelength λ, the screen distance L and the slit width, then drag two markers along the screen to measure the fringe spacing and compare it with Δy = λL/d. A white-light option overlays every colour of the spectrum.',
-    id: 'Sinari dua celah sempit dengan cahaya monokromatik berpanjang gelombang pilihanmu dan amati pola interferensi yang terbentuk di layar, kolom demi kolom, dari rumus intensitas sesungguhnya. Ubah jarak antar celah d, panjang gelombang λ, jarak layar L, dan lebar celah, lalu geser dua penanda di sepanjang layar untuk mengukur jarak antar pita terang dan membandingkannya dengan Δy = λL/d. Pilihan cahaya putih menumpangkan semua warna spektrum.',
+    en: 'Shine light of one colour through two narrow slits and measure the distance between the bright fringes with two markers. Change the slits, the colour and the distance to the screen, and work out the wavelength of the light from your measurements.',
+    id: 'Lewatkan cahaya satu warna melalui dua celah sempit, lalu ukur jarak antarpita terang dengan dua penanda. Ubah celah, warna, dan jarak layar, lalu hitung panjang gelombang cahaya dari hasil ukurmu.',
   },
   topics: ['light', 'interference', 'diffraction', 'wave optics'],
   grade: [11, 12],

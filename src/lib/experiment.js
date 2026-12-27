@@ -55,14 +55,16 @@ function drawing(ctx, w, h) {
 // `limit(state, key)` keeps two controls consistent: it returns the values to change after `key` has moved.
 // `drag` makes a part of the picture movable: `handle(state, result, w, h)` gives { x, y, label } or nothing, and
 // `move(x, y, state, w, h)` the new values. They go through the controls, so the range and step stay the same.
-export function experiment(root, { id, fields, model, draw, describe, note, lab, timeline, limit, drag }) {
+// `live: true` is for a flow that never ends: `draw` gets the seconds that have passed as its fourth argument, and there is a
+// Pause button. With reduced motion it starts as a still picture.
+export function experiment(root, { id, fields, model, draw, describe, note, lab, timeline, live, limit, drag }) {
   const picture=document.createElement('div'), controls=document.createElement('div');
   controls.className='sim-controls'; root.append(picture,controls);
   const cv=createCanvas(picture,{aspect: width => Math.min(1.56, width/380)});
   cv.canvas.setAttribute('role','img');
   const state=Object.fromEntries(fields.map(f=>[f.key,f.value]));
   let dirty=true, lastSize=-1, playing=false, time=timeline?.initial ?? 0;
-  let scrub, play;
+  let scrub, play, beat=2;
   const pause=()=>{ playing=false; if (play) play.label=L('Play','Putar'); };
   const seek=v=>{ time=v; if (scrub) scrub.value=v; dirty=true; };
   const inputs=fields.map(field=>{
@@ -84,6 +86,12 @@ export function experiment(root, { id, fields, model, draw, describe, note, lab,
       playing=true; play.label=L('Pause','Jeda');
     }});
     controls.append(row(play,button({label:L('Rewind','Kembali ke awal'),onClick:()=>{pause();seek(0);}})),scrub.el);
+  }
+  if (live) {
+    playing=!window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const text=()=>playing?L('Pause','Jeda'):L('Play','Putar');
+    play=button({label:text(),onClick:()=>{ playing=!playing; play.label=text(); }});
+    controls.append(row(play));
   }
   for (const input of inputs) controls.append(input.el);
   const hint=document.createElement('p');
@@ -109,18 +117,20 @@ export function experiment(root, { id, fields, model, draw, describe, note, lab,
     bg.addColorStop(0,'#11263e'); bg.addColorStop(1,'#091321');
     ctx.fillStyle=bg; ctx.fillRect(0,0,w,h); ctx.lineCap='round'; ctx.lineJoin='round';
     fields.forEach((field,i)=>{ if (field.visible) inputs[i].el.style.display=field.visible(state)?'':'none'; });
-    draw(drawing(ctx,w,h),state,result);
+    draw(drawing(ctx,w,h),state,result,beat);
     ctx.restore();
-    const lines=describe(state,result);
-    hint.textContent=tr(typeof note==='function'?note(state):note);
-    cv.canvas.setAttribute('aria-label',[tr(lab.title),...lines.map(l=>l[0])].join('. '));
+    const lines=describe(state,result), name=[tr(lab.title),...lines.map(l=>l[0])].join('. ');
+    const text=tr(typeof note==='function'?note(state):note);
+    if (hint.textContent!==text) hint.textContent=text;
+    if (cv.canvas.getAttribute('aria-label')!==name) cv.canvas.setAttribute('aria-label',name);
     cv.readout(0,0,1500,lines.length*24);
     ctx.textAlign='left'; ctx.font='600 15px system-ui';
     lines.forEach(([s,color=ink],i)=>{ctx.fillStyle=color;ctx.fillText(s,4,15+i*24);});
     dirty=false; lastSize=cv.resizes;
   }
   const clock=loop(dt=>{
-    if (playing) {
+    if (playing && live) { beat+=dt; dirty=true; }
+    else if (playing) {
       const seconds=typeof timeline.seconds==='function'?timeline.seconds(state):timeline.seconds;
       seek(Math.min(100,time+100*dt/seconds));
       if (time===100) pause();

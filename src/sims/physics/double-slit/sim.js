@@ -2,7 +2,7 @@ import { createCanvas, loop } from '../../../lib/canvas.js';
 import { slider, toggle, row } from '../../../lib/controls.js';
 import { dragHandle } from '../../../lib/handle.js';
 import { labPanel } from '../../../lib/lab.js';
-import { getLocale } from '../../../i18n/index.js';
+import { num, tr } from '../../../i18n/index.js';
 
 // Approximate visible-spectrum colour for a wavelength in nm (0..1 channels).
 function wavelengthToRGB(l) {
@@ -30,7 +30,7 @@ export function mount(rootEl) {
   rootEl.appendChild(ctrlPanel);
 
   const cv = createCanvas(canvasWrap, { aspect: 16 / 9 });
-  const T = (en, id) => (getLocale() === 'id' ? id : en);
+  const T = (en, id) => tr({ en, id });
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 
   const p = {
@@ -43,7 +43,7 @@ export function mount(rootEl) {
     span: 20,      // mm of screen shown
     fringes: 1,    // fringes between the markers
   };
-  const markers = { A: 0, B: 1.1 }; // mm: central and first bright fringe at the default settings
+  const markers = { A: -3, B: 3 }; // mm, for the student to move
   let dirty = true;
   let cache = { W: 0, canvas: null, I: null };
 
@@ -61,8 +61,7 @@ export function mount(rootEl) {
     const beta = (Math.PI * aM * yM) / (lamM * L);
     return Math.abs(beta) < 1e-9 ? 1 : (Math.sin(beta) / beta) ** 2;
   }
-  const spacingMM = () => ((p.lambda * 1e-9 * p.L) / (p.d * 1e-3)) * 1e3;
-  const measuredMM = () => Math.abs(markers.B - markers.A) / Math.max(1, p.fringes);
+  const measuredMM = () => Math.abs(markers.B - markers.A) / p.fringes;
 
   // screen geometry (CSS px)
   const geo = () => {
@@ -130,13 +129,11 @@ export function mount(rootEl) {
     const narrow = W < 560;
     const lamTxt = p.white ? (narrow ? T('white', 'putih') : T('white light 400–700 nm', 'cahaya putih 400–700 nm')) : `λ = ${p.lambda} nm`;
     const sep = narrow ? '  ' : '    ';
-    ctx.fillText(`d = ${p.d.toFixed(2)} mm${sep}${lamTxt}${sep}L = ${p.L.toFixed(2)} m` + (narrow ? '' : `${sep}a = ${p.a} μm`), W * 0.03, H * 0.115);
+    ctx.fillText(`d = ${num(p.d, 2)} mm${sep}${lamTxt}${sep}L = ${num(p.L, 2)} m` + (narrow ? '' : `${sep}a = ${p.a} μm`), W * 0.03, H * 0.115);
     ctx.textAlign = 'right';
-    ctx.fillStyle = '#fbbf24'; ctx.font = font(fs * 0.95, true);
-    ctx.fillText(`Δy = λL/d = ${spacingMM().toFixed(3)} mm`, W * 0.97, H * 0.065);
     ctx.fillStyle = '#60a5fa'; ctx.font = font(fs * 0.9);
     const meas = measuredMM();
-    ctx.fillText(narrow ? `|B − A|/${p.fringes} = ${meas.toFixed(3)} mm` : T(`markers: |B − A| / ${p.fringes} = ${meas.toFixed(3)} mm`, `penanda: |B − A| / ${p.fringes} = ${meas.toFixed(3)} mm`), W * 0.97, H * 0.115);
+    ctx.fillText(narrow ? `|B − A|/${p.fringes} = ${num(meas, 2)} mm` : T(`markers: |B − A| / ${p.fringes} = ${num(meas, 2)} mm`, `penanda: |B − A| / ${p.fringes} = ${num(meas, 2)} mm`), W * 0.97, H * 0.115);
     ctx.textAlign = 'left';
 
     // screen strip
@@ -181,7 +178,7 @@ export function mount(rootEl) {
       ctx.stroke();
     }
     ctx.fillStyle = '#94a3b8'; ctx.font = font(fs * 0.7);
-    ctx.fillText(p.white ? T('I(y), averaged over colours', 'I(y), rata-rata semua warna') : 'I(y) = I₀·cos²(πdy/λL)·[sin β/β]²', x0 + 4, g.graphTop + fs * 0.8);
+    ctx.fillText(p.white ? T('I(y), averaged over colours', 'I(y), rata-rata semua warna') : T('brightness', 'kecerahan'), x0 + 4, g.graphTop + fs * 0.8);
 
     // ruler
     const ry = g.rulerY;
@@ -193,7 +190,7 @@ export function mount(rootEl) {
     for (let mm = -Math.floor(half / stepMm) * stepMm; mm <= half + 1e-9; mm += stepMm) {
       const x = mmToX(mm);
       ctx.beginPath(); ctx.moveTo(x, ry); ctx.lineTo(x, ry + 8); ctx.stroke();
-      ctx.fillText(Math.abs(mm) < 1e-9 ? '0' : mm.toFixed(stepMm < 1 ? 1 : 0), x, ry + fs * 1.3);
+      ctx.fillText(Math.abs(mm) < 1e-9 ? '0' : num(mm, stepMm < 1 ? 1 : 0), x, ry + fs * 1.3);
     }
     const sub = stepMm / 5;
     for (let mm = -Math.floor(half / sub) * sub; mm <= half + 1e-9; mm += sub) {
@@ -217,7 +214,7 @@ export function mount(rootEl) {
       ctx.fillStyle = colr; ctx.font = font(fs * 0.7);
       const isLeft = markers[id] < markers[id === 'A' ? 'B' : 'A'] || (markers.A === markers.B && id === 'A');
       ctx.textAlign = isLeft ? 'right' : 'left';
-      ctx.fillText(`${markers[id].toFixed(2)} mm`, x + (isLeft ? mr : -mr), ry + mr * 1.6 + fs * 0.9);
+      ctx.fillText(`${num(markers[id], 2)} mm`, x + (isLeft ? mr : -mr), ry + fs * 1.3 + Math.max(fs, 12) * 1.2);
     }
     ctx.textAlign = 'left';
   }
@@ -236,42 +233,48 @@ export function mount(rootEl) {
       return best;
     },
     onDrag(id, x) { markers[id] = clamp(xToMm(x), -p.span / 2, p.span / 2); },
-    handles: () => ['A', 'B'].map((id) => ({ id, x: mmToX(markers[id]), y: geo().rulerY, label: T(`Marker ${id} at ${markers[id].toFixed(2)} mm (drag along the screen)`, `Penanda ${id} di ${markers[id].toFixed(2)} mm (seret sepanjang layar)`) })),
+    handles: () => ['A', 'B'].map((id) => ({ id, x: mmToX(markers[id]), y: geo().rulerY, label: T(`Marker ${id} at ${num(markers[id], 2)} mm (drag along the screen)`, `Penanda ${id} di ${num(markers[id], 2)} mm (seret sepanjang layar)`) })),
     cursor: 'default',
     hoverCursor: 'ew-resize',
   });
 
   // ---- controls ------------------------------------------------------
   const touch = () => { dirty = true; };
-  const dS = slider({ label: 'Slit separation d (mm)', key: 'd', min: 0.1, max: 1.0, step: 0.01, value: p.d, format: (v) => v.toFixed(2), onInput: (v) => { p.d = v; touch(); } });
-  const lamS = slider({ label: 'Wavelength λ (nm)', key: 'lambda', min: 400, max: 700, step: 5, value: p.lambda, format: (v) => v.toFixed(0), onInput: (v) => { p.lambda = v; touch(); } });
-  const LS = slider({ label: 'Screen distance L (m)', key: 'L', min: 0.5, max: 3.0, step: 0.05, value: p.L, format: (v) => v.toFixed(2), onInput: (v) => { p.L = v; touch(); } });
-  const aS = slider({ label: 'Slit width a (μm)', key: 'a', min: 10, max: 200, step: 5, value: p.a, format: (v) => v.toFixed(0), onInput: (v) => { p.a = v; touch(); } });
-  const spanS = slider({ label: 'Screen width shown (mm)', key: 'span', min: 2, max: 60, step: 1, value: p.span, format: (v) => v.toFixed(0), onInput: (v) => { p.span = v; markers.A = clamp(markers.A, -v / 2, v / 2); markers.B = clamp(markers.B, -v / 2, v / 2); touch(); } });
-  const frS = slider({ label: 'Fringes between markers', key: 'fringes', min: 1, max: 10, step: 1, value: p.fringes, format: (v) => v.toFixed(0), onInput: (v) => { p.fringes = v; } });
-  const whiteT = toggle({ label: 'White light', key: 'white', value: false, onChange: (v) => { p.white = v; touch(); } });
-  const envT = toggle({ label: 'Show single-slit envelope', key: 'envelope', value: true, onChange: (v) => { p.envelope = v; } });
+  // Slits that touch would be one slit: at least 10 μm of wall stays between them.
+  const dS = slider({ label: { en: 'Slit separation d (mm)', id: 'Jarak antarcelah d (mm)' }, key: 'd', min: 0.1, max: 1.0, step: 0.01, value: p.d, format: (v) => v.toFixed(2), onInput: (v) => { p.d = v; const most = Math.floor((v * 1000 - 10) / 5) * 5; if (p.a > most) { p.a = most; aS.value = most; } touch(); } });
+  const lamS = slider({ label: { en: 'Wavelength λ (nm)', id: 'Panjang gelombang λ (nm)' }, key: 'lambda', min: 400, max: 700, step: 5, value: p.lambda, format: (v) => v.toFixed(0), onInput: (v) => { p.lambda = v; touch(); } });
+  const LS = slider({ label: { en: 'Screen distance L (m)', id: 'Jarak layar L (m)' }, key: 'L', min: 0.5, max: 3.0, step: 0.05, value: p.L, format: (v) => v.toFixed(2), onInput: (v) => { p.L = v; touch(); } });
+  const aS = slider({ label: { en: 'Slit width a (μm)', id: 'Lebar celah a (μm)' }, key: 'a', min: 10, max: 200, step: 5, value: p.a, format: (v) => v.toFixed(0), onInput: (v) => { p.a = v; const least = Math.ceil((v + 10) / 10) / 100; if (p.d < least) { p.d = least; dS.value = least; } touch(); } });
+  const spanS = slider({ label: { en: 'Screen width shown (mm)', id: 'Lebar layar yang tampak (mm)' }, key: 'span', min: 2, max: 60, step: 1, value: p.span, format: (v) => v.toFixed(0), onInput: (v) => { p.span = v; markers.A = clamp(markers.A, -v / 2, v / 2); markers.B = clamp(markers.B, -v / 2, v / 2); touch(); } });
+  const frS = slider({ label: { en: 'Fringe steps between markers', id: 'Jarak pita di antara penanda' }, key: 'fringes', min: 1, max: 10, step: 1, value: p.fringes, format: (v) => v.toFixed(0), onInput: (v) => { p.fringes = v; } });
+  const whiteT = toggle({ label: { en: 'White light', id: 'Cahaya putih' }, key: 'white', value: false, onChange: (v) => { p.white = v; touch(); } });
+  const envT = toggle({ label: { en: 'Show single-slit envelope', id: 'Tampilkan selubung celah tunggal' }, key: 'envelope', value: true, onChange: (v) => { p.envelope = v; } });
   ctrlPanel.append(dS.el, lamS.el, LS.el, aS.el, spanS.el, frS.el, row(whiteT, envT));
 
   const lab = labPanel({
-    title: 'Double-slit lab — measure the fringe spacing',
-    filename: 'double-slit-data.csv',
+    title: { en: 'Measure a wavelength with a ruler', id: 'Ukur panjang gelombang dengan mistar' },
+    filename: 'double-slit-fringes.csv',
+    predict: { en: 'You move the two slits closer together. Do the bright fringes on the screen move closer together as well?', id: 'Kamu mendekatkan kedua celah. Apakah pita terang di layar juga menjadi lebih rapat?' },
+    procedure: [
+      { en: 'Set d = 0.50 mm, λ = 550 nm and L = 1.00 m. Put marker A on the bright fringe in the middle and marker B on the 4th bright fringe beside it. Set “Fringe steps between markers” to 4 and record.', id: 'Atur d = 0,50 mm, λ = 550 nm, dan L = 1,00 m. Letakkan penanda A pada pita terang di tengah dan penanda B pada pita terang ke-4 di sampingnya. Atur “Jarak pita di antara penanda” menjadi 4 lalu catat.' },
+      { en: 'Measure again with d = 0.25 mm and with d = 1.00 mm. Record both.', id: 'Ukur lagi dengan d = 0,25 mm dan d = 1,00 mm. Catat keduanya.' },
+      { en: 'Return to 0.50 mm. Measure at L = 2.00 m, and then at 1.00 m with 450 nm and with 650 nm.', id: 'Kembali ke 0,50 mm. Ukur pada L = 2,00 m, lalu pada 1,00 m dengan 450 nm dan 650 nm.' },
+      { en: 'Work out fringe step × d ÷ L for each row, in millimetres. Compare it with the wavelength.', id: 'Hitung jarak pita × d ÷ L untuk setiap baris, dalam milimeter. Bandingkan dengan panjang gelombangnya.' },
+    ],
+    conclude: { en: 'How would you find the wavelength of an unknown laser with two slits, a wall and a ruler? Why is it better to measure four steps than one?', id: 'Bagaimana caramu menentukan panjang gelombang laser yang tidak dikenal dengan dua celah, dinding, dan mistar? Mengapa lebih baik mengukur empat jarak pita daripada satu?' },
     columns: [
-      { key: 'd', label: 'd (mm)', format: (v) => v.toFixed(2) },
+      { key: 'd', label: { en: 'd (mm)', id: 'd (mm)' }, format: (v) => v.toFixed(2) },
       { key: 'lambda', label: 'λ (nm)' },
       { key: 'L', label: 'L (m)', format: (v) => v.toFixed(2) },
-      { key: 'dyMeas', label: 'Δy measured (mm)', format: (v) => v.toFixed(3) },
-      { key: 'dyPred', label: 'Δy = λL/d (mm)', format: (v) => v.toFixed(3) },
+      { key: 'span', label: { en: 'A to B (mm)', id: 'A ke B (mm)' }, format: (v) => v.toFixed(2) },
+      { key: 'steps', label: { en: 'Fringe steps', id: 'Banyak jarak pita' } },
+      { key: 'dy', label: { en: 'One step (mm)', id: 'Satu jarak pita (mm)' }, format: (v) => v.toFixed(2) },
     ],
-    procedure: [
-      'd = 0.50 mm, λ = 550 nm, L = 1.00 m. Drag marker A onto the central bright fringe and B onto the 4th bright fringe; set "Fringes between markers" to 4. Record.',
-      'Change d to 0.25 mm and then 1.00 mm, re-measure and record. How does Δy depend on d?',
-      'Return to d = 0.50 mm; set L = 2.00 m and record. Then L = 0.50 m.',
-      'Set λ = 450 nm and then 650 nm, measure and record each. Plot Δy against λ.',
-      'Pretend λ is unknown: use your measured Δy, d and L to compute λ = Δy·d/L and compare with the slider value.',
-    ],
-    predict: 'If you double the slit separation d, does the fringe spacing double, halve or stay the same? Write your reasoning before measuring.',
-    source: () => ({ d: p.d, lambda: p.white ? 'white' : p.lambda, L: p.L, dyMeas: measuredMM(), dyPred: spacingMM() }),
+    graph: { x: 'lambda', y: 'dy' },
+    source() {
+      if (markers.A === -3 && markers.B === 3) throw new Error(T('Move the markers to the fringes first', 'Pindahkan penanda ke pita dahulu'));
+      return { d: p.d, lambda: p.white ? T('white', 'putih') : p.lambda, L: p.L, span: Math.abs(markers.B - markers.A), steps: p.fringes, dy: measuredMM() };
+    },
   });
   ctrlPanel.appendChild(lab.el);
 

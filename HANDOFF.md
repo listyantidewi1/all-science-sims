@@ -422,3 +422,11 @@ Dewi warned that other agents might be working on this repo simultaneously and a
 3. Each has a model.js, checked in tests/physics-measured-labs.spec.js. They use lib/experiment.js, which gained two options: `drag` (one movable point, also by keyboard) and `limit` (two controls that depend on each other). `select` fields now respect `paramKey`.
 4. Old link keys are kept, except the Doppler toggle "auto-orbit-source", which has no meaning any more. The lab tables have new storage names because their columns changed.
 5. Counts: 127 complete, 171 labs without quiz or notes, 109 without a lab. Physics 40, 31, 0.
+
+### Physics labs, batch 2: Mirrors, Bernoulli, Diffraction, Photoelectric, Double Slit
+
+1. Five more of the 36; 26 remain (`node scripts/learning-queue.mjs physics`). Same branch and pull request as batch 1.
+2. Faults found. Mirrors: lengths in pixels, and an object at F stored Infinity. Bernoulli: negative pressures went into the table, and column B was always section A. Diffraction: 0 ÷ 0 near a fringe gave a spike, slits could overlap, and the screen had no scale. Photoelectric: nothing could be measured, the readout gave the answer. Double Slit: the calculated spacing stood beside the measured one, slits could overlap, and white light was recorded as a number. All had English-only controls.
+3. Each but Double Slit has a model.js; all are checked in tests/physics-measured-labs-2.spec.js. lib/experiment.js gained `live: true` for a flow that never ends, with a Pause button; it starts paused for reduced motion.
+4. Old link keys are kept, except the ripples switch of Diffraction, which is gone. Old mirror links now mean centimetres instead of pixels. The lab tables have new storage names because their columns changed.
+5. Counts: 132 complete, 166 labs without quiz or notes, 109 without a lab. Physics 45, 26, 0.

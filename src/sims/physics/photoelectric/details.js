@@ -3,26 +3,26 @@
 export default {
   objectives: {
     en: [
-      'Apply KE_max = hf − φ (Einstein\'s equation).',
-      'See that frequency, not intensity, determines whether emission happens.',
-      'Identify the work function from the threshold frequency.',
+      'Measure the largest energy of the electrons with a stopping voltage.',
+      'Tell apart what the brightness and the frequency of the light change.',
+      'Use E = hf − φ to find the threshold frequency and Planck’s constant from measurements.',
     ],
     id: [
-      'Menerapkan KE_max = hf − φ (persamaan Einstein).',
-      'Melihat bahwa frekuensi, bukan intensitas, menentukan apakah emisi terjadi.',
-      'Mengenali fungsi kerja dari frekuensi ambang.',
+      'Mengukur energi terbesar elektron dengan tegangan penghenti.',
+      'Membedakan apa yang diubah oleh kecerahan dan oleh frekuensi cahaya.',
+      'Menggunakan E = hf − φ untuk mencari frekuensi ambang dan tetapan Planck dari hasil pengukuran.',
     ],
   },
   tryThis: {
     en: [
-      'Below threshold — does intensity make any electrons fly?',
-      'Just above — do they barely fly, or fly fast?',
-      'Switch to cesium (low φ) — does threshold drop?',
+      'Set the voltage to 0 and use visible light only, up to 7.8 × 10¹⁴ Hz. Which metals give a current?',
+      'Use zinc at 9.0 × 10¹⁴ Hz and raise the intensity from the lowest to the highest value. What happens to the current?',
+      'Use cesium at 10.0 × 10¹⁴ Hz and find the stopping voltage. Then find the frequency at which copper has the same one.',
     ],
     id: [
-      'Di bawah ambang — apakah intensitas membuat elektron terbang?',
-      'Tepat di atas — apakah hampir tidak terbang, atau terbang cepat?',
-      'Beralih ke sesium (φ rendah) — apakah ambang turun?',
+      'Atur tegangan 0 dan gunakan hanya cahaya tampak, sampai 7,8 × 10¹⁴ Hz. Logam mana yang memberi arus?',
+      'Gunakan seng pada 9,0 × 10¹⁴ Hz dan naikkan intensitas dari nilai terendah ke tertinggi. Apa yang terjadi pada arusnya?',
+      'Gunakan sesium pada 10,0 × 10¹⁴ Hz dan cari tegangan penghentinya. Lalu cari frekuensi yang membuat tegangan penghenti tembaga sama.',
     ],
   },
 
@@ -32,14 +32,14 @@ export default {
       en: [
         'Shine light on a clean metal surface and electrons can be knocked out of it. Classical wave theory predicted that brighter light, carrying more energy, should always eject electrons eventually, and should eject them faster. Experiments said otherwise: below a certain frequency no electrons appear however bright the light, while above it they appear instantly, even in dim light, and their maximum energy depends on the frequency alone. In 1905 Einstein explained this by treating light as a stream of packets, photons, each with energy E = hf, where h = 4.136 × 10⁻¹⁵ eV·s is Planck\'s constant. This explanation earned him the 1921 Nobel Prize in Physics.',
         'An electron absorbs one photon at a time, all or nothing. To escape the metal it must pay an energy toll, the work function φ, which depends on the metal: about 2.1 eV for cesium but 5.1 eV for gold. Whatever is left over becomes kinetic energy: KE_max = hf − φ. If hf is smaller than φ the electron simply cannot leave, so the threshold frequency is f₀ = φ/h. Brighter light means more photons per second, and therefore more electrons per second, but each photon still carries the same hf, so the energy of each electron does not change.',
-        'In the simulation the lamp fires photons whose colour reflects their wavelength, from infrared through visible to ultraviolet (purple). The frequency slider sets hf; the intensity slider sets how many photons arrive per second; the metal menu sets φ. When a photon reaches the plate with hf above φ, the sim releases an electron whose drawn speed increases with KE_max. For sodium (φ = 2.36 eV) the threshold is 5.7 × 10¹⁴ Hz, green light; at 10 × 10¹⁴ Hz the photon energy is 4.14 eV and KE_max = 1.78 eV. Gold needs ultraviolet above 12.3 × 10¹⁴ Hz.',
-        'The sim is a cartoon of the real experiment. It lets every photon above threshold release an electron, whereas in a real metal only a small fraction do, and it draws every electron with the maximum energy, whereas real electrons leave with a spread of energies from zero up to KE_max because many lose energy on their way to the surface. There is no collecting electrode or stopping voltage, which is how KE_max is actually measured in the lab, and the photon and electron speeds on screen are illustrative, not to scale. Work function values are typical ones; real surfaces vary with cleanliness and crystal structure.',
+        'In the simulation the metal plate and a second plate stand in an empty glass tube. The lamp sends photons to the metal. The frequency slider sets their energy hf and the intensity slider sets how many arrive per second. Electrons that cross to the second plate make a current. The voltage pushes them back: an electron must have more than 1 eV to get past 1 volt. When the current just reaches zero, even the fastest electrons turn back, so the stopping voltage in volts equals KE_max in electronvolts. For sodium (φ = 2.36 eV) the threshold is 5.7 × 10¹⁴ Hz, green light. At 10 × 10¹⁴ Hz the photon energy is 4.14 eV and KE_max = 1.78 eV.',
+        'The electrons leave with different energies, from nearly zero up to KE_max, because many lose energy on their way to the surface. The sim spreads these energies evenly, so the current falls in a straight line as the voltage rises. A real curve is not quite straight. In a real metal only a few photons in a thousand free an electron, and in a real tube the material of the second plate shifts the voltage a little. The speeds on the screen are not to scale. Work functions are typical values. Real surfaces differ with cleanliness and crystal structure.',
       ],
       id: [
         'Sinari permukaan logam yang bersih dengan cahaya, maka elektron dapat terlontar keluar. Teori gelombang klasik meramalkan bahwa cahaya yang lebih terang, yang membawa lebih banyak energi, pada akhirnya selalu bisa melontarkan elektron, dan melontarkannya lebih cepat. Percobaan berkata lain: di bawah frekuensi tertentu tidak ada elektron yang muncul seterang apa pun cahayanya, sedangkan di atasnya elektron muncul seketika, bahkan pada cahaya redup, dan energi maksimumnya hanya bergantung pada frekuensi. Pada 1905 Einstein menjelaskannya dengan memperlakukan cahaya sebagai aliran paket, foton, yang masing-masing berenergi E = hf, dengan h = 4,136 × 10⁻¹⁵ eV·s adalah tetapan Planck. Penjelasan ini menghadiahinya Nobel Fisika 1921.',
         'Sebuah elektron menyerap satu foton sekaligus, seluruhnya atau tidak sama sekali. Untuk lepas dari logam elektron harus membayar ongkos energi, yaitu fungsi kerja φ, yang bergantung pada jenis logam: sekitar 2,1 eV untuk sesium tetapi 5,1 eV untuk emas. Sisanya menjadi energi kinetik: KE_max = hf − φ. Jika hf lebih kecil daripada φ elektron sama sekali tidak bisa keluar, sehingga frekuensi ambangnya f₀ = φ/h. Cahaya lebih terang berarti lebih banyak foton per detik, dan karenanya lebih banyak elektron per detik, tetapi tiap foton tetap membawa hf yang sama, sehingga energi tiap elektron tidak berubah.',
-        'Di simulasi, lampu memancarkan foton yang warnanya mencerminkan panjang gelombangnya, dari inframerah lewat cahaya tampak sampai ultraviolet (ungu). Slider frekuensi mengatur hf; slider intensitas mengatur berapa foton yang tiba per detik; menu logam mengatur φ. Ketika foton mencapai pelat dengan hf di atas φ, simulasi melepaskan elektron yang kecepatan gambarnya bertambah mengikuti KE_max. Untuk natrium (φ = 2,36 eV) ambangnya 5,7 × 10¹⁴ Hz, cahaya hijau; pada 10 × 10¹⁴ Hz energi foton 4,14 eV dan KE_max = 1,78 eV. Emas membutuhkan ultraviolet di atas 12,3 × 10¹⁴ Hz.',
-        'Simulasi ini adalah kartun dari percobaan sungguhan. Ia membiarkan setiap foton di atas ambang melepaskan satu elektron, padahal pada logam nyata hanya sebagian kecil yang berhasil, dan ia menggambar setiap elektron dengan energi maksimum, padahal elektron nyata keluar dengan sebaran energi dari nol sampai KE_max karena banyak yang kehilangan energi dalam perjalanan ke permukaan. Tidak ada elektrode pengumpul maupun tegangan penghenti, yang di laboratorium justru menjadi cara mengukur KE_max, dan kecepatan foton serta elektron di layar hanya ilustrasi, bukan skala sebenarnya. Nilai fungsi kerja adalah nilai khas; permukaan nyata bervariasi menurut kebersihan dan struktur kristalnya.',
+        'Di simulasi, pelat logam dan pelat kedua berada di dalam tabung kaca hampa. Lampu mengirim foton ke logam. Penggeser frekuensi mengatur energinya, hf, dan penggeser intensitas mengatur berapa foton yang tiba per detik. Elektron yang sampai di pelat kedua menghasilkan arus. Tegangan mendorongnya kembali: elektron harus memiliki lebih dari 1 eV untuk melewati 1 volt. Ketika arus tepat menjadi nol, elektron tercepat pun berbalik, sehingga tegangan penghenti dalam volt sama dengan KE_max dalam elektronvolt. Untuk natrium (φ = 2,36 eV) ambangnya 5,7 × 10¹⁴ Hz, cahaya hijau. Pada 10 × 10¹⁴ Hz energi foton 4,14 eV dan KE_max = 1,78 eV.',
+        'Elektron keluar dengan energi berbeda-beda, dari hampir nol sampai KE_max, karena banyak yang kehilangan energi dalam perjalanan ke permukaan. Simulasi menyebarkan energi ini secara merata, sehingga arus turun menurut garis lurus saat tegangan naik. Kurva sungguhan tidak benar-benar lurus. Pada logam nyata hanya beberapa dari seribu foton yang melepaskan elektron, dan pada tabung nyata bahan pelat kedua sedikit menggeser tegangannya. Kecepatan di layar tidak berskala. Fungsi kerja di sini adalah nilai khas. Permukaan nyata berbeda menurut kebersihan dan struktur kristalnya.',
       ],
     },
     figure: {
@@ -123,13 +123,13 @@ export default {
       en: [
         ['Brighter light gives the electrons more energy.', 'It gives more electrons, not faster ones. Each electron absorbs a single photon, and a photon\'s energy depends only on frequency. In the sim, raising intensity below threshold still produces nothing.'],
         ['If you wait long enough, dim low-frequency light will eventually build up enough energy to eject an electron.', 'Electrons cannot store up energy from several photons in a normal photoelectric experiment. Each photon is absorbed on its own, so if hf < φ nothing happens, however long you wait.'],
-        ['All emitted electrons have the energy hf − φ.', 'That is the maximum. Electrons that start deeper in the metal lose energy before reaching the surface and leave with less. The sim shows only the maximum.'],
+        ['All emitted electrons have the energy hf − φ.', 'That is the maximum. Electrons that start deeper in the metal lose energy before reaching the surface and leave with less. That is why the current falls gradually as you raise the voltage.'],
         ['The threshold frequency is the same for every metal.', 'It depends on the work function: cesium emits with green light, while gold needs ultraviolet. Switching metals in the sim moves the threshold.'],
       ],
       id: [
         ['Cahaya lebih terang memberi elektron energi lebih besar.', 'Cahaya lebih terang memberi lebih banyak elektron, bukan elektron yang lebih cepat. Tiap elektron menyerap satu foton, dan energi foton hanya bergantung pada frekuensi. Di simulasi, menaikkan intensitas di bawah ambang tetap tidak menghasilkan apa-apa.'],
         ['Jika menunggu cukup lama, cahaya redup berfrekuensi rendah akhirnya mengumpulkan energi yang cukup untuk melontarkan elektron.', 'Pada percobaan fotolistrik biasa elektron tidak bisa menabung energi dari beberapa foton. Tiap foton diserap sendiri-sendiri, sehingga jika hf < φ tidak terjadi apa-apa, berapa lama pun kamu menunggu.'],
-        ['Semua elektron yang dipancarkan berenergi hf − φ.', 'Itu nilai maksimumnya. Elektron yang berawal lebih dalam di logam kehilangan energi sebelum mencapai permukaan dan keluar dengan energi lebih kecil. Simulasi hanya menampilkan nilai maksimum.'],
+        ['Semua elektron yang dipancarkan berenergi hf − φ.', 'Itu nilai maksimumnya. Elektron yang berawal lebih dalam di logam kehilangan energi sebelum mencapai permukaan dan keluar dengan energi lebih kecil. Itulah sebabnya arus turun perlahan saat tegangan dinaikkan.'],
         ['Frekuensi ambang sama untuk setiap logam.', 'Frekuensi ambang bergantung pada fungsi kerja: sesium memancarkan elektron dengan cahaya hijau, sedangkan emas membutuhkan ultraviolet. Mengganti logam di simulasi menggeser ambangnya.'],
       ],
     },
@@ -149,15 +149,87 @@ export default {
     },
     questions: {
       en: [
-        { q: 'Light of frequency 8.0 × 10¹⁴ Hz falls on sodium (φ = 2.36 eV). What is the maximum kinetic energy of the emitted electrons?', a: 'hf = 4.136 × 10⁻¹⁵ × 8.0 × 10¹⁴ = 3.31 eV. KE_max = 3.31 − 2.36 = 0.95 eV. Try it in the sim: the readout should show about 0.95 eV.' },
+        { q: 'Light of frequency 8.0 × 10¹⁴ Hz falls on sodium (φ = 2.36 eV). What is the maximum kinetic energy of the emitted electrons?', a: 'hf = 4.136 × 10⁻¹⁵ × 8.0 × 10¹⁴ = 3.31 eV. KE_max = 3.31 − 2.36 = 0.95 eV. Try it in the sim: the current stops at 0.95 V.' },
         { q: 'What is the threshold frequency of gold (φ = 5.10 eV)? Is visible light (4 to 7.5 × 10¹⁴ Hz) enough?', a: 'f₀ = φ/h = 5.10/(4.136 × 10⁻¹⁵) = 1.23 × 10¹⁵ Hz = 12.3 × 10¹⁴ Hz, which is ultraviolet. No visible light can eject electrons from gold, however bright.' },
         { q: 'In the sim, set the frequency below threshold and turn the intensity to maximum. Explain, using photons, why nothing happens.', a: 'Higher intensity means more photons per second, but each one still has energy hf, which is less than φ. An electron absorbs photons one at a time, so no single absorption gives it enough energy to escape. Many weak photons do not add up to one strong one.' },
       ],
       id: [
-        { q: 'Cahaya berfrekuensi 8,0 × 10¹⁴ Hz mengenai natrium (φ = 2,36 eV). Berapa energi kinetik maksimum elektron yang dipancarkan?', a: 'hf = 4,136 × 10⁻¹⁵ × 8,0 × 10¹⁴ = 3,31 eV. KE_max = 3,31 − 2,36 = 0,95 eV. Coba di simulasi: tampilan seharusnya menunjukkan sekitar 0,95 eV.' },
+        { q: 'Cahaya berfrekuensi 8,0 × 10¹⁴ Hz mengenai natrium (φ = 2,36 eV). Berapa energi kinetik maksimum elektron yang dipancarkan?', a: 'hf = 4,136 × 10⁻¹⁵ × 8,0 × 10¹⁴ = 3,31 eV. KE_max = 3,31 − 2,36 = 0,95 eV. Coba di simulasi: arus berhenti pada 0,95 V.' },
         { q: 'Berapa frekuensi ambang emas (φ = 5,10 eV)? Apakah cahaya tampak (4 sampai 7,5 × 10¹⁴ Hz) cukup?', a: 'f₀ = φ/h = 5,10/(4,136 × 10⁻¹⁵) = 1,23 × 10¹⁵ Hz = 12,3 × 10¹⁴ Hz, yaitu ultraviolet. Tidak ada cahaya tampak yang bisa melontarkan elektron dari emas, seterang apa pun.' },
         { q: 'Di simulasi, atur frekuensi di bawah ambang dan naikkan intensitas ke maksimum. Jelaskan dengan konsep foton mengapa tidak terjadi apa-apa.', a: 'Intensitas lebih tinggi berarti lebih banyak foton per detik, tetapi tiap foton tetap berenergi hf, yang lebih kecil daripada φ. Elektron menyerap foton satu per satu, sehingga tidak ada satu penyerapan pun yang memberinya energi cukup untuk lepas. Banyak foton lemah tidak bisa dijumlahkan menjadi satu foton kuat.' },
       ],
+    },
+    quiz: {
+      en: [
+        { q: 'Use potassium at 10.0 × 10¹⁴ Hz. Raise the voltage until the current is just 0. What voltage do you need?', options: [
+          { text: 'About 4.1 V', why: 'That is the energy of the whole photon. Part of it is needed to leave the metal.' },
+          { text: 'About 2.3 V', why: 'That is the energy needed to leave the metal, not what is left over.' },
+          { text: 'About 1.85 V', why: 'Yes. 4.14 − 2.30 = 1.84 eV is left, and the slider stops at 1.85 V.', right: true },
+        ] },
+        { q: 'Light on sodium gives a current that stops at 0.95 V. You double the intensity. What happens?', options: [
+          { text: 'At 0 V the current doubles, and it still stops at 0.95 V.', why: 'Yes. More photons free more electrons, but each electron gets the energy of one photon.', right: true },
+          { text: 'At 0 V the current stays the same, and it now stops at 1.90 V.', why: 'That would mean the same number of electrons with more energy. Brighter light brings more photons, not stronger ones.' },
+          { text: 'Both the current and the stopping voltage double.', why: 'The number of electrons doubles, but not their energy.' },
+        ] },
+        { q: 'Why does sunbathing behind window glass hardly burn your skin, although the light feels bright and warm?', options: [
+          { text: 'Glass makes all the light much weaker.', why: 'Most of the light comes through. You can still see and feel it.' },
+          { text: 'Glass stops the ultraviolet photons that have enough energy to damage molecules. Many weaker photons cannot do that.', why: 'Yes. As with the metal, what counts is the energy of each photon. Some UV-A still passes, so long exposure is not harmless.', right: true },
+          { text: 'The skin needs more time to collect the energy of visible light.', why: 'Weak photons do not add up to one strong photon, however long you wait.' },
+        ] },
+      ],
+      id: [
+        { q: 'Gunakan kalium pada 10,0 × 10¹⁴ Hz. Naikkan tegangan sampai arus tepat 0. Berapa tegangannya?', options: [
+          { text: 'Sekitar 4,1 V', why: 'Itu energi seluruh foton. Sebagian diperlukan untuk keluar dari logam.' },
+          { text: 'Sekitar 2,3 V', why: 'Itu energi yang diperlukan untuk keluar dari logam, bukan sisanya.' },
+          { text: 'Sekitar 1,85 V', why: 'Benar. Sisanya 4,14 − 2,30 = 1,84 eV, dan penggeser berhenti di 1,85 V.', right: true },
+        ] },
+        { q: 'Cahaya pada natrium memberi arus yang berhenti pada 0,95 V. Kamu menggandakan intensitasnya. Apa yang terjadi?', options: [
+          { text: 'Pada 0 V arusnya dua kali lipat, dan tetap berhenti pada 0,95 V.', why: 'Benar. Lebih banyak foton melepaskan lebih banyak elektron, tetapi tiap elektron mendapat energi dari satu foton.', right: true },
+          { text: 'Pada 0 V arusnya tetap, dan sekarang berhenti pada 1,90 V.', why: 'Itu berarti jumlah elektron sama dengan energi lebih besar. Cahaya lebih terang membawa lebih banyak foton, bukan foton yang lebih kuat.' },
+          { text: 'Arus dan tegangan penghenti sama-sama dua kali lipat.', why: 'Jumlah elektronnya dua kali lipat, tetapi energinya tidak.' },
+        ] },
+        { q: 'Mengapa berjemur di balik kaca jendela hampir tidak membakar kulit, padahal cahayanya terasa terang dan hangat?', options: [
+          { text: 'Kaca membuat semua cahaya jauh lebih lemah.', why: 'Sebagian besar cahaya tetap lewat. Kamu masih bisa melihat dan merasakannya.' },
+          { text: 'Kaca menahan foton ultraungu yang energinya cukup untuk merusak molekul. Banyak foton yang lebih lemah tidak bisa melakukannya.', why: 'Benar. Seperti pada logam, yang menentukan adalah energi tiap foton. Sebagian UV-A tetap lewat, jadi paparan lama tetap berisiko.', right: true },
+          { text: 'Kulit perlu waktu lebih lama untuk mengumpulkan energi cahaya tampak.', why: 'Foton lemah tidak berjumlah menjadi satu foton kuat, berapa lama pun menunggu.' },
+        ] },
+      ],
+    },
+    teacher: {
+      en: {
+        goal: 'Pupils measure electron energies with a stopping voltage and find that only the frequency changes them.',
+        time: '40 minutes',
+        before: 'Ask what six times as much light should do if light were only a wave. Write down the predictions for the number and for the energy of the electrons separately.',
+        during: 'Let pupils explain why the electrons turn around before the right plate. Record only at the first voltage where the current reads 0.00.',
+        after: 'Plot the stopping voltage against the frequency. The slope is Planck’s constant, about 0.41 V for each 10¹⁴ Hz, and the line reaches zero at the threshold.',
+        answers: [
+          'Sodium at 8.0 × 10¹⁴ Hz stops at 0.95 V, at intensity 0.50 and at 3.00. At 0 V the currents are 5 and 30 µA.',
+          'At 10, 12, 14 and 16 × 10¹⁴ Hz the current stops at 1.80, 2.65, 3.45 and 4.30 V. The slider moves in steps of 0.05 V, so these are up to 0.05 V too high.',
+          'Below 5.8 × 10¹⁴ Hz sodium gives no electrons, whatever the intensity. The calculated threshold is 5.71.',
+          'Try this 1: cesium, potassium and sodium. Zinc, copper and gold need ultraviolet light.',
+          'Try this 2: nothing. The threshold of zinc is 10.5 × 10¹⁴ Hz.',
+          'Try this 3: cesium stops at 2.00 V. Copper does so near 16.0 × 10¹⁴ Hz.',
+        ],
+        listen: '“More light gives faster electrons.” Ask what changed on the screen when the intensity went up, and what did not.',
+        oneDevice: 'Give each group one frequency. Groups work out hf − φ first, and one pupil then checks each value on the screen for the shared graph.',
+      },
+      id: {
+        goal: 'Siswa mengukur energi elektron dengan tegangan penghenti dan menemukan bahwa hanya frekuensi yang mengubahnya.',
+        time: '40 menit',
+        before: 'Tanyakan apa akibat cahaya enam kali lebih banyak jika cahaya hanya gelombang. Tulis dugaan untuk jumlah dan untuk energi elektron secara terpisah.',
+        during: 'Minta siswa menjelaskan mengapa elektron berbalik sebelum pelat kanan. Catat hanya pada tegangan pertama yang membuat arus terbaca 0,00.',
+        after: 'Plot tegangan penghenti terhadap frekuensi. Kemiringannya adalah tetapan Planck, sekitar 0,41 V untuk setiap 10¹⁴ Hz, dan garisnya mencapai nol di frekuensi ambang.',
+        answers: [
+          'Natrium pada 8,0 × 10¹⁴ Hz berhenti pada 0,95 V, baik pada intensitas 0,50 maupun 3,00. Pada 0 V arusnya 5 dan 30 µA.',
+          'Pada 10, 12, 14, dan 16 × 10¹⁴ Hz arus berhenti pada 1,80; 2,65; 3,45; dan 4,30 V. Penggeser bergerak dalam langkah 0,05 V, jadi nilainya bisa sampai 0,05 V terlalu tinggi.',
+          'Di bawah 5,8 × 10¹⁴ Hz natrium tidak melepaskan elektron, berapa pun intensitasnya. Ambang hasil hitungan adalah 5,71.',
+          'Coba ini 1: sesium, kalium, dan natrium. Seng, tembaga, dan emas memerlukan cahaya ultraungu.',
+          'Coba ini 2: tidak terjadi apa-apa. Ambang seng adalah 10,5 × 10¹⁴ Hz.',
+          'Coba ini 3: sesium berhenti pada 2,00 V. Tembaga juga begitu di dekat 16,0 × 10¹⁴ Hz.',
+        ],
+        listen: '“Cahaya lebih banyak membuat elektron lebih cepat.” Tanyakan apa yang berubah di layar saat intensitas naik, dan apa yang tidak.',
+        oneDevice: 'Beri tiap kelompok satu frekuensi. Kelompok menghitung hf − φ dahulu, lalu satu siswa memeriksa tiap nilai di layar untuk grafik bersama.',
+      },
     },
   },
 };

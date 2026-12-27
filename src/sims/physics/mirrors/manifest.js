@@ -3,8 +3,8 @@ export default {
   subject: 'physics',
   title: { en: 'Curved Mirrors', id: 'Cermin Lengkung' },
   description: {
-    en: 'A concave or convex mirror with a candle as the object. Drag the candle along the principal axis and watch the image construction live: the parallel ray reflects through the focal point, the focal-point ray reflects parallel, and where they cross is the image. Magnification, image distance, and real/virtual classification update as you drag.',
-    id: 'Cermin cekung atau cembung dengan lilin sebagai objek. Geser lilin di sepanjang sumbu utama dan amati konstruksi bayangan: sinar sejajar memantul melalui titik fokus, sinar dari fokus memantul sejajar, dan persimpangannya adalah bayangan. Perbesaran, jarak bayangan, dan klasifikasi nyata/maya diperbarui saat Anda menggeser.',
+    en: 'Put an object in front of a concave or a convex mirror and move a screen until the image on it is sharp. Measure where the image is and how tall, and find out when no screen can catch it.',
+    id: 'Letakkan benda di depan cermin cekung atau cembung, lalu geser layar sampai bayangannya tajam. Ukur letak dan tinggi bayangan, dan cari tahu kapan tidak ada layar yang bisa menangkapnya.',
   },
   details: () => import('./details.js'),
   topics: ['optics'],

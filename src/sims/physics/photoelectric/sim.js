@@ -1,205 +1,73 @@
-import { createCanvas, loop } from '../../../lib/canvas.js';
-import { slider, select, button, row } from '../../../lib/controls.js';
-import { labPanel } from '../../../lib/lab.js';
+import { cell } from './model.js';
+import { experiment, L, T, fmt, range, choice, column, blue, gold, mint, ink, faint } from '../../../lib/experiment.js';
 
-const METALS = {
-  cesium:   { name: 'Cesium',    phi: 2.14 },
-  potassium:{ name: 'Potassium', phi: 2.30 },
-  sodium:   { name: 'Sodium',    phi: 2.36 },
-  zinc:     { name: 'Zinc',      phi: 4.33 },
-  copper:   { name: 'Copper',    phi: 4.65 },
-  gold:     { name: 'Gold',      phi: 5.10 },
-};
+const METALS = { sodium: L('Sodium', 'Natrium'), cesium: L('Cesium', 'Sesium'), potassium: L('Potassium', 'Kalium'), zinc: L('Zinc', 'Seng'), copper: L('Copper', 'Tembaga'), gold: L('Gold', 'Emas') };
+const light = (nm) => (nm < 380 ? ['#c084fc', L('ultraviolet, invisible', 'ultraungu, tidak terlihat')] : nm > 780 ? ['#b45454', L('infrared, invisible', 'inframerah, tidak terlihat')]
+  : nm < 440 ? ['#a78bfa', L('violet', 'ungu')] : nm < 490 ? ['#60a5fa', L('blue', 'biru')] : nm < 570 ? ['#4ade80', L('green', 'hijau')] : nm < 590 ? ['#fde047', L('yellow', 'kuning')] : nm < 625 ? ['#fb923c', L('orange', 'jingga')] : ['#f87171', L('red', 'merah')]);
+const nm = (f) => 2998 / f;
+const spread = (i) => (i * 0.618034) % 1; // spreads the values 0…1 evenly over the particles
 
-const h = 4.136e-15; // eV·s
+function draw({ ctx, w, h, line, dot, label, box }, s, r, t) {
+  const left = w * 0.24, right = w * 0.84, top = h * 0.2, low = h * 0.72, gap = right - left - 14, [color] = light(nm(s.f));
+  ctx.beginPath(); ctx.roundRect(w * 0.14, h * 0.13, w * 0.8, h * 0.66, 30); ctx.fillStyle = 'rgba(109,218,255,0.05)'; ctx.fill(); ctx.strokeStyle = faint; ctx.lineWidth = 2; ctx.stroke();
+  box(left - 12, top, 12, low - top, gold, 3); box(right, top, 10, low - top, '#94a3b8', 3);
+  label(T(METALS[s.metal].en, METALS[s.metal].id), left - 4, low + 16, gold, 'center', 15);
+  const lamp = [w * 0.62, 16], hit = (i) => top + 14 + spread(i) * (low - top - 28);
+  box(lamp[0] - 26, 2, 52, 22, color, 6);
 
-export function mount(rootEl) {
-  const canvasWrap = document.createElement('div');
-  rootEl.appendChild(canvasWrap);
-  const ctrlPanel = document.createElement('div');
-  ctrlPanel.className = 'sim-controls';
-  rootEl.appendChild(ctrlPanel);
-
-  const cv = createCanvas(canvasWrap, { aspect: 16 / 9 });
-
-  const params = {
-    metal: 'sodium',
-    frequency: 7e14,    // Hz (visible green ~ 5.5e14)
-    intensity: 0.5,
-  };
-
-  let photons = []; // incoming photons
-  let electrons = []; // emitted electrons
-  let lastEmit = 0;
-
-  function thresholdFreq() { return METALS[params.metal].phi / h; }
-  function KE() { return Math.max(0, h * params.frequency - METALS[params.metal].phi); }
-
-  function step(dt) {
-    // emit photons depending on intensity
-    lastEmit += dt;
-    const period = 0.05 / params.intensity;
-    while (lastEmit > period) {
-      photons.push({
-        x: 30 + Math.random() * 40,
-        y: 30 + Math.random() * 40,
-        vx: 200 + Math.random() * 60,
-        vy: 100 + Math.random() * 40,
-        f: params.frequency,
-      });
-      lastEmit -= period;
-    }
-    for (const p of photons) {
-      p.x += p.vx * dt;
-      p.y += p.vy * dt;
-    }
-    // metal plate at the right
-    const platex = cv.width * 0.55;
-    for (let i = photons.length - 1; i >= 0; i--) {
-      const p = photons[i];
-      if (p.x >= platex) {
-        photons.splice(i, 1);
-        if (KE() > 0) {
-          // emit electron toward right
-          const ke = KE();
-          const speed = 200 + ke * 50;
-          electrons.push({ x: platex, y: p.y, vx: speed, vy: (Math.random() - 0.5) * 30, ke });
-        }
-      }
-      if (p.x > cv.width || p.y > cv.height) photons.splice(i, 1);
-    }
-    for (const e of electrons) {
-      e.x += e.vx * dt;
-      e.y += e.vy * dt;
-    }
-    electrons = electrons.filter((e) => e.x < cv.width && e.y < cv.height && e.y > 0);
+  // Photons per second follow the intensity. Each one that is strong enough frees an electron in this picture.
+  const rate = 9 * s.intensity, travel = 0.9, fly = 2.4, now = t * rate;
+  for (let i = Math.ceil(now - travel * rate); i <= now; i++) {
+    const k = (t - i / rate) / travel, y = hit(i), x = lamp[0] + (left - lamp[0]) * k, yy = lamp[1] + 10 + (y - lamp[1] - 10) * k;
+    if (k >= 0 && k < 1) dot(x, yy, 4, color);
   }
-
-  function draw() {
-    const ctx = cv.ctx;
-    const W = cv.width, H = cv.height;
-    ctx.fillStyle = '#0b1220';
-    ctx.fillRect(0, 0, W, H);
-
-    // metal plate
-    const platex = W * 0.55;
-    ctx.fillStyle = '#94a3b8';
-    ctx.fillRect(platex, 0, 30, H);
-    ctx.strokeStyle = '#475569';
-    ctx.lineWidth = 2;
-    ctx.strokeRect(platex, 0, 30, H);
-    ctx.fillStyle = '#fff';
-    ctx.font = 'bold 12px system-ui, -apple-system, Roboto, sans-serif';
-    ctx.save(); ctx.translate(platex + 15, H / 2); ctx.rotate(-Math.PI / 2);
-    ctx.fillText(METALS[params.metal].name + ` (φ=${METALS[params.metal].phi} eV)`, -50, 4);
-    ctx.restore();
-
-    // light source
-    ctx.fillStyle = '#fbbf24';
-    ctx.beginPath();
-    ctx.arc(40, 40, 24, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.fillStyle = '#0b1220';
-    ctx.font = '11px system-ui, -apple-system, Roboto, sans-serif';
-    ctx.fillText('lamp', 25, 80);
-
-    // photons
-    for (const p of photons) {
-      const wl = 3e8 / p.f * 1e9; // nm
-      ctx.fillStyle = wlColor(wl);
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, 4, 0, Math.PI * 2);
-      ctx.fill();
-    }
-
-    // electrons
-    for (const e of electrons) {
-      ctx.fillStyle = '#3b82f6';
-      ctx.beginPath();
-      ctx.arc(e.x, e.y, 5, 0, Math.PI * 2);
-      ctx.fill();
-      // tail
-      ctx.strokeStyle = 'rgba(59,130,246,0.4)';
-      ctx.lineWidth = 1;
-      ctx.beginPath();
-      ctx.moveTo(e.x - 12, e.y); ctx.lineTo(e.x, e.y);
-      ctx.stroke();
-    }
-
-    // info
-    const ke = KE();
-    const f0 = thresholdFreq();
-    cv.readout(8, 8, 320, 80);
-    ctx.fillStyle = '#fff';
-    ctx.font = 'bold 12px ui-monospace, Menlo, Consolas, monospace';
-    ctx.fillText(`f = ${(params.frequency * 1e-14).toFixed(2)}×10¹⁴ Hz`, 16, 26);
-    ctx.fillText(`hf = ${(h * params.frequency).toFixed(2)} eV`, 16, 44);
-    ctx.fillStyle = ke > 0 ? '#10b981' : '#ef4444';
-    ctx.fillText(ke > 0 ? `KE_max = ${ke.toFixed(2)} eV (electrons emitted)` : 'No emission (hf < φ)', 16, 62);
-    ctx.fillStyle = '#fbbf24';
-    ctx.font = '11px ui-monospace, Menlo, Consolas, monospace';
-    ctx.fillText(`threshold f₀ = ${(f0 * 1e-14).toFixed(2)}×10¹⁴ Hz`, 16, 80);
+  if (r.most > 0) for (let i = Math.ceil(now - (travel + fly * 3) * rate); i <= now - travel * rate; i++) {
+    const age = t - i / rate - travel, energy = r.most * spread(i * 7 + 3), v = 0.55 * gap * Math.sqrt(energy), a = (0.55 * gap) ** 2 * s.V / (2 * gap);
+    const x = v * age - (a * age * age) / 2; // energy falls by V eV over the whole gap
+    if (x < 0 || (a && age > (2 * v) / a) || x > gap) continue;
+    if (a && energy > s.V && age > (v - Math.sqrt(Math.max(0, v * v - 2 * a * gap))) / a) continue; // has arrived
+    dot(left + 7 + x, hit(i), 5, blue);
   }
+  // Outside the tube: the supply that pushes the electrons back, and the ammeter.
+  const wire = h * 0.92;
+  line([[left - 6, low], [left - 6, wire], [right + 5, wire], [right + 5, low]], faint, 2);
+  box(w * 0.32, wire - 14, 74, 28, '#182e45'); label(fmt(s.V, 2) + ' V', w * 0.32 + 37, wire, ink, 'center', 15);
+  box(w * 0.62 - 6, wire - 14, 86, 28, '#182e45'); label(fmt(r.current, 2) + ' µA', w * 0.62 + 37, wire, mint, 'center', 15);
+}
 
-  function wlColor(wl) {
-    if (wl < 380) return '#a855f7'; // UV — purple
-    if (wl > 780) return '#7f1d1d'; // IR
-    if (wl < 440) return '#a78bfa';
-    if (wl < 490) return '#3b82f6';
-    if (wl < 510) return '#06b6d4';
-    if (wl < 580) return '#10b981';
-    if (wl < 645) return '#fbbf24';
-    return '#ef4444';
-  }
-
-  // controls
-  const mSel = select({
-    label: 'Metal',
-    options: Object.entries(METALS).map(([k, v]) => ({ value: k, label: `${v.name} (φ=${v.phi} eV)` })),
-    value: params.metal,
-    onChange: (v) => { params.metal = v; },
-  });
-  const fS = slider({ label: 'Frequency (×10¹⁴ Hz)', min: 1, max: 20, step: 0.1, value: params.frequency * 1e-14, format: (v) => v.toFixed(1),
-    onInput: (v) => { params.frequency = v * 1e14; } });
-  const iS = slider({ label: 'Intensity', min: 0.1, max: 3, step: 0.05, value: params.intensity, format: (v) => v.toFixed(2),
-    onInput: (v) => { params.intensity = v; } });
-  ctrlPanel.append(mSel.el, fS.el, iS.el);
-
-  // Lab — measure KE_max vs frequency, find threshold f₀ and Planck's h.
-  const lab = labPanel({
-    title: 'Photoelectric lab — measure h and the work function',
-    filename: 'photoelectric-lab.csv',
-    columns: [
-      { key: 'metal', label: 'metal' },
-      { key: 'phi',   label: 'φ (eV)',  format: (v) => v.toFixed(2) },
-      { key: 'f',     label: 'f (×10¹⁴ Hz)', format: (v) => v.toFixed(2) },
-      { key: 'hf',    label: 'hf (eV)', format: (v) => v.toFixed(3) },
-      { key: 'KE',    label: 'KE_max (eV)', format: (v) => v.toFixed(3) },
-      { key: 'emit',  label: 'emission?' },
+export function mount(root) {
+  return experiment(root, {
+    id: 'photoelectric', model: cell, draw, live: true,
+    fields: [
+      { ...choice('metal', L('Metal', 'Logam'), METALS), paramKey: 'metal' },
+      { ...range('f', L('Frequency (×10¹⁴ Hz)', 'Frekuensi (×10¹⁴ Hz)'), 1, 20, 0.1, 7), paramKey: 'frequency-1014-hz' },
+      { ...range('intensity', L('Intensity', 'Intensitas'), 0.1, 3, 0.05, 0.5), paramKey: 'intensity', format: (v) => '× ' + v.toFixed(2) },
+      range('V', L('Stopping voltage (V)', 'Tegangan penghenti (V)'), 0, 6.5, 0.05, 0, 'V'),
     ],
-    procedure: [
-      'Pick sodium (φ ≈ 2.36 eV). Sweep frequency from 4 to 16 ×10¹⁴ Hz in steps of 1.',
-      'Below the threshold, no electrons are emitted regardless of intensity.',
-      'Above threshold: KE_max = hf − φ. Plot KE vs f — slope is h, x-intercept is f₀ = φ/h.',
-      'Switch to gold (φ ≈ 5.10 eV). The threshold shifts to higher f.',
-      'Crank intensity up at fixed f — does KE_max change? (No — only the rate of emission.)',
-    ],
-    predict: 'Will doubling the intensity increase KE_max? Will it increase the rate of emission? (Two different questions.)',
-    source: () => {
-      const ke = KE();
-      return {
-        metal: METALS[params.metal].name,
-        phi: METALS[params.metal].phi,
-        f: params.frequency * 1e-14,
-        hf: h * params.frequency,
-        KE: ke,
-        emit: ke > 0 ? 'yes' : 'no',
-      };
+    describe: (s, r) => { const [, name] = light(nm(s.f)); return [
+      [T('Light', 'Cahaya') + ': ' + fmt(s.f, 1) + ' × 10¹⁴ Hz · ' + fmt(nm(s.f), 0) + ' nm · ' + T(name.en, name.id)],
+      [T('Current', 'Arus') + ': ' + fmt(r.current, 2) + ' µA · ' + (r.current ? T('electrons reach the right plate', 'elektron mencapai pelat kanan') : r.most ? T('all electrons turn back', 'semua elektron berbalik') : T('no electrons leave the metal', 'tidak ada elektron yang keluar dari logam')), mint],
+    ]; },
+    note: L('The stopping voltage pushes electrons back towards the metal. An electron needs 1 electronvolt (eV) of energy to get past 1 volt. In a real metal only a few photons in a thousand free an electron. Speeds are not to scale.',
+      'Tegangan penghenti mendorong elektron kembali ke logam. Elektron memerlukan energi 1 elektronvolt (eV) untuk melewati 1 volt. Pada logam sungguhan hanya beberapa dari seribu foton yang melepaskan elektron. Kecepatan tidak berskala.'),
+    lab: {
+      title: L('How much energy do the electrons get?', 'Berapa energi yang diperoleh elektron?'),
+      predict: L('Light frees electrons from sodium. You make the light six times as bright, with the same colour. Do more electrons come out? Do they come out with more energy?',
+        'Cahaya melepaskan elektron dari natrium. Kamu membuat cahayanya enam kali lebih terang dengan warna yang sama. Apakah elektron yang keluar lebih banyak? Apakah energinya lebih besar?'),
+      procedure: [
+        L('Use sodium, 8.0 × 10¹⁴ Hz and intensity 0.50. Raise the voltage until the current is just 0. Record.', 'Gunakan natrium, 8,0 × 10¹⁴ Hz, dan intensitas 0,50. Naikkan tegangan sampai arus tepat 0. Catat.'),
+        L('Change the intensity to 3.00. Record at 0 V, then again at the voltage that just stops the current.', 'Ubah intensitas menjadi 3,00. Catat pada 0 V, lalu pada tegangan yang tepat menghentikan arus.'),
+        L('Find the voltage that just stops the current at 10, 12, 14 and 16 × 10¹⁴ Hz. Record each time.', 'Cari tegangan yang tepat menghentikan arus pada 10, 12, 14, dan 16 × 10¹⁴ Hz. Catat setiap kali.'),
+        L('Set the voltage to 0. Lower the frequency until no electrons leave the metal. Does more light help?', 'Atur tegangan 0. Turunkan frekuensi sampai tidak ada elektron yang keluar. Apakah menambah cahaya membantu?'),
+      ],
+      columns: [
+        { key: 'metal', label: L('Metal', 'Logam') }, column('f', L('Frequency (10¹⁴ Hz)', 'Frekuensi (10¹⁴ Hz)'), 1), column('intensity', L('Intensity', 'Intensitas')),
+        column('V', L('Voltage (V)', 'Tegangan (V)')), column('current', L('Current (µA)', 'Arus (µA)')),
+      ],
+      graph: { x: 'f', y: 'V' },
+      measure: (s, r) => ({ metal: T(METALS[s.metal].en, METALS[s.metal].id), f: s.f, intensity: s.intensity, V: s.V, current: r.current }),
+      conclude: L('What does the brightness change, and what does the frequency change? Plot voltage against frequency for the rows with current 0: how much does the voltage rise for each 10¹⁴ Hz?',
+        'Apa yang diubah oleh kecerahan, dan apa yang diubah oleh frekuensi? Plot tegangan terhadap frekuensi untuk baris dengan arus 0: berapa kenaikan tegangan untuk setiap 10¹⁴ Hz?'),
     },
   });
-  ctrlPanel.appendChild(lab.el);
-
-  const animator = loop((dt) => { step(Math.min(0.05, dt)); draw(); });
-  animator.start();
-  return () => { animator.stop(); cv.destroy(); };
 }
