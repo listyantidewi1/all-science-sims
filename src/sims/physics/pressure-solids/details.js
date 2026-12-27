@@ -14,16 +14,14 @@ export default {
   },
   tryThis: {
     en: [
-      'Keep the force at 600 N and switch between the four objects. Read the pressure each time: by what factor does it change from the flat shoe to the heel?',
-      'Choose the flat shoe and halve the force. Does the sink depth also halve?',
-      'Drag the area slider until the pressure reads about 100 kPa. What area is that for a 600 N force?',
-      'Make the ground firmer and find the smallest area that still keeps a 600 N person from sinking more than 2 cm.',
+      'Keep 600 N and a firmness of 2. Find the area that makes the object sink exactly 5 cm.',
+      'Now the person weighs 1000 N. Which area gives about the same depth as 600 N on the flat shoe?',
+      'Use the pin with the smallest force and the firmest ground. Does it still reach the hard floor?',
     ],
     id: [
-      'Pertahankan gaya 600 N dan ganti-ganti keempat benda. Baca tekanannya setiap kali: berapa kali lipat perubahannya dari sepatu datar ke hak sepatu?',
-      'Pilih sepatu datar dan kurangi gayanya menjadi setengah. Apakah kedalaman tenggelamnya juga menjadi setengah?',
-      'Geser slider luas sampai tekanan menunjukkan sekitar 100 kPa. Berapa luas itu untuk gaya 600 N?',
-      'Buat tanah lebih keras dan cari luas terkecil yang masih membuat orang 600 N tenggelam tidak lebih dari 2 cm.',
+      'Tetap gunakan 600 N dan kekerasan 2. Cari luas yang membuat benda tenggelam tepat 5 cm.',
+      'Sekarang orangnya seberat 1000 N. Luas berapa yang memberi kedalaman kira-kira sama seperti 600 N pada sepatu datar?',
+      'Gunakan jarum dengan gaya terkecil dan tanah paling keras. Apakah jarum tetap mencapai dasar keras?',
     ],
   },
 
@@ -141,6 +139,78 @@ export default {
         { q: 'Siswa yang sama berdiri dengan dua kaki. Apa yang terjadi pada tekanan, dan mengapa?', a: 'Tekanan menjadi setengahnya, 20 kPa, karena berat yang sama kini tersebar pada luas dua kali lipat (0,030 m²).' },
         { q: 'Sebuah paku payung ditekan dengan gaya 15 N. Kepalanya seluas 1 cm² dan ujungnya 0,1 mm². Bandingkan tekanan pada ibu jari dengan tekanan pada dinding.', a: 'Ibu jari: 15 / 0,0001 = 150 kPa. Dinding: 15 / 0,0000001 = 150 000 kPa, seribu kali lebih besar. Gayanya sama, tetapi luas ujung yang sangat kecil membuat tekanannya luar biasa, sehingga paku masuk tanpa melukai ibu jari.' },
       ],
+    },
+    quiz: {
+      en: [
+        { q: 'Set 400 N, an area of 400 cm² and a firmness of 2. How deep does the object sink?', options: [
+          { text: '5 cm', why: 'Yes. The pressure is 1 N on each cm², which is 10 kPa, and every 2 kPa gives 1 cm.', right: true },
+          { text: '10 cm', why: 'That is the depth of 400 N on the flat shoe of 200 cm².' },
+          { text: '15 cm', why: 'That is the depth of 600 N on 200 cm².' },
+        ] },
+        { q: 'An elephant of 40 000 N stands on four feet of 1000 cm² each. A person of 600 N stands on one heel of 1 cm². Which one is worse for a wooden floor right under the foot?', options: [
+          { text: 'The elephant, because it is much heavier.', why: 'Its weight is spread over 4000 cm², so each cm² carries only 10 N.' },
+          { text: 'Both the same.', why: '10 N on each cm² is far less than 600 N on one cm².' },
+          { text: 'The heel.', why: 'Yes. It puts 600 N on one cm², 60 times as much as the elephant.', right: true },
+        ] },
+        { q: 'Someone has broken through the ice of a lake. A rescuer crawls to them lying flat. Why not walk?', options: [
+          { text: 'Lying down makes you lighter.', why: 'Your weight stays the same.' },
+          { text: 'Lying down spreads the same weight over a larger area.', why: 'Yes. Each part of the ice carries less.', right: true },
+          { text: 'Lying down makes the pressure larger, so you do not slip.', why: 'The pressure becomes smaller, and that is what protects the ice.' },
+        ] },
+      ],
+      id: [
+        { q: 'Atur 400 N, luas 400 cm², dan kekerasan 2. Seberapa dalam benda tenggelam?', options: [
+          { text: '5 cm', why: 'Benar. Tekanannya 1 N pada tiap cm², yaitu 10 kPa, dan setiap 2 kPa memberi 1 cm.', right: true },
+          { text: '10 cm', why: 'Itu kedalaman 400 N pada sepatu datar 200 cm².' },
+          { text: '15 cm', why: 'Itu kedalaman 600 N pada 200 cm².' },
+        ] },
+        { q: 'Seekor gajah 40 000 N berdiri dengan empat kaki, masing-masing 1000 cm². Seseorang 600 N bertumpu pada satu hak sepatu 1 cm². Mana yang lebih merusak lantai kayu tepat di bawah kakinya?', options: [
+          { text: 'Gajah, karena jauh lebih berat.', why: 'Beratnya tersebar pada 4000 cm², jadi tiap cm² hanya menahan 10 N.' },
+          { text: 'Keduanya sama.', why: '10 N pada tiap cm² jauh lebih kecil daripada 600 N pada satu cm².' },
+          { text: 'Hak sepatu.', why: 'Benar. Hak sepatu memberi 600 N pada satu cm², 60 kali lebih besar daripada gajah.', right: true },
+        ] },
+        { q: 'Seseorang terperosok di es danau. Penolong merayap ke sana sambil berbaring. Mengapa tidak berjalan?', options: [
+          { text: 'Berbaring membuatmu lebih ringan.', why: 'Beratmu tetap sama.' },
+          { text: 'Berbaring menyebarkan berat yang sama ke luas yang lebih besar.', why: 'Benar. Setiap bagian es menahan beban lebih kecil.', right: true },
+          { text: 'Berbaring memperbesar tekanan, sehingga tidak tergelincir.', why: 'Tekanannya menjadi lebih kecil, dan itulah yang melindungi es.' },
+        ] },
+      ],
+    },
+    teacher: {
+      en: {
+        goal: 'Pupils find that force divided by area decides the depth, and give that number a name.',
+        time: '30 minutes',
+        before: 'Let pupils press a pencil gently between two fingers, with the flat end on one side and the point on the other. The force is the same on both. Then collect the predictions about the two people.',
+        during: 'Change only one thing at a time. Ask what happens to the depth when the area doubles, before pupils try it.',
+        after: 'Let pupils find rows with the same depth and different forces. Force ÷ area is the same in them. Then introduce pressure and its unit: 1 N on 1 cm² is 10 kPa.',
+        answers: [
+          'With 600 N, areas of 200, 400 and 1000 cm² give 15.0, 7.5 and 3.0 cm.',
+          'On 200 cm², 300 N gives 7.5 cm and 150 N gives 3.8 cm. 600 N on 400 cm² and 300 N on 200 cm² sink equally deep.',
+          '800 N on the snowshoe gives 1.6 cm, and 400 N on the flat shoe gives 10.0 cm.',
+          'Try this 1: 600 cm².',
+          'Try this 2: about 330 cm², which gives 15.2 cm.',
+          'Try this 3: yes. 5 N on 1 mm² is 5000 kPa.',
+        ],
+        listen: '“The heavier one sinks deeper.” Ask for two rows in the table that show the opposite.',
+        oneDevice: 'Put a full bottle on a sponge, first upright and then on its cap. Pupils see the two depths and find the matching case on the screen.',
+      },
+      id: {
+        goal: 'Siswa menemukan bahwa gaya dibagi luas menentukan kedalaman, lalu memberi nama pada bilangan itu.',
+        time: '30 menit',
+        before: 'Minta siswa menekan pensil dengan lembut di antara dua jari, ujung datar di satu sisi dan ujung runcing di sisi lain. Gayanya sama pada keduanya. Lalu kumpulkan dugaan tentang kedua orang itu.',
+        during: 'Ubah satu hal saja setiap kali. Tanyakan apa yang terjadi pada kedalaman jika luasnya dua kali lipat, sebelum siswa mencobanya.',
+        after: 'Minta siswa mencari baris dengan kedalaman sama dan gaya berbeda. Gaya ÷ luasnya sama. Lalu perkenalkan tekanan dan satuannya: 1 N pada 1 cm² adalah 10 kPa.',
+        answers: [
+          'Dengan 600 N, luas 200, 400, dan 1000 cm² memberi 15,0; 7,5; dan 3,0 cm.',
+          'Pada 200 cm², 300 N memberi 7,5 cm dan 150 N memberi 3,8 cm. 600 N pada 400 cm² dan 300 N pada 200 cm² tenggelam sama dalam.',
+          '800 N pada sepatu salju memberi 1,6 cm, dan 400 N pada sepatu datar memberi 10,0 cm.',
+          'Coba ini 1: 600 cm².',
+          'Coba ini 2: sekitar 330 cm², yang memberi 15,2 cm.',
+          'Coba ini 3: ya. 5 N pada 1 mm² adalah 5000 kPa.',
+        ],
+        listen: '“Yang lebih berat tenggelam lebih dalam.” Mintalah dua baris di tabel yang menunjukkan sebaliknya.',
+        oneDevice: 'Letakkan botol penuh di atas spons, mula-mula tegak lalu bertumpu pada tutupnya. Siswa melihat kedua kedalamannya dan mencari keadaan yang sesuai di layar.',
+      },
     },
   },
 };

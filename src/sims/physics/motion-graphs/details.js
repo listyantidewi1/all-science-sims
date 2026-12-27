@@ -14,16 +14,14 @@ export default {
   },
   tryThis: {
     en: [
-      'Run "Constant speed 8 m/s" and check: after 10 s the shaded area should be 8 × 10 = 80 m. Is x also 80 m?',
-      'Run "Speeding up" and mark A and B near the start, then near the end. Compare the two slopes with the speedometer.',
-      'In manual mode, drive forward for 5 s, stop for 5 s, then drive backwards. What does each part look like on the x–t graph?',
-      'Try Target 2: you must stay still for 6 s and then hold exactly 12 m/s. Can you beat 90%?',
+      'In manual mode, drive forward for 5 s, stop for 5 s, and then drive back so that you are at the start again after 20 s. What does each part look like in the two graphs?',
+      'Try Target 2. Read from the graph what you have to do before you press Start. Can you reach 80%?',
+      'Choose “Slowing down from 16 m/s” and let the car drive for 20 s. Find A and B, 2 s apart, so that the average velocity between them is 8 m/s.',
     ],
     id: [
-      'Jalankan "Kelajuan tetap 8 m/s" dan periksa: setelah 10 s luas arsiran seharusnya 8 × 10 = 80 m. Apakah x juga 80 m?',
-      'Jalankan "Makin cepat" dan tandai A dan B dekat awal, lalu dekat akhir. Bandingkan kedua kemiringan dengan spidometer.',
-      'Dalam mode manual, maju 5 s, berhenti 5 s, lalu mundur. Seperti apa tiap bagian pada grafik x–t?',
-      'Coba Target 2: kamu harus diam 6 s lalu menjaga tepat 12 m/s. Bisa di atas 90%?',
+      'Dalam mode manual, maju selama 5 s, berhenti 5 s, lalu mundur sehingga kamu kembali di awal setelah 20 s. Seperti apa tiap bagian pada kedua grafik?',
+      'Coba Target 2. Baca dari grafik apa yang harus kamu lakukan sebelum menekan Mulai. Bisakah kamu mencapai 80%?',
+      'Pilih “Melambat dari 16 m/s” dan biarkan mobil melaju 20 s. Cari A dan B yang berselang 2 s, supaya kecepatan rata-rata di antaranya 8 m/s.',
     ],
   },
 
@@ -152,6 +150,80 @@ export default {
         { q: 'Mobil dipercepat beraturan dari diam sampai 20 m/s dalam 20 s. Gambarkan grafik v–t-nya dan tentukan jarak yang ditempuh.', a: 'Garis lurus dari (0, 0) ke (20 s, 20 m/s). Jarak = luas segitiga = ½ × 20 × 20 = 200 m.' },
         { q: 'Deskripsikan gerak yang ditunjukkan grafik x–t yang naik, mendatar sebentar, lalu turun kembali ke posisi awal.', a: 'Mobil bergerak maju, berhenti, lalu kembali ke tempat semula; perpindahannya nol tetapi jarak tempuhnya tidak.' },
       ],
+    },
+    quiz: {
+      en: [
+        { q: 'Choose “Slowing down from 16 m/s” and let the car drive for 20 s. Set A to 5 s and B to 15 s. What is the average velocity between A and B?', options: [
+          { text: '12 m/s', why: 'That is the velocity at A. The car becomes slower after that.' },
+          { text: '10 m/s', why: 'That is 150 m ÷ 15 s, counted from the start instead of from A.' },
+          { text: '8 m/s', why: 'Yes. (150 − 70) m ÷ 10 s = 8 m/s.', right: true },
+        ] },
+        { q: 'The line in a velocity graph falls, but it stays above zero. What does the car do?', options: [
+          { text: 'It drives backwards.', why: 'Backwards means a velocity below zero.' },
+          { text: 'It drives forwards and slows down.', why: 'Yes. The velocity is still positive, but it becomes smaller.', right: true },
+          { text: 'It drives downhill.', why: 'The graph is not a picture of the road.' },
+        ] },
+        { q: 'The height of a lift is drawn against time. The line falls in a straight line from 30 m to 0 m in 15 s. What does the lift do?', options: [
+          { text: 'It goes down at a steady 2 m/s.', why: 'Yes. A straight line means a steady velocity, and 30 m ÷ 15 s = 2 m/s.', right: true },
+          { text: 'It goes down and becomes slower and slower.', why: 'Then the line would become flatter.' },
+          { text: 'It goes down and becomes faster and faster.', why: 'Then the line would become steeper.' },
+        ] },
+      ],
+      id: [
+        { q: 'Pilih “Melambat dari 16 m/s” dan biarkan mobil melaju 20 s. Atur A pada 5 s dan B pada 15 s. Berapa kecepatan rata-rata antara A dan B?', options: [
+          { text: '12 m/s', why: 'Itu kecepatan di A. Setelah itu mobil makin lambat.' },
+          { text: '10 m/s', why: 'Itu 150 m ÷ 15 s, dihitung dari awal, bukan dari A.' },
+          { text: '8 m/s', why: 'Benar. (150 − 70) m ÷ 10 s = 8 m/s.', right: true },
+        ] },
+        { q: 'Garis pada grafik kecepatan turun, tetapi tetap di atas nol. Apa yang dilakukan mobil?', options: [
+          { text: 'Mobil mundur.', why: 'Mundur berarti kecepatan di bawah nol.' },
+          { text: 'Mobil maju dan melambat.', why: 'Benar. Kecepatannya masih positif, tetapi makin kecil.', right: true },
+          { text: 'Mobil menuruni bukit.', why: 'Grafik bukan gambar jalan.' },
+        ] },
+        { q: 'Ketinggian lift digambar terhadap waktu. Garisnya turun lurus dari 30 m ke 0 m dalam 15 s. Apa yang dilakukan lift?', options: [
+          { text: 'Turun dengan kelajuan tetap 2 m/s.', why: 'Benar. Garis lurus berarti kecepatan tetap, dan 30 m ÷ 15 s = 2 m/s.', right: true },
+          { text: 'Turun dan makin lambat.', why: 'Kalau begitu garisnya akan makin landai.' },
+          { text: 'Turun dan makin cepat.', why: 'Kalau begitu garisnya akan makin curam.' },
+        ] },
+      ],
+    },
+    teacher: {
+      en: {
+        goal: 'Pupils link the steepness of the position graph to velocity, and the area under the velocity graph to distance.',
+        time: '40 minutes',
+        before: 'Walk across the room, stop, and walk back. Pupils draw a graph of your position. Compare a few drawings without judging them yet.',
+        during: 'For “Speeding up”, ask why the result between 2 and 4 s matches the velocity at 3 s. Let pupils move A and B closer together.',
+        after: 'Go back to the drawings from the start and let pupils improve them. Then let them describe a target graph in words before they drive it.',
+        answers: [
+          'Constant speed: 32 m at 4 s and 80 m at 10 s, so 48 ÷ 6 = 8 m/s.',
+          'Speeding up: from 2 to 4 s, 2 m and 8 m give 3 m/s. From 16 to 18 s, 128 m and 162 m give 17 m/s.',
+          'Stop and go: the position stays at 50 m from 5 to 10 s, and at 100 m from 15 to 20 s.',
+          'Between 4 and 10 s at 8 m/s the area is a little less than 2 squares, 48 m.',
+          'Try this 1: for example 8 m/s for 5 s, 0 for 5 s, then −4 m/s for 10 s.',
+          'Try this 2: wait 6 s, then drive at 12 m/s.',
+          'Try this 3: A at 9 s and B at 11 s.',
+        ],
+        listen: '“The line goes up, so the car drives uphill.” Point at the straight road above the graph and ask what the height of the line stands for.',
+        oneDevice: 'One pupil drives a target while the class calls out the velocity. Change drivers after each run and compare the scores.',
+      },
+      id: {
+        goal: 'Siswa menghubungkan kecuraman grafik posisi dengan kecepatan, dan luas di bawah grafik kecepatan dengan jarak.',
+        time: '40 menit',
+        before: 'Berjalanlah melintasi kelas, berhenti, lalu kembali. Siswa menggambar grafik posisimu. Bandingkan beberapa gambar tanpa menilainya dahulu.',
+        during: 'Untuk “Makin cepat”, tanyakan mengapa hasil antara 2 dan 4 s sama dengan kecepatan pada 3 s. Minta siswa mendekatkan A dan B.',
+        after: 'Kembali ke gambar di awal dan minta siswa memperbaikinya. Lalu minta mereka menjelaskan grafik target dengan kata-kata sebelum mengemudikannya.',
+        answers: [
+          'Kelajuan tetap: 32 m pada 4 s dan 80 m pada 10 s, jadi 48 ÷ 6 = 8 m/s.',
+          'Makin cepat: dari 2 sampai 4 s, 2 m dan 8 m memberi 3 m/s. Dari 16 sampai 18 s, 128 m dan 162 m memberi 17 m/s.',
+          'Jalan–berhenti: posisi tetap 50 m dari 5 sampai 10 s, dan 100 m dari 15 sampai 20 s.',
+          'Antara 4 dan 10 s pada 8 m/s luasnya sedikit kurang dari 2 kotak, 48 m.',
+          'Coba ini 1: misalnya 8 m/s selama 5 s, 0 selama 5 s, lalu −4 m/s selama 10 s.',
+          'Coba ini 2: tunggu 6 s, lalu melaju 12 m/s.',
+          'Coba ini 3: A pada 9 s dan B pada 11 s.',
+        ],
+        listen: '“Garisnya naik, jadi mobil menanjak.” Tunjuk jalan lurus di atas grafik dan tanyakan apa arti tinggi garis itu.',
+        oneDevice: 'Satu siswa mengemudikan target sementara kelas menyebutkan kecepatannya. Ganti pengemudi setelah tiap percobaan dan bandingkan nilainya.',
+      },
     },
   },
 };

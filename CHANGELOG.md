@@ -10,6 +10,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Changed
+- **Hydraulic Lift, Lever Classes, Pressure in Solids, Speed Distance Time and Motion Graphs** are now measured instead of read from a formula, fully in English and Indonesian, with quizzes and teacher notes. Pupils find the smallest force that lifts a car, the smallest effort on a crowbar, wheelbarrow, fishing rod and forearm, the depth of a heel in soft ground, and the hidden speed of a runner, cyclist or bus from a stopwatch. Motion Graphs lets pupils choose two moments on both graphs after the drive.
+
 - **Curved Mirrors, Bernoulli, Diffraction, Photoelectric Effect and Double Slit** are now measured instead of read from a formula, fully in English and Indonesian, with quizzes and teacher notes. Mirrors use centimetres and a movable screen that shows when the image is sharp. Diffraction has a light meter and a millimetre scale. The photoelectric tube has a stopping voltage and a current, so pupils can measure electron energies and Planck's constant. Bernoulli shows equal volumes of water and gives no reading where water would boil. Existing links keep working.
 
 - **Springs, Doppler Effect, Snell's Law, Inclined Plane and Atwood Machine** are now measured instead of read from a formula, fully in English and Indonesian, with quizzes and teacher notes. Pupils time swings, crests, slides and falls and work out the rule themselves. Doppler uses metres and seconds and times each crest as it arrives, so the pitch is right at every speed and beside the road. Snell has an unknown block to identify. Existing links keep working. In Doppler the source now drives past instead of being dragged.

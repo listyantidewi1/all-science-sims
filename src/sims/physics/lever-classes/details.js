@@ -14,16 +14,14 @@ export default {
   },
   tryThis: {
     en: [
-      'On the crowbar, drag the effort point as far from the fulcrum as it will go. How small does the effort needed become?',
-      'On the wheelbarrow, drag the handles closer to the load. Does the mechanical advantage ever drop below 1?',
-      'Switch to the forearm and set the load to 50 N. Read the biceps force needed, then drag the biceps insertion a little further from the elbow and watch it fall.',
-      'For any lever, set the applied effort just below the effort needed, then nudge it up one step. The bar should start to move exactly when effort × effort arm reaches load × load arm.',
+      'Use the crowbar with a load of 500 N. What is the smallest effort that can lift it, and where do you have to push?',
+      'Try the wheelbarrow with the handles at every distance the slider allows. Do you ever need more than the load itself?',
+      'Use the forearm with 50 N. What effort is needed if the muscle pulls 5 cm from the elbow instead of 4 cm? What becomes larger in return?',
     ],
     id: [
-      'Pada linggis, geser titik kuasa sejauh mungkin dari titik tumpu. Seberapa kecil kuasa yang diperlukan?',
-      'Pada gerobak dorong, geser pegangan mendekati beban. Apakah keuntungan mekanisnya pernah turun di bawah 1?',
-      'Pilih lengan bawah dan atur beban 50 N. Baca gaya bisep yang diperlukan, lalu geser titik tempel bisep sedikit menjauhi siku dan lihat gayanya turun.',
-      'Pada tuas apa pun, atur kuasa yang diberikan sedikit di bawah kuasa yang diperlukan, lalu naikkan satu langkah. Batang mulai bergerak tepat ketika kuasa × lengan kuasa mencapai beban × lengan beban.',
+      'Gunakan linggis dengan beban 500 N. Berapa kuasa terkecil yang bisa mengangkatnya, dan di mana kamu harus mendorong?',
+      'Coba gerobak dorong dengan pegangan pada setiap jarak yang tersedia. Apakah kamu pernah memerlukan kuasa lebih besar daripada bebannya?',
+      'Gunakan lengan bawah dengan 50 N. Berapa kuasa yang diperlukan jika otot menarik 5 cm dari siku, bukan 4 cm? Apa yang menjadi lebih besar sebagai gantinya?',
     ],
   },
 
@@ -33,13 +31,13 @@ export default {
         'A lever is a stiff bar that turns about a fixed point called the fulcrum. Two forces act on it: the load (the weight you want to move) and the effort (the push or pull you supply). The distance from the fulcrum to where the load acts is the load arm, and the distance from the fulcrum to where the effort acts is the effort arm. A lever is balanced, and starts to lift, when effort × effort arm = load × load arm. Each side of this equation is a turning effect, or moment, measured in newton-metres (N·m).',
         'Levers are grouped into three classes by the order of fulcrum, load and effort along the bar. In a class 1 lever (crowbar, seesaw, scissors) the fulcrum sits between load and effort. In a class 2 lever (wheelbarrow, bottle opener, nutcracker) the load sits between fulcrum and effort, so the effort arm is always longer than the load arm and the lever always multiplies force. In a class 3 lever (tweezers, fishing rod, broom) the effort sits between fulcrum and load, so the effort arm is always shorter and you must push harder than the load weighs, but in return the load end moves further and faster.',
         'The mechanical advantage (MA) of a lever is effort arm ÷ load arm, which is the same as load ÷ effort needed. An MA of 4 means a 400 N rock can be moved with a 100 N push. There is no free lunch: the effort point must move four times further than the load, so the work done (force × distance) is the same at both ends.',
-        'Your own body is full of class 3 levers. When you hold a ball in your hand with your elbow bent, the elbow is the fulcrum, the ball is the load about 35 cm away, and the biceps pulls up on the forearm bone only about 4 cm from the elbow. The MA is roughly 4 ÷ 35 ≈ 0.11, so the biceps must pull with about nine times the weight of the ball. That is why muscles are thick and strong, and why holding even a light object at arm\'s length soon gets tiring. In the sim, drag the effort point along the bar and watch effort × effort arm track load × load arm.',
+        'Your own body is full of class 3 levers. When you hold a ball in your hand with your elbow bent, the elbow is the fulcrum, the ball is the load about 35 cm away, and the biceps pulls up on the forearm bone only about 4 cm from the elbow. The MA is roughly 4 ÷ 35 ≈ 0.11, so the biceps must pull with about nine times the weight of the ball. That is why muscles are thick and strong, and why holding even a light object at arm\'s length soon gets tiring. The sim leaves out the weight of the bar and of the forearm itself, which would add to the effort.',
       ],
       id: [
         'Tuas adalah batang kaku yang berputar pada satu titik tetap yang disebut titik tumpu. Dua gaya bekerja padanya: beban (berat yang ingin dipindahkan) dan kuasa (dorongan atau tarikan yang kamu berikan). Jarak dari titik tumpu ke tempat beban bekerja disebut lengan beban, dan jarak dari titik tumpu ke tempat kuasa bekerja disebut lengan kuasa. Tuas setimbang, dan mulai mengangkat, ketika kuasa × lengan kuasa = beban × lengan beban. Tiap ruas persamaan ini adalah efek putar, atau momen gaya, dengan satuan newton-meter (N·m).',
         'Tuas dikelompokkan menjadi tiga kelas menurut urutan titik tumpu, beban dan kuasa di sepanjang batang. Pada tuas kelas 1 (linggis, jungkat-jungkit, gunting) titik tumpu berada di antara beban dan kuasa. Pada tuas kelas 2 (gerobak dorong, pembuka botol, pemecah kenari) beban berada di antara titik tumpu dan kuasa, sehingga lengan kuasa selalu lebih panjang daripada lengan beban dan tuas selalu melipatgandakan gaya. Pada tuas kelas 3 (pinset, joran, sapu) kuasa berada di antara titik tumpu dan beban, sehingga lengan kuasa selalu lebih pendek dan kamu harus mendorong lebih kuat daripada berat beban, tetapi sebagai gantinya ujung beban bergerak lebih jauh dan lebih cepat.',
         'Keuntungan mekanis (KM) sebuah tuas adalah lengan kuasa ÷ lengan beban, yang sama dengan beban ÷ kuasa yang diperlukan. KM sebesar 4 berarti batu 400 N dapat digerakkan dengan dorongan 100 N. Tidak ada yang gratis: titik kuasa harus bergerak empat kali lebih jauh daripada beban, sehingga usaha (gaya × jarak) sama di kedua ujung.',
-        'Tubuhmu penuh dengan tuas kelas 3. Ketika kamu memegang bola dengan siku ditekuk, siku adalah titik tumpu, bola adalah beban yang berjarak sekitar 35 cm, dan bisep menarik tulang lengan bawah hanya sekitar 4 cm dari siku. KM-nya kira-kira 4 ÷ 35 ≈ 0,11, sehingga bisep harus menarik dengan gaya sekitar sembilan kali berat bola. Itulah sebabnya otot tebal dan kuat, dan mengapa memegang benda ringan sekalipun dengan lengan terentang cepat terasa melelahkan. Di simulasi, geser titik kuasa di sepanjang batang dan lihat kuasa × lengan kuasa mengikuti beban × lengan beban.',
+        'Tubuhmu penuh dengan tuas kelas 3. Ketika kamu memegang bola dengan siku ditekuk, siku adalah titik tumpu, bola adalah beban yang berjarak sekitar 35 cm, dan bisep menarik tulang lengan bawah hanya sekitar 4 cm dari siku. KM-nya kira-kira 4 ÷ 35 ≈ 0,11, sehingga bisep harus menarik dengan gaya sekitar sembilan kali berat bola. Itulah sebabnya otot tebal dan kuat, dan mengapa memegang benda ringan sekalipun dengan lengan terentang cepat terasa melelahkan. Simulasi mengabaikan berat batang dan berat lengan bawah itu sendiri, yang sebenarnya menambah kuasa.',
       ],
     },
     figure: {
@@ -158,6 +156,78 @@ export default {
         { q: 'Pada gerobak dorong, beban berjarak 0,40 m dari roda dan pegangan 1,20 m dari roda. Apakah KM bisa kurang dari 1? Jelaskan dengan urutan titik tumpu, beban dan kuasa.', a: 'Tidak. Pada tuas kelas 2 beban berada di antara titik tumpu dan kuasa, sehingga lengan kuasa selalu lebih panjang daripada lengan beban dan KM = 1,20 ÷ 0,40 = 3 di sini, selalu di atas 1.' },
         { q: 'Kamu memegang tas 20 N di tangan, 0,35 m dari siku. Bisep menempel 0,04 m dari siku. Seberapa kuat bisep harus menarik?', a: 'Kuasa = 20 × 0,35 ÷ 0,04 = 175 N, hampir sembilan kali berat tas, karena lengan bawah adalah tuas kelas 3 dengan KM = 0,04 ÷ 0,35 ≈ 0,11.' },
       ],
+    },
+    quiz: {
+      en: [
+        { q: 'Use the wheelbarrow with a load of 300 N and an effort arm of 120 cm. What is the smallest effort that lifts it?', options: [
+          { text: '300 N', why: 'Lower the effort: the load still rises. The wheel carries part of the weight.' },
+          { text: '100 N', why: 'Yes. 300 × 40 = 12 000, and 12 000 ÷ 120 = 100 N.', right: true },
+          { text: '900 N', why: 'That would be the effort if load and effort changed places.' },
+        ] },
+        { q: 'You sweep the floor. Your upper hand holds the end of the broom still, and your lower hand pushes. Which lever is this like?', options: [
+          { text: 'The crowbar, with the fulcrum in the middle', why: 'The hand that stays still is the fulcrum, and it is at the end.' },
+          { text: 'The wheelbarrow, with the load in the middle', why: 'The brush at the other end meets the load, so the load is not in the middle.' },
+          { text: 'The fishing rod, with the effort in the middle', why: 'Yes. It costs extra force, but the brush sweeps a wider path than your hand.', right: true },
+        ] },
+        { q: 'A nut is too hard for your nutcracker. What helps most?', options: [
+          { text: 'Put the nut close to the hinge and squeeze at the ends of the handles.', why: 'Yes. The load arm becomes short and the effort arm long.', right: true },
+          { text: 'Put the nut near the ends of the handles.', why: 'That makes the load arm long, so you need more force.' },
+          { text: 'Squeeze close to the hinge.', why: 'That makes the effort arm short, so you need more force.' },
+        ] },
+      ],
+      id: [
+        { q: 'Gunakan gerobak dorong dengan beban 300 N dan lengan kuasa 120 cm. Berapa kuasa terkecil yang mengangkatnya?', options: [
+          { text: '300 N', why: 'Turunkan kuasanya: beban tetap terangkat. Roda menahan sebagian berat.' },
+          { text: '100 N', why: 'Benar. 300 × 40 = 12 000, dan 12 000 ÷ 120 = 100 N.', right: true },
+          { text: '900 N', why: 'Itu kuasa jika beban dan kuasa bertukar tempat.' },
+        ] },
+        { q: 'Kamu menyapu lantai. Tangan atas menahan ujung sapu, dan tangan bawah mendorong. Tuas mana yang mirip dengan ini?', options: [
+          { text: 'Linggis, dengan titik tumpu di tengah', why: 'Tangan yang diam adalah titik tumpunya, dan letaknya di ujung.' },
+          { text: 'Gerobak dorong, dengan beban di tengah', why: 'Bulu sapu di ujung lain mengenai beban, jadi beban tidak di tengah.' },
+          { text: 'Joran pancing, dengan kuasa di tengah', why: 'Benar. Gayanya lebih besar, tetapi bulu sapu bergerak lebih jauh daripada tanganmu.', right: true },
+        ] },
+        { q: 'Sebuah kenari terlalu keras untuk alat pemecahmu. Apa yang paling membantu?', options: [
+          { text: 'Letakkan kenari dekat engsel dan tekan di ujung pegangan.', why: 'Benar. Lengan beban menjadi pendek dan lengan kuasa menjadi panjang.', right: true },
+          { text: 'Letakkan kenari dekat ujung pegangan.', why: 'Itu memperpanjang lengan beban, jadi gayanya harus lebih besar.' },
+          { text: 'Tekan dekat engsel.', why: 'Itu memperpendek lengan kuasa, jadi gayanya harus lebih besar.' },
+        ] },
+      ],
+    },
+    teacher: {
+      en: {
+        goal: 'Pupils find the balance rule from their own table, and see that every lever trades force for distance.',
+        time: '35 minutes',
+        before: 'Let pupils push a door open near the hinge and near the handle. Then let them put the four levers in order.',
+        during: 'Ask for each lever: where is the fulcrum, and which arm is longer? Let pupils sort the levers by what is in the middle.',
+        after: 'Compare the two products in each row. Then look at the two columns with movements: the end with the smaller force always moves further.',
+        answers: [
+          'Crowbar with 200 N: effort arms of 30, 60 and 80 cm need 200, 100 and 75 N. The product is always 6000 N·cm.',
+          'Wheelbarrow at 100 cm: 80 N. Fishing rod with 20 N at 40 cm: 100 N. Forearm with 50 N at 4 cm: 440 N on the slider, 437.5 N by calculation.',
+          'The crowbar is class 1, the wheelbarrow class 2, the fishing rod and the forearm class 3.',
+          'Try this 1: at 90 cm, 170 N on the slider (166.7 N by calculation).',
+          'Try this 2: no. The effort arm is always longer than the load arm of 40 cm.',
+          'Try this 3: 350 N. The muscle has to move further for the same lift of the hand.',
+        ],
+        listen: '“A lever always makes work easier.” Ask why anyone would use a fishing rod, and what the tip does that the hand cannot.',
+        oneDevice: 'Give each group a ruler, a pencil as fulcrum and some equal coins. They find three balances, and the class checks one of them with the crowbar.',
+      },
+      id: {
+        goal: 'Siswa menemukan aturan kesetimbangan dari tabelnya sendiri, dan melihat bahwa setiap tuas menukar gaya dengan jarak.',
+        time: '35 menit',
+        before: 'Minta siswa mendorong pintu di dekat engsel dan di dekat gagang. Lalu minta mereka mengurutkan keempat tuas.',
+        during: 'Tanyakan untuk setiap tuas: di mana titik tumpunya, dan lengan mana yang lebih panjang? Minta siswa mengelompokkan tuas menurut apa yang ada di tengah.',
+        after: 'Bandingkan kedua hasil kali di setiap baris. Lalu lihat dua kolom gerakan: ujung dengan gaya lebih kecil selalu bergerak lebih jauh.',
+        answers: [
+          'Linggis dengan 200 N: lengan kuasa 30, 60, dan 80 cm memerlukan 200, 100, dan 75 N. Hasil kalinya selalu 6000 N·cm.',
+          'Gerobak dorong pada 100 cm: 80 N. Joran dengan 20 N pada 40 cm: 100 N. Lengan bawah dengan 50 N pada 4 cm: 440 N pada penggeser, 437,5 N menurut hitungan.',
+          'Linggis adalah kelas 1, gerobak dorong kelas 2, joran dan lengan bawah kelas 3.',
+          'Coba ini 1: pada 90 cm, 170 N pada penggeser (166,7 N menurut hitungan).',
+          'Coba ini 2: tidak. Lengan kuasa selalu lebih panjang daripada lengan beban 40 cm.',
+          'Coba ini 3: 350 N. Otot harus bergerak lebih jauh untuk mengangkat tangan sama tinggi.',
+        ],
+        listen: '“Tuas selalu meringankan pekerjaan.” Tanyakan mengapa orang memakai joran, dan apa yang dilakukan ujungnya yang tidak bisa dilakukan tangan.',
+        oneDevice: 'Beri tiap kelompok mistar, pensil sebagai titik tumpu, dan beberapa koin yang sama. Mereka mencari tiga keseimbangan, dan kelas memeriksa satu di antaranya dengan linggis.',
+      },
     },
   },
 };

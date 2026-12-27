@@ -2,26 +2,26 @@
 export default {
   objectives: {
     en: [
-      'Use speed = distance ÷ time to work out one quantity from the other two.',
+      'Measure a distance and a time, and work out the speed from them.',
       'Read distance and time from a distance–time graph and explain what its slope means.',
-      'Recognise that a steady speed gives a straight line on a distance–time graph and a flat line on a speed–time graph.',
+      'Predict when and where one vehicle passes another, and check it in the graph.',
     ],
     id: [
-      'Menggunakan kelajuan = jarak ÷ waktu untuk mencari satu besaran dari dua besaran lainnya.',
+      'Mengukur jarak dan waktu, lalu menghitung kelajuan dari keduanya.',
       'Membaca jarak dan waktu dari grafik jarak–waktu dan menjelaskan arti kemiringannya.',
-      'Mengenali bahwa kelajuan tetap menghasilkan garis lurus pada grafik jarak–waktu dan garis datar pada grafik kelajuan–waktu.',
+      'Memprediksi kapan dan di mana satu kendaraan menyusul yang lain, lalu memeriksanya pada grafik.',
     ],
   },
   tryThis: {
     en: [
-      'Set 10 m/s and start. How long does the car take to reach 200 m? Check with 200 ÷ 10.',
-      'Turn on the race, give the slower car a 50 m head start. Who wins? Where do the two graph lines cross?',
-      'Drag the cursor on the graph to 5 s. Read the distance, then divide by 5. Do you get the speed you set?',
+      'Which speed lets car A finish the 200 m in exactly 25 s?',
+      'Set A to 5 m/s and race it against the bus with a head start of 0 m. How far has A come when the bus finishes?',
+      'Set A to 8 m/s and choose the runner. Which head start makes both finish at the same moment?',
     ],
     id: [
-      'Atur 10 m/s dan mulai. Berapa lama mobil mencapai 200 m? Cek dengan 200 ÷ 10.',
-      'Nyalakan balapan, beri mobil yang lebih lambat start awal 50 m. Siapa yang menang? Di mana kedua garis grafik berpotongan?',
-      'Seret kursor di grafik ke 5 s. Baca jaraknya, lalu bagi dengan 5. Apakah hasilnya sama dengan kelajuan yang kamu atur?',
+      'Kelajuan berapa yang membuat mobil A menyelesaikan 200 m tepat dalam 25 s?',
+      'Atur A menjadi 5 m/s dan adu dengan bus dengan jarak awal 0 m. Sudah sejauh mana A ketika bus finis?',
+      'Atur A menjadi 8 m/s dan pilih pelari. Jarak awal berapa yang membuat keduanya finis bersamaan?',
     ],
   },
 
@@ -29,16 +29,16 @@ export default {
   learn: {
     background: {
       en: [
-        'Speed tells you how much distance something covers in each unit of time. A car moving at 10 metres per second gains 10 m of distance every second: 10 m after 1 s, 50 m after 5 s, 200 m after 20 s. That is the whole meaning of speed = distance ÷ time, and it can be turned round: distance = speed × time, and time = distance ÷ speed. In this sim the track is a straight 200 m road, the stopwatch starts when you press Start, and the panel shows the division with the live numbers filled in.',
-        'The distance–time graph puts time along the bottom and distance up the side. A car at steady speed draws a straight line, because it adds the same distance in every second. The steeper the line, the faster the car: steepness, or slope, is distance ÷ time, which is the speed. A flat line would mean the car is standing still. The speed–time graph shows the same motion differently: a steady speed is a flat horizontal line, which drops to zero when the car reaches the finish and stops.',
-        'Turn on the race and a second vehicle, B, can start part-way along the track with a head start. Its line on the distance–time graph starts higher up but has its own slope. If B is slower than A, A\'s steeper line eventually crosses B\'s: the crossing point is the moment and place where A overtakes. Drag the yellow cursor to read both distances at any time. For B the sim subtracts the head start before dividing, so its speed is worked out from the distance it actually travelled.',
-        'The sim is deliberately simple. Each vehicle jumps to its full speed the instant you press Start and holds it exactly until it stops at 200 m; nothing speeds up gradually, slows down or turns. Real vehicles accelerate, so their distance–time lines curve at the start, and the sim\'s straight lines are the special case of constant speed. The numbers you record are also the only kind of average speed the sim can show, because the speed never changes while the car is moving.',
+        'Speed tells you how much distance something covers in each unit of time. A car moving at 10 metres per second gains 10 m of distance every second: 10 m after 1 s, 50 m after 5 s, 200 m after 20 s. That is the whole meaning of speed = distance ÷ time, and it can be turned round: distance = speed × time, and time = distance ÷ speed. In this sim the road is straight and 200 m long. The stopwatch starts together with the vehicles, and you read time and distance and do the division yourself.',
+        'The distance–time graph puts time along the bottom and distance up the side. A car at steady speed draws a straight line, because it adds the same distance in every second. The steeper the line, the faster the car. The steepness, or slope, is distance ÷ time, which is the speed. A flat line means that the vehicle is standing still: you see it when one vehicle has finished and waits for the other.',
+        'A second vehicle can start part of the way along the road, with a head start. Its line starts higher up but has its own slope. If it is slower than A, the steeper line of A crosses it. The crossing point is the moment and the place where A passes. To find the speed of the second vehicle you have to subtract the head start first, because only the distance it has really travelled counts.',
+        'The sim is simple on purpose. Each vehicle has its full speed at once and keeps it exactly until the finish. Real vehicles need time to speed up, so their distance–time lines curve at the start. For them, distance ÷ time gives the average speed of the whole trip.',
       ],
       id: [
-        'Kelajuan menyatakan seberapa jauh jarak yang ditempuh suatu benda dalam tiap satuan waktu. Mobil yang melaju 10 meter per sekon bertambah jaraknya 10 m setiap sekon: 10 m setelah 1 s, 50 m setelah 5 s, 200 m setelah 20 s. Itulah seluruh makna kelajuan = jarak ÷ waktu, dan rumus ini bisa dibalik: jarak = kelajuan × waktu, dan waktu = jarak ÷ kelajuan. Di simulasi ini lintasannya jalan lurus sepanjang 200 m, stopwatch mulai berjalan saat kamu menekan Mulai, dan panel menampilkan pembagiannya dengan angka yang sebenarnya.',
-        'Grafik jarak–waktu meletakkan waktu di sumbu mendatar dan jarak di sumbu tegak. Mobil dengan kelajuan tetap menggambar garis lurus, karena jaraknya bertambah sama besar setiap sekon. Makin curam garisnya, makin cepat mobilnya: kecuraman, atau kemiringan, adalah jarak ÷ waktu, yaitu kelajuan. Garis datar berarti mobil diam. Grafik kelajuan–waktu menampilkan gerak yang sama dengan cara berbeda: kelajuan tetap berupa garis mendatar, yang turun ke nol ketika mobil mencapai garis finis dan berhenti.',
-        'Nyalakan balapan, maka kendaraan kedua, B, dapat mulai dari tengah lintasan dengan start awal. Garisnya pada grafik jarak–waktu mulai lebih tinggi tetapi dengan kemiringannya sendiri. Jika B lebih lambat daripada A, garis A yang lebih curam akhirnya memotong garis B: titik potong itu adalah saat dan tempat A menyusul. Seret kursor kuning untuk membaca kedua jarak pada waktu mana pun. Untuk B, simulasi mengurangkan start awal sebelum membagi, sehingga kelajuannya dihitung dari jarak yang benar-benar ditempuh.',
-        'Simulasi ini sengaja dibuat sederhana. Tiap kendaraan langsung mencapai kelajuan penuh begitu kamu menekan Mulai dan mempertahankannya tepat sampai berhenti di 200 m; tidak ada yang bertambah cepat perlahan, melambat, atau berbelok. Kendaraan sungguhan mengalami percepatan, sehingga garis jarak–waktunya melengkung di awal, dan garis lurus di simulasi adalah kasus khusus kelajuan tetap. Angka yang kamu rekam juga satu-satunya jenis kelajuan rata-rata yang bisa ditampilkan simulasi, karena kelajuannya tidak pernah berubah selama mobil bergerak.',
+        'Kelajuan menyatakan seberapa jauh jarak yang ditempuh suatu benda dalam tiap satuan waktu. Mobil yang melaju 10 meter per sekon bertambah jaraknya 10 m setiap sekon: 10 m setelah 1 s, 50 m setelah 5 s, 200 m setelah 20 s. Itulah seluruh makna kelajuan = jarak ÷ waktu, dan rumus ini bisa dibalik: jarak = kelajuan × waktu, dan waktu = jarak ÷ kelajuan. Di simulasi ini jalannya lurus sepanjang 200 m. Stopwatch mulai bersamaan dengan kendaraan, dan kamu membaca waktu dan jarak lalu membaginya sendiri.',
+        'Grafik jarak–waktu meletakkan waktu di sumbu mendatar dan jarak di sumbu tegak. Mobil dengan kelajuan tetap menggambar garis lurus, karena jaraknya bertambah sama besar setiap sekon. Makin curam garisnya, makin cepat mobilnya. Kecuraman, atau kemiringan, adalah jarak ÷ waktu, yaitu kelajuan. Garis datar berarti kendaraan diam: kamu melihatnya ketika satu kendaraan sudah finis dan menunggu yang lain.',
+        'Kendaraan kedua dapat mulai dari tengah jalan, dengan jarak awal. Garisnya mulai lebih tinggi tetapi punya kemiringan sendiri. Jika lebih lambat daripada A, garis A yang lebih curam memotongnya. Titik potong itu adalah saat dan tempat A menyusul. Untuk mencari kelajuan kendaraan kedua, kamu harus mengurangi jarak awalnya dahulu, karena yang dihitung hanya jarak yang benar-benar ditempuh.',
+        'Simulasi ini sengaja dibuat sederhana. Setiap kendaraan langsung memiliki kelajuan penuh dan menjaganya tepat sampai finis. Kendaraan sungguhan memerlukan waktu untuk bertambah cepat, sehingga garis jarak–waktunya melengkung di awal. Untuk kendaraan seperti itu, jarak ÷ waktu memberi kelajuan rata-rata seluruh perjalanan.',
       ],
     },
     figure: {
@@ -142,14 +142,86 @@ export default {
     questions: {
       en: [
         { q: 'Car A is set to 8 m/s. How long will it take to finish the 200 m track, and what will the distance–time graph look like?', a: 'Time = distance ÷ speed = 200 ÷ 8 = 25 s. The graph is a straight line from the origin rising to 200 m at 25 s; its slope is 8 m/s. The speed–time graph is a flat line at 8 m/s that drops to zero at 25 s.' },
-        { q: 'You pause at 6 s and the cursor shows A at 72 m. What speed was A set to, and how do you know?', a: '72 ÷ 6 = 12 m/s. Because the speed is steady, the distance at any moment divided by the time gives the same speed, and that is also the slope of the line on the graph.' },
+        { q: 'You pause at 6 s and A is at 72 m. What speed was A set to, and how do you know?', a: '72 ÷ 6 = 12 m/s. Because the speed is steady, the distance at any moment divided by the time gives the same speed, and that is also the slope of the line on the graph.' },
         { q: 'In a race, A runs at 10 m/s and B at 5 m/s with a 60 m head start. When and where does A catch B?', a: 'A\'s distance is 10 × t and B\'s is 60 + 5 × t. They are equal when 10t = 60 + 5t, so t = 12 s, at 120 m. On the graph this is where the two lines cross; after that A is ahead and wins.' },
       ],
       id: [
         { q: 'Mobil A diatur pada 8 m/s. Berapa lama ia menyelesaikan lintasan 200 m, dan seperti apa grafik jarak–waktunya?', a: 'Waktu = jarak ÷ kelajuan = 200 ÷ 8 = 25 s. Grafiknya garis lurus dari titik asal yang naik sampai 200 m pada 25 s; kemiringannya 8 m/s. Grafik kelajuan–waktunya garis datar pada 8 m/s yang turun ke nol pada 25 s.' },
-        { q: 'Kamu menjeda pada 6 s dan kursor menunjukkan A di 72 m. Berapa kelajuan A yang diatur, dan bagaimana kamu tahu?', a: '72 ÷ 6 = 12 m/s. Karena kelajuannya tetap, jarak pada saat mana pun dibagi waktunya memberi kelajuan yang sama, dan itu juga kemiringan garis pada grafik.' },
+        { q: 'Kamu menjeda pada 6 s dan A berada di 72 m. Berapa kelajuan A yang diatur, dan bagaimana kamu tahu?', a: '72 ÷ 6 = 12 m/s. Karena kelajuannya tetap, jarak pada saat mana pun dibagi waktunya memberi kelajuan yang sama, dan itu juga kemiringan garis pada grafik.' },
         { q: 'Dalam balapan, A melaju 10 m/s dan B 5 m/s dengan start awal 60 m. Kapan dan di mana A menyusul B?', a: 'Jarak A adalah 10 × t dan jarak B adalah 60 + 5 × t. Keduanya sama ketika 10t = 60 + 5t, sehingga t = 12 s, di 120 m. Pada grafik inilah tempat kedua garis berpotongan; setelah itu A di depan dan menang.' },
       ],
+    },
+    quiz: {
+      en: [
+        { q: 'Choose the cyclist with a head start of 40 m and play to the end. The cyclist finishes after 20.0 s. How fast is the cyclist?', options: [
+          { text: '10 m/s', why: 'That is 200 ÷ 20. The cyclist did not ride the first 40 m.' },
+          { text: '8 m/s', why: 'Yes. 200 − 40 = 160 m, and 160 ÷ 20 = 8 m/s.', right: true },
+          { text: '2 m/s', why: 'That is the head start divided by the time.' },
+        ] },
+        { q: 'In a distance–time graph the lines of two vehicles cross. What is true at that moment?', options: [
+          { text: 'They have the same speed.', why: 'The slopes of the lines show the speeds, and they are different where the lines cross.' },
+          { text: 'They have both travelled for the same distance since the start.', why: 'Not if one had a head start. They are in the same place, but one came a shorter way.' },
+          { text: 'They are at the same place.', why: 'Yes. Same distance from the start line at the same time: one is passing the other.', right: true },
+        ] },
+        { q: 'A bus drives 60 km at 60 km/h, and the same road back at 30 km/h. What is its average speed for the whole trip?', options: [
+          { text: '40 km/h', why: 'Yes. 120 km in 1 h + 2 h = 3 h gives 40 km/h.', right: true },
+          { text: '45 km/h', why: 'That is halfway between 60 and 30, but the bus spends twice as long at the lower speed.' },
+          { text: '90 km/h', why: 'Speeds of two parts of a trip cannot be added. The bus never went that fast.' },
+        ] },
+      ],
+      id: [
+        { q: 'Pilih pesepeda dengan jarak awal 40 m dan putar sampai selesai. Pesepeda finis setelah 20,0 s. Berapa kelajuannya?', options: [
+          { text: '10 m/s', why: 'Itu 200 ÷ 20. Pesepeda tidak menempuh 40 m yang pertama.' },
+          { text: '8 m/s', why: 'Benar. 200 − 40 = 160 m, dan 160 ÷ 20 = 8 m/s.', right: true },
+          { text: '2 m/s', why: 'Itu jarak awal dibagi waktu.' },
+        ] },
+        { q: 'Pada grafik jarak–waktu, garis dua kendaraan berpotongan. Apa yang benar pada saat itu?', options: [
+          { text: 'Kelajuannya sama.', why: 'Kemiringan garis menunjukkan kelajuan, dan kemiringannya berbeda di titik potong.' },
+          { text: 'Keduanya sudah menempuh jarak yang sama sejak awal.', why: 'Tidak jika salah satu punya jarak awal. Tempatnya sama, tetapi yang satu menempuh jarak lebih pendek.' },
+          { text: 'Keduanya berada di tempat yang sama.', why: 'Benar. Jaraknya dari garis start sama pada waktu yang sama: yang satu sedang menyusul yang lain.', right: true },
+        ] },
+        { q: 'Sebuah bus menempuh 60 km dengan 60 km/jam, lalu kembali di jalan yang sama dengan 30 km/jam. Berapa kelajuan rata-rata seluruh perjalanan?', options: [
+          { text: '40 km/jam', why: 'Benar. 120 km dalam 1 jam + 2 jam = 3 jam memberi 40 km/jam.', right: true },
+          { text: '45 km/jam', why: 'Itu di tengah antara 60 dan 30, tetapi bus melaju dua kali lebih lama pada kelajuan yang rendah.' },
+          { text: '90 km/jam', why: 'Kelajuan dua bagian perjalanan tidak bisa dijumlahkan. Bus tidak pernah secepat itu.' },
+        ] },
+      ],
+    },
+    teacher: {
+      en: {
+        goal: 'Pupils work out unknown speeds from a distance and a time, and read speed and passing from a graph.',
+        time: '35 minutes',
+        before: 'Ask how the police could find the speed of a car with only a stopwatch and two trees beside the road.',
+        during: 'Let pairs choose different moments for the same vehicle. The distances and times differ, but the quotient does not.',
+        after: 'Ask pupils to sketch the graph of a slower and of a faster vehicle without the sim. Then discuss what a crossing of the lines means.',
+        answers: [
+          'Car A needs 20.0 s at 10 m/s and 10.0 s at 20 m/s.',
+          'The runner goes 4 m/s, the cyclist 8 m/s and the bus 12.5 m/s.',
+          'With a head start of 60 m, A passes the runner after 10 s, at 100 m.',
+          'Try this 1: 8 m/s.',
+          'Try this 2: the bus finishes after 16 s. A has then come 80 m.',
+          'Try this 3: 100 m. Both finish after 25 s.',
+        ],
+        listen: '“B is faster, because its line is higher.” Ask which vehicle covers more metres in the next second.',
+        oneDevice: 'Measure 20 m in the school yard. Pupils walk and run it with a stopwatch, and the class draws both lines before looking at the sim.',
+      },
+      id: {
+        goal: 'Siswa menghitung kelajuan yang tidak diketahui dari jarak dan waktu, serta membaca kelajuan dan peristiwa menyusul dari grafik.',
+        time: '35 menit',
+        before: 'Tanyakan bagaimana polisi bisa mengetahui kelajuan mobil hanya dengan stopwatch dan dua pohon di tepi jalan.',
+        during: 'Minta tiap pasangan memilih saat yang berbeda untuk kendaraan yang sama. Jarak dan waktunya berbeda, tetapi hasil baginya sama.',
+        after: 'Minta siswa membuat sketsa grafik kendaraan yang lebih lambat dan yang lebih cepat tanpa simulasi. Lalu bahas arti perpotongan garis.',
+        answers: [
+          'Mobil A memerlukan 20,0 s pada 10 m/s dan 10,0 s pada 20 m/s.',
+          'Pelari bergerak 4 m/s, pesepeda 8 m/s, dan bus 12,5 m/s.',
+          'Dengan jarak awal 60 m, A menyusul pelari setelah 10 s, di 100 m.',
+          'Coba ini 1: 8 m/s.',
+          'Coba ini 2: bus finis setelah 16 s. Saat itu A sudah menempuh 80 m.',
+          'Coba ini 3: 100 m. Keduanya finis setelah 25 s.',
+        ],
+        listen: '“B lebih cepat, karena garisnya lebih tinggi.” Tanyakan kendaraan mana yang menempuh lebih banyak meter pada sekon berikutnya.',
+        oneDevice: 'Ukur 20 m di halaman sekolah. Siswa berjalan dan berlari dengan stopwatch, lalu kelas menggambar kedua garisnya sebelum melihat simulasi.',
+      },
     },
   },
 };

@@ -430,3 +430,11 @@ Dewi warned that other agents might be working on this repo simultaneously and a
 3. Each but Double Slit has a model.js; all are checked in tests/physics-measured-labs-2.spec.js. lib/experiment.js gained `live: true` for a flow that never ends, with a Pause button; it starts paused for reduced motion.
 4. Old link keys are kept, except the ripples switch of Diffraction, which is gone. Old mirror links now mean centimetres instead of pixels. The lab tables have new storage names because their columns changed.
 5. Counts: 132 complete, 166 labs without quiz or notes, 109 without a lab. Physics 45, 26, 0.
+
+### Physics labs, batch 3: Hydraulic Lift, Lever Classes, Pressure in Solids, Speed Distance Time, Motion Graphs
+
+1. Five more of the 36; 21 remain (`node scripts/learning-queue.mjs physics`). Same branch and pull request as batches 1 and 2.
+2. Main change: the readouts no longer give the answer (output force and work, advantage and class, pressure, speed, slope and area). Pupils find the smallest force or read distances and times, and do the arithmetic themselves. The tweezers of Lever Classes became a fishing rod, because an arm of centimetres could not be compared with the other levers. The speed-time graph of Speed Distance Time is gone; Motion Graphs covers it.
+3. All but Motion Graphs have a model.js; all are checked in tests/physics-measured-labs-3.spec.js. Motion Graphs keeps its own canvas and reads the moments A and B from the recorded run, after the drive.
+4. Old link keys are kept, except the empty lift. The lab tables have new storage names because their columns changed.
+5. Counts: 137 complete, 161 labs without quiz or notes, 109 without a lab. Physics 50, 21, 0.

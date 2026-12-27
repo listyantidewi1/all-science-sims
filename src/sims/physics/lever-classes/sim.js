@@ -1,304 +1,90 @@
-import { createCanvas, loop } from '../../../lib/canvas.js';
-import { slider, button, select, row } from '../../../lib/controls.js';
-import { dragHandle } from '../../../lib/handle.js';
-import { labPanel } from '../../../lib/lab.js';
-import { getLocale } from '../../../i18n/index.js';
+import { lever, LEVERS, TILT } from './model.js';
+import { experiment, L, T, fmt, range, choice, column, blue, gold, mint, ink, faint, rose } from '../../../lib/experiment.js';
 
-// Each lever: positions (metres along the bar from its left end), effort range, direction of the effort push.
-// fulcrum / load are fixed; effort is draggable within effortRange.
-const LEVERS = {
-  class1: {
-    label: { en: 'Class 1: crowbar', id: 'Kelas 1: linggis' }, cls: 1,
-    len: 1.2, fulcrum: 0.3, load: 0.0, effortRange: [0.45, 1.2], effort: 1.1, effortDown: true, barColor: '#94a3b8',
-  },
-  class2: {
-    label: { en: 'Class 2: wheelbarrow', id: 'Kelas 2: gerobak dorong' }, cls: 2,
-    len: 1.4, fulcrum: 0.0, load: 0.4, effortRange: [0.55, 1.4], effort: 1.3, effortDown: false, barColor: '#b45309',
-  },
-  class3: {
-    label: { en: 'Class 3: tweezers', id: 'Kelas 3: pinset' }, cls: 3,
-    len: 0.12, fulcrum: 0.0, load: 0.12, effortRange: [0.02, 0.10], effort: 0.06, effortDown: false, barColor: '#cbd5e1',
-  },
-  forearm: {
-    label: { en: 'Forearm (class 3)', id: 'Lengan bawah (kelas 3)' }, cls: 3,
-    len: 0.38, fulcrum: 0.0, load: 0.35, effortRange: [0.02, 0.12], effort: 0.04, effortDown: false, barColor: '#fde68a',
-  },
-};
+const NAMES = { class1: L('Crowbar', 'Linggis'), class2: L('Wheelbarrow', 'Gerobak dorong'), class3: L('Fishing rod', 'Joran pancing'), forearm: L('Forearm', 'Lengan bawah') };
 
-export function mount(rootEl) {
-  const canvasWrap = document.createElement('div');
-  rootEl.appendChild(canvasWrap);
-  const ctrlPanel = document.createElement('div');
-  ctrlPanel.className = 'sim-controls';
-  rootEl.appendChild(ctrlPanel);
+// Pixels per cm, the fulcrum and the angle of the bar (positive lifts the right side).
+function layout(w, h, s, r) {
+  const v = LEVERS[s.lever], left = v.side < 0 ? v.loadArm : 0, right = v.side < 0 ? v.to : Math.max(v.loadArm, v.to);
+  const cm = (w * 0.74) / (left + right), x = w * 0.13 + left * cm, y = h * 0.52, turn = (r.lifts ? TILT : 0) * v.side;
+  return { v, cm, x, y, left, right, at: (d) => [x + d * cm * Math.cos(turn), y - d * cm * Math.sin(turn)] };
+}
 
-  const cv = createCanvas(canvasWrap, { aspect: 16 / 9 });
-  const T = (en, id) => (getLocale() === 'id' ? id : en);
-  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
-
-  const params = { lever: 'class1', load: 200, effortApplied: 100 };
-  const state = { effortPos: LEVERS.class1.effort, theta: 0 };
-
-  const lever = () => LEVERS[params.lever];
-  // Physics: moments about the fulcrum.
-  function calc() {
-    const Lv = lever();
-    const dLoad = Math.abs(Lv.load - Lv.fulcrum);
-    const dEff = Math.max(1e-6, Math.abs(state.effortPos - Lv.fulcrum));
-    const needed = params.load * dLoad / dEff;
-    const ma = dEff / Math.max(1e-6, dLoad);
-    const lifts = params.effortApplied >= needed - 1e-9 && params.effortApplied > 0;
-    return { dLoad, dEff, needed, ma, lifts, momentLoad: params.load * dLoad, momentEff: params.effortApplied * dEff };
+function draw({ ctx, w, h, line, arrow, dot, box, label }, s, r) {
+  const g = layout(w, h, s, r), load = g.at(g.v.side * r.loadArm), effort = g.at(s.arm), color = r.lifts ? mint : gold;
+  const ends = [g.at(-g.left), g.at(g.right)], bar = { class1: '#a9b8c9', class2: '#c78345', class3: '#7fae5a', forearm: '#f0c49a' }[s.lever];
+  if (s.lever === 'forearm') {
+    line([[g.x, g.y], [g.x, g.y - h * 0.3]], bar, 26);
+    line([[g.x + 5, g.y - h * 0.27], effort], '#d9546a', 9);
   }
+  line(ends, bar, s.lever === 'forearm' ? 18 : 9);
+  if (s.lever === 'class2') dot(g.x, g.y, h * 0.07, '#0d1d31', faint, 5);
+  if (s.lever === 'class1') { ctx.beginPath(); ctx.moveTo(g.x, g.y + 4); ctx.lineTo(g.x - 18, g.y + 32); ctx.lineTo(g.x + 18, g.y + 32); ctx.closePath(); ctx.fillStyle = blue; ctx.fill(); }
+  dot(g.x, g.y, 6, blue, '#0b1626', 2);
+  label(T('fulcrum', 'titik tumpu'), Math.max(44, g.x), g.y + h * 0.13, blue, 'center', 15);
 
-  // Geometry: pixels per metre so the bar fills ~76 % of the width.
-  function geom() {
-    const Lv = lever();
-    const W = cv.width, H = cv.height;
-    const barPx = W * 0.76;
-    const ppm = barPx / Lv.len;
-    const x0 = W * 0.12;
-    const barY = H * 0.6;
-    const fx = x0 + Lv.fulcrum * ppm;
-    return { W, H, ppm, x0, barY, fx, fy: barY, Lv };
+  // A fish hangs below the rod; the other loads stand on the bar.
+  const hangs = s.lever === 'class3', size = 14 + Math.sqrt(s.load) * 1.3, top = hangs ? load[1] + h * 0.1 : load[1] - 5 - size;
+  if (hangs) { line([load, [load[0], top]], faint, 1.5); ctx.beginPath(); ctx.ellipse(load[0], top + size, size * 0.45, size, 0, 0, Math.PI * 2); ctx.fillStyle = rose; ctx.fill(); }
+  else box(load[0] - size / 2, top, size, size, rose, 4);
+  label(T('load', 'beban') + ' ' + s.load + ' N', Math.max(52, Math.min(w - 52, load[0])), hangs ? top + size * 2 + 14 : top - 13, rose, 'center', 15);
+
+  const down = s.lever === 'class1', long = 30 + Math.min(60, s.effort / 8), from = effort[1] + (down ? -1 : 1) * (14 + long);
+  arrow(effort[0], from, effort[0], effort[1] + (down ? -14 : 14), color, 4);
+  label(T('effort', 'kuasa') + ' ' + s.effort + ' N', Math.max(60, Math.min(w - 60, effort[0])), from + (down ? -13 : 13), color, 'center', 15);
+  dot(...effort, 8, ink, color, 3);
+
+  const arms = [[g.v.side * r.loadArm, rose, h * 0.86], [s.arm, color, h * 0.95]];
+  for (const [d, c, y] of arms) {
+    const X = g.x + d * g.cm, text = fmt(Math.abs(d), 0) + ' cm', middle = Math.max(30, (g.x + X) / 2);
+    line([[g.x, y], [X, y]], c, 2.5); for (const e of [g.x, X]) line([[e, y - 5], [e, y + 5]], c, 2.5);
+    label(text, middle, y - 13, c, 'center', 14);
   }
-  // Point on the (tilted) bar at distance s metres from the left end.
-  function pt(g, s) {
-    const d = (s - g.Lv.fulcrum) * g.ppm;
-    return { x: g.fx + d * Math.cos(state.theta), y: g.fy - d * Math.sin(state.theta) };
-  }
+}
 
-  function step(dt) {
-    const c = calc();
-    const Lv = lever();
-    const loadRight = Lv.load > Lv.fulcrum;
-    const target = c.lifts ? (loadRight ? 0.14 : -0.14) : 0;
-    state.theta += (target - state.theta) * Math.min(1, 6 * dt);
-  }
-
-  function arrow(ctx, x1, y1, x2, y2, color, width) {
-    const ang = Math.atan2(y2 - y1, x2 - x1);
-    const head = Math.max(6, width * 2.6);
-    ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = width; ctx.lineCap = 'round';
-    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2 - head * 0.6 * Math.cos(ang), y2 - head * 0.6 * Math.sin(ang)); ctx.stroke();
-    ctx.beginPath();
-    ctx.moveTo(x2, y2);
-    ctx.lineTo(x2 - head * Math.cos(ang - 0.45), y2 - head * Math.sin(ang - 0.45));
-    ctx.lineTo(x2 - head * Math.cos(ang + 0.45), y2 - head * Math.sin(ang + 0.45));
-    ctx.closePath(); ctx.fill();
-    ctx.lineCap = 'butt';
-  }
-
-  function fmtM(m) { return m < 0.3 ? `${(m * 100).toFixed(0)} cm` : `${m.toFixed(2)} m`; }
-
-  function draw() {
-    const ctx = cv.ctx;
-    const g = geom();
-    const { W, H, Lv } = g;
-    if (W < 10 || H < 10) return;
-    const c = calc();
-    const fs = clamp(W * 0.021, 10, 16);
-    const font = (s, bold) => `${bold ? 'bold ' : ''}${Math.round(s)}px system-ui, -apple-system, Roboto, sans-serif`;
-
-    ctx.fillStyle = '#0b1220';
-    ctx.fillRect(0, 0, W, H);
-
-    const pL = pt(g, Lv.load), pE = pt(g, state.effortPos), pF = pt(g, Lv.fulcrum);
-    const pA = pt(g, 0), pB = pt(g, Lv.len);
-    const barW = clamp(H * 0.03, 6, 16);
-
-    // Fulcrum support
-    if (params.lever === 'class2') {
-      // wheel
-      const r = clamp(H * 0.09, 14, 44);
-      ctx.fillStyle = '#1f2937'; ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 4;
-      ctx.beginPath(); ctx.arc(pF.x, pF.y + r, r, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-      ctx.fillStyle = '#f59e0b'; ctx.beginPath(); ctx.arc(pF.x, pF.y + r, 5, 0, Math.PI * 2); ctx.fill();
-      ctx.beginPath(); ctx.arc(pF.x, pF.y, 6, 0, Math.PI * 2); ctx.fill();
-      ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(pF.x, pF.y); ctx.lineTo(pF.x, pF.y + r); ctx.stroke();
-    } else if (params.lever === 'forearm') {
-      // upper arm standing above the elbow
-      const uw = clamp(W * 0.05, 18, 44), uh = H * 0.28;
-      ctx.fillStyle = '#fde68a'; ctx.strokeStyle = '#d97706'; ctx.lineWidth = 2;
-      ctx.beginPath(); ctx.roundRect(pF.x - uw / 2, pF.y - uh, uw, uh, uw / 2); ctx.fill(); ctx.stroke();
-      ctx.fillStyle = '#f59e0b'; ctx.beginPath(); ctx.arc(pF.x, pF.y, barW * 0.9, 0, Math.PI * 2); ctx.fill();
-    } else if (params.lever === 'class3') {
-      ctx.fillStyle = '#f59e0b'; ctx.beginPath(); ctx.arc(pF.x, pF.y, barW * 0.9, 0, Math.PI * 2); ctx.fill();
-      // the other arm of the tweezers (mirror image, not simulated)
-      ctx.strokeStyle = 'rgba(203,213,225,0.35)'; ctx.lineWidth = barW;
-      ctx.beginPath(); ctx.moveTo(pF.x, pF.y);
-      const dx = pB.x - pF.x, dy = pB.y - pF.y;
-      ctx.lineTo(pF.x + dx, pF.y - dy + H * 0.18); ctx.stroke();
-    } else {
-      const th = clamp(H * 0.1, 16, 48);
-      ctx.fillStyle = '#f59e0b';
-      ctx.beginPath(); ctx.moveTo(pF.x, pF.y); ctx.lineTo(pF.x - th * 0.6, pF.y + th); ctx.lineTo(pF.x + th * 0.6, pF.y + th); ctx.closePath(); ctx.fill();
-    }
-
-    // Bar
-    ctx.strokeStyle = Lv.barColor; ctx.lineWidth = barW; ctx.lineCap = 'round';
-    ctx.beginPath(); ctx.moveTo(pA.x, pA.y); ctx.lineTo(pB.x, pB.y); ctx.stroke();
-    ctx.lineCap = 'butt';
-    if (params.lever === 'class2') {
-      // tray around the load
-      const tw = g.ppm * 0.45, th = H * 0.1;
-      ctx.fillStyle = 'rgba(180,83,9,0.45)';
-      ctx.beginPath(); ctx.moveTo(pL.x - tw / 2, pL.y - th); ctx.lineTo(pL.x + tw / 2, pL.y - th); ctx.lineTo(pL.x + tw / 2 - th * 0.3, pL.y - barW / 2); ctx.lineTo(pL.x - tw / 2 + th * 0.3, pL.y - barW / 2); ctx.closePath(); ctx.fill();
-    }
-    if (params.lever === 'forearm') {
-      // biceps: from the upper arm down to the insertion point
-      ctx.strokeStyle = c.lifts ? '#ef4444' : '#f87171'; ctx.lineWidth = clamp(barW * 1.4 * (0.6 + 0.4 * clamp(c.needed / 800, 0, 1)), 6, 24); ctx.lineCap = 'round';
-      ctx.beginPath(); ctx.moveTo(pF.x - 4, pF.y - H * 0.25);
-      ctx.quadraticCurveTo(pF.x - clamp(W * 0.04, 8, 30), pF.y - H * 0.2, pE.x, pE.y);
-      ctx.stroke(); ctx.lineCap = 'butt';
-      // hand
-      ctx.fillStyle = '#fde68a'; ctx.beginPath(); ctx.arc(pB.x, pB.y, barW * 1.3, 0, Math.PI * 2); ctx.fill();
-    }
-
-    // Load block
-    const maxF = 500;
-    const lb = clamp(H * 0.05 + H * 0.09 * Math.sqrt(params.load / maxF), 12, H * 0.16);
-    ctx.fillStyle = '#8b5cf6'; ctx.strokeStyle = '#c4b5fd'; ctx.lineWidth = 2;
-    if (params.lever === 'forearm') { ctx.beginPath(); ctx.arc(pL.x, pL.y - barW / 2 - lb / 2, lb / 2, 0, Math.PI * 2); ctx.fill(); ctx.stroke(); }
-    else { ctx.beginPath(); ctx.roundRect(pL.x - lb / 2, pL.y - barW / 2 - lb, lb, lb, 4); ctx.fill(); ctx.stroke(); }
-    // Load arrow (down) from the block
-    const la = clamp(H * 0.08 + H * 0.16 * (params.load / maxF), 14, H * 0.25);
-    arrow(ctx, pL.x, pL.y + barW, pL.x, pL.y + barW + la, '#a78bfa', clamp(W * 0.006, 2, 5));
-    ctx.fillStyle = '#c4b5fd'; ctx.font = font(fs, true); ctx.textAlign = 'left';
-    ctx.fillText(`${T('Load', 'Beban')} ${params.load.toFixed(0)} N`, pL.x + fs * 0.8, pL.y + barW + la * 0.6);
-
-    // Effort arrow
-    const ea = clamp(H * 0.06 + H * 0.2 * clamp(params.effortApplied / 1000, 0, 1), 12, H * 0.28);
-    const effColor = c.lifts ? '#22c55e' : '#f97316';
-    const dir = Lv.effortDown ? 1 : -1; // +1: push down on bar (arrow comes from above), -1: push up
-    const tipGap = barW * 0.9;
-    arrow(ctx, pE.x, pE.y - dir * (tipGap + ea), pE.x, pE.y - dir * tipGap, effColor, clamp(W * 0.007, 2.5, 6));
-    ctx.fillStyle = effColor; ctx.font = font(fs, true);
-    const neededTxt = `${T('needed', 'perlu')} ${c.needed >= 10000 ? '>9999' : c.needed.toFixed(c.needed < 10 ? 1 : 0)} N`;
-    if (Lv.effortDown) {
-      ctx.textAlign = 'center';
-      const eLabelY = pE.y - tipGap - ea - fs * 0.6;
-      ctx.fillText(`${T('Effort', 'Kuasa')} ${params.effortApplied.toFixed(0)} N`, pE.x, eLabelY);
-      ctx.font = font(fs * 0.9); ctx.fillText(neededTxt, pE.x, eLabelY - fs * 1.1);
-    } else {
-      const right = pE.x < W * 0.7;
-      ctx.textAlign = right ? 'left' : 'right';
-      const lx = pE.x + (right ? 1 : -1) * fs * 0.9, ly = pE.y + tipGap + ea * 0.5;
-      ctx.fillText(`${T('Effort', 'Kuasa')} ${params.effortApplied.toFixed(0)} N`, lx, ly);
-      ctx.font = font(fs * 0.9); ctx.fillText(neededTxt, lx, ly + fs * 1.1);
-    }
-    ctx.textAlign = 'center';
-    // Handle knob
-    ctx.fillStyle = '#ffffff'; ctx.strokeStyle = effColor; ctx.lineWidth = 3;
-    ctx.beginPath(); ctx.arc(pE.x, pE.y, clamp(W * 0.014, 7, 12), 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-
-    // Fulcrum label
-    ctx.fillStyle = '#fbbf24'; ctx.font = font(fs * 0.95, true); ctx.textAlign = 'center';
-    const fulLabelY = params.lever === 'class2' ? pF.y + clamp(H * 0.09, 14, 44) * 2 + fs * 1.3 : pF.y + clamp(H * 0.1, 16, 48) + fs * 1.2;
-    ctx.fillText(params.lever === 'forearm' ? T('Fulcrum (elbow)', 'Titik tumpu (siku)') : T('Fulcrum', 'Titik tumpu'), pF.x, params.lever === 'forearm' ? pF.y + fs * 2.2 : fulLabelY);
-
-    // Arm dimension lines (drawn on an untilted baseline below everything)
-    const dimY = H * 0.88;
-    const xOf = (s) => g.x0 + s * g.ppm;
-    const dim = (sa, sb, color, label, dy) => {
-      const xa = xOf(sa), xb = xOf(sb);
-      ctx.strokeStyle = color; ctx.lineWidth = 1.5;
-      ctx.beginPath(); ctx.moveTo(xa, dimY + dy); ctx.lineTo(xb, dimY + dy); ctx.stroke();
-      ctx.beginPath(); ctx.moveTo(xa, dimY + dy - 6); ctx.lineTo(xa, dimY + dy + 6); ctx.moveTo(xb, dimY + dy - 6); ctx.lineTo(xb, dimY + dy + 6); ctx.stroke();
-      ctx.fillStyle = color; ctx.font = font(fs * 0.9); ctx.textAlign = 'center';
-      ctx.fillText(label, (xa + xb) / 2, dimY + dy - 9);
-    };
-    if (c.dLoad > 0) dim(Lv.fulcrum, Lv.load, '#a78bfa', `${T('load arm', 'lengan beban')} ${fmtM(c.dLoad)}`, 0);
-    dim(Lv.fulcrum, state.effortPos, effColor, `${T('effort arm', 'lengan kuasa')} ${fmtM(c.dEff)}`, fs * 2.2);
-
-    // Readout
-    ctx.textAlign = 'left';
-    const px = W * 0.02, lh = fs * 1.35;
-    let y = fs * 1.4;
-    ctx.fillStyle = '#e2e8f0'; ctx.font = font(fs, true);
-    ctx.fillText(T(LEVERS[params.lever].label.en, LEVERS[params.lever].label.id), px, y); y += lh;
-    ctx.font = font(fs); ctx.fillStyle = '#cbd5e1';
-    const mE = c.momentEff, mL = c.momentLoad;
-    ctx.fillText(`${T('Effort × effort arm', 'Kuasa × lengan kuasa')} = ${params.effortApplied.toFixed(0)} × ${c.dEff.toFixed(2)} = ${mE.toFixed(1)} N·m`, px, y); y += lh;
-    ctx.fillText(`${T('Load × load arm', 'Beban × lengan beban')} = ${params.load.toFixed(0)} × ${c.dLoad.toFixed(2)} = ${mL.toFixed(1)} N·m`, px, y); y += lh;
-    ctx.fillText(`${T('Effort needed', 'Kuasa yang diperlukan')} = ${params.load.toFixed(0)} × ${c.dLoad.toFixed(2)} / ${c.dEff.toFixed(2)} = ${c.needed >= 10000 ? '>9999' : c.needed.toFixed(c.needed < 10 ? 1 : 0)} N`, px, y); y += lh;
-    ctx.fillText(`${T('Mechanical advantage', 'Keuntungan mekanis')} = ${c.dEff.toFixed(2)} / ${c.dLoad.toFixed(2)} = ${c.ma.toFixed(2)}`, px, y); y += lh;
-    ctx.font = font(fs, true); ctx.fillStyle = effColor;
-    ctx.fillText(c.lifts ? T('It lifts!', 'Terangkat!') : T('Not enough effort', 'Kuasa belum cukup'), px, y);
-
-    // Class hint: top right
-    const narrow = W < 640;
-    ctx.textAlign = 'right'; ctx.fillStyle = '#94a3b8'; ctx.font = font(fs * 0.9);
-    const order = { 1: T('load – fulcrum – effort', 'beban – tumpu – kuasa'), 2: T('fulcrum – load – effort', 'tumpu – beban – kuasa'), 3: T('fulcrum – effort – load', 'tumpu – kuasa – beban') }[Lv.cls];
-    // (on narrow canvases there is no room; the readout title already names the class)
-    if (!narrow) {
-      const hx = W - W * 0.02, hy = fs * 1.4;
-      ctx.fillText(`${T('Class', 'Kelas')} ${Lv.cls}: ${order}`, hx, hy);
-      ctx.fillText(T('Drag the white knob to move the effort', 'Geser bulatan putih untuk memindahkan kuasa'), hx, hy + fs * 1.35);
-    }
-    ctx.textAlign = 'left';
-  }
-
-  const drag = dragHandle(cv.canvas, {
-    hitTest(x, y) {
-      const g = geom(); const p = pt(g, state.effortPos);
-      return Math.hypot(x - p.x, y - p.y) < Math.max(18, cv.width * 0.03) ? 'effort' : null;
-    },
-    onDrag(id, x) {
-      const g = geom(); const Lv = g.Lv;
-      // Project the pointer x onto the bar (ignore the small tilt).
-      const s = Lv.fulcrum + (x - g.fx) / (g.ppm * Math.max(0.5, Math.cos(state.theta)));
-      state.effortPos = clamp(s, Lv.effortRange[0], Lv.effortRange[1]);
-    },
-    handles: () => { const g = geom(); const p = pt(g, state.effortPos); return [{ id: 'effort', x: p.x, y: p.y, label: T('Effort point (drag along the bar)', 'Titik kuasa (geser sepanjang batang)') }]; },
-    cursor: 'default', hoverCursor: 'grab',
-  });
-
-  // Controls
-  const leverSel = select({
-    label: T('Lever', 'Tuas'), key: 'lever',
-    options: Object.entries(LEVERS).map(([value, L]) => ({ value, label: T(L.label.en, L.label.id) })),
-    value: params.lever,
-    onChange: (v) => {
-      if (!LEVERS[v]) return;
-      params.lever = v; state.effortPos = LEVERS[v].effort; state.theta = 0;
-      if (v === 'forearm' || v === 'class3') { loadS.apply(Math.min(params.load, 60)); }
-    },
-  });
-  const loadS = slider({ label: T('Load (N)', 'Beban (N)'), key: 'load', min: 5, max: 500, step: 5, value: params.load, format: (v) => v.toFixed(0), onInput: (v) => { params.load = v; } });
-  const effS = slider({ label: T('Effort applied (N)', 'Kuasa yang diberikan (N)'), key: 'effort', min: 0, max: 1000, step: 5, value: params.effortApplied, format: (v) => v.toFixed(0), onInput: (v) => { params.effortApplied = v; } });
-  const justB = button({ label: T('Set effort = needed', 'Atur kuasa = yang diperlukan'), onClick: () => { const c = calc(); effS.apply(Math.min(1000, Math.ceil(c.needed / 5) * 5)); } });
-  const resetB = button({ label: T('Reset effort position', 'Atur ulang posisi kuasa'), onClick: () => { state.effortPos = lever().effort; } });
-  ctrlPanel.append(leverSel.el, loadS.el, effS.el, row(justB, resetB));
-
-  const lab = labPanel({
-    title: 'Lever lab — arms and effort',
-    filename: 'lever-classes-data.csv',
-    columns: [
-      { key: 'lever', label: 'Lever' },
-      { key: 'cls', label: 'Class' },
-      { key: 'load', label: 'Load (N)', format: (v) => v.toFixed(0) },
-      { key: 'dLoad', label: 'Load arm (m)', format: (v) => v.toFixed(3) },
-      { key: 'dEff', label: 'Effort arm (m)', format: (v) => v.toFixed(3) },
-      { key: 'needed', label: 'Effort needed (N)', format: (v) => v.toFixed(1) },
-      { key: 'ma', label: 'MA', format: (v) => v.toFixed(2) },
+export function mount(root) {
+  return experiment(root, {
+    id: 'lever-classes', model: lever, draw,
+    fields: [
+      choice('lever', L('Lever', 'Tuas'), NAMES),
+      range('load', L('Load (N)', 'Beban (N)'), 5, 500, 5, 200, 'N'),
+      range('effort', L('Effort (N)', 'Kuasa (N)'), 0, 1000, 5, 50, 'N'),
+      range('arm', L('Effort arm: fulcrum to effort (cm)', 'Lengan kuasa: titik tumpu ke kuasa (cm)'), 2, 140, 1, 60, 'cm'),
     ],
-    procedure: [
-      'Crowbar: keep the load at 200 N. Record the effort needed with the effort point at the far end of the bar.',
-      'Drag the effort point halfway toward the fulcrum and record again. How did the effort change?',
-      'Wheelbarrow: record with the handles at the end, then as close to the load as allowed. Is the MA ever below 1?',
-      'Tweezers and forearm: record each. Is the effort needed bigger or smaller than the load?',
-      'For every row, check: effort needed × effort arm should equal load × load arm.',
+    limit: (s, key) => { const v = LEVERS[s.lever]; return key === 'lever' ? { arm: v.arm, load: v.load } : { arm: Math.min(v.to, Math.max(v.from, s.arm)) }; },
+    drag: {
+      handle: (s, r, w, h) => { const [x, y] = layout(w, h, s, r).at(s.arm); return { x, y, label: T('Place of the effort', 'Tempat kuasa') }; },
+      move: (x, y, s, w, h) => { const g = layout(w, h, s, lever(s)); return { arm: Math.round((x - g.x) / g.cm) }; },
+    },
+    describe: (s, r) => [
+      [T('Load', 'Beban') + ': ' + s.load + ' N, ' + fmt(r.loadArm, 0) + ' cm ' + T('from the fulcrum', 'dari titik tumpu'), rose],
+      [T('Effort', 'Kuasa') + ': ' + s.effort + ' N, ' + s.arm + ' cm ' + T('from the fulcrum', 'dari titik tumpu'), r.lifts ? mint : gold],
+      r.lifts ? [T('It lifts. The load moves', 'Terangkat. Beban bergerak') + ' ' + fmt(r.rise, 1) + ' cm, ' + T('the effort', 'kuasa') + ' ' + fmt(r.move, 1) + ' cm.', ink]
+        : [T('Not enough: the load does not move.', 'Belum cukup: beban tidak bergerak.'), gold],
     ],
-    predict: 'Which lever will need the smallest effort for the same load? Which will need the largest? Write your guesses in order.',
-    source: () => {
-      const c = calc(); const Lv = lever();
-      return { lever: Lv.label.en, cls: Lv.cls, load: params.load, dLoad: c.dLoad, dEff: c.dEff, needed: c.needed, ma: c.ma };
+    note: L('Drag the white point to move the effort along the bar. Each lever has its own scale. The weight of the bar itself is left out.',
+      'Seret titik putih untuk memindahkan kuasa di sepanjang batang. Setiap tuas punya skala sendiri. Berat batang itu sendiri diabaikan.'),
+    lab: {
+      title: L('Which lever helps your muscles?', 'Tuas mana yang membantu ototmu?'),
+      predict: L('Put the four levers in order: which one needs the smallest effort compared with its load, and which one the largest?',
+        'Urutkan keempat tuas: mana yang memerlukan kuasa terkecil dibandingkan bebannya, dan mana yang terbesar?'),
+      procedure: [
+        L('Crowbar, load 200 N, effort arm 60 cm: raise the effort until it just lifts, then record.', 'Linggis, beban 200 N, lengan kuasa 60 cm: naikkan kuasa sampai beban tepat terangkat, lalu catat.'),
+        L('Find the smallest effort at 30 cm and at 80 cm as well. Record both.', 'Cari juga kuasa terkecil pada 30 cm dan 80 cm. Catat keduanya.'),
+        L('Do the same once for the wheelbarrow at 100 cm, the fishing rod at 40 cm and the forearm at 4 cm.', 'Lakukan hal yang sama sekali untuk gerobak dorong pada 100 cm, joran pada 40 cm, dan lengan bawah pada 4 cm.'),
+        L('For each row, multiply load × load arm and effort × effort arm.', 'Untuk setiap baris, kalikan beban × lengan beban dan kuasa × lengan kuasa.'),
+      ],
+      columns: [
+        { key: 'lever', label: L('Lever', 'Tuas') }, column('load', L('Load (N)', 'Beban (N)'), 0), column('loadArm', L('Load arm (cm)', 'Lengan beban (cm)'), 0), column('effort', L('Effort (N)', 'Kuasa (N)'), 0), column('arm', L('Effort arm (cm)', 'Lengan kuasa (cm)'), 0),
+        column('rise', L('Load moves (cm)', 'Beban bergerak (cm)'), 1), column('move', L('Effort moves (cm)', 'Kuasa bergerak (cm)'), 1),
+      ],
+      graph: { x: 'arm', y: 'effort' },
+      measure(s, r) {
+        if (!r.lifts) throw new Error(T('The load does not move yet', 'Beban belum bergerak'));
+        return { lever: T(NAMES[s.lever].en, NAMES[s.lever].id), load: s.load, loadArm: r.loadArm, effort: s.effort, arm: s.arm, rise: r.rise, move: r.move };
+      },
+      conclude: L('Which levers save effort, and what do you pay for it? What do you gain from a lever that needs more effort than the load?',
+        'Tuas mana yang menghemat kuasa, dan apa harganya? Apa keuntungan tuas yang memerlukan kuasa lebih besar daripada bebannya?'),
     },
   });
-  ctrlPanel.appendChild(lab.el);
-
-  const animator = loop((dt) => { step(dt); draw(); });
-  animator.start();
-  return () => { animator.stop(); drag.destroy(); cv.destroy(); };
 }
