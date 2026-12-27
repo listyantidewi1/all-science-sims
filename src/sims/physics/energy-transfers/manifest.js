@@ -3,8 +3,8 @@ export default {
   subject: 'physics',
   title: { en: 'Energy Transfers', id: 'Perpindahan Energi' },
   description: {
-    en: 'Reshape a roller-coaster track by dragging its control points, then release a cart from a chosen height. Live bars show kinetic, gravitational potential, and thermal energy. With friction off the bars always add up to the same total; switch friction on and watch the thermal bar grow as the cart slows.',
-    id: 'Ubah bentuk lintasan roller coaster dengan menggeser titik kontrolnya, lalu lepaskan kereta dari ketinggian pilihanmu. Batang energi menunjukkan energi kinetik, energi potensial gravitasi, dan energi panas secara langsung. Tanpa gesekan, jumlah batang selalu sama; nyalakan gesekan dan lihat batang panas tumbuh saat kereta melambat.',
+    en: 'Let a cart roll down a track with two dips and a hill. Stop it anywhere, read its height and speed, and work out its energy. Then switch on friction and find out how much energy has become heat.',
+    id: 'Biarkan kereta meluncur di lintasan dengan dua lembah dan satu bukit. Hentikan di mana saja, baca tinggi dan kelajuannya, lalu hitung energinya. Setelah itu tambahkan gesekan dan cari tahu berapa energi yang menjadi panas.',
   },
   topics: ['energy', 'conservation-of-energy', 'friction'],
   grade: [7, 8, 9],

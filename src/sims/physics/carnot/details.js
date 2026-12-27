@@ -3,26 +3,26 @@
 export default {
   objectives: {
     en: [
-      'Apply η_Carnot = 1 − T_c / T_h.',
-      'Identify isothermal and adiabatic legs on the P-V diagram.',
-      'Connect cycle area to net work done per cycle.',
+      'Say in which steps of the cycle heat goes in, goes out, or cannot pass.',
+      'Work out the work and the efficiency from the measured heat.',
+      'Show that the efficiency depends only on the two temperatures: 1 − T_c/T_h.',
     ],
     id: [
-      'Menerapkan η_Carnot = 1 − T_c / T_h.',
-      'Mengenali kaki isotermal dan adiabatik pada diagram P-V.',
-      'Mengaitkan luas siklus dengan kerja netto per siklus.',
+      'Menyebutkan pada langkah mana kalor masuk, keluar, atau tidak bisa lewat.',
+      'Menghitung kerja dan efisiensi dari kalor yang diukur.',
+      'Menunjukkan bahwa efisiensi hanya bergantung pada kedua suhu: 1 − T_c/T_h.',
     ],
   },
   tryThis: {
     en: [
-      'T_h = T_c — efficiency 0?',
-      'T_c = 0 K — efficiency 100% (impossible in practice).',
-      'Real coal plant T_h ≈ 800 K, T_c ≈ 300 K — η_max?',
+      'An engine works between 500 K and 300 K. What helps more: a source that is 100 K hotter, or a cold side that is 100 K colder?',
+      'Find two different pairs of temperatures with an efficiency of exactly 50%.',
+      'Follow the temperature in step 2. Why does the gas become colder although no heat leaves it?',
     ],
     id: [
-      'T_h = T_c — efisiensi 0?',
-      'T_c = 0 K — efisiensi 100% (mustahil dalam praktik).',
-      'PLTU nyata T_h ≈ 800 K, T_c ≈ 300 K — η maks?',
+      'Sebuah mesin bekerja di antara 500 K dan 300 K. Mana yang lebih membantu: sumber yang 100 K lebih panas, atau sisi dingin yang 100 K lebih dingin?',
+      'Cari dua pasangan suhu berbeda dengan efisiensi tepat 50%.',
+      'Ikuti suhunya pada langkah 2. Mengapa gas menjadi lebih dingin padahal tidak ada kalor yang keluar?',
     ],
   },
 
@@ -32,14 +32,14 @@ export default {
       en: [
         'A heat engine takes in heat Q_h from something hot, turns part of it into work W, and must throw the rest, Q_c, into something cold. Its efficiency is η = W/Q_h = 1 − Q_c/Q_h. In 1824 Sadi Carnot asked what the best possible engine could do and found that the answer depends only on the two temperatures: no engine working between a hot reservoir at T_h and a cold one at T_c can beat η = 1 − T_c/T_h (temperatures in kelvin). This is one way of stating the second law of thermodynamics. Even a perfect engine must waste heat unless the cold side is at absolute zero.',
         'The Carnot cycle that achieves this limit has four legs, drawn on a pressure–volume diagram. From 1 to 2 the gas expands while touching the hot reservoir: its temperature stays at T_h, it absorbs Q_h and pushes the piston out (isothermal expansion, P falls as 1/V). From 2 to 3 it is insulated and keeps expanding, so it cools from T_h to T_c with no heat exchanged (adiabatic expansion, PV^γ constant, steeper than the isotherm). From 3 to 4 it is compressed while touching the cold reservoir, dumping Q_c at T_c. From 4 to 1 adiabatic compression warms it back to T_h. The area enclosed by the loop is the net work per cycle.',
-        'The simulation computes this cycle for one mole of an ideal gas with γ = 1.4 (a diatomic gas such as air), using PV = nRT on the isotherms and TV^(γ−1) = constant on the adiabats. T_h and T_c change the efficiency and the vertical spread between the two isotherms. V₁ and V₂ set how far the gas expands at T_h, and so how much heat it takes in: Q_h = nRT_h ln(V₂/V₁). The work per cycle is then W = ηQ_h, which is why widening the ratio V₂/V₁ makes the loop\'s area grow even though the efficiency does not change at all. The other two volumes follow automatically: V₃/V₂ = V₄/V₁ = (T_h/T_c)^(1/(γ−1)).',
-        'Every step in a Carnot cycle is reversible, which means infinitely slow and without friction, so a real Carnot engine would deliver zero power. Real engines run fast, have friction, lose heat through their walls and never reach the Carnot limit; power stations and car engines typically reach between one third and two thirds of it. The sim does not animate the piston or show the heat flows numerically, and it lets you drag T_c above T_h; the formula then gives a negative efficiency, which is not an engine at all but a cycle running backwards, like a refrigerator.',
+        'The simulation follows one mole of helium, an ideal gas with γ = 5/3, that starts at 10 L. It uses PV = nRT on the isotherms and TV^(γ−1) = constant on the adiabats. The volume after step 1 sets how much heat the gas takes in: Q_h = nRT_h ln(V₂/V₁). The work per cycle is W = ηQ_h. That is why a longer step 1 makes the loop larger while the efficiency stays the same. The other two volumes follow by themselves: V₃/V₂ = V₄/V₁ = (T_h/T_c)^(1/(γ−1)).',
+        'Every step in a Carnot cycle is reversible, which means infinitely slow and without friction, so a real Carnot engine would deliver zero power. Real engines run fast, have friction, lose heat through their walls and never reach the Carnot limit. Power stations and car engines typically reach between one third and two thirds of it. The film in the sim only shows the order of the steps, not their real speed. The cold side always stays at least 50 K colder than the hot source, because with equal temperatures there is no work to gain.',
       ],
       id: [
         'Mesin kalor menyerap kalor Q_h dari sesuatu yang panas, mengubah sebagiannya menjadi kerja W, dan harus membuang sisanya, Q_c, ke sesuatu yang dingin. Efisiensinya adalah η = W/Q_h = 1 − Q_c/Q_h. Pada 1824 Sadi Carnot bertanya apa yang bisa dicapai mesin terbaik yang mungkin, dan menemukan bahwa jawabannya hanya bergantung pada dua suhu: tidak ada mesin yang bekerja di antara reservoir panas bersuhu T_h dan reservoir dingin bersuhu T_c yang mampu melampaui η = 1 − T_c/T_h (suhu dalam kelvin). Ini salah satu cara menyatakan hukum kedua termodinamika. Mesin sempurna pun harus membuang kalor kecuali sisi dinginnya berada pada nol mutlak.',
         'Siklus Carnot yang mencapai batas ini terdiri dari empat kaki, digambar pada diagram tekanan–volume. Dari 1 ke 2 gas memuai sambil menyentuh reservoir panas: suhunya tetap T_h, gas menyerap Q_h dan mendorong piston keluar (pemuaian isotermal, P turun sebagai 1/V). Dari 2 ke 3 gas diisolasi dan terus memuai, sehingga mendingin dari T_h ke T_c tanpa pertukaran kalor (pemuaian adiabatik, PV^γ tetap, lebih curam daripada isoterm). Dari 3 ke 4 gas dimampatkan sambil menyentuh reservoir dingin, membuang Q_c pada T_c. Dari 4 ke 1 pemampatan adiabatik memanaskannya kembali ke T_h. Luas yang dilingkupi lintasan tertutup itu adalah kerja netto per siklus.',
-        'Simulasi menghitung siklus ini untuk satu mol gas ideal dengan γ = 1,4 (gas diatomik seperti udara), memakai PV = nRT pada isoterm dan TV^(γ−1) = tetap pada adiabat. T_h dan T_c mengubah efisiensi dan jarak vertikal antara kedua isoterm. V₁ dan V₂ mengatur seberapa jauh gas memuai pada T_h, dan karenanya berapa kalor yang diserap: Q_h = nRT_h ln(V₂/V₁). Kerja per siklus adalah W = ηQ_h, itulah sebabnya memperbesar perbandingan V₂/V₁ memperluas area lintasan meski efisiensinya sama sekali tidak berubah. Dua volume lainnya mengikuti dengan sendirinya: V₃/V₂ = V₄/V₁ = (T_h/T_c)^(1/(γ−1)).',
-        'Setiap langkah siklus Carnot bersifat reversibel, artinya sangat lambat dan tanpa gesekan, sehingga mesin Carnot sungguhan akan menghasilkan daya nol. Mesin nyata berjalan cepat, bergesekan, kehilangan kalor lewat dindingnya, dan tidak pernah mencapai batas Carnot; pembangkit listrik dan mesin mobil biasanya mencapai antara sepertiga dan dua pertiga batas itu. Simulasi tidak menganimasikan piston maupun menampilkan aliran kalor secara numerik, dan membolehkan T_c ditarik melewati T_h; rumusnya lalu memberi efisiensi negatif, yang bukan mesin sama sekali melainkan siklus yang berjalan terbalik, seperti kulkas.',
+        'Simulasi mengikuti satu mol helium, gas ideal dengan γ = 5/3, yang mulai dari 10 L. Simulasi memakai PV = nRT pada isoterm dan TV^(γ−1) = tetap pada adiabat. Volume setelah langkah 1 menentukan banyaknya kalor yang diserap gas: Q_h = nRT_h ln(V₂/V₁). Kerja per siklus adalah W = ηQ_h. Itulah sebabnya langkah 1 yang lebih panjang memperbesar lintasan sementara efisiensinya tetap. Dua volume lainnya mengikuti dengan sendirinya: V₃/V₂ = V₄/V₁ = (T_h/T_c)^(1/(γ−1)).',
+        'Setiap langkah siklus Carnot bersifat reversibel, artinya sangat lambat dan tanpa gesekan, sehingga mesin Carnot sungguhan akan menghasilkan daya nol. Mesin nyata berjalan cepat, bergesekan, kehilangan kalor lewat dindingnya, dan tidak pernah mencapai batas Carnot. Pembangkit listrik dan mesin mobil biasanya mencapai antara sepertiga dan dua pertiga batas itu. Film di simulasi hanya menunjukkan urutan langkah, bukan kecepatan sebenarnya. Sisi dingin selalu paling sedikit 50 K lebih dingin daripada sumber panas, karena dengan suhu yang sama tidak ada kerja yang bisa diperoleh.',
       ],
     },
     figure: {
@@ -105,7 +105,7 @@ export default {
         ['Adiabatic process', 'A change with no heat exchange; the gas cools when it expands and warms when it is compressed, with PV^γ constant.'],
         ['Reservoir', 'A body so large that its temperature does not change when heat flows in or out.'],
         ['Reversible process', 'An idealised, infinitely slow, frictionless change that could be run backwards exactly; it is the condition for reaching the Carnot limit.'],
-        ['γ (gamma)', 'The ratio of a gas\'s heat capacities, about 1.4 for air; it sets how steep the adiabats are.'],
+        ['γ (gamma)', 'The ratio of a gas\'s heat capacities, 5/3 for helium and about 1.4 for air; it sets how steep the adiabats are.'],
       ],
       id: [
         ['Mesin kalor', 'Alat yang bekerja dalam siklus, menyerap kalor dari sumber panas, melakukan kerja, dan membuang kalor ke tempat dingin.'],
@@ -114,7 +114,7 @@ export default {
         ['Proses adiabatik', 'Perubahan tanpa pertukaran kalor; gas mendingin saat memuai dan memanas saat dimampatkan, dengan PV^γ tetap.'],
         ['Reservoir', 'Benda yang begitu besar sehingga suhunya tidak berubah ketika kalor masuk atau keluar.'],
         ['Proses reversibel', 'Perubahan ideal yang sangat lambat dan tanpa gesekan sehingga bisa dijalankan mundur dengan tepat; syarat untuk mencapai batas Carnot.'],
-        ['γ (gamma)', 'Perbandingan kapasitas kalor gas, sekitar 1,4 untuk udara; menentukan seberapa curam adiabat.'],
+        ['γ (gamma)', 'Perbandingan kapasitas kalor gas, 5/3 untuk helium dan sekitar 1,4 untuk udara; menentukan seberapa curam adiabat.'],
       ],
     },
     misconceptions: {
@@ -149,13 +149,85 @@ export default {
       en: [
         { q: 'A Carnot engine runs between 600 K and 300 K. What is its efficiency? If it absorbs 1000 J per cycle, how much work does it do and how much heat does it reject?', a: 'η = 1 − 300/600 = 0.5, or 50%. Work W = 0.5 × 1000 = 500 J, and the rejected heat is Q_c = Q_h − W = 500 J.' },
         { q: 'Two changes are proposed for an engine with T_h = 500 K and T_c = 300 K: raise T_h by 100 K, or lower T_c by 100 K. Which improves the Carnot efficiency more?', a: 'Originally η = 1 − 300/500 = 40%. Raising T_h: 1 − 300/600 = 50%. Lowering T_c: 1 − 200/500 = 60%. Lowering the cold temperature helps more, because T_c appears in the numerator and a given change is a bigger fraction of the smaller temperature.' },
-        { q: 'In the sim, increase V₂ while keeping both temperatures fixed. The shaded area grows but the efficiency readout does not move. Explain.', a: 'A larger V₂/V₁ means the gas absorbs more heat on the hot isotherm, Q_h = nRT_h ln(V₂/V₁), and so does more work per cycle. But it also rejects proportionally more heat on the cold isotherm, so the ratio W/Q_h, which is 1 − T_c/T_h, is unchanged.' },
+        { q: 'In the sim, increase the volume after step 1 (V₂) while keeping both temperatures fixed. The shaded area grows but the efficiency stays the same. Explain.', a: 'A larger V₂/V₁ means the gas absorbs more heat on the hot isotherm, Q_h = nRT_h ln(V₂/V₁), and so does more work per cycle. But it also rejects proportionally more heat on the cold isotherm, so the ratio W/Q_h, which is 1 − T_c/T_h, is unchanged.' },
       ],
       id: [
         { q: 'Mesin Carnot bekerja antara 600 K dan 300 K. Berapa efisiensinya? Jika mesin menyerap 1000 J per siklus, berapa kerja yang dilakukan dan berapa kalor yang dibuang?', a: 'η = 1 − 300/600 = 0,5, atau 50%. Kerja W = 0,5 × 1000 = 500 J, dan kalor yang dibuang Q_c = Q_h − W = 500 J.' },
         { q: 'Dua perubahan diusulkan untuk mesin dengan T_h = 500 K dan T_c = 300 K: menaikkan T_h sebesar 100 K, atau menurunkan T_c sebesar 100 K. Mana yang lebih meningkatkan efisiensi Carnot?', a: 'Awalnya η = 1 − 300/500 = 40%. Menaikkan T_h: 1 − 300/600 = 50%. Menurunkan T_c: 1 − 200/500 = 60%. Menurunkan suhu dingin lebih membantu, karena T_c berada di pembilang dan perubahan yang sama merupakan bagian yang lebih besar dari suhu yang lebih kecil.' },
-        { q: 'Di simulasi, perbesar V₂ sambil menjaga kedua suhu tetap. Area berwarna membesar tetapi angka efisiensi tidak bergerak. Jelaskan.', a: 'V₂/V₁ yang lebih besar berarti gas menyerap lebih banyak kalor pada isoterm panas, Q_h = nRT_h ln(V₂/V₁), sehingga melakukan lebih banyak kerja per siklus. Tetapi gas juga membuang kalor yang lebih banyak secara sebanding pada isoterm dingin, sehingga perbandingan W/Q_h, yaitu 1 − T_c/T_h, tidak berubah.' },
+        { q: 'Di simulasi, perbesar volume setelah langkah 1 (V₂) sambil menjaga kedua suhu tetap. Area berwarna membesar tetapi efisiensinya tetap. Jelaskan.', a: 'V₂/V₁ yang lebih besar berarti gas menyerap lebih banyak kalor pada isoterm panas, Q_h = nRT_h ln(V₂/V₁), sehingga melakukan lebih banyak kerja per siklus. Tetapi gas juga membuang kalor yang lebih banyak secara sebanding pada isoterm dingin, sehingga perbandingan W/Q_h, yaitu 1 − T_c/T_h, tidak berubah.' },
       ],
+    },
+    quiz: {
+      en: [
+        { q: 'Set 800 K, 400 K and 20 L and play the cycle. The gas takes in 4610 J and gives off 2305 J. What is the efficiency?', options: [
+          { text: '50%', why: 'Yes. The work is 2305 J, half of the heat taken in.', right: true },
+          { text: '200%', why: 'That is heat in ÷ heat out. An engine cannot give more work than the heat it takes in.' },
+          { text: '100%', why: 'Then no heat would be given off.' },
+        ] },
+        { q: 'In step 2 the gas is insulated and pushes the piston out. Where does the energy for this work come from?', options: [
+          { text: 'From the hot source', why: 'The gas no longer touches it. No heat passes in this step.' },
+          { text: 'From the gas itself, which cools down', why: 'Yes. Its inner energy becomes smaller, so its temperature falls.', right: true },
+          { text: 'From the cold side', why: 'The gas has not reached it yet, and heat does not flow from cold to hot by itself.' },
+        ] },
+        { q: 'Someone offers an engine that uses warm sea water of 300 K and deep water of 280 K, and claims 20% efficiency. What do you say?', options: [
+          { text: 'It is possible with very little friction.', why: 'Even without any friction the limit is 1 − 280/300, about 7%.' },
+          { text: 'It is possible with a better gas.', why: 'The limit does not depend on the gas.' },
+          { text: 'It is impossible.', why: 'Yes. No engine between these temperatures can be better than about 7%.', right: true },
+        ] },
+      ],
+      id: [
+        { q: 'Atur 800 K, 400 K, dan 20 L lalu putar siklusnya. Gas menyerap 4610 J dan membuang 2305 J. Berapa efisiensinya?', options: [
+          { text: '50%', why: 'Benar. Kerjanya 2305 J, setengah dari kalor yang diserap.', right: true },
+          { text: '200%', why: 'Itu kalor masuk ÷ kalor keluar. Mesin tidak bisa memberi kerja lebih besar daripada kalor yang diserap.' },
+          { text: '100%', why: 'Kalau begitu tidak ada kalor yang dibuang.' },
+        ] },
+        { q: 'Pada langkah 2 gas terisolasi dan mendorong piston keluar. Dari mana energi untuk kerja itu?', options: [
+          { text: 'Dari sumber panas', why: 'Gas sudah tidak menyentuhnya. Tidak ada kalor yang lewat pada langkah ini.' },
+          { text: 'Dari gas itu sendiri, yang mendingin', why: 'Benar. Energi dalamnya berkurang, sehingga suhunya turun.', right: true },
+          { text: 'Dari sisi dingin', why: 'Gas belum menyentuhnya, dan kalor tidak mengalir sendiri dari dingin ke panas.' },
+        ] },
+        { q: 'Seseorang menawarkan mesin yang memakai air laut hangat 300 K dan air dalam 280 K, dan menyatakan efisiensinya 20%. Apa pendapatmu?', options: [
+          { text: 'Mungkin saja jika gesekannya sangat kecil.', why: 'Tanpa gesekan pun batasnya 1 − 280/300, sekitar 7%.' },
+          { text: 'Mungkin saja dengan gas yang lebih baik.', why: 'Batas itu tidak bergantung pada gasnya.' },
+          { text: 'Itu mustahil.', why: 'Benar. Tidak ada mesin di antara kedua suhu ini yang lebih baik dari sekitar 7%.', right: true },
+        ] },
+      ],
+    },
+    teacher: {
+      en: {
+        goal: 'Pupils find from measured heat that the efficiency depends only on the two temperatures.',
+        time: '45 minutes',
+        before: 'Ask why a power station needs a river or a cooling tower. Is that heat simply wasted by bad design?',
+        during: 'Stop after every step and ask three questions: does the volume grow, does the temperature change, does heat pass? Let pupils make a table with four rows.',
+        after: 'Compare the rows with 15, 20 and 30 L: more work, same efficiency. Then let pupils find that heat out ÷ heat in equals cold ÷ hot.',
+        answers: [
+          '600 K and 300 K: heat in 2023, 3458 and 5480 J for 15, 20 and 30 L. Heat out is always half of it, so the efficiency is 50%.',
+          '900 K and 300 K: 5187 J in, 1729 J out, 66.7%.',
+          '500 K and 200 K: 2881 J in, 1153 J out, 60%.',
+          'Try this 1: colder helps more. 600 K and 300 K give 50%, 500 K and 200 K give 60%.',
+          'Try this 2: for example 600 K with 300 K, and 800 K with 400 K.',
+          'Try this 3: the gas does work with its own energy.',
+        ],
+        listen: '“Leave out step 3, then nothing is wasted.” Ask how the piston would get back to its starting place, and how much work that would take at the high temperature.',
+        oneDevice: 'Four pupils each describe one step while the film runs. The class then draws the loop from memory and marks where heat goes in and out.',
+      },
+      id: {
+        goal: 'Siswa menemukan dari kalor yang diukur bahwa efisiensi hanya bergantung pada kedua suhu.',
+        time: '45 menit',
+        before: 'Tanyakan mengapa pembangkit listrik memerlukan sungai atau menara pendingin. Apakah kalor itu terbuang karena rancangan yang buruk?',
+        during: 'Berhentilah setelah setiap langkah dan ajukan tiga pertanyaan: apakah volumenya bertambah, apakah suhunya berubah, apakah kalor lewat? Minta siswa membuat tabel empat baris.',
+        after: 'Bandingkan baris 15, 20, dan 30 L: kerjanya lebih besar, efisiensinya sama. Lalu minta siswa menemukan bahwa kalor keluar ÷ kalor masuk sama dengan suhu dingin ÷ suhu panas.',
+        answers: [
+          '600 K dan 300 K: kalor masuk 2023, 3458, dan 5480 J untuk 15, 20, dan 30 L. Kalor keluar selalu setengahnya, jadi efisiensinya 50%.',
+          '900 K dan 300 K: masuk 5187 J, keluar 1729 J, 66,7%.',
+          '500 K dan 200 K: masuk 2881 J, keluar 1153 J, 60%.',
+          'Coba ini 1: yang lebih dingin lebih membantu. 600 K dan 300 K memberi 50%, 500 K dan 200 K memberi 60%.',
+          'Coba ini 2: misalnya 600 K dengan 300 K, dan 800 K dengan 400 K.',
+          'Coba ini 3: gas melakukan kerja dengan energinya sendiri.',
+        ],
+        listen: '“Hilangkan langkah 3, jadi tidak ada yang terbuang.” Tanyakan bagaimana piston kembali ke tempat awal, dan berapa kerja yang diperlukan pada suhu tinggi.',
+        oneDevice: 'Empat siswa masing-masing menjelaskan satu langkah saat film berjalan. Lalu kelas menggambar lintasannya dari ingatan dan menandai tempat kalor masuk dan keluar.',
+      },
     },
   },
 };

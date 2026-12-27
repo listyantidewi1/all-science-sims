@@ -1,275 +1,71 @@
-import { createCanvas, loop } from '../../../lib/canvas.js';
-import { slider, button, row } from '../../../lib/controls.js';
-import { hoverProbe, drawCrosshair } from '../../../lib/chart.js';
-import { dragHandle } from '../../../lib/handle.js';
-import { labPanel } from '../../../lib/lab.js';
+import { circuit, SOURCE } from './model.js';
+import { experiment, L, T, fmt, range, choice, column, blue, gold, mint, rose, ink, faint, grid } from '../../../lib/experiment.js';
 
-export function mount(rootEl) {
-  const canvasWrap = document.createElement('div');
-  rootEl.appendChild(canvasWrap);
-  const ctrlPanel = document.createElement('div');
-  ctrlPanel.className = 'sim-controls';
-  rootEl.appendChild(ctrlPanel);
+const LOW = 20, HIGH = 2000; // Hz
 
-  const cv = createCanvas(canvasWrap, { aspect: 16 / 9 });
-  let respChart = null;
-
-  const params = {
-    R: 50,        // ohms
-    L: 0.05,      // henrys
-    C: 1e-5,      // farads
-    Vsrc: 5,      // volts
-    freq: 1000,   // Hz
-  };
-
-  function f0() { return 1 / (2 * Math.PI * Math.sqrt(params.L * params.C)); }
-  function impedance(f) {
-    const w = 2 * Math.PI * f;
-    const XL = w * params.L;
-    const XC = 1 / (w * params.C);
-    return { Z: Math.sqrt(params.R * params.R + (XL - XC) ** 2), XL, XC };
+function draw({ w, h, line, dot, box, label }, s, r, beat) {
+  const x0 = 34, x1 = w - 34, top = h * 0.13, base = h * 0.4, mid = (x0 + x1) / 2, at = (k) => x0 + k * (x1 - x0);
+  line([[x0, top], [x1, top], [x1, base], [mid + 6, base]], faint, 2);
+  line([[mid - 6, base], [x0, base], [x0, top]], faint, 2);
+  // The charges only swing to and fro. Their path is drawn longer when the current is larger.
+  const swing = Math.min(16, 3 + 130 * r.I) * Math.sin(beat * 2.5);
+  for (let k = 0; k < 9; k++) for (const [y, dir] of [[top, 1], [base, -1]]) {
+    const x = at((k + 0.5) / 9) + dir * swing;
+    if (y !== base || Math.abs(x - mid) > 9) dot(x, y, 2.5, gold);
   }
-  function current(f) { return params.Vsrc / impedance(f).Z; }
+  const part = (k, text, volts, color) => { label(text, at(k), top - 24, color, 'center', 14); label(fmt(volts, 1) + ' V', at(k), top + 26, color, 'center', 14); };
+  box(at(0.3) - 24, top - 8, 48, 16, '#2a1c2a', 2); line([[at(0.3) - 24, top - 8], [at(0.3) + 24, top - 8], [at(0.3) + 24, top + 8], [at(0.3) - 24, top + 8], [at(0.3) - 24, top - 8]], rose);
+  part(0.3, s.R + ' Ω', r.VR, rose);
+  box(at(0.72) - 28, top - 8, 56, 16, '#102033', 2);
+  line(Array.from({ length: 57 }, (_, i) => [at(0.72) - 28 + i, top - 7 * Math.abs(Math.sin(i / 56 * 4 * Math.PI))]), blue, 2.5);
+  part(0.72, s.coil + ' mH', r.VL, blue);
+  for (const d of [-6, 6]) line([[mid + d, base - 13], [mid + d, base + 13]], mint, 3);
+  label(fmt(s.cap, 1) + ' µF', mid - 16, base - 14, mint, 'right', 14); label(fmt(r.VC, 1) + ' V', mid + 16, base - 14, mint, 'left', 14);
+  dot(x0, (top + base) / 2, 15, '#0f2136', gold); label('~', x0, (top + base) / 2, gold, 'center', 20); label(SOURCE + ' V', x0 + 22, (top + base) / 2, gold, 'left', 14);
+  dot(x1, (top + base) / 2, 15, '#0f2136', ink); label('A', x1, (top + base) / 2, ink, 'center', 15);
 
-  function draw() {
-    const ctx = cv.ctx;
-    const W = cv.width, H = cv.height;
-    ctx.fillStyle = '#0b1220';
-    ctx.fillRect(0, 0, W, H);
+  const left = 50, right = w - 14, t = h * 0.56, b = h * 0.9, max = SOURCE / s.R * 1000;
+  const X = (f) => left + (Math.log(f / LOW) / Math.log(HIGH / LOW)) * (right - left), Y = (mA) => b - (mA / max) * (b - t);
+  for (const f of [20, 50, 100, 200, 500, 1000, 2000]) { line([[X(f), t], [X(f), b]], grid, 1); if (f < HIGH) label(String(f), X(f), b + 13, faint, 'center', 13); }
+  for (const k of [0, 0.5, 1]) { line([[left, Y(k * max)], [right, Y(k * max)]], grid, 1); label(fmt(k * max, max < 100 && k ? 1 : 0), left - 6, Y(k * max), faint, 'right', 13); }
+  label(T('current (mA)', 'arus (mA)'), left, t - 16, faint, 'left', 14); label(T('frequency (Hz)', 'frekuensi (Hz)'), right, t - 16, faint, 'right', 14);
+  if (s.curve === 'shown') line(Array.from({ length: 241 }, (_, i) => { const f = LOW * (HIGH / LOW) ** (i / 240); return [X(f), Y(circuit({ ...s, f }).I * 1000)]; }), mint, 2.5);
+  line([[X(s.f), b], [X(s.f), Y(r.I * 1000)]], gold, 1.5, [3, 3]); dot(X(s.f), Y(r.I * 1000), 6, gold);
+}
 
-    // Two panels: schematic on left, frequency response on right
-    const halfW = W * 0.42;
-
-    // Schematic
-    const f = params.freq;
-    const I = current(f);
-    drawSchematic(ctx, 30, 40, halfW - 60, H - 80, I);
-
-    // Frequency response
-    drawResponse(ctx, halfW + 30, 30, W - halfW - 60, H - 60);
-
-    const fr = f0();
-    cv.readout(8, 8, 320, 44);
-    ctx.fillStyle = '#fff';
-    ctx.font = 'bold 13px system-ui, -apple-system, Roboto, sans-serif';
-    ctx.fillText(`f₀ = 1/(2π√(LC)) = ${fr.toFixed(0)} Hz`, 16, 26);
-    ctx.font = '11px ui-monospace, Menlo, Consolas, monospace';
-    const imp = impedance(f);
-    ctx.fillText(`f=${f} Hz   X_L=${imp.XL.toFixed(1)}   X_C=${imp.XC.toFixed(1)}   I=${(I*1000).toFixed(2)} mA`, 16, 44);
-  }
-
-  function drawSchematic(ctx, x, y, w, h, I) {
-    const cy = y + h / 2;
-    // wire path: source → R → L → C → back
-    ctx.strokeStyle = '#cbd5e1';
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    ctx.moveTo(x + 30, y + 30);
-    ctx.lineTo(x + w - 30, y + 30);
-    ctx.lineTo(x + w - 30, y + h - 30);
-    ctx.lineTo(x + 30, y + h - 30);
-    ctx.lineTo(x + 30, y + 30);
-    ctx.stroke();
-
-    // current dots animated
-    const t = Date.now() / 1000;
-    const dots = 30;
-    const len = 2 * (w - 60) + 2 * (h - 60);
-    for (let i = 0; i < dots; i++) {
-      const u = ((i / dots) + (t * I * 50) % 1) % 1;
-      const d = u * len;
-      let dx = 0, dy = 0;
-      if (d < w - 60) { dx = x + 30 + d; dy = y + 30; }
-      else if (d < (w - 60) + (h - 60)) { dx = x + w - 30; dy = y + 30 + (d - (w - 60)); }
-      else if (d < 2 * (w - 60) + (h - 60)) { dx = x + w - 30 - (d - ((w - 60) + (h - 60))); dy = y + h - 30; }
-      else { dx = x + 30; dy = y + h - 30 - (d - (2 * (w - 60) + (h - 60))); }
-      ctx.fillStyle = '#fbbf24';
-      ctx.beginPath();
-      ctx.arc(dx, dy, 2.5, 0, Math.PI * 2);
-      ctx.fill();
-    }
-
-    // R (top)
-    ctx.fillStyle = '#1f2937';
-    ctx.fillRect(x + w * 0.3, y + 22, 60, 16);
-    ctx.strokeStyle = '#ef4444';
-    ctx.strokeRect(x + w * 0.3, y + 22, 60, 16);
-    ctx.fillStyle = '#fff';
-    ctx.font = 'bold 11px ui-monospace, Menlo, Consolas, monospace';
-    ctx.textAlign = 'center';
-    ctx.fillText(`R = ${params.R}Ω`, x + w * 0.3 + 30, y + 14);
-
-    // L (right)
-    ctx.fillStyle = '#1f2937';
-    ctx.fillRect(x + w - 38, cy - 12, 16, 60);
-    ctx.strokeStyle = '#3b82f6';
-    ctx.strokeRect(x + w - 38, cy - 12, 16, 60);
-    ctx.fillStyle = '#fff';
-    ctx.fillText(`L = ${(params.L * 1000).toFixed(1)} mH`, x + w - 30, cy - 22);
-
-    // C (bottom)
-    ctx.fillStyle = '#1f2937';
-    ctx.strokeStyle = '#10b981';
-    ctx.beginPath();
-    ctx.moveTo(x + w * 0.5 - 12, y + h - 30);
-    ctx.lineTo(x + w * 0.5 - 12, y + h - 30 + 16);
-    ctx.moveTo(x + w * 0.5 + 12, y + h - 30);
-    ctx.lineTo(x + w * 0.5 + 12, y + h - 30 + 16);
-    ctx.stroke();
-    ctx.fillStyle = '#fff';
-    ctx.fillText(`C = ${(params.C * 1e6).toFixed(1)} µF`, x + w * 0.5, y + h - 4);
-
-    // AC source (left)
-    ctx.beginPath();
-    ctx.arc(x + 30, cy, 18, 0, Math.PI * 2);
-    ctx.strokeStyle = '#fbbf24';
-    ctx.stroke();
-    ctx.fillStyle = '#fbbf24';
-    ctx.font = '14px system-ui, -apple-system, Roboto, sans-serif';
-    ctx.fillText('~', x + 30, cy + 5);
-    ctx.font = '10px ui-monospace, Menlo, Consolas, monospace';
-    ctx.fillText(`${params.Vsrc}V`, x + 30, cy + 30);
-    ctx.textAlign = 'left';
-  }
-
-  function drawResponse(ctx, x, y, w, h) {
-    ctx.strokeStyle = 'rgba(120,130,150,0.4)';
-    ctx.strokeRect(x, y, w, h);
-
-    const fMin = 50, fMax = 50000;
-    const x2 = (f) => x + Math.log10(f / fMin) / Math.log10(fMax / fMin) * w;
-    const Imax = params.Vsrc / params.R;
-    const y2 = (I) => y + h - (I / (Imax * 1.05)) * (h - 16) - 8;
-    respChart = { x, y, w, h, fMin, fMax, x2, y2 };
-
-    // current curve
-    ctx.strokeStyle = '#10b981';
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    for (let i = 0; i <= 200; i++) {
-      const f = fMin * Math.pow(fMax / fMin, i / 200);
-      const I = current(f);
-      const sx = x2(f), sy = y2(I);
-      if (i === 0) ctx.moveTo(sx, sy); else ctx.lineTo(sx, sy);
-    }
-    ctx.stroke();
-
-    // f0 line
-    const fr = f0();
-    if (fr >= fMin && fr <= fMax) {
-      const sx = x2(fr);
-      ctx.strokeStyle = '#fbbf24';
-      ctx.setLineDash([4, 4]);
-      ctx.beginPath();
-      ctx.moveTo(sx, y); ctx.lineTo(sx, y + h);
-      ctx.stroke();
-      ctx.setLineDash([]);
-      ctx.fillStyle = '#fbbf24';
-      ctx.font = '10px ui-monospace, Menlo, Consolas, monospace';
-      ctx.fillText(`f₀=${fr.toFixed(0)}`, sx + 4, y + 14);
-    }
-
-    // current marker
-    const cx = x2(params.freq);
-    const cy = y2(current(params.freq));
-    ctx.fillStyle = '#ef4444';
-    ctx.beginPath();
-    ctx.arc(cx, cy, 5, 0, Math.PI * 2);
-    ctx.fill();
-
-    // axis labels
-    ctx.fillStyle = 'rgba(120,130,150,0.85)';
-    ctx.font = '11px system-ui, -apple-system, Roboto, sans-serif';
-    ctx.fillText('Current vs frequency (log)', x + 6, y - 4);
-    ctx.fillText('Hz →', x + w - 30, y + h + 14);
-
-    const probe = hover.get();
-    if (probe) drawCrosshair(ctx, probe, { bounds: { x, y, w, h }, color: '#fbbf24', label: probe.label });
-  }
-
-  // controls
-  const RS = slider({ label: 'R (Ω)', min: 1, max: 500, step: 1, value: params.R,
-    onInput: (v) => { params.R = v; } });
-  const LS = slider({ label: 'L (mH)', min: 1, max: 200, step: 1, value: params.L * 1000, format: (v) => v.toFixed(0),
-    onInput: (v) => { params.L = v / 1000; } });
-  const CS = slider({ label: 'C (µF)', min: 0.1, max: 100, step: 0.1, value: params.C * 1e6, format: (v) => v.toFixed(1),
-    onInput: (v) => { params.C = v / 1e6; } });
-  const fS = slider({ label: 'Drive frequency (Hz)', min: 50, max: 50000, step: 10, value: params.freq,
-    onInput: (v) => { params.freq = v; } });
-  const tuneB = button({ label: 'Tune to f₀', primary: true, onClick: () => {
-    const fr = f0();
-    params.freq = Math.min(50000, Math.max(50, fr));
-    fS.value = Math.round(params.freq);
-  } });
-
-  ctrlPanel.append(RS.el, LS.el, CS.el, fS.el, row(tuneB));
-
-  // Lab — L, C, R vs resonant frequency, bandwidth and Q.
-  const lab = labPanel({
-    title: 'RLC resonance lab — f₀ = 1/(2π√(LC))',
-    filename: 'rlc-resonance-lab.csv',
-    columns: [
-      { key: 'R',  label: 'R (Ω)' },
-      { key: 'L',  label: 'L (mH)', format: (v) => v.toFixed(1) },
-      { key: 'C',  label: 'C (µF)', format: (v) => v.toFixed(1) },
-      { key: 'f0', label: 'f₀ (Hz)', format: (v) => v.toFixed(1) },
-      { key: 'bw', label: 'bandwidth Δf (Hz)', format: (v) => v.toFixed(1) },
-      { key: 'Q',  label: 'Q = f₀/Δf', format: (v) => v.toFixed(2) },
+export function mount(root) {
+  return experiment(root, {
+    id: 'rlc-resonance', model: circuit, draw, live: true,
+    fields: [
+      { ...range('f', L('Frequency of the source (Hz)', 'Frekuensi sumber (Hz)'), LOW, HIGH, 1, 100, 'Hz'), paramKey: 'drive-frequency-hz' },
+      { ...range('R', L('Resistor R (Ω)', 'Resistor R (Ω)'), 5, 200, 5, 50, 'Ω'), paramKey: 'r' },
+      { ...range('coil', L('Coil L (mH)', 'Kumparan L (mH)'), 10, 200, 1, 50, 'mH'), paramKey: 'l-mh' },
+      { ...range('cap', L('Capacitor C (µF)', 'Kapasitor C (µF)'), 1, 50, 0.5, 10, 'µF'), paramKey: 'c-f' },
+      choice('curve', L('Current curve', 'Kurva arus'), { hidden: L('Hidden, measure it first', 'Tersembunyi, ukur dahulu'), shown: L('Shown', 'Ditampilkan') }),
     ],
-    procedure: [
-      'Set R = 50 Ω, L = 50 mH, C = 10 µF. Press "Tune to f₀" and record.',
-      'Change C to 2.5, 5, 20 and 40 µF, recording each. f₀ should scale as 1/√C — quartering C doubles f₀.',
-      'Return C to 10 µF and set L to 12.5, 25, 100 and 200 mH. The same 1/√L scaling applies.',
-      'Now vary R: 10, 50, 100, 200, 500 Ω. f₀ does not move, but the peak broadens — Q drops and the bandwidth Δf = R/(2πL) grows.',
-      'Plot f₀ vs 1/√(LC) (L in H, C in F). The slope should be 1/(2π) ≈ 0.159.',
+    describe: (s, r) => [
+      [T('Ammeter', 'Amperemeter') + ': ' + fmt(r.I * 1000, 1) + ' mA', gold],
+      [T('Voltage on the coil', 'Tegangan kumparan') + ': ' + fmt(r.VL, 1) + ' V', blue],
+      [T('Voltage on the capacitor', 'Tegangan kapasitor') + ': ' + fmt(r.VC, 1) + ' V', mint],
     ],
-    predict: 'If you double L and halve C, what happens to f₀? What happens to the sharpness (Q) of the peak?',
-    source: () => ({
-      R: params.R,
-      L: params.L * 1000,
-      C: params.C * 1e6,
-      f0: f0(),
-      bw: params.R / (2 * Math.PI * params.L),
-      Q: Math.sqrt(params.L / params.C) / params.R,
-    }),
-  });
-  ctrlPanel.appendChild(lab.el);
-
-  function inResp(sx, sy) {
-    return respChart && sx >= respChart.x && sx <= respChart.x + respChart.w &&
-           sy >= respChart.y && sy <= respChart.y + respChart.h;
-  }
-  function freqAt(sx) {
-    const u = (sx - respChart.x) / respChart.w;
-    return respChart.fMin * Math.pow(respChart.fMax / respChart.fMin, Math.max(0, Math.min(1, u)));
-  }
-  const hover = hoverProbe(cv.canvas, (sx, sy) => {
-    if (!inResp(sx, sy)) return null;
-    const f = freqAt(sx);
-    const I = current(f);
-    const imp = impedance(f);
-    return {
-      x: sx, y: respChart.y2(I),
-      label: [`f = ${f.toFixed(0)} Hz`, `I = ${(I * 1000).toFixed(2)} mA`, `|Z| = ${imp.Z.toFixed(1)} Ω`],
-    };
-  });
-  // Drag along the response chart to set the drive frequency.
-  const drag = dragHandle(cv.canvas, {
-    sideways: true,
-    hitTest: (sx, sy) => inResp(sx, sy) ? 'freq' : null,
-    onDrag(_id, sx) {
-      params.freq = Math.round(Math.max(50, Math.min(50000, freqAt(sx))));
-      fS.value = params.freq;
+    note: L('The meters show effective values, after the circuit has settled. The moving dots are a slowed picture of charges that swing to and fro. The coil has no resistance of its own here; a real one has a little.',
+      'Alat ukur menunjukkan nilai efektif, setelah rangkaian stabil. Titik bergerak adalah gambaran lambat dari muatan yang bergerak bolak-balik. Kumparan di sini tidak punya hambatan; kumparan sungguhan punya sedikit.'),
+    lab: {
+      title: L('Tune the circuit', 'Setel rangkaiannya'),
+      predict: L('You raise the frequency step by step. Will the current keep growing, keep falling, or do something else?', 'Kamu menaikkan frekuensi sedikit demi sedikit. Apakah arusnya terus membesar, terus mengecil, atau berubah dengan cara lain?'),
+      procedure: [
+        L('Use 50 Ω, 50 mH and 10 µF. Record at 100, 200, 400 and 1000 Hz. Then find the frequency with the largest current, and record.', 'Gunakan 50 Ω, 50 mH, dan 10 µF. Catat pada 100, 200, 400, dan 1000 Hz. Lalu cari frekuensi dengan arus terbesar, dan catat.'),
+        L('Find that frequency again for 2.5 µF and for 40 µF. Compare the three values.', 'Cari lagi frekuensi itu untuk 2,5 µF dan untuk 40 µF. Bandingkan ketiga nilainya.'),
+        L('Go back to 10 µF and take 200 mH. Predict the frequency first, then find it and record.', 'Kembali ke 10 µF dan gunakan 200 mH. Prediksikan dahulu frekuensinya, lalu cari dan catat.'),
+        L('Go back to 50 mH and take 10 Ω. Record at the best frequency and at 400 Hz. Compare both with the values for 50 Ω.', 'Kembali ke 50 mH dan gunakan 10 Ω. Catat pada frekuensi terbaik dan pada 400 Hz. Bandingkan keduanya dengan nilai untuk 50 Ω.'),
+        L('Compare the voltages on the coil and the capacitor in the rows with the largest current. Now show the current curve.', 'Bandingkan tegangan kumparan dan kapasitor pada baris dengan arus terbesar. Sekarang tampilkan kurva arusnya.'),
+      ],
+      columns: [
+        column('R', L('R (Ω)', 'R (Ω)'), 0), column('coil', L('L (mH)', 'L (mH)'), 0), column('cap', L('C (µF)', 'C (µF)'), 1), column('f', L('Frequency (Hz)', 'Frekuensi (Hz)'), 0), column('I', L('Current (mA)', 'Arus (mA)'), 1), column('VL', L('Coil (V)', 'Kumparan (V)'), 1), column('VC', L('Capacitor (V)', 'Kapasitor (V)'), 1),
+      ],
+      graph: { x: 'f', y: 'I' },
+      measure: (s, r) => ({ R: s.R, coil: s.coil, cap: s.cap, f: s.f, I: r.I * 1000, VL: r.VL, VC: r.VC }),
+      conclude: L('What do the voltages on the coil and the capacitor have in common when the current is largest? Which parts decide the frequency, and what does the resistor decide?', 'Apa persamaan tegangan kumparan dan kapasitor ketika arusnya terbesar? Komponen mana yang menentukan frekuensinya, dan apa yang ditentukan oleh resistor?'),
     },
-    handles: () => {
-      if (!respChart) return [];
-      return [{ id: 'freq', x: respChart.x2(params.freq), y: respChart.y2(current(params.freq)), label: 'Drive frequency marker' }];
-    },
-    cursor: 'crosshair',
-    hoverCursor: 'ew-resize',
   });
-
-  const animator = loop(() => draw());
-  animator.start();
-  return () => { animator.stop(); hover.destroy(); drag.destroy(); cv.destroy(); };
 }
