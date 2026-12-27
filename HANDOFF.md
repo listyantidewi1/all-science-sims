@@ -441,8 +441,16 @@ Dewi warned that other agents might be working on this repo simultaneously and a
 
 ### Physics labs, batch 4: RLC Resonance, Carnot, Energy Transfers, Electromagnet, Heat Transfer
 
-1. Five more of the 36; 16 remain (`node scripts/learning-queue.mjs physics`). Same branch and pull request.
+1. Five more of the 36; 16 remain (`node scripts/learning-queue.mjs physics`). PR 22 was merged with batches 1 to 3; this batch is in PR 23.
 2. Rebuilt with model.js and lib/experiment.js: RLC, Carnot, Energy Transfers. Kept in place: Electromagnet (the readout no longer gives turns × cells × core, and the wire is open when the switch is off) and Heat Transfer (rod and cans moved to model.js, captions no longer give the answer, new Stop the clock setting).
 3. Faults found. RLC: the table was the formula for f₀, bandwidth and Q, and nothing was measured. Carnot: one mole in cubic metres, and the table was 1 − Tc/Th. It is now helium in litres and kilopascals, with an animated piston. Energy Transfers: the lab compared mgh at the start with the kinetic energy in a dip that was 5 m high, so the numbers could not match, and speed was calculated from the energy that was left. It now follows from the forces.
 4. Old links: Carnot volumes, the friction switch and the four other track points of Energy Transfers are gone. RLC values outside the new ranges move to the nearest limit.
 5. Checked in tests/physics-measured-labs-4.spec.js. Counts: 142 complete, 156 labs without quiz or notes, 109 without a lab. Physics 55, 16, 0.
+
+### Physics labs, batch 5: Energy Skate Park, Wave Anatomy, Electromagnetic Induction, Eye and Glasses
+
+1. Four more of the 36; 12 remain (`node scripts/learning-queue.mjs physics`). PR 23 was merged with batch 4; this batch is in the pull request after it.
+2. All four are rebuilt with model.js and lib/experiment.js. Its `drag` option now also takes a list, for several movable parts.
+3. Faults found. Skate park: energy conservation was put in by hand, and the predicted top speed used the ground while the track never went below 1 m. It now follows from the forces, so the constant sum is a result. The draggable track is gone (Energy Transfers has a hill to drag); there are two ramps and three planets. Waves: wavelength and period stood on the picture beside the ruler. Induction: the readout and the table gave the formula; the magnet now moves by itself in three ways, and is no longer dragged. A wrong statement about energy per pass is corrected. Eye: the readout said where the focus was and the condition had a name; both are now for the pupil to say.
+4. Old links: track points, flag and wave speed are gone, as are the auto-sweep and auto-focus switches. Other keys are kept; values outside the new ranges move to the nearest limit.
+5. Checked in tests/physics-measured-labs-5.spec.js. Counts: 146 complete, 152 labs without quiz or notes, 109 without a lab. Physics 59, 12, 0.

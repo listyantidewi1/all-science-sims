@@ -10,6 +10,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Changed
+- **Energy Skate Park, Wave Anatomy, Electromagnetic Induction and Eye and Glasses** are now measured instead of read from a formula, fully in English and Indonesian, with quizzes and teacher notes. A skater passes a speed gate on a ramp, on Earth, Mars or the Moon. A wave sets off from its source, so pupils can time it and measure it with a ruler. A recorder keeps both voltage peaks of a magnet that passes a coil. Pupils find glasses for eyes that are too long or too short, and see why older eyes need reading glasses.
+
 - **RLC Resonance, Carnot, Energy Transfers, Electromagnet and Heat Transfer** now have bilingual quizzes and teacher notes, and no longer show the answer before pupils measure. Pupils tune a circuit with an ammeter, measure the heat that goes into and out of a Carnot engine step by step, and work out energy from the height and speed of a cart. Heat Transfer can stop its clock at a set time, so that trials can be compared.
 
 - **Hydraulic Lift, Lever Classes, Pressure in Solids, Speed Distance Time and Motion Graphs** are now measured instead of read from a formula, fully in English and Indonesian, with quizzes and teacher notes. Pupils find the smallest force that lifts a car, the smallest effort on a crowbar, wheelbarrow, fishing rod and forearm, the depth of a heel in soft ground, and the hidden speed of a runner, cyclist or bus from a stopwatch. Motion Graphs lets pupils choose two moments on both graphs after the drive.

@@ -2,28 +2,26 @@
 export default {
   objectives: {
     en: [
-      'Calculate gravitational potential energy PE = m·g·h and kinetic energy KE = ½·m·v² in joules.',
-      'Use conservation of energy, PE + KE + heat = constant, to predict the speed of a cart at any height on a track.',
-      'Explain how friction does work that turns mechanical energy into heat, so the cart cannot return to its release height.',
+      'Measure how the speed depends on the height that was lost, and explain it with energy.',
+      'Show that mass and the shape of the ramp do not change the speed when there is no friction.',
+      'Work out from the turning point how much energy friction has turned into thermal energy.',
     ],
     id: [
-      'Menghitung energi potensial gravitasi EP = m·g·h dan energi kinetik EK = ½·m·v² dalam joule.',
-      'Menggunakan kekekalan energi, EP + EK + kalor = tetap, untuk memprediksi kelajuan kereta pada ketinggian mana pun di lintasan.',
-      'Menjelaskan bagaimana gesekan melakukan usaha yang mengubah energi mekanik menjadi kalor, sehingga kereta tidak bisa kembali ke ketinggian pelepasannya.',
+      'Mengukur bagaimana kelajuan bergantung pada ketinggian yang hilang, lalu menjelaskannya dengan energi.',
+      'Menunjukkan bahwa massa dan bentuk lintasan tidak mengubah kelajuan jika tidak ada gesekan.',
+      'Menghitung dari titik balik berapa energi yang diubah gesekan menjadi energi termal.',
     ],
   },
   tryThis: {
     en: [
-      'With μ = 0, release from 8 m and watch the bars: when is KE largest? Does the total bar ever move?',
-      'Drag the flag to the lowest dip. Check that KE there equals m·g·(h₀ − h) and that v = √(2·g·(h₀ − h)).',
-      'Raise a middle hump above the release height. Can the cart get over it? Now raise the release point.',
-      'Set μ = 0.1 and release. Watch the orange heat bar grow and the cart settle in a valley.',
+      'On Earth without friction, find the start height that gives exactly 10.0 m/s at the bottom.',
+      'Go to the Moon and start at 10 m. How fast is the skater at the bottom, and how high does the skater get on the other side?',
+      'Set friction to 0.1 and start at 10 m. On which ramp does the skater get higher on the right: with both sides steep, or with a gentle right side? Why?',
     ],
     id: [
-      'Dengan μ = 0, lepaskan dari 8 m dan perhatikan batang energi: kapan EK paling besar? Apakah batang total pernah bergerak?',
-      'Seret bendera ke lembah terendah. Periksa bahwa EK di sana sama dengan m·g·(h₀ − h) dan v = √(2·g·(h₀ − h)).',
-      'Naikkan bukit tengah di atas ketinggian pelepasan. Bisakah kereta melewatinya? Sekarang naikkan titik pelepasan.',
-      'Atur μ = 0,1 dan lepaskan. Perhatikan batang kalor oranye membesar dan kereta berhenti di lembah.',
+      'Di Bumi tanpa gesekan, cari ketinggian awal yang memberi tepat 10,0 m/s di dasar.',
+      'Pergi ke Bulan dan mulai dari 10 m. Seberapa cepat pemain di dasar, dan setinggi apa ia naik di sisi lain?',
+      'Atur gesekan ke 0,1 dan mulai dari 10 m. Pada lintasan mana pemain naik lebih tinggi di sisi kanan: kedua sisi curam, atau sisi kanan landai? Mengapa?',
     ],
   },
 
@@ -32,14 +30,14 @@ export default {
       en: [
         'Energy is the ability to do work, measured in joules (J). A cart high on a track stores gravitational potential energy, PE = m·g·h, where m is its mass in kg, g = 9.8 m/s² and h its height in metres above the ground. A 40 kg cart at 8 m stores 40 × 9.8 × 8 ≈ 3136 J. A moving cart has kinetic energy, KE = ½·m·v²; the same cart at 10 m/s has ½ × 40 × 100 = 2000 J.',
         'As the cart rolls downhill, gravity does work on it and potential energy turns into kinetic energy; uphill, the reverse happens. Without friction the total mechanical energy PE + KE stays exactly constant, so the cart is fastest at the lowest point and can climb back up to exactly its release height h₀, never higher. That gives a simple way to predict speed: at any height h, ½·m·v² = m·g·(h₀ − h), so v = √(2·g·(h₀ − h)). Notice that the mass cancels: a heavy cart and a light cart reach the same speed.',
-        'Real tracks have friction. Friction does work against the motion, W = f·d, and that work does not disappear: it becomes thermal energy (heat) in the wheels and rails. The sim keeps a running total of this heat, and the four bars show that PE + KE + heat always equals the starting energy m·g·h₀. With friction the cart climbs a little less each time and finally settles in a valley, with all the original energy turned into heat.',
-        'In the sim the track is a smooth curve through six points you can drag. The cart is constrained to the track: the sim moves it along the curve using the component of gravity along the slope, subtracts the friction work into the heat bar, and then uses the energy balance to set the speed, so the bars are exact. Drag the flag to any point on the track and the readout tells you the energies there the moment the cart passes.',
+        'Real ramps have friction. Friction does work against the motion, W = f·d, and that work does not disappear: it becomes thermal energy in the wheels and the ramp. With friction the skater turns a little lower each time and finally comes to rest, with all the energy of motion and height turned into thermal energy. If you know the height of the turning point, you know how much has gone: m·g·(h₀ − h).',
+        'In the sim the ramp is a smooth curve. The computer moves the skater with forces only: the part of gravity along the ramp, and a friction force μ times the push of the ramp. This push is larger than the weight component when the skater moves fast through the curve. The energies are worked out afterwards from height, speed and friction, and their sum stays constant to within a tenth of a percent. The skater is treated as a point, so the wheels do not store energy by turning.',
       ],
       id: [
         'Energi adalah kemampuan melakukan usaha, diukur dalam joule (J). Kereta yang berada tinggi di lintasan menyimpan energi potensial gravitasi, EP = m·g·h, dengan m massanya dalam kg, g = 9,8 m/s² dan h ketinggiannya dalam meter di atas tanah. Kereta 40 kg pada 8 m menyimpan 40 × 9,8 × 8 ≈ 3136 J. Kereta yang bergerak mempunyai energi kinetik, EK = ½·m·v²; kereta yang sama pada 10 m/s mempunyai ½ × 40 × 100 = 2000 J.',
         'Saat kereta meluncur turun, gravitasi melakukan usaha padanya dan energi potensial berubah menjadi energi kinetik; saat naik, terjadi sebaliknya. Tanpa gesekan energi mekanik total EP + EK tetap sama persis, sehingga kereta paling cepat di titik terendah dan bisa naik kembali tepat ke ketinggian pelepasan h₀, tidak pernah lebih tinggi. Ini memberi cara sederhana memprediksi kelajuan: pada ketinggian h, ½·m·v² = m·g·(h₀ − h), sehingga v = √(2·g·(h₀ − h)). Perhatikan bahwa massanya saling meniadakan: kereta berat dan ringan mencapai kelajuan yang sama.',
-        'Lintasan sungguhan mempunyai gesekan. Gesekan melakukan usaha melawan gerak, W = f·d, dan usaha itu tidak hilang: ia menjadi energi termal (kalor) pada roda dan rel. Simulasi menjumlahkan kalor ini terus-menerus, dan keempat batang menunjukkan bahwa EP + EK + kalor selalu sama dengan energi awal m·g·h₀. Dengan gesekan kereta naik sedikit lebih rendah tiap kali dan akhirnya berhenti di lembah, dengan seluruh energi awal berubah menjadi kalor.',
-        'Di simulasi, lintasan adalah kurva mulus melalui enam titik yang bisa kamu seret. Kereta terikat pada lintasan: simulasi menggerakkannya sepanjang kurva memakai komponen gravitasi searah lereng, mengurangkan usaha gesekan ke batang kalor, lalu memakai neraca energi untuk menetapkan kelajuan, sehingga batang energinya tepat. Seret bendera ke titik mana pun di lintasan dan tampilan memberitahu energi di sana saat kereta melintas.',
+        'Lintasan sungguhan mempunyai gesekan. Gesekan melakukan usaha melawan gerak, W = f·d, dan usaha itu tidak hilang: ia menjadi energi termal pada roda dan lintasan. Dengan gesekan pemain berbalik sedikit lebih rendah tiap kali dan akhirnya berhenti, dengan seluruh energi kinetik dan potensialnya berubah menjadi energi termal. Jika kamu tahu ketinggian titik baliknya, kamu tahu berapa yang sudah hilang: m·g·(h₀ − h).',
+        'Di simulasi, lintasan adalah kurva mulus. Komputer menggerakkan pemain hanya dengan gaya: komponen gravitasi searah lintasan, dan gaya gesekan sebesar μ kali gaya dorong lintasan. Gaya dorong ini lebih besar daripada komponen berat ketika pemain melaju cepat di tikungan. Energinya baru dihitung kemudian dari ketinggian, kelajuan, dan gesekan, dan jumlahnya tetap dengan selisih kurang dari sepersepuluh persen. Pemain dianggap sebagai titik, jadi roda tidak menyimpan energi karena berputar.',
       ],
     },
     figure: {
@@ -119,13 +117,13 @@ export default {
     misconceptions: {
       en: [
         ['A heavier cart goes faster down the same track.', 'Without friction both reach the same speed: the mass cancels in v = √(2·g·(h₀ − h)). The heavier cart has more energy, but needs more energy to reach the same speed.'],
-        ['Energy is "used up" when the cart stops because of friction.', 'The energy is not gone; it has become heat in the track and wheels. The heat bar shows exactly how much.'],
+        ['Energy is "used up" when the cart stops because of friction.', 'The energy is not gone; it has become heat in the track and wheels. The energy bar in the sim shows how much.'],
         ['The cart can get over a hump as long as it is moving fast at the bottom.', 'It can only reach a hump lower than its release height (without friction). Speed at the bottom is fixed by h₀, and so is the maximum height it can regain.'],
         ['Doubling the release height doubles the top speed.', 'KE doubles, but v² doubles, so v grows by only √2 ≈ 1.41 times.'],
       ],
       id: [
         ['Kereta yang lebih berat meluncur lebih cepat di lintasan yang sama.', 'Tanpa gesekan keduanya mencapai kelajuan yang sama: massa saling meniadakan dalam v = √(2·g·(h₀ − h)). Kereta berat mempunyai energi lebih besar, tetapi juga butuh energi lebih besar untuk kelajuan yang sama.'],
-        ['Energi "habis" ketika kereta berhenti karena gesekan.', 'Energinya tidak hilang; ia menjadi kalor di lintasan dan roda. Batang kalor menunjukkan jumlahnya dengan tepat.'],
+        ['Energi "habis" ketika kereta berhenti karena gesekan.', 'Energinya tidak hilang; ia menjadi kalor di lintasan dan roda. Batang energi di simulasi menunjukkan berapa banyak.'],
         ['Kereta bisa melewati bukit asalkan cukup cepat di dasar.', 'Kereta hanya bisa mencapai bukit yang lebih rendah dari ketinggian pelepasannya (tanpa gesekan). Kelajuan di dasar ditentukan oleh h₀, begitu pula ketinggian maksimum yang bisa dicapai kembali.'],
         ['Menggandakan ketinggian pelepasan menggandakan kelajuan maksimum.', 'EK menjadi dua kali, tetapi yang dua kali adalah v², sehingga v hanya bertambah √2 ≈ 1,41 kali.'],
       ],
@@ -149,16 +147,90 @@ export default {
     questions: {
       en: [
         { q: 'A 40 kg cart is released from 8 m on a frictionless track. What is its speed at a point 2 m above the ground?', a: 'v = √(2·g·(h₀ − h)) = √(2 × 9.8 × 6) = √117.6 ≈ 10.8 m/s. Check: PE lost = 40 × 9.8 × 6 = 2352 J = ½ × 40 × 10.8².' },
-        { q: 'The same cart has 3136 J at the top. At the flag it has PE = 1200 J and KE = 1500 J. How much heat has friction produced?', a: 'Heat = 3136 − 1200 − 1500 = 436 J.' },
+        { q: 'The same cart has 3136 J at the top. At one point of the track it has PE = 1200 J and KE = 1500 J. How much heat has friction produced?', a: 'Heat = 3136 − 1200 − 1500 = 436 J.' },
         { q: 'A 20 kg cart and an 80 kg cart are released from the same height with μ = 0. Which is faster at the bottom?', a: 'Neither: both have v = √(2·g·h₀). The 80 kg cart has four times the energy but also four times the mass.' },
         { q: 'With friction on, can the cart ever reach a point higher than where it was released? Explain with the energy bars.', a: 'No. Some of m·g·h₀ has already become heat, so the PE available is less than m·g·h₀, which means h < h₀.' },
       ],
       id: [
         { q: 'Kereta 40 kg dilepaskan dari 8 m di lintasan tanpa gesekan. Berapa kelajuannya di titik 2 m di atas tanah?', a: 'v = √(2·g·(h₀ − h)) = √(2 × 9,8 × 6) = √117,6 ≈ 10,8 m/s. Periksa: EP yang hilang = 40 × 9,8 × 6 = 2352 J = ½ × 40 × 10,8².' },
-        { q: 'Kereta yang sama mempunyai 3136 J di puncak. Di bendera EP = 1200 J dan EK = 1500 J. Berapa kalor yang dihasilkan gesekan?', a: 'Kalor = 3136 − 1200 − 1500 = 436 J.' },
+        { q: 'Kereta yang sama mempunyai 3136 J di puncak. Di satu titik lintasan EP = 1200 J dan EK = 1500 J. Berapa kalor yang dihasilkan gesekan?', a: 'Kalor = 3136 − 1200 − 1500 = 436 J.' },
         { q: 'Kereta 20 kg dan 80 kg dilepaskan dari ketinggian sama dengan μ = 0. Mana yang lebih cepat di dasar?', a: 'Tidak ada: keduanya v = √(2·g·h₀). Kereta 80 kg energinya empat kali lebih besar tetapi massanya juga empat kali.' },
         { q: 'Dengan gesekan menyala, bisakah kereta mencapai titik yang lebih tinggi dari tempat pelepasannya? Jelaskan dengan batang energi.', a: 'Tidak. Sebagian m·g·h₀ sudah menjadi kalor, sehingga EP yang tersedia kurang dari m·g·h₀, artinya h < h₀.' },
       ],
+    },
+    quiz: {
+      en: [
+        { q: 'On Earth without friction, a start at 5 m gives 9.9 m/s at the bottom. Which start height gives twice that speed? Measure 2.5 m and 10 m first and look for the pattern.', options: [
+          { text: '10 m', why: 'Measure it: 10 m gives only 14.0 m/s.' },
+          { text: '20 m', why: 'Yes. From 2.5 m to 10 m the speed doubles too. Four times the height gives twice the speed.', right: true },
+          { text: '7.1 m', why: 'A little more height cannot double the speed.' },
+        ] },
+        { q: 'Two skaters of 30 kg and 60 kg start at the same height. There is no friction. What is true at the bottom?', options: [
+          { text: 'The heavier one is faster.', why: 'It has more energy, but it also needs more energy for the same speed.' },
+          { text: 'They have the same speed and the same energy of motion.', why: 'The speed is the same, but ½·m·v² is not.' },
+          { text: 'They have the same speed, but the heavier one has twice the energy of motion.', why: 'Yes. It also had twice the energy at the top.', right: true },
+        ] },
+        { q: 'You pull a pendulum aside until it is 20 cm above its lowest point and let go. In the middle, the string catches on a nail, so the other side of the swing is much steeper. How high does the pendulum rise there, almost without friction?', options: [
+          { text: 'Lower than 20 cm, because the path is shorter.', why: 'The path does not count, only the height.' },
+          { text: 'About 20 cm.', why: 'Yes. It is like the two shapes of the ramp: the same energy brings it to the same height.', right: true },
+          { text: 'Higher than 20 cm, because the curve is steeper.', why: 'That would need energy from nowhere.' },
+        ] },
+      ],
+      id: [
+        { q: 'Di Bumi tanpa gesekan, awal dari 5 m memberi 9,9 m/s di dasar. Ketinggian awal berapa yang memberi dua kali kelajuan itu? Ukur dahulu 2,5 m dan 10 m, lalu cari polanya.', options: [
+          { text: '10 m', why: 'Ukurlah: 10 m hanya memberi 14,0 m/s.' },
+          { text: '20 m', why: 'Benar. Dari 2,5 m ke 10 m kelajuannya juga menjadi dua kali. Ketinggian empat kali memberi kelajuan dua kali.', right: true },
+          { text: '7,1 m', why: 'Sedikit tambahan ketinggian tidak bisa menggandakan kelajuan.' },
+        ] },
+        { q: 'Dua pemain bermassa 30 kg dan 60 kg mulai dari ketinggian yang sama. Tidak ada gesekan. Apa yang benar di dasar?', options: [
+          { text: 'Yang lebih berat lebih cepat.', why: 'Energinya lebih besar, tetapi ia juga memerlukan energi lebih besar untuk kelajuan yang sama.' },
+          { text: 'Kelajuan dan energi kinetiknya sama.', why: 'Kelajuannya sama, tetapi ½·m·v² tidak.' },
+          { text: 'Kelajuannya sama, tetapi yang lebih berat punya energi kinetik dua kali lipat.', why: 'Benar. Di atas energinya juga dua kali lipat.', right: true },
+        ] },
+        { q: 'Kamu menarik bandul ke samping sampai 20 cm di atas titik terendahnya lalu melepaskannya. Di tengah, talinya tersangkut paku, sehingga ayunan di sisi lain jauh lebih curam. Setinggi apa bandul naik di sana, hampir tanpa gesekan?', options: [
+          { text: 'Lebih rendah dari 20 cm, karena lintasannya lebih pendek.', why: 'Yang menentukan bukan lintasannya, melainkan ketinggiannya.' },
+          { text: 'Kira-kira 20 cm.', why: 'Benar. Seperti dua bentuk lintasan tadi: energi yang sama membawanya ke ketinggian yang sama.', right: true },
+          { text: 'Lebih tinggi dari 20 cm, karena lengkungannya lebih curam.', why: 'Itu memerlukan energi yang muncul begitu saja.' },
+        ] },
+      ],
+    },
+    teacher: {
+      en: {
+        goal: 'Pupils find that speed depends only on the height lost, and use the turning point to account for the energy that friction takes.',
+        time: '45 minutes',
+        before: 'Ask who is faster at the bottom of a slide: a small child or an adult. Collect votes and reasons, and do not settle it.',
+        during: 'Make sure each group changes one thing at a time. Keep the energy bar hidden until they have worked out one row by hand.',
+        after: 'Plot speed squared against start height on the board. The points lie on a straight line with slope 2g. Let pupils derive it from the two energy formulas.',
+        answers: [
+          'Earth, no friction, gate at 0 m: 7.0, 9.9, 12.5 and 14.0 m/s from 2.5, 5, 8 and 10 m. The skater turns at the start height.',
+          'From 10 m with the gate at 5 m: 9.9 m/s, the same as from 5 m to the bottom. Mass and shape change nothing.',
+          'Energy for 40 kg from 10 m to the bottom: 3920 J lost in height and 3920 J of motion.',
+          'Friction 0.1 from 10 m: 12.2 m/s at the bottom, turn at 5.8 m. That is about 1650 J of thermal energy for 40 kg.',
+          'Try this 1: 5.1 m.',
+          'Try this 2: 5.7 m/s, and again 10 m. Less gravity means less energy at the top, but also less energy needed to climb.',
+          'Try this 3: 5.8 m with steep sides, 5.5 m with a gentle right side. The path there is longer, so friction acts longer.',
+        ],
+        listen: '“The energy is used up.” Ask what the wheels and the ramp would feel like after a hundred rides.',
+        oneDevice: 'Let the class vote before each run. One pupil sets the ramp, one reads the gate, and all fill in the same table on paper.',
+      },
+      id: {
+        goal: 'Siswa menemukan bahwa kelajuan hanya bergantung pada ketinggian yang hilang, dan memakai titik balik untuk menghitung energi yang diambil gesekan.',
+        time: '45 menit',
+        before: 'Tanyakan siapa yang lebih cepat di dasar perosotan: anak kecil atau orang dewasa. Kumpulkan suara dan alasannya, jangan diputuskan dahulu.',
+        during: 'Pastikan tiap kelompok mengubah satu hal setiap kali. Biarkan batang energi tersembunyi sampai mereka menghitung satu baris dengan tangan.',
+        after: 'Gambarkan kuadrat kelajuan terhadap ketinggian awal di papan. Titik-titiknya terletak pada garis lurus dengan kemiringan 2g. Minta siswa menurunkannya dari kedua rumus energi.',
+        answers: [
+          'Bumi, tanpa gesekan, gerbang di 0 m: 7,0; 9,9; 12,5; dan 14,0 m/s dari 2,5; 5; 8; dan 10 m. Pemain berbalik di ketinggian awal.',
+          'Dari 10 m dengan gerbang di 5 m: 9,9 m/s, sama seperti dari 5 m ke dasar. Massa dan bentuk lintasan tidak mengubah apa pun.',
+          'Energi untuk 40 kg dari 10 m ke dasar: energi potensial berkurang 3920 J dan energi kinetik 3920 J.',
+          'Gesekan 0,1 dari 10 m: 12,2 m/s di dasar, berbalik pada 5,8 m. Itu sekitar 1650 J energi termal untuk 40 kg.',
+          'Coba ini 1: 5,1 m.',
+          'Coba ini 2: 5,7 m/s, dan kembali 10 m. Gravitasi lebih kecil berarti energi di atas lebih kecil, tetapi energi untuk naik juga lebih kecil.',
+          'Coba ini 3: 5,8 m dengan kedua sisi curam, 5,5 m dengan sisi kanan landai. Jalurnya lebih panjang, jadi gesekan bekerja lebih lama.',
+        ],
+        listen: '“Energinya habis.” Tanyakan bagaimana rasanya roda dan lintasan setelah seratus kali meluncur.',
+        oneDevice: 'Minta kelas memberi suara sebelum setiap percobaan. Satu siswa mengatur lintasan, satu membaca gerbang, dan semua mengisi tabel yang sama di kertas.',
+      },
     },
   },
 };

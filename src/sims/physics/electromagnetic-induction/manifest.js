@@ -3,8 +3,8 @@ export default {
   subject: 'physics',
   title: { en: 'Moving Magnet, Flowing Current', id: 'Induksi Elektromagnetik' },
   description: {
-    en: 'Push a bar magnet through a coil of wire and watch a galvanometer needle kick one way as it enters and the other way as it leaves. Live graphs show the magnetic flux through the coil and the induced voltage. Change the number of turns, the magnet strength and the speed to discover what makes the voltage bigger, then flip the magnet to test Lenz\'s law.',
-    id: 'Dorong magnet batang melewati kumparan kawat dan lihat jarum galvanometer menyimpang ke satu arah saat magnet masuk dan ke arah lain saat keluar. Grafik langsung menunjukkan fluks magnet yang menembus kumparan dan tegangan induksinya. Ubah jumlah lilitan, kekuatan magnet dan kecepatannya untuk menemukan apa yang memperbesar tegangan, lalu balik magnetnya untuk menguji hukum Lenz.',
+    en: 'Push a magnet into a coil and watch the needle. When does a voltage appear, and when does it stop? Change the speed, the turns, the magnet and the pole in front, and record the two peaks to find the rules of Faraday and Lenz yourself.',
+    id: 'Dorong magnet ke dalam kumparan dan amati jarumnya. Kapan tegangan muncul, dan kapan berhenti? Ubah kelajuan, jumlah lilitan, magnet, dan kutub di depannya, lalu catat kedua puncaknya untuk menemukan sendiri hukum Faraday dan Lenz.',
   },
   topics: ['electromagnetism', 'induction', 'magnetism'],
   grade: [9, 10, 11, 12],

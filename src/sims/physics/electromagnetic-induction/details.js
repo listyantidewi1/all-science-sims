@@ -2,28 +2,26 @@
 export default {
   objectives: {
     en: [
-      'Describe that a voltage (EMF) is induced in a coil only while the magnetic flux through it is changing, not when the magnet is at rest.',
-      'State Faraday\'s law, EMF = −N·ΔΦ/Δt, and use it to predict how turns, magnet strength and speed change the peak voltage.',
-      'Use Lenz\'s law to predict the direction of the induced current when the magnet enters, leaves or is flipped.',
+      'Describe that a coil gives a voltage only while the magnetic flux through it changes.',
+      'Measure how speed, turns and magnet strength change the peak voltage.',
+      'Use Lenz’s law to say which pole the coil turns towards the magnet on the way in and on the way out.',
     ],
     id: [
-      'Menjelaskan bahwa tegangan (GGL) terinduksi dalam kumparan hanya ketika fluks magnet yang menembusnya berubah, bukan ketika magnet diam.',
-      'Menyatakan hukum Faraday, GGL = −N·ΔΦ/Δt, dan menggunakannya untuk memprediksi pengaruh jumlah lilitan, kekuatan magnet dan kecepatan terhadap tegangan puncak.',
-      'Menggunakan hukum Lenz untuk memprediksi arah arus induksi ketika magnet masuk, keluar atau dibalik.',
+      'Menjelaskan bahwa kumparan hanya menghasilkan tegangan selama fluks magnet yang menembusnya berubah.',
+      'Mengukur bagaimana kelajuan, jumlah lilitan, dan kekuatan magnet mengubah tegangan puncak.',
+      'Memakai hukum Lenz untuk menyebutkan kutub kumparan yang menghadap magnet saat magnet masuk dan saat keluar.',
     ],
   },
   tryThis: {
     en: [
-      'Drag the magnet slowly into the coil and stop in the middle. What does the needle do while you hold still?',
-      'Turn on Auto-sweep at 0.3 m/s and note the peak EMF. Double the turns to 200: does the peak double?',
-      'Keep 100 turns and double the speed instead. Compare the peak EMF and the width of the EMF pulse.',
-      'Press Flip magnet and sweep again. Which way does the needle kick first now, and what happened to the flux graph?',
+      'With 0.5 m/s and 0.2 T, how many turns do you need for a first peak of at least 1000 mV?',
+      'Compare “Straight through” with “In, then pull out again” at the same speed. What is the same about the two graphs, although the magnet ends on different sides?',
+      'Show the flux. Where on the flux line is the voltage zero, and where is it largest?',
     ],
     id: [
-      'Geser magnet perlahan ke dalam kumparan dan berhenti di tengah. Apa yang dilakukan jarum saat kamu diam?',
-      'Nyalakan Sapuan otomatis pada 0,3 m/s dan catat GGL puncak. Gandakan lilitan menjadi 200: apakah puncaknya menjadi dua kali?',
-      'Tetap 100 lilitan tetapi gandakan kecepatannya. Bandingkan GGL puncak dan lebar pulsa GGL.',
-      'Tekan Balik magnet dan sapu lagi. Ke arah mana jarum menyimpang lebih dulu sekarang, dan apa yang terjadi pada grafik fluks?',
+      'Dengan 0,5 m/s dan 0,2 T, berapa lilitan yang diperlukan agar puncak pertama paling sedikit 1000 mV?',
+      'Bandingkan “Menembus kumparan” dengan “Masuk, lalu tarik keluar” pada kelajuan yang sama. Apa yang sama pada kedua grafik, padahal magnet berakhir di sisi yang berbeda?',
+      'Tampilkan fluksnya. Di bagian mana pada garis fluks tegangannya nol, dan di mana terbesar?',
     ],
   },
 
@@ -119,13 +117,13 @@ export default {
         ['A strong magnet held inside a coil produces a current.', 'No. Only a changing flux induces EMF. A magnet at rest, however strong, gives zero; the needle returns to the centre as soon as you stop moving.'],
         ['The induced current always flows the same way.', 'It reverses when the flux change reverses: entering and leaving give opposite kicks, and so does flipping the magnet\'s poles.'],
         ['More turns make the flux bigger.', 'The flux through each turn is set by the magnet and the coil area. More turns multiply the EMF because each turn adds its own ΔΦ/Δt in series.'],
-        ['Moving faster gives more total energy from one pass.', 'A faster pass gives a taller but shorter EMF pulse; the area under it (N·ΔΦ) is the same. The extra power comes from the shorter time, not from more flux.'],
+        ['Moving faster sends more flux through the coil.', 'The flux rises to the same value at any speed. A faster pass gives a taller but shorter pulse with the same area under it (N·ΔΦ). It does give more electrical energy, but that comes from you: the coil pushes back harder, so you do more work.'],
       ],
       id: [
         ['Magnet kuat yang dipegang diam di dalam kumparan menghasilkan arus.', 'Tidak. Hanya fluks yang berubah yang menginduksi GGL. Magnet yang diam, sekuat apa pun, memberi nol; jarum kembali ke tengah begitu kamu berhenti bergerak.'],
         ['Arus induksi selalu mengalir ke arah yang sama.', 'Arus berbalik ketika perubahan fluks berbalik: masuk dan keluar memberi simpangan berlawanan, begitu juga membalik kutub magnet.'],
         ['Lebih banyak lilitan membuat fluksnya lebih besar.', 'Fluks tiap lilitan ditentukan oleh magnet dan luas kumparan. Lebih banyak lilitan melipatgandakan GGL karena tiap lilitan menambahkan ΔΦ/Δt-nya sendiri secara seri.'],
-        ['Bergerak lebih cepat memberi lebih banyak energi total dari satu lintasan.', 'Lintasan lebih cepat memberi pulsa GGL lebih tinggi tetapi lebih singkat; luas di bawahnya (N·ΔΦ) sama. Daya ekstra berasal dari waktu yang lebih singkat, bukan dari fluks yang lebih banyak.'],
+        ['Bergerak lebih cepat membuat fluks melalui kumparan lebih besar.', 'Fluksnya naik sampai nilai yang sama pada kelajuan berapa pun. Gerakan lebih cepat memberi pulsa yang lebih tinggi tetapi lebih singkat, dengan luas di bawahnya (N·ΔΦ) yang sama. Energi listriknya memang lebih besar, tetapi itu berasal darimu: kumparan melawan lebih kuat, jadi usahamu lebih besar.'],
       ],
     },
     realWorld: {
@@ -148,13 +146,87 @@ export default {
       en: [
         { q: 'A 100-turn coil gives a peak EMF of 0.30 V when a magnet passes at 0.5 m/s. Predict the peak for 300 turns at 1.0 m/s.', a: 'Tripling the turns triples the EMF and doubling the speed doubles it: 0.30 × 3 × 2 = 1.8 V.' },
         { q: 'The flux through a coil changes by 0.04 Wb in 0.2 s. What is the EMF in a 50-turn coil?', a: 'EMF = N·ΔΦ/Δt = 50 × 0.04 / 0.2 = 10 V (in magnitude).' },
-        { q: 'The magnet enters the coil north pole first and the needle kicks right. What happens if the magnet is pulled back out, and if it is flipped and pushed in south pole first?', a: 'Pulling it out reverses the flux change, so the needle kicks left. Pushing it in south-first reverses the sign of the flux, so the needle kicks left on entry and right on exit.' },
+        { q: 'The magnet enters the coil north pole first and the needle kicks left. What happens if the magnet is pulled back out, and if it is flipped and pushed in south pole first?', a: 'Pulling it out reverses the flux change, so the needle kicks right. Pushing it in south-first reverses the sign of the flux, so the needle kicks right on entry and left on exit.' },
       ],
       id: [
         { q: 'Kumparan 100 lilitan memberi GGL puncak 0,30 V ketika magnet lewat dengan kecepatan 0,5 m/s. Prediksi puncaknya untuk 300 lilitan pada 1,0 m/s.', a: 'Melipattigakan lilitan melipattigakan GGL dan menggandakan kecepatan menggandakannya: 0,30 × 3 × 2 = 1,8 V.' },
         { q: 'Fluks yang menembus kumparan berubah 0,04 Wb dalam 0,2 s. Berapa GGL pada kumparan 50 lilitan?', a: 'GGL = N·ΔΦ/Δt = 50 × 0,04 / 0,2 = 10 V (besarnya).' },
-        { q: 'Magnet masuk kumparan dengan kutub utara di depan dan jarum menyimpang ke kanan. Apa yang terjadi jika magnet ditarik keluar lagi, dan jika magnet dibalik lalu didorong masuk dengan kutub selatan di depan?', a: 'Menariknya keluar membalik perubahan fluks, sehingga jarum menyimpang ke kiri. Mendorongnya masuk dengan kutub selatan di depan membalik tanda fluks, sehingga jarum menyimpang ke kiri saat masuk dan ke kanan saat keluar.' },
+        { q: 'Magnet masuk kumparan dengan kutub utara di depan dan jarum menyimpang ke kiri. Apa yang terjadi jika magnet ditarik keluar lagi, dan jika magnet dibalik lalu didorong masuk dengan kutub selatan di depan?', a: 'Menariknya keluar membalik perubahan fluks, sehingga jarum menyimpang ke kanan. Mendorongnya masuk dengan kutub selatan di depan membalik tanda fluks, sehingga jarum menyimpang ke kanan saat masuk dan ke kiri saat keluar.' },
       ],
+    },
+    quiz: {
+      en: [
+        { q: 'Start with 100 turns, 0.2 T and 0.5 m/s. Which single change gives the same peaks, but half the time between them, when you also halve the turns?', options: [
+          { text: 'A magnet of 0.4 T', why: 'The peaks are the same again, but the time between them does not change.' },
+          { text: 'A speed of 1 m/s', why: 'Yes. The flux changes twice as fast, and the pass takes half the time.', right: true },
+          { text: 'The south pole in front', why: 'That only swaps the signs.' },
+        ] },
+        { q: 'A very strong magnet rests in the middle of a coil with 500 turns. What does the meter show?', options: [
+          { text: 'A large steady voltage', why: 'There is much flux, but it does not change.' },
+          { text: 'Nothing', why: 'Yes. Without a change of flux there is no voltage.', right: true },
+          { text: 'A voltage that slowly dies away', why: 'The voltage is gone as soon as the magnet stops.' },
+        ] },
+        { q: 'This time the magnet lies still on the table and you push the coil over it at the same speed. What do you expect?', options: [
+          { text: 'No voltage, because the magnet does not move.', why: 'What counts is that the flux through the coil changes.' },
+          { text: 'The same size of voltage.', why: 'Yes. Only the movement of one relative to the other counts. Most power stations turn the magnet.', right: true },
+          { text: 'Half the voltage.', why: 'The flux changes just as fast as before.' },
+        ] },
+      ],
+      id: [
+        { q: 'Mulai dengan 100 lilitan, 0,2 T, dan 0,5 m/s. Jika lilitannya dijadikan setengah, perubahan lain mana yang memberi puncak yang sama, tetapi dengan waktu antarpuncak setengahnya?', options: [
+          { text: 'Magnet 0,4 T', why: 'Puncaknya memang kembali sama, tetapi waktu antarpuncaknya tidak berubah.' },
+          { text: 'Kelajuan 1 m/s', why: 'Benar. Fluks berubah dua kali lebih cepat, dan lewatnya hanya setengah waktu.', right: true },
+          { text: 'Kutub selatan di depan', why: 'Itu hanya menukar tandanya.' },
+        ] },
+        { q: 'Magnet yang sangat kuat diam di tengah kumparan 500 lilitan. Apa yang ditunjukkan alat ukur?', options: [
+          { text: 'Tegangan besar yang tetap', why: 'Fluksnya besar, tetapi tidak berubah.' },
+          { text: 'Nol', why: 'Benar. Tanpa perubahan fluks tidak ada tegangan.', right: true },
+          { text: 'Tegangan yang perlahan menghilang', why: 'Tegangannya hilang begitu magnet berhenti.' },
+        ] },
+        { q: 'Kali ini magnet diam di meja dan kamu mendorong kumparan melewatinya dengan kelajuan yang sama. Apa dugaanmu?', options: [
+          { text: 'Tidak ada tegangan, karena magnetnya tidak bergerak.', why: 'Yang penting adalah fluks melalui kumparan berubah.' },
+          { text: 'Tegangan yang sama besar.', why: 'Benar. Yang menentukan hanya gerak yang satu terhadap yang lain. Kebanyakan pembangkit listrik memutar magnetnya.', right: true },
+          { text: 'Setengah tegangannya.', why: 'Fluks berubah secepat sebelumnya.' },
+        ] },
+      ],
+    },
+    teacher: {
+      en: {
+        goal: 'Pupils separate “there is flux” from “the flux changes”, and find by measuring what makes the voltage larger.',
+        time: '45 minutes',
+        before: 'If you have a coil, a magnet and a meter, show one push without comment. Ask what the needle will do if you leave the magnet inside.',
+        during: 'Pupils often look only at the size of the peaks. Ask for the sign and for the time between them as well. Show the flux line only after the table is full.',
+        after: 'Draw the flux curve on the board and let pupils sketch the voltage below it from the steepness. Then use the poles of the coil to talk about the work you do when you push.',
+        answers: [
+          '100 turns, 0.2 T, 0.5 m/s: −281 mV, then +281 mV, 0.120 s apart. In, then hold still: only −281 mV, then zero.',
+          '200 turns, or 1 m/s, or 0.4 T: −562 and +562 mV. At 1 m/s the peaks are only 0.060 s apart.',
+          'South pole in front: +281 mV, then −281 mV.',
+          'The coil always works against the magnet: it repels it on the way in and pulls it back on the way out.',
+          'Try this 1: 360 turns (1012 mV).',
+          'Try this 2: the graphs are the same. In both cases the flux rises and falls in the same way.',
+          'Try this 3: zero at the top of the flux line, where it is flat; largest where it is steepest.',
+        ],
+        listen: '“The magnet gives its electricity to the coil.” Ask why it then gives nothing while it rests inside.',
+        oneDevice: 'Hide the graph with a sheet of paper and let the class draw it from the needle alone. Then uncover it and compare.',
+      },
+      id: {
+        goal: 'Siswa membedakan “ada fluks” dari “fluksnya berubah”, dan menemukan lewat pengukuran apa yang memperbesar tegangan.',
+        time: '45 menit',
+        before: 'Jika ada kumparan, magnet, dan alat ukur, tunjukkan satu dorongan tanpa penjelasan. Tanyakan apa yang dilakukan jarum jika magnet ditinggal di dalam.',
+        during: 'Siswa sering hanya melihat besar puncak. Tanyakan juga tandanya dan waktu di antaranya. Tampilkan garis fluks hanya setelah tabelnya penuh.',
+        after: 'Gambar kurva fluks di papan dan minta siswa membuat sketsa tegangan di bawahnya dari kemiringannya. Lalu gunakan kutub kumparan untuk membahas usaha yang kamu lakukan saat mendorong.',
+        answers: [
+          '100 lilitan, 0,2 T, 0,5 m/s: −281 mV, lalu +281 mV, berjarak 0,120 s. Masuk, lalu diam: hanya −281 mV, lalu nol.',
+          '200 lilitan, atau 1 m/s, atau 0,4 T: −562 dan +562 mV. Pada 1 m/s kedua puncak hanya berjarak 0,060 s.',
+          'Kutub selatan di depan: +281 mV, lalu −281 mV.',
+          'Kumparan selalu melawan magnet: menolaknya saat masuk dan menariknya kembali saat keluar.',
+          'Coba ini 1: 360 lilitan (1012 mV).',
+          'Coba ini 2: grafiknya sama. Pada keduanya fluks naik dan turun dengan cara yang sama.',
+          'Coba ini 3: nol di puncak garis fluks, tempat garisnya datar; terbesar di tempat yang paling curam.',
+        ],
+        listen: '“Magnet memberikan listriknya kepada kumparan.” Tanyakan mengapa magnet tidak memberi apa pun saat diam di dalam.',
+        oneDevice: 'Tutup grafiknya dengan kertas dan minta kelas menggambarnya hanya dari gerak jarum. Lalu buka dan bandingkan.',
+      },
     },
   },
 };

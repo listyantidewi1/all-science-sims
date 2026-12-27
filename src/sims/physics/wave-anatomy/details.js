@@ -2,28 +2,26 @@
 export default {
   objectives: {
     en: [
-      'Label the parts of a transverse wave (crest, trough, amplitude, wavelength) and of a longitudinal wave (compression, rarefaction, wavelength).',
-      'Distinguish transverse from longitudinal waves by the direction the particles move compared with the direction the wave travels.',
-      'Use v = fλ and T = 1/f to calculate wavelength and period, and check the result by measuring the wave with a ruler.',
+      'Point out crest, trough, amplitude and wavelength on a rope, and compression, rarefaction and wavelength on a spring.',
+      'Measure the speed of a wave from distance and time, and find out what changes it.',
+      'Use measured wavelengths to show that v = fλ.',
     ],
     id: [
-      'Memberi label bagian-bagian gelombang transversal (puncak, lembah, amplitudo, panjang gelombang) dan gelombang longitudinal (rapatan, renggangan, panjang gelombang).',
-      'Membedakan gelombang transversal dan longitudinal dari arah gerak partikel dibandingkan arah rambat gelombang.',
-      'Menggunakan v = fλ dan T = 1/f untuk menghitung panjang gelombang dan periode, lalu memeriksanya dengan mengukur gelombang memakai penggaris.',
+      'Menunjukkan puncak, lembah, amplitudo, dan panjang gelombang pada tali, serta rapatan, renggangan, dan panjang gelombang pada pegas.',
+      'Mengukur cepat rambat gelombang dari jarak dan waktu, lalu menemukan apa yang mengubahnya.',
+      'Memakai panjang gelombang hasil pengukuran untuk menunjukkan bahwa v = fλ.',
     ],
   },
   tryThis: {
     en: [
-      'Set f = 1 Hz and v = 2 m/s. Pause and use the ruler to measure the distance between two crests. Does it match λ = v/f?',
-      'Double the frequency without changing the speed. What happens to the wavelength? Now double the speed instead.',
-      'Watch the red marker on the rope and the red coil in the spring. Which one moves up and down, and which one moves back and forth?',
-      'Turn the amplitude right up. Does the wave travel any faster? Does the wavelength change?',
+      'Choose the tight rope. Find the frequency at which two crests are exactly 2 m apart.',
+      'Set the amplitude to 10 cm and follow the red mark on the rope through one full vibration. How far does it travel in total, and where does it end?',
+      'Set 2 Hz and 15 cm. Pause when the red coil sits in the middle of a compression. Is it at its rest place (the 2 m line) or far away from it?',
     ],
     id: [
-      'Atur f = 1 Hz dan v = 2 m/s. Jeda, lalu ukur jarak antara dua puncak dengan penggaris. Apakah sesuai dengan λ = v/f?',
-      'Gandakan frekuensi tanpa mengubah cepat rambat. Apa yang terjadi pada panjang gelombang? Sekarang gandakan cepat rambatnya.',
-      'Perhatikan penanda merah pada tali dan lilitan merah pada pegas. Mana yang bergerak naik-turun, dan mana yang bergerak maju-mundur?',
-      'Naikkan amplitudo sampai maksimum. Apakah gelombang merambat lebih cepat? Apakah panjang gelombangnya berubah?',
+      'Pilih tali tegang. Cari frekuensi yang membuat jarak dua puncak tepat 2 m.',
+      'Atur amplitudo ke 10 cm dan ikuti tanda merah pada tali selama satu getaran penuh. Berapa jauh jarak tempuhnya, dan di mana ia berakhir?',
+      'Atur 2 Hz dan 15 cm. Jeda saat lilitan merah berada di tengah rapatan. Apakah ia berada di tempat setimbangnya (garis 2 m) atau jauh darinya?',
     ],
   },
 
@@ -33,13 +31,13 @@ export default {
         'A wave is a disturbance that travels through a material (or through space) carrying energy, while the material itself only vibrates about its rest position. Shake one end of a rope and a hump runs along it, but each piece of rope simply moves up and down. Push one end of a long spring and a bunched-up region travels along it, while each coil only slides back and forth. In both cases the source vibrates with a frequency f, measured in hertz (Hz, vibrations per second), and the time for one complete vibration is the period T = 1/f.',
         'When the particles move at right angles to the direction the wave travels, the wave is transverse. Its high points are crests and its low points are troughs; the amplitude is the greatest distance a particle moves from its rest position, and the wavelength λ is the distance from one crest to the next. When the particles move back and forth along the direction of travel, the wave is longitudinal. Regions where the coils are squeezed together are compressions and regions where they are spread apart are rarefactions; here the wavelength is the distance from one compression to the next.',
         'The wave speed v is how fast a crest (or a compression) moves along. In one period the source completes one vibration and the wave moves forward by one wavelength, so v = λ/T = fλ, or λ = v/f. The speed is set by the medium, not by the source: a tighter rope or a stiffer spring carries waves faster. If you shake faster at the same speed, the crests are closer together and λ shrinks. Changing the amplitude only changes how big the vibration is, not how fast it travels.',
-        'The sim drives a rope and a spring from the same source so you can compare them. Pause the motion and drag the two ends of the ruler onto crests, troughs or compressions to measure λ and the amplitude; the readout also shows the values from the formulas. The longitudinal displacement of the coils is exaggerated so the compressions are easy to see. Sound is a longitudinal wave in air; light and waves on water surfaces are mostly transverse.',
+        'The sim drives a rope and a spring from the same source so you can compare them. The source starts at 0 s, so you can time the front of the wave. Drag the two ends of the ruler onto crests, troughs or compressions to measure λ. The rope is drawn higher than it really is; the coils of the spring move by their true distance. The rope goes on beyond the picture, so nothing comes back from the end. Sound is a longitudinal wave in air; light is a transverse wave. Waves on water are a mixture: the water moves in circles.',
       ],
       id: [
         'Gelombang adalah gangguan yang merambat melalui suatu medium (atau ruang) sambil membawa energi, sementara mediumnya sendiri hanya bergetar di sekitar posisi setimbangnya. Goyangkan satu ujung tali, maka gundukan berjalan di sepanjang tali, tetapi tiap bagian tali hanya bergerak naik-turun. Dorong satu ujung pegas panjang, maka daerah yang merapat berjalan di sepanjang pegas, sementara tiap lilitan hanya bergeser maju-mundur. Pada keduanya, sumber bergetar dengan frekuensi f, diukur dalam hertz (Hz, getaran per sekon), dan waktu untuk satu getaran penuh adalah periode T = 1/f.',
         'Jika partikel bergerak tegak lurus terhadap arah rambat gelombang, gelombang itu transversal. Titik tertingginya disebut puncak dan titik terendahnya lembah; amplitudo adalah simpangan terbesar partikel dari posisi setimbang, dan panjang gelombang λ adalah jarak dari satu puncak ke puncak berikutnya. Jika partikel bergerak maju-mundur searah rambatan, gelombang itu longitudinal. Daerah dengan lilitan yang saling merapat disebut rapatan dan daerah dengan lilitan yang merenggang disebut renggangan; di sini panjang gelombang adalah jarak dari satu rapatan ke rapatan berikutnya.',
         'Cepat rambat gelombang v adalah seberapa cepat puncak (atau rapatan) bergerak maju. Dalam satu periode sumber menyelesaikan satu getaran dan gelombang maju sejauh satu panjang gelombang, sehingga v = λ/T = fλ, atau λ = v/f. Cepat rambat ditentukan oleh medium, bukan oleh sumber: tali yang lebih tegang atau pegas yang lebih kaku merambatkan gelombang lebih cepat. Jika kamu menggoyang lebih cepat pada cepat rambat yang sama, puncak-puncaknya lebih rapat dan λ mengecil. Mengubah amplitudo hanya mengubah besarnya getaran, bukan kecepatan rambatnya.',
-        'Simulasi menggerakkan tali dan pegas dari sumber yang sama supaya kamu dapat membandingkannya. Jeda gerakannya dan geser kedua ujung penggaris ke puncak, lembah atau rapatan untuk mengukur λ dan amplitudo; tampilan angka juga menunjukkan nilai dari rumus. Pergeseran lilitan pada gelombang longitudinal dibuat berlebihan agar rapatannya mudah terlihat. Bunyi adalah gelombang longitudinal di udara; cahaya dan gelombang di permukaan air umumnya transversal.',
+        'Simulasi menggerakkan tali dan pegas dari sumber yang sama supaya kamu dapat membandingkannya. Sumber mulai bergetar pada 0 s, jadi kamu bisa mengukur waktu tempuh muka gelombang. Seret kedua ujung penggaris ke puncak, lembah, atau rapatan untuk mengukur λ. Tali digambar lebih tinggi daripada aslinya; lilitan pegas bergeser sesuai jarak sebenarnya. Tali berlanjut di luar gambar, jadi tidak ada gelombang yang kembali dari ujungnya. Bunyi adalah gelombang longitudinal di udara; cahaya adalah gelombang transversal. Gelombang air adalah campuran: airnya bergerak melingkar.',
       ],
     },
     figure: {
@@ -162,6 +160,80 @@ export default {
         { q: 'Dengan penggaris kamu mengukur 0,80 m antara dua rapatan yang berdekatan pada pegas saat f = 2,5 Hz. Berapa cepat rambat gelombangnya?', a: 'v = fλ = 2,5 × 0,80 = 2,0 m/s.' },
         { q: 'Kamu menggandakan amplitudo dan mengamati penanda merah pada tali. Jelaskan bagaimana gerakannya berubah dan apakah puncak-puncaknya bergerak lebih cepat.', a: 'Penanda bergerak naik-turun dua kali lebih jauh, sehingga lebih cepat saat melewati tengah, tetapi tetap menyelesaikan satu getaran per periode. Puncak-puncak merambat dengan kecepatan yang sama, karena cepat rambat ditentukan oleh tali, bukan amplitudo.' },
       ],
+    },
+    quiz: {
+      en: [
+        { q: 'Use the medium rope and 1.5 Hz. How far apart are two neighbouring crests?', options: [
+          { text: '1 m', why: 'That is from a crest to the next trough, half a wavelength.' },
+          { text: '2 m', why: 'Yes. 1.5 Hz × 2 m = 3 m/s, the speed on this rope.', right: true },
+          { text: '4.5 m', why: 'That is speed × frequency. A higher frequency brings crests closer together.' },
+        ] },
+        { q: 'What does the red mark on the rope do while the wave passes?', options: [
+          { text: 'It moves along with the crest.', why: 'Watch it: it always stays at 2 m.' },
+          { text: 'It moves up and down in the same place.', why: 'Yes. The wave carries energy along, not the rope.', right: true },
+          { text: 'It moves to and fro along the rope.', why: 'That is what the red coil in the spring does.' },
+        ] },
+        { q: 'A band plays far away. The bass is loud and low, the flute soft and high. In which order do the notes reach you?', options: [
+          { text: 'The flute first, because it vibrates faster.', why: 'More vibrations per second make shorter waves, not faster ones.' },
+          { text: 'The bass first, because it is louder.', why: 'A larger amplitude does not make the wave faster.' },
+          { text: 'Both at the same time.', why: 'Yes. The air sets the speed. Otherwise far music would fall apart.', right: true },
+        ] },
+      ],
+      id: [
+        { q: 'Gunakan tali sedang dan 1,5 Hz. Berapa jarak dua puncak yang berdekatan?', options: [
+          { text: '1 m', why: 'Itu jarak dari puncak ke lembah berikutnya, setengah panjang gelombang.' },
+          { text: '2 m', why: 'Benar. 1,5 Hz × 2 m = 3 m/s, cepat rambat pada tali ini.', right: true },
+          { text: '4,5 m', why: 'Itu cepat rambat × frekuensi. Frekuensi lebih tinggi membuat puncak lebih rapat.' },
+        ] },
+        { q: 'Apa yang dilakukan tanda merah pada tali saat gelombang lewat?', options: [
+          { text: 'Bergerak bersama puncak.', why: 'Amati: tanda itu selalu berada di 2 m.' },
+          { text: 'Bergerak naik-turun di tempat yang sama.', why: 'Benar. Yang dibawa gelombang adalah energi, bukan talinya.', right: true },
+          { text: 'Bergerak maju-mundur sepanjang tali.', why: 'Itu yang dilakukan lilitan merah pada pegas.' },
+        ] },
+        { q: 'Sebuah band bermain jauh dari sini. Basnya keras dan rendah, serulingnya lembut dan tinggi. Dalam urutan apa nadanya sampai kepadamu?', options: [
+          { text: 'Seruling dahulu, karena getarannya lebih cepat.', why: 'Lebih banyak getaran per detik membuat gelombang lebih pendek, bukan lebih cepat.' },
+          { text: 'Bas dahulu, karena lebih keras.', why: 'Amplitudo lebih besar tidak membuat gelombang lebih cepat.' },
+          { text: 'Keduanya bersamaan.', why: 'Benar. Udara yang menentukan cepat rambatnya. Jika tidak, musik dari jauh akan kacau.', right: true },
+        ] },
+      ],
+    },
+    teacher: {
+      en: {
+        goal: 'Pupils measure speed and wavelength separately, find v = fλ, and see that only the medium sets the speed.',
+        time: '45 minutes',
+        before: 'Make a wave on a real rope or with a row of pupils. Ask what you must do to make it arrive sooner. Write down all ideas.',
+        during: 'For the speed, the wave front must still be on the rope. Pupils who measure from crest to trough get half the wavelength: ask them to show one full wave with a finger.',
+        after: 'Compare the products of frequency and wavelength with the speeds measured with the clock. Return to the list of ideas and cross out what does not work.',
+        answers: [
+          'Speed: 3 m/s on the medium rope, 2 m/s on the loose one, 4 m/s on the tight one. Frequency and amplitude do not change it.',
+          'Medium rope: 3.0, 2.0 and 1.5 m at 1, 1.5 and 2 Hz. The product is 3 m/s each time.',
+          'Loose rope at 1 Hz: 2.0 m.',
+          'Readings with the ruler can be off by about 0.05 m.',
+          'Try this 1: 2 Hz.',
+          'Try this 2: 40 cm in total, and it ends where it began.',
+          'Try this 3: at its rest place. The coils on both sides have moved towards it.',
+        ],
+        listen: '“If I shake harder, it gets there sooner.” Let pupils test it with the clock at 2 cm and at 15 cm.',
+        oneDevice: 'Give each group one rope and one frequency. Pause the film on the big screen and let pupils read the metre scale at the bottom from their seats.',
+      },
+      id: {
+        goal: 'Siswa mengukur cepat rambat dan panjang gelombang secara terpisah, menemukan v = fλ, dan melihat bahwa hanya medium yang menentukan cepat rambat.',
+        time: '45 menit',
+        before: 'Buat gelombang dengan tali sungguhan atau barisan siswa. Tanyakan apa yang harus dilakukan agar gelombang lebih cepat sampai. Tulis semua gagasan.',
+        during: 'Untuk cepat rambat, muka gelombang harus masih berada di tali. Siswa yang mengukur dari puncak ke lembah mendapat setengah panjang gelombang: minta mereka menunjukkan satu gelombang penuh dengan jari.',
+        after: 'Bandingkan hasil kali frekuensi dan panjang gelombang dengan cepat rambat yang diukur dengan jam. Kembali ke daftar gagasan dan coret yang tidak berhasil.',
+        answers: [
+          'Cepat rambat: 3 m/s pada tali sedang, 2 m/s pada tali kendur, 4 m/s pada tali tegang. Frekuensi dan amplitudo tidak mengubahnya.',
+          'Tali sedang: 3,0; 2,0; dan 1,5 m pada 1; 1,5; dan 2 Hz. Hasil kalinya selalu 3 m/s.',
+          'Tali kendur pada 1 Hz: 2,0 m.',
+          'Pembacaan penggaris bisa meleset sekitar 0,05 m.',
+          'Coba ini 1: 2 Hz.',
+          'Coba ini 2: total 40 cm, dan berakhir di tempat semula.',
+          'Coba ini 3: di tempat setimbangnya. Lilitan di kedua sisinya bergeser mendekatinya.',
+        ],
+        listen: '“Kalau digetarkan lebih kuat, lebih cepat sampai.” Minta siswa mengujinya dengan jam pada 2 cm dan 15 cm.',
+        oneDevice: 'Beri tiap kelompok satu tali dan satu frekuensi. Jeda filmnya di layar besar dan minta siswa membaca skala meter di bagian bawah dari tempat duduk.',
+      },
     },
   },
 };
