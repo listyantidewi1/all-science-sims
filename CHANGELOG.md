@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Changed
+- **Reflex Arc, Activation Energy & Catalysis, Buffer pH and Calorimetry** have new interactive diagrams. Trace a signal from the thigh or fingertip, compare fading solutions at the same volume, track both buffer partners in mmol and follow the water probe alongside its temperature graph. See the [phone comparisons and classroom checks](docs/visual-standard.md#fifth-set-of-comparisons).
 - **Flower Parts, Pollination & Seed Dispersal, Food Nutrient Tests, Photosynthesis Rate and Plant Growth Responses** have updated illustrations. Follow one pollen tube into an ovule, compare four readable food tests on a phone, see which factor limits oxygen release and compare a shoot’s direction with its angle gauge. The food lab now calls the button “Start four tests” and distinguishes reducing sugars from glucose alone. See the [before and after views](docs/visual-batch-4.jpg).
 - **The README gallery** now links twelve new screenshots to their pages, including an eight-point lab graph, Indonesian examples and three phone views.
 - **Double Circulation, ECG, Enzyme Activity and Fermentation** have new interactive drawings. Follow a drop through the heart and both circuits, step through the electrical waves on a six-second ECG strip, compare the sample with a magnified view of ten enzymes, and watch the balloon, pH meter or bean surface change with the readings. See the [phone comparisons](docs/visual-batch-3.jpg).

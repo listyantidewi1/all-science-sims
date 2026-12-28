@@ -54,6 +54,19 @@ These pairs show the initial state in Indonesian at 360 px. To check a moving il
 | Photosynthesis Rate | At 25 °C and 0.04% CO₂, compare 10%, 30% and 60% light. Set light to zero, then change settings while paused. | The light and CO₂ bars tie at 30% light in this model. On the plateau the relative rate is about 70%. Zero light means no new bubbles. Markers represent a steady rate, with two per second at 100%. Actual bubbles vary in size. |
 | Plant Growth Responses | Compare the uncovered shoot, cap and sleeve at three hours. Lay a seedling flat and inspect it after six hours. | The pointer is parallel to the direction of the shoot tip. A covered tip gives 0° and a sleeve allows about 40.2°. In the gravity view the shoot turns upward and the root downward. The diagram magnifies growth. |
 
+## Fifth set of comparisons
+
+![Reflex Arc, Activation Energy, Buffer pH and Calorimetry before and after the update at 360 px in Indonesian](visual-batch-5.jpg)
+
+For each phone view, ask a learner to predict what will move or change colour. Then have them use the numbers to check their prediction. Repeat in English and Indonesian.
+
+| Lesson | Try this | What to check |
+| --- | --- | --- |
+| Reflex Arc | Set both speeds to 80 m/s. Pause after the knee tap, finish the trial and repeat with the hand. Hide the brain route. | The tap is below the kneecap. The sensory signal begins in the thigh muscle. The hand signal starts at a fingertip and passes through a relay. Compare 16.7 ms with 22.7 ms. These times mark muscle activation, not the end of the movement. Path lengths and the brain comparison are schematic. |
+| Activation Energy & Catalysis | Set both flasks to 25 °C. Change ΔH, then turn on the catalyst. Try reaction X. | The horizontal direction in the diagram follows reaction progress. Only the flasks track elapsed time. The dashed path and the lower path share endpoints. The violet colour fades at constant volume. The bar measures reactant remaining and the tick marks half. X hides the barrier. |
+| Buffer pH | Start with equal parts acetic acid and acetate. Add 2 mL of HCl to both vessels, then try NaOH instead. | Both levels reach 102 mL. Watch which partner increases with each addition. The two amounts still sum to the original total within rounding. Read pH on the meters. The colours are illustrative. |
+| Calorimetry | Compare a foam cup with a glass beaker. Try 300 g of oil and 50 g of water, then a metal sample. Rewind to zero. | Oil floats and the probe tip stays in the water. The water reading tracks the plotted point. The cutaway exaggerates shallow layers for visibility. Metal colour identifies the sample and does not measure heat. |
+
 ## Choose the representation
 
 - **Environments.** Give the learner stable landmarks. Keep terrain and weather subordinate to the process being measured. Water Cycle is a reference for layered scenery.
@@ -92,6 +105,9 @@ For the third set use `double-circulation ecg enzyme-activity fermentation` with
 For the fourth set use `flower-pollination food-tests photosynthesis plant-tropisms` with both scripts. Run `npx playwright test tests/visual-batch-4.spec.js tests/biology-measured-labs-4.spec.js`. Run `node scripts/readme-screenshots.mjs` after the production build to recapture all twelve README images.
 
 ## Model references
+
+- NCBI Bookshelf covers the [muscle spindle and stretch reflex](https://www.ncbi.nlm.nih.gov/books/NBK551629/) and the [withdrawal response](https://www.ncbi.nlm.nih.gov/books/NBK544292/). The drawings isolate one response in each case. Actual withdrawal coordinates several muscles.
+- OpenStax Chemistry 2e explains [energy profiles and catalysts](https://openstax.org/books/chemistry-2e/pages/12-7-catalysis), [buffer pairs](https://openstax.org/books/chemistry-2e/pages/14-6-buffers) and [heat exchange in a calorimeter](https://openstax.org/books/chemistry-2e/pages/5-2-calorimetry). The simulated reaction constants and rate of heat transfer are illustrative.
 
 - OpenStax Biology 2e covers [pollination and fertilization](https://openstax.org/books/biology-2e/pages/32-2-pollination-and-fertilization) and [plant sensory systems and responses](https://openstax.org/books/biology-2e/pages/30-6-plant-sensory-systems-and-responses). The stage percentages and example angles belong to these simulations.
 - [Science & Plants for Schools on pondweed](https://www.saps.org.uk/teaching-resources/resources/190/demonstrating-oxygen-evolution-during-photosynthesis-using-pondweed/) describes visible oxygen release. [The University of Colorado’s Benedict test](https://www.colorado.edu/lab/lecture-demo-manual/o634-identification-aldehydes-benedict-test) gives background on the reaction.

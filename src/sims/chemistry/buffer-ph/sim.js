@@ -1,3 +1,4 @@
+import { meter, oval, glass, linear } from '../../../lib/apparatus.js';
 import { mix } from './model.js';
 import { experiment, L, T, fmt, range, choice, column, blue, gold, rose, ink, faint } from '../../../lib/experiment.js';
 
@@ -7,16 +8,63 @@ const say = (v) => T(v.en, v.id), dose = (v) => v === 0 ? T('nothing', 'tidak ad
 const INDICATOR = [[0, 214, 40, 57], [3, 240, 110, 50], [5, 245, 200, 60], [7, 90, 190, 90], [9, 50, 150, 190], [11, 60, 80, 190], [14, 110, 50, 160]];
 const tint = (pH) => { const v = Math.min(14, Math.max(0, pH)), i = Math.max(1, INDICATOR.findIndex(([at]) => at >= v)), [a, ...from] = INDICATOR[i - 1], [b, ...to] = INDICATOR[i]; return `rgb(${from.map((c, k) => Math.round(c + (to[k] - c) * (v - a) / (b - a))).join(',')})`; };
 
-function draw({ w, h, line, box, label, ctx }, s, r) {
-  const wide = Math.min(150, w * 0.32), top = h * 0.3, bottom = h * 0.82;
-  const beaker = (x, pH, name) => {
-    ctx.globalAlpha = 0.8; box(x + 3, top + (bottom - top) * (0.25 - Math.abs(s.added) * 0.006), wide - 6, (bottom - top) * (0.75 + Math.abs(s.added) * 0.006) - 3, tint(pH), 4); ctx.globalAlpha = 1;
-    line([[x, top], [x, bottom], [x + wide, bottom], [x + wide, top]], ink, 3); line([[x + wide * 0.5, h * 0.17], [x + wide * 0.5, bottom - 20]], '#c9d6e4', 5);
-    box(x + wide * 0.5 - 46, h * 0.04, 92, h * 0.13, '#0a1420'); label('pH ' + fmt(pH, 2), x + wide * 0.5, h * 0.105, gold, 'center', 17); label(name, x + wide / 2, bottom + 16, ink, 'center', 14);
-  };
-  const gap = w * 0.03, left = w < 480 ? 6 : w * 0.08; beaker(left, r.water, T('pure water', 'air murni')); beaker(left + wide + gap, r.pH, T('buffer', 'penyangga'));
-  const x = left + 2 * (wide + gap) + gap, room = w - x - 8, bar = Math.min(34, room * 0.34), full = bottom - top, one = (k, v, color) => { const u = x + room * (k ? 0.75 : 0.25) - bar / 2; line([[u - 3, bottom], [u + bar + 3, bottom]], faint, 2); box(u, bottom - full * v / r.all, bar, full * v / r.all, color, 3); label(PARTNERS[s.pair][k], u + bar / 2, bottom + 16 + (w < 480 ? k * 16 : 0), color, 'center', w < 480 ? 12 : 14); };
-  one(0, r.acid, rose); one(1, r.base, blue); label(T('left over', 'tersisa'), x + room / 2, top - 14, faint, 'center', 13);
+const amountLabel = v => (v<.01?'<'+fmt(.01,2):fmt(v,2))+' mmol';
+
+function draw(g,s,r) {
+  const {w,h,line,box,label,ctx} = g;
+  const radius = Math.min(w*.188,(h-158)*.36), top = 82, bottom = h-114;
+  const volume = 100+Math.abs(s.added), Y = ml => bottom-(bottom-top)*ml/145;
+  function beaker(x,pH,name) {
+    const a = x-radius, b = x+radius;
+    const body = new Path2D();
+    body.moveTo(a-5,top-3);
+    body.lineTo(a,top+7);
+    body.lineTo(a,bottom);
+    body.ellipse(x,bottom,radius,10,0,Math.PI,0,true);
+    body.lineTo(b,top);
+    oval(ctx,x,bottom+10,radius+7,8,'#040d19');
+    oval(ctx,x,top,radius,8,'#aaccee14','#b7d8ee');
+    const probe = x+radius*.27;
+    meter(g,probe,9,bottom-14,'pH '+fmt(pH,2));
+    oval(ctx,probe,bottom-16,5,7,'#d4eeff','#829cb5');
+    const surface = Y(volume);
+    ctx.save();
+    ctx.clip(body);
+    ctx.globalAlpha = .73;
+    box(a,surface,radius*2,bottom+11-surface,tint(pH),0);
+    ctx.globalAlpha = .85;
+    oval(ctx,x,surface,radius,7,tint(pH),'#ffffffaa');
+    ctx.fillStyle = linear(ctx,a,radius*2,['#05101d55','#ffffff14','#07214070']);
+    ctx.fillRect(a,surface+7,radius*2,bottom-surface+4);
+    ctx.restore();
+    glass(ctx,body,x,radius);
+    line([[b-7,top+12],[b-7,bottom-9]],'#e2faffaa',2);
+    // One scale for both beakers. The centre of the meniscus meets the mark.
+    for(let ml=20;ml<=120;ml+=10) {
+      const y = Y(ml);
+      line([[a+4,y],[a+(ml%20?11:18),y]],'#eefaff',1.6);
+      if(ml%40===0) {
+        box(a+20,y-9,30,18,'#0c2238db',4);
+        label(String(ml),a+35,y,ink,'center',12);
+      }
+    }
+    label('mL',a+21,top+10,ink,'center',12);
+    label(name,x,bottom+31,ink,'center',14);
+  }
+  const d = Math.min(w*.25,radius*1.4);
+  beaker(w/2-d,r.water,T('Initially water','Awalnya air'));
+  beaker(w/2+d,r.pH,T('Buffer','Penyangga'));
+
+  const half = Math.min(w/2-14,245);
+  box(w/2-half,h-67,2*half,58,'#081523',10);
+  const span = half-20;
+  [r.acid,r.base].forEach((amount,i)=>{
+    const x = w/2+(i-.5)*half, color = i?blue:rose;
+    label(PARTNERS[s.pair][i],x,h-54,color,'center',14);
+    box(x-span/2,h-42,span,7,'#374764',4);
+    box(x-span/2,h-42,span*amount/r.all,7,color,4);
+    label(amountLabel(amount),x,h-22,ink,'center',13);
+  });
 }
 
 export function mount(root) {
@@ -28,7 +76,7 @@ export function mount(root) {
       { ...range('share', L('Share of the base partner (%)', 'Bagian pasangan basa (%)'), 0, 100, 5, 50), format: String },
       { ...range('added', L('Added to both beakers (1 mol/L)', 'Ditambahkan ke kedua gelas (1 mol/L)'), -20, 20, 0.5, 0), format: dose },
     ],
-    describe: (s, r) => [[T('Buffer: pH ', 'Penyangga: pH ') + fmt(r.pH, 2), gold], [T('Pure water: pH ', 'Air murni: pH ') + fmt(r.water, 2), ink]],
+    describe: (s, r) => [[T('Buffer: pH ', 'Penyangga: pH ') + fmt(r.pH, 2), gold], [T('Initially water, pH ', 'Awalnya air, pH ') + fmt(r.water, 2), ink], ...[r.acid,r.base].map((amount,i)=>[PARTNERS[s.pair][i]+' '+amountLabel(amount),i?blue:rose])],
     note: L('Each beaker starts with 100 mL. Move the last slider to the left to add hydrochloric acid, to the right to add sodium hydroxide, always the same amount to both. An indicator colours the liquids. The bars show how much of the acid (red) and of its base partner (blue) is there now.', 'Setiap gelas mulai dengan 100 mL. Geser slider terakhir ke kiri untuk menambah asam klorida, ke kanan untuk natrium hidroksida, selalu sama banyak ke keduanya. Indikator mewarnai cairannya. Batang menunjukkan berapa banyak asam (merah) dan pasangan basanya (biru) sekarang.'),
     lab: {
       title: L('A liquid that defends its pH', 'Cairan yang mempertahankan pH-nya'),

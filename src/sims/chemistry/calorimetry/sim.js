@@ -1,27 +1,79 @@
+import { meter, oval, glass, linear } from '../../../lib/apparatus.js';
 import { mix, SECONDS } from './model.js';
 import { experiment, L, T, fmt, range, choice, column, blue, gold, rose, ink, faint, grid } from '../../../lib/experiment.js';
 
 const SAMPLE = { water: L('Hot water', 'Air panas'), aluminium: L('Aluminium', 'Aluminium'), iron: L('Iron', 'Besi'), copper: L('Copper', 'Tembaga'), lead: L('Lead', 'Timbal'), x: L('Unknown metal X', 'Logam X yang belum dikenal'), oil: L('Hot cooking oil', 'Minyak goreng panas') };
 const DENSE = { aluminium: 2.7, iron: 7.9, copper: 8.96, lead: 11.3, x: 7.3 }, FACE = { aluminium: [203, 213, 225], iron: [122, 136, 155], copper: [201, 119, 66], lead: [104, 116, 139], x: [167, 139, 250] };
 
-function draw({ w, h, ctx, line, dot, box, label }, s, r) {
-  const l = w * 0.3, e = w * 0.66, b = h * 0.5, started = r.time > 0, more = started && r.liquid ? s.m1 : 0, level = b - h * (0.09 + 0.24 * (s.m2 + more) / 600), glow = (temp) => Math.max(0, Math.min(1, temp / 100));
-  const water = (temp) => `rgba(${Math.round(56 + 170 * glow(temp))},${Math.round(150 - 40 * glow(temp))},${Math.round(240 - 110 * glow(temp))},.5)`;
-  if (s.cup === 'foam') line([[l - 7, h * 0.1], [l - 7, b + 7], [e + 7, b + 7], [e + 7, h * 0.1]], '#e8edf3', 11); else line([[l - 2, h * 0.1], [l - 2, b + 2], [e + 2, b + 2], [e + 2, h * 0.1]], '#9cc4e4', 4);
-  if (r.liquid && s.sample === 'oil' && started) { const film = (b - level) * (s.m1 / 0.92) / (s.m1 / 0.92 + s.m2); box(l, level, e - l, film, 'rgba(250,204,21,.55)', 0); box(l, level + film, e - l, b - level - film, water(r.cool), 0); }
-  else box(l, level, e - l, b - level, water(r.cool), 0);
-  if (r.liquid) { if (!started) { const x = w * 0.14, k = h * 0.2 * s.m1 / 300 + h * 0.03; box(x - w * 0.08, h * 0.38 - k, w * 0.16, k, s.sample === 'oil' ? 'rgba(250,204,21,.6)' : water(s.T1), 0); line([[x - w * 0.08, h * 0.1], [x - w * 0.08, h * 0.38], [x + w * 0.08, h * 0.38], [x + w * 0.08, h * 0.1]], '#9cc4e4', 3); label(s.T1 + ' °C', x, h * 0.44, rose, 'center', 15); } }
-  else {
-    const a = Math.cbrt(s.m1 / DENSE[s.sample]) * h * 0.031, x = started ? (l + e) / 2 - w * 0.05 : w * 0.14, y = started ? b - a / 2 - 4 : h * 0.26, f = FACE[s.sample], k = 0.55 * glow(r.hot);
-    line([[x, 0], [x, y - a / 2]], '#9fb0c3', 2); box(x - a / 2, y - a / 2, a, a, `rgb(${Math.round(f[0] + (255 - f[0]) * k)},${Math.round(f[1] + (90 - f[1]) * k)},${Math.round(f[2] + (70 - f[2]) * k)})`, 3); ctx.strokeStyle = 'rgba(255,255,255,.5)'; ctx.lineWidth = 1.5; ctx.strokeRect(x - a / 2, y - a / 2, a, a);
-    if (!started) label(s.T1 + ' °C', x, h * 0.44, rose, 'center', 15);
+function block({ctx,line},sample,x,bottom,size,anchor) {
+  const a = x-size/2, y = bottom-size, d = size*.22;
+  const shade = k => 'rgb('+FACE[sample].map(v=>Math.round(v*k)).join(',')+')';
+  line([[x,anchor],[x,y]],'#c7d9e8',1.8);
+  ctx.fillStyle = linear(ctx,a,size,[shade(.75),shade(1.2),shade(.9)]);
+  ctx.fillRect(a,y,size,size);
+  ctx.fillStyle = shade(.6);
+  ctx.fill(new Path2D(`M${a+size} ${y} l${d} ${-d} v${size} l${-d} ${d}Z`));
+  ctx.fillStyle = shade(1.32);
+  ctx.fill(new Path2D(`M${a} ${y} l${d} ${-d} h${size} l${-d} ${d}Z`));
+  oval(ctx,x,y-d/2,d*.55,d*.2,'#455b6c');
+}
+
+function draw(g,s,r) {
+  const {w,h,ctx,line,dot,box,label} = g;
+  const top = 76, bottom = h*.48, started = r.time>0;
+  const foam = s.cup==='foam', oil = s.sample==='oil';
+  const x = w*.65, R = Math.min(w*.19,(bottom-top)*.75);
+  const a = x-R, b = x+R, side = w*.22;
+  const water = ['#194f93','#60cffe','#1978c4'], amber = ['#ad6513','#ffdc56','#d88e12'];
+  const liquid = (l,y,width,depth,colors)=>{
+    box(l,y,width,depth,linear(ctx,l,width,colors),0);
+    oval(ctx,l+width/2,y,width/2,Math.min(depth/3,4),colors[1],'#ffffff75');
+  };
+  const sampleSize = r.liquid?0:Math.cbrt(s.m1/DENSE[s.sample])*(bottom-top)*.099;
+  if (!started) {
+    if (r.liquid) {
+      const radius = R*.55, base = bottom-32, depth = (base-top)*s.m1/340;
+      liquid(side-radius,base-depth,2*radius,depth,oil?amber:water);
+      glass(ctx,new Path2D(`M${side-radius-5} ${top-5} l5 5 V${base} h${radius*2} V${top}`),side,radius);
+      oval(ctx,side,top,radius,4,'#c2ecff1a','#c2ecff');
+    } else block(g,s.sample,side,bottom-32,sampleSize,48);
+    label(s.T1+' °C',side,bottom-12,rose,'center',16);
+  } else {
+    label(fmt(r.time,0)+' s',side,top+22,ink,'center',20);
+    label(T('Water rise','Kenaikan suhu air'),side,top+50,blue,'center',14);
+    label(fmt(r.cool-s.T2,1)+' °C',side,top+73,blue,'center',16);
   }
-  const u = e - w * 0.045, base = b - 14, top = h * 0.05; box(u - 5, top, 10, base - top, '#1c2c40', 5); box(u - 3, base - (base - top) * glow(r.cool), 6, (base - top) * glow(r.cool) + 2, rose, 3); dot(u, base, 8, rose); label(fmt(r.cool, 1) + ' °C', e + w * 0.05, h * 0.13, gold, 'left', 19); label(T('in the water', 'di dalam air'), e + w * 0.05, h * 0.21, faint, 'left', 13);
-  const g0 = 46, g1 = w - 18, y0 = h * 0.6, y1 = h * 0.88, low = s.T2 - 2, range10 = Math.max(10, Math.ceil((r.end - low) / 10) * 10), step = range10 > 40 ? 20 : range10 > 20 ? 10 : range10 > 10 ? 5 : 2, X = (t) => g0 + (g1 - g0) * t / SECONDS, Y = (v) => y1 - (y1 - y0) * (v - low) / range10;
+  label(T('Sample ','Sampel ')+s.m1+' g',side,29,rose,'center',14);
+  // Cutaway, not to scale. Keep the probe immersed even in the smallest water charge.
+  const depth = bottom-top-11, added = !started?0:r.liquid?s.m1/(oil ? .92 : 1):s.m1/DENSE[s.sample];
+  const fill = depth*(.23+.77*(s.m2+added)/630);
+  const body = new Path2D(`M${a} ${top} V${bottom} H${b} V${top}`);
+  oval(ctx,x,bottom+12,R+15,8,'#040b16');
+  oval(ctx,x,top,R,7,'#a4daf62b','#c4deee');
+  const size = Math.min(sampleSize,R*.68);
+  const level = bottom-Math.max(fill,started?size*1.22+10:0);
+  const film = started && oil?(bottom-level)*added/(s.m2+added):0;
+  liquid(a,level+film,2*R,bottom-level-film,water);
+  if (film) liquid(a,level,2*R,film,amber);
+  if (started && !r.liquid) block(g,s.sample,x-R*.33,bottom-5,size,top-20);
+  meter(g,x+R*.49,9,bottom-3,fmt(r.cool,1)+' °C');
+  box(a,level,2*R,bottom-level,'#b4efff30',0);
+  if (foam) {
+    line([[a-5,top],[a-5,bottom+6],[b+5,bottom+6],[b+5,top]],'#e1edf6',10);
+    line([[a,top],[a,bottom],[b,bottom],[b,top]],'#96b1ca',2);
+  } else glass(ctx,body,x,R);
+  if (started) {
+    box(a-14,top-6,2*R+28,12,linear(ctx,a,2*R,['#8aaabd','#e5f2fa','#90acbf']),5);
+    oval(ctx,x+R*.49,top-5,7,2,'#40516c');
+  }
+  label(T('Cutaway · not to scale','Penampang · tanpa skala'),w/2,bottom+34,faint,'center',13);
+
+  const g0 = 46, g1 = w - 18, y0 = h * 0.67, y1 = h * 0.88, low = s.T2 - 2, range10 = Math.max(10, Math.ceil((r.end - low) / 10) * 10), step = range10 > 40 ? 20 : range10 > 20 ? 10 : range10 > 10 ? 5 : 2, X = (t) => g0 + (g1 - g0) * t / SECONDS, Y = (v) => y1 - (y1 - y0) * (v - low) / range10;
   for (let v = Math.ceil(low / step) * step; v <= low + range10; v += step) { line([[g0, Y(v)], [g1, Y(v)]], grid, 1); label(String(v), g0 - 6, Y(v), faint, 'right', 13); }
-  for (let t = 0; t <= SECONDS; t += 60) { line([[X(t), y1], [X(t), y1 + 5]], faint, 1.5); label(String(t), X(t), y1 + 14, faint, 'center', 13); } label('°C', g0 - 6, y0 - 14, faint, 'right', 13); label(T('time (s)', 'waktu (s)'), g1, y1 + 29, faint, 'right', 13);
+  for (let t = 0; t <= SECONDS; t += 60) { line([[X(t), y1], [X(t), y1 + 5]], faint, 1.5); label(String(t), X(t), y1 + 14, faint, 'center', 13); } label(T('Water (°C)','Air (°C)'), g0, y0 - 17, blue, 'left', 13); label(T('time (s)', 'waktu (s)'), g1, y1 + 29, faint, 'right', 13);
   if (started) line(Array.from({ length: 201 }, (_, i) => [X(r.time * i / 200), Y(r.at(r.time * i / 200))]), gold, 2.5); dot(X(r.time), Y(r.cool), 5, gold);
 }
+
 
 export function mount(root) {
   const name = (s) => T(SAMPLE[s.sample].en, SAMPLE[s.sample].id), CUP = { foam: L('Foam cup with lid', 'Gelas busa bertutup'), glass: L('Glass beaker (100 g)', 'Gelas kaca (100 g)') };
