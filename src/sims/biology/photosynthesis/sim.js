@@ -1,3 +1,5 @@
+import { responses, stream } from './model.js';
+import { oval } from '../apparatus.js';
 import { createCanvas, loop } from '../../../lib/canvas.js';
 import { slider, button, row } from '../../../lib/controls.js';
 import { labPanel } from '../../../lib/lab.js';
@@ -11,7 +13,7 @@ export function mount(rootEl) {
   ctrlPanel.className = 'sim-controls';
   rootEl.appendChild(ctrlPanel);
 
-  const cv = createCanvas(canvasWrap, { aspect: 16 / 9 });
+  const cv = createCanvas(canvasWrap, { aspect: w => w / Math.min(495, Math.max(380,w*.6)) });
   cv.canvas.setAttribute('role', 'img');
 
   const params = {
@@ -19,129 +21,101 @@ export function mount(rootEl) {
     co2: 0.04,     // percent of air by volume (0..0.1 %); ordinary air ~0.04 % = 400 ppm
     temp: 25,      // °C
   };
-  let bubbles = [];
-  let lastEmit = 0;
-  let paused = false;
-
-  function rate() {
-    // Light: saturating
-    const fL = 1 - Math.exp(-params.light * 4);
-    // CO2: similar saturation; 0.04 % (air) gives ~70 % of maximum, 0.1 % (greenhouse) ~95 %
-    const fC = 1 - Math.exp(-params.co2 * 30);
-    // Temperature: bell curve around 25 with sharp drop above 40
-    const fT = Math.exp(-Math.pow((params.temp - 25) / 12, 2)) * (params.temp > 50 ? 0.05 : 1);
-    return Math.min(fL, fC, fT);
-  }
-
+  let time = .29;
+  let paused = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const factors = [T('Light','Cahaya'), 'CO₂', T('Temperature','Suhu')];
+  const percent = v => v>0 && v<.005 ? '<1%' : num(v*100,0)+'%';
+  const emissions = v => (v>0 && v<.0025 ? '<'+num(.01,2) : num(2*v,2))+' / s';
+  const rate = () => Math.min(...responses(params));
   function limitingFactor() {
-    const fL = 1 - Math.exp(-params.light * 4);
-    const fC = 1 - Math.exp(-params.co2 * 30);
-    const fT = Math.exp(-Math.pow((params.temp - 25) / 12, 2)) * (params.temp > 50 ? 0.05 : 1);
-    const m = Math.min(fL, fC, fT);
-    if (m === fL) return T('Light', 'Cahaya');
-    if (m === fC) return 'CO₂';
-    return T('Temperature', 'Suhu');
-  }
-
-  function step(dt) {
-    if (paused) return;
-    const r = rate();
-    lastEmit += dt;
-    const period = r > 0.01 ? 0.5 / r : 99;
-    while (lastEmit > period) {
-      bubbles.push({
-        x: cv.width / 2 + (Math.random() - 0.5) * 80,
-        y: cv.height - 60,
-        size: 4 + Math.random() * 4,
-      });
-      lastEmit -= period;
-    }
-    for (const b of bubbles) {
-      b.y -= 60 * dt;
-      b.x += Math.sin(b.y * 0.05 + b.size) * 0.5;
-    }
-    bubbles = bubbles.filter((b) => b.y > 30);
+    const values = responses(params);
+    return factors.filter((_,i) => Math.abs(values[i]-Math.min(...values))<1e-9).join(' + ');
   }
 
   function draw() {
-    const ctx = cv.ctx;
-    const W = cv.width, H = cv.height;
-    ctx.clearRect(0, 0, W, H);
-
-    // background sky / underwater
-    const grad = ctx.createLinearGradient(0, 0, 0, H);
-    grad.addColorStop(0, `hsl(${200 + params.light * 30}, ${60 - params.temp / 2}%, ${30 + params.light * 30}%)`);
-    grad.addColorStop(0.4, `hsl(200, 70%, ${20 + params.light * 20}%)`);
-    grad.addColorStop(1, '#0c2747');
-    ctx.fillStyle = grad;
-    ctx.fillRect(0, 0, W, H);
-
-    // sun (intensity)
-    const sunR = 30 + params.light * 30;
-    const sx = W - 60, sy = 60;
-    ctx.fillStyle = `rgba(252, 211, 77, ${0.3 + params.light * 0.6})`;
-    ctx.beginPath();
-    ctx.arc(sx, sy, sunR, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.fillStyle = '#fff7c2';
-    ctx.beginPath();
-    ctx.arc(sx, sy, 14 * params.light + 4, 0, Math.PI * 2);
-    ctx.fill();
-
-    // CO2 dots in water
-    ctx.fillStyle = 'rgba(255,255,255,0.4)';
-    const co2dots = Math.round(params.co2 * 800);
-    for (let i = 0; i < co2dots; i++) {
-      ctx.beginPath();
-      ctx.arc((i * 137) % W, 100 + ((i * 91) % (H - 150)), 1.5, 0, Math.PI * 2);
-      ctx.fill();
+    const {ctx:c,width:w,height:h} = cv;
+    const values=responses(params), r=rate(), light=params.light;
+    const grad=c.createLinearGradient(0,0,0,h);
+    grad.addColorStop(0,'#102438');
+    grad.addColorStop(.25,'hsl(188 64% '+(14+light*30)+'%)');
+    grad.addColorStop(.93,'#082341');
+    c.fillStyle=grad; c.fillRect(0,0,w,h);
+    c.save();
+    // Shafts of light below the waterline.
+    for(let i=0;i<9;i++) {
+      const x=w*(i+.4)/8;
+      c.fillStyle='rgba(220,255,222,'+light*(i%3+1)*.043+')';
+      c.beginPath(); c.moveTo(x,100); c.lineTo(x+w*.034,100);
+      c.lineTo(x-w*.21,h); c.lineTo(x-w*.34,h); c.fill();
     }
-
-    // plant
-    ctx.strokeStyle = '#15803d';
-    ctx.lineWidth = 4;
-    ctx.beginPath();
-    ctx.moveTo(W / 2, H);
-    ctx.lineTo(W / 2, H - 200);
-    ctx.stroke();
-    for (let i = 0; i < 6; i++) {
-      const yy = H - 30 - i * 30;
-      const side = i % 2 === 0 ? -1 : 1;
-      ctx.fillStyle = `hsl(${110 + params.temp / 5}, 60%, ${30 + params.light * 15}%)`;
-      ctx.beginPath();
-      ctx.ellipse(W / 2 + side * 30, yy, 30, 12, side * 0.4, 0, Math.PI * 2);
-      ctx.fill();
+    for(let i=0;i<75;i++) oval(c,(i*103.2)%w,105+(i*71.3)%(h-130),1+i%3*.3,1,'#bafcfa46');
+    for(let j=0;j<3;j++) {
+      c.strokeStyle=['#bffffe','#477b8e','#81ede0'][j]; c.lineWidth=1.3;
+      c.beginPath();
+      for(let x=0;x<=w;x+=2) c.lineTo(x,99+j*4+2*Math.sin(x*.052+j*4));
+      c.stroke();
     }
-
-    // bubbles
-    for (const b of bubbles) {
-      ctx.fillStyle = 'rgba(186, 230, 253, 0.8)';
-      ctx.beginPath();
-      ctx.arc(b.x, b.y, b.size, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.strokeStyle = 'rgba(255,255,255,0.4)';
-      ctx.stroke();
+    // Submerged stems and whorls. Each oxygen marker begins at a leaf tip.
+    const anchors=[];
+    function stem(cx,len,bend,front) {
+      const point=u=>[cx+bend*u*u+Math.sin(u*5)*5,h-11-u*len];
+      c.strokeStyle=front?'#9ecb56':'#45856a'; c.lineWidth=front?5:3;
+      c.beginPath(); for(let i=0;i<=24;i++) c.lineTo(...point(i/24)); c.stroke();
+      for(let i=0;i<8;i++) {
+        const [x,y]=point(.12+i*.12);
+        for(const side of [-1,1]) for(let k=0;k<2;k++) {
+          const a=-.35-.57*k-.04*i, l=(.95-k*.4)*(1-i*.055)*Math.min(len*.34,w*.195);
+          c.save(); c.translate(x,y); c.scale(side,1); c.rotate(a);
+          const g=c.createLinearGradient(0,0,l,0);
+          g.addColorStop(0,front?'#287742':'#15594d');
+          g.addColorStop(1,front?(k?'#bce756':'#83d350'):'#419778');
+          c.fillStyle=g; c.beginPath(); c.moveTo(0,0);
+          c.bezierCurveTo(.3*l,-l*.21,.65*l,-l*.14,l,0);
+          c.quadraticCurveTo(.52*l,l*.21,0,0); c.fill();
+          c.strokeStyle=front?'#c0fc7877':'#78ce874f'; c.lineWidth=1;
+          c.beginPath(); c.moveTo(0,0); c.lineTo(l*.92,0); c.stroke(); c.restore();
+          if(front && k===0 && i>=4) anchors.push([x+side*l*Math.cos(a),y+l*Math.sin(a)]);
+        }
+      }
     }
-
-    // info
-    const r = rate();
-    const lf = limitingFactor();
-    cv.readout(8, 8, Math.min(W - 16, 336), 66);
-    ctx.fillStyle = '#fff';
-    ctx.font = 'bold 14px system-ui, -apple-system, Roboto, sans-serif';
-    ctx.fillText(`${T('Photosynthesis rate', 'Laju fotosintesis')}: ${num(r * 100, 0)}%`, 16, 28);
-    ctx.font = '12px system-ui, -apple-system, Roboto, sans-serif';
-    ctx.fillText(`${T('Limiting factor', 'Faktor pembatas')}: ${lf}`, 16, 48);
-    ctx.font = '11px ui-monospace, Menlo, Consolas, monospace';
-    ctx.fillText(
-      `${T('Light', 'Cahaya')} ${num(params.light * 100, 0)}%   CO₂ ${num(params.co2, 3)}% (${num(Math.round(params.co2 * 10000), 0)} ppm)   T ${num(params.temp, 0)}°C`,
-      16,
-      65,
-    );
-    cv.canvas.setAttribute(
-      'aria-label',
-      `${T('Photosynthesis rate', 'Laju fotosintesis')} ${num(r * 100, 0)}%, ${T('limiting factor', 'faktor pembatas')} ${lf}`,
-    );
+    stem(w*.34,(h-120)*.54,-w*.104,false);
+    stem(w*.68,(h-120)*.61,w*.105,false);
+    stem(w*.49,(h-120)*.75,w*.032,true);
+    for(let i=0;i<105;i++) oval(c,(i*91.37)%w,h-((i*31.7)%16),7+i%9,4+i%6,['#355155','#7a7060','#ac9472','#57605b'][i%4],'#172f3e',Math.sin(i)*.4);
+    c.fillStyle='rgba(1,11,28,'+(1-light)*.44+')'; c.fillRect(0,96,w,h-96);
+    if(r>0) {
+      const count=Math.floor(time*2*r+.5);
+      stream(r,time).forEach((u,i) => {
+        const [ax,ay]=anchors[((count-i)%8+8)%8];
+        const x=ax+6*Math.sin(u*7), y=ay+(108-ay)*u;
+        oval(c,x,y,6,6,'#a1faff46','#d6ffff');
+        oval(c,x-2,y-2,1.6,1.6,'#fff');
+      });
+    }
+    c.fillStyle='#071a2e'; c.fillRect(0,0,w,94);
+    c.textBaseline='middle'; c.textAlign='center';
+    c.font='700 14px system-ui'; c.fillStyle='#e6fffa';
+    const output=T('Relative rate','Laju relatif')+'  '+percent(r);
+    c.fillText(output,w/2,17);
+    const span=w/3;
+    values.forEach((v,i)=>{
+      const x=(i+.5)*span, width=span*.77;
+      c.fillStyle=Math.abs(v-r)<1e-9?'#ffd275':'#73e7cf';
+      c.font='600 13px system-ui'; c.fillText(factors[i],x,42);
+      c.fillText(percent(v),x,78);
+      c.fillStyle='#34485b'; c.fillRect(x-width/2,56,width,6);
+      c.fillStyle=Math.abs(v-r)<1e-9?'#ffd275':'#73e7cf';
+      c.fillRect(x-width/2,56,width*v,6);
+    });
+    c.restore();
+    const limit=T('Limiting factor','Faktor pembatas')+' · '+limitingFactor();
+    const gas=T('O₂ bubbles','Gelembung O₂');
+    cv.readout(0,0,1500,48);
+    c.font='600 14px system-ui'; c.fillStyle='#ffda85'; c.textAlign='left';
+    c.fillText(limit,4,16);
+    c.fillStyle='#c4f7ff'; c.fillText(gas+' · '+emissions(r),4,40);
+    const alt=[output,limit,...values.map((v,i)=>factors[i]+' '+percent(v)),gas+' '+emissions(r)].join('. ');
+    if(cv.canvas.getAttribute('aria-label')!==alt) cv.canvas.setAttribute('aria-label',alt);
   }
 
   // controls (exact English labels/keys preserve deep links)
@@ -149,26 +123,27 @@ export function mount(rootEl) {
     label: { en: 'Light intensity', id: 'Intensitas cahaya' },
     min: 0, max: 1, step: 0.01, value: params.light,
     format: (v) => `${num(v * 100, 0)}%`,
-    onInput: (v) => { params.light = v; },
+    onInput: (v) => { params.light = v; draw(); },
   });
   const co2S = slider({
     label: { en: 'CO₂ concentration (% of air)', id: 'Konsentrasi CO₂ (% udara)' },
     key: 'co2-concentration',
     min: 0, max: 0.1, step: 0.001, value: params.co2,
     format: (v) => `${num(v, 3)}% (${num(Math.round(v * 10000), 0)} ppm)`,
-    onInput: (v) => { params.co2 = v; },
+    onInput: (v) => { params.co2 = v; draw(); },
   });
   const tS = slider({
     label: { en: 'Temperature (°C)', id: 'Suhu (°C)' },
     min: 0, max: 60, step: 1, value: params.temp,
     format: (v) => `${num(v, 0)} °C`,
-    onInput: (v) => { params.temp = v; },
+    onInput: (v) => { params.temp = v; draw(); },
   });
 
   const pauseB = button({
-    label: { en: 'Pause', id: 'Jeda' },
+    label: paused ? { en: 'Play', id: 'Lanjut' } : { en: 'Pause', id: 'Jeda' },
     onClick: () => {
       paused = !paused;
+      if(paused) animator.stop(); else animator.start();
       pauseB.label = paused ? { en: 'Play', id: 'Lanjut' } : { en: 'Pause', id: 'Jeda' };
     },
   });
@@ -185,9 +160,17 @@ export function mount(rootEl) {
       lightS.value = p.light;
       co2S.value = p.co2;
       tS.value = p.temp;
+      draw();
     },
   }));
   ctrlPanel.append(lightS.el, co2S.el, tS.el, row(...presetBtns, pauseB));
+
+  const key = document.createElement('p');
+  key.textContent = T(
+    'Each bar shows the rate allowed by one factor. The lowest bar sets the rate. The bubbles illustrate oxygen release. Real bubbles vary in size.',
+    'Tiap batang menunjukkan laju yang dimungkinkan oleh satu faktor. Batang terendah menentukan laju. Gelembung menggambarkan pelepasan oksigen. Ukuran gelembung asli beragam.'
+  );
+  ctrlPanel.append(key);
 
   // Lab — find limiting factors and the temperature optimum.
   const lab = labPanel({
@@ -209,8 +192,8 @@ export function mount(rootEl) {
         id: 'Tahan CO₂ = 0,04% (udara biasa) dan T = 25 °C. Ubah Cahaya ke 0,1; 0,3; 0,5; 0,7; dan 1,0 lalu catat tiap titik.',
       },
       {
-        en: 'Notice saturation: above ~50% light, extra light stops raising the rate because CO₂ becomes the bottleneck.',
-        id: 'Amati kejenuhan: di atas ~50% cahaya, tambahan cahaya tidak lagi menaikkan laju karena CO₂ menjadi penghambat.',
+        en: 'Compare the three bars. At what light level does CO₂ begin to limit the rate?',
+        id: 'Bandingkan ketiga batang. Pada intensitas cahaya berapa CO₂ mulai membatasi laju?',
       },
       {
         en: 'Hold Light = 1.0 (100%) and T = 25 °C. Sweep CO₂ across 0.005, 0.01, 0.02, 0.05, and 0.1% and record.',
@@ -239,7 +222,9 @@ export function mount(rootEl) {
   });
   ctrlPanel.appendChild(lab.el);
 
-  const animator = loop((dt) => { step(dt); draw(); });
-  animator.start();
-  return () => { animator.stop(); cv.destroy(); };
+  const animator = loop(dt => { time+=dt; draw(); });
+  const observer = new ResizeObserver(draw);
+  observer.observe(canvasWrap); draw();
+  if (!paused) animator.start();
+  return () => { animator.stop(); observer.disconnect(); cv.destroy(); };
 }

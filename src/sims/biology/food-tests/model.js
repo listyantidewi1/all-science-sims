@@ -71,15 +71,15 @@ export function runFoodTests(foodKey, { added = false, heated = false } = {}) {
 
   const benedict = {
     id: 'benedict',
-    name: { en: 'Benedict (+Heat)', id: 'Benedict (+Panas)' },
-    target: { en: 'Reducing sugar', id: 'Glukosa' },
+    name: { en: 'Benedict + heat', id: 'Benedict + panas' },
+    target: { en: 'Reducing sugar', id: 'Gula pereduksi' },
     positive: benedictPos,
     needsHeat: added && !heated,
     color: !added ? f.baseCol : !heated ? '#0284c7' : benedictPos ? '#ea580c' : '#0284c7',
     result: !added
       ? { en: 'Untested', id: 'Belum diuji' }
       : !heated
-        ? { en: 'Blue (not heated!)', id: 'Biru (belum dipanaskan!)' }
+        ? { en: 'Blue (not heated!)', id: 'Biru (belum panas)' }
         : benedictPos
           ? { en: 'Brick-red (+)', id: 'Merah bata (+)' }
           : { en: 'Stays blue (−)', id: 'Tetap biru (−)' },
@@ -107,7 +107,7 @@ export function runFoodTests(foodKey, { added = false, heated = false } = {}) {
     result: !added
       ? { en: 'Untested', id: 'Belum diuji' }
       : paperPos
-        ? { en: 'Translucent (+)', id: 'Transparan (+)' }
+        ? { en: 'Translucent (+)', id: 'Tembus cahaya (+)' }
         : { en: 'Opaque (−)', id: 'Buram (−)' },
   };
 

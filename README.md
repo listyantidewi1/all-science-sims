@@ -34,41 +34,33 @@ See [CHANGELOG.md](CHANGELOG.md) for what's new in each release.
 
 ## Screenshots
 
-**Home page** — search, filter by school level or pick one of 14 subjects.
+Select a picture to open the simulation or browse the catalogue. These screenshots come from the English and Indonesian pages.
 
-![Home page with 14 subjects](screenshots/home.jpg)
-
-**Subject pages** — every card shows the grades and whether the sim has a lab.
-
-![Biology page with 51 simulations](screenshots/subject.jpg)
-
-**Sim pages** — the picture on the left, the controls beside it. *Explore*, *Investigate* and *Challenge* lead through the lesson.
-
-| Water Cycle (Earth & Space) | Light the Bulb (Physics) |
+| Flower Parts, Pollination & Seed Dispersal | Tsunami Wave Shoaling |
 |:---:|:---:|
-| ![Water Cycle](screenshots/water-cycle.jpg) | ![Light the Bulb](screenshots/light-the-bulb.jpg) |
+| [![Bee carrying pollen from an anther to the stigma of a flower](screenshots/flower.jpg)](https://all-science-sims.vercel.app/biology/flower-pollination/?autostart=1&progress=14) | [![Cross section of the ocean with a sensor buoy near the coast](screenshots/tsunami.jpg)](https://all-science-sims.vercel.app/earth-space/tsunami-waves/?autostart=1&probe=285) |
+| **Projectile Motion** | **Acid-Base Titration** |
+| [![The full arc of a projectile launched at 45 degrees](screenshots/projectile.jpg)](https://all-science-sims.vercel.app/physics/projectile-motion/?autostart=1) | [![Burette, flask and pH curve at 25 mL of added base](screenshots/titration.jpg)](https://all-science-sims.vercel.app/chemistry/titration/?autostart=1&added=25) |
+| **Laju Fotosintesis** | **Peredaran Darah Ganda** |
+| [![Tumbuhan air dan perbandingan pengaruh cahaya, karbon dioksida, dan suhu](screenshots/pondweed-id.jpg)](https://all-science-sims.vercel.app/id/biology/photosynthesis/?autostart=1) | [![Jalur satu tetes darah melalui jantung, paru-paru, dan jaringan tubuh](screenshots/circulation-id.jpg)](https://all-science-sims.vercel.app/id/biology/double-circulation/?autostart=1&progress=73) |
 
-| Moon Phases (Earth & Space) | PCR and Gel Electrophoresis (Biology) |
-|:---:|:---:|
-| ![Moon Phases](screenshots/moon-phases.jpg) | ![PCR and Gel Electrophoresis](screenshots/gel-electrophoresis.jpg) |
+**Virtual lab** — How does auxin concentration affect the angle of a growing shoot? Record a series of readings and compare them on a graph.
 
-**Bahasa Indonesia** — the same pages in Indonesian.
-
-| Perjalanan Makanan (Biologi) | Epidemi pada Jaringan (Biologi) |
-|:---:|:---:|
-| ![Perjalanan Makanan](screenshots/digestive-system-id.jpg) | ![Epidemi pada Jaringan](screenshots/network-epidemic-id.jpg) |
-
-**Virtual labs** — predict, follow the steps, measure into a table and a graph, conclude. Here: how strong a pulse makes a nerve fire?
-
-![Lab of Neuron Action Potential with seven measurements and a graph](screenshots/lab.jpg)
+[![Plant Growth Responses lab with eight measurements and a graph of bend angle against auxin concentration](screenshots/lab.jpg)](https://all-science-sims.vercel.app/biology/plant-tropisms/?autostart=1&part=block)
 
 **On a phone**
 
-| Beranda | Visualisator Pecahan | Solar System Orrery |
+| Uji Kandungan Makanan | Function Plotter | EKG / Irama Jantung |
 |:---:|:---:|:---:|
-| ![Home page on a phone, in Indonesian](screenshots/phone-home.jpg) | ![Fractions on a phone, in Indonesian](screenshots/phone-fractions.jpg) | ![Solar system on a phone](screenshots/phone-solar-system.jpg) |
+| [![Hasil empat uji kandungan makanan pada nasi putih](screenshots/phone-food-id.jpg)](https://all-science-sims.vercel.app/id/biology/food-tests/?autostart=1) | [![Function Plotter displaying the curve for 3sin(x)](screenshots/phone-plotter.jpg)](https://all-science-sims.vercel.app/mathematics/function-plotter/?autostart=1&f=3sin%28x%29) | [![Diagram jantung dan enam detik rekaman EKG](screenshots/phone-ecg-id.jpg)](https://all-science-sims.vercel.app/id/biology/ecg/?autostart=1) |
 
-To take these pictures again after a change: `npm run build`, then `node scripts/readme-screenshots.mjs` (add names such as `home lab` to take only some).
+**Browse the catalogue** — Filter by school level, search for a topic or choose one of 14 subjects.
+
+| Home | Fisika |
+|:---:|:---:|
+| [![Home page with all 14 subjects](screenshots/home.jpg)](https://all-science-sims.vercel.app/) | [![Kartu simulasi fisika dengan jenjang kelas dan tanda lab](screenshots/subject.jpg)](https://all-science-sims.vercel.app/id/physics/) |
+
+Run `npm run build` and then `node scripts/readme-screenshots.mjs` to refresh the gallery. Append names such as `home lab` to capture selected views.
 
 ---
 
