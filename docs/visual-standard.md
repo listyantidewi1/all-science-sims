@@ -28,6 +28,19 @@ The four pairs use the same 360 px setup as the pilots. The elbow angle describe
 | Flame Test | Pause with copper selected. Compare Mystery 1, then the sodium and potassium mixture with and without cobalt glass. | The three copper labels have separate leaders. Filtering the mixture suppresses 589 nm and exposes the 404 nm feature. Marker heights and colours are illustrative. |
 | Galvanic Cell | Reverse zinc and copper. Switch between meter and motor. Try identical solutions of the same metal. | The meter leads stay fixed. Under load, electrons leave the metal that loses mass. Negative ions move towards that half-cell. A motor below threshold stays still. |
 
+## Third set of comparisons
+
+![Double Circulation, ECG, Enzyme Activity and Fermentation before and after at 360 px](visual-batch-3.jpg)
+
+The paired Indonesian views use the initial settings. The old ECG starts with an empty strip and runs immediately. With reduced motion, the new trace opens paused with six seconds of simulated history.
+
+| Lesson | Try this | What to check |
+| --- | --- | --- |
+| Double Circulation | Advance the white ring through both sides of the heart. Find where the oxygen reading rises in the healthy example. | The heart faces the viewer. The right ventricle sends blood to the lungs and the left to the body. The ring takes many beats to complete the circuit. Valve opening illustrates passage, not the duration of each cardiac phase. |
+| ECG | Step through P, QRS and T. Compare 75 and 170 bpm, then look for a missed beat. | P highlights the atria. QRS and T show ventricular activation and recovery. The lower strip always spans six seconds. Regular R–R spacing falls from 0.80 to about 0.35 seconds. One omission doubles a gap. The enlarged beat shows relative voltage and the simplified example cannot diagnose a rhythm. |
+| Enzyme Activity | Compare the letter behind each sample and the shapes in the lens at the end of the timeline. Switch to the two inhibitors. | The count rounds the folded fraction to tenths. The pocket can hold either food or inhibitor A. Inhibitor B binds elsewhere. These shapes illustrate binding sites and are schematic. |
+| Fermentation | Compare the starting and final views in each mode. Point out which measurement changes in each. | At zero the latex hangs loose. Balloon radius scales with the cube root of volume. The probe reads pH and the threads suggest surface coverage. Use the readouts for measurements, since the drawings use different scales. |
+
 ## Choose the representation
 
 - **Environments.** Give the learner stable landmarks. Keep terrain and weather subordinate to the process being measured. Water Cycle is a reference for layered scenery.
@@ -61,7 +74,12 @@ npx playwright test tests/visual-pilots.spec.js
 
 For the second set use `joints-muscles breathing-lungs flame-test galvanic-cell` as the arguments to both audit scripts and run `npx playwright test tests/visual-batch-2.spec.js`. Review any edge warnings on the rendered page before moving labels. Keep the CSV as the original baseline.
 
+For the third set use `double-circulation ecg enzyme-activity fermentation` with both scripts. Run `npx playwright test tests/visual-batch-3.spec.js` for the circuit, timing, keyboard controls and bilingual readouts.
+
 ## Model references
+
+- NHLBI [heart anatomy](https://www.nhlbi.nih.gov/health/heart/anatomy) and [blood flow](https://www.nhlbi.nih.gov/health/heart/blood-flow) guide the chambers and direction of travel. The drawings separate the great vessels for legibility.
+- NCBI Bookshelf [P wave](https://www.ncbi.nlm.nih.gov/books/NBK551635/) and [ECG T wave](https://www.ncbi.nlm.nih.gov/books/NBK538264/) explain atrial activation and ventricular recovery.
 
 - [NIST copper lines](https://physics.nist.gov/PhysRefData/Handbook/Tables/coppertable2_a.htm) and [potassium lines](https://physics.nist.gov/PhysRefData/Handbook/Tables/potassiumtable2_a.htm). For copper the selected neutral atom wavelengths are rounded to whole nanometres. The lesson only shows a subset of visible lines.
 - [Galvanic cells](https://openstax.org/books/chemistry-2e/pages/17-2-galvanic-cells) for charge paths, [control of muscle tension](https://openstax.org/books/anatomy-and-physiology-2e/pages/10-4-nervous-system-control-of-muscle-tension) for static holds and [NHLBI lung function](https://www.nhlbi.nih.gov/health/lungs/breathing-benefits) for the diaphragm and gas exchange.
