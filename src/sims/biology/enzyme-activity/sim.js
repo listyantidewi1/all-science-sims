@@ -1,3 +1,4 @@
+import { temperature, glass, oval } from '../apparatus.js';
 import { tube, minute } from './model.js';
 import { experiment, L, T, fmt, range, choice, column, gold, rose, ink, faint } from '../../../lib/experiment.js';
 
@@ -8,35 +9,86 @@ const EARLIER = { fresh: L('nothing', 'tidak ada'), ice: L('10 min in ice water'
 const POISONS = { none: L('none', 'tidak ada'), a: L('inhibitor A', 'inhibitor A'), b: L('inhibitor B', 'inhibitor B') };
 const spot = (k, seed = 0) => [(k * 0.618034 + seed) % 1, (k * 0.7548777 + seed * 1.7 + (k * k * 0.137) % 1) % 1];
 
-function draw({ ctx, w, h, line, dot, label }, s, r) {
-  const enzyme = (x, y, q, turn, folded, full, foe) => { // a folded enzyme has a pocket; a destroyed one is a loose thread
-    ctx.save(); ctx.translate(x, y); ctx.rotate(turn);
-    if (folded) {
-      ctx.fillStyle = '#6fb1ff'; ctx.beginPath(); ctx.arc(0, 0, q, 0.62, Math.PI * 2 - 0.62); ctx.lineTo(-q * 0.05, 0); ctx.closePath(); ctx.fill();
-      if (full) { ctx.fillStyle = foe ? rose : gold; ctx.beginPath(); ctx.moveTo(q * 0.02, 0); ctx.lineTo(q * 0.95, -q * 0.5); ctx.lineTo(q * 0.95, q * 0.5); ctx.closePath(); ctx.fill(); }
-    } else { ctx.strokeStyle = '#6fb1ff'; ctx.lineWidth = 3; ctx.beginPath(); for (let i = 0; i <= 30; i++) { const a = i / 30 * 9, u = -q * 1.2 + 2.4 * q * i / 30, v = Math.sin(a) * q * 0.55 + Math.sin(a * 2.3) * q * 0.25; if (i) ctx.lineTo(u, v); else ctx.moveTo(u, v); } ctx.stroke(); }
-    ctx.restore();
-  };
-  if (s.part === 'where') {
-    const tx = w * 0.12, t0 = h * 0.12, t1 = h * 0.82, Y = (t) => t1 - (t1 - t0) * t / 100; line([[tx, t0 - 6], [tx, t1]], '#dce8f5', 14); line([[tx, Y(s.temp)], [tx, t1]], '#e2566a', 6); dot(tx, t1 + 6, 12, '#e2566a', '#dce8f5', 3);
-    for (let t = 0; t <= 100; t += 20) { line([[tx + 10, Y(t)], [tx + 16, Y(t)]], faint, 2); label(String(t), tx + 20, Y(t), faint, 'left', 12); }
-    // the tube: the food makes the water cloudy
-    const cx = w * 0.42, half = Math.min(w * 0.1, 46), top = h * 0.1, low = h * 0.9, cloud = 1 - r.share / 100; ctx.beginPath(); ctx.moveTo(cx - half, top); ctx.lineTo(cx - half, low - half); ctx.arc(cx, low - half, half, Math.PI, 0, true); ctx.lineTo(cx + half, top);
-    ctx.save(); ctx.clip(); label('E', cx, h * 0.58, '#2b4a6b', 'center', 54); ctx.fillStyle = `rgba(236,240,244,${0.04 + 0.94 * cloud})`; ctx.fillRect(cx - half, h * 0.24, half * 2, h); ctx.restore(); line([[cx - half, h * 0.24], [cx + half, h * 0.24]], '#9fb6cd', 2);
-    ctx.beginPath(); ctx.moveTo(cx - half, top); ctx.lineTo(cx - half, low - half); ctx.arc(cx, low - half, half, Math.PI, 0, true); ctx.lineTo(cx + half, top); ctx.strokeStyle = ink; ctx.lineWidth = 3; ctx.stroke();
-    // magnified: ten enzymes
-    const mx = w * 0.77, my = h * 0.45, R = Math.min(w * 0.2, h * 0.36); dot(mx, my, R, '#0c1a2c', '#7f9cbb', 3); line([[cx + half * 0.5, h * 0.5], [mx - R, my]], '#4d6886', 2, [4, 4]);
-    const spots = [[-0.55, -0.45], [0, -0.68], [0.52, -0.45], [-0.72, 0.05], [-0.24, -0.12], [0.24, -0.12], [0.72, 0.05], [-0.45, 0.5], [0.02, 0.38], [0.48, 0.52]], order = [4, 8, 1, 6, 3, 9, 0, 5, 7, 2], good = Math.round(10 * r.folded);
-    spots.forEach(([u, v], i) => enzyme(mx + u * R, my + v * R, R * 0.15, i * 2.1, order.indexOf(i) < good)); label(T('enzyme, enlarged', 'enzim, diperbesar'), mx, my + R + 14, faint, 'center', 12);
+// The pocket stays on the local +x axis so bound symbols rotate with the protein.
+let protein, key;
+function symbols() {
+  protein ??= new Path2D('M.9 -.47 Q1 -.92 .36 -.86 Q.03 -1.24 -.37 -.91 Q-.93 -.9 -.88 -.34 Q-1.26 .07 -.85 .36 Q-.78 .98 -.26 .85 Q.18 1.19 .5 .8 Q.99 .87 .93 .38 L.48 .34 Q-.14 0 .48 -.34Z');
+  key ??= new Path2D('M.95 -.28 L.95 .28 L.49 .26 Q.05 0 .49 -.26Z');
+}
+function enzyme(ctx,x,y,q,turn,folded,full,foe) {
+  ctx.save(); ctx.translate(x,y); ctx.rotate(turn); ctx.scale(q,q);
+  if(folded) {
+    const light=ctx.createRadialGradient(-.35,-.4,0,0,0,1.2);
+    light.addColorStop(0,'#b4f1ff'); light.addColorStop(.55,'#479ee6'); light.addColorStop(1,'#245393');
+    ctx.fillStyle=light; ctx.fill(protein); ctx.strokeStyle='#a5e3ff'; ctx.lineWidth=.065; ctx.stroke(protein);
+    ctx.strokeStyle='#133c7255'; ctx.lineWidth=.1;
+    ctx.beginPath(); ctx.moveTo(-.6,.05); ctx.quadraticCurveTo(-.65,.52,-.16,.42); ctx.stroke();
+    if(full) { ctx.fillStyle=foe?rose:gold; ctx.fill(key); }
   } else {
-    const mx = w * 0.5, my = h * 0.5, R = Math.min(w * 0.44, h * 0.46); dot(mx, my, R, '#0c1a2c', '#7f9cbb', 3); ctx.save(); ctx.beginPath(); ctx.arc(mx, my, R - 2, 0, Math.PI * 2); ctx.clip();
+    ctx.beginPath(); ctx.moveTo(-1,.1);
+    ctx.bezierCurveTo(-.8,-1.5,.1,1.6,.2,.1);
+    ctx.bezierCurveTo(.35,-1.1,.76,-.56,1,.6);
+    ctx.strokeStyle='#86ccff'; ctx.lineWidth=.23; ctx.stroke();
+  }
+  ctx.restore();
+}
+
+function draw(g,s,r) {
+  symbols();
+  const {ctx,w,h,line,dot,label,box}=g;
+  if(s.part==='where') {
+    temperature(g,Math.max(22,w*.08),s.temp,100);
+    const cx=Math.max(136,w*.385), half=Math.min(48,w*.086);
+    const top=54, low=h-62, surface=h*.29;
+    const tubePath=new Path2D();
+    tubePath.moveTo(cx-half,top); tubePath.lineTo(cx-half,low-half);
+    tubePath.arc(cx,low-half,half,Math.PI,0,true); tubePath.lineTo(cx+half,top);
+    const cloud=Math.max(0,1-r.share/100);
+    ctx.save(); ctx.clip(tubePath);
+    // Keep the letter behind the sample. Cloudiness obscures it until digestion.
+    box(cx-half,surface,2*half,low-surface,'#45768e',0);
+    label('E',cx,h*.59,'#e2f6ff','center',half*1.45);
+    ctx.fillStyle='rgba(215,225,218,'+cloud+')';
+    ctx.fillRect(cx-half,surface,2*half,low-surface);
+    for(let i=0;i<cloud*85;i++) {
+      const [u,v]=spot(i,.83);
+      dot(cx+(u*2-1)*half,surface+v*(low-surface),1+i%3*.52,'#fffee34d');
+    }
+    oval(ctx,cx,surface,half,5,'#a1c2ce','#e4f2fd');
+    ctx.restore();
+    glass(ctx,tubePath,cx,half);
+    oval(ctx,cx,top,half+4,6,'#1f394f','#cdefff');
+    line([[cx-half*.78,top+14],[cx-half*.78,low-half]],'#ffffff99',2.5);
+    for(let j=0;j<9;j++) {
+      const y=surface+15+j*(low-half-surface-23)/8;
+      line([[cx+half-4,y],[cx+half-(j%2?9:15),y]],'#285272aa',1.5);
+    }
+    label('pH '+tenth(s.ph),cx,h-30,ink,'center',14);
+    const mx=w*.748, my=h*.47, R=Math.max(1, Math.min(w-mx-12,mx-cx-half-10,h*.345));
+    line([[cx+half*.43,h*.49],[mx-R,my]],'#8bc2d4',2,[4,4]);
+    dot(mx,my,R+3,'#274669','#98c1dd',2);
+    dot(mx,my,R,'#081929','#456690',2);
+    const spots=[[-.55,-.45],[0,-.68],[.52,-.45],[-.72,.05],[-.24,-.12],[.24,-.12],[.72,.05],[-.45,.5],[.02,.38],[.48,.52]];
+    const order=[4,8,1,6,3,9,0,5,7,2], good=Math.round(10*r.folded);
+    spots.forEach(([u,v],i)=>enzyme(ctx,mx+u*R,my+v*R,R*.17,i*2.1,order.indexOf(i)<good));
+    label(T('Magnified','Diperbesar'),mx,my-R-21,faint,'center',13);
+    label(T('Folded','Terlipat')+' ≈ '+good+'/10',mx,my+R+22,ink,'center',13);
+  } else {
+    const mx=w*.5, my=h*.54, R=Math.min(w*.44,h*.41);
+    dot(mx,my,R,'#0c1a2c','#7f9cbb',3);
+    ctx.save(); ctx.beginPath(); ctx.arc(mx,my,R-2,0,Math.PI*2); ctx.clip();
     for (let k = 0; k < s.food * 3; k++) { const [u, v] = spot(k, 0.13), a = u * Math.PI * 2, d = Math.sqrt(v) * R * 0.97; dot(mx + d * Math.cos(a), my + d * Math.sin(a), 4, gold); }
     if (s.poison !== 'none') for (let k = 0; k < 22; k++) { const [u, v] = spot(k, 0.47), a = u * Math.PI * 2, d = Math.sqrt(v) * R * 0.95; dot(mx + d * Math.cos(a), my + d * Math.sin(a), 5, rose); }
     const q = R * 0.13, places = [[-0.5, -0.5], [0.05, -0.62], [0.55, -0.42], [-0.72, 0], [-0.15, -0.08], [0.42, 0.08], [-0.48, 0.5], [0.05, 0.5], [0.52, 0.55], [0.82, -0.02]];
-    const foe = s.poison === 'none' ? 0 : s.poison === 'b' ? 6 : Math.round(10 * 12 / (16 + s.food)), busy = s.poison === 'a' ? Math.round(10 * s.food / (16 + s.food)) : Math.round(10 * r.busy);
-    places.forEach(([u, v], i) => { const x = mx + u * R, y = my + v * R; dot(x, y, q * 1.25, '#0c1a2c'); if (s.poison === 'a') enzyme(x, y, q, i * 2.1, true, i < busy || i >= 10 - foe, i >= 10 - foe && i >= busy ? 'a' : ''); else { enzyme(x, y, q, i * 2.1, true, (i * 7) % 10 < busy, ''); if (i < foe) dot(x - q * Math.cos(i * 2.1), y - q * Math.sin(i * 2.1), q * 0.36, rose); } });
+    const foe = s.poison === 'none' ? 0 : s.poison === 'b' ? 6 : Math.round(10 * 12 / (16 + s.food)), busy = Math.round(10 * r.busy);
+    places.forEach(([u, v], i) => { const x = mx + u * R, y = my + v * R; dot(x, y, q * 1.25, '#0c1a2c'); if (s.poison === 'a') enzyme(ctx,x, y, q, i * 2.1, true, i < busy || i >= 10 - foe, i >= 10 - foe && i >= busy ? 'a' : ''); else { enzyme(ctx,x, y, q, i * 2.1, true, (i * 7) % 10 < busy, ''); if (i < foe) dot(x - q * Math.cos(i * 2.1), y - q * Math.sin(i * 2.1), q * 0.36, rose); } });
     ctx.restore();
-    dot(w * 0.05, h * 0.04, 5, gold); label(T('food', 'makanan'), w * 0.05 + 10, h * 0.04, gold, 'left', 12); if (s.poison !== 'none') { dot(w * 0.05, h * 0.09, 5, rose); label(T('inhibitor', 'inhibitor'), w * 0.05 + 10, h * 0.09, rose, 'left', 12); }
+    dot(w*.08,24,5,gold);
+    label(T('food','makanan'),w*.08+11,24,gold,'left',13);
+    if (s.poison !== 'none') {
+      dot(w*.56,24,5,rose);
+      label(say(POISONS[s.poison]),w*.56+11,24,rose,'left',13);
+    }
   }
 }
 
@@ -55,10 +107,10 @@ export function mount(root) {
     timeline: { seconds: 10, initial: 0, visible: is('where'), keep: ['part', 'enzyme', 'temp', 'ph', 'before', 'food', 'poison'], label: L('Time: 10 minutes', 'Waktu: 10 menit') },
     model: (s, f) => (s.part === 'where' ? tube({ ...s, pH: s.ph }, f) : minute(s)),
     draw,
-    describe: (s, r) => (s.part === 'where' ? [[T('Time: ', 'Waktu: ') + tenth(r.t) + ' min', ink], [T('Food digested: ', 'Makanan yang tercerna: ') + tenth(r.share) + '%', gold]] : [[T('Product after 1 minute: ', 'Hasil setelah 1 menit: ') + tenth(r.made) + ' µmol/L', gold]]),
+    describe: (s, r) => (s.part === 'where' ? [[T('Time: ', 'Waktu: ') + tenth(r.t) + ' min', ink], [T('Food digested: ', 'Makanan yang tercerna: ') + tenth(r.share) + '%', gold], [T('Folded enzymes (approx.) ', 'Enzim terlipat (perkiraan) ') + Math.round(r.folded*10) + '/10', ink]] : [[T('Product after 1 minute: ', 'Hasil setelah 1 menit: ') + tenth(r.made) + ' µmol/L', gold]]),
     note: (s) => (s.part === 'where'
       ? L('A little enzyme is mixed with cloudy food; the tube becomes clear as the food is digested, and the letter behind it appears. After you move the time you can change temperature, pH and enzyme: the picture shows what such a tube would look like after this time.', 'Sedikit enzim dicampur dengan makanan yang keruh; tabung menjadi jernih ketika makanan tercerna, dan huruf di belakangnya terlihat. Setelah menggeser waktu, kamu bisa mengubah suhu, pH, dan enzim: gambar menunjukkan keadaan tabung seperti itu setelah waktu tersebut.')
-      : L('Trypsin at 37 °C and pH 8, always the same small amount. The meter measures the product of the first minute.', 'Tripsin pada 37 °C dan pH 8, selalu dengan jumlah kecil yang sama. Alat mengukur hasil pada menit pertama.')),
+      : L('Trypsin at 37 °C and pH 8, always the same small amount. The meter measures the product of the first minute. Look for the gold food and pink inhibitor on the enlarged enzymes.', 'Tripsin pada 37 °C dan pH 8, selalu dengan jumlah kecil yang sama. Alat mengukur hasil pada menit pertama. Perhatikan makanan kuning dan inhibitor merah muda pada gambar enzim yang diperbesar.')),
     lab: {
       title: L('What enzymes need', 'Apa yang dibutuhkan enzim'),
       predict: L('Enzymes of our body work at 37 °C. Will a tube with trypsin digest faster at 37 °C or at 50 °C?', 'Enzim tubuh kita bekerja pada 37 °C. Apakah tabung berisi tripsin mencerna lebih cepat pada 37 °C atau pada 50 °C?'),

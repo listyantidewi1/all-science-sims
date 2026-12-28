@@ -1,44 +1,92 @@
-import { probe, who, locate } from './model.js';
+import { route } from './route.js';
+import { section } from '../heart-section.js';
+import { probe, who } from './model.js';
 import { experiment, L, T, fmt, choice, column, blue, gold, mint, rose, ink, faint } from '../../../lib/experiment.js';
 
 const PERSONS = { healthy: L('a healthy adult', 'orang dewasa sehat'), narrow: L('narrowed small arteries', 'arteri kecil menyempit'), blocked: L('a blocked heart artery', 'arteri jantung tersumbat'), x: L('patient X', 'pasien X') };
 const SHORT = { rest: L('healthy, rest', 'sehat, istirahat'), run: L('healthy, running', 'sehat, berlari'), narrow: L('narrowed', 'menyempit'), blocked: L('blocked', 'tersumbat'), x: 'X' };
 const NAMES = { veins: L('great veins', 'vena besar'), ra: L('right atrium', 'serambi kanan'), rv: L('right ventricle', 'bilik kanan'), pa: L('artery to the lungs', 'arteri ke paru-paru'), lungs: L('lungs', 'paru-paru'), pv: L('veins from the lungs', 'vena dari paru-paru'), la: L('left atrium', 'serambi kiri'), lv: L('left ventricle', 'bilik kiri'), aorta: L('aorta', 'aorta'), body: L('body', 'tubuh') };
 const say = (v) => typeof v === 'string' ? v : T(v.en, v.id), whole = (v) => fmt(v, 0), pressure = (p) => p.map(whole).join(' / ');
-// The path of each place in shares of the picture. The heart is seen from the front, so its right side is on the left.
-const WAY = {
-  veins: [[0.2, 0.89], [0.08, 0.89], [0.08, 0.42], [0.36, 0.42]], ra: [[0.36, 0.42], [0.36, 0.51]], rv: [[0.36, 0.51], [0.36, 0.65], [0.43, 0.58], [0.455, 0.58]], pa: [[0.455, 0.58], [0.477, 0.58], [0.477, 0.28], [0.22, 0.28], [0.22, 0.12], [0.32, 0.12]], lungs: [[0.32, 0.12], [0.68, 0.12]],
-  pv: [[0.68, 0.12], [0.78, 0.12], [0.78, 0.42], [0.64, 0.42]], la: [[0.64, 0.42], [0.64, 0.51]], lv: [[0.64, 0.51], [0.64, 0.65], [0.57, 0.58], [0.545, 0.58]], aorta: [[0.545, 0.58], [0.523, 0.58], [0.523, 0.28], [0.92, 0.28], [0.92, 0.89], [0.8, 0.89]], body: [[0.8, 0.89], [0.2, 0.89]],
-};
 const shade = (percent) => { const k = Math.max(0, Math.min(1, (percent - 30) / 68)); return `rgb(${Math.round(92 + 138 * k)},${Math.round(20 + 44 * k)},${Math.round(40 + 32 * k)})`; };
-function along(points, share, w, h) {
-  const p = points.map(([x, y]) => [x * w, y * h]), long = p.slice(1).map((q, i) => Math.hypot(q[0] - p[i][0], q[1] - p[i][1])); let left = share * long.reduce((a, b) => a + b, 0);
+function along(points, share) {
+  const p = points, long = p.slice(1).map((q, i) => Math.hypot(q[0] - p[i][0], q[1] - p[i][1])); let left = share * long.reduce((a, b) => a + b, 0);
   for (let i = 0; i < long.length; i++) { if (left <= long[i] || i === long.length - 1) { const k = Math.min(1, left / long[i]); return [p[i][0] + (p[i + 1][0] - p[i][0]) * k, p[i][1] + (p[i + 1][1] - p[i][1]) * k]; } left -= long[i]; }
 }
-function body({ ctx, w, h, line, dot, box, label }, s, r, f) {
-  const pipe = Math.max(9, w * 0.022), at = (place) => WAY[place].map(([x, y]) => [x * w, y * h]), colour = 'rgba(142,168,198,0.32)';
-  box(w * 0.27, h * 0.04, w * 0.46, h * 0.17, 'rgba(109,218,255,0.12)', 20); label(T('LUNGS', 'PARU-PARU'), w / 2, h * 0.175, faint, 'center', 13);
-  box(w * 0.16, h * 0.82, w * 0.68, h * 0.15, 'rgba(255,212,121,0.1)', 20); label(T('BODY', 'TUBUH'), w / 2, h * 0.84 + 6, faint, 'center', 13);
-  for (const place of ['veins', 'pa', 'lungs', 'pv', 'aorta', 'body']) line(at(place), colour, pipe);
-  // The heart: two halves with a wall between them; the left ventricle has the thicker wall.
-  const top = h * 0.35, middle = h * 0.505, low = h * 0.73, wide = w * 0.15, wall = [5, 13].map((v) => v * Math.max(1, w / 500));
-  for (const [x, right] of [[0.38, true], [0.62, false]]) {
-    ctx.fillStyle = '#7d2f3b'; ctx.beginPath(); ctx.roundRect(x * w - wide / 2 - (right ? wall[0] : 0), top - 5, wide + (right ? wall[0] : wall[1]), low - top + (right ? wall[0] : wall[1]) + 5, 16); ctx.fill();
-    ctx.fillStyle = '#152c44'; ctx.beginPath(); ctx.roundRect(x * w - wide / 2 + 3, top, wide - 6, middle - top - 3, 9); ctx.fill(); ctx.beginPath(); ctx.roundRect(x * w - wide / 2 + 3, middle + 3, wide - 6, low - middle - 3, 9); ctx.fill();
+function body({ctx,w,h,line,dot,label,arrow},s,r,f) {
+  const scale = Math.min(w/360,h/380);
+  ctx.save();
+  ctx.translate(w/2-180*scale,h/2-190*scale); ctx.scale(scale,scale);
+  const pale = '#ffc5c2', goldEdge = '#fff0b4';
+  // A paired lung silhouette above and a capillary bed in tissue below.
+  for(const side of [-1,1]) {
+    ctx.save(); ctx.translate(180,0); ctx.scale(side,1);
+    const lung = new Path2D('M7 47 C13 19 58 11 71 75 Q70 90 44 83 L10 77 Q4 76 7 47');
+    const g = ctx.createLinearGradient(0,20,0,91);
+    g.addColorStop(0,'#cb7783'); g.addColorStop(1,'#633250');
+    ctx.fillStyle=g; ctx.fill(lung); ctx.strokeStyle='#e89b99'; ctx.lineWidth=1.5; ctx.stroke(lung);
+    line([[0,27],[0,37],[28,47],[48,36]],pale,4);
+    line([[26,47],[45,68],[56,71]],pale,2);
+    ctx.restore();
   }
-  if (s.person === 'blocked') { ctx.strokeStyle = gold; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(w * 0.71, h * 0.5); ctx.quadraticCurveTo(w * 0.725, h * 0.64, w * 0.66, h * 0.752); ctx.stroke(); dot(w * 0.714, h * 0.59, 7, gold); }
-  for (const place of ['ra', 'rv', 'la', 'lv']) line(at(place), colour, pipe * 0.7);
-  if (s.person === 'narrow') for (const [x, y] of [[0.8, 0.89], [0.72, 0.89]]) line([[x * w, y * h - pipe], [x * w, y * h + pipe]], gold, 3, [pipe * 0.75, pipe * 0.5]);
-  // Valves: the one that the drop is passing stands open.
-  const d = pipe * 0.8, near = (from, to) => r.place === from && r.along > 0.55 || r.place === to && r.along < 0.35;
-  const inner = (x, open) => { const k = open ? 0.95 : 0; for (const side of [-1, 1]) line([[x + side * d, middle], [x + side * d * k, middle + d * k]], ink, 3); };
-  const exit = (x, way, open) => { const k = open ? 0.95 : 0; for (const side of [-1, 1]) line([[x, h * 0.58 + side * d], [x + way * d * k, h * 0.58 + side * d * k]], ink, 3); };
-  inner(w * 0.36, near('ra', 'rv')); inner(w * 0.64, near('la', 'lv')); exit(w * 0.452, 1, near('rv', 'pa')); exit(w * 0.548, -1, near('lv', 'aorta'));
-  // The trail behind the drop has the colour that the blood had there.
-  let start = 0; const step = 1 / 160; let last = null;
-  for (let k = 0; k <= f + 1e-9; k += step) { const here = locate(Math.min(k, f)), now = along(WAY[here.place], here.along, w, h); if (last) line([last, now], shade(probe(s, Math.min(k, f)).oxygen), pipe * 0.62); last = now; start = k; }
-  const [x, y] = along(WAY[r.place], r.along, w, h); if (last && start < f) line([last, [x, y]], shade(r.oxygen), pipe * 0.62); dot(x, y, pipe * 0.75, shade(r.oxygen), '#ffffff', 3);
-  const small = w < 480; label(T('right', 'kanan'), w * 0.38, low + (small ? 14 : 18), faint, 'center', 13); label(T('left', 'kiri'), w * 0.62, low + (small ? 22 : 30), faint, 'center', 13);
+  for(let i=0;i<9;i++) {
+    const x=102+19*i;
+    for(const y of [327,348]) {
+      dot(x,y,10,'#674636','#c08b67',1); dot(x+2,y,3.5,'#b57c6a');
+    }
+  }
+  label(T('Lungs','Paru-paru'),180,13,ink,'center',14);
+  label(T('Body tissues','Jaringan tubuh'),180,368,ink,'center',14);
+  const filling = ['ra','la'].includes(r.place) || (['rv','lv'].includes(r.place) && r.along<.4);
+  const ejecting = (['rv','lv'].includes(r.place) && r.along>.65) || (['pa','aorta'].includes(r.place) && r.along<.2);
+  ctx.save(); ctx.translate(80,105);
+  section(ctx,{active:r.place,filling,ejecting});
+  ctx.restore();
+
+  // White edges separate the aorta crossing the pulmonary vein. They do not join.
+  for(const name of ['veins','pv','pa','aorta','lungs','body']) {
+    const path=route[name], low = name==='veins' || name==='pa';
+    const bed = name==='lungs'||name==='body';
+    const [x0,y0]=path[0], [x1,y1]=path.at(-1);
+    let fill=low?'#80223c':'#e74052';
+    if(bed) {
+      fill=ctx.createLinearGradient(x0,y0,x1,y1);
+      fill.addColorStop(0,name==='lungs'?'#80223c':'#e74052');
+      fill.addColorStop(1,name==='lungs'?'#e74052':'#80223c');
+      for(const side of [-1,1]) {
+        const branch = Array.from({length:31},(_,i)=>[x0+(x1-x0)*i/30,y0+side*15*Math.sin(i*Math.PI/30)]);
+        line(branch,fill,4);
+      }
+    }
+    if(name==='aorta') line([[264,110],[304,110]],'#102239',22);
+    line(path,low?'#d28599':'#ff9e93',bed?9:14);
+    line(path,fill,bed?7:10);
+    line(path.map(([x,y])=>[x-2,y-2]),'#ffffff36',1.5);
+  }
+  if (s.person==='blocked') {
+    line([[256,205],[255,231],[244,260],[228,279]],gold,3);
+    dot(253,236,6,gold,'#461124',2);
+  }
+  if(s.person==='narrow') for(const x of [271,281]) {
+    for(const side of [-1,1]) line([[x,337+side*8],[x,337+side*3]],gold,4);
+  }
+  const sides=[[T('Right','Kanan'),71],[T('Left','Kiri'),289]];
+  for(const [title,x] of sides) label(title,x,219,ink,'center',13);
+  // Keep the full circuit visible. A thin trail records the oxygen load already measured.
+  let previous;
+  for(let i=0;i<=Math.ceil(f*240);i++) {
+    const part=Math.min(f,i/240), sample=probe(s,part);
+    const point=along(route[sample.place],sample.along);
+    if(previous) line([previous,point],shade(sample.oxygen),5);
+    previous=point;
+  }
+  for(const [x,y,u,v] of [[31,285,31,261],[117,109,97,109],[285,132,285,151],[329,255,329,277],[199,337,179,337],[168,56,189,56]]) {
+    arrow(x,y,u,v,goldEdge,2);
+  }
+  const [x,y]=along(route[r.place],r.along);
+  dot(x,y,13,'#ffffff30',goldEdge,1);
+  dot(x,y,8,shade(r.oxygen),'#ffffff',2.5);
+  dot(x-2,y-3,2,'#ffdfd6');
+  ctx.restore();
 }
 
 export function mount(root) {
@@ -49,7 +97,7 @@ export function mount(root) {
     fields: [choice('person', L('Person', 'Orang'), PERSONS), { ...choice('doing', L('Doing', 'Kegiatan'), { rest: L('resting', 'istirahat'), run: L('running', 'berlari') }), visible: (s) => s.person === 'healthy' }],
     timeline: { seconds: 20, initial: 0, keep: ['person', 'doing'], label: L('Way of the drop', 'Perjalanan tetes darah') },
     describe: (s, r) => [[T('The drop is in: ', 'Tetes berada di: ') + say(NAMES[r.place]), mint], [T('Pressure: ', 'Tekanan: ') + pressure(r.pressure) + ' mmHg', gold], [T('Oxygen load: ', 'Muatan oksigen: ') + whole(r.oxygen) + '%', rose], [T('Blood flow here: ', 'Aliran darah di sini: ') + fmt(r.flow, 1) + ' L/' + T('min', 'menit'), blue], [T('Pulse: ', 'Denyut: ') + r.pulse + '/' + T('min', 'menit'), ink]],
-    note: L('A probe travels with one drop of blood. Two pressures are the highest and the lowest during one beat. The oxygen load is the share of the haemoglobin that carries oxygen. The values are typical, not those of one person. Blood is never blue: it is dark red with little oxygen.', 'Sebuah alat ukur ikut dengan satu tetes darah. Dua angka tekanan adalah yang tertinggi dan terendah dalam satu denyut. Muatan oksigen adalah bagian hemoglobin yang membawa oksigen. Nilainya umum, bukan milik satu orang. Darah tidak pernah biru: darah miskin oksigen berwarna merah tua.'),
+    note: L('Follow the white ring around one drop. The heart faces you. Arrows show flow, and valves open to show the path of the drop across many beats. Two pressures are the highest and the lowest during one beat. The oxygen load is the share of the haemoglobin that carries oxygen. The values are typical, not those of one person. Blood is never blue: it is dark red with little oxygen.', 'Ikuti cincin putih pada satu tetes darah. Jantung menghadap kamu. Panah menunjukkan arah aliran dan katup terbuka untuk memperlihatkan jalur tetes selama banyak denyut. Dua angka tekanan adalah yang tertinggi dan terendah dalam satu denyut. Muatan oksigen adalah bagian hemoglobin yang membawa oksigen. Nilainya umum, bukan milik satu orang. Darah tidak pernah biru: darah miskin oksigen berwarna merah tua.'),
     lab: {
       title: L('Travelling with a drop of blood', 'Ikut dengan setetes darah'),
       predict: L('How many times does a drop pass through the heart before it is back where it started? Where will its oxygen load change?', 'Berapa kali setetes darah melewati jantung sebelum kembali ke tempat semula? Di mana muatan oksigennya berubah?'),

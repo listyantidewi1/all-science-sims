@@ -3,8 +3,8 @@ export default {
   subject: 'biology',
   title: { en: 'ECG / Heart Rhythm', id: 'EKG / Irama Jantung' },
   description: {
-    en: 'A schematic heart, plus a live electrocardiogram trace. Slide the heart rate from a deep sleep 50 bpm to a sprint 180 bpm, and watch the P-QRS-T waves march faster across the screen.',
-    id: 'Diagram skema jantung, plus rekaman EKG langsung. Geser denyut jantung dari tidur nyenyak 50 bpm hingga sprint 180 bpm, dan amati gelombang P-QRS-T berjalan lebih cepat di layar.',
+    en: 'Step through P, QRS and T on a heart diagram. Compare six seconds of rhythm at rest and during a sprint, then try a missed beat.',
+    id: 'Ikuti P, QRS, dan T pada diagram jantung. Bandingkan irama selama enam detik saat istirahat dan berlari cepat, lalu coba satu denyut yang terlewat.',
   },
   details: () => import('./details.js'),
   topics: ['physiology', 'heart'],
