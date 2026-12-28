@@ -87,7 +87,7 @@ export const SAMPLES = {
     cobaltHex: '#06b6d4',
     colorName: { en: 'Vivid blue-green', id: 'Biru kehijauan cerah' },
     cobaltColorName: { en: 'Bright cyan-blue', id: 'Biru sian terang' },
-    lines: [{ nm: 510, rel: 1.0 }, { nm: 522, rel: 0.85 }, { nm: 485, rel: 0.65 }],
+    lines: [{ nm: 511, rel: 1.0 }, { nm: 522, rel: 0.85 }, { nm: 515, rel: 0.65 }],
   },
   NaK: {
     name: { en: 'Mixture: NaCl + KCl (try Cobalt glass!)', id: 'Campuran: NaCl + KCl (coba kaca kobalt!)' },
@@ -110,7 +110,7 @@ export const SAMPLES = {
     cobaltHex: '#06b6d4',
     colorName: { en: 'Vivid blue-green', id: 'Biru kehijauan cerah' },
     cobaltColorName: { en: 'Bright cyan-blue', id: 'Biru sian terang' },
-    lines: [{ nm: 510, rel: 1.0 }, { nm: 522, rel: 0.85 }, { nm: 485, rel: 0.65 }],
+    lines: [{ nm: 511, rel: 1.0 }, { nm: 522, rel: 0.85 }, { nm: 515, rel: 0.65 }],
     mystery: true,
   },
   M2: {

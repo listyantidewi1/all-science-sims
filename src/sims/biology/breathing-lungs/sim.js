@@ -7,44 +7,156 @@ const say = (v) => T(v.en, v.id), whole = (v) => fmt(v, 0), signed = (v) => { co
 
 /** The jar with its two balloons. The sheet hangs down as far as it is pulled. */
 const jarPlace = (w, h) => { const wide = w < 480 ? w * 0.56 : w * 0.4, x = w < 480 ? w * 0.06 : w * 0.14; return { x, wide, top: h * 0.2, bottom: h * 0.74, deep: h * 0.18, middle: x + wide / 2 }; };
-function jar({ ctx, w, h, line, arrow, dot, box, label }, s, r) {
-  const { x, wide, top, bottom, deep, middle } = jarPlace(w, h), low = bottom + deep * s.sheet / 40;
-  ctx.beginPath(); ctx.moveTo(x, bottom); ctx.quadraticCurveTo(middle, 2 * low - bottom, x + wide, bottom); ctx.fillStyle = 'rgba(109,218,255,0.12)'; ctx.fill(); ctx.fillRect(x, top, wide, bottom - top);
-  line([[x, bottom], [x, top], [middle - 9, top]], '#cfe6f5', 4); line([[middle + 9, top], [x + wide, top], [x + wide, bottom]], '#cfe6f5', 4);
-  const fork = top + (bottom - top) * 0.2, arm = wide * 0.22, round = Math.min(wide * 0.1 + wide * 0.075 * r.entered / 200, wide * 0.2), tie = top + (bottom - top) * 0.36;
-  line([[middle, top - h * 0.1], [middle, fork], [middle - arm, tie]], faint, 9); line([[middle, fork], [middle + arm, tie]], faint, 9);
-  for (const side of [-1, 1]) { ctx.beginPath(); ctx.ellipse(middle + side * arm, tie + round * 1.25, round, round * 1.3, 0, 0, 2 * Math.PI); ctx.fillStyle = '#f58a97'; ctx.fill(); }
-  if (s.tube === 'closed') { line([[middle - 12, top - h * 0.1], [middle + 12, top - h * 0.1]], rose, 7); label(T('closed', 'tertutup'), middle + 18, top - h * 0.1, rose, 'left', 14); }
-  else label(T('open', 'terbuka'), middle + 14, top - h * 0.1, mint, 'left', 14);
-  ctx.beginPath(); ctx.moveTo(x, bottom); ctx.quadraticCurveTo(middle, 2 * low - bottom, x + wide, bottom); ctx.strokeStyle = gold; ctx.lineWidth = 5; ctx.stroke(); dot(middle, low, 10, gold, '#0b1a2b', 2);
-  // The gauge hangs on the tube of the balloons; its needle is upright when the pressure equals that of the room.
-  const gx = w < 480 ? w * 0.81 : w * 0.77, gy = h * 0.46, size = w < 480 ? w * 0.14 : Math.min(w * 0.12, h * 0.2), turn = Math.max(-1, Math.min(1, r.pressure / 100)) * 1.25;
-  dot(gx, gy, size, '#0b1a2b', faint, 3); for (const k of [-1, -0.5, 0, 0.5, 1]) line([[gx + size * 0.75 * Math.sin(k * 1.25), gy - size * 0.75 * Math.cos(k * 1.25)], [gx + size * 0.92 * Math.sin(k * 1.25), gy - size * 0.92 * Math.cos(k * 1.25)]], faint, 2);
-  arrow(gx, gy, gx + size * 0.72 * Math.sin(turn), gy - size * 0.72 * Math.cos(turn), gold, 3); dot(gx, gy, 4, gold); label(T('pressure in', 'tekanan di'), gx, gy + size + 14, ink, 'center', 13); label(T('the balloons', 'dalam balon'), gx, gy + size + 30, ink, 'center', 13);
+function shine(ctx, x, y, radius, light, middle, dark) {
+  const g = ctx.createRadialGradient(x,y,0,x,y,radius);
+  g.addColorStop(0,light); g.addColorStop(.45,middle); g.addColorStop(1,dark);
+  return g;
 }
-function chest({ ctx, line, arrow, label }, r, tidal, x, y, w, h) {
-  const m = x + w / 2, swell = r.filled * tidal / 2000, half = w * (0.36 + 0.05 * swell), flat = h * (0.8 + 0.07 * swell), dome = h * (0.17 - 0.12 * swell);
-  ctx.beginPath(); ctx.moveTo(m - half, y + flat); ctx.bezierCurveTo(m - half * 1.12, y + h * 0.35, m - half * 0.7, y + h * 0.14, m, y + h * 0.13); ctx.bezierCurveTo(m + half * 0.7, y + h * 0.14, m + half * 1.12, y + h * 0.35, m + half, y + flat); ctx.fillStyle = '#1d3651'; ctx.fill();
-  line([[m, y - h * 0.02], [m, y + h * 0.3], [m - half * 0.35, y + h * 0.4]], faint, 8); line([[m, y + h * 0.3], [m + half * 0.35, y + h * 0.4]], faint, 8);
-  for (const side of [-1, 1]) { const inner = m + side * half * 0.1, outer = m + side * half * 0.86, low = y + flat - 6; ctx.beginPath(); ctx.moveTo(inner, y + h * 0.34); ctx.quadraticCurveTo(m + side * half * 0.35, y + h * 0.16, m + side * half * 0.66, y + h * 0.36); ctx.quadraticCurveTo(outer, y + h * 0.55, outer, low); ctx.quadraticCurveTo(m + side * half * 0.5, low - dome * 0.9, inner, low - dome); ctx.closePath(); ctx.fillStyle = 'rgba(245,138,151,0.8)'; ctx.fill(); }
-  ctx.beginPath(); ctx.moveTo(m - half, y + flat); ctx.quadraticCurveTo(m, y + flat - dome * 2, m + half, y + flat); ctx.strokeStyle = gold; ctx.lineWidth = 5; ctx.stroke(); label(T('diaphragm', 'diafragma'), m, y + flat + h * 0.09, gold, 'center', 13);
-  if (Math.abs(r.flow) > 0.02) { const long = h * 0.11, a = m + 16; if (r.flow > 0) arrow(a, y - h * 0.03, a, y - h * 0.03 + long, blue, 4); else arrow(a, y - h * 0.03 + long, a, y - h * 0.03, rose, 4); }
+
+function jar({ ctx, w, h, line, arrow, dot, box, label }, s, r) {
+  const { x, wide, top, bottom, deep, middle:m } = jarPlace(w,h);
+  const low = bottom + deep * s.sheet / 40, closed = s.tube === 'closed';
+  const fork = top + (bottom-top)*.22, arm = Math.min(wide*.225,h*.18), tie = top + (bottom-top)*.4;
+  const radius = Math.min(wide*.19,h*.122) * (.63 + .37*r.entered/200);
+  const wall = new Path2D();
+  wall.moveTo(x,bottom); wall.lineTo(x,top+32);
+  wall.quadraticCurveTo(x,top,x+35,top); wall.lineTo(x+wide-35,top);
+  wall.quadraticCurveTo(x+wide,top,x+wide,top+32); wall.lineTo(x+wide,bottom);
+  ctx.strokeStyle='#b7deef'; ctx.lineWidth=3; ctx.stroke(wall);
+  wall.quadraticCurveTo(m,2*low-bottom,x,bottom);
+  const glass = ctx.createLinearGradient(x,0,x+wide,0);
+  for (const [at,color] of [[0,'#95eaff55'],[.08,'#7ddcff20'],[.5,'#7dbbff08'],[.94,'#68cbfa25'],[1,'#acf6ff55']]) glass.addColorStop(at,color);
+  ctx.fillStyle=glass; ctx.fill(wall);
+  line([[x+10,top+36],[x+10,bottom-23]],'#e4fbff55',4);
+  line([[x+wide-10,top+55],[x+wide-10,top+100]],'#e4fbff66',3);
+  box(m-22,top-8,44,20,'#91604c',5);
+  box(m-24,top-10,48,6,'#dfa980',3);
+  const mouth = top*.42;
+  for(const [width,color] of [[15,'#c1ebfa'],[10,'#4d7293'],[5,'#132c45']]) {
+    line([[m,mouth],[m,fork]],color,width);
+    line([[m-arm,tie],[m-arm,tie-11],[m,fork],[m+arm,tie-11],[m+arm,tie]],color,width);
+  }
+  for(const side of [-1,1]) {
+    ctx.save(); ctx.translate(m+side*arm,tie);
+    const balloon = new Path2D();
+    balloon.moveTo(-6,-5);
+    balloon.bezierCurveTo(-7,8,-radius,6,-radius,radius*1.35);
+    balloon.bezierCurveTo(-radius,radius*2.92,radius,radius*2.92,radius,radius*1.35);
+    balloon.bezierCurveTo(radius,6,7,8,6,-5); balloon.closePath();
+    ctx.fillStyle=shine(ctx,-.35*radius,radius*.8,1.8*radius,'#ffe4da','#f57685','#92234a');
+    ctx.fill(balloon); ctx.strokeStyle='#ffb3ad'; ctx.lineWidth=1; ctx.stroke(balloon);
+    box(-10,-7,20,6,'#ff9c9d',3);
+    ctx.restore();
+  }
+  ctx.beginPath(); ctx.ellipse(m,mouth-5,7,3,0,0,Math.PI*2);
+  ctx.fillStyle='#061728'; ctx.fill(); ctx.strokeStyle='#c1ebfa'; ctx.lineWidth=1.5; ctx.stroke();
+  if(closed) line([[m-11,mouth-4],[m+11,mouth-4]],rose,10);
+  label(closed?T('closed','tertutup'):T('open','terbuka'),m+21,mouth,closed?rose:mint,'left',14);
+  ctx.beginPath(); ctx.moveTo(x,bottom); ctx.quadraticCurveTo(m,2*low-bottom,x+wide,bottom);
+  ctx.strokeStyle=gold; ctx.lineWidth=6; ctx.stroke();
+  dot(m,low,12,gold,'#112238',2);
+  for(const i of [-1,0,1]) line([[m-4,low+i*4],[m+4,low+i*4]],'#75421a',1.6);
+  if(!s.sheet) arrow(m,low+20,m,low+deep-6,gold,2);
+
+  // Differential gauge in hPa. Upright is room pressure.
+  const gx=w<480?w*.81:w*.77, gy=h*.46, size=Math.min(w*.14,h*.2);
+  const turn=r.pressure/100*1.25;
+  dot(gx,gy,size,'#142e47','#82a4bf',3);
+  dot(gx,gy,size-5,'#081728','#3e566b',1);
+  for(let k=-5;k<=5;k++) {
+    const at = d => [gx+size*d*Math.sin(k*.25),gy-size*d*Math.cos(k*.25)];
+    line([at(k%5?.76:.68),at(.86)],k%5?faint:ink,k%5?1.5:3);
+  }
+  label('0',gx,gy-size-14,ink,'center',13);
+  arrow(gx,gy,gx+size*.68*Math.sin(turn),gy-size*.68*Math.cos(turn),gold,3);
+  dot(gx,gy,4,gold);
+  label(signed(r.pressure),gx,gy+size*.35,gold,'center',13);
+  label('hPa',gx,gy+size*.64,faint,'center',11);
+  label(T('pressure in','tekanan di'),gx,gy+size+18,ink,'center',13);
+  label(T('the balloons','dalam balon'),gx,gy+size+34,ink,'center',13);
+}
+
+function chest({ctx,line,arrow,label}, r, tidal, x,y,w,h) {
+  const m=x+w/2, swell=r.filled*tidal/2000;
+  const half=Math.min(w*.48,h*.51)*(.9+.1*swell), flat=h*(.81+.08*swell);
+  const dome=h*(.17-.12*swell), base=u=>flat-dome*(1-u*u);
+  ctx.save(); ctx.translate(m,y);
+  for(const side of [-1,1]) {
+    ctx.save(); ctx.scale(side,1);
+    const lung=new Path2D();
+    lung.moveTo(half*.12,h*.34);
+    lung.bezierCurveTo(half*.1,h*.02,half*.84,h*.02,half*.98,flat-6);
+    lung.quadraticCurveTo(half*.55,flat-dome-6,half*.14,base(.14)-6);
+    // The cardiac notch is on the person's left (viewer's right).
+    lung.quadraticCurveTo(half*(side>0?.5:.03),h*.5,half*.12,h*.34);
+    ctx.fillStyle=shine(ctx,half*.48,h*.32,h*.6,'#ffb9a6','#ce5467','#672542');
+    ctx.fill(lung); ctx.strokeStyle='#ffa8a8'; ctx.lineWidth=1.3; ctx.stroke(lung);
+    for(let i=0;i<5;i++) {
+      const ry=h*(.19+i*.108);
+      ctx.beginPath(); ctx.moveTo(half*.06,ry+.04*h);
+      ctx.quadraticCurveTo(half*.95,ry-.18*h,half*1.04,ry+.09*h);
+      ctx.strokeStyle='#e1eaf32e'; ctx.lineWidth=h*.024; ctx.stroke();
+    }
+    const branch=(a,b,c,d,n)=>line([[a*half,b*h],[c*half,d*h]],'#ffedcf',n*h);
+    branch(0,.28,.43,.415,.037);
+    branch(.43,.415,.65,.59,.023);
+    for(const [a,b,c,d] of [[.34,.39,.45,.23],[.43,.415,.69,.395],[.54,.5,.42,.59],[.59,.54,.8,.52],[.65,.59,.78,.67]]) {
+      branch(a,b,c,d,.013); branch(c,d,c+.06,d-.055,.007);
+    }
+    ctx.restore();
+  }
+  line([[0,0],[0,h*.27]],'#e6ded4',h*.063);
+  for(let i=0;i<8;i++) line([[-h*.03,h*i*.033],[h*.03,h*i*.033]],'#7698ac',h*.009);
+  line(Array.from({length:41},(_,i)=>[(i/20-1)*half,base(i/20-1)]),gold,5);
+  label(T('diaphragm','diafragma'),0,flat+13,gold,'center',13);
+  if(Math.abs(r.flow)>.02) {
+    const a=h*.09, b=h*.115;
+    arrow(a,r.flow>0?0:b,a,r.flow>0?b:0,r.flow>0?blue:rose,3);
+  }
+  ctx.restore();
 }
 function trace({ line, dot, label }, id, r, x, y, w, h) {
   const X = (t) => x + w * t / SECONDS, Y = (v) => y + h * (5000 - v) / 3000;
   for (let v = 2000; v <= 5000; v += 500) { line([[x, Y(v)], [x + w, Y(v)]], v % 1000 ? 'rgba(41,65,94,0.6)' : grid, 1); if (v % 1000 === 0) label(whole(v), x - 5, Y(v), faint, 'right', 12); }
-  for (let t = 0; t <= SECONDS; t += 5) { line([[X(t), y], [X(t), y + h]], grid, 1); if (t % 10 === 0) label(String(t), X(t), y + h + 11, faint, 'center', 12); }
-  label(T('air in the lungs (mL)', 'udara di paru-paru (mL)'), x, y - 12, faint, 'left', 13); label('s', x + w, y + h + 11, faint, 'right', 12);
+  for (let t = 0; t <= SECONDS; t += 5) { line([[X(t), y], [X(t), y + h]], grid, 1); if (t % 10 === 0) label(t === SECONDS ? t+' s' : String(t), X(t), y + h + 11, faint, t === SECONDS ? 'right' : 'center', 12); }
+  label(T('air in the lungs (mL)', 'udara di paru-paru (mL)'), x, y - 12, faint, 'left', 13);
   const points = []; for (let t = 0; t < r.t; t += 0.05) points.push([X(t), Y(breathe(id, t).volume)]); points.push([X(r.t), Y(r.volume)]); line(points, gold, 2.5); dot(X(r.t), Y(r.volume), 5, gold);
 }
-function sac({ ctx, w, h, dot, label, line }, way, r) {
-  const x = w * 0.06, wide = w * 0.88, y = h * 0.66, thick = h * 0.17, m = w / 2;
-  ctx.beginPath(); ctx.ellipse(m, h * 0.33, w * 0.4, h * 0.21, 0, 0, 2 * Math.PI); ctx.fillStyle = 'rgba(255,212,121,0.14)'; ctx.fill(); ctx.strokeStyle = gold; ctx.lineWidth = 3; ctx.stroke(); label(T('air sac', 'alveolus'), m, h * 0.2, gold, 'center', 15);
-  const shade = ctx.createLinearGradient(x, 0, x + wide, 0); shade.addColorStop(0, '#6b1722'); shade.addColorStop(0.35, '#d3323f'); shade.addColorStop(1, '#e0424e'); ctx.fillStyle = shade; ctx.beginPath(); ctx.roundRect(x, y - thick / 2, wide, thick, thick / 2); ctx.fill();
-  for (let i = 0; i < 12; i++) { dot(m + w * 0.32 * (((i * 0.618) % 1) * 2 - 1), h * (0.28 + 0.15 * ((i * 0.755) % 1)), 4, i % 4 ? blue : '#d8dee8'); }
-  const u = x + thick / 2 + (wide - thick) * way; dot(u, y, thick * 0.42, 'rgba(255,255,255,0.12)', ink, 3); line([[u, y + thick * 0.45], [u, y + thick * 0.95]], ink, 2);
-  label(T('from the heart', 'dari jantung'), x, y + thick * 0.95, faint, 'left', 13); label(T('back to the heart', 'kembali ke jantung'), x + wide, y + thick * 0.95, faint, 'right', 13);
-  dot(w * 0.12, h * 0.94, 5, blue); label(T('oxygen', 'oksigen'), w * 0.12 + 10, h * 0.94, ink, 'left', 13); dot(w * 0.45, h * 0.94, 5, '#d8dee8'); label(T('carbon dioxide', 'karbon dioksida'), w * 0.45 + 10, h * 0.94, ink, 'left', 13);
+function sac({ctx,w,h,dot,label,line,arrow}, way, r) {
+  const m=w/2, start=Math.max(w*.09,h*.09+4), span=w-2*start, height=u=>h*(.66-.31*(u-.5)**2);
+  const wall = new Path2D();
+  wall.moveTo(m-w*.075,h*.04);
+  wall.bezierCurveTo(m-w*.075,h*.22,start,h*.08,start,height(0)-h*.1);
+  for(let i=0;i<=50;i++) wall.lineTo(start+span*i/50,height(i/50)-h*.1);
+  wall.bezierCurveTo(w-start,h*.08,m+w*.075,h*.22,m+w*.075,h*.04);
+  ctx.fillStyle=shine(ctx,m,h*.36,w*.51,'#583e37','#453541','#251e31');
+  ctx.fill(wall); ctx.strokeStyle='#ffa695'; ctx.lineWidth=5; ctx.stroke(wall);
+  label(T('air sac','alveolus'),m,h*.24,gold);
+  const tube = Array.from({length:51},(_,i)=>[start+span*i/50,height(i/50)]);
+  line(tube,'#ff9d9a',h*.18);
+  const blood=ctx.createLinearGradient(start,0,start+span,0);
+  blood.addColorStop(0,'#50142b'); blood.addColorStop(.35,'#b02837'); blood.addColorStop(1,'#cb3042');
+  line(tube,blood,h*.16);
+  const rx=Math.min(w*.033,h*.042);
+  function cell(u, fraction, offset) {
+    ctx.save(); ctx.translate(start+span*u,height(u)+offset); ctx.rotate(.42*Math.sin(u*30));
+    ctx.beginPath(); ctx.ellipse(0,0,rx,.66*rx,0,0,Math.PI*2);
+    ctx.fillStyle=shine(ctx,0,0,rx,'#942238','rgb('+Math.round(170+80*fraction)+',77,75)','#75142d');
+    ctx.fill(); ctx.strokeStyle='#ffafa1'; ctx.lineWidth=1; ctx.stroke(); ctx.restore();
+  }
+  for(let i=0;i<=10;i++) cell(i/10,exchange(i/10).done,(i%2?1:-1)*h*.038);
+  const u=start+span*way;
+  dot(u,height(way),rx+5,'#381527',ink,2); cell(way,r.done,0);
+  for(const [a,gas,color] of [[.31,'O₂',blue],[.69,'CO₂',ink]]) {
+    const x=start+span*a, y=height(a);
+    label(gas,x,h*.33,color);
+    arrow(x,a<.5?h*.38:y-h*.065,x,a<.5?y-h*.065:h*.38,color,3);
+  }
+  arrow(start,h*.79,w-start,h*.79,faint,2);
+  label(T('from the heart','dari jantung'),start,h*.84,faint,'left',13);
+  label(T('back to the heart','kembali ke jantung'),w-start,h*.84,faint,'right',13);
+  label(T('O₂ oxygen','O₂ oksigen'),w*.23,h*.94,blue,'center',13);
+  label(T('CO₂ carbon dioxide','CO₂ karbon dioksida'),w*.66,h*.94,ink,'center',13);
 }
 
 export function mount(root) {

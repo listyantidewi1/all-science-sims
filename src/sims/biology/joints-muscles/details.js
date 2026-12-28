@@ -13,13 +13,13 @@ export default {
   },
   tryThis: {
     en: [
-      'Drag the hand upward (flexion) and downward (extension) while watching the biceps bulge and contract as the triceps thins and relaxes.',
+      'Drag the hand up (flexion) and down (extension). At each angle, compare the shape of the biceps with the force needed to hold the load.',
       'Hold a 2 kg load horizontally at 90° and look at the biceps force readout (~200 N — nearly 10× the weight of the dumbbell!).',
       'Switch View mode through Hinge, Ball-and-socket, Pivot, and Saddle and click Animate to compare their motion.',
       'Record 5 loads in the Arm Lever Lab and notice the straight linear slope of Biceps force versus Load weight.',
     ],
     id: [
-      'Seret tangan ke atas (fleksi) dan ke bawah (ekstensi) sambil melihat bisep menggembung berkontraksi saat trisep menipis berelaksasi.',
+      'Seret tangan ke atas (fleksi) dan ke bawah (ekstensi). Pada tiap sudut, bandingkan bentuk bisep dengan gaya yang kamu butuhkan untuk menahan beban.',
       'Tahan beban 2 kg mendatar pada sudut 90° lalu lihat pembacaan gaya bisep (~200 N — hampir 10× berat barbelnya!).',
       'Ubah Mode tampilan ke Sendi engsel, Peluru, Putar, dan Pelana lalu tekan Gerakkan untuk membandingkan arah geraknya.',
       'Catat 5 nilai beban di Lab Pengungkit Lengan dan amati garis lurus Gaya bisep terhadap Berat beban.',
@@ -29,13 +29,13 @@ export default {
     background: {
       en: [
         'Bones provide a rigid framework and anchor points, joints allow bones to pivot smoothly, and skeletal muscles supply the pulling force that creates movement. A fundamental rule of muscle physiology is that muscles can only contract (pull) — they can never push a bone back. For that reason, muscles around movable joints are arranged in antagonistic pairs.',
-        'At the elbow hinge joint, the biceps brachii sits along the front of the humerus and pulls on the radius to bend (flex) the arm upward. The triceps brachii sits along the back of the humerus and pulls on the ulna to straighten (extend) the arm. Whenever the biceps contracts, the triceps relaxes, and vice versa.',
-        'Mechanically, the forearm is a Class 3 lever: the elbow joint is the fulcrum, the biceps tendon pulls near the elbow (about 4.5 cm away), and the load rests in the hand (about 34 cm away). Because the effort arm is much shorter than the load arm, the biceps must pull with roughly 7 to 10 times the load’s weight — a deliberate trade-off that gives your hand huge speed and a wide range of reach from a tiny muscle contraction.',
+        'At the elbow hinge joint, the biceps brachii sits along the front of the humerus and pulls on the radius to bend (flex) the arm upward. The triceps brachii sits along the back of the humerus and pulls on the ulna to straighten (extend) the arm. Their pulls oppose each other. Both can be active to steady the joint. The model calculates the biceps force needed to hold each pose with no triceps pull.',
+        'Mechanically, the forearm is a Class 3 lever: the elbow joint is the fulcrum, the biceps tendon pulls near the elbow (about 4.5 cm away), and the load rests in the hand (about 34 cm away). Because the effort arm is much shorter than the load arm, the biceps must pull with roughly 7 to 10 times the weight of a 2–8 kg load at 90° — a deliberate trade-off that gives your hand huge speed and a wide range of reach from a tiny muscle contraction.',
       ],
       id: [
         'Tulang memberikan kerangka kaku dan titik tambatan, sendi memungkinkan tulang bergerak halus, dan otot rangka menghasilkan gaya tarik untuk menggerakkan tubuh. Aturan dasar fisiologi otot adalah otot hanya mampu berkontraksi (menarik) — otot tidak pernah bisa mendorong tulang kembali. Karena itu, otot di sekitar sendi gerak selalu bekerja berpasangan secara antagonis.',
-        'Pada sendi engsel siku, otot bisep berada di sisi depan tulang lengan atas (humerus) dan menarik tulang pengumpil (radius) untuk menekuk (fleksi) lengan ke atas. Otot trisep berada di sisi belakang humerus dan menarik tulang hasta (ulna) untuk meluruskan (ekstensi) lengan. Setiap kali bisep berkontraksi, trisep berelaksasi, dan sebaliknya.',
-        'Secara mekanis, lengan bawah adalah pengungkit golongan III: sendi siku adalah titik tumpu, tendon bisep menarik sangat dekat dari siku (sekitar 4,5 cm), sedangkan beban berada di tangan (sekitar 34 cm). Karena lengan kuasa jauh lebih pendek daripada lengan beban, otot bisep harus menarik sekitar 7 sampai 10 kali berat beban — pertukaran cerdas yang memberi tangan kecepatan tinggi dan jangkauan gerak luas hanya dari sedikit pemendekan otot.',
+        'Pada sendi engsel siku, otot bisep berada di sisi depan tulang lengan atas (humerus) dan menarik tulang pengumpil (radius) untuk menekuk (fleksi) lengan ke atas. Otot trisep berada di sisi belakang humerus dan menarik tulang hasta (ulna) untuk meluruskan (ekstensi) lengan. Tarikan keduanya berlawanan. Keduanya bisa aktif bersama untuk menstabilkan sendi. Model ini menghitung gaya bisep untuk menahan setiap posisi tanpa tarikan trisep.',
+        'Secara mekanis, lengan bawah adalah pengungkit golongan III: sendi siku adalah titik tumpu, tendon bisep menarik sangat dekat dari siku (sekitar 4,5 cm), sedangkan beban berada di tangan (sekitar 34 cm). Karena lengan kuasa jauh lebih pendek daripada lengan beban, otot bisep harus menarik sekitar 7 sampai 10 kali berat beban 2–8 kg pada sudut 90° — pertukaran cerdas yang memberi tangan kecepatan tinggi dan jangkauan gerak luas hanya dari sedikit pemendekan otot.',
       ],
     },
     keyIdeas: {
@@ -54,14 +54,14 @@ export default {
     },
     vocabulary: {
       en: [
-        ['Antagonistic muscles', 'A pair of muscles that produce opposite movements at a joint — when one contracts, the other relaxes.'],
+        ['Antagonistic muscles', 'A pair of muscles that produce opposite movements at a joint. Both can help to stabilise the joint.'],
         ['Tendon', 'Tough fibrous connective tissue that attaches skeletal muscle to bone.'],
         ['Hinge joint', 'A joint such as the elbow or knee that permits bending and straightening along a single plane.'],
         ['Ball-and-socket joint', 'A joint such as the shoulder or hip allowing movement in every direction plus rotation.'],
         ['Class 3 lever', 'A lever with the effort force placed between the fulcrum and the load, prioritizing speed and reach.'],
       ],
       id: [
-        ['Otot antagonis', 'Sepasang otot yang menghasilkan gerak berlawanan pada satu sendi — saat satu berkontraksi, pasangannya berelaksasi.'],
+        ['Otot antagonis', 'Sepasang otot yang menghasilkan gerak berlawanan pada satu sendi. Keduanya bisa membantu menstabilkan sendi.'],
         ['Tendon', 'Jaringan ikat fibrosa kuat yang menghubungkan ujung otot rangka ke tulang.'],
         ['Sendi engsel', 'Sendi seperti siku dan lutut yang memungkinkan gerak menekuk dan meluruskan pada satu arah.'],
         ['Sendi peluru', 'Sendi seperti bahu dan pinggul yang memungkinkan gerak bebas ke segala arah sekaligus berputar.'],
@@ -70,12 +70,12 @@ export default {
     },
     misconceptions: {
       en: [
-        ['"The biceps contracts to bend the arm and pushes to straighten it."', 'Muscles can only pull. Straightening the arm requires the opposite muscle — the triceps on the back of the arm — to contract while the biceps relaxes.'],
+        ['"The biceps contracts to bend the arm and pushes to straighten it."', 'Muscles can only pull. The triceps can straighten the arm. When gravity lowers a weight, the biceps can stay active to slow it down.'],
         ['"Holding a 2 kg weight requires only about 20 N of muscle force."', 'Because the biceps inserts only ~4.5 cm from the elbow while the hand is ~34 cm away, the biceps must exert roughly 200 N (including the forearm’s own weight).'],
         ['"Cartilage and bones grind directly together inside a joint."', 'Smooth articular cartilage and lubricating synovial fluid separate the bones inside healthy movable joints to minimize friction.'],
       ],
       id: [
-        ['"Otot bisep berkontraksi untuk menekuk lengan lalu mendorong untuk meluruskannya."', 'Otot tidak pernah bisa mendorong. Meluruskan lengan dilakukan oleh kontraksi otot lawan — yaitu trisep di belakang lengan — sementara bisep berelaksasi.'],
+        ['"Otot bisep berkontraksi untuk menekuk lengan lalu mendorong untuk meluruskannya."', 'Otot tidak pernah bisa mendorong. Trisep dapat meluruskan lengan. Saat gravitasi menurunkan beban, bisep dapat tetap aktif untuk memperlambat gerakan.'],
         ['"Menahan beban 2 kg hanya memerlukan gaya otot sekitar 20 N."', 'Karena tendon bisep menempel hanya ~4,5 cm dari siku sementara tangan berjarak ~34 cm, bisep harus menarik sekitar 200 N (termasuk berat lengan bawah sendiri).'],
         ['"Ujung tulang saling bergesekan langsung di dalam sendi."', 'Tulang rawan sendi yang licin dan cairan sinovial melapisi ujung tulang pada sendi sehat untuk mengurangi gesekan.'],
       ],
@@ -96,12 +96,12 @@ export default {
       en: [
         { q: 'Why do humans need BOTH a biceps and a triceps on the upper arm?', a: 'Because skeletal muscle fibers can only generate pulling tension when they contract. One muscle (biceps) pulls the forearm up, and a separate muscle on the opposite side (triceps) pulls it back down.' },
         { q: 'Why is the elbow a hinge joint while the shoulder is a ball-and-socket joint?', a: 'The shoulder needs 360° reach to aim the entire arm in any direction, whereas the elbow needs strong, stable bending power in a single plane.' },
-        { q: 'What happens to the required biceps force when you hold a heavy book at 90° versus letting your arm hang near 165°?', a: 'At 90° the horizontal lever arm of gravity is at its maximum (sin 90° = 1), requiring much more biceps torque than when the arm hangs nearly vertically.' },
+        { q: 'What happens to the required biceps force when you hold a heavy book at 90° versus letting your arm hang near 165°?', a: 'At 90° the horizontal lever arm of gravity is at its maximum (sin 90° = 1), so gravity produces much more torque. Biceps force increases less because its moment arm also grows.' },
       ],
       id: [
         { q: 'Mengapa manusia membutuhkan otot bisep SEKALIGUS trisep pada lengan atas?', a: 'Karena serabut otot rangka hanya bisa menghasilkan gaya tarik saat berkontraksi. Bisep menarik lengan bawah naik, sedangkan otot terpisah di sisi belakang (trisep) menariknya lurus kembali.' },
         { q: 'Mengapa siku berbentuk sendi engsel sedangkan bahu berbentuk sendi peluru?', a: 'Bahu membutuhkan jangkauan gerak ke segala arah untuk mengarahkan seluruh lengan, sementara siku memerlukan kestabilan dan kekuatan menekuk pada satu bidang.' },
-        { q: 'Bagaimana perbedaan gaya otot bisep saat menahan buku berat pada sudut 90° dibanding saat lengan menggantung di 165°?', a: 'Pada sudut 90° lengan torsi gravitasi mencapai maksimum (sin 90° = 1), sehingga membutuhkan gaya bisep jauh lebih besar dibanding saat lengan hampir lurus ke bawah.' },
+        { q: 'Bagaimana perbedaan gaya otot bisep saat menahan buku berat pada sudut 90° dibanding saat lengan menggantung di 165°?', a: 'Pada sudut 90° lengan torsi gravitasi mencapai maksimum (sin 90° = 1), sehingga torsi gravitasi jauh lebih besar. Kenaikan gaya bisep lebih kecil karena lengan gayanya juga bertambah.' },
       ],
     },
     quiz: {
@@ -109,7 +109,7 @@ export default {
         {
           q: 'When you bend your elbow to lift a glass of water to your mouth, what are the biceps and triceps doing?',
           options: [
-            { text: 'Biceps contracts and triceps relaxes', right: true, why: 'The biceps pulls the radius upward while its antagonist, the triceps, relaxes to let the arm bend.' },
+            { text: 'Biceps pulls to flex the elbow', right: true, why: 'The biceps pulls on the radius to bend the elbow against gravity.' },
             { text: 'Biceps relaxes and triceps contracts', why: 'That extends (straightens) the arm rather than flexing it.' },
             { text: 'Both muscles push against the humerus', why: 'Muscles never push; they only pull by contracting.' },
             { text: 'Both muscles relax completely', why: 'Holding and lifting weight against gravity requires active biceps contraction.' },
@@ -137,7 +137,7 @@ export default {
         {
           q: 'Saat kamu menekuk siku untuk mengangkat segelas air ke mulut, apa yang dilakukan otot bisep dan trisep?',
           options: [
-            { text: 'Bisep berkontraksi dan trisep berelaksasi', right: true, why: 'Bisep menarik tulang lengan bawah ke atas sementara pasangannya, trisep, berelaksasi agar lengan bisa menekuk.' },
+            { text: 'Bisep menarik untuk menekuk siku', right: true, why: 'Bisep menarik tulang lengan bawah ke atas untuk menekuk siku.' },
             { text: 'Bisep berelaksasi dan trisep berkontraksi', why: 'Gerakan tersebut justru meluruskan (ekstensi) lengan.' },
             { text: 'Kedua otot mendorong tulang lengan atas', why: 'Otot tidak pernah mendorong; otot hanya dapat menarik saat berkontraksi.' },
             { text: 'Kedua otot berelaksasi penuh', why: 'Mengangkat gelas melawan gravitasi memerlukan kontraksi aktif otot bisep.' },
@@ -171,7 +171,7 @@ export default {
         after: 'Cycle through the four joint modes and challenge students to name a real body part and a daily activity for each joint.',
         answers: 'At 90°: 0 kg → ~52 N (forearm weight alone); 2 kg → ~201 N; 4 kg → ~350 N; 6 kg → ~499 N; 8 kg → ~648 N.',
         listen: 'Watch for students thinking muscles push bones back out — ask them to feel the back of their upper arm while pushing down on a desk to feel the triceps tighten.',
-        oneDevice: 'Drag the hand on the projected screen to 45°, 90°, and 155° while the class calls out which muscle is contracting and reads the biceps force aloud.',
+        oneDevice: 'Drag the hand on the projected screen to 45°, 90°, and 155° and have the class compare torque with biceps force. Can they tell which one peaks at 90°?',
       },
       id: {
         goal: 'Siswa menghubungkan struktur anatomi (otot antagonis dan jenis sendi gerak) dengan mekanika kuantitatif pengungkit golongan III.',
@@ -181,7 +181,7 @@ export default {
         after: 'Tampilkan keempat mode jenis sendi lalu tantang siswa menyebutkan contoh bagian tubuh dan aktivitas sehari-hari untuk masing-masing sendi.',
         answers: 'Pada 90°: 0 kg → ~52 N (hanya berat lengan); 2 kg → ~201 N; 4 kg → ~350 N; 6 kg → ~499 N; 8 kg → ~648 N.',
         listen: 'Cermati siswa yang mengira otot bisa mendorong tulang — ajak mereka meraba bagian belakang lengan atas saat menekan meja ke bawah untuk merasakan trisep menegang.',
-        oneDevice: 'Seret tangan di layar proyektor ke sudut 45°, 90°, dan 155° sementara kelas menyebutkan otot mana yang berkontraksi dan membacakan gaya bisepnya.',
+        oneDevice: 'Seret tangan di layar proyektor ke sudut 45°, 90°, dan 155° dan ajak kelas membandingkan torsi dengan gaya bisep. Besaran mana yang mencapai maksimum pada 90°?',
       },
     },
     figure: {
@@ -200,7 +200,7 @@ export default {
   <line x1="312" y1="128" x2="312" y2="160" stroke="#38bdf8" stroke-width="3"/>
   <polygon points="312,160 307,150 317,150" fill="#38bdf8"/>
   <text x="190" y="64" fill="#fda4af" font-family="system-ui,sans-serif" font-size="11.5" font-weight="700">${isId ? 'Bisep (kontraksi)' : 'Biceps (contracts)'}</text>
-  <text x="108" y="72" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="11" text-anchor="end">${isId ? 'Trisep (relaksasi)' : 'Triceps (relaxes)'}</text>
+  <text x="108" y="72" fill="#cbd5e1" font-family="system-ui,sans-serif" font-size="11" text-anchor="end">${isId ? 'Trisep' : 'Triceps'}</text>
   <text x="140" y="142" fill="#7dd3fc" font-family="system-ui,sans-serif" font-size="11" text-anchor="middle">${isId ? 'Tumpu (Siku)' : 'Fulcrum (Elbow)'}</text>
   <text x="336" y="146" fill="#38bdf8" font-family="system-ui,sans-serif" font-size="11.5" font-weight="700">${isId ? 'Beban (W)' : 'Load (W)'}</text>
   <text x="355" y="40" fill="#fde047" font-family="system-ui,sans-serif" font-size="11.5" font-weight="700" text-anchor="middle">${isId ? 'Pengungkit Gol. III' : 'Class 3 Lever'}</text>

@@ -15,6 +15,19 @@ These are canvas captures from Indonesian pages at 360 CSS pixels, with reduced 
 | Titration | With HCl, add 25 mL of base and switch from the meter to an indicator. | The meter reads pH 7. The burette reads 25 mL delivered and the flask contains 50 mL total. The indicator gives a named colour only. The glass and suspended drop are illustrative. |
 | Tsunami Wave Shoaling | Hold deep depth at 4,000 m, period at 15 min and initial height at 1 m. Move the sensor from 10 to 295 km. | Speed falls and the height ratio increases. Compare the two bars, which share a scale. The simplified profile compresses depth and magnifies surface displacement. It cannot forecast flooding or guide evacuation timing. |
 
+## Second set of comparisons
+
+![Indonesian phone views before and after the second visual update](visual-batch-2.jpg)
+
+The four pairs use the same 360 px setup as the pilots. The elbow angle describes a pose. The pressure gauge reads a settled pressure difference. The spectrum and the moving charge markers are schematic.
+
+| Lesson | Try this | What to check |
+| --- | --- | --- |
+| Joints and Muscles | Hold 2 kg at 90° and then at 170°. Try zero load. | The torque changes more than the biceps force because the tendon moment arm also shrinks. The forearm still has weight. Arrows indicate direction only. |
+| Breathing and Lungs | Pull the sheet 40 mm with the tube open, then closed. Try a running breath and follow blood past the air sac. | Compare 200 mL of incoming air with none. Look for the diaphragm moving down during inhalation. Oxygen enters blood and carbon dioxide leaves it. |
+| Flame Test | Pause with copper selected. Compare Mystery 1, then the sodium and potassium mixture with and without cobalt glass. | The three copper labels have separate leaders. Filtering the mixture suppresses 589 nm and exposes the 404 nm feature. Marker heights and colours are illustrative. |
+| Galvanic Cell | Reverse zinc and copper. Switch between meter and motor. Try identical solutions of the same metal. | The meter leads stay fixed. Under load, electrons leave the metal that loses mass. Negative ions move towards that half-cell. A motor below threshold stays still. |
+
 ## Choose the representation
 
 - **Environments.** Give the learner stable landmarks. Keep terrain and weather subordinate to the process being measured. Water Cycle is a reference for layered scenery.
@@ -46,9 +59,12 @@ AUDIT_MODES=1 node scripts/audit-phone.mjs cardiac-cycle projectile-motion titra
 npx playwright test tests/visual-pilots.spec.js
 ```
 
-For the next small batch inspect Joints and Muscles, Flame Test, Galvanic Cell and Breathing Lungs. Keep the balloon jar as a physical model when considering how to show the link to human breathing. Review the seven baseline edge warnings at full size before moving labels.
+For the second set use `joints-muscles breathing-lungs flame-test galvanic-cell` as the arguments to both audit scripts and run `npx playwright test tests/visual-batch-2.spec.js`. Review any edge warnings on the rendered page before moving labels. Keep the CSV as the original baseline.
 
 ## Model references
+
+- [NIST copper lines](https://physics.nist.gov/PhysRefData/Handbook/Tables/coppertable2_a.htm) and [potassium lines](https://physics.nist.gov/PhysRefData/Handbook/Tables/potassiumtable2_a.htm). For copper the selected neutral atom wavelengths are rounded to whole nanometres. The lesson only shows a subset of visible lines.
+- [Galvanic cells](https://openstax.org/books/chemistry-2e/pages/17-2-galvanic-cells) for charge paths, [control of muscle tension](https://openstax.org/books/anatomy-and-physiology-2e/pages/10-4-nervous-system-control-of-muscle-tension) for static holds and [NHLBI lung function](https://www.nhlbi.nih.gov/health/lungs/breathing-benefits) for the diaphragm and gas exchange.
 
 - [Pressure–volume loops and cardiac physiology](https://pmc.ncbi.nlm.nih.gov/articles/PMC10813445/). The phase order guides the drawing. Timings and pressure scaling are simplified teaching assumptions.
 - [NOAA tsunami overview](https://oceanservice.noaa.gov/facts/tsunami.html), [BMKG education](https://www.bmkg.go.id/en/gempabumi/mitigasi/edukasi-gempabumi-tsunami) and [NWS tsunami safety](https://www.weather.gov/safety/tsunami-during). Classroom travel time must never imply a safe waiting period.
