@@ -4,24 +4,24 @@ export default {
   objectives: {
     en: [
       'Identify the four phases: filling, isovolumetric contraction, ejection, isovolumetric relaxation.',
-      'Recognize the lub-dub heart sounds (S1 = AV close, S2 = aortic close).',
+      'Identify when the mitral and aortic valves open and close.',
       'Trace the pressure-volume loop and read stroke volume from its width.',
     ],
     id: [
       'Mengidentifikasi empat fase: pengisian, kontraksi isovolumetrik, ejeksi, relaksasi isovolumetrik.',
-      'Mengenali bunyi lub-dub (S1 = AV menutup, S2 = aorta menutup).',
+      'Menentukan kapan katup mitral dan aorta membuka dan menutup.',
       'Menelusuri loop tekanan-volume dan membaca volume sekuncup dari lebarnya.',
     ],
   },
   tryThis: {
     en: [
       'Resting heart rate 60 bpm — one cycle per second.',
-      'Crank to 180 bpm (intense exercise) — diastole shrinks more than systole.',
+      'Set 180 bpm. Does the cycle now take one third of a second?',
       'Reduce contractility — loop area shrinks, less work per beat.',
     ],
     id: [
       'Denyut istirahat 60 bpm — satu siklus per detik.',
-      'Naikkan ke 180 bpm (olahraga berat) — diastol menyusut lebih banyak daripada sistol.',
+      'Atur 180 denyut per menit. Apakah satu siklus kini berlangsung sepertiga detik?',
       'Kurangi kontraktilitas — luas loop menyusut, kerja per detak berkurang.',
     ],
   },
@@ -33,13 +33,13 @@ export default {
         'The heart is two pumps working side by side. Each side has an atrium that receives blood and a ventricle that pumps it out: the right side sends blood to the lungs, the left side sends it round the body. One heartbeat is one cardiac cycle, made of diastole, when the ventricles relax and fill, and systole, when they contract and eject. Four valves keep the blood moving one way. The atrioventricular (AV) valves, tricuspid on the right and mitral on the left, sit between atrium and ventricle; the semilunar valves, pulmonary and aortic, guard the exits. Valves have no muscles of their own: they are flaps pushed open and shut purely by pressure differences.',
         'Follow the left ventricle through one cycle. During filling its pressure is low (about 5 to 10 mmHg), the mitral valve is open and blood flows in until the ventricle holds about 130 mL, the end-diastolic volume. Contraction begins and pressure rises; as soon as it exceeds atrial pressure the mitral valve snaps shut (the "lub", S1). For a moment both valves are closed, so volume cannot change while pressure climbs steeply: isovolumetric contraction. When ventricular pressure passes aortic pressure (about 80 mmHg) the aortic valve opens and ejection begins; pressure peaks near 120 mmHg while about 80 mL is pumped out, leaving the end-systolic volume of about 50 mL. The ventricle relaxes, pressure falls below aortic pressure, the aortic valve closes (the "dub", S2), and pressure drops with both valves closed again, isovolumetric relaxation, until it falls below atrial pressure and filling restarts.',
         'The simulation plots this as a pressure-volume loop: filling runs along the bottom, the two isovolumetric phases are the vertical sides, and ejection is the top. The loop\'s width is the stroke volume (130 − 50 = 80 mL) and its area is the work done per beat. The heart-rate slider sets how quickly the cycle repeats; in this sim every phase keeps the same share of the cycle, so the whole loop just runs faster. The contractility slider scales how hard the ventricle squeezes: the loop grows taller and encloses more area, meaning more work per beat. Cardiac output is heart rate × stroke volume: at 70 bpm, 70 × 80 mL = 5.6 L/min.',
-        'The sim is deliberately idealised. It models only the left ventricle, with pressure and volume following fixed curves, and the heart silhouette simply scales with volume rather than showing chambers. Real hearts shorten diastole much more than systole when the rate rises, so filling time and stroke volume fall at very high rates; this sim keeps the proportions fixed. Likewise, higher contractility in a real heart ejects more blood (a smaller end-systolic volume), whereas here the stroke volume stays at 80 mL and only the pressure changes. Heart sounds, the ECG, atrial pressures and the right ventricle are not shown.',
+        'The sim is deliberately idealised. It models only the left ventricle, with pressure and volume following fixed curves, and the cutaway shows the two valves controlling flow through this chamber. Real hearts shorten diastole much more than systole when the rate rises, so filling time and stroke volume fall at very high rates; this sim keeps the proportions fixed. Likewise, higher contractility in a real heart ejects more blood (a smaller end-systolic volume), whereas here the stroke volume stays at 80 mL and only the pressure changes. Heart sounds, the ECG, atrial pressures and the right ventricle are not shown.',
       ],
       id: [
         'Jantung adalah dua pompa yang bekerja berdampingan. Tiap sisi memiliki atrium yang menerima darah dan ventrikel yang memompanya keluar: sisi kanan mengirim darah ke paru-paru, sisi kiri mengedarkannya ke seluruh tubuh. Satu denyut jantung adalah satu siklus jantung, terdiri atas diastol, saat ventrikel berelaksasi dan terisi, dan sistol, saat ventrikel berkontraksi dan memompa. Empat katup menjaga darah mengalir satu arah. Katup atrioventrikular (AV), trikuspid di kanan dan mitral di kiri, berada di antara atrium dan ventrikel; katup semilunar, pulmonal dan aorta, menjaga pintu keluar. Katup tidak punya otot sendiri: katup adalah daun yang terbuka dan tertutup semata-mata karena perbedaan tekanan.',
         'Ikuti ventrikel kiri melalui satu siklus. Selama pengisian, tekanannya rendah (sekitar 5 sampai 10 mmHg), katup mitral terbuka, dan darah mengalir masuk sampai ventrikel menampung sekitar 130 mL, yaitu volume akhir diastol. Kontraksi dimulai dan tekanan naik; begitu melampaui tekanan atrium, katup mitral menutup ("lub", S1). Sesaat kedua katup tertutup, sehingga volume tidak bisa berubah sementara tekanan naik tajam: kontraksi isovolumetrik. Ketika tekanan ventrikel melewati tekanan aorta (sekitar 80 mmHg), katup aorta terbuka dan ejeksi dimulai; tekanan memuncak di dekat 120 mmHg sementara sekitar 80 mL dipompa keluar, menyisakan volume akhir sistol sekitar 50 mL. Ventrikel berelaksasi, tekanan turun di bawah tekanan aorta, katup aorta menutup ("dub", S2), dan tekanan turun dengan kedua katup tertutup lagi, relaksasi isovolumetrik, sampai turun di bawah tekanan atrium dan pengisian dimulai kembali.',
         'Simulasi menggambarkannya sebagai loop tekanan-volume: pengisian berjalan di sisi bawah, dua fase isovolumetrik adalah sisi tegaknya, dan ejeksi adalah sisi atas. Lebar loop adalah volume sekuncup (130 − 50 = 80 mL) dan luasnya adalah kerja per denyut. Slider denyut jantung mengatur seberapa cepat siklus berulang; dalam simulasi ini setiap fase mempertahankan porsi siklus yang sama, sehingga seluruh loop hanya berjalan lebih cepat. Slider kontraktilitas mengatur seberapa kuat ventrikel memeras: loop menjadi lebih tinggi dan melingkupi luas lebih besar, artinya kerja per denyut lebih besar. Curah jantung adalah denyut jantung × volume sekuncup: pada 70 bpm, 70 × 80 mL = 5,6 L/menit.',
-        'Simulasi ini sengaja diidealkan. Ia hanya memodelkan ventrikel kiri, dengan tekanan dan volume mengikuti kurva tetap, dan siluet jantung hanya membesar-mengecil mengikuti volume tanpa menampilkan ruang-ruangnya. Jantung sungguhan memperpendek diastol jauh lebih banyak daripada sistol saat denyut naik, sehingga waktu pengisian dan volume sekuncup turun pada denyut sangat tinggi; simulasi ini mempertahankan proporsinya tetap. Demikian pula, kontraktilitas yang lebih tinggi pada jantung nyata memompa lebih banyak darah (volume akhir sistol lebih kecil), sedangkan di sini volume sekuncup tetap 80 mL dan hanya tekanannya yang berubah. Bunyi jantung, EKG, tekanan atrium, dan ventrikel kanan tidak ditampilkan.',
+        'Simulasi ini sengaja diidealkan. Ia hanya memodelkan ventrikel kiri, dengan tekanan dan volume mengikuti kurva tetap, dan gambar penampang menunjukkan kedua katup yang mengatur aliran melalui ruang ini. Jantung sungguhan memperpendek diastol jauh lebih banyak daripada sistol saat denyut naik, sehingga waktu pengisian dan volume sekuncup turun pada denyut sangat tinggi; simulasi ini mempertahankan proporsinya tetap. Demikian pula, kontraktilitas yang lebih tinggi pada jantung nyata memompa lebih banyak darah (volume akhir sistol lebih kecil), sedangkan di sini volume sekuncup tetap 80 mL dan hanya tekanannya yang berubah. Bunyi jantung, EKG, tekanan atrium, dan ventrikel kanan tidak ditampilkan.',
       ],
     },
     figure: {
