@@ -67,6 +67,19 @@ For each phone view, ask a learner to predict what will move or change colour. T
 | Buffer pH | Start with equal parts acetic acid and acetate. Add 2 mL of HCl to both vessels, then try NaOH instead. | Both levels reach 102 mL. Watch which partner increases with each addition. The two amounts still sum to the original total within rounding. Read pH on the meters. The colours are illustrative. |
 | Calorimetry | Compare a foam cup with a glass beaker. Try 300 g of oil and 50 g of water, then a metal sample. Rewind to zero. | Oil floats and the probe tip stays in the water. The water reading tracks the plotted point. The cutaway exaggerates shallow layers for visibility. Metal colour identifies the sample and does not measure heat. |
 
+## Sixth set of comparisons
+
+![Indonesian phone views of Density Lab, Ionic or Covalent, Electrolysis of Water and Electrolytes and Conductivity before and after the sixth update](visual-batch-6.jpg)
+
+These pairs show the opening views at 360 CSS pixels. Test the other modes with the keyboard, touch and reduced motion. Ask pupils which measurements they would need to identify each unknown. The particle diagrams are enlarged examples. Their speeds do not measure current.
+
+| Lesson | Try this | What to check |
+| --- | --- | --- |
+| Density Lab | Weigh a whole wooden block, then half. Read the bottom of the meniscus each time. Try cork and plastic in the column. Change the salt from 12 to 13 g. | The illustrations show two steps with the same sample. Subtract 50 cm³ from 80 or 65 cm³. Halving the mass also halves the displacement. In the column the fraction below the interface depends on both liquids. The egg just breaks the surface at 13 g. Its submerged **volume** determines where it rests. |
+| Ionic or Covalent? | Show particles for NaCl at 800 and 810 °C, then compare with solid copper and liquid water. Try X. | Fixed ions cannot carry a current across the crystal. Mobile ions carry charge in molten salt. Delocalized electrons carry charge in copper. The dots in molecular bonds represent shared pairs. X hides the particle drawing. The tester is idealized, especially at extreme temperatures. |
+| Electrolysis of Water | Pause halfway through the default run. Compare the tube readings at the end, then try the virtual splint test and switch to plating. | Read the identical mL scales downwards from zero. The negative side collects twice as much gas, about 34.8 mL versus 17.4 mL at the end. Use the levels rather than counting illustrative bubbles. The coating grows on the negative plate and its thickness is exaggerated. |
+| Electrolytes and Conductivity | Compare table salt, acetic acid and sugar at 0.100 mol/L. Look inside and dilute. Try tap water, pure water and X. | Charges reverse direction under alternating voltage. The inset uses 80 dissolved units for the solutes, rounded to whole particles. A small fraction may round to zero visible ions. Use the meter for tiny currents. In the tap-water example, two bicarbonate ions balance each calcium ion. |
+
 ## Choose the representation
 
 - **Environments.** Give the learner stable landmarks. Keep terrain and weather subordinate to the process being measured. Water Cycle is a reference for layered scenery.
@@ -105,6 +118,9 @@ For the third set use `double-circulation ecg enzyme-activity fermentation` with
 For the fourth set use `flower-pollination food-tests photosynthesis plant-tropisms` with both scripts. Run `npx playwright test tests/visual-batch-4.spec.js tests/biology-measured-labs-4.spec.js`. Run `node scripts/readme-screenshots.mjs` after the production build to recapture all twelve README images.
 
 ## Model references
+
+- American Chemical Society, Middle School Chemistry, [finding volume by water displacement](https://www.acs.org/middleschoolchemistry/lessonplans/chapter3/lesson2.html). The layered liquids and egg use buoyancy at equilibrium. The egg shape is an illustration.
+- OpenStax covers [ionic, metallic and molecular solids](https://openstax.org/books/chemistry-2e/pages/10-5-the-solid-state-of-matter), [electrolytes](https://openstax.org/books/chemistry/pages/11-2-electrolytes) and [electrolysis](https://openstax.org/books/chemistry-2e/pages/17-7-electrolysis). The LED response, particle counts and animation timing belong to the simulations.
 
 - NCBI Bookshelf covers the [muscle spindle and stretch reflex](https://www.ncbi.nlm.nih.gov/books/NBK551629/) and the [withdrawal response](https://www.ncbi.nlm.nih.gov/books/NBK544292/). The drawings isolate one response in each case. Actual withdrawal coordinates several muscles.
 - OpenStax Chemistry 2e explains [energy profiles and catalysts](https://openstax.org/books/chemistry-2e/pages/12-7-catalysis), [buffer pairs](https://openstax.org/books/chemistry-2e/pages/14-6-buffers) and [heat exchange in a calorimeter](https://openstax.org/books/chemistry-2e/pages/5-2-calorimetry). The simulated reaction constants and rate of heat transfer are illustrative.

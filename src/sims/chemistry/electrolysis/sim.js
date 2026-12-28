@@ -1,34 +1,117 @@
+import { glass, linear, oval } from '../../../lib/apparatus.js';
+import { bead, liquid, steel, vessel } from '../bench.js';
 import { electrolyse } from './model.js';
 import { experiment, L, T, fmt, range, choice, column, blue, gold, mint, rose, ink, faint } from '../../../lib/experiment.js';
 
 const METAL = { Cu: L('Copper sulfate, Cu²⁺', 'Tembaga sulfat, Cu²⁺'), Ag: L('Silver nitrate, Ag⁺', 'Perak nitrat, Ag⁺'), x: L('Unknown metal ion X', 'Ion logam X yang belum dikenal') };
 const FACE = { Cu: '#c97742', Ag: '#dfe6ee', x: '#a7b4c4' }, BATH = { Cu: 'rgba(40,140,240,.4)', Ag: 'rgba(170,200,230,.18)', x: 'rgba(170,200,230,.18)' };
 
-function draw({ w, h, line, dot, box, label }, s, r) {
-  const l = w * 0.08, e = w * 0.92, b = h * 0.88, top = h * 0.3, xs = [w * 0.29, w * 0.71], gas = s.part === 'gas', way = r.time / 60;
-  box(l, top, e - l, b - top, gas ? 'rgba(56,150,240,.22)' : BATH[s.metal], 0); line([[l, top - 16], [l, b], [e, b], [e, top - 16]], '#c9d6e4', 3);
-  // Wires pass under the tubes, or down to the metal plates.
-  const wire = (x, side) => gas ? line([[w / 2 + side * 26, h * 0.055], [w / 2 + side * (w * 0.46), h * 0.055], [w / 2 + side * (w * 0.46), b + 10], [x, b + 10], [x, b - h * 0.17]], '#f1b24a', 2.5) : line([[w / 2 + side * 26, h * 0.055], [x, h * 0.055], [x, top + 10]], '#f1b24a', 2.5);
-  xs.forEach((x, i) => wire(x, i ? 1 : -1)); box(w / 2 - 28, h * 0.055 - 14, 56, 28, '#39506d', 5); label('−', w / 2 - 17, h * 0.055, blue, 'center', 20); label('+', w / 2 + 17, h * 0.055, rose, 'center', 20);
-  if (gas) {
-    const y0 = h * 0.16, y1 = b - h * 0.17, full = 250, W = Math.min(46, w * 0.12), Y = (v) => y0 + (y1 - y0) * v / full;
-    xs.forEach((x, i) => {
-      const v = i ? r.plus : r.minus, y = Y(v);
-      box(x - W / 2, y, W, y1 - y, 'rgba(70,165,245,.4)', 0); box(x - W / 2, y0, W, y - y0, 'rgba(235,242,250,.13)', 0);
-      line([[x - W / 2, y1], [x - W / 2, y0], [x + W / 2, y0], [x + W / 2, y1]], '#dbe6f2', 2.5);
-      for (let m = 0; m <= full; m += 25) { const long = m % 50 === 0; line([[x + W / 2 - (long ? 14 : 8), Y(m)], [x + W / 2, Y(m)]], ink, 1.2); if (long && m) label(String(m), x + W / 2 + 6, Y(m), faint, 'left', 13); }
-      line([[x, b - h * 0.17], [x, b - 8]], '#4d5c6e', 8); label(i ? '+' : '−', x - W / 2 - 14, y1 + 12, i ? rose : blue, 'center', 20);
-      if (r.time && !r.done) for (let k = 0, n = Math.ceil((i ? 4 : 8) * s.current) + 1; k < n; k++) { const f = (way * 0.9 + k / n) % 1; dot(x + Math.sin(k * 2.4 + f * 5) * W * 0.3, b - h * 0.15 - (b - h * 0.15 - y) * f, 2.6, null, 'rgba(240,248,255,.9)', 1.3); }
-    });
-    label('mL', xs[0] + W / 2 + 6, y0 - 2, faint, 'left', 13); return;
+function tube(g,x,tip,volume,current,r,positive) {
+  const {ctx,w,h,line,dot,box,label}=g;
+  const radius=Math.min(52,w*.083), zero=90, scale=(tip-zero)/250;
+  const Y=ml=>zero+scale*ml, level=Y(volume), right=x+radius;
+  const colour=positive?rose:blue;
+  const body=new Path2D(`M${x-radius} ${tip} V${zero} H${right} V${tip}`);
+  // Both tubes use the same linear mL scale, increasing down from the seal.
+  box(x-radius,zero,2*radius,tip-zero,'#0a2139',0);
+  box(x-radius,level,2*radius,tip-level,'#245886',0);
+  if(volume>0) {
+    box(x-radius,zero,2*radius,level-zero,'#d3f4ff32',0);
+    line([[x-radius,level],[right,level]],'#d5f7ff',2);
   }
-  xs.forEach((x, i) => {
-    const y1 = b - h * 0.12, thick = i ? 0 : Math.min(9, 1.4 + r.mass * 1.2) * (r.time ? 1 : 0);
-    if (thick) box(x - 13 - thick, top + 14, 26 + 2 * thick, y1 - top - 14 + thick, FACE[s.metal], 4); box(x - 13, top - 14, 26, y1 - top + 14, i ? '#59616d' : '#8b97a6', 3);
-    if (!i && thick) box(x - 13, top + 14, 26, y1 - top - 14, FACE[s.metal], 3); label(i ? '+' : '−', x + (i ? 34 : -34), top + 26, i ? rose : blue, 'center', 22);
+  if(r.time>0 && !r.done) {
+    const count=Math.ceil(current*6)*(positive?1:2);
+    for(let i=0;i<count;i++) {
+      const phase=(i/count+r.time/60*1.05)%1;
+      const u=x+Math.cos(i*4+phase*8)*radius*.43;
+      const y=tip-(tip-level-6)*phase;
+      dot(u,y,3.4,'#afe9ff33','#a6daff',1.2);
+      dot(u-1,y-1,1.1,'white');
+    }
+  }
+  glass(ctx,body,x,radius);
+  line([[x-radius+5,zero+6],[x-radius+5,tip-5]],'#f7ffff66',2);
+  for(let ml=0;ml<=250;ml+=25) {
+    const y=Y(ml), major=ml%50===0;
+    line([[right-(major?12:6),y],[right+2,y]],ink,1.4);
+    if(major) {
+      box(right+4,y-8,26,16,'#0b2037',3);
+      label(String(ml),right+7,y,ink,'left',12);
+    }
+  }
+  label(fmt(volume,1)+' mL',x,zero-19,colour,'center',15);
+  const bottom=h-52;
+  box(x-7,tip+3,14,bottom-tip-2,steel(ctx,x-7,14),3);
+  label(positive?'+':'−',x-23,tip+21,colour,'center',21);
+}
+
+function plating(g,x,other,top,bottom,s,r) {
+  const {ctx,w,box,label,line}=g, width=Math.min(55,w*.10);
+  const end=bottom-23;
+  const layer=r.mass?1+Math.sqrt(r.mass)*7:0;
+  const paint=FACE[s.metal];
+  for(const u of [x,other]) {
+    const l=u-width/2;
+    box(l,top-37,width,end-top+37,u===x?steel(ctx,l,width):
+      linear(ctx,l,width,['#181e2b','#465368','#202633']),4);
+    box(u-10,top-45,20,16,'#8898a9',4);
+    g.dot(u,top-57,11,'#081427',u===x?blue:rose,1.5);
+    label(u===x?'−':'+',u,top-57,u===x?blue:rose,'center',18);
+  }
+  if(layer) {
+    const left=x-width/2-layer;
+    box(left,top+1,width+2*layer,end-top+layer,paint,2);
+    box(left,top+1,width+2*layer,end-top+layer,
+      linear(ctx,left,width+2*layer,['#46342866','#ffffff60','#13274144']),2);
+    line([[left+4,top+5],[left+4,end]],'#ffffffaa',2);
+  }
+  if(r.time>0&&!r.done) {
+    const start=other-width/2-14, finish=x+width/2+layer+12;
+    for(let i=0;i<7;i++) {
+      const f=(i*.618+r.time/60*.55)%1;
+      bead(g,start+(finish-start)*f,top+(end-top)*(.14+i*.12),10,paint,
+        s.metal==='Ag'?'+':'2+',12);
+    }
+  }
+  label(T('Weighed plate','Pelat ditimbang'),x,bottom+22,ink,'center',14);
+  label(T('Graphite','Grafit'),other,bottom+22,ink,'center',14);
+  box(w/2-83,67,166,26,'#081427',6);
+  label(r.done?'+'+fmt(r.mass,3)+' g':T('Coating enlarged','Lapisan diperbesar'),w/2,80,mint,'center',14);
+}
+
+function draw(g,s,r) {
+  const {w,h,ctx,line,box,label,dot}=g;
+  const gas=s.part==='gas', mid=w/2, b=h-52;
+  const x=w*(gas ? .285 : .245), other=w-x, surface=gas?h*.55:h*.46;
+  const test=gas&&r.done&&s.test==='splint';
+  const current=fmt(s.current,1)+' A';
+  const clock=fmt(r.time/60,1)+T(' min',' menit');
+  for(const side of [-1,1]) {
+    const u=side<0?x:other, edge=mid+side*w*.46;
+    const wire=gas?[[mid,30],[edge,30],[edge,b+16],[u,b+16],[u,b-5]]:
+      [[mid,30],[u,30],[u,surface-33]];
+    line(wire,'#061020',7);
+    line(wire,side<0?blue:rose,3);
+  }
+  box(mid-93,9,186,43,steel(ctx,mid-93,186),9);
+  box(mid-70,14,140,33,'#072731',6);
+  label(current+'   '+clock,mid,31,mint,'center',14);
+  for(const side of [-1,1]) {
+    dot(mid+side*81,30,10,'#142536');
+    label(side<0?'−':'+',mid+side*81,30,side<0?blue:rose);
+  }
+  vessel(g,mid,w*.39,surface-21,b,(l,e)=>{
+    liquid(g,l,e,surface,b,gas?'#25527b':BATH[s.metal]);
+    if(!gas) plating(g,x,other,surface,b,s,r);
   });
-  if (r.time && !r.done) for (let k = 0; k < 9; k++) { const f = (way * 0.35 + k / 9) % 1, x = xs[1] - 30 - (xs[1] - xs[0] - 66) * f, y = top + (b - top) * (0.22 + 0.5 * ((k * 0.618) % 1)); dot(x, y, 8, FACE[s.metal]); label('+', x, y + 1, '#16263a', 'center', 14); }
-  label(T('plate that is weighed', 'pelat yang ditimbang'), xs[0], b + 14, faint, 'center', 13); label(T('graphite', 'grafit'), xs[1], b + 14, faint, 'center', 13);
+  if(gas) {
+    tube(g,x,b-48,r.minus,s.current,r,false);
+    tube(g,other,b-48,r.plus,s.current,r,true);
+    const minus=test?T('Pop!','Letupan!'):T('Cathode','Katode');
+    const plus=test?T('Brighter flame','Nyala lebih terang'):T('Anode','Anode');
+    label(minus,x,h-14,blue,'center',14);
+    label(plus,other,h-14,rose,'center',14);
+  }
 }
 
 export function mount(root) {

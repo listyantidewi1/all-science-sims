@@ -1,34 +1,138 @@
-import { density, LIQUIDS } from './model.js';
+import { linear, oval } from '../../../lib/apparatus.js';
+import { steel, liquid, vessel } from '../bench.js';
+import { density, LIQUIDS, START, eggDepth } from './model.js';
 import { experiment, L, T, fmt, range, choice, column, blue, gold, mint, ink, faint } from '../../../lib/experiment.js';
 
 const BLOCK = { wood: L('Wood', 'Kayu'), cork: L('Cork', 'Gabus'), ice: L('Ice', 'Es'), plastic: L('Plastic', 'Plastik'), aluminium: L('Aluminium', 'Aluminium'), iron: L('Iron', 'Besi'), gold: L('Gold', 'Emas'), x: L('Unknown X', 'Bahan X'), y: L('Unknown Y', 'Bahan Y') };
 const COLOUR = { wood: '#a86f2d', cork: '#d4a373', ice: '#cdeeff', plastic: '#f472b6', aluminium: '#cbd5e1', iron: '#7a889b', gold: '#facc15', x: '#a78bfa', y: '#a78bfa' };
-const LAYER = [[L('oil', 'minyak'), 'rgba(250,204,21,.5)'], [L('water', 'air'), 'rgba(56,160,240,.5)'], [L('honey', 'madu'), 'rgba(217,119,6,.75)']];
+const LAYER = [L('Oil','Minyak'),L('Water','Air'),L('Honey','Madu')];
 const PLACE = [L('floats on the oil', 'terapung di minyak'), L('between oil and water', 'di antara minyak dan air'), L('between water and honey', 'di antara air dan madu'), L('at the bottom', 'di dasar')];
-const glass = (line, l, t, r, b) => line([[l, t], [l, b], [r, b], [r, t]], '#c9d6e4', 3);
+function balance({ctx,box,label,line},x,y,width,mass) {
+  const left=x-width/2;
+  oval(ctx,x,y+73,width*.52,8,'#020913aa');
+  box(left+10,y+60,width-20,14,'#435365',5);
+  box(left+2,y+9,width-4,58,steel(ctx,left,width),9);
+  box(left+7,y+16,width-14,45,'#314359',7);
+  box(left+12,y+21,width-24,34,'#062727',5);
+  label(fmt(mass,1)+' g',x,y+39,'#92ffcf','center',width<135?16:19);
+  box(left,y,width,10,steel(ctx,left,width),4);
+  line([[left+3,y+1],[left+width-3,y+1]],ink,1.5);
+}
 
-function draw({ w, h, ctx, line, box, label }, s, r) {
-  const paint = (x, y, a) => { box(x - a / 2, y - a / 2, a, a, COLOUR[s.block], 3); ctx.strokeStyle = 'rgba(255,255,255,.55)'; ctx.lineWidth = 1.5; ctx.strokeRect(x - a / 2, y - a / 2, a, a); };
-  if (s.part === 'measure') {
-    const a = Math.cbrt(r.V) * h * 0.034, u = w * 0.27, pan = h * 0.55;
-    line([[u - w * 0.18, pan], [u + w * 0.18, pan]], '#aab8c8', 6); box(u - w * 0.14, pan + 8, w * 0.28, h * 0.2, '#24364d', 6); box(u - w * 0.11, pan + 20, w * 0.22, h * 0.11, '#062617', 4);
-    label(fmt(r.mass, 1) + ' g', u, pan + 20 + h * 0.055, mint, 'center', 19); label(T('balance', 'timbangan'), u, h * 0.84, faint, 'center', 14); paint(u, pan - 4 - a / 2, a);
-    const l = w * 0.62, e = w * 0.8, b = h * 0.9, t = h * 0.06, Y = (v) => b - (b - t) * v / 105;
-    box(l, Y(r.level), e - l, b - Y(r.level), 'rgba(56,160,240,.45)', 0); glass(line, l, t, e, b);
-    for (let v = 5; v <= 100; v += 5) { const long = v % 10 === 0; line([[e - (long ? 16 : 9), Y(v)], [e, Y(v)]], '#e4efff', 1.5); if (long) label(String(v), e + 7, Y(v), ink, 'left', 14); }
-    label('cm³', e + 7, Y(105), faint, 'left', 14); const m = (l + e) / 2 - 5;
-    line([[m, t - 8], [m, b - a - 4]], '#9fb0c3', 2); paint(m, b - a / 2 - 3, a); return; // a thin wire keeps floating blocks under water
+// A constant section through the height keeps the submerged fraction readable.
+function block(g,id,x,bottom,a) {
+  const {ctx,box,line,label}=g, l=x-a/2, y=bottom-a;
+  ctx.save();
+  box(l,y,a,a,COLOUR[id],2);
+  ctx.clip();
+  if(id==='wood') {
+    for(let i=0;i<8;i++) {
+      const v=y+a*(i+.5)/8;
+      ctx.beginPath(); ctx.moveTo(l,v);
+      ctx.bezierCurveTo(x,v-a*.2,x,v+a*.17,l+a,v-2);
+      ctx.strokeStyle=i%2?'#68340b99':'#ffda8dcc'; ctx.lineWidth=1.4; ctx.stroke();
+    }
+    oval(ctx,x+a*.16,y+a*.6,a*.13,a*.05,'#6f3f19','#d19650');
+  } else if(id==='cork') {
+    for(let i=0;i<48;i++) oval(ctx,l+a*(i*.618%1),y+a*(i*.277%1),1.5,.9,i%2?'#805437':'#f0c89b');
+  } else if(id==='ice') {
+    line([[l,y+a*.35],[x,y+a*.2],[l+a,y+a*.53]],'#ffffffaa',2);
+    line([[x,y+a*.2],[x-4,bottom]],'#99bce5',1.5);
+  } else if(id==='x'||id==='y') {
+    label(id.toUpperCase(),x,y+a/2,'#201933','center',Math.min(21,a*.57));
   }
-  if (s.part === 'column') {
-    const l = w * 0.12, e = w * 0.58, t = h * 0.12, b = h * 0.92, high = (b - t) * 0.92 / 3, top = b - 3 * high, a = Math.min(high * 0.7, Math.cbrt(r.V) * h * 0.04);
-    LIQUIDS.forEach(([, rho], i) => { const y = top + i * high; box(l, y, e - l, high, LAYER[i][1], 0); label(T(LAYER[i][0].en, LAYER[i][0].id), e + 14, y + high / 2 - 10, ink, 'left', 16); label(fmt(rho) + ' g/cm³', e + 14, y + high / 2 + 12, faint, 'left', 14); });
-    glass(line, l, t - 10, e, b); paint((l + e) / 2, r.rest.layer === 3 ? b - a / 2 - 3 : top + r.rest.layer * high + a * (r.rest.part - 0.5), a); return;
-  }
-  const l = w * 0.12, e = w * 0.56, t = h * 0.22, b = h * 0.88, x = (l + e) / 2, a = h * 0.085, y = r.egg.layer ? b - a - 3 : t + a * 2 * (r.egg.part - 0.5) * 0.85;
-  box(l, t, e - l, b - t, 'rgba(56,160,240,.45)', 0); glass(line, l, h * 0.12, e, b);
-  ctx.beginPath(); ctx.ellipse(x, y, a * 1.3, a, 0, 0, 7); ctx.fillStyle = '#f3d9b8'; ctx.fill(); label(T('egg', 'telur'), x, y, '#5a3d1c', 'center', 15);
-  const u = w * 0.8; line([[u - w * 0.14, h * 0.52], [u + w * 0.14, h * 0.52]], '#aab8c8', 6); box(u - w * 0.14, h * 0.545, w * 0.28, h * 0.13, '#062617', 5); label(fmt(100 * r.water, 1) + ' g', u, h * 0.61, mint, 'center', 18);
-  box(u - 20, h * 0.36, 40, h * 0.15, 'rgba(56,160,240,.45)', 0); glass(line, u - 20, h * 0.33, u + 20, h * 0.51); label('100 cm³', u, h * 0.28, faint, 'center', 14);
+  const metal=['aluminium','iron','gold'].includes(id);
+  box(l,y,a,a,linear(ctx,l,a,metal?
+    ['#07122273','#ffffffaa','#ffffff09','#0d19345c','#ffffff50']:
+    ['#10214045','#ffffff25','#182f463e']),2);
+  ctx.restore();
+  line([[l,bottom-1],[l,y],[l+a,y]],'#fff4d9be',1.5);
+  line([[l+a,y],[l+a,bottom],[l,bottom]],'#1222318a',2);
+}
+
+function measure(g,s,r) {
+  const {ctx,w,h,line,box,label}=g;
+  const u=w*.255, pan=h*.55, x=w*.716, radius=Math.min(w*.13,h*.14);
+  const bottom=h-43, Y=v=>bottom-(bottom-51)*v/100;
+  const a=Math.cbrt(r.V)*radius*.335;
+  label(T('1  Weigh','1  Timbang'),u,23,ink,'center',15);
+  label(T('2  Immerse','2  Celupkan'),x,23,ink,'center',15);
+  balance(g,u,pan,Math.min(w*.414,225),r.mass);
+  block(g,s.block,u,pan,a);
+  label(T('Initial level','Skala awal'),u,h-55,blue,'center',14);
+  label(START+' cm³',u,h-32,blue,'center',17);
+  box(x-radius-11,bottom+6,2*radius+22,11,steel(ctx,x-radius-11,2*radius+22),5);
+  vessel(g,x,radius,39,bottom,(l,e)=>{
+    liquid(g,l,e,Y(r.level),bottom);
+    const m=x-radius*.15;
+    line([[m,35],[m,bottom-a-15]],'#dce9f6',2);
+    block(g,s.block,m,bottom-15,a);
+    box(l+1,Y(r.level),e-l-2,bottom-Y(r.level),'#1683da26',0);
+    line([[l,Y(START)],[e,Y(START)]],'#b1eeff',1.7,[5,4]);
+    for(let v=5;v<=100;v+=5) {
+      const y=Y(v), major=v%10===0;
+      line([[e-(major?15:8),y],[e+3,y]],ink,1.6);
+      if(major)label(String(v),e+7,y,v===START?blue:ink,'left',13);
+    }
+  });
+  label('cm³',x,h-12,ink,'center',14);
+}
+
+function columnView(g,s,r) {
+  const {w,h,label,box}=g, x=w*.295, radius=Math.min(w*.225,h*.24);
+  const bottom=h-26, high=(bottom-85)/3;
+  const a=Math.cbrt(r.V)*Math.min(high*.19,radius*.24);
+  vessel(g,x,radius,21,bottom,(l,e)=>{
+    const colours=['#d5b645','#218ac8','#ab511a'];
+    LIQUIDS.forEach(([,rho],i)=>{
+      const y=85+i*high;
+      liquid(g,l,e,y,y+high,colours[i]);
+      const name=LAYER[i], u=w*.757;
+      label(T(name.en,name.id),u,y+high/2-12,ink,'center',16);
+      label(fmt(rho)+' g/cm³',u,y+high/2+11,faint,'center',14);
+    });
+    const base=r.rest.layer===3?bottom:85+r.rest.layer*high+a*r.rest.part;
+    block(g,s.block,x,base,a);
+    for(let i=0;i<3;i++) {
+      const surface=85+i*high;
+      if(surface>=base || surface<=base-a)continue;
+      box(x-a/2,surface,a,base-surface,colours[i]+'55',0);
+      box(x-a/2-4,surface-1,a+8,2,'#eafaffcd',0);
+    }
+  });
+}
+
+function eggView(g,r) {
+  const {ctx,w,h,label,box,line}=g, x=w*.26, radius=Math.min(w*.2,h*.25);
+  const b=h-38, top=h*.29, a=radius*.42;
+  const y=r.egg.layer?b-a:top+a*(2*eggDepth(r.egg.part)-1);
+  vessel(g,x,radius,47,b,(l,e)=>{
+    liquid(g,l,e,top,b);
+    const shell=new Path2D();
+    for(let i=0;i<=100;i++) {
+      const t=i*Math.PI/50, z=Math.sin(t);
+      shell.lineTo(x+a*(1.38*Math.cos(t)-.25*z*z),y+a*z);
+    }
+    const shade=ctx.createRadialGradient(x-a*.46,y-a*.55,0,x,y,a*1.48);
+    shade.addColorStop(0,'#fff7dc'); shade.addColorStop(.6,'#e9ad76'); shade.addColorStop(1,'#9f5f3d');
+    ctx.fillStyle=shade; ctx.fill(shell);
+    ctx.save(); ctx.clip(shell);
+    for(let i=0;i<58;i++) oval(ctx,x+a*Math.cos(i*13),y+a*Math.sin(i*17),.9,.8,'#823b1838');
+    box(l,top,e-l,b-top,'#0069b635',0);
+    ctx.restore();
+    line([[l+9,top],[e-9,top]],'#dcfaff',1.6);
+  });
+  const u=w*.744, pan=h*.55, width=Math.min(w*.415,215);
+  balance(g,u,pan,width,100*r.water);
+  vessel(g,u,width*.245,pan-h*.29,pan-5,(l,e)=>liquid(g,l,e,pan-h*.226,pan-5));
+  label('100 cm³',u,pan-h*.29-24,ink);
+  label(T('Tared balance','Timbangan ditara'),u,pan+101,faint,'center',14);
+}
+
+function draw(g,s,r) {
+  if(s.part==='measure') measure(g,s,r);
+  else if(s.part==='column') columnView(g,s,r);
+  else eggView(g,r);
 }
 
 export function mount(root) {
@@ -45,7 +149,7 @@ export function mount(root) {
     describe: (s, r) => s.part === 'measure' ? [[name(s) + ': ' + fmt(r.mass, 1) + ' g', mint], [T('Read the water level on the scale', 'Baca tinggi air pada skala'), blue]]
       : s.part === 'column' ? [[name(s) + ': ' + T(PLACE[r.rest.layer].en, PLACE[r.rest.layer].id), gold]]
         : [[T('100 cm³ of this water', '100 cm³ air ini') + ': ' + fmt(100 * r.water, 1) + ' g', mint], [T('The egg', 'Telurnya') + ' ' + floats(s, r), gold]],
-    note: (s) => s.part === 'measure' ? L('Before the block goes in, the cylinder holds 50 cm³ of water. A thin wire keeps every block under water. For the unknown blocks, in g/cm³: wax 0.95, rubber 1.10, glass 2.50, copper 8.96.', 'Sebelum balok masuk, gelas ukur berisi 50 cm³ air. Kawat tipis menahan setiap balok di bawah air. Untuk balok yang belum dikenal, dalam g/cm³: lilin 0,95; karet 1,10; kaca 2,50; tembaga 8,96.')
+    note: (s) => s.part === 'measure' ? L('Before the block goes in, the cylinder holds 50 cm³ of water. The dashed line marks the start. A thin rod holds the block under water. Read the bottom of the meniscus. For the unknown blocks, in g/cm³: wax 0.95, rubber 1.10, glass 2.50, copper 8.96.', 'Sebelum balok masuk, gelas ukur berisi 50 cm³ air. Garis putus-putus menandai tinggi awal. Batang tipis menahan balok di bawah air. Baca bagian terbawah meniskus. Untuk balok yang belum dikenal, dalam g/cm³: lilin 0,95; karet 1,10; kaca 2,50; tembaga 8,96.')
       : s.part === 'column' ? L('The liquids are shown as if they never mix. Real honey slowly dissolves in water.', 'Cairan digambarkan seolah tidak pernah bercampur. Madu sungguhan perlahan larut dalam air.')
         : L('A fresh egg weighs about 1.08 g for each cm³. The values for salt water are for 20 °C.', 'Telur segar bermassa sekitar 1,08 g untuk setiap cm³. Nilai air garam berlaku pada 20 °C.'),
     lab: {
