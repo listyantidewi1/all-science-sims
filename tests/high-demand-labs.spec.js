@@ -37,7 +37,7 @@ test('biology/food-tests requires heating for Benedict reducing sugar positive r
   await page.goto('/biology/food-tests/');
   await page.locator('.sim-start__btn').click();
   await page.getByLabel('Food sample', { exact: true }).selectOption('juice');
-  await page.getByRole('button', { name: 'Add all 4 reagents' }).click();
+  await page.getByRole('button', { name: 'Start four tests' }).click();
   await page.locator('.lab-record').click();
   await expect(page.locator('.sim-stage table tbody tr').first()).toContainText('Unheated');
 

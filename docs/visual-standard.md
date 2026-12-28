@@ -41,6 +41,19 @@ The paired Indonesian views use the initial settings. The old ECG starts with an
 | Enzyme Activity | Compare the letter behind each sample and the shapes in the lens at the end of the timeline. Switch to the two inhibitors. | The count rounds the folded fraction to tenths. The pocket can hold either food or inhibitor A. Inhibitor B binds elsewhere. These shapes illustrate binding sites and are schematic. |
 | Fermentation | Compare the starting and final views in each mode. Point out which measurement changes in each. | At zero the latex hangs loose. Balloon radius scales with the cube root of volume. The probe reads pH and the threads suggest surface coverage. Use the readouts for measurements, since the drawings use different scales. |
 
+## Fourth set of comparisons
+
+![Indonesian phone views of pollination, food tests, photosynthesis and plant responses before and after the fourth update](visual-batch-4.jpg)
+
+These pairs show the initial state in Indonesian at 360 px. To check a moving illustration, ask a pupil to point to what changed, then compare it with the reading below the picture.
+
+| Lesson | Try this | What to check |
+| --- | --- | --- |
+| Flower Parts, Pollination & Seed Dispersal | Pause at 28%, 56% and 80%. Identify what becomes a seed and what becomes a fruit. Try the wind example at 10 m and 12 m/s. | One enlarged pollen grain reaches the stigma before the tube grows. The tube reaches the ovule before the ovary swells. The horizontal ruler reaches 160 m. Height uses a separate scale. The bird route is illustrative. |
+| Food Nutrient Tests | Compare the control and milk before and after heating. Reset the sample. | Unheated blue is an unfinished Benedict test. Only the Benedict tube sits in a bath. Look for words and signs as well as colour. A negative result can reflect a sample below the detection threshold. The paper spot is judged by light transmission. |
+| Photosynthesis Rate | At 25 °C and 0.04% CO₂, compare 10%, 30% and 60% light. Set light to zero, then change settings while paused. | The light and CO₂ bars tie at 30% light in this model. On the plateau the relative rate is about 70%. Zero light means no new bubbles. Markers represent a steady rate, with two per second at 100%. Actual bubbles vary in size. |
+| Plant Growth Responses | Compare the uncovered shoot, cap and sleeve at three hours. Lay a seedling flat and inspect it after six hours. | The pointer is parallel to the direction of the shoot tip. A covered tip gives 0° and a sleeve allows about 40.2°. In the gravity view the shoot turns upward and the root downward. The diagram magnifies growth. |
+
 ## Choose the representation
 
 - **Environments.** Give the learner stable landmarks. Keep terrain and weather subordinate to the process being measured. Water Cycle is a reference for layered scenery.
@@ -76,7 +89,12 @@ For the second set use `joints-muscles breathing-lungs flame-test galvanic-cell`
 
 For the third set use `double-circulation ecg enzyme-activity fermentation` with both scripts. Run `npx playwright test tests/visual-batch-3.spec.js` for the circuit, timing, keyboard controls and bilingual readouts.
 
+For the fourth set use `flower-pollination food-tests photosynthesis plant-tropisms` with both scripts. Run `npx playwright test tests/visual-batch-4.spec.js tests/biology-measured-labs-4.spec.js`. Run `node scripts/readme-screenshots.mjs` after the production build to recapture all twelve README images.
+
 ## Model references
+
+- OpenStax Biology 2e covers [pollination and fertilization](https://openstax.org/books/biology-2e/pages/32-2-pollination-and-fertilization) and [plant sensory systems and responses](https://openstax.org/books/biology-2e/pages/30-6-plant-sensory-systems-and-responses). The stage percentages and example angles belong to these simulations.
+- [Science & Plants for Schools on pondweed](https://www.saps.org.uk/teaching-resources/resources/190/demonstrating-oxygen-evolution-during-photosynthesis-using-pondweed/) describes visible oxygen release. [The University of Colorado’s Benedict test](https://www.colorado.edu/lab/lecture-demo-manual/o634-identification-aldehydes-benedict-test) gives background on the reaction.
 
 - NHLBI [heart anatomy](https://www.nhlbi.nih.gov/health/heart/anatomy) and [blood flow](https://www.nhlbi.nih.gov/health/heart/blood-flow) guide the chambers and direction of travel. The drawings separate the great vessels for legibility.
 - NCBI Bookshelf [P wave](https://www.ncbi.nlm.nih.gov/books/NBK551635/) and [ECG T wave](https://www.ncbi.nlm.nih.gov/books/NBK538264/) explain atrial activation and ventricular recovery.

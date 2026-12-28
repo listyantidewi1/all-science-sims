@@ -1,3 +1,4 @@
+import { oval, linear } from '../apparatus.js';
 import { lamp, block, turned } from './model.js';
 import { experiment, L, T, fmt, range, choice, column, gold, mint, rose, ink, faint } from '../../../lib/experiment.js';
 
@@ -11,46 +12,115 @@ const JELLIES = { known: L('auxin that you choose', 'auksin yang kamu pilih'), d
 const PLANTS = { whole: L('nothing done', 'tidak diapa-apakan'), shoot: L('shoot tip cut off', 'ujung batang dipotong'), root: L('root cap taken off', 'tudung akar dilepas'), spin: L('turned slowly all the time', 'diputar pelan terus-menerus') };
 const GREEN = '#5fcf86', ROOT = '#e7d3b1';
 
-/** An organ that starts at (x, y) in the direction `from` (radians) and bends by `by` degrees near its end. */
-function organ(ctx, x, y, from, by, length, width, color) {
-  const at = [[x, y]]; let a = from;
-  for (let i = 1; i <= 30; i++) { const u = Math.min(1, Math.max(0, (i / 30 - 0.25) / 0.55)); a = from + by * RAD * u * u * (3 - 2 * u); x += Math.cos(a) * length / 30; y += Math.sin(a) * length / 30; at.push([x, y]); }
-  ctx.strokeStyle = color; ctx.lineWidth = width; ctx.beginPath(); at.forEach(([u, v], i) => (i ? ctx.lineTo(u, v) : ctx.moveTo(u, v))); ctx.stroke();
-  return { x, y, a, at };
+// Bend along the growth zone. The final straight section is parallel to the pointer.
+function organ(d, x, y, start, angle, length, width, root=false) {
+  const points = [[x,y]];
+  for(let i=1;i<=40;i++) {
+    const u = Math.max(0,Math.min(1,(i/40-.25)/.55));
+    const a = start+angle*RAD*u*u*(3-2*u);
+    x+=length*Math.cos(a)/40; y+=length*Math.sin(a)/40;
+    points.push([x,y]);
+  }
+  const palette=root?['#a97b49','#dcc394','#ffeece']:['#296342','#77bd56','#c0ea7c'];
+  const {ctx:c,line}=d;
+  c.save(); c.lineCap='butt';
+  line(points,palette[0],width);
+  line(points,palette[1],width*.8);
+  line(points.map(([x,y])=>[x-width*.14,y]),palette[2],width*.18);
+  c.restore();
+  if(root) {
+    for(let i=6;i<28;i+=2) {
+      const [u,v]=points[i];
+      for(const k of [-1,1]) line([[u,v],[u+4,v+k*(9+3*Math.sin(i))]],'#edd9aa9c',1.2);
+    }
+  }
+  return { x,y,angle:start+angle*RAD };
 }
-function protractor({ line, label }, x, y, r, first, last, zero, sign) {
-  for (let d = first; d <= last; d += 10) { const a = zero + sign * d * RAD, big = d % 30 === 0, q = r - (big ? 12 : 7); line([[x + q * Math.cos(a), y + q * Math.sin(a)], [x + r * Math.cos(a), y + r * Math.sin(a)]], faint, big ? 2 : 1); if (big) label(d + '°', x + (r + 16) * Math.cos(a), y + (r + 13) * Math.sin(a), faint, 'center', 12); }
+
+function tip(d,end,width,kind) {
+  const {ctx:c,box,line}=d, r=width/2;
+  c.save(); c.translate(end.x,end.y); c.rotate(end.angle+Math.PI/2);
+  if(kind==='cut'||kind==='block') {
+    oval(c,0,0,r,2.6,'#edf6b6','#67994b');
+    if(kind==='block') box(-r,-width*.74,r,width*.74,gold,2);
+  } else {
+    c.fillStyle=linear(c,-r,width,['#3e894b','#cbeb74','#69ad4e']);
+    c.beginPath(); c.moveTo(-r,1); c.quadraticCurveTo(-r,-r,1,-r*1.6);
+    c.quadraticCurveTo(r,-r,r,1); c.fill();
+    line([[0,-r],[r*.15,r],[0,3*r]],'#436531a1',1.2);
+    if(kind==='sleeve'||kind==='cap') {
+      const y=kind==='cap'?-2*r:1.1*r;
+      box(-r-4,y,width+8,3.1*r,'#cadae4',5);
+      box(-r-2,y+2,width+4,3.1*r-4,linear(c,-r,width,['#060912','#304055','#050714']),4);
+    }
+    if(kind==='jelly') box(-r,r,width,7,gold,1);
+    if(kind==='shade'||kind==='lit') box(kind==='shade'?-r-8:0,r,r+8,5,'#f7faff',1);
+  }
+  c.restore();
 }
-function draw(d, s, r) {
-  const { ctx, w, h, line, arrow, dot, box, label } = d, size = Math.min(w * 0.75, h);
-  if (s.part === 'turn') {
-    const x = w * 0.5, y = h * 0.52;
-    ctx.save(); if (s.plant === 'spin') { ctx.translate(x, y); ctx.rotate(r.t * 2 * Math.PI); ctx.translate(-x, -y); }
-    organ(ctx, x, y, 0, -r.shoot, size * (0.3 + 0.018 * r.grown), 15, GREEN); const end = organ(ctx, x, y, Math.PI, r.root, size * (0.28 + 0.018 * r.rootGrown), 11, ROOT);
-    if (s.plant !== 'root') dot(end.x, end.y, 7, '#c9a56b');
-    dot(x, y, 15, '#a87b4a', '#5d4022', 2); ctx.restore();
-    arrow(w * 0.06, h * 0.08, w * 0.06, h * 0.22, faint, 3); label(T('gravity', 'gravitasi'), w * 0.06 + 10, h * 0.13, faint, 'left', 13);
-    if (s.plant !== 'spin') { label(T('shoot', 'batang'), w * 0.8, h * 0.62, GREEN, 'center', 14); label(T('root', 'akar'), w * 0.2, h * 0.42, ROOT, 'center', 14); } else label(T('one turn in an hour', 'satu putaran tiap jam'), w * 0.5, h * 0.95, faint, 'center', 13);
+
+function draw(d,s,r) {
+  const {ctx:c,w,h,line,arrow,dot,box,label}=d;
+  const size=Math.min(w*.85,h*.94);
+  if(s.part==='turn') {
+    const x=w/2,y=h*.52,spin=s.plant==='spin';
+    if(spin) dot(x,y,size*.45,'#112f42','#426078',2);
+    c.save(); c.translate(x,y);
+    if(spin) c.rotate(r.t*2*Math.PI);
+    line([[-size*.42,0],[size*.42,0]],faint,1,[4,5]);
+    const top=organ(d,0,0,0,-r.shoot,size*(.3+.018*r.grown),15);
+    tip(d,top,15,s.plant==='shoot'?'cut':'whole');
+    const root=organ(d,0,0,Math.PI,r.root,size*(.28+.018*r.rootGrown),10,true);
+    if(s.plant!=='root') oval(c,root.x,root.y,9,5,'#dab279','#f6d998',root.angle);
+    oval(c,0,0,21,13,linear(c,-20,40,['#936336','#e1ad60','#885732']),'#ffda8c',-.45);
+    line([[-13,5],[-3,2],[9,-5]],'#926232',2);
+    c.restore();
+    arrow(24,24,24,76,faint,3);
+    label(T('gravity','gravitasi'),37,38,ink,'left',13);
+    if(spin) label(T('one turn in an hour','satu putaran tiap jam'),x,h-16,faint,'center',13);
+    else {
+      label(T('shoot','batang'),w*.79,y+34,GREEN,'center',15);
+      label(T('root','akar'),w*.21,y-34,ROOT,'center',15);
+    }
     return;
   }
-  const x = w * 0.42, ground = h * 0.93, lampOn = s.part === 'lamp' && s.light === 'side', wide = Math.max(20, w * 0.045), long = h * (s.part === 'lamp' ? 0.5 + 0.035 * r.grown : 0.55);
-  if (s.part === 'lamp') { if (lampOn) for (let k = 0; k < 6; k++) { const y = h * (0.17 + k * 0.1); arrow(w * 0.9, y, w * 0.72, y, 'rgba(255,212,121,0.55)', 2); } dot(w * 0.955, h * 0.42, 15, lampOn ? gold : '#3a4a5e'); }
-  protractor(d, x, ground - long * 0.55, h * 0.44, 0, 60, -Math.PI / 2, 1);
-  const cut = s.part === 'block' || s.tip === 'cut', end = organ(ctx, x, ground, -Math.PI / 2, r.bend, long * (cut ? 0.92 : 1), wide, GREEN);
-  ctx.save(); ctx.translate(end.x, end.y); ctx.rotate(end.a + Math.PI / 2);
-  const half = wide / 2;
-  if (cut) { ctx.fillStyle = '#d9f5c8'; ctx.fillRect(-half, -2, wide, 4); }
-  if (s.part === 'block') { ctx.fillStyle = 'rgba(255,212,121,0.9)'; ctx.fillRect(-half - 1, -wide * 0.75, half + 1, wide * 0.72); }
-  if (s.part === 'lamp') {
-    if (s.tip === 'cap') { ctx.fillStyle = '#05090f'; ctx.strokeStyle = faint; ctx.lineWidth = 2; ctx.beginPath(); ctx.roundRect(-half - 4, -half - 6, wide + 8, wide * 1.3, 6); ctx.fill(); ctx.stroke(); }
-    if (s.tip === 'sleeve') { ctx.fillStyle = '#05090f'; ctx.strokeStyle = faint; ctx.lineWidth = 2; ctx.beginPath(); ctx.rect(-half - 4, wide * 0.75, wide + 8, wide * 1.6); ctx.fill(); ctx.stroke(); }
-    if (s.tip === 'jelly') { ctx.fillStyle = gold; ctx.fillRect(-half, wide * 0.45, wide, 7); }
-    if (s.tip === 'shade') { ctx.fillStyle = '#fff'; ctx.fillRect(-half - 6, wide * 0.45, half + 6, 5); }
-    if (s.tip === 'lit') { ctx.fillStyle = '#fff'; ctx.fillRect(0, wide * 0.45, half + 6, 5); }
+
+  const lamp=s.part==='lamp', on=lamp&&s.light==='side';
+  const ground=h-37, x=w*.38, width=Math.min(w*.073,34);
+  const length=h*(lamp ? .46+.035*r.grown : .51);
+  if(lamp) {
+    const a=w-31,b=h*.5;
+    if(on) {
+      const cone=linear(c,x-45,a-x+45,['#ffde7900','#ffe9902c','#ffdc7a72']);
+      c.fillStyle=cone; c.beginPath(); c.moveTo(a,b-20); c.lineTo(x-45,h*.25);
+      c.lineTo(x-45,ground); c.lineTo(a,b+20); c.fill();
+    }
+    line([[a+9,ground],[a+9,b]],'#8199a9',6);
+    box(a-8,ground-7,36,7,'#bacee5',3);
+    box(a-9,b-21,23,42,'#54829c',6);
+    oval(c,a-10,b,7,21,on?'#fff6ab':'#364a5a','#b7cbde');
+    if(on) for(const offset of [-22,0,22]) arrow(a-26,b+offset,a-54,b+offset,gold,2);
+  } else {
+    box(w-84,35,15,15,gold,2); label(T('jelly','agar'),w-60,43,ink,'left',13);
   }
-  ctx.restore();
-  ctx.fillStyle = '#5b3a1e'; ctx.fillRect(0, ground, w, h - ground); line([[0, ground], [w, ground]], '#8a6238', 2);
-  if (s.part === 'block') { box(w * 0.7, h * 0.32, 14, 14, gold, 2); label(T('jelly', 'agar'), w * 0.7 + 21, h * 0.32 + 8, ink, 'left', 13); }
+
+  // The gauge is independent of length. Its needle follows the terminal tangent.
+  const gaugeX=w*.23, pivot=h*.32, radius=Math.min(h*.22,w*.24);
+  const polar=(a,l)=>[gaugeX+l*Math.sin(a*RAD),pivot-l*Math.cos(a*RAD)];
+  line(Array.from({length:61},(_,a)=>polar(a,radius)),'#8faecb',1.5);
+  for(let a=0;a<=60;a+=5) {
+    line([polar(a,radius-(a%15?5:10)),polar(a,radius)],ink,1.5);
+    if(a%30===0) label(a+'°',...polar(a,radius+18),ink,'center',13);
+  }
+  line([[gaugeX,pivot],polar(0,radius-10)],faint,1,[3,4]);
+  arrow(gaugeX,pivot,...polar(r.bend,radius-3),gold,3);
+  dot(gaugeX,pivot,5,gold);
+  label(one(r.bend)+'°',gaugeX-12,pivot,gold,'right',15);
+  const end=organ(d,x,ground,-Math.PI/2,r.bend,length,width);
+  tip(d,end,width,lamp?s.tip:'block');
+  box(0,ground,w,37,'#513725',0);
+  for(let i=0;i<w/5;i++) oval(c,(i*77.6)%w,ground+4+(i*13.7)%32,3+i%4,2.5,['#906343','#795236','#443123'][i%3]);
+  line([[0,ground],[w,ground]],'#ce9464',2);
 }
 
 export function mount(root) {
