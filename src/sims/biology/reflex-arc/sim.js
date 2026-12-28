@@ -1,3 +1,4 @@
+import { anatomy, geometry } from './anatomy.js';
 import { createCanvas, loop } from '../../../lib/canvas.js';
 import { slider, toggle, button, select, row } from '../../../lib/controls.js';
 import { labPanel } from '../../../lib/lab.js';
@@ -50,50 +51,6 @@ export function mount(rootEl) {
     if (t < 40) return t / 40;
     if (t < 140) return 1;
     return clamp(1 - (t - 140) / 200, 0, 1);
-  }
-
-  // Geometry in canvas CSS px, recomputed every frame so the canvas can resize.
-  function geo() {
-    const W = cv.width, H = cv.height;
-    const cx = W * 0.16;
-    const g = { W, H, cx, brain: { x: cx, y: H * 0.12, rx: W * 0.06, ry: H * 0.095 }, cordTop: H * 0.22, cordBot: H * 0.97 };
-    const lvl = effectorLevel();
-    if (params.scene === 'knee') {
-      g.seg = { x: cx, y: H * 0.58 };
-      g.hip = { x: W * 0.33, y: H * 0.40 };
-      g.knee = { x: W * 0.45, y: H * 0.60 };
-      const ang = Math.PI / 2 - lvl * 0.95;
-      const shin = H * 0.28;
-      g.ankle = { x: g.knee.x + Math.cos(ang) * shin, y: g.knee.y + Math.sin(ang) * shin };
-      g.receptor = { x: W * 0.39, y: H * 0.475 };
-      g.effector = { x: W * 0.375, y: H * 0.53 };
-      g.synapse = { x: cx + W * 0.012, y: H * 0.57 };
-      g.motorCell = g.synapse;
-      g.sensory = [g.receptor, { x: W * 0.285, y: H * 0.47 }, { x: cx + W * 0.055, y: H * 0.545 }, g.synapse];
-      g.inter = null;
-      g.motor = [g.motorCell, { x: cx + W * 0.055, y: H * 0.605 }, { x: W * 0.285, y: H * 0.555 }, g.effector];
-      g.hammer = { x: W * 0.50, y: H * 0.635 };
-    } else {
-      g.seg = { x: cx, y: H * 0.36 };
-      g.shoulder = { x: W * 0.33, y: H * 0.33 };
-      g.elbow = { x: W * 0.41, y: H * 0.50 };
-      const ang = 0.9 - lvl * 2.0;
-      const fore = H * 0.19;
-      g.hand = { x: g.elbow.x + Math.cos(ang) * fore, y: g.elbow.y + Math.sin(ang) * fore };
-      g.plate = { x: W * 0.50, y: H * 0.70, w: W * 0.14, h: H * 0.045 };
-      g.receptor = g.hand;
-      g.effector = { x: W * 0.37, y: H * 0.405 };
-      g.synapse = { x: cx + W * 0.012, y: H * 0.34 };
-      g.motorCell = { x: cx + W * 0.012, y: H * 0.385 };
-      g.sensory = [g.receptor, { x: g.elbow.x + W * 0.012, y: g.elbow.y - H * 0.03 }, { x: W * 0.34, y: H * 0.315 }, { x: cx + W * 0.055, y: H * 0.325 }, g.synapse];
-      g.inter = [g.synapse, g.motorCell];
-      g.motor = [g.motorCell, { x: cx + W * 0.055, y: H * 0.40 }, { x: W * 0.33, y: H * 0.36 }, g.effector];
-    }
-    const brainIn = { x: cx, y: g.brain.y + g.brain.ry * 0.4 };
-    g.brainIn = brainIn;
-    g.ascend = [g.synapse, { x: cx, y: g.seg.y - H * 0.03 }, { x: cx, y: g.cordTop }, brainIn];
-    g.descend = [brainIn, { x: cx, y: g.cordTop }, { x: cx, y: g.seg.y + H * 0.03 }, g.motorCell];
-    return g;
   }
 
   function alongPath(pts, f) {
@@ -176,7 +133,6 @@ export function mount(rootEl) {
 
   // ---------- drawing ----------
   function font(px, bold) { return `${bold ? 'bold ' : ''}${Math.max(9, Math.round(px))}px system-ui, -apple-system, Roboto, sans-serif`; }
-  function mono(px, bold) { return `${bold ? 'bold ' : ''}${Math.max(9, Math.round(px))}px ui-monospace, SFMono-Regular, Menlo, monospace`; }
   function poly(ctx, pts, color, w, dash) {
     ctx.strokeStyle = color; ctx.lineWidth = w; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
     ctx.setLineDash(dash || []);
@@ -188,140 +144,109 @@ export function mount(rootEl) {
     ctx.fillStyle = color; ctx.beginPath(); ctx.arc(p.x, p.y, r, 0, Math.PI * 2); ctx.fill();
     ctx.shadowBlur = 0;
   }
-  function limb(ctx, a, b, w) {
-    ctx.strokeStyle = C.skin; ctx.lineWidth = w; ctx.lineCap = 'round';
-    ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
-  }
-
-  function drawScene(ctx, g) {
-    const { W, H, cx } = g;
-    const fs = clamp(W * 0.02, 12, 15);
-    // Brain and spinal cord
-    ctx.fillStyle = C.cord;
-    ctx.beginPath(); ctx.roundRect(cx - W * 0.012, g.cordTop, W * 0.024, g.cordBot - g.cordTop, 6); ctx.fill();
-    ctx.fillStyle = C.brain;
-    ctx.beginPath(); ctx.ellipse(g.brain.x, g.brain.y, g.brain.rx, g.brain.ry, 0, 0, Math.PI * 2); ctx.fill();
-    ctx.strokeStyle = 'rgba(0,0,0,0.35)'; ctx.lineWidth = 1.5;
-    for (let i = -2; i <= 2; i++) {
-      ctx.beginPath(); ctx.moveTo(g.brain.x + i * g.brain.rx * 0.35, g.brain.y - g.brain.ry * 0.7);
-      ctx.quadraticCurveTo(g.brain.x + i * g.brain.rx * 0.5, g.brain.y, g.brain.x + i * g.brain.rx * 0.3, g.brain.y + g.brain.ry * 0.7); ctx.stroke();
-    }
-    if (state.awareAt != null) { ctx.strokeStyle = '#fde68a'; ctx.lineWidth = 3; ctx.beginPath(); ctx.ellipse(g.brain.x, g.brain.y, g.brain.rx + 4, g.brain.ry + 4, 0, 0, Math.PI * 2); ctx.stroke(); }
-    ctx.fillStyle = C.text; ctx.font = font(fs, true); ctx.textAlign = 'center';
-    ctx.fillStyle=C.bg; ctx.fillText(T('Brain', 'Otak'), g.brain.x, g.brain.y + 4);
-    ctx.save(); ctx.translate(cx - W * 0.085, (g.cordTop + g.cordBot) / 2); ctx.rotate(-Math.PI / 2);
-    ctx.fillStyle = C.dim; ctx.font = font(fs); ctx.fillText(T('Spinal cord', 'Sumsum tulang belakang'), 0, 0); ctx.restore();
-    // Segment cross-section with grey matter
-    const sx = g.seg.x, sy = g.seg.y, rx = W * 0.045, ry = H * 0.06;
-    ctx.fillStyle = '#cbd5e1'; ctx.beginPath(); ctx.ellipse(sx, sy, rx, ry, 0, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = '#7c8ba1';
-    ctx.beginPath(); ctx.ellipse(sx - rx * 0.35, sy - ry * 0.3, rx * 0.25, ry * 0.35, 0.4, 0, Math.PI * 2); ctx.fill();
-    ctx.beginPath(); ctx.ellipse(sx + rx * 0.35, sy - ry * 0.3, rx * 0.25, ry * 0.35, -0.4, 0, Math.PI * 2); ctx.fill();
-    ctx.beginPath(); ctx.ellipse(sx - rx * 0.35, sy + ry * 0.35, rx * 0.3, ry * 0.38, -0.3, 0, Math.PI * 2); ctx.fill();
-    ctx.beginPath(); ctx.ellipse(sx + rx * 0.35, sy + ry * 0.35, rx * 0.3, ry * 0.38, 0.3, 0, Math.PI * 2); ctx.fill();
-    ctx.fillRect(sx - rx * 0.4, sy - ry * 0.25, rx * 0.8, ry * 0.5);
-    ctx.fillStyle = C.dim; ctx.font = font(fs * 0.85); ctx.textAlign = 'left';
-
-    // Body part
-    if (params.scene === 'knee') {
-      limb(ctx, g.hip, g.knee, W * 0.05);
-      limb(ctx, g.knee, g.ankle, W * 0.04);
-      const foot = { x: g.ankle.x + (g.ankle.x - g.knee.x) * 0.0 + W * 0.04 * Math.cos(Math.atan2(g.ankle.y - g.knee.y, g.ankle.x - g.knee.x) - Math.PI / 2), y: g.ankle.y + W * 0.04 * Math.sin(Math.atan2(g.ankle.y - g.knee.y, g.ankle.x - g.knee.x) - Math.PI / 2) };
-      limb(ctx, g.ankle, foot, W * 0.03);
-      // hammer
-      const swing = state.active && state.simMs < 12 ? 1 - state.simMs / 12 : (state.active ? 0 : 0.6);
-      const hx = g.hammer.x + swing * W * 0.05, hy = g.hammer.y + swing * H * 0.08;
-      ctx.strokeStyle = '#a16207'; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(hx, hy); ctx.lineTo(hx + W * 0.05, hy + H * 0.09); ctx.stroke();
-      ctx.fillStyle = '#374151'; ctx.save(); ctx.translate(hx, hy); ctx.rotate(-0.5); ctx.fillRect(-W * 0.012, -H * 0.03, W * 0.024, H * 0.06); ctx.restore();
-    } else {
-      // hot plate
-      ctx.fillStyle = '#7f1d1d'; ctx.fillRect(g.plate.x - g.plate.w / 2, g.plate.y, g.plate.w, g.plate.h);
-      ctx.fillStyle = '#ef4444'; ctx.fillRect(g.plate.x - g.plate.w / 2 + 3, g.plate.y + 3, g.plate.w - 6, g.plate.h * 0.4);
-      ctx.strokeStyle = 'rgba(248,113,113,0.7)'; ctx.lineWidth = 2;
-      for (let i = -1; i <= 1; i++) {
-        const x = g.plate.x + i * g.plate.w * 0.28, wob = Math.sin(now * 4 + i) * 3;
-        ctx.beginPath(); ctx.moveTo(x, g.plate.y - 4); ctx.quadraticCurveTo(x + 5 + wob, g.plate.y - H * 0.03, x, g.plate.y - H * 0.055); ctx.stroke();
-      }
-      limb(ctx, g.shoulder, g.elbow, W * 0.045);
-      limb(ctx, g.elbow, g.hand, W * 0.035);
-      dot(ctx, g.hand, W * 0.02, C.skin, false);
-    }
-    // Neurons
-    if (params.showBrain) { poly(ctx, g.ascend, 'rgba(167,139,250,0.55)', 3, [6, 5]); }
-    poly(ctx, g.sensory, C.sensory, 3.5);
-    if (g.inter) poly(ctx, g.inter, C.inter, 3.5);
-    poly(ctx, g.motor, C.motor, 3.5);
-    // cell bodies
-    dot(ctx, g.sensory[g.sensory.length - 2], 6, C.sensory, false);
-    dot(ctx, g.motorCell, 6, C.motor, false);
-    if (g.inter) dot(ctx, g.synapse, 5, C.inter, false);
-    // receptor and effector markers
-    ctx.strokeStyle = C.sensory; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(g.receptor.x, g.receptor.y, 9, 0, Math.PI * 2); ctx.stroke();
-    const lvl = effectorLevel();
-    ctx.fillStyle = `rgba(34,197,94,${0.25 + 0.6 * lvl})`;
-    ctx.beginPath(); ctx.ellipse(g.effector.x, g.effector.y, W * 0.03 * (1 - 0.25 * lvl), H * 0.03 * (1 + 0.4 * lvl), params.scene === 'knee' ? 1.0 : 1.1, 0, Math.PI * 2); ctx.fill();
-    // Short, fixed legend stays clear of the moving limbs.
-    ctx.font=font(fs,true);ctx.textAlign='left';
-    [ [C.sensory,T('Sensory','Sensorik')], [C.inter,T('Relay','Penghubung')], [C.motor,T('Motor','Motorik')] ].forEach(([color,label],i)=>{
-      ctx.fillStyle=color;
-      ctx.fillText(label,W*0.30,24+i*20);
-    });
-    // Pulses
-    if (state.active) {
-      const pr = state.reflex && pulsePos(state.reflex, g);
-      if (pr) {
-        const r = pr.waiting ? 7 + 3 * Math.sin(now * 12) : 7;
-        dot(ctx, pr, r, '#fff7ed', true);
-        ctx.fillStyle = C.text; ctx.font = font(fs); ctx.textAlign = 'left';
-      }
-      const pc = state.conscious && pulsePos(state.conscious, g);
-      if (pc) {
-        const r = pc.waiting ? 6 + 2 * Math.sin(now * 8) : 6;
-        dot(ctx, pc, r, C.inter, true);
-      }
-    }
-    ctx.textAlign = 'left';
-  }
-
-  function drawPanel(ctx, {W,H}) {
-    const x=W*0.62, width=W-x-8, mid=x+width/2;
-    const text=(s,y,color=C.text,size=14)=>{
-      ctx.fillStyle=color;ctx.font=font(size,true);ctx.textAlign='center';
-      ctx.fillText(s,mid,y,width-8);
+  function drawScene(ctx) {
+    const knee = params.scene==='knee', level = effectorLevel();
+    const g = geometry(knee,level);
+    const tap = state.active ? clamp(1-state.simMs/15,0,1) : .84;
+    anatomy(ctx,knee,level,tap,params.showBrain);
+    const path = (points,color,dash) => {
+      poly(ctx,points,'#0b1220bc',5);
+      poly(ctx,points,color,2.8,dash);
     };
-    ctx.fillStyle=C.panel;ctx.fillRect(x,8,width,H-16);
-    text(T('Elapsed','Waktu'),33);
-    text(state.active?num(state.clockStop??state.simMs,1)+' ms':'—',58,C.text,18);
-    text('× '+params.slowmo,80,C.dim);
+    if (params.showBrain) {
+      path(g.ascend,C.inter,[4,4]);
+      path(g.descend,C.inter,[4,4]);
+    }
+    path(g.sensory,C.sensory);
+    if(g.inter) path(g.inter,C.inter);
+    path(g.motor,C.motor);
+    for(const [p,col] of [[g.receptor,C.sensory],[g.effector,C.motor],[g.motorCell,C.motor]]) {
+      dot(ctx,p,6,C.bg);
+      dot(ctx,p,4,col);
+    }
+    if(g.inter) dot(ctx,g.synapse,4,C.sensory);
+    if(knee) {
+      ctx.strokeStyle=C.sensory; ctx.lineWidth=2;
+      ctx.beginPath(); ctx.ellipse(g.receptor.x,g.receptor.y,12,6,0,0,2*Math.PI); ctx.stroke();
+    }
+    const text = (msg,x,y,color=C.text)=>{
+      ctx.font=font(14,true);ctx.fillStyle=color;ctx.textAlign='center';ctx.fillText(msg,x,y);
+    };
+    text(T('Brain','Otak'),117,50);
+    T('Spinal cord','Sumsum tulang|belakang').split('|').forEach((word,i)=>text(word,62,244+i*16));
+    text(T('← Sensory','← Sensorik'),162,24,C.sensory);
+    text(T('Motor →','Motorik →'),282,24,C.motor);
+    if(!knee) {
+      poly(ctx,[{x:49,y:147},{x:86,y:211},{x:92,y:211}],C.inter,1.4,[2,4]);
+      text(T('Relay','Penghubung'),143,216,C.inter);
+    }
+    const pulse=(p,color)=>{
+      if(!p)return;
+      const at=pulsePos(p,g);
+      if(!at)return;
+      const radius=at.waiting?7+1.5*Math.sin(now*8):6;
+      dot(ctx,at,radius+2,C.bg);
+      dot(ctx,at,radius,color,true);
+    };
+    pulse(state.conscious,C.inter);
+    pulse(state.reflex,'#fff7ed');
+  }
+
+  function drawPanel(ctx,W,H,side) {
+    const w=side?W*.31:W, x=W-w, y=side?0:H-100;
+    const text=(s,u,v,color=C.text,size=14)=>{
+      ctx.fillStyle=color; ctx.font=font(size,true); ctx.textAlign='center';
+      ctx.fillText(s,u,v,w-12);
+    };
+    ctx.fillStyle=C.panel;ctx.fillRect(x,y,w,H-y);
+    const elapsed=state.active?num(state.clockStop??state.simMs,1)+' ms':'—';
+    text(T('Elapsed','Waktu')+'  '+elapsed+'   × '+params.slowmo,x+w/2,y+(side?40:18));
     const total=state.conscious?.total??state.reflex?.total??1;
-    const bar=(name,y,pulse,color)=>{
-      text(name,y,color);
-      ctx.fillStyle=C.cord;ctx.fillRect(x+9,y+12,width-18,7);
+    const bar=(name,i,pulse,color)=>{
+      const mid=side?x+w/2:w*(params.showBrain ? .25+.5*i : .5);
+      const top=side?H*(.24+i*.22):y+40;
+      const width=side?w-32:w*.41;
+      text(name,mid,top,color);
+      ctx.fillStyle='#4d5e78';ctx.fillRect(mid-width/2,top+6,width,5);
       if (pulse) {
         ctx.fillStyle=color;
-        ctx.fillRect(x+9,y+12,(width-18)*Math.min(pulse.total,state.simMs)/total,7);
+        ctx.fillRect(mid-width/2,top+6,width*Math.min(pulse.total,state.simMs)/total,5);
       }
-      text(pulse?.done?num(pulse.total,1)+' ms':'—',y+41);
+      text(pulse?.done?num(pulse.total,1)+' ms':'—',mid,top+26);
     };
-    bar(T('Reflex','Refleks'),112,state.reflex,C.ok);
-    if(params.showBrain)bar(T('Via brain','Lewat otak'),181,state.conscious,C.inter);
+    bar(T('Reflex','Refleks'),0,state.reflex,C.ok);
+    if(params.showBrain)bar(T('Via brain','Lewat otak'),1,state.conscious,C.inter);
     const rt=state.rt;
     ctx.fillStyle=rt.phase==='go'?'#075c3f':'#27354b';
-    ctx.fillRect(x+6,H-111,width-12,93);
-    text(T('Reaction test','Tes reaksi'),H-84);
+    ctx.fillRect(x+4,side?H-103:H-24,w-8,side?99:24);
     const cue=rt.phase==='go'?T('GO!','MULAI!'):rt.phase==='waiting'?T('Wait…','Tunggu…'):
       rt.phase==='done'?Math.round(rt.result)+' ms':rt.early?T('Too early','Terlalu cepat'):'—';
-    text(cue,H-49,C.text,16);
-    ctx.textAlign='left';
+    const title=T('Reaction test','Tes reaksi');
+    if(side) {
+      text(title,x+w/2,H-69);
+      text(cue,x+w/2,H-35,C.text,17);
+    } else text(title+'   '+cue,w/2,H-7);
   }
 
+  let lastFrame;
   function draw() {
     const ctx = cv.ctx, W = cv.width, H = cv.height;
     if (W < 10 || H < 10) return;
+    const finished = state.clockStop!=null && state.simMs>=state.effectorT+340;
+    const key = [cv.resizes,params.scene,params.showBrain,params.slowmo,
+      finished?state.clockStop:state.simMs,finished,state.active,state.rt.phase,
+      state.rt.result,state.rt.early,state.rt.msg,getLocale()].join('/');
+    if(key===lastFrame)return;
+    lastFrame=key;
     ctx.fillStyle = C.bg; ctx.fillRect(0, 0, W, H);
-    const g = geo();
-    drawScene(ctx, g);
-    drawPanel(ctx, g);
+    const side = W>=540, width = side?W*.69:W, height = side?H:H-100;
+    const scale = Math.min(width/350,height/280);
+    ctx.save();
+    ctx.translate((width-350*scale)/2,(height-280*scale)/2);
+    ctx.scale(scale,scale);
+    drawScene(ctx);
+    ctx.restore();
+    drawPanel(ctx,W,H,side);
     const scene = SCENES[params.scene];
     const budget = state.reflex?.done ? state.reflex.stages.map(s=>T(...s.label)+' '+num(s.dur,2)+' ms').join(' + ') : '';
     const readings = Object.values(state.results).filter(Boolean).map(r=>r.pathway+' '+num(r.time,1)+' ms');

@@ -1,23 +1,5 @@
-// Shared illustration primitives for two bench experiments, in CSS pixels.
-export function linear(ctx,x,width,colors) {
-  const g=ctx.createLinearGradient(x,0,x+width,0);
-  colors.forEach((color,i)=>g.addColorStop(i/(colors.length-1),color));
-  return g;
-}
-
-export function oval(ctx,x,y,rx,ry,fill,edge,angle=0) {
-  ctx.beginPath(); ctx.ellipse(x,y,rx,ry,angle,0,Math.PI*2);
-  ctx.fillStyle=fill; ctx.fill();
-  if(edge) { ctx.strokeStyle=edge; ctx.lineWidth=1.4; ctx.stroke(); }
-}
-
-export function glass(ctx,path,x,radius) {
-  ctx.fillStyle=linear(ctx,x-radius,2*radius,[
-    '#86d5fd66','#c9f3ff26','#b2dfff06','#a1dcff12','#407a9a24','#c6f2ff52',
-  ]);
-  ctx.fill(path);
-  ctx.lineWidth=2.5; ctx.strokeStyle='#c9e9ff'; ctx.stroke(path);
-}
+import { linear } from '../../lib/apparatus.js';
+export { linear, glass, oval } from '../../lib/apparatus.js';
 
 export function temperature({ctx,h,box,dot,label,line},x,temp,limit) {
   const top=54, bottom=h-75;
