@@ -13,7 +13,7 @@ export function mount(rootEl) {
   ctrlPanel.className = 'sim-controls';
   rootEl.append(stage, ctrlPanel);
 
-  const cv = createCanvas(stage, { aspect: (w) => (w < 460 ? 0.80 : 1.46) });
+  const cv = createCanvas(stage, { aspect: (w) => w / Math.min(570, Math.max(450, w * .68)) });
   cv.canvas.setAttribute('role', 'img');
 
   const state = { sample: 'Cu', dipped: true, cobaltGlass: false };
@@ -24,20 +24,20 @@ export function mount(rootEl) {
     key: 'sample',
     value: state.sample,
     options: Object.entries(SAMPLES).map(([k, v]) => ({ value: k, label: v.name })),
-    onChange: (k) => { state.sample = k; state.dipped = true; },
+    onChange: (k) => { state.sample = k; state.dipped = true; draw(); },
   });
 
   const cobaltTgl = toggle({
     label: { en: 'View through Cobalt-blue glass (blocks 589 nm Na⁺)', id: 'Lihat lewat kaca biru kobalt (menyaring kuning Na⁺ 589 nm)' },
     key: 'cobalt',
     value: state.cobaltGlass,
-    onChange: (v) => { state.cobaltGlass = v; },
+    onChange: (v) => { state.cobaltGlass = v; draw(); },
   });
 
   const dipBtn = button({
     label: { en: 'Hold wire in / out of flame', id: 'Masukkan / Keluarkan kawat' },
     primary: true,
-    onClick: () => { state.dipped = !state.dipped; },
+    onClick: () => { state.dipped = !state.dipped; draw(); },
   });
 
   const mixBtn = button({
@@ -46,6 +46,7 @@ export function mount(rootEl) {
       state.sample = 'NaK';
       sampleSel.value = 'NaK';
       state.dipped = true;
+      draw();
     },
   });
 
@@ -55,14 +56,15 @@ export function mount(rootEl) {
       state.sample = 'blank';
       sampleSel.value = 'blank';
       state.dipped = true;
+      draw();
     },
   });
 
   const note = document.createElement('p');
   note.style.cssText = 'font-size:0.88rem;line-height:1.45;color:var(--color-muted);margin:0';
   note.textContent = T(
-    'Chloride salts are used because they vaporize easily in a hot Bunsen flame, and Cl⁻ emits no visible flame color of its own — so the color belongs strictly to the metal cation.',
-    'Garam klorida dipakai karena mudah menguap dalam nyala Bunsen dan ion Cl⁻ tidak memancarkan warna tampak — sehingga warna nyala murni berasal dari kation logamnya.',
+    'The scale shows selected wavelengths in nanometres (nm). Taller lines mean stronger light in this model. The colours and intensities are approximate.',
+    'Skala menunjukkan beberapa panjang gelombang dalam nanometer (nm). Garis yang lebih tinggi berarti cahaya lebih kuat dalam model ini. Warna dan intensitasnya berupa perkiraan.',
   );
 
   const lab = labPanel({
@@ -100,195 +102,113 @@ export function mount(rootEl) {
     },
   });
 
-  ctrlPanel.append(sampleSel.el, cobaltTgl.el, row(dipBtn, mixBtn, rinseBtn), note, lab.el);
+  let playing = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const motion = () => playing
+    ? { en: 'Pause flame', id: 'Jeda nyala' }
+    : { en: 'Animate flame', id: 'Gerakkan nyala' };
+  const pause = button({ label: motion(), onClick() {
+    playing = !playing;
+    pause.label = motion();
+    if (playing) clock.start(); else clock.stop();
+  } });
+  ctrlPanel.append(sampleSel.el, cobaltTgl.el, row(dipBtn, mixBtn, rinseBtn, pause), note, lab.el);
 
-  function draw() {
-    const { ctx, width: W, height: H } = cv;
-    if (W < 10 || H < 10) return;
-    const m = evaluateFlame(state.sample, state);
-
-    // Dark lab hood backdrop (tinted deep blue when viewing through cobalt glass!)
-    const bg = ctx.createLinearGradient(0, 0, 0, H);
-    bg.addColorStop(0, m.cobaltGlass ? '#09163a' : '#080e1a');
-    bg.addColorStop(1, m.cobaltGlass ? '#060c24' : '#050811');
-    ctx.fillStyle = bg;
-    ctx.fillRect(0, 0, W, H);
-
-    const specH = 74;
-    const benchY = H - specH - 12;
-    const cx = W * 0.44;
-    const burnerTop = benchY - 76;
-
-    // Bunsen burner base & vertical metal barrel
-    ctx.fillStyle = '#334155';
-    ctx.fillRect(cx - 38, benchY - 12, 76, 12);
-    ctx.fillStyle = '#64748b';
-    ctx.fillRect(cx - 11, burnerTop, 22, 64);
-    ctx.strokeStyle = '#94a3b8';
-    ctx.lineWidth = 1.2;
-    ctx.strokeRect(cx - 11, burnerTop, 22, 64);
-    // Open air collar hole (roaring non-luminous blue flame)
-    ctx.fillStyle = '#0f172a';
-    ctx.beginPath(); ctx.arc(cx, burnerTop + 48, 5, 0, Math.PI * 2); ctx.fill();
-
-    // Animated flickering outer flame mantle
-    const sway = Math.sin(phase * 9) * 5 + Math.cos(phase * 15) * 2.5;
-    const fHeight = Math.min(burnerTop - 24, 138 + Math.sin(phase * 12) * 5);
-
-    // Soft radial glow behind flame
-    const glow = ctx.createRadialGradient(cx, burnerTop - fHeight * 0.48, 6, cx, burnerTop - fHeight * 0.48, fHeight * 0.82);
-    glow.addColorStop(0, m.displayHex);
-    glow.addColorStop(0.55, `${m.displayHex}55`);
-    glow.addColorStop(1, 'rgba(0,0,0,0)');
-    ctx.fillStyle = glow;
-    ctx.beginPath();
-    ctx.arc(cx, burnerTop - fHeight * 0.48, fHeight * 0.82, 0, Math.PI * 2);
-    ctx.fill();
-
-    // Outer flame teardrop
-    ctx.fillStyle = m.displayHex;
-    ctx.globalAlpha = 0.92;
-    ctx.beginPath();
-    ctx.moveTo(cx - 13, burnerTop);
-    ctx.bezierCurveTo(cx - 32, burnerTop - fHeight * 0.42, cx - 18 + sway * 0.5, burnerTop - fHeight * 0.82, cx + sway, burnerTop - fHeight);
-    ctx.bezierCurveTo(cx + 18 + sway * 0.5, burnerTop - fHeight * 0.82, cx + 32, burnerTop - fHeight * 0.42, cx + 13, burnerTop);
-    ctx.closePath();
-    ctx.fill();
-    ctx.globalAlpha = 1;
-
-    // Inner roaring blue cone (always blue in hot complete-combustion Bunsen flame)
-    const innerH = fHeight * 0.44;
-    ctx.fillStyle = '#2563eb';
-    ctx.beginPath();
-    ctx.moveTo(cx - 9, burnerTop);
-    ctx.quadraticCurveTo(cx - 10, burnerTop - innerH * 0.65, cx + sway * 0.25, burnerTop - innerH);
-    ctx.quadraticCurveTo(cx + 10, burnerTop - innerH * 0.65, cx + 9, burnerTop);
-    ctx.closePath();
-    ctx.fill();
-
-    ctx.fillStyle = m.coreHex;
-    ctx.globalAlpha = 0.55;
-    ctx.beginPath();
-    ctx.moveTo(cx - 5, burnerTop - 6);
-    ctx.quadraticCurveTo(cx, burnerTop - innerH * 1.15, cx + 5, burnerTop - 6);
-    ctx.closePath();
-    ctx.fill();
-    ctx.globalAlpha = 1;
-
-    // Nichrome wire loop handle entering from right into hot zone of flame
-    const loopX = state.dipped ? cx + 10 : cx + 82;
-    const loopY = burnerTop - innerH - 8;
-    ctx.strokeStyle = '#cbd5e1';
-    ctx.lineWidth = 2.4;
-    ctx.beginPath();
-    ctx.moveTo(loopX + 78, loopY + 34);
-    ctx.lineTo(loopX + 6, loopY + 2);
-    ctx.stroke();
-    // Wooden/glass handle grip
-    ctx.strokeStyle = '#a16207';
-    ctx.lineWidth = 6;
-    ctx.lineCap = 'round';
-    ctx.beginPath();
-    ctx.moveTo(loopX + 74, loopY + 32);
-    ctx.lineTo(loopX + 126, loopY + 55);
-    ctx.stroke();
-    ctx.lineCap = 'butt';
-    // Glowing metal loop
-    ctx.beginPath();
-    ctx.arc(loopX, loopY, 6, 0, Math.PI * 2);
-    ctx.strokeStyle = state.dipped ? '#fde047' : '#94a3b8';
-    ctx.lineWidth = 2.4;
-    ctx.stroke();
-
-    // Cobalt glass filter badge if active
-    const fs = Math.max(11, Math.min(13, Math.round(W * 0.02)));
-    if (m.cobaltGlass) {
-      ctx.fillStyle = 'rgba(37,99,235,0.22)';
-      ctx.strokeStyle = '#60a5fa';
-      ctx.lineWidth = 1.6;
-      ctx.beginPath();
-      ctx.roundRect(10, 10, W - 20, benchY - 14, 12);
-      ctx.fill();
-      ctx.stroke();
+  function spectrum(ctx, w, h, peaks) {
+    const left = 22, right = w - left, bottom = h - 34;
+    const xFor = nm => left + (nm - 400) / 300 * (right - left);
+    ctx.fillStyle = '#030817';
+    ctx.fillRect(0, bottom-82, w, 116);
+    ctx.textAlign = 'center';
+    ctx.font = '600 12px ' + FONT;
+    const scale = ctx.createLinearGradient(left,0,right,0);
+    for (let nm=400; nm<=700; nm+=10) {
+      scale.addColorStop((nm-400)/300,wavelengthToHex(nm));
+      const x = xFor(nm);
+      ctx.fillStyle = '#afc7e2';
+      ctx.fillRect(x,bottom+4,1,nm%50?3:7);
+      if (nm%50===0) ctx.fillText(String(nm),x,bottom+23);
     }
-
-    // Top-left label card
-    ctx.textAlign = 'left';
-    ctx.textBaseline = 'top';
-    ctx.font = `700 ${fs + 1}px ${FONT}`;
-    ctx.fillStyle = m.displayHex;
-    ctx.fillText(T(m.colorLabel.en, m.colorLabel.id), 18, 16);
-    ctx.font = `600 ${fs}px ${FONT}`;
-    ctx.fillStyle = '#cbd5e1';
-    ctx.fillText(
-      `${T('Sample', 'Sampel')}: ${T(m.sample.name.en, m.sample.name.id)}`,
-      18, 18 + fs * 1.45, W - 36,
-    );
-    if (m.cobaltGlass) {
-      ctx.fillStyle = '#93c5fd';
-      ctx.fillText(T('Cobalt-blue glass ON (589 nm yellow absorbed)', 'Kaca biru kobalt AKTIF (kuning 589 nm terserap)'), 18, 18 + fs * 2.9, W - 36);
-    }
-
-    // Bottom Visible Emission Spectrum Strip (400–700 nm)
-    const sx = 14;
-    const sy = H - specH;
-    const sw = W - 28;
-    const sh = 36;
-    ctx.fillStyle = '#020617';
-    ctx.strokeStyle = 'rgba(148,163,184,0.35)';
-    ctx.lineWidth = 1.2;
-    ctx.fillRect(sx, sy, sw, sh);
-    ctx.strokeRect(sx, sy, sw, sh);
-
-    // Subtle rainbow ruler along bottom 4px of spectrum bar
-    const rGrad = ctx.createLinearGradient(sx, 0, sx + sw, 0);
-    rGrad.addColorStop(0, '#7c3aed');
-    rGrad.addColorStop(0.22, '#2563eb');
-    rGrad.addColorStop(0.45, '#10b981');
-    rGrad.addColorStop(0.64, '#f59e0b');
-    rGrad.addColorStop(1, '#dc2626');
-    ctx.fillStyle = rGrad;
-    ctx.fillRect(sx, sy + sh - 4, sw, 4);
-
-    // Draw discrete emission lines
-    for (const ln of m.visibleLines) {
-      const f = (Math.max(400, Math.min(700, ln.nm)) - 400) / 300;
-      const lx = sx + f * sw;
-      ctx.strokeStyle = wavelengthToHex(ln.nm);
-      ctx.globalAlpha = Math.max(0.08, ln.intensity);
-      ctx.lineWidth = ln.blocked ? 1.5 : 3.5;
-      ctx.beginPath();
-      ctx.moveTo(lx, sy + 2);
-      ctx.lineTo(lx, sy + sh - 5);
-      ctx.stroke();
-      ctx.globalAlpha = 1;
-      if (!ln.blocked) {
-        ctx.font = `700 ${Math.max(9, fs - 2)}px ${FONT}`;
-        ctx.fillStyle = '#f8fafc';
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'bottom';
-        ctx.fillText(`${ln.nm}`, lx, sy - 2);
-      }
-    }
-
-    // Wavelength axis ticks
-    ctx.font = `500 ${Math.max(9, fs - 2)}px ${FONT}`;
-    ctx.fillStyle = '#94a3b8';
-    ctx.textBaseline = 'top';
-    for (const nm of [400, 500, 589, 650, 700]) {
-      const lx = sx + ((nm - 400) / 300) * sw;
-      ctx.textAlign = nm === 400 ? 'left' : nm === 700 ? 'right' : 'center';
-      ctx.fillText(`${nm} nm`, lx, sy + sh + 4);
-    }
-
-    cv.canvas.setAttribute('aria-label', `${T('Flame Test', 'Uji Nyala Api')}: ${T(m.sample.name.en, m.sample.name.id)} — ${T(m.colorLabel.en, m.colorLabel.id)}.`);
+    ctx.fillStyle = scale;
+    ctx.fillRect(left,bottom,right-left,4);
+    // Reserve space at both edges. Spread only the numbers, never the wavelengths.
+    let last = left - 32;
+    peaks.forEach(({nm,intensity},i) => {
+      const x = xFor(nm), y = bottom - 40*intensity;
+      const nx = Math.min(right-32*(peaks.length-1-i), Math.max(last+32,x));
+      last = nx;
+      ctx.fillStyle = wavelengthToHex(nm);
+      ctx.fillRect(x-1.5,y,3,bottom-y);
+      ctx.strokeStyle = '#86a0b7'; ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(x,y-3); ctx.lineTo(x,bottom-44); ctx.lineTo(nx,bottom-55); ctx.stroke();
+      ctx.fillStyle = '#f6fbff';
+      ctx.fillText(String(nm),nx,bottom-66);
+    });
   }
 
-  const clock = loop((dt) => {
-    phase += dt;
-    draw();
-  });
+  function draw() {
+    const { ctx, width:w, height:h } = cv;
+    if (w<10 || h<10) return;
+    const m = evaluateFlame(state.sample,state);
+    const color = T(m.colorLabel.en, m.colorLabel.id), sample = T(m.sample.name.en, m.sample.name.id);
+    const cx = w*.41, bench = h-127, nozzle = bench-77;
+    const height = nozzle-72, size = Math.min(48,w*.102);
+    const bg = ctx.createLinearGradient(0,0,0,bench);
+    bg.addColorStop(0,m.cobaltGlass?'#101e52':'#0d192e');
+    bg.addColorStop(1,m.cobaltGlass?'#091637':'#040a15');
+    ctx.fillStyle=bg; ctx.fillRect(0,0,w,h);
+    ctx.textAlign='left'; ctx.textBaseline='middle'; ctx.font='700 16px '+FONT;
+    ctx.fillStyle='#f0f8ff'; ctx.fillText(color,15,21,w-30);
+    ctx.font='600 13px '+FONT; ctx.fillStyle='#c1d6eb'; ctx.fillText(sample,15,44,w-30);
+    const glow=ctx.createRadialGradient(cx,nozzle-height*.37,0,cx,nozzle-height*.37,height*.78);
+    glow.addColorStop(0,m.displayHex+'72'); glow.addColorStop(1,m.displayHex+'00');
+    ctx.fillStyle=glow; ctx.fillRect(0,54,w,bench-54);
+    ctx.fillStyle='#1b2b42'; ctx.fillRect(0,bench,w,11);
+    const steel = ctx.createLinearGradient(cx-15,0,cx+15,0);
+    ['#263c51','#c1dae6','#78889e','#233951','#7d99ae'].forEach((c,i)=>steel.addColorStop(i/4,c));
+    function block(x,y,width,height,fill,radius) {
+      ctx.beginPath(); ctx.roundRect(x,y,width,height,radius); ctx.fillStyle=fill; ctx.fill();
+    }
+    block(cx-46,bench-7,92,11,'#43566a',5);
+    block(cx-34,bench-11,68,5,'#8597a6',2);
+    block(cx-12,nozzle,24,66,steel,2);
+    block(cx-15,bench-40,30,29,steel,3);
+    block(cx-6,bench-35,12,19,'#081421',6);
+    block(cx-14,nozzle-1,28,4,'#b7cdda',2);
+    // Nested curved contours follow the same tip drift, with independent edge flicker.
+    function flame(width,length,drift,base,hot,tip) {
+      const y = nozzle-length, flicker = Math.sin(phase*5+width)*.16;
+      const g = ctx.createLinearGradient(0,nozzle,0,y);
+      g.addColorStop(0,base); g.addColorStop(.45,hot); g.addColorStop(1,tip);
+      ctx.beginPath(); ctx.moveTo(cx-11,nozzle);
+      ctx.bezierCurveTo(cx-width*1.6,nozzle-length*.45,cx-width*flicker,y+length*.31,cx+drift,y);
+      ctx.bezierCurveTo(cx+drift+width*(.6+flicker),y+length*.32,cx+width*1.2,nozzle-length*.37,cx+11,nozzle);
+      ctx.closePath(); ctx.fillStyle=g; ctx.fill();
+    }
+    const drift=size*(.24*Math.sin(phase*3)+.13*Math.sin(phase*7.2));
+    flame(size,height*(.97+.04*Math.cos(phase*4)),drift,'#3965e4',m.displayHex+'c0',m.displayHex+'32');
+    flame(size*.68,height*(.72+.04*Math.sin(phase*6)),drift*.6,'#3176ed',m.coreHex+'ee',m.displayHex+'00');
+    flame(13,65,1,'#324fe4','#53ccff','#aceaff');
+    flame(7,48,0,'#122891','#295bc1','#2274d4');
+    const px=state.dipped?cx+5:w*.72, py=nozzle-height*.41;
+    ctx.lineCap='round';
+    for (const [u,v,t,c] of [[px+7,py+3,2.5,'#c4d6e4'],[(px+w*.94)/2,py+24,10,'#ab5b29'],[(px+w*.94)/2,py+22,3,'#ffc278']]) {
+      ctx.beginPath(); ctx.moveTo(u,v); ctx.lineTo(w*.94,py+45); ctx.lineWidth=t; ctx.strokeStyle=c; ctx.stroke();
+    }
+    ctx.beginPath(); ctx.arc(px,py,8,0,Math.PI*2);
+    ctx.lineWidth=3; ctx.strokeStyle=m.active?'#fff5c4':'#bdcfe4'; ctx.stroke();
+    ctx.textAlign='right'; ctx.fillStyle='#d2e2fa'; ctx.font='600 13px '+FONT;
+    ctx.fillText(T('Wavelength (nm)','Panjang gelombang (nm)'),w-13,bench-24,w*.53);
+    const visible = m.visibleLines.filter(l => !l.blocked).sort((a,b)=>a.nm-b.nm);
+    spectrum(ctx,w,h,visible);
+    const peaks = visible.map(l=>l.nm+' nm');
+    const description=[T('Flame Test','Uji Nyala Api'),sample,color,...peaks].join(', ');
+    if(cv.canvas.getAttribute('aria-label')!==description) cv.canvas.setAttribute('aria-label',description);
+  }
+
+  const clock = loop(dt => { phase+=dt; draw(); });
+  const observer = new ResizeObserver(draw);
+  observer.observe(stage);
   draw();
-  clock.start();
-  return () => { clock.stop(); cv.destroy(); };
+  if(playing) clock.start();
+  return () => { observer.disconnect(); clock.stop(); cv.destroy(); };
 }

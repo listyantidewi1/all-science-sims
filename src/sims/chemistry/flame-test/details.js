@@ -27,12 +27,12 @@ export default {
     background: {
       en: [
         'When a metal salt is heated in a roaring blue Bunsen flame, thermal energy kicks valence electrons inside the vaporized metal atoms up to higher, unstable energy levels (excited states). Within billionths of a second, those electrons drop back to lower energy levels and release the exact energy gap ΔE as a photon of light (E = hc / λ).',
-        'Because every element has its own unique ladder of quantized electron energy levels, each metal cation radiates a signature combination of wavelengths — giving Sodium its intense 589 nm golden yellow, Lithium a crimson 671 nm red, Barium an apple-green 524 nm glow, and Copper(II) a bright blue-green flame. Chloride salts are chosen because they volatilize easily and Cl⁻ contributes no visible colour.',
+        'Excited atoms in the flame emit light at characteristic wavelengths. Neutral sodium atoms give a strong yellow near 589 nm. Molecules can also contribute to flame colours, as in the blue-green flame of copper chloride. The model shows selected lines rounded to whole nanometres.',
         'In real labs, trace Sodium contamination is almost everywhere and its 589 nm emission is so bright that it completely hides Potassium’s pale lilac flame. Viewing the flame through cobalt-blue glass solves this: cobalt glass strongly absorbs yellow-orange wavelengths around 589 nm while transmitting violet and red light, revealing K⁺ clearly.',
       ],
       id: [
         'Saat garam logam dipanaskan dalam nyala api Bunsen biru, energi panas mendorong elektron valensi atom logam yang menguap naik ke tingkat energi lebih tinggi (keadaan tereksitasi). Dalam sepersekian miliar detik, elektron itu jatuh kembali ke tingkat energi lebih rendah sambil memancarkan selisih energi ΔE sebagai foton cahaya (E = hc / λ).',
-        'Karena setiap unsur memiliki tangga tingkat energi elektron terkuantisasi yang unik, tiap kation logam memancarkan kombinasi panjang gelombang khas — membuat Natrium kuning keemasan 589 nm, Litium merah karmin 671 nm, Barium hijau apel 524 nm, dan Tembaga(II) biru kehijauan. Garam klorida dipilih karena mudah menguap dan Cl⁻ tidak memancarkan warna tampak.',
+        'Atom tereksitasi di dalam nyala memancarkan cahaya pada panjang gelombang khas. Atom natrium netral menghasilkan warna kuning kuat di sekitar 589 nm. Molekul juga bisa menyumbang warna, seperti pada nyala biru kehijauan dari tembaga klorida. Model ini menampilkan beberapa garis yang dibulatkan ke nanometer terdekat.',
         'Di laboratorium nyata, jejak Natrium ada di mana-mana dan pancaran 589 nm-nya begitu terang hingga menutupi nyala ungu pucat milik Kalium. Mengamati nyala lewat kaca biru kobalt mengatasi hal ini: kaca kobalt menyerap kuat cahaya kuning sekitar 589 nm sambil meneruskan cahaya ungu, sehingga K⁺ tampak jelas.',
       ],
     },
@@ -43,18 +43,18 @@ export default {
       },
       svg: (lang) => {
         const L = (en, id) => (lang === 'id' ? id : en);
-        return `<svg viewBox="0 0 400 175" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,sans-serif" font-size="11" fill="#e4efff" role="img" aria-label="${L('Electron excitation by Bunsen heat and photon emission giving flame color', 'Eksitasi elektron oleh panas Bunsen dan pemancaran foton penghasil warna nyala')}"><rect width="400" height="175" rx="12" fill="#0f2238"/><line x1="34" y1="128" x2="188" y2="128" stroke="#64748b" stroke-width="2"/><line x1="34" y1="54" x2="188" y2="54" stroke="#6ddaff" stroke-width="2" stroke-dasharray="5 4"/><text x="34" y="144" fill="#94a3b8">${L('Ground state (E₁)', 'Keadaan dasar (E₁)')}</text><text x="34" y="46" fill="#6ddaff">${L('Excited state (E₂)', 'Tereksitasi (E₂)')}</text><line x1="76" y1="124" x2="76" y2="60" stroke="#f97316" stroke-width="2.5"/><polygon points="76,54 71,65 81,65" fill="#f97316"/><text x="76" y="96" text-anchor="end" dx="-6" fill="#f97316" font-weight="700">${L('Heat', 'Panas')}</text><line x1="142" y1="58" x2="142" y2="122" stroke="#fde047" stroke-width="2.5"/><polygon points="142,128 137,117 147,117" fill="#fde047"/><text x="150" y="96" fill="#fde047" font-weight="700">ΔE = hc/λ</text><rect x="220" y="24" width="162" height="126" rx="8" fill="#162c46" stroke="#334155"/><text x="301" y="42" text-anchor="middle" font-weight="700" fill="#cbd5e1">${L('Signature Flames', 'Warna Nyala Khas')}</text><circle cx="242" cy="64" r="7" fill="#e11d48"/><text x="256" y="68">Li⁺ · 671 nm</text><circle cx="242" cy="86" r="7" fill="#f59e0b"/><text x="256" y="90">Na⁺ · 589 nm</text><circle cx="242" cy="108" r="7" fill="#84cc16"/><text x="256" y="112">Ba²⁺ · 524 nm</text><circle cx="242" cy="130" r="7" fill="#14b8a6"/><text x="256" y="134">Cu²⁺ · 510 nm</text></svg>`;
+        return `<svg viewBox="0 0 400 175" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,sans-serif" font-size="11" fill="#e4efff" role="img" aria-label="${L('Electron excitation by Bunsen heat and photon emission giving flame color', 'Eksitasi elektron oleh panas Bunsen dan pemancaran foton penghasil warna nyala')}"><rect width="400" height="175" rx="12" fill="#0f2238"/><line x1="34" y1="128" x2="188" y2="128" stroke="#64748b" stroke-width="2"/><line x1="34" y1="54" x2="188" y2="54" stroke="#6ddaff" stroke-width="2" stroke-dasharray="5 4"/><text x="34" y="144" fill="#94a3b8">${L('Ground state (E₁)', 'Keadaan dasar (E₁)')}</text><text x="34" y="46" fill="#6ddaff">${L('Excited state (E₂)', 'Tereksitasi (E₂)')}</text><line x1="76" y1="124" x2="76" y2="60" stroke="#f97316" stroke-width="2.5"/><polygon points="76,54 71,65 81,65" fill="#f97316"/><text x="76" y="96" text-anchor="end" dx="-6" fill="#f97316" font-weight="700">${L('Heat', 'Panas')}</text><line x1="142" y1="58" x2="142" y2="122" stroke="#fde047" stroke-width="2.5"/><polygon points="142,128 137,117 147,117" fill="#fde047"/><text x="150" y="96" fill="#fde047" font-weight="700">ΔE = hc/λ</text><rect x="220" y="24" width="162" height="126" rx="8" fill="#162c46" stroke="#334155"/><text x="301" y="42" text-anchor="middle" font-weight="700" fill="#cbd5e1">${L('Signature Flames', 'Warna Nyala Khas')}</text><circle cx="242" cy="64" r="7" fill="#e11d48"/><text x="256" y="68">Li⁺ · 671 nm</text><circle cx="242" cy="86" r="7" fill="#f59e0b"/><text x="256" y="90">Na⁺ · 589 nm</text><circle cx="242" cy="108" r="7" fill="#84cc16"/><text x="256" y="112">Ba²⁺ · 524 nm</text><circle cx="242" cy="130" r="7" fill="#14b8a6"/><text x="256" y="134">Cu²⁺ · 511 nm</text></svg>`;
       },
     },
     keyIdeas: {
       en: [
-        'Flame colours come from quantized electron transitions in metal ions, not from the chloride anion (Cl⁻).',
+        'Excited atoms and molecules can both contribute to the colour of a flame.',
         'Rinsing the nichrome wire in HCl and burning off residue prevents leftover Na⁺ from contaminating the next sample.',
         'Cobalt-blue glass absorbs intense 589 nm sodium yellow so potassium’s lilac colour can be observed.',
         'The same metal-salt chemistry creates the vivid reds, greens, blues, and golds in fireworks.',
       ],
       id: [
-        'Warna nyala berasal dari transisi elektron terkuantisasi pada ion logam, bukan dari anion klorida (Cl⁻).',
+        'Atom dan molekul yang tereksitasi sama-sama dapat menyumbang warna nyala.',
         'Membilas kawat nikrom dengan HCl dan memijarkannya mencegah sisa Na⁺ mencemari sampel berikutnya.',
         'Kaca biru kobalt menyerap kilau kuning natrium 589 nm sehingga warna ungu kalium dapat terlihat.',
         'Prinsip kimia garam logam yang sama menghasilkan warna merah, hijau, biru, dan emas pada kembang api.',
@@ -98,18 +98,18 @@ export default {
     },
     questions: {
       en: [
-        { q: 'Why do LiCl and Li₂CO₃ produce the same crimson flame colour?', a: 'Because the visible emission comes from the Li⁺ metal cation, not the Cl⁻ or CO₃²⁻ anion.' },
-        { q: 'Which metal cations correspond to Mystery Salts 1, 2, and 3 in the lab?', a: 'Mystery 1 is Cu²⁺ (blue-green, 510 nm), Mystery 2 is Li⁺ (crimson red, 671 nm), and Mystery 3 is Ba²⁺ (apple green, 524 nm).' },
+        { q: 'Why do LiCl and Li₂CO₃ produce the same crimson flame colour?', a: 'Both salts supply lithium atoms that emit red light near 671 nm.' },
+        { q: 'Which metal cations correspond to Mystery Salts 1, 2, and 3 in the lab?', a: 'Mystery 1 is Cu²⁺ (blue-green, 511 nm), Mystery 2 is Li⁺ (crimson red, 671 nm), and Mystery 3 is Ba²⁺ (apple green, 524 nm).' },
       ],
       id: [
-        { q: 'Mengapa LiCl dan Li₂CO₃ sama-sama menghasilkan nyala merah karmin?', a: 'Karena cahaya tampak dipancarkan oleh kation logam Li⁺, bukan oleh anion Cl⁻ maupun CO₃²⁻.' },
-        { q: 'Kation logam apa yang sesuai dengan Garam Misteri 1, 2, dan 3 di simulasi?', a: 'Misteri 1 adalah Cu²⁺ (biru-hijau, 510 nm), Misteri 2 adalah Li⁺ (merah karmin, 671 nm), dan Misteri 3 adalah Ba²⁺ (hijau apel, 524 nm).' },
+        { q: 'Mengapa LiCl dan Li₂CO₃ sama-sama menghasilkan nyala merah karmin?', a: 'Kedua garam menghasilkan atom litium yang memancarkan cahaya merah di sekitar 671 nm.' },
+        { q: 'Kation logam apa yang sesuai dengan Garam Misteri 1, 2, dan 3 di simulasi?', a: 'Misteri 1 adalah Cu²⁺ (biru-hijau, 511 nm), Misteri 2 adalah Li⁺ (merah karmin, 671 nm), dan Misteri 3 adalah Ba²⁺ (hijau apel, 524 nm).' },
       ],
     },
     quiz: {
       en: [
         {
-          q: 'Which metal cation produces a vivid blue-green flame with a peak near 510 nm?',
+          q: 'Which metal cation produces a vivid blue-green flame with a peak near 511 nm?',
           options: [
             { text: 'Na⁺ (Sodium)', why: 'Sodium produces intense golden yellow at 589 nm.' },
             { text: 'Cu²⁺ (Copper(II))', right: true, why: 'Copper(II) chloride emits bright blue-green light around 510–522 nm.' },
@@ -128,14 +128,14 @@ export default {
           q: 'What actually causes a metal salt to emit light of a specific colour in a hot flame?',
           options: [
             { text: 'Excited electrons dropping back to lower energy levels and releasing photons of energy ΔE', right: true, why: 'Each element’s unique electron energy gaps ΔE = hc/λ produce its signature flame wavelengths.' },
-            { text: 'Chloride anions catching fire', why: 'Chloride ions emit no visible flame colour; metal cations produce the light.' },
+            { text: 'Chloride anions catching fire', why: 'Excited particles release light as they lose energy. Chloride does not burn here.' },
             { text: 'The nichrome wire melting', why: 'Nichrome has a very high melting point and acts only as an inert holder.' },
           ],
         },
       ],
       id: [
         {
-          q: 'Kation logam mana yang menghasilkan nyala biru kehijauan cerah dengan puncak sekitar 510 nm?',
+          q: 'Kation logam mana yang menghasilkan nyala biru kehijauan cerah dengan puncak sekitar 511 nm?',
           options: [
             { text: 'Na⁺ (Natrium)', why: 'Natrium menghasilkan kuning keemasan terang pada 589 nm.' },
             { text: 'Cu²⁺ (Tembaga(II))', right: true, why: 'Tembaga(II) klorida memancarkan cahaya biru kehijauan cerah di sekitar 510–522 nm.' },
@@ -154,7 +154,7 @@ export default {
           q: 'Apa penyebab sebenarnya garam logam memancarkan warna tertentu di dalam nyala api panas?',
           options: [
             { text: 'Elektron tereksitasi yang turun kembali ke tingkat energi lebih rendah sambil melepas foton berenergi ΔE', right: true, why: 'Selisih tingkat energi elektron khas tiap unsur (ΔE = hc/λ) menentukan panjang gelombang nyalanya.' },
-            { text: 'Ion klorida yang terbakar', why: 'Ion klorida tidak memancarkan warna tampak; kation logam lah sumber warnanya.' },
+            { text: 'Ion klorida yang terbakar', why: 'Partikel tereksitasi melepas energi berupa cahaya. Klorida tidak terbakar di sini.' },
             { text: 'Kawat nikrom yang meleleh', why: 'Kawat nikrom bertitik leleh tinggi dan hanya berfungsi sebagai pegangan lembam.' },
           ],
         },
@@ -167,8 +167,8 @@ export default {
         before: ['Ask students why a NaCl + KCl mixture looks purely yellow and how a coloured glass filter could possibly reveal a hidden element.'],
         during: ['Have students compare Li⁺ (671 nm crimson) vs Sr²⁺ (650 nm scarlet + 461 nm blue line) on the spectrum strip to see why spectroscopes beat naked-eye judgement alone.', 'Have pairs test Mystery Salts 1, 2, and 3 and record both colour and peak nm.'],
         after: ['Connect the discrete bright lines on the spectrum bar to the Atomic Emission Spectra sim and fireworks chemistry.'],
-        answers: ['NaCl + KCl without cobalt glass: bright yellow (589 nm Na⁺ masks K⁺); with cobalt glass: lilac violet (K⁺ 404 nm visible).', 'Mystery 1 = Cu²⁺ (blue-green, 510 nm); Mystery 2 = Li⁺ (crimson, 671 nm); Mystery 3 = Ba²⁺ (apple green, 524 nm).'],
-        listen: '“The chloride makes it green.” Point out that all seven salts in the dropdown are chlorides (LiCl, NaCl, KCl, CaCl₂, SrCl₂, BaCl₂, CuCl₂) yet every one gives a different flame colour — proving the metal cation is responsible.',
+        answers: ['NaCl + KCl without cobalt glass: bright yellow (589 nm Na⁺ masks K⁺); with cobalt glass: lilac violet (K⁺ 404 nm visible).', 'Mystery 1 = Cu²⁺ (blue-green, 511 nm); Mystery 2 = Li⁺ (crimson, 671 nm); Mystery 3 = Ba²⁺ (apple green, 524 nm).'],
+        listen: '“The chloride makes it green.” Point out that all seven salts in the dropdown are chlorides (LiCl, NaCl, KCl, CaCl₂, SrCl₂, BaCl₂, CuCl₂) yet every one gives a different flame colour. Ask which metal changed.',
         oneDevice: 'Project Mystery Salt 1, 2, and 3 one by one, then toggle Cobalt glass on NaCl + KCl so the entire class sees the 589 nm line drop out live.',
       },
       id: {
@@ -177,8 +177,8 @@ export default {
         before: ['Tanyakan mengapa campuran NaCl + KCl tampak kuning polos dan bagaimana filter kaca berwarna dapat menyingkap unsur tersembunyi.'],
         during: ['Ajak siswa membandingkan Li⁺ (671 nm) dan Sr²⁺ (650 nm + garis biru 461 nm) pada pita spektrum untuk memahami mengapa spektroskop lebih akurat daripada mata telanjang.', 'Minta siswa menguji Garam Misteri 1, 2, dan 3 lalu mencatat warna serta puncak nm-nya.'],
         after: ['Hubungkan garis terang diskrit pada pita spektrum dengan simulasi Spektrum Emisi Atom dan kimia kembang api.'],
-        answers: ['NaCl + KCl tanpa kaca kobalt: kuning terang (Na⁺ 589 nm menutupi K⁺); dengan kaca kobalt: ungu lilac (K⁺ 404 nm tampak jelas).', 'Misteri 1 = Cu²⁺ (biru-hijau, 510 nm); Misteri 2 = Li⁺ (merah karmin, 671 nm); Misteri 3 = Ba²⁺ (hijau apel, 524 nm).'],
-        listen: '“Klorida yang membuatnya hijau.” Tunjukkan bahwa ketujuh garam semuanya klorida (LiCl, NaCl, KCl, CaCl₂, SrCl₂, BaCl₂, CuCl₂) tetapi warnanya berbeda semua — bukti bahwa kation logam lah penyebabnya.',
+        answers: ['NaCl + KCl tanpa kaca kobalt: kuning terang (Na⁺ 589 nm menutupi K⁺); dengan kaca kobalt: ungu lilac (K⁺ 404 nm tampak jelas).', 'Misteri 1 = Cu²⁺ (biru-hijau, 511 nm); Misteri 2 = Li⁺ (merah karmin, 671 nm); Misteri 3 = Ba²⁺ (hijau apel, 524 nm).'],
+        listen: '“Klorida yang membuatnya hijau.” Tunjukkan bahwa ketujuh garam semuanya klorida (LiCl, NaCl, KCl, CaCl₂, SrCl₂, BaCl₂, CuCl₂) tetapi warnanya berbeda semua. Tanyakan logam apa yang berubah.',
         oneDevice: 'Proyeksikan Garam Misteri 1, 2, dan 3 satu per satu, lalu nyalakan kaca kobalt pada NaCl + KCl agar seluruh kelas melihat garis 589 nm meredup langsung.',
       },
     },
