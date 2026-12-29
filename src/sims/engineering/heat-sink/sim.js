@@ -1,232 +1,178 @@
-import { createCanvas, loop } from '../../../lib/canvas.js';
-import { slider, button, row } from '../../../lib/controls.js';
-import { hoverProbe, drawCrosshair } from '../../../lib/chart.js';
+import { equilibrium, evolve } from './model.js';
 import { labPanel } from '../../../lib/lab.js';
+import { linear } from '../../../lib/apparatus.js';
+import { hoverProbe, drawCrosshair } from '../../../lib/chart.js';
+import { sectionView } from '../../../lib/section-view.js';
+import { slider, button, row } from '../../../lib/controls.js';
+import { tr, num } from '../../../i18n/index.js';
 
-// Thermal model:
-//   C dT/dt = P_in - (T - T_amb) / R_theta
-// Steady state T_ss = T_amb + P_in * R_theta
-// Time constant tau = R_theta * C
+const T = (en,id) => tr({en,id});
 
-export function mount(rootEl) {
-  const canvasWrap = document.createElement('div');
-  rootEl.appendChild(canvasWrap);
-  const ctrlPanel = document.createElement('div');
-  ctrlPanel.className = 'sim-controls';
-  rootEl.appendChild(ctrlPanel);
-
-  const cv = createCanvas(canvasWrap, { aspect: 16 / 9 });
-
-  const params = {
-    P: 65,           // W
-    Rtheta: 0.5,     // K/W
-    Tamb: 25,        // °C
-    C: 30,           // J/K (thermal capacitance)
-    running: true,
-  };
-
-  let state = { T: params.Tamb, t: 0, history: [] };
-  function reset() { state = { T: params.Tamb, t: 0, history: [] }; }
-  reset();
-
-  function step(dt) {
-    if (!params.running) return;
-    const sub = 0.05;
-    let remaining = Math.min(0.2, dt * 4);
-    while (remaining > 0) {
-      const h = Math.min(sub, remaining);
-      const flux = (state.T - params.Tamb) / params.Rtheta;
-      state.T += h * (params.P - flux) / params.C;
-      state.t += h;
-      remaining -= h;
+export function mount(root) {
+  const view = sectionView(root,w => w < 600 ? w/463 : w/Math.max(335,w*.48));
+  const { cv,ctx,controls,rect,gradient,line,poly,label,arrow,dot,readout } = view;
+  const params = { P:65, Rtheta:.5, Tamb:25, C:30 };
+  let t = 0, temp = params.Tamb, history = [], probe;
+  const temperature = value => num(value,params.P*params.Rtheta < 1 ? 2 : 1);
+  function reset() {
+    t = 0;
+    temp = params.Tamb;
+    history = [{t,temp}];
+  }
+  function advance(dt) {
+    const end = t+dt*4;
+    // Retain at most ten samples per model second, including during single steps.
+    while (t < end) {
+      const next = Math.min(end,history.at(-1).t+.1);
+      temp = evolve(temp,next-t,params);
+      t = next;
+      if (t >= history.at(-1).t+.1) history.push({t,temp});
     }
-    state.history.push({ t: state.t, T: state.T });
-    if (state.history.length > 1500) state.history.shift();
+    while (history[0].t < t-60) history.shift();
   }
 
-  let chartRect = null;
-
-  function draw() {
-    const ctx = cv.ctx;
-    const W = cv.width, H = cv.height;
-    ctx.fillStyle = '#0b1220';
-    ctx.fillRect(0, 0, W, H);
-
-    // Diagram on the left: chip + heatsink
-    drawDiagram(ctx, 30, 30, W * 0.35, H - 60);
-
-    // Time chart on the right
-    chartRect = { x: W * 0.4, y: 30, w: W - W * 0.4 - 30, h: H - 80 };
-    drawChart(ctx, chartRect.x, chartRect.y, chartRect.w, chartRect.h);
-
-    const probe = hover.get();
-    if (probe) drawCrosshair(ctx, probe, { bounds: chartRect, color: '#fbbf24', label: probe.label });
-  }
-
-  function drawDiagram(ctx, x, y, w, h) {
-    // Heatsink with fins, standing on the chip; the chart's temperature labels begin right of x + w - 20.
-    const sinkW = Math.min(w - 46, 250), cx = x + sinkW / 2 + 4;
-    const sinkY = y + h * 0.66, sinkH = h * 0.42;
-    ctx.fillStyle = '#94a3b8';
-    ctx.fillRect(cx - sinkW / 2, sinkY, sinkW, 30);
-    const fins = Math.max(4, Math.min(16, Math.round(20 / params.Rtheta)));
-    const finW = Math.min(8, sinkW / 28);
-    for (let i = 0; i < fins; i++) {
-      const fx = cx - sinkW / 2 + i * (sinkW - finW) / (fins - 1);
-      ctx.fillRect(fx, sinkY - sinkH, finW, sinkH);
+  function cooler(cx,y,width,height) {
+    const liquid = params.Rtheta === .15, delta = temp-params.Tamb;
+    const x = cx-width/2, bottom = y+height-49;
+    const metal = (x,w) => linear(ctx,x,w,['#7187a0','#ecf5fa','#98acc5','#405368']);
+    const count = Math.round(5+14/(1+params.Rtheta*2));
+    const top = y+43, gap = width/count;
+    const chip = delta > 0 ? '#f69440' : '#72d5ff';
+    label('τ = '+num(params.C*params.Rtheta,2)+' s',cx,y+14);
+    rect(x-16,bottom+25,width+32,11,'#17695e');
+    for (let j = 0; j < 7; j++) {
+      for (const s of [-1,1]) rect(cx+s*(width*.23+j*width*.045)-1,bottom+28,3,5,'#ebc671');
     }
-    // Chip
-    const chipY = sinkY + 30, chipW = Math.max(sinkW * 0.7, 78), chipH = 36;
-    const T = state.T;
-    const tNorm = Math.max(0, Math.min(1, (T - 20) / 100));
-    const r = Math.round(50 + tNorm * 200);
-    ctx.fillStyle = `rgb(${r}, ${Math.round(50 + (1 - tNorm) * 100)}, 60)`;
-    ctx.fillRect(cx - chipW / 2, chipY, chipW, chipH);
-    ctx.fillStyle = '#0b1220';
-    ctx.font = 'bold 12px ui-monospace, Menlo, Consolas, monospace';
-    ctx.textAlign = 'center';
-    ctx.fillText(`${T.toFixed(1)} °C`, cx, chipY + 22);
-    ctx.textAlign = 'left';
-    // PCB
-    ctx.fillStyle = '#1e293b';
-    ctx.fillRect(cx - sinkW / 2, chipY + chipH, sinkW, 16);
-
-    // Heat-flux arrows up through heatsink
-    if (state.T > params.Tamb + 0.5) {
-      ctx.strokeStyle = `rgba(239,68,68,${0.3 + tNorm * 0.5})`;
-      ctx.lineWidth = 2;
-      const t = Date.now() / 700;
-      for (let i = 0; i < 4; i++) {
-        const xx = cx + (i - 1.5) * sinkW * 0.22;
-        const ph = (t + i * 0.3) % 1;
-        const yy = sinkY - sinkH - 16 - (sinkY - sinkH - y - 16) * ph;
-        ctx.beginPath();
-        ctx.moveTo(xx, yy + 12); ctx.lineTo(xx, yy);
-        ctx.lineTo(xx - 4, yy + 4); ctx.moveTo(xx, yy); ctx.lineTo(xx + 4, yy + 4);
-        ctx.stroke();
+    rect(cx-width*.24,bottom+7,width*.48,18,gradient(bottom,25,'#392b37',chip));
+    rect(x,bottom-9,width,17,gradient(bottom-9,17,'#ffe0b5','#d68757','#83442e'));
+    line('#ffcf87',2,[x,bottom+5],[x+width,bottom+5]);
+    if (liquid) {
+      rect(x,top+15,width,bottom-top-24,metal(x,width));
+      const mid = (top+bottom)/2;
+      for (const [stroke,weight] of [['#172636',16],['#69d8ee',9]]) {
+        line(stroke,weight,[cx-width*.3,top-15],[cx-width*.3,mid],[cx+width*.3,mid],[cx+width*.3,top-15]);
+      }
+    } else {
+      for (let i = 0; i < count; i++) {
+        const a = x+gap*i, b = bottom-9;
+        poly('#50627d',[a,top],[a+gap*.52,top-6],[a+gap*.52,b-6],[a,b]);
+        rect(a,top,gap*.49,b-top,metal(a,gap*.49));
+        rect(a,top,gap*.49,2,'#e9f7ff');
       }
     }
-
-    cv.readout(x + 8, y + 8, 240, 70);
-    ctx.fillStyle = '#fff';
-    ctx.font = 'bold 12px ui-monospace, Menlo, Consolas, monospace';
-    ctx.fillText(`P = ${params.P} W`, x + 16, y + 28);
-    ctx.fillText(`R_θ = ${params.Rtheta.toFixed(2)} K/W`, x + 16, y + 46);
-    const Tss = params.Tamb + params.P * params.Rtheta;
-    ctx.fillStyle = Tss > 90 ? '#ef4444' : Tss > 70 ? '#fbbf24' : '#10b981';
-    ctx.fillText(`T_ss = ${Tss.toFixed(1)} °C`, x + 16, y + 64);
+    if (Math.abs(delta) > .01) {
+      for (const sign of [-1,1]) {
+        const px = cx+sign*width*.37;
+        const up = liquid ? sign > 0 : delta > 0;
+        const warm = liquid ? (sign > 0) === (delta > 0) : up;
+        const a = y+5+(t%2)*3, b = a+20;
+        arrow(px,up ? b : a,px,up ? a : b,warm ? '#ffaf68' : '#7cdafa',2.4);
+      }
+    }
+    label(T('Chip','Cip')+'  '+temperature(temp)+' °C',cx,bottom+51,'#ffda9c','center',16);
   }
 
-  function drawChart(ctx, x, y, w, h) {
-    ctx.strokeStyle = 'rgba(120,130,150,0.3)';
-    ctx.strokeRect(x, y, w, h);
-    ctx.fillStyle = 'rgba(120,130,150,0.85)';
-    ctx.font = 'bold 11px system-ui, -apple-system, Roboto, sans-serif';
-    ctx.fillText('Chip temperature vs time', x + 6, y - 6);
-    ctx.fillText('time (s) →', x + w - 50, y + h + 16);
-
-    const Tmin = 20, Tmax = 150;
-    const tNow = state.t;
-    const tWin = 60;
-    const t0 = Math.max(0, tNow - tWin);
-    const x2 = (t) => x + ((t - t0) / tWin) * w;
-    const y2 = (T) => y + h - ((T - Tmin) / (Tmax - Tmin)) * h;
-
-    // gridlines
-    for (let T = 25; T <= 150; T += 25) {
-      ctx.strokeStyle = 'rgba(120,130,150,0.15)';
-      ctx.beginPath(); ctx.moveTo(x, y2(T)); ctx.lineTo(x + w, y2(T)); ctx.stroke();
-      ctx.fillStyle = 'rgba(120,130,150,0.7)';
-      ctx.font = '10px ui-monospace, Menlo, Consolas, monospace';
-      ctx.fillText(`${T}°C`, x - 32, y2(T) + 3);
+  function chart(left,top,w,h) {
+    const ss = equilibrium(params), start = Math.max(0,t-60);
+    const data = [...history,{t,temp}];
+    const low = Math.min(ss,params.Tamb,...data.map(p => p.temp));
+    const high = Math.max(ss,params.Tamb,...data.map(p => p.temp));
+    const span = Math.max(.1,high-low);
+    const unit = 10**Math.floor(Math.log10(span/4));
+    const tick = [1,2,5,10].find(n => n*unit >= span/4)*unit;
+    const first = Math.floor((low-span*.04)/tick), last = Math.ceil((high+span*.04)/tick);
+    const min = first*tick, max = last*tick;
+    const decimals = tick < .1 ? 2 : Number.isInteger(tick) ? 0 : 1;
+    const X = v => left+(v-start)*w/60, Y = v => top+h-(v-min)*h/(max-min);
+    const bounds = {x:left,y:top,w,h};
+    rect(left,top,w,h,'#0e2033');
+    label('°C',left-8,top-19,'#b6cce4','right');
+    label('T'+T(' chip',' cip'),left+7,top-19,'#6ff4dc','left');
+    label('T_ss = '+temperature(ss)+' °C',left+w,top-19,'#ffcc78','right');
+    for (let i = first; i <= last; i++) {
+      const v = i*tick;
+      line('#2c4357',1,[left,Y(v)],[left+w,Y(v)]);
+      label(num(v,decimals),left-8,Y(v),'#b6cce4','right',12);
     }
-
-    // Throttle / damage zones
-    ctx.fillStyle = 'rgba(251,191,36,0.10)';
-    ctx.fillRect(x, y2(95), w, y2(105) - y2(95));
-    ctx.fillStyle = 'rgba(239,68,68,0.10)';
-    ctx.fillRect(x, y, w, y2(105) - y);
-
-    // Steady-state line
-    const Tss = params.Tamb + params.P * params.Rtheta;
-    ctx.strokeStyle = 'rgba(251,191,36,0.6)';
-    ctx.setLineDash([4, 4]);
-    ctx.beginPath();
-    ctx.moveTo(x, y2(Tss)); ctx.lineTo(x + w, y2(Tss));
-    ctx.stroke();
+    for (let v = Math.ceil(start/15)*15; v <= start+60; v += 15) {
+      line('#23384e',1,[X(v),top],[X(v),top+h]);
+      label(num(v,0),Math.min(X(v),left+w-5),top+h+15,'#b6cce4','center',12);
+    }
+    label(T('Time','Waktu')+' (s)  ·  4×',left+w/2,top+h+37);
+    ctx.setLineDash([6,4]);
+    line('#ffcc78',2,[left,Y(ss)],[left+w,Y(ss)]);
+    // Continue from the live sample only in the unused portion of the first minute.
+    if (t < 60) {
+      ctx.setLineDash([3,5]);
+      line('#8ec6e5',2,...Array.from({length:181},(_,i) => {
+        const dt = (60-t)*(i/180)**2;
+        return [X(t+dt),Y(evolve(temp,dt,params))];
+      }));
+    }
     ctx.setLineDash([]);
-    ctx.fillStyle = '#fbbf24';
-    ctx.font = '10px ui-monospace, Menlo, Consolas, monospace';
-    ctx.fillText(`T_ss = ${Tss.toFixed(1)}°C`, x + 6, y2(Tss) - 4);
-
-    // History
-    ctx.strokeStyle = '#10b981';
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    let started = false;
-    for (const h of state.history) {
-      if (h.t < t0) continue;
-      const sx = x2(h.t), sy = y2(h.T);
-      if (!started) { ctx.moveTo(sx, sy); started = true; } else ctx.lineTo(sx, sy);
-    }
-    ctx.stroke();
+    line('#6ff4dc',3,...data.map(p => [X(p.t),Y(p.temp)]));
+    dot(X(t),Y(temp),4,'#6ff4dc','#fff');
+    probe = (x,y) => {
+      if (x < left || x > X(t)+4 || y < top || y > top+h) return null;
+      const p = data.reduce((a,b) => Math.abs(X(a.t)-x) < Math.abs(X(b.t)-x) ? a : b);
+      return { x:X(p.t),y:Y(p.temp),label:[num(p.t,1)+' s',temperature(p.temp)+' °C'] };
+    };
+    drawCrosshair(ctx,hover.get(),{bounds});
   }
 
-  const hover = hoverProbe(cv.canvas, (sx, sy) => {
-    if (!chartRect) return null;
-    if (sx < chartRect.x || sx > chartRect.x + chartRect.w || sy < chartRect.y || sy > chartRect.y + chartRect.h) return null;
-    const tt = state.t - 60 + ((sx - chartRect.x) / chartRect.w) * 60;
-    return { x: sx, y: sy, label: [`t = ${tt.toFixed(1)} s`] };
-  });
-
-  // controls
-  const PS = slider({ label: 'Power dissipated P (W)', min: 1, max: 300, step: 1, value: params.P,
-    onInput: (v) => { params.P = v; } });
-  const rS = slider({ label: 'Thermal resistance R_θ (K/W)', min: 0.05, max: 5, step: 0.01, value: params.Rtheta, format: (v) => v.toFixed(2),
-    onInput: (v) => { params.Rtheta = v; } });
-  const aS = slider({ label: 'Ambient T (°C)', min: -10, max: 60, step: 1, value: params.Tamb,
-    onInput: (v) => { params.Tamb = v; } });
-  const cS = slider({ label: 'Thermal capacitance C (J/K)', min: 5, max: 200, step: 1, value: params.C,
-    onInput: (v) => { params.C = v; } });
-  const presetRow = document.createElement('div');
-  presetRow.className = 'ctrl-row';
-  for (const [n, p] of [['Stock cooler', { Rtheta: 1.5 }], ['Big heatsink', { Rtheta: 0.4 }], ['Liquid cooling', { Rtheta: 0.15 }]]) {
-    const b = button({ label: n, onClick: () => { Object.assign(params, p); rS.value = params.Rtheta; } });
-    presetRow.appendChild(b.el);
+  const hover = hoverProbe(cv.canvas,(x,y) => probe?.(x,y));
+  for (const e of ['pointermove','pointerdown','pointerleave']) cv.canvas.addEventListener(e,view.refresh);
+  function draw() {
+    const w = cv.width, h = cv.height, phone = w < 600;
+    const left = phone ? 54 : w*.43, top = phone ? 244 : 48;
+    rect(0,0,w,h,gradient(0,h,'#14263a','#081223'));
+    cooler(phone ? w/2 : w*.19,14,phone ? 180 : w*.25,phone ? 179 : h-56);
+    chart(left,top,w-left-21,h-top-51);
+    const target = 'T_ss = '+temperature(equilibrium(params))+' °C';
+    view.describe(T('Chip temperature','Suhu cip')+' '+temperature(temp)+' °C · '+num(t,1)+' s · '+target);
+    readout('P = '+params.P+' W','R_θ = '+num(params.Rtheta,2)+' K/W',target);
   }
-  const resetB = button({ label: 'Reset', primary: true, onClick: reset });
-  ctrlPanel.append(PS.el, rS.el, aS.el, cS.el, presetRow, row(resetB));
 
-  // Lab — verify T_chip = T_amb + P·R_θ in steady state.
+  function control(key,en,id,min,max,step,digits) {
+    const input = slider({label:{en,id},min,max,step,value:params[key],format:v => num(v,digits),
+      onInput:v => { params[key] = v; if (t === 0 && key === 'Tamb') reset(); }});
+    controls.append(input.el);
+    return input;
+  }
+  control('P','Power dissipated P (W)','Daya yang dilepas P (W)',1,300,1,0);
+  const resistance = control('Rtheta','Thermal resistance R_θ (K/W)','Resistansi termal R_θ (K/W)',.05,5,.01,2);
+  control('Tamb','Ambient T (°C)','Suhu lingkungan (°C)',-10,60,1,0);
+  control('C','Thermal capacitance C (J/K)','Kapasitansi termal C (J/K)',5,200,1,0);
+  function preset(en,id,value) {
+    return button({label:{en,id},onClick:() => resistance.apply(value)});
+  }
+  controls.append(row(preset('Stock cooler','Pendingin bawaan',1.5),preset('Big heatsink','Sirip besar',.4),preset('Liquid cooling','Pendingin cair',.15)));
+  const hint = document.createElement('p');
+  hint.textContent = T('The dotted curve predicts the first minute at current settings. The solid line tracks the chip. The dashed line marks the final temperature. The cooler is schematic. The model omits throttling and damage.',
+    'Kurva titik-titik memprediksi menit pertama dengan pengaturan saat ini. Garis utuh menunjukkan suhu cip. Garis putus-putus menandai suhu akhir. Gambar pendingin hanya skema. Model mengabaikan pembatasan daya dan kerusakan.');
+  controls.append(hint);
+  reset();
+  const stop = view.playback({ draw, advance, reset, step:() => advance(.25), stepLabel:{en:'Step 1 s',id:'Maju 1 s'} });
   const lab = labPanel({
-    title: 'Heat sink lab — thermal resistance and steady-state',
-    filename: 'heat-sink-lab.csv',
-    columns: [
-      { key: 'P',    label: 'P (W)' },
-      { key: 'R',    label: 'R_θ (K/W)', format: (v) => v.toFixed(2) },
-      { key: 'Tamb', label: 'T_amb (°C)' },
-      { key: 'Tss',  label: 'T_ss predicted (°C)', format: (v) => v.toFixed(1) },
-      { key: 'Tlive', label: 'T live (°C)',         format: (v) => v.toFixed(1) },
+    title:{en:'Heat sink lab — thermal resistance and steady state',id:'Lab pendingin — resistansi termal dan keadaan tunak'},
+    filename:'heat-sink-lab.csv',
+    columns:[
+      {key:'P',label:'P (W)'},
+      {key:'R',label:'R_θ (K/W)',format:v => num(v,2)},
+      {key:'Tamb',label:'T_amb (°C)'},
+      {key:'Tss',label:{en:'Predicted T_ss (°C)',id:'Prediksi T_ss (°C)'},format:v => num(v,2)},
+      {key:'Tlive',label:{en:'Current T (°C)',id:'Suhu saat ini (°C)'},format:v => num(v,2)}
     ],
-    procedure: [
-      'P = 65 W, R_θ = 0.5 K/W, T_amb = 25°C. Predicted T_ss = 25 + 65·0.5 = 57.5°C. Wait, record.',
-      'Switch to "Stock cooler" (R_θ = 1.5). New T_ss = 25 + 97.5 = 122.5°C. Chip throttles or fries.',
-      'Drop P to 30 W with the stock cooler — T_ss = 70°C, OK.',
-      'Crank ambient to 40°C — every cooler runs hotter by 15°C.',
-      'For a chip-cooler design problem: given P_max and T_max, solve for required R_θ.',
+    procedure:[
+      {en:'Set 65 W, 0.5 K/W and 25 °C. Run to approach 57.5 °C, then record.',id:'Atur 65 W, 0,5 K/W dan 25 °C. Jalankan hingga mendekati 57,5 °C lalu catat.'},
+      {en:'Select Stock cooler. Check the new prediction of 122.5 °C.',id:'Pilih Pendingin bawaan. Periksa prediksi baru sebesar 122,5 °C.'},
+      {en:'Reduce power to 30 W. Does the chip cool toward 70 °C?',id:'Turunkan daya ke 30 W. Apakah suhu cip turun menuju 70 °C?'},
+      {en:'Raise the ambient temperature to 40 °C. How far does the dashed line move?',id:'Naikkan suhu lingkungan ke 40 °C. Seberapa jauh garis putus-putus bergeser?'},
+      {en:'Solve for the largest resistance at the temperature limit.',id:'Hitung resistansi terbesar pada batas suhu.'}
     ],
-    predict: 'A 100 W chip needs to stay below 90°C in a 30°C room. What thermal resistance does the cooler need?',
-    source: () => ({
-      P: params.P,
-      R: params.Rtheta,
-      Tamb: params.Tamb,
-      Tss: params.Tamb + params.P * params.Rtheta,
-      Tlive: state.T,
-    }),
+    predict:{en:'What resistance keeps a 100 W chip below 90 °C in a 30 °C room?',id:'Berapa resistansi agar suhu cip 100 W di ruang 30 °C tetap di bawah 90 °C?'},
+    source:() => ({P:params.P,R:params.Rtheta,Tamb:params.Tamb,Tss:equilibrium(params),Tlive:temp})
   });
-  ctrlPanel.appendChild(lab.el);
-
-  const animator = loop((dt) => { step(Math.min(0.05, dt)); draw(); });
-  animator.start();
-  return () => { animator.stop(); hover.destroy(); cv.destroy(); };
+  controls.append(lab.el);
+  return () => { stop(); hover.destroy(); };
 }

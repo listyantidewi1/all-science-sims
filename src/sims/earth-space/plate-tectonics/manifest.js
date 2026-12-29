@@ -3,8 +3,8 @@ export default {
   subject: 'earth-space',
   title: { en: 'Plate Tectonics', id: 'Tektonik Lempeng' },
   description: {
-    en: 'Pick a plate boundary type — convergent, divergent, or transform — and watch the cross-section animate. See where mountains rise, oceans split, and earthquakes click.',
-    id: 'Pilih jenis batas lempeng — konvergen, divergen, atau transform — dan amati animasi penampangnya. Lihat tempat gunung tumbuh, samudra terpecah, dan gempa berdetak.',
+    en: 'Compare a sinking plate and a spreading ridge in cross-section. Switch to a map to see a river shift along a transform fault.',
+    id: 'Bandingkan penampang lempeng yang menunjam dan punggung laut tempat lempeng saling menjauh. Beralihlah ke peta untuk melihat sungai bergeser di sepanjang sesar transform.',
   },
   details: () => import('./details.js'),
   topics: ['tectonics', 'earth'],

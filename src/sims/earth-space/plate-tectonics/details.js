@@ -16,13 +16,13 @@ export default {
   tryThis: {
     en: [
       'In the convergent case, where does the magma rise?',
-      'How many earthquakes happen near a transform boundary versus divergent?',
-      'Adjust the plate speed and observe how that changes feature growth.',
+      'Which way do the two sides of the river move in the map view?',
+      'Speed up spreading. Which way do the bands of new crust travel?',
     ],
     id: [
       'Pada kasus konvergen, di mana magma muncul?',
-      'Lebih banyak gempa terjadi di batas transform atau divergen?',
-      'Atur kecepatan lempeng dan amati pengaruhnya pada pembentukan fitur.',
+      'Ke arah mana kedua bagian sungai bergeser pada tampak atas?',
+      'Percepat pemekaran. Ke arah mana pita kerak baru bergerak?',
     ],
   },
 
@@ -31,14 +31,14 @@ export default {
     background: {
       en: [
         'Earth\'s outer shell, the lithosphere, is broken into about a dozen large plates and many smaller ones. They float on the hot, slowly flowing mantle beneath and move a few centimetres per year, about as fast as your fingernails grow. Almost all earthquakes, volcanoes and mountain ranges occur along the boundaries where plates meet, and what happens there depends on how the plates move relative to each other: toward each other, apart, or sideways past one another.',
-        'The simulation shows a cross-section of one boundary at a time. In the convergent case a dense oceanic plate on the left meets a lighter continental plate; the oceanic plate bends and sinks into the mantle (subduction), the continental edge crumples and rises into mountains, and earthquakes appear along the sinking slab. In the divergent case two plates pull apart; the gap widens and hot magma rises to fill it, cooling into new crust, which is how mid-ocean ridges work. In the transform case two plates slide past each other with no gap and no collision, so no crust is created or destroyed, but the plates stick and jerk, producing frequent shallow earthquakes along the fault.',
-        'The plate speed slider scales how fast the picture evolves: the mountain grows and the rift widens faster, and the transform plates slide faster. The red rings are earthquakes; their rate in the sim (most frequent along the sinking slab at the subduction zone, then the transform fault, least frequent at the ridge, and higher for faster plates) is set by hand to illustrate the contrast, not computed from physics. The faint red blobs in the mantle hint at convection, the slow circulation of hot rock that, together with the weight of sinking slabs, drives plate motion.',
+        'Two views cut through the rock. At the convergent boundary the oceanic plate bends into a trench and sinks beneath the continent. At the divergent boundary, magma rises between the separating plates. It cools to form new crust that moves away on both sides of the ridge. For the transform boundary you look down from above. Match the river and roads across the fault to see sideways motion without opening a gap.',
+        'Plate speed changes how fast the features move. Red rings mark illustrative earthquakes along the descending slab, near the ridge or along the fault. Their timing is chosen for this animation. You cannot estimate actual earthquake rates or magnitudes by counting the rings.',
         'The sim compresses millions of years into seconds and is a cartoon in several ways. Real subduction zones also produce a chain of volcanoes above the sinking plate, because water released from the slab lowers the melting point of the mantle above it; the sim stands in for the whole arc with a single volcano on the continental plate, fed by an orange magma conduit rising from above the slab. It shows only ocean-continent convergence, not two oceanic plates (which makes island arcs such as Indonesia\'s) or two continental plates (which makes the Himalaya). Its earthquakes dotted down the slab hint that convergent boundaries host the deepest earthquakes on Earth, down to about 700 km, because the slab stays cold and brittle as it sinks, but every ring is drawn the same size, so it does not show that they are also the largest.',
       ],
       id: [
         'Kulit terluar Bumi, litosfer, terpecah menjadi sekitar selusin lempeng besar dan banyak lempeng kecil. Lempeng-lempeng ini mengapung di atas mantel yang panas dan mengalir perlahan di bawahnya, bergerak beberapa sentimeter per tahun, kira-kira secepat kuku jarimu tumbuh. Hampir semua gempa, gunung api, dan pegunungan terjadi di sepanjang batas tempat lempeng bertemu, dan yang terjadi di sana bergantung pada gerak relatif lempengnya: saling mendekat, saling menjauh, atau bergeser menyamping satu sama lain.',
-        'Simulasi menampilkan penampang satu jenis batas pada satu waktu. Pada kasus konvergen, lempeng samudra yang rapat di sebelah kiri bertemu lempeng benua yang lebih ringan; lempeng samudra melengkung dan tenggelam ke mantel (subduksi), tepi benua terlipat dan terangkat menjadi pegunungan, dan gempa muncul di sepanjang lempeng yang tenggelam. Pada kasus divergen dua lempeng saling menjauh; celahnya melebar dan magma panas naik mengisinya, lalu mendingin menjadi kerak baru, begitulah cara kerja punggungan tengah samudra. Pada kasus transform dua lempeng bergeser melewati satu sama lain tanpa celah dan tanpa tumbukan, sehingga tidak ada kerak yang tercipta atau hancur, tetapi lempengnya tersangkut lalu terlepas mendadak, menghasilkan gempa dangkal yang sering di sepanjang sesar.',
-        'Slider kecepatan lempeng mengatur seberapa cepat gambar berubah: gunung tumbuh dan celah melebar lebih cepat, dan lempeng transform bergeser lebih cepat. Lingkaran merah adalah gempa; frekuensinya di simulasi (paling sering di sepanjang lempeng yang tenggelam di zona subduksi, lalu sesar transform, paling jarang di punggungan, dan lebih tinggi untuk lempeng yang lebih cepat) diatur secara manual untuk menunjukkan perbedaannya, bukan dihitung dari fisika. Bulatan merah samar di mantel melambangkan konveksi, peredaran lambat batuan panas yang, bersama berat lempeng yang tenggelam, menggerakkan lempeng.',
+        'Dua tampilan memperlihatkan penampang batuan. Pada batas konvergen, lempeng samudra melengkung membentuk palung lalu menunjam ke bawah benua. Pada batas divergen, magma naik di antara lempeng yang saling menjauh. Magma mendingin dan membentuk kerak baru yang bergerak menjauhi kedua sisi punggung laut. Untuk batas transform, kamu melihat dari atas. Cocokkan bagian sungai dan jalan di kedua sisi sesar untuk melihat pergeseran mendatar tanpa celah.',
+        'Pengatur kecepatan lempeng mengubah laju gerakan pada gambar. Lingkaran merah menggambarkan gempa di sepanjang lempeng yang menunjam, di dekat punggung laut, atau di sepanjang sesar. Waktu kemunculannya diatur untuk animasi ini. Kamu tidak bisa menaksir frekuensi atau magnitudo gempa nyata dengan menghitung lingkaran.',
         'Simulasi memadatkan jutaan tahun menjadi beberapa detik dan merupakan kartun dalam beberapa hal. Zona subduksi sungguhan juga menghasilkan rangkaian gunung api di atas lempeng yang tenggelam, karena air yang dilepaskan lempeng menurunkan titik leleh mantel di atasnya; simulasi mewakili seluruh busur itu dengan satu gunung api di lempeng benua, yang diberi makan oleh saluran magma oranye yang naik dari atas lempeng yang tenggelam. Yang ditampilkan hanya konvergen samudra-benua, bukan dua lempeng samudra (yang membentuk busur kepulauan seperti Indonesia) atau dua lempeng benua (yang membentuk Himalaya). Gempa-gempa yang bertitik menuruni lempeng mengisyaratkan bahwa batas konvergen menjadi tempat gempa terdalam di Bumi, sampai sekitar 700 km, karena lempeng tetap dingin dan rapuh saat tenggelam, tetapi setiap lingkaran digambar sama besar, sehingga simulasi tidak menunjukkan bahwa gempa itu juga yang terbesar.',
       ],
     },
@@ -89,14 +89,14 @@ export default {
       en: [
         'Plates move a few centimetres per year, driven by mantle convection and the pull of sinking slabs.',
         'Divergent boundaries create new crust from rising magma; convergent boundaries destroy crust by subduction; transform boundaries do neither.',
-        'The denser oceanic plate always sinks beneath a continental plate, forming a trench, mountains and volcanoes.',
+        'In the ocean–continent example the denser oceanic plate sinks beneath the continent.',
         'Earthquakes occur at all three boundary types, but the largest and deepest happen at subduction zones.',
         'Over millions of years these slow motions open oceans, raise mountain ranges and rearrange the continents.',
       ],
       id: [
         'Lempeng bergerak beberapa sentimeter per tahun, digerakkan oleh konveksi mantel dan tarikan lempeng yang tenggelam.',
         'Batas divergen membentuk kerak baru dari magma yang naik; batas konvergen menghancurkan kerak lewat subduksi; batas transform tidak melakukan keduanya.',
-        'Lempeng samudra yang lebih rapat selalu tenggelam di bawah lempeng benua, membentuk palung, pegunungan, dan gunung api.',
+        'Pada contoh tumbukan samudra dan benua, lempeng samudra yang lebih rapat menunjam ke bawah benua.',
         'Gempa terjadi di ketiga jenis batas, tetapi yang terbesar dan terdalam terjadi di zona subduksi.',
         'Selama jutaan tahun gerakan lambat ini membuka samudra, mengangkat pegunungan, dan menata ulang benua.',
       ],

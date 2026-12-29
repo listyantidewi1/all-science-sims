@@ -5,24 +5,24 @@ export default {
     en: [
       'Trace the four strokes on a P-V diagram (Otto cycle).',
       'Apply η = 1 − 1/r^(γ−1) for ideal Otto efficiency.',
-      'See why higher compression ratios give better efficiency (and demand premium fuel).',
+      'Distinguish ideal efficiency from real engine limits.',
     ],
     id: [
       'Menelusuri empat langkah pada diagram P-V (siklus Otto).',
       'Menerapkan η = 1 − 1/r^(γ−1) untuk efisiensi Otto ideal.',
-      'Memahami mengapa rasio kompresi tinggi memberi efisiensi lebih baik (dan butuh bahan bakar premium).',
+      'Membedakan efisiensi ideal dari batas kerja mesin nyata.',
     ],
   },
   tryThis: {
     en: [
-      'r = 8 — typical gasoline, η ≈ 56%.',
-      'r = 14 — diesel-grade, η ≈ 65% but autoignition would knock pump gas.',
-      'r = 4 — old engine, η ≈ 43%.',
+      'Advance by 45° at a time. When does the piston change direction?',
+      'Follow the red dot. Which two strokes share one pressure line?',
+      'Compare efficiency at r = 4, 8 and 14. Does changing rpm alter it?',
     ],
     id: [
-      'r = 8 — bensin tipikal, η ≈ 56%.',
-      'r = 14 — kelas diesel, η ≈ 65% tapi auto-ignition akan knock bensin pompa.',
-      'r = 4 — mesin tua, η ≈ 43%.',
+      'Majukan 45° tiap kali. Kapan piston berbalik arah?',
+      'Ikuti titik merah. Dua langkah mana yang melalui garis tekanan yang sama?',
+      'Bandingkan efisiensi pada r = 4, 8 dan 14. Apakah perubahan putaran mesin memengaruhinya?',
     ],
   },
 
@@ -31,14 +31,14 @@ export default {
     background: {
       en: [
         'A petrol engine turns the chemical energy of fuel into motion by repeating four strokes of a piston in a cylinder. Intake: the piston moves down and draws in a mixture of air and fuel vapour. Compression: the valves close and the piston moves up, squeezing the mixture into a small volume and heating it. Power: a spark ignites the mixture near the top, the pressure leaps up, and the hot gas pushes the piston down, doing work on the crankshaft. Exhaust: the piston rises again and pushes the burnt gas out. The crankshaft turns twice for each cycle, and only one of the four strokes delivers work; the flywheel and the other cylinders keep things turning in between.',
-        'The Otto cycle is the idealised thermodynamic version of this. It replaces the real process with four textbook steps on a pressure-volume (P-V) diagram: 1 to 2, adiabatic compression, where P · V^γ stays constant and no heat is exchanged; 2 to 3, heat added at constant volume (the spark and near-instant burn at top dead centre); 3 to 4, adiabatic expansion, the power stroke; and 4 to 1, heat rejected at constant volume as the exhaust valve opens. The area enclosed by the loop is the net work per cycle. The sim draws this loop live, with the intake and exhaust strokes as a flat line at the bottom. Pressures are normalised to the intake pressure, so the compression corner sits at P2 = r^γ, and the heat input ratio slider T3/T2 sets how high the combustion spike at corner 3 reaches.',
-        'For an ideal gas with constant γ (the ratio of specific heats, 1.4 for air), the efficiency of the Otto cycle comes out as η = 1 − 1 / r^(γ−1), where r = V_max / V_min is the compression ratio. Nothing else matters, not the speed, not the amount of fuel: at r = 8 the formula gives 56.5%, at r = 12 about 63%. Higher compression wins because the gas is hotter at ignition, so a larger share of the heat released ends up as expansion work rather than being thrown away in the exhaust. The catch is knock: compress a petrol-air mixture too far and it ignites by itself before the spark, hammering the piston. Pump petrol knocks above about r = 10 to 12, which is why the sim warns in red past r = 12 and why high-compression engines need high-octane fuel. Diesel engines escape the limit by compressing only air (r = 14 to 22) and injecting the fuel afterwards.',
+        'The ideal Otto loop has four parts. From 1 to 2, adiabatic compression keeps P · V^γ constant. Heat enters at fixed volume from 2 to 3. Adiabatic expansion from 3 to 4 produces work. Heat leaves at fixed volume from 4 to 1. The red point jumps between pressures at these ideal instantaneous changes. The engine also shows intake and exhaust along the same bottom line at P/P₁ = 1. V/Vₘₐₓ is the fraction of maximum volume. Switch off the log scale to interpret the area enclosed by the loop as net work in normalized units.',
+        'With a fixed ratio of specific heats γ = 1.4, the ideal efficiency is η = 1 − 1 / r^(γ−1), where r = V_max / V_min. This gives about 56% at r = 8 and 63% at r = 12. Raising compression can increase the risk of knock in a real petrol engine. After the spark, some of the unburned mixture can ignite spontaneously before the flame reaches it. Fuel, temperature and operating conditions matter. The table reminder above 12 is an example, and this model does not predict knock.',
         'Real engines fall far short of the ideal figure. Spark-ignition engines manage about 25 to 35% efficiency, because heat leaks into the cylinder walls, combustion takes time rather than happening instantly at top dead centre, the real gas mixture has a γ closer to 1.3 and it changes composition as it burns, friction and the pumping work of intake and exhaust eat into the output, and the exhaust gases leave hot. The sim includes none of these losses: the engine speed slider only changes how fast the animation runs, and the P-V loop is the same at 100 rpm as at 5000. Treat the ideal efficiency as a ceiling that shows which design choice, the compression ratio, pushes the ceiling higher.',
       ],
       id: [
         'Mesin bensin mengubah energi kimia bahan bakar menjadi gerak dengan mengulang empat langkah piston di dalam silinder. Isap: piston bergerak turun dan menarik campuran udara dan uap bahan bakar. Kompresi: katup menutup dan piston bergerak naik, memampatkan campuran ke volume kecil dan memanaskannya. Kerja (usaha): busi menyalakan campuran di dekat titik puncak, tekanan melonjak, dan gas panas mendorong piston turun, melakukan kerja pada poros engkol. Buang: piston naik lagi dan mendorong gas sisa pembakaran keluar. Poros engkol berputar dua kali untuk setiap siklus, dan hanya satu dari empat langkah yang menghasilkan kerja; roda gila dan silinder-silinder lain menjaga putaran di antaranya.',
-        'Siklus Otto adalah versi termodinamika ideal dari proses ini. Ia mengganti proses nyata dengan empat langkah buku teks pada diagram tekanan-volume (P-V): 1 ke 2, kompresi adiabatik, ketika P · V^γ tetap dan tidak ada kalor yang dipertukarkan; 2 ke 3, kalor ditambahkan pada volume tetap (percikan busi dan pembakaran hampir seketika di titik mati atas); 3 ke 4, ekspansi adiabatik, langkah kerja; dan 4 ke 1, kalor dibuang pada volume tetap saat katup buang membuka. Luas yang dilingkupi lintasan tertutup itu adalah kerja neto per siklus. Simulasi menggambar lintasan ini secara langsung, dengan langkah isap dan buang sebagai garis datar di bagian bawah. Tekanan dinormalkan terhadap tekanan isap, sehingga sudut kompresi berada di P2 = r^γ, dan slider rasio kalor masuk T3/T2 menentukan seberapa tinggi lonjakan pembakaran di sudut 3.',
-        'Untuk gas ideal dengan γ tetap (rasio kalor jenis, 1,4 untuk udara), efisiensi siklus Otto menjadi η = 1 − 1 / r^(γ−1), dengan r = V_maks / V_min adalah rasio kompresi. Tidak ada yang lain yang berpengaruh, bukan kecepatan, bukan jumlah bahan bakar: pada r = 8 rumus memberi 56,5%, pada r = 12 sekitar 63%. Kompresi yang lebih tinggi menang karena gas lebih panas saat penyalaan, sehingga bagian yang lebih besar dari kalor yang dilepaskan berakhir sebagai kerja ekspansi, bukan dibuang bersama gas sisa. Masalahnya adalah knocking: mampatkan campuran bensin-udara terlalu jauh dan ia menyala sendiri sebelum busi memercik, menghantam piston. Bensin pompa mengalami knocking di atas sekitar r = 10 sampai 12, itulah sebabnya simulasi memberi peringatan merah melewati r = 12 dan mesin berkompresi tinggi membutuhkan bahan bakar beroktan tinggi. Mesin diesel lolos dari batas itu dengan hanya memampatkan udara (r = 14 sampai 22) dan menyuntikkan bahan bakar sesudahnya.',
+        'Lintasan Otto ideal terdiri dari empat bagian. Pada kompresi adiabatik dari 1 ke 2, P · V^γ tetap. Kalor masuk pada volume tetap dari 2 ke 3. Ekspansi adiabatik dari 3 ke 4 menghasilkan usaha. Kalor keluar pada volume tetap dari 4 ke 1. Titik merah meloncat di antara nilai tekanan pada perubahan ideal yang seketika ini. Langkah isap dan buang melalui garis bawah yang sama pada P/P₁ = 1. V/Vₘₐₓ menyatakan bagian dari volume maksimum. Matikan skala log agar kamu bisa menafsirkan luas lintasan tertutup sebagai usaha neto dalam satuan ternormalisasi.',
+        'Dengan rasio kalor jenis tetap γ = 1,4, efisiensi ideal adalah η = 1 − 1 / r^(γ−1), dengan r = V_maks / V_min. Hasilnya sekitar 56% pada r = 8 dan 63% pada r = 12. Kompresi yang lebih tinggi bisa meningkatkan risiko ketukan pada mesin bensin. Setelah busi memercik, sebagian campuran yang belum terbakar bisa menyala sendiri sebelum lidah api mencapainya. Bahan bakar, suhu dan kondisi operasi ikut berpengaruh. Pengingat di tabel untuk rasio di atas 12 hanya contoh. Model ini tidak memprediksi ketukan.',
         'Mesin sungguhan jauh di bawah angka ideal. Mesin pengapian busi mencapai efisiensi sekitar 25 sampai 35%, karena kalor bocor ke dinding silinder, pembakaran membutuhkan waktu dan tidak terjadi seketika di titik mati atas, campuran gas sungguhan memiliki γ yang lebih dekat ke 1,3 dan komposisinya berubah saat terbakar, gesekan dan kerja pemompaan pada langkah isap dan buang menggerogoti keluaran, dan gas buang keluar dalam keadaan panas. Simulasi tidak memasukkan satu pun kerugian ini: slider kecepatan mesin hanya mengubah seberapa cepat animasi berjalan, dan lintasan P-V sama persis pada 100 rpm maupun 5000 rpm. Anggaplah efisiensi ideal sebagai batas atas yang menunjukkan pilihan rancangan mana, yaitu rasio kompresi, yang mendorong batas itu lebih tinggi.',
       ],
     },
@@ -84,16 +84,16 @@ export default {
     keyIdeas: {
       en: [
         'A four-stroke engine repeats intake, compression, power and exhaust; only the power stroke delivers work.',
-        'The ideal Otto cycle is two adiabatic strokes joined by two constant-volume heat exchanges, and the loop area on the P-V diagram is the net work.',
+        'On a linear P–V diagram, the enclosed area gives net work. Logarithmic spacing helps separate low pressures.',
         'Ideal Otto efficiency depends only on the compression ratio: η = 1 − 1 / r^(γ−1), about 56% at r = 8.',
-        'Higher compression raises efficiency, but petrol self-ignites (knocks) above roughly r = 10 to 12 unless high-octane fuel is used.',
+        'Higher compression can increase knock risk. No single compression ratio predicts knock in every engine.',
         'Real engines reach only 25 to 35% because of heat loss, finite combustion time, friction and pumping losses, none of which the sim models.',
       ],
       id: [
         'Mesin empat langkah mengulang isap, kompresi, kerja, dan buang; hanya langkah kerja yang menghasilkan usaha.',
-        'Siklus Otto ideal terdiri dari dua langkah adiabatik yang dihubungkan dua pertukaran kalor pada volume tetap, dan luas lintasan pada diagram P-V adalah kerja neto.',
+        'Pada diagram P–V linear, luas daerah tertutup menunjukkan usaha neto. Skala log membantu membedakan tekanan rendah.',
         'Efisiensi Otto ideal hanya bergantung pada rasio kompresi: η = 1 − 1 / r^(γ−1), sekitar 56% pada r = 8.',
-        'Kompresi yang lebih tinggi menaikkan efisiensi, tetapi bensin menyala sendiri (knocking) di atas kira-kira r = 10 sampai 12 kecuali dipakai bahan bakar beroktan tinggi.',
+        'Kompresi yang lebih tinggi dapat meningkatkan risiko ketukan. Tidak ada satu batas rasio kompresi yang berlaku untuk semua mesin.',
         'Mesin sungguhan hanya mencapai 25 sampai 35% karena kehilangan kalor, waktu pembakaran yang tidak seketika, gesekan, dan kerugian pemompaan, yang semuanya tidak dimodelkan simulasi.',
       ],
     },
@@ -105,7 +105,7 @@ export default {
         ['Top dead centre (TDC)', 'The piston position closest to the cylinder head, where the volume is smallest and the spark fires.'],
         ['Thermal efficiency (η)', 'Net work out divided by heat in; the fraction of the fuel\'s heat that becomes useful work.'],
         ['Heat capacity ratio (γ)', 'c_p / c_v, about 1.4 for air; it sets how steeply pressure rises during adiabatic compression.'],
-        ['Knock', 'Uncontrolled self-ignition of the fuel-air mixture before or apart from the spark, caused by too much compression heating; it damages engines.'],
+        ['Knock', 'Pressure oscillations that can occur when unburned mixture ignites spontaneously ahead of the advancing flame.'],
         ['Octane rating', 'A measure of a petrol\'s resistance to knock; higher-octane fuel tolerates higher compression ratios.'],
       ],
       id: [
@@ -115,7 +115,7 @@ export default {
         ['Titik mati atas (TMA)', 'Posisi piston paling dekat dengan kepala silinder, ketika volume paling kecil dan busi memercik.'],
         ['Efisiensi termal (η)', 'Kerja neto yang keluar dibagi kalor yang masuk; bagian kalor bahan bakar yang menjadi kerja berguna.'],
         ['Rasio kalor jenis (γ)', 'c_p / c_v, sekitar 1,4 untuk udara; menentukan seberapa curam tekanan naik selama kompresi adiabatik.'],
-        ['Knocking', 'Penyalaan sendiri campuran bahan bakar-udara yang tak terkendali sebelum atau terlepas dari percikan busi, akibat pemanasan kompresi yang berlebihan; merusak mesin.'],
+        ['Ketukan', 'Osilasi tekanan yang dapat terjadi ketika campuran yang belum terbakar menyala sendiri di depan lidah api yang merambat.'],
         ['Angka oktan', 'Ukuran ketahanan bensin terhadap knocking; bahan bakar beroktan lebih tinggi tahan terhadap rasio kompresi yang lebih tinggi.'],
       ],
     },
@@ -150,13 +150,13 @@ export default {
     questions: {
       en: [
         { q: 'Compute the ideal Otto efficiency at r = 6 and at r = 12 with γ = 1.4. By how many percentage points does doubling the compression ratio help?', a: 'At r = 6: η = 1 − 1/6^0.4 = 1 − 0.488 = 51.2%. At r = 12: η = 1 − 1/12^0.4 = 1 − 0.370 = 63.0%. Doubling r gains about 12 percentage points. The gain shrinks as r grows because the curve flattens, which the sim shows as you slide r upward.' },
-        { q: 'Slide the heat-input ratio T3/T2 from 1.5 up to 4 while keeping r fixed. What changes on the P-V diagram, and what does not?', a: 'Corner 3 shoots upward and the whole power stroke runs at higher pressure, so the enclosed area (net work per cycle) grows: more fuel burnt per cycle gives more work. The efficiency readout does not change at all, because the ideal Otto efficiency depends only on r and γ; heat in and work out grow in the same proportion.' },
-        { q: 'A tuner wants to raise a petrol engine from r = 9 to r = 14 for better efficiency. Using the sim, explain the gain and the problem.', a: 'The ideal efficiency rises from about 58% to about 65%, as the sim shows. But above r = 12 the sim warns that the engine is knock-prone: the compressed mixture gets hot enough to ignite before the spark, hammering the piston and potentially destroying the engine. It would need very high-octane fuel, or a diesel-style design that compresses only air.' },
+        { q: 'Raise T₃/T₂ from 1.5 to 4 at fixed r. What changes?', a: 'The power stroke reaches higher pressures. The axes rescale, so compare pressure readings at the same volume. Heat input and work both increase. Ideal efficiency stays fixed.' },
+        { q: 'What happens when compression rises from 9 to 14?', a: 'Ideal efficiency rises from about 58% to 65%. In a real engine you would also need to check the fuel and operating conditions for knock risk.' },
       ],
       id: [
         { q: 'Hitung efisiensi Otto ideal pada r = 6 dan pada r = 12 dengan γ = 1,4. Berapa poin persen keuntungan dari menggandakan rasio kompresi?', a: 'Pada r = 6: η = 1 − 1/6^0,4 = 1 − 0,488 = 51,2%. Pada r = 12: η = 1 − 1/12^0,4 = 1 − 0,370 = 63,0%. Menggandakan r memberi sekitar 12 poin persen. Keuntungannya mengecil saat r membesar karena kurvanya mendatar, yang ditunjukkan simulasi saat kamu menggeser r ke atas.' },
-        { q: 'Geser rasio kalor masuk T3/T2 dari 1,5 ke 4 sambil menjaga r tetap. Apa yang berubah pada diagram P-V, dan apa yang tidak?', a: 'Sudut 3 melesat ke atas dan seluruh langkah kerja berjalan pada tekanan lebih tinggi, sehingga luas yang dilingkupi (kerja neto per siklus) membesar: lebih banyak bahan bakar terbakar per siklus memberi lebih banyak kerja. Tampilan efisiensi sama sekali tidak berubah, karena efisiensi Otto ideal hanya bergantung pada r dan γ; kalor masuk dan kerja keluar bertambah dengan perbandingan yang sama.' },
-        { q: 'Seorang tuner ingin menaikkan mesin bensin dari r = 9 ke r = 14 demi efisiensi lebih baik. Dengan simulasi, jelaskan keuntungan dan masalahnya.', a: 'Efisiensi ideal naik dari sekitar 58% ke sekitar 65%, seperti ditunjukkan simulasi. Tetapi di atas r = 12 simulasi memperingatkan bahwa mesin rawan knocking: campuran yang dimampatkan cukup panas untuk menyala sebelum busi memercik, menghantam piston dan berpotensi menghancurkan mesin. Dibutuhkan bahan bakar beroktan sangat tinggi, atau rancangan ala diesel yang hanya memampatkan udara.' },
+        { q: 'Naikkan T₃/T₂ dari 1,5 ke 4 pada r tetap. Apa yang berubah?', a: 'Tekanan langkah kerja meningkat. Skala sumbu menyesuaikan, jadi bandingkan nilai tekanan pada volume yang sama. Kalor masuk dan usaha meningkat. Efisiensi ideal tetap.' },
+        { q: 'Apa yang terjadi jika rasio kompresi naik dari 9 ke 14?', a: 'Efisiensi ideal naik dari sekitar 58% menjadi 65%. Pada mesin nyata kamu juga perlu memeriksa bahan bakar dan kondisi operasi untuk menilai risiko ketukan.' },
       ],
     },
   },

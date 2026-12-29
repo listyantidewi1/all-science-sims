@@ -10,18 +10,18 @@ export default {
     id: [
       'Mengenali sel konveksi yang didorong perbedaan suhu.',
       'Mengaitkan plum mantel dan slab dengan gerakan lempeng di permukaan.',
-      'Melihat bagaimana bilangan Rayleigh mengendalikan ketegapan konveksi.',
+      'Melihat pengaruh gaya apung terhadap laju konveksi.',
     ],
   },  tryThis: {
     en: [
-      'Drop heat at the bottom — does a plume rise?',
-      'Drop a cold patch at the top — does it sink?',
-      'Crank up Rayleigh number — does the pattern get chaotic?',
+      'Heat a blue patch near the bottom. Follow it for a few steps.',
+      'Cool a warm patch near the top. Which way does the rock move?',
+      'Reset and repeat at a higher Rayleigh-like number. How far does a plume travel in ten steps?',
     ],
     id: [
-      'Tambahkan panas di dasar — apakah plum naik?',
-      'Tambahkan area dingin di puncak — apakah tenggelam?',
-      'Naikkan bilangan Rayleigh — apakah pola jadi kacau?',
+      'Panaskan bagian biru dekat dasar. Ikuti gerakannya selama beberapa langkah.',
+      'Dinginkan bagian hangat dekat atas. Ke mana batuan bergerak?',
+      'Atur ulang dan ulangi dengan bilangan mirip Rayleigh yang lebih besar. Seberapa jauh kolom batuan panas bergerak dalam sepuluh langkah?',
     ],
   },
 
@@ -30,14 +30,14 @@ export default {
     background: {
       en: [
         'Earth\'s mantle is solid rock, yet over millions of years it flows like extremely thick syrup. Heat leaking out of the core and heat from radioactive decay warm the rock at the bottom of the mantle. Warm rock expands and becomes slightly less dense than its surroundings, so it is slowly pushed upward by the denser, cooler rock sinking around it. This slow circulation is convection, the same process that stirs a pot of soup on a stove, except that here the material moves only a few centimetres per year. Convection is how most of Earth\'s internal heat reaches the surface, and it is what drags the tectonic plates around.',
-        'The simulation is a two-dimensional slice of fluid that is kept hot along the bottom (red) and cold along the top (blue). Each frame it works out a flow pattern from the sideways temperature differences: wherever hot material sits next to cold material, the hot side tends to rise and the cold side tends to sink, which sets up a rotating cell. The flow then carries the temperature along with it, and a little heat also spreads by conduction between neighbouring cells. The white ticks along the top show how fast the surface layer is being dragged sideways, which is where real plates would ride.',
-        'The Rayleigh number compares the buoyant push that drives convection with the viscosity and conduction that resist it. In a real fluid heated from below, convection only begins above a Rayleigh number of roughly 1,000, and the pattern becomes faster and more irregular as the number grows. In this sim the "Rayleigh-like" slider simply scales the strength of the buoyant push, so low values give a few slow, orderly cells and high values give fast, writhing plumes. The thermal diffusion slider sets how quickly heat leaks between neighbouring cells; more diffusion blurs the sharp edges of plumes and slabs. Clicking paints a hot patch (left button) or a cold patch (right button), so you can seed a plume or a sinking slab yourself.',
+        'The blue upper edge stays cool and the yellow lower edge stays hot. Temperature ranges from 0 to 1 on a relative scale. Hotter rock tends to rise beside cooler rock. The resulting flow carries heat with it. The white arrows show local direction, with equal lengths so you can see the pattern even at low speeds.',
+        'The Rayleigh number compares buoyancy with the effects of viscosity and thermal diffusion. The Rayleigh-like control here changes the strength of buoyancy. Thermal diffusion smooths differences between neighbours. Paint a patch with either brush, or right-click to cool. Step forward to see how the flow responds. Reset restores the same developed cells for each trial.',
         'The model leaves out a great deal. The real mantle is a spherical shell in three dimensions, its viscosity depends strongly on temperature and pressure, its minerals change structure at depths of about 410 and 660 km, and it is heated from inside by radioactivity as well as from below by the core. The slider value is not the mantle\'s true Rayleigh number, which is estimated at around a million to a hundred million, far beyond what this sim can handle. Plates are not modelled as rigid pieces: the top edge is simply a cold boundary. And time is compressed enormously, so a few seconds here stand for millions of years.',
       ],
       id: [
         'Mantel Bumi adalah batuan padat, tetapi dalam jutaan tahun ia mengalir seperti sirup yang sangat kental. Panas yang bocor dari inti dan panas dari peluruhan radioaktif menghangatkan batuan di dasar mantel. Batuan yang hangat memuai dan menjadi sedikit kurang rapat daripada sekitarnya, sehingga perlahan terdorong naik oleh batuan dingin yang lebih rapat dan tenggelam di sekelilingnya. Peredaran lambat ini disebut konveksi, proses yang sama dengan yang mengaduk sepanci sup di atas kompor, hanya saja di sini materialnya bergerak beberapa sentimeter per tahun. Lewat konveksi inilah sebagian besar panas dalam Bumi mencapai permukaan, dan konveksi pula yang menyeret lempeng-lempeng tektonik.',
-        'Simulasi ini adalah irisan dua dimensi dari fluida yang dijaga panas di dasar (merah) dan dingin di puncak (biru). Pada setiap frame, program menghitung pola aliran dari perbedaan suhu ke arah samping: di mana pun material panas bersebelahan dengan material dingin, sisi panas cenderung naik dan sisi dingin cenderung turun, sehingga terbentuk sel yang berputar. Aliran itu kemudian membawa suhu bersamanya, dan sedikit panas juga merambat secara konduksi antara sel-sel yang bertetangga. Garis-garis putih di bagian atas menunjukkan seberapa cepat lapisan permukaan diseret ke samping, yaitu tempat lempeng sungguhan akan menumpang.',
-        'Bilangan Rayleigh membandingkan dorongan apung yang menggerakkan konveksi dengan kekentalan dan konduksi yang melawannya. Pada fluida nyata yang dipanaskan dari bawah, konveksi baru mulai di atas bilangan Rayleigh sekitar 1.000, dan polanya makin cepat serta makin tak teratur ketika bilangan itu membesar. Dalam sim ini slider "Rayleigh-like" hanya menskalakan kekuatan dorongan apung, sehingga nilai rendah menghasilkan beberapa sel yang lambat dan teratur, sedangkan nilai tinggi menghasilkan plum yang cepat dan meliuk-liuk. Slider difusi termal mengatur seberapa cepat panas merambat antara sel tetangga; difusi yang lebih besar mengaburkan tepi tajam plum dan slab. Klik pada kanvas melukis bercak panas (tombol kiri) atau bercak dingin (tombol kanan), sehingga kamu bisa memicu sendiri sebuah plum atau slab yang tenggelam.',
+        'Batas atas berwarna biru tetap dingin dan batas bawah berwarna kuning tetap panas. Skala suhu relatif berkisar dari 0 sampai 1. Batuan yang lebih panas cenderung naik di samping batuan yang lebih dingin. Aliran ini membawa panas. Panah putih menunjukkan arah setempat. Panjang panah sama agar kamu bisa melihat pola aliran yang lambat sekalipun.',
+        'Bilangan Rayleigh membandingkan gaya apung dengan pengaruh kekentalan dan difusi termal. Di sini pengatur bilangan mirip Rayleigh mengubah kekuatan gaya apung. Difusi termal meratakan perbedaan suhu di antara bagian yang berdekatan. Pilih kuas untuk memanaskan atau mendinginkan. Kamu juga bisa mengeklik kanan untuk mendinginkan. Majukan satu langkah untuk melihat respons aliran. Atur ulang untuk memulai tiap percobaan dengan pola yang sama.',
         'Model ini mengabaikan banyak hal. Mantel sungguhan berbentuk kulit bola tiga dimensi, kekentalannya sangat bergantung pada suhu dan tekanan, mineralnya berubah struktur pada kedalaman sekitar 410 dan 660 km, dan ia dipanaskan dari dalam oleh radioaktivitas selain dari bawah oleh inti. Nilai slider bukanlah bilangan Rayleigh mantel yang sebenarnya, yang diperkirakan sekitar satu juta sampai seratus juta, jauh di luar jangkauan sim ini. Lempeng tidak dimodelkan sebagai kepingan kaku: tepi atas hanyalah batas dingin. Dan waktu dipadatkan luar biasa, sehingga beberapa detik di sini mewakili jutaan tahun.',
       ],
     },
