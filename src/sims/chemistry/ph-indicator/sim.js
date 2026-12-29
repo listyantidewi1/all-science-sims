@@ -1,3 +1,4 @@
+import { linear, oval } from '../../../lib/apparatus.js';
 import { createCanvas, loop } from '../../../lib/canvas.js';
 import { slider, select, button, row } from '../../../lib/controls.js';
 import { labPanel } from '../../../lib/lab.js';
@@ -234,7 +235,7 @@ export function mount(rootEl) {
   rootEl.appendChild(ctrlPanel);
 
   // Nearly square on phones so labels stay >= 11 CSS px with generous room; 16:9 on wider screens.
-  const cv = createCanvas(canvasWrap, { aspect: (w) => (w < 540 ? 0.92 : 16 / 9) });
+  const cv = createCanvas(canvasWrap, { aspect: (w) => (w < 540 ? Math.min(.92,w/372) : Math.min(16/9,w/374)) });
   cv.canvas.setAttribute('role', 'img');
 
   const state = {
@@ -280,104 +281,60 @@ export function mount(rootEl) {
   }
 
   function drawBeaker(ctx, bx, by, bw, bh, liquidColor, isColourless, th) {
-    const lip = 8;
-    const liquidTop = by + Math.round(bh * 0.22);
-    const liquidH = bh - (liquidTop - by) - 3;
-
-    // Dropper pipette poised above beaker
-    const cx = bx + bw / 2;
-    const tipY = by - 2;
-    ctx.strokeStyle = th.muted;
-    ctx.lineWidth = 1.6;
-    ctx.beginPath();
-    ctx.moveTo(cx - 5, tipY - 16);
-    ctx.lineTo(cx - 2, tipY - 2);
-    ctx.lineTo(cx + 2, tipY - 2);
-    ctx.lineTo(cx + 5, tipY - 16);
-    ctx.stroke();
-    // Small hanging indicator drop
-    ctx.fillStyle = isColourless ? (th.dark ? 'rgba(190,220,245,0.65)' : 'rgba(130,175,215,0.75)') : liquidColor;
-    ctx.beginPath();
-    ctx.arc(cx, tipY + 6, 3.5, 0, Math.PI * 2);
-    ctx.fill();
-    if (isColourless) {
-      ctx.strokeStyle = th.muted;
-      ctx.lineWidth = 1;
-      ctx.stroke();
-    }
-
-    // Clip liquid cleanly inside beaker shape
+    const cx=bx+bw/2, bottom=by+bh, right=bx+bw;
+    const edge=th.dark ? '#c2e3f3' : '#45677d';
+    const liquidTop=by+bh*.27, liquidH=bottom-liquidTop-6;
+    const wall=new Path2D();
+    wall.moveTo(bx-8,by-2);
+    wall.quadraticCurveTo(bx,by+2,bx,by+13);
+    wall.lineTo(bx,bottom-10);
+    wall.quadraticCurveTo(bx,bottom,bx+11,bottom);
+    wall.lineTo(right-11,bottom);
+    wall.quadraticCurveTo(right,bottom,right,bottom-10);
+    wall.lineTo(right,by);
     ctx.save();
-    ctx.beginPath();
-    ctx.moveTo(bx + 2, by + 4);
-    ctx.lineTo(bx + 2, by + bh - 10);
-    ctx.quadraticCurveTo(bx + 2, by + bh - 2, bx + 10, by + bh - 2);
-    ctx.lineTo(bx + bw - 10, by + bh - 2);
-    ctx.quadraticCurveTo(bx + bw - 2, by + bh - 2, bx + bw - 2, by + bh - 10);
-    ctx.lineTo(bx + bw - 2, by + 4);
-    ctx.closePath();
-    ctx.clip();
-
-    if (isColourless) {
-      ctx.fillStyle = th.dark ? 'rgba(170, 210, 240, 0.16)' : 'rgba(165, 205, 238, 0.28)';
-      ctx.fillRect(bx, liquidTop, bw, liquidH + 4);
-      // Subtle diagonal clear-liquid sheen lines so colourless never looks like an empty beaker
-      ctx.strokeStyle = th.dark ? 'rgba(220, 238, 255, 0.18)' : 'rgba(90, 130, 170, 0.22)';
-      ctx.lineWidth = 1.2;
-      for (let d = -bh; d < bw + bh; d += 18) {
+    oval(ctx,cx,bottom,bw*.55,5,'#172a4133');
+    oval(ctx,cx-4,by,bw/2+4,5,'#a6d6e826',edge);
+    ctx.clip(wall);
+    // The central patch matches the measured colour swatch. Reflections stay at the edges.
+    ctx.fillStyle=isColourless ? '#f3f8fb' : liquidColor;
+    ctx.fillRect(bx,liquidTop,bw,liquidH);
+    if(isColourless) {
+      ctx.strokeStyle='#9cbaca66';
+      ctx.lineWidth=1.5;
+      for(let x=bx-bh;x<right;x+=14) {
         ctx.beginPath();
-        ctx.moveTo(bx + d, liquidTop + liquidH);
-        ctx.lineTo(bx + d + 24, liquidTop);
+        ctx.moveTo(x,bottom-6);
+        ctx.lineTo(x+liquidH,liquidTop);
         ctx.stroke();
       }
-    } else {
-      ctx.fillStyle = liquidColor;
-      ctx.fillRect(bx, liquidTop, bw, liquidH + 4);
     }
-
-    // Meniscus highlight
-    ctx.fillStyle = isColourless
-      ? (th.dark ? 'rgba(210, 235, 255, 0.35)' : 'rgba(90, 140, 185, 0.35)')
-      : 'rgba(255, 255, 255, 0.28)';
-    ctx.fillRect(bx + 2, liquidTop, bw - 4, 4);
-
-    // Subtle glass glare on left wall
-    ctx.fillStyle = th.dark ? 'rgba(255, 255, 255, 0.08)' : 'rgba(255, 255, 255, 0.32)';
-    ctx.fillRect(bx + 8, by + 8, 8, bh - 18);
+    oval(ctx,cx,liquidTop,bw/2,5,isColourless?'#d9edfa':liquidColor);
+    oval(ctx,cx,liquidTop,bw/2,5,'#fff4',isColourless?edge:'#ffffff9e');
+    ctx.fillStyle=linear(ctx,bx,bw,['#36597270','#ffffff50','#fff0','#fff0','#fff0','#172d4644','#def5ff88']);
+    ctx.fillRect(bx,by,bw,bh);
+    ctx.fillStyle='#ffffff88';
+    ctx.fillRect(bx+9,by+10,5,bh-24);
+    ctx.fillStyle='#91b6cd99';
+    ctx.fillRect(bx,bottom-6,bw,5);
+    for(let i=1;i<=8;i++) {
+      const y=bottom-7-i*(bh-20)/9;
+      const len=i%2?9:17;
+      ctx.fillStyle='#102837b0';
+      ctx.fillRect(right-len-4,y,len,2);
+      ctx.fillStyle='#ffffffa0';
+      ctx.fillRect(right-len-4,y,len,1);
+    }
     ctx.restore();
-
-    // Graduation marks on right inner wall
-    ctx.strokeStyle = th.dark ? 'rgba(231, 234, 243, 0.45)' : 'rgba(11, 18, 32, 0.35)';
-    ctx.lineWidth = 1.2;
-    for (let i = 1; i <= 3; i++) {
-      const gy = by + bh - (i / 4) * (bh - 14);
-      const tickW = i === 2 ? 14 : 9;
-      ctx.beginPath();
-      ctx.moveTo(bx + bw - tickW - 4, gy);
-      ctx.lineTo(bx + bw - 4, gy);
-      ctx.stroke();
-    }
-
-    // Beaker glass outline with pour spout
-    ctx.strokeStyle = th.dark ? 'rgba(210, 220, 235, 0.8)' : 'rgba(55, 70, 95, 0.8)';
-    ctx.lineWidth = 2.6;
-    ctx.lineJoin = 'round';
-    ctx.lineCap = 'round';
-    ctx.beginPath();
-    ctx.moveTo(bx - lip, by);
-    ctx.lineTo(bx, by + 6);
-    ctx.lineTo(bx, by + bh - 10);
-    ctx.quadraticCurveTo(bx, by + bh, bx + 10, by + bh);
-    ctx.lineTo(bx + bw - 10, by + bh);
-    ctx.quadraticCurveTo(bx + bw, by + bh, bx + bw, by + bh - 10);
-    ctx.lineTo(bx + bw, by);
-    ctx.stroke();
+    ctx.lineWidth=2;
+    ctx.strokeStyle=edge;
+    ctx.stroke(wall);
 
     // Clear high-contrast pill inside beaker when colourless
     if (isColourless) {
       const tag = tr(COLORS.colourless);
       ctx.font = `700 11px ${FONT}`;
-      const tw = ctx.measureText(tag).width + 14;
+      const tw = Math.min(bw-10,ctx.measureText(tag).width + 14);
       const py = liquidTop + liquidH / 2 - 11;
       ctx.fillStyle = th.surface;
       ctx.strokeStyle = th.border;
@@ -388,7 +345,7 @@ export function mount(rootEl) {
       ctx.fillStyle = th.fg;
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-      ctx.fillText(tag, cx, py + 11);
+      ctx.fillText(tag, cx, py + 11, tw-9);
       ctx.textBaseline = 'alphabetic';
     }
   }
@@ -398,7 +355,7 @@ export function mount(rootEl) {
     ctx.font = `700 ${compact ? 11 : 12}px ${FONT}`;
     ctx.fillStyle = th.fg;
     ctx.textAlign = 'center';
-    const title = compact ? T('Ions (log scale)', 'Ion (skala log)') : T('Ion balance (log scale)', 'Imbangan ion (skala log)');
+    const title = compact ? T('Ions (mol/L, log)', 'Ion (mol/L, log)') : T('Ions (mol/L, log scale)', 'Ion (mol/L, skala log)');
     ctx.fillText(title, x + w / 2, y + 12, w);
 
     const axisPad = 36;
@@ -441,8 +398,8 @@ export function mount(rootEl) {
     const startX = plotX + (plotW - (barW * 2 + gap)) / 2;
     const hFrac = (14 - pH) / 14;
     const ohFrac = pH / 14;
-    const hBarH = Math.max(5, hFrac * (plotH - 8));
-    const ohBarH = Math.max(5, ohFrac * (plotH - 8));
+    const hBarH = hFrac * plotH;
+    const ohBarH = ohFrac * plotH;
 
     // H+ bar (warm coral + diagonal hatch for colour-blind differentiation)
     const hx = startX;
@@ -455,10 +412,10 @@ export function mount(rootEl) {
     ctx.clip();
     ctx.strokeStyle = 'rgba(255, 255, 255, 0.28)';
     ctx.lineWidth = 1.4;
-    for (let d = -hBarH; d < barW + hBarH; d += 8) {
+    for (let d = -hBarH; d < barW; d += 8) {
       ctx.beginPath();
       ctx.moveTo(hx + d, baseY);
-      ctx.lineTo(hx + d + 12, baseY - 12);
+      ctx.lineTo(hx + d + hBarH, hy);
       ctx.stroke();
     }
     ctx.restore();
@@ -482,6 +439,10 @@ export function mount(rootEl) {
     }
     ctx.restore();
 
+    // A marker at the exact logarithmic height remains visible even at 10⁻¹⁴.
+    for (const [x,y,color] of [[hx,hy,'#ad1f32'],[ox,oy,'#1454b6']]) {
+      oval(ctx,x+barW/2,y,3.5,3.5,color,'#fff');
+    }
     // Bar captions below baseline
     ctx.font = `700 12px ${FONT}`;
     ctx.fillStyle = th.fg;
@@ -691,8 +652,8 @@ export function mount(rootEl) {
       ctx.textAlign = 'center';
       ctx.fillText(tr(ind.name), col1X + col1W / 2, benchTop + 13, col1W);
 
-      const bw = Math.min(148, col1W - 28);
-      const bh = Math.min(168, benchH - 58);
+      const bw = Math.min(209, col1W - 28);
+      const bh = Math.min(bw*1.22, benchH - 58);
       const bx = col1X + (col1W - bw) / 2;
       const by = benchTop + 34;
       drawBeaker(ctx, bx, by, bw, bh, liquidColor, isColourless, th);
