@@ -3,260 +3,180 @@ import { createCanvas, loop } from '../../../lib/canvas.js';
 import { slider, select, button, row } from '../../../lib/controls.js';
 import { hoverProbe, drawCrosshair } from '../../../lib/chart.js';
 import { dragHandle } from '../../../lib/handle.js';
+import { registerParam } from '../../../lib/params.js';
+import { tr, num } from '../../../i18n/index.js';
+import { COLS, ROWS, generate } from './terrain.js';
 
-// Procedurally generated elevation grid.
+const T=(en,id)=>tr({en,id});
+const gold='#ffcf70', ink='#eef6ff', muted='#bbd0e4', mint='#68e7ba';
+const profiles={
+  mixed:{en:'Mixed coast',id:'Pantai campuran'},
+  flat:{en:'Flat delta',id:'Delta datar'},
+  mountainous:{en:'Mountainous coast',id:'Pantai bergunung'},
+};
 
-const COLS = 200, ROWS = 120;
-
-function generate(seed, profile) {
-  // Multi-octave value-noise. profile: 'mixed' (continent + low coast),
-  // 'flat' (Bangladesh-like), 'mountainous' (Norway-like).
-  const grid = new Float32Array(COLS * ROWS);
-  function rng() { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; }
-  // Random matrix of base values; smooth via moving average.
-  for (let i = 0; i < grid.length; i++) grid[i] = rng();
-
-  // Multiple smoothing passes with decreasing weight to give multi-scale texture.
-  for (let pass = 0; pass < 8; pass++) {
-    const next = new Float32Array(grid.length);
-    for (let y = 0; y < ROWS; y++) {
-      for (let x = 0; x < COLS; x++) {
-        let s = 0, n = 0;
-        for (let dy = -2; dy <= 2; dy++) {
-          for (let dx = -2; dx <= 2; dx++) {
-            const nx = x + dx, ny = y + dy;
-            if (nx < 0 || nx >= COLS || ny < 0 || ny >= ROWS) continue;
-            s += grid[ny * COLS + nx]; n++;
-          }
-        }
-        next[y * COLS + x] = s / n;
-      }
+// Hill shading comes from neighbouring elevations. The bright water and
+// hatching cover exactly the cells that enter the numerator of the graph.
+function paint(cells,terrain,level) {
+  const z=terrain.elevations;
+  cells.paint(COLS,ROWS,(x,y)=>{
+    const i=y*COLS+x, e=z[i];
+    const dx=z[i+(x<COLS-1?1:0)]-z[i-(x?1:0)];
+    const dy=z[i+(y<ROWS-1?COLS:0)]-z[i-(y?COLS:0)];
+    const light=35*Math.tanh((dx+dy)*.75);
+    if(e<0) {
+      const shelf=Math.exp(e/7);
+      return [10+12*shelf,48+93*shelf+light*.27,91+81*shelf+light*.27];
     }
-    for (let i = 0; i < grid.length; i++) grid[i] = grid[i] * 0.5 + next[i] * 0.5;
-  }
-
-  // Map [0,1] noise to elevation in meters depending on profile.
-  const out = new Float32Array(grid.length);
-  for (let i = 0; i < grid.length; i++) {
-    const v = grid[i];
-    let e;
-    if (profile === 'flat') e = (v - 0.4) * 25;          // mostly low, max ~15m
-    else if (profile === 'mountainous') e = (v - 0.3) * 250; // up to ~150m
-    else e = (v - 0.4) * 80;                              // mixed: −30..50m
-    out[i] = e;
-  }
-  return out;
+    if(e<level) return (x+y)%6===0 ? [213,252,250] : [66,199+light*.35,221];
+    if(e<.32) return [235,213,154];
+    const high=Math.min(1,e/55), plain=Math.exp(-e/5);
+    return [58+plain*94+high*111+light,119+plain*59+high*24+light,74+plain*19+high*46+light];
+  });
 }
 
-export function mount(rootEl) {
-  const canvasWrap = document.createElement('div');
-  rootEl.appendChild(canvasWrap);
-  const ctrlPanel = document.createElement('div');
-  ctrlPanel.className = 'sim-controls';
-  rootEl.appendChild(ctrlPanel);
-
-  const cv = createCanvas(canvasWrap, { aspect: 16 / 9 });
-
-  const params = {
-    seaLevel: 0, // meters above today
-    profile: 'mixed',
-    seed: 12345,
-  };
-
-  let elev = generate(params.seed, params.profile);
-
+export function mount(root) {
+  const stage=document.createElement('div'), controls=document.createElement('div');
+  controls.className='sim-controls';
+  root.append(stage,controls);
+  const cv=createCanvas(stage,{aspect:w=>w<650 ? w/(w*.6+282) : w/(w*.345+143)});
+  cv.canvas.setAttribute('role','img');
+  const cells=raster();
+  let seed=12345, profile='mixed', level=0, terrain, chart;
+  let dirty=true, lastResize=-1, lastHover;
   function regenerate() {
-    elev = generate(params.seed, params.profile);
+    terrain=generate(seed,profile);
+    repaint();
   }
-
-  let mapRect = null, hypsRect = null;
-
-  function fractionFlooded(level) {
-    // Count cells where elev < level AND original elev < 0 doesn't count (sea is sea anyway)
-    let landCells = 0, flooded = 0;
-    for (let i = 0; i < elev.length; i++) {
-      const e = elev[i];
-      if (e >= 0) landCells++;
-      if (e < level) flooded++;
-    }
-    // Actual measure: of all originally-land cells, how many sit below current sea level.
-    let landNowFlooded = 0;
-    for (let i = 0; i < elev.length; i++) {
-      if (elev[i] >= 0 && elev[i] < level) landNowFlooded++;
-    }
-    return { landNowFlooded, landCells, frac: landCells > 0 ? landNowFlooded / landCells : 0 };
+  function repaint() {
+    paint(cells,terrain,level);
+    dirty=true;
   }
-
-  function draw() {
-    const ctx = cv.ctx;
-    const W = cv.width, H = cv.height;
-    ctx.fillStyle = '#0b1220';
-    ctx.fillRect(0, 0, W, H);
-
-    // Map on the left
-    const mapW = W * 0.65;
-    const mapH = H - 60;
-    mapRect = { x: 30, y: 30, w: mapW - 60, h: mapH };
-    drawMap(ctx, 30, 30, mapW - 60, mapH);
-
-    // Hypsometric curve on the right
-    const hX = mapW + 10, hY = 60;
-    const hW = W - hX - 30, hH = H - hY - 60;
-    hypsRect = { x: hX, y: hY, w: hW, h: hH };
-    drawHypso(ctx, hX, hY, hW, hH);
-
-    // Hover crosshair on hypso curve
-    const probe = hover.get();
-    if (probe) drawCrosshair(ctx, probe, { bounds: hypsRect, color: '#fbbf24', label: probe.label });
-  }
-
-  const cells = raster();
-  let painted = {};
-
-  // Colours of the map: only again when the sea level or the land has changed.
-  function paintMap() {
-    if (painted.elev === elev && painted.level === params.seaLevel) return;
-    painted = { elev, level: params.seaLevel };
-    cells.paint(COLS, ROWS, (xx, yy) => {
-      const e = elev[yy * COLS + xx];
-      if (e < params.seaLevel) { // under water: blue by depth
-        const d = Math.max(-30, params.seaLevel - e) / 30;
-        return [20 + d * 30, 60 + d * 60, 140 + d * 80];
+  const fraction=e=>terrain.below(e)/terrain.landCount;
+  const percentage=e=>num(100*fraction(e),1)+'%';
+  const elevation=y=>Math.max(0,Math.min(50,50*(1-(y-chart.y)/chart.h)));
+  const yAt=e=>chart.y+chart.h*(1-e/50);
+  const xAt=e=>chart.x+chart.w*fraction(e);
+  const inside=(x,y)=>chart && x>=chart.x && x<=chart.x+chart.w && y>=chart.y && y<=chart.y+chart.h;
+  function draw(probe) {
+    const {ctx,width:w,height:h}=cv, narrow=w<650;
+    const mapW=narrow ? w-28 : w*.57, mapH=mapW*ROWS/COLS;
+    const mx=14, my=64;
+    const text=(value,x,y,size=13,col=ink,align='center')=>{
+      ctx.textAlign=align;
+      ctx.textBaseline='middle';
+      ctx.fillStyle=col;
+      ctx.font='600 '+size+'px system-ui';
+      ctx.fillText(value,x,y);
+    };
+    ctx.fillStyle='#0c1c30';
+    ctx.fillRect(0,0,w,h);
+    text(tr(profiles[profile]),14,21,narrow?15:19,ink,'left');
+    text('+'+num(level,1)+' m',14,44,16,gold,'left');
+    text(percentage(level),w-15,21,20,mint,'right');
+    text(T('Land below water','Daratan terendam'),w-15,44,13,muted,'right');
+    cells.draw(ctx,mx,my,mapW,mapH);
+    ctx.strokeStyle='#91b8c688';
+    ctx.strokeRect(mx,my,mapW,mapH);
+    const legend=[T('Sea','Laut'),T('Submerged','Terendam'),T('Land','Darat')];
+    legend.forEach((name,i)=>{
+      const x=mx+mapW*[.1,.43,.79][i], y=my+mapH+22;
+      ctx.fillStyle=['#24689d','#42c7dd','#83af58'][i];
+      ctx.fillRect(x-15,y-7,14,14);
+      if(i===1) {
+        ctx.strokeStyle='#dbfffa';
+        ctx.beginPath();
+        ctx.moveTo(x-15,y+7); ctx.lineTo(x-1,y-7); ctx.stroke();
       }
-      const a = Math.min(1, e / 100); // land: green to brown by height
-      return [34 + a * 165, 120 - a * 50, 50 - a * 30];
+      text(name,x+5,y,13,ink,'left');
     });
-  }
 
-  function drawMap(ctx, x, y, w, h) {
-    const cw = w / COLS, ch = h / ROWS;
-    paintMap();
-    cells.draw(ctx, x, y, w, h);
-    // Coast line at sea level
-    ctx.strokeStyle = '#fbbf24';
-    ctx.lineWidth = 1;
-    // Quick contour — mark cells whose neighbors cross sea level.
-    for (let yy = 0; yy < ROWS - 1; yy++) {
-      for (let xx = 0; xx < COLS - 1; xx++) {
-        const a = elev[yy * COLS + xx], b = elev[yy * COLS + xx + 1];
-        if ((a - params.seaLevel) * (b - params.seaLevel) < 0) {
-          ctx.fillStyle = '#fbbf24';
-          ctx.fillRect(x + xx * cw, y + yy * ch, 1, 1);
-        }
-      }
+    chart=narrow ? {x:54,y:my+mapH+74,w:w-80,h:h-(my+mapH+74)-48}
+      : {x:mx+mapW+60,y:my+34,w:w-mx-mapW-90,h:mapH-39};
+    const {x,y,w:cw,h:ch}=chart;
+    text(T('Land below each height','Daratan di bawah tiap elevasi'),x+cw/2,y-23,narrow?14:13);
+    ctx.fillStyle='#122a42';
+    ctx.fillRect(x,y,cw,ch);
+    for(let i=0;i<=5;i++) {
+      const py=yAt(i*10);
+      ctx.fillStyle='#344c62';
+      ctx.fillRect(x,py,cw,1);
+      text(i*10+' m',x-9,py,12,muted,'right');
     }
-
-    // Stats overlay
-    const r = fractionFlooded(params.seaLevel);
-    cv.readout(x + 8, y + 8, 250, 60);
-    ctx.fillStyle = '#fff';
-    ctx.font = 'bold 14px ui-monospace, Menlo, Consolas, monospace';
-    ctx.fillText(`Sea level: +${params.seaLevel.toFixed(2)} m`, x + 16, y + 28);
-    ctx.font = '12px ui-monospace, Menlo, Consolas, monospace';
-    ctx.fillStyle = params.seaLevel > 0 ? '#ef4444' : '#10b981';
-    ctx.fillText(`Land flooded: ${(r.frac * 100).toFixed(1)}%`, x + 16, y + 46);
-    ctx.fillStyle = 'rgba(120,130,150,0.85)';
-    ctx.font = '10px ui-monospace, Menlo, Consolas, monospace';
-    ctx.fillText(`(${r.landNowFlooded} of ${r.landCells} land cells)`, x + 16, y + 60);
-  }
-
-  function drawHypso(ctx, x, y, w, h) {
-    ctx.strokeStyle = 'rgba(120,130,150,0.3)';
-    ctx.strokeRect(x, y, w, h);
-    ctx.fillStyle = 'rgba(120,130,150,0.85)';
-    ctx.font = 'bold 11px system-ui, -apple-system, Roboto, sans-serif';
-    ctx.fillText('Hypsometric curve', x + 6, y - 8);
-    ctx.font = '10px ui-monospace, Menlo, Consolas, monospace';
-    ctx.fillText('% land below ⤒', x + 6, y + h + 14);
-
-    // Compute % of land below each elevation from -5 to +60.
-    const E_MIN = -5, E_MAX = 60;
-    const land = elev.filter((e) => e >= 0).slice().sort((a, b) => a - b);
-    const total = land.length;
-
-    function fracBelow(e) {
-      let lo = 0, hi = total;
-      while (lo < hi) { const m = (lo + hi) >> 1; if (land[m] < e) lo = m + 1; else hi = m; }
-      return lo / total;
+    for(let i=0;i<=4;i++) {
+      const px=x+i*cw/4;
+      ctx.fillStyle='#344c62';
+      ctx.fillRect(px,y,1,ch);
+      text(i*25+'%',px,y+ch+20,12,muted);
     }
-
-    const x2 = (frac) => x + frac * w;
-    const y2 = (e) => y + h - ((e - E_MIN) / (E_MAX - E_MIN)) * (h - 16) - 8;
-
-    ctx.strokeStyle = '#10b981';
-    ctx.lineWidth = 2;
     ctx.beginPath();
-    for (let i = 0; i <= 60; i++) {
-      const e = E_MIN + (i / 60) * (E_MAX - E_MIN);
-      const f = fracBelow(e);
-      const sx = x2(f), sy = y2(e);
-      if (i === 0) ctx.moveTo(sx, sy); else ctx.lineTo(sx, sy);
-    }
+    for(let i=0;i<=500;i++) ctx.lineTo(xAt(i/10),yAt(i/10));
+    ctx.strokeStyle=mint;
+    ctx.lineWidth=2.6;
     ctx.stroke();
-
-    // Current sea level horizontal line
-    ctx.strokeStyle = '#fbbf24';
-    ctx.setLineDash([3, 3]);
+    ctx.lineTo(x,y);
+    ctx.closePath();
+    ctx.fillStyle='#66e7ba18';
+    ctx.fill();
+    ctx.strokeStyle=gold;
+    ctx.lineWidth=2;
+    ctx.setLineDash([6,4]);
     ctx.beginPath();
-    ctx.moveTo(x, y2(params.seaLevel)); ctx.lineTo(x + w, y2(params.seaLevel));
-    ctx.stroke();
+    ctx.moveTo(x,yAt(level));ctx.lineTo(x+cw,yAt(level));ctx.stroke();
     ctx.setLineDash([]);
+    ctx.beginPath();
+    ctx.arc(xAt(level),yAt(level),6,0,Math.PI*2);
+    ctx.fillStyle=gold;
+    ctx.fill();
+    ctx.strokeStyle='#0b1c30';
+    ctx.stroke();
+    if(probe) drawCrosshair(ctx,probe,{bounds:chart,color:'#fff',horizontal:true,vertical:false});
 
-    // y-axis labels
-    ctx.fillStyle = 'rgba(120,130,150,0.85)';
-    ctx.font = '10px ui-monospace, Menlo, Consolas, monospace';
-    for (let e = 0; e <= 60; e += 10) {
-      ctx.fillText(`${e}m`, x - 26, y2(e) + 3);
-    }
+    const lines=[
+      tr(profiles[profile])+' · +'+num(level,1)+' m · '+T('Land below water','Daratan terendam')+' '+percentage(level),
+      num(terrain.below(level),0)+T(' of ',' dari ')+num(terrain.landCount,0)+T(' original land cells',' sel daratan semula'),
+    ];
+    cv.canvas.setAttribute('aria-label',lines.join('. '));
+    cv.readout(0,0,1400,60);
+    lines.forEach((v,i)=>text(v,6,18+i*23,14,i?muted:ink,'left'));
   }
 
-  // Hover the hypsometric curve.
-  const hover = hoverProbe(cv.canvas, (sx, sy) => {
-    if (!hypsRect) return null;
-    if (sx < hypsRect.x || sx > hypsRect.x + hypsRect.w || sy < hypsRect.y || sy > hypsRect.y + hypsRect.h) return null;
-    const E_MIN = -5, E_MAX = 60;
-    const e = E_MIN + ((hypsRect.y + hypsRect.h - 8 - sy) / (hypsRect.h - 16)) * (E_MAX - E_MIN);
-    const r = fractionFlooded(e);
-    return { x: sx, y: sy, label: [`elevation = ${e.toFixed(2)} m`, `${(r.frac * 100).toFixed(1)}% land below`] };
+  const hover=hoverProbe(cv.canvas,(sx,sy)=>{
+    if(!inside(sx,sy)) return null;
+    const e=Math.round(elevation(sy)*10)/10;
+    return {x:xAt(e),y:yAt(e),label:[num(e,1)+' m · '+percentage(e)]};
   });
-
-  // Drag the hypso line vertically to set sea level.
-  const drag = dragHandle(cv.canvas, {
-    hitTest: (sx, sy) => hypsRect && sx >= hypsRect.x && sx <= hypsRect.x + hypsRect.w && sy >= hypsRect.y && sy <= hypsRect.y + hypsRect.h ? 'sl' : null,
-    handles: () => {
-      if (!hypsRect) return [];
-      const E_MIN = -5, E_MAX = 60;
-      const y = hypsRect.y + hypsRect.h - ((params.seaLevel - E_MIN) / (E_MAX - E_MIN)) * (hypsRect.h - 16) - 8;
-      return [{ id: 'sl', x: hypsRect.x + hypsRect.w / 2, y, label: 'Sea level line (drag up or down)' }];
-    },
-    onDrag(_id, _sx, sy) {
-      const E_MIN = -5, E_MAX = 60;
-      const e = E_MIN + ((hypsRect.y + hypsRect.h - 8 - sy) / (hypsRect.h - 16)) * (E_MAX - E_MIN);
-      params.seaLevel = Math.max(0, Math.min(50, e));
-      sS.value = params.seaLevel;
-    },
-    cursor: 'crosshair',
-    hoverCursor: 'ns-resize',
+  const rise=slider({label:{en:'Sea level rise (m)',id:'Kenaikan muka laut (m)'},min:0,max:50,step:.1,
+    value:level,format:v=>num(v,1)+' m',onInput:v=>{ level=v; repaint(); }});
+  function move(id,x,y) { rise.apply(Math.round(elevation(y)*10)/10); }
+  const drag=dragHandle(cv.canvas,{
+    hitTest:(x,y)=>inside(x,y)?'level':null,
+    handles:()=>chart?[{id:'level',x:xAt(level),y:yAt(level),label:T('Sea level line','Garis muka laut')}]:[],
+    onStart:move,onDrag:move,cursor:'crosshair',hoverCursor:'ns-resize',
   });
-
-  // controls
-  const sS = slider({ label: 'Sea level rise (m)', min: 0, max: 50, step: 0.1, value: params.seaLevel, format: (v) => `${v.toFixed(2)}m`,
-    onInput: (v) => { params.seaLevel = v; } });
-  const profSel = select({
-    label: 'Coastal profile',
-    options: [
-      { value: 'mixed', label: 'Mixed (typical)' },
-      { value: 'flat',  label: 'Flat (delta / Bangladesh-like)' },
-      { value: 'mountainous', label: 'Mountainous (Norway-like)' },
-    ],
-    value: params.profile,
-    onChange: (v) => { params.profile = v; regenerate(); },
+  const choose=select({label:{en:'Coastal profile',id:'Bentuk pantai'},value:profile,
+    options:Object.entries(profiles).map(([value,label])=>({value,label})),
+    onChange:v=>{ profile=v;regenerate(); }});
+  registerParam('seed',{initial:seed,get:()=>seed,set:value=>{
+    if(!/^\d{1,6}$/.test(value)) return;
+    seed=Number(value);
+    regenerate();
+  }});
+  const next=button({label:{en:'New coastline',id:'Garis pantai baru'},primary:true,
+    onClick:()=>{seed=Math.floor(Math.random()*1e6);regenerate();}});
+  const note=document.createElement('p');
+  note.textContent=T('Drag the dashed line or adjust the slider. This fictional map counts all low land, even hollows cut off from the sea. It cannot predict local flooding.',
+    'Geser garis putus-putus atau penggeser. Peta rekaan ini menghitung semua daratan rendah, termasuk cekungan yang terpisah dari laut. Peta ini tidak bisa meramalkan banjir setempat.');
+  controls.append(rise.el,choose.el,row(next),note);
+  regenerate();
+  const clock=loop(()=>{
+    const probe=hover.get();
+    if(!dirty && lastResize===cv.resizes && lastHover===probe?.y) return;
+    lastHover=probe?.y;
+    lastResize=cv.resizes;
+    dirty=false;
+    draw(probe);
   });
-  const newB = button({ label: 'New coastline', primary: true, onClick: () => { params.seed = Math.floor(Math.random() * 1e6); regenerate(); } });
-
-  ctrlPanel.append(sS.el, profSel.el, row(newB));
-
-  const animator = loop(() => draw());
-  animator.start();
-  return () => { animator.stop(); hover.destroy(); drag.destroy(); cv.destroy(); };
+  clock.start();
+  return ()=>{clock.stop();drag.destroy();hover.destroy();cv.destroy();};
 }

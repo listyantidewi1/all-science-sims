@@ -3,8 +3,8 @@ export default {
   subject: 'earth-space',
   title: { en: 'Hurricane Formation', id: 'Pembentukan Badai Tropis' },
   description: {
-    en: 'A swirling storm above warm ocean. Slide sea surface temperature, Coriolis (latitude), and wind shear to see the storm intensify, weaken, or dissipate. Below 26.5°C, hurricanes can\'t form. Too much shear, and they\'re torn apart.',
-    id: 'Badai berputar di atas laut hangat. Atur suhu permukaan laut, Coriolis (lintang), dan geseran angin untuk melihat badai menguat, melemah, atau bubar. Di bawah 26,5°C, badai tropis tidak dapat terbentuk. Terlalu banyak geseran, mereka tercabik.',
+    en: 'Change ocean temperature, latitude and wind shear. Follow the surface winds and see when this model produces an organised tropical cyclone.',
+    id: 'Ubah suhu laut, lintang, dan geseran angin. Ikuti arah angin permukaan dan amati kapan siklon tropis terbentuk dalam model ini.',
   },
   details: () => import('./details.js'),
   topics: ['meteorology', 'climate'],
