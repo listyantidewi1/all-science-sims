@@ -93,6 +93,19 @@ Each pair shows the same starting controls at 360 px. For the separation scenes,
 | pH Indicator Lab | Choose phenolphthalein. Compare pH 0, 7 and 14. | The two markers coincide at 10⁻⁷ mol/L at pH 7 and exchange heights at the extremes. The lowest grid value is 10⁻¹⁴ mol/L. The classroom model assumes a dilute ideal solution at 25 °C. |
 | Separating Mixtures | Filter 20 g sand and 100 g water. Then start again with black ink and the paper strip. | In the model, 25 g remains on the paper, including 5 g liquid. The beaker collects 95 g. On the strip, measure from the pencil line. The spots travel 3.5, 6 and 8.5 cm when the water travels 10 cm. |
 
+## Eighth set of comparisons
+
+![Before and after phone views of solubility, sea level, a rotating disk and tropical cyclone formation](visual-batch-8.jpg)
+
+The pairs show the default controls in Indonesian at 360 px. Sea Level Rise uses a new fictional landscape with the same seed. The old storm had random particles. The new cloud pattern is repeatable and starts still when reduced motion is enabled.
+
+| Lesson | Try this | What to check |
+| --- | --- | --- |
+| Solubility & Saturation | Put 50 g of potassium nitrate into 100 g of water at 20 °C. Filter and weigh, then repeat at 60 °C. | The tared balance shows 18.4 g of dry residue and then 0 g. Use the reading for mass. Crystal facets are enlarged and the liquid level represents the water used. |
+| Sea Level Rise | On the initial coast, set +1 m. Switch between flat, mixed and mountainous profiles. | Of 15,315 original land cells, 2,209, 1,076 and 587 respectively lie below the new level. The map hatches them and the graph gives their percentage. The model counts isolated hollows too. It cannot predict local flooding. |
+| Coriolis Effect | Throw at 200 cm/s with the disk turning at +0.6 rad/s. Switch views at the rim. Try −0.6 and zero. | The ball crosses the 2 m radius in 1 s. The disk turns 0.6 rad (34.4°). From the room the ball goes straight. From the disk the path bends right for positive rotation, left for negative, and stays straight at zero. The display stops at the rim for comparison. |
+| Hurricane Formation | Set 28 °C, 5 m/s shear and 15° north. Change to 15° south, then the equator. | The teaching model gives about 46.1 m/s in either hemisphere. Near the surface, the arrows spiral inward anticlockwise in the north and clockwise in the south. At the equator the model suppresses organised rotation. The eye and cloud speed are illustrative. |
+
 ## Choose the representation
 
 - **Environments.** Give the learner stable landmarks. Keep terrain and weather subordinate to the process being measured. Water Cycle is a reference for layered scenery.
@@ -131,6 +144,11 @@ For the third set use `double-circulation ecg enzyme-activity fermentation` with
 For the fourth set use `flower-pollination food-tests photosynthesis plant-tropisms` with both scripts. Run `npx playwright test tests/visual-batch-4.spec.js tests/biology-measured-labs-4.spec.js`. Run `node scripts/readme-screenshots.mjs` after the production build to recapture all twelve README images.
 
 ## Model references
+
+- OpenStax [Solubility](https://openstax.org/books/chemistry-2e/pages/11-3-solubility) covers saturation and the effect of temperature. The exercise uses the existing lesson table and assumes complete recovery of dry residue.
+- NOAA’s [Sea Level Rise Viewer](https://coast.noaa.gov/slr/) provides context on terrain and inundation. This simulation uses synthetic elevations, a simple height threshold and no local protection or water connectivity data.
+- The National Weather Service [Coriolis glossary](https://forecast.weather.gov/glossary.php?word=coriolis) describes the hemispheric signs. The rotating disk demonstrates a change of frame on a flat surface.
+- NOAA/AOML [tropical cyclone formation](https://www.aoml.noaa.gov/hrd/tcfaq/A15.html?print=yes) and the National Hurricane Center [Saffir–Simpson scale](https://www.nhc.noaa.gov/aboutsshws.php) inform the ingredients and wind categories. The lesson applies the bands to rounded km/h. It uses simplified temperature, latitude and shear factors and does not assess storm hazards.
 
 - OpenStax [Molarity](https://openstax.org/books/chemistry-2e/pages/3-3-molarity) covers conservation of solute during dilution. The concentration meter and mystery stock are teaching devices.
 - The American Chemical Society [red cabbage activity](https://www.acs.org/education/activities/red-cabbage-indicator.html) and Purdue [indicator demonstration](https://chemed.chem.purdue.edu/genchem/demosheets/17.3.html) support comparisons using different indicators. The displayed RGB values are illustrative.

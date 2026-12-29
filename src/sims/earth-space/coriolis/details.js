@@ -20,7 +20,7 @@ export default {
       'Stop the disk — does the ball still curve?',
     ],
     id: [
-      'Lempar dari tengah ke tepi — apakah bola membelok dari sudut pandang Anda?',
+      'Lempar dari tengah ke tepi — apakah bola membelok dari sudut pandangmu?',
       'Balikkan arah putaran — apakah pembelokan ikut berbalik?',
       'Hentikan piringan — apakah bola masih membelok?',
     ],

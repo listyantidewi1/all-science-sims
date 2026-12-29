@@ -1,229 +1,208 @@
 import { createCanvas, loop } from '../../../lib/canvas.js';
 import { slider, button, row, toggle, select } from '../../../lib/controls.js';
-import { getLocale } from '../../../i18n/index.js';
+import { tr, num } from '../../../i18n/index.js';
+import { linear, oval } from '../../../lib/apparatus.js';
+import { radiusCm, position } from './model.js';
 
-const T = (en, id) => (getLocale() === 'id' ? id : en);
+const T=(en,id)=>tr({en,id});
+const ink='#e4f5ff', gold='#ffd37a', ice='#68ebff';
+const tau=2*Math.PI;
 
-export function mount(rootEl) {
-  const canvasWrap = document.createElement('div');
-  rootEl.appendChild(canvasWrap);
-  const ctrlPanel = document.createElement('div');
-  ctrlPanel.className = 'sim-controls';
-  rootEl.appendChild(ctrlPanel);
+// Face, ticks and the painted target rotate as a single rigid surface.
+function turntable(ctx,R,disk) {
+  oval(ctx,0,7,R+8,R+8,'#020914');
+  oval(ctx,0,0,R+7,R+7,linear(ctx,-R,2*R,['#56758e','#ecfdff','#536a83','#c8e2ef','#3c5269']));
+  const surface=ctx.createRadialGradient(-R*.3,-R*.4,1,0,0,R);
+  surface.addColorStop(0,'#2e6075');
+  surface.addColorStop(.85,'#17394e');
+  surface.addColorStop(1,'#0b2338');
+  oval(ctx,0,0,R,R,surface);
+  ctx.save();
+  ctx.rotate(disk);
+  for(const k of [.25,.5,.75,.91]) oval(ctx,0,0,k*R,k*R,'transparent','#a6d8ec42');
+  for(let i=0;i<72;i++) {
+    ctx.beginPath();
+    ctx.moveTo(0,-R+2);
+    ctx.lineTo(0,-R+(i%6 ? 6 : 13));
+    ctx.lineWidth=i%6 ? 1 : 2;
+    ctx.strokeStyle=i%6 ? '#9ac0d3' : ink;
+    ctx.stroke();
+    if(i%6===0) {
+      ctx.beginPath();
+      ctx.moveTo(0,0);
+      ctx.lineTo(0,-R*.89);
+      ctx.strokeStyle='#9cd6ed33';
+      ctx.lineWidth=1;
+      ctx.stroke();
+    }
+    ctx.rotate(tau/72);
+  }
+  ctx.beginPath();
+  ctx.moveTo(0,0);
+  ctx.lineTo(0,-R);
+  ctx.setLineDash([5,5]);
+  ctx.strokeStyle=gold;
+  ctx.lineWidth=2;
+  ctx.stroke();
+  ctx.setLineDash([]);
+  oval(ctx,0,-R,14,14,'#402611',gold);
+  oval(ctx,0,-R,10,10,gold);
+  oval(ctx,0,-R,6,6,'#69390b');
+  oval(ctx,0,-R,3,3,ink);
+  ctx.restore();
+}
 
-  const cv = createCanvas(canvasWrap, { aspect: 16 / 9 });
+function direction(ctx,R,omega) {
+  if(!omega) return;
+  const sign=Math.sign(omega);
+  ctx.save();
+  ctx.scale(sign,1);
+  ctx.beginPath();
+  ctx.arc(0,0,R+19,1.17,.3,true);
+  ctx.lineWidth=3;
+  ctx.strokeStyle=gold;
+  ctx.stroke();
+  ctx.rotate(.3);
+  ctx.beginPath();
+  ctx.moveTo(R+19,-9);
+  ctx.lineTo(R+13,4);
+  ctx.lineTo(R+25,4);
+  ctx.fillStyle=gold;
+  ctx.fill();
+  ctx.restore();
+}
 
-  const params = {
-    omega: 0.6,    // rad/s rotation rate (positive = counterclockwise on screen, like the
-                   // northern hemisphere seen from above the pole → deflection to the right)
-    speed: 200,    // ball speed
-    view: 'rotating', // 'inertial' | 'rotating'
-    showTrails: true,
-  };
-
-  // Disk in inertial frame: ball thrown from a point on disk at radius r, angle theta_throw at moment of launch
-  let theta = 0;          // disk rotation angle
-  let ball = null;        // {x, y, vx, vy, t, history (inertial), histRot}
-  let target = null;      // {x0, y0} disk-relative coords (rotates with disk)
-
+export function mount(root) {
+  const stage=document.createElement('div'), controls=document.createElement('div');
+  controls.className='sim-controls';
+  root.append(stage,controls);
+  const cv=createCanvas(stage,{aspect:w=>w/Math.min(582,w+91)});
+  cv.canvas.setAttribute('role','img');
+  let omega=.6, speed=200, view='rotating', trail=true, elapsed=0;
+  let playing=false, dirty=true, lastResize=-1;
+  const duration=()=>radiusCm/speed;
+  function sync() {
+    pause.label=playing ? T('Pause','Jeda') : T('Resume','Lanjutkan');
+    pause.el.disabled=(!elapsed && !playing) || elapsed>=duration();
+    step.el.disabled=playing || elapsed>=duration();
+    dirty=true;
+  }
   function reset() {
-    theta = 0;
-    ball = null;
-    target = null;
+    elapsed=0;
+    playing=false;
+    sync();
   }
-
-  function center() { return { cx: cv.width / 2, cy: cv.height / 2, R: Math.min(cv.width, cv.height) * 0.4 }; }
-
   function fire() {
-    const c = center();
-    // launch from disk center, pick a point on the rim as the target (rotating with disk)
-    const angle = Math.random() * Math.PI * 2;
-    target = { rel: { x: Math.cos(angle), y: Math.sin(angle) }, mag: c.R };
-    ball = {
-      x: c.cx, y: c.cy,
-      vx: Math.cos(angle) * params.speed,
-      vy: Math.sin(angle) * params.speed,
-      t: 0,
-      history: [{ x: c.cx, y: c.cy }],
-      histRot: [{ x: 0, y: 0 }],
-    };
-  }
-
-  function step(dt) {
-    theta += params.omega * dt;
-    if (!ball) return;
-    ball.x += ball.vx * dt;
-    ball.y += ball.vy * dt;
-    ball.t += dt;
-    ball.history.push({ x: ball.x, y: ball.y });
-
-    // Compute rotating-frame coordinates by undoing the disk's rotation. The disk
-    // is drawn with ctx.rotate(-theta), which on the y-down canvas is a visual
-    // counterclockwise turn, so undoing it is a rotation by +theta in canvas coords.
-    const c = center();
-    const dx = ball.x - c.cx, dy = ball.y - c.cy;
-    const cosT = Math.cos(theta), sinT = Math.sin(theta);
-    const rx = dx * cosT - dy * sinT;
-    const ry = dx * sinT + dy * cosT;
-    ball.histRot.push({ x: rx, y: ry });
-
-    if (ball.history.length > 1500) ball.history.shift();
-    if (ball.histRot.length > 1500) ball.histRot.shift();
-
-    // remove ball if it's flown off
-    const dist = Math.hypot(ball.x - c.cx, ball.y - c.cy);
-    if (dist > c.R * 1.4) ball = null;
+    playing=!clock.reduceMotion;
+    elapsed=playing ? 0 : duration();
+    sync();
   }
 
   function draw() {
-    const ctx = cv.ctx;
-    const W = cv.width, H = cv.height;
-    ctx.fillStyle = '#0b1220';
-    ctx.fillRect(0, 0, W, H);
+    const {ctx,width:w,height:h}=cv;
+    const R=Math.min((w-68)/2,(h-158)/2);
+    const p=position(omega,speed,elapsed,view);
+    const heading=view==='rotating' ? T('On the disk','Di piringan') : T('Outside the disk','Di luar piringan');
+    const spin=omega>0 ? T('Counterclockwise','Berlawanan arah jarum jam')
+      : omega<0 ? T('Clockwise','Searah jarum jam') : T('Stationary','Diam');
+    const time=num(p.t,2)+' s';
+    const turn=T('Disk turn','Putaran')+' '+num(Math.abs(p.angle)*360/tau,1)+'°';
+    const status=elapsed>=duration() ? T('At rim','Di tepi') : elapsed ? T('In flight','Melaju') : T('Ready','Siap');
+    const bg=ctx.createLinearGradient(0,0,0,h);
+    bg.addColorStop(0,'#132f48');
+    bg.addColorStop(1,'#091422');
+    ctx.fillStyle=bg;
+    ctx.fillRect(0,0,w,h);
+    ctx.textBaseline='middle';
+    ctx.textAlign='center';
+    ctx.font='700 18px system-ui';
+    ctx.fillStyle=ink;
+    ctx.fillText(heading,w/2,21);
+    ctx.font='600 14px system-ui';
+    ctx.fillStyle=gold;
+    ctx.fillText(spin,w/2,44);
 
-    const c = center();
-
-    if (params.view === 'inertial') {
-      drawInertial(ctx, c);
-    } else {
-      drawRotating(ctx, c);
-    }
-
-    cv.readout(8, 8, 330, 46);
-    ctx.fillStyle = '#fff';
-    ctx.font = 'bold 13px system-ui, -apple-system, Roboto, sans-serif';
-    const view = params.view === 'inertial' ? 'Inertial (outside) view' : 'Rotating (on-disk) view';
-    ctx.fillText(view, 16, 28);
-    ctx.font = '11px system-ui, -apple-system, Roboto, sans-serif';
-    ctx.fillStyle = 'rgba(255,255,255,0.85)';
-    const sense = params.omega > 0
-      ? T('Disk turns counterclockwise (northern hemisphere) → ball veers right', 'Piringan berputar berlawanan arah jarum jam (belahan utara) → bola membelok ke kanan')
-      : params.omega < 0
-        ? T('Disk turns clockwise (southern hemisphere) → ball veers left', 'Piringan berputar searah jarum jam (belahan selatan) → bola membelok ke kiri')
-        : T('Disk not turning → no deflection', 'Piringan tidak berputar → tidak ada pembelokan');
-    ctx.fillText(sense, 16, 46);
-
-    ctx.fillStyle = 'rgba(120,130,150,0.7)';
-    ctx.font = '11px system-ui, -apple-system, Roboto, sans-serif';
-    ctx.fillText('Click "Throw" to send a ball from center', 12, H - 12);
-  }
-
-  function drawInertial(ctx, c) {
-    // Rotating disk
     ctx.save();
-    ctx.translate(c.cx, c.cy);
-    ctx.rotate(-theta); // canvas y points down: negative angle = counterclockwise on screen
-    // disk body
-    ctx.fillStyle = '#1f2937';
-    ctx.beginPath();
-    ctx.arc(0, 0, c.R, 0, Math.PI * 2);
-    ctx.fill();
-    // markings
-    ctx.strokeStyle = 'rgba(120,130,150,0.4)';
-    for (let i = 0; i < 12; i++) {
-      const a = (i / 12) * Math.PI * 2;
+    ctx.translate(w/2,h/2-1);
+    turntable(ctx,R,p.disk);
+    direction(ctx,R,omega);
+    if(trail && elapsed>0) {
       ctx.beginPath();
-      ctx.moveTo(Math.cos(a) * c.R * 0.3, Math.sin(a) * c.R * 0.3);
-      ctx.lineTo(Math.cos(a) * c.R, Math.sin(a) * c.R);
+      ctx.moveTo(0,0);
+      const n=Math.ceil(40+30*Math.abs(p.angle));
+      for(let i=1;i<=n;i++) {
+        const q=position(omega,speed,p.t*i/n,view);
+        ctx.lineTo(q.x*R,q.y*R);
+      }
+      ctx.strokeStyle='#04293f';
+      ctx.lineWidth=6;
+      ctx.stroke();
+      ctx.strokeStyle=ice;
+      ctx.lineWidth=3;
       ctx.stroke();
     }
-    // big arrow showing rotation
-    ctx.fillStyle = 'rgba(245,158,11,0.5)';
-    ctx.beginPath();
-    ctx.arc(c.R * 0.7, 0, 8, 0, Math.PI * 2);
-    ctx.fill();
-    // target on rim if exists
-    if (target) {
-      ctx.fillStyle = '#fbbf24';
-      ctx.beginPath();
-      ctx.arc(target.rel.x * c.R, target.rel.y * c.R, 10, 0, Math.PI * 2);
-      ctx.fill();
-    }
+    const x=p.x*R,y=p.y*R;
+    const ball=ctx.createRadialGradient(x-3,y-4,1,x,y,9);
+    ball.addColorStop(0,'#fff');
+    ball.addColorStop(.55,ice);
+    ball.addColorStop(1,'#058cb8');
+    oval(ctx,x+1,y+3,10,9,'#0005');
+    oval(ctx,x,y,9,9,ball,'#d5faff');
     ctx.restore();
 
-    // ball history (straight line in inertial)
-    if (ball && params.showTrails) {
-      ctx.strokeStyle = 'rgba(59,130,246,0.7)';
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ball.history.forEach((p, i) => i === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y));
-      ctx.stroke();
-    }
-    // ball
-    if (ball) {
-      ctx.fillStyle = '#3b82f6';
-      ctx.beginPath();
-      ctx.arc(ball.x, ball.y, 7, 0, Math.PI * 2);
-      ctx.fill();
-    }
+    ctx.font='600 14px system-ui';
+    ctx.fillStyle=ice;
+    ctx.fillText(T('Ball','Bola'),w*.2,h-44);
+    ctx.fillStyle=gold;
+    ctx.fillText(T('Target','Sasaran'),w*.8,h-44);
+    ctx.fillStyle=ink;
+    ctx.fillText(status,w*.5,h-44);
+    ctx.fillText(time+'   ·   '+turn,w/2,h-18);
+
+    const path=!omega || view==='inertial' ? T('Straight path','Lintasan lurus')
+      : omega>0 ? T('Bends right','Membelok ke kanan') : T('Bends left','Membelok ke kiri');
+    const lines=[heading+' · '+spin, status+' · '+time+' · '+turn];
+    if(elapsed) lines.push(path);
+    const description=lines.join('. ');
+    if(cv.canvas.getAttribute('aria-label')!==description) cv.canvas.setAttribute('aria-label',description);
+    cv.readout(0,0,1400,90);
+    ctx.textAlign='left';
+    lines.forEach((value,i)=>{ctx.fillStyle=i===2 ? ice : ink;ctx.fillText(value,6,18+24*i);});
   }
 
-  function drawRotating(ctx, c) {
-    // Disk stays fixed (we're co-rotating)
-    ctx.fillStyle = '#1f2937';
-    ctx.beginPath();
-    ctx.arc(c.cx, c.cy, c.R, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.strokeStyle = 'rgba(120,130,150,0.4)';
-    for (let i = 0; i < 12; i++) {
-      const a = (i / 12) * Math.PI * 2;
-      ctx.beginPath();
-      ctx.moveTo(c.cx + Math.cos(a) * c.R * 0.3, c.cy + Math.sin(a) * c.R * 0.3);
-      ctx.lineTo(c.cx + Math.cos(a) * c.R, c.cy + Math.sin(a) * c.R);
-      ctx.stroke();
+  const rate=slider({label:{en:'Disk angular speed (rad/s)',id:'Kecepatan sudut piringan (rad/s)'},
+    min:-2,max:2,step:.05,value:omega,format:v=>num(v,2),onInput:v=>{omega=v;reset();}});
+  const velocity=slider({key:'ball-speed',label:{en:'Ball speed (cm/s)',id:'Kelajuan bola (cm/s)'},
+    min:50,max:500,step:10,value:speed,onInput:v=>{speed=v;reset();}});
+  const frame=select({label:{en:'View',id:'Sudut pandang'},value:view,
+    options:[{value:'rotating',label:{en:'Rotating frame (on disk)',id:'Kerangka berputar (di piringan)'}},
+      {value:'inertial',label:{en:'Inertial frame (outside)',id:'Kerangka inersial (di luar)'}}],
+    onChange:v=>{view=v;dirty=true;}});
+  const tracks=toggle({label:{en:'Show trail',id:'Tampilkan jejak'},value:trail,onChange:v=>{trail=v;dirty=true;}});
+  const launch=button({label:{en:'Throw ball',id:'Lempar bola'},primary:true,onClick:fire});
+  const pause=button({label:'',onClick:()=>{playing=!playing;sync();}});
+  const step=button({label:{en:'Step 0.1 s',id:'Maju 0,1 s'},onClick:()=>{
+    elapsed=Math.min(duration(),Math.round((elapsed+.1)*10)/10);
+    sync();
+  }});
+  const again=button({label:{en:'Reset',id:'Atur ulang'},onClick:reset});
+  const note=document.createElement('p');
+  note.textContent=T('Aim from the centre at the gold target, 2 m away. The arrow shows how the disk turns relative to the room. Switch views at the rim to compare the same throw.',
+    'Bola dilempar dari pusat menuju sasaran emas sejauh 2 m. Panah menunjukkan putaran piringan terhadap ruangan. Ganti sudut pandang saat bola di tepi untuk membandingkan lemparan yang sama.');
+  controls.append(rate.el,velocity.el,frame.el,tracks.el,row(launch,pause,step,again),note);
+  const clock=loop(dt=>{
+    if(playing) {
+      elapsed=Math.min(duration(),elapsed+dt);
+      if(elapsed>=duration()) {playing=false;sync();}
+      dirty=true;
     }
-    // target — fixed in rotating frame
-    if (target) {
-      ctx.fillStyle = '#fbbf24';
-      ctx.beginPath();
-      ctx.arc(c.cx + target.rel.x * c.R, c.cy + target.rel.y * c.R, 10, 0, Math.PI * 2);
-      ctx.fill();
+    if(dirty || lastResize!==cv.resizes) {
+      draw();
+      dirty=false;
+      lastResize=cv.resizes;
     }
-    // ball trail in rotating frame
-    if (ball && params.showTrails) {
-      ctx.strokeStyle = 'rgba(59,130,246,0.7)';
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ball.histRot.forEach((p, i) => {
-        const px = c.cx + p.x, py = c.cy + p.y;
-        if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
-      });
-      ctx.stroke();
-    }
-    if (ball) {
-      const last = ball.histRot[ball.histRot.length - 1];
-      ctx.fillStyle = '#3b82f6';
-      ctx.beginPath();
-      ctx.arc(c.cx + last.x, c.cy + last.y, 7, 0, Math.PI * 2);
-      ctx.fill();
-    }
-  }
-
-  // controls
-  const omegaS = slider({
-    label: 'Disk angular speed (rad/s)', min: -2, max: 2, step: 0.05, value: params.omega, format: (v) => v.toFixed(2),
-    onInput: (v) => { params.omega = v; },
   });
-  const spdS = slider({
-    label: 'Ball speed', min: 50, max: 500, step: 10, value: params.speed,
-    onInput: (v) => { params.speed = v; },
-  });
-  const viewSel = select({
-    label: 'View',
-    options: [
-      { value: 'rotating', label: 'Rotating frame (on-disk)' },
-      { value: 'inertial', label: 'Inertial frame (outside)' },
-    ],
-    value: params.view,
-    onChange: (v) => { params.view = v; },
-  });
-  const trailsT = toggle({ label: 'Show trail', value: params.showTrails, onChange: (v) => { params.showTrails = v; } });
-  const fireB = button({ label: 'Throw ball', primary: true, onClick: fire });
-  const resetB = button({ label: 'Reset', onClick: reset });
-
-  ctrlPanel.append(omegaS.el, spdS.el, viewSel.el, trailsT.el, row(fireB, resetB));
-
-  const animator = loop((dt) => { step(dt); draw(); });
-  animator.start();
-  return () => { animator.stop(); cv.destroy(); };
+  reset();
+  clock.start();
+  return ()=>{clock.stop();cv.destroy();};
 }
