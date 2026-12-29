@@ -3,8 +3,8 @@ export default {
   subject: 'earth-space',
   title: { en: 'Mantle Convection', id: 'Konveksi Mantel' },
   description: {
-    en: 'A 2D slice through the Earth\'s mantle. Hot material rises in plumes and cool material sinks in slabs. Drag to add a heat source and watch convection cells reorganize over millions of years (compressed to seconds).',
-    id: 'Penampang 2D mantel Bumi. Material panas naik sebagai gumpalan dan material dingin tenggelam sebagai slab. Seret untuk menambahkan sumber panas dan amati sel konveksi tertata ulang selama jutaan tahun (dipadatkan ke detik).',
+    en: 'Paint hot and cold patches in a slice of solid mantle. Follow the arrows to see where rock rises, spreads and sinks over geological time.',
+    id: 'Sapukan panas dan dingin pada penampang mantel padat. Ikuti panah untuk melihat tempat batuan naik, menyebar, dan turun dalam rentang waktu geologis.',
   },
   details: () => import('./details.js'),
   topics: ['geophysics', 'convection'],

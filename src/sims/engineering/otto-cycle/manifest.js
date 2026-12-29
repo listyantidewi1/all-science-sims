@@ -3,8 +3,8 @@ export default {
   subject: 'engineering',
   title: { en: 'Otto Cycle (4-stroke engine)', id: 'Siklus Otto (mesin 4-tak)' },
   description: {
-    en: 'The thermodynamic cycle of a gasoline engine. Watch the piston move through intake, compression, power, and exhaust strokes synchronized with a live P-V diagram. Adjust the compression ratio and see efficiency rise — until you hit the knock limit.',
-    id: 'Siklus termodinamika mesin bensin. Amati piston bergerak melalui isap, kompresi, kerja, dan buang yang tersinkron dengan diagram P-V langsung. Atur rasio kompresi dan lihat efisiensi naik — sampai Anda menabrak batas knock.',
+    en: 'Follow the piston through four strokes and track the red point on a pressure–volume diagram. Explore how compression changes ideal efficiency.',
+    id: 'Ikuti gerak piston selama empat langkah dan amati titik merah pada diagram tekanan–volume. Selidiki pengaruh kompresi terhadap efisiensi ideal.',
   },
   details: () => import('./details.js'),
   topics: ['thermodynamics', 'engines'],

@@ -1,167 +1,134 @@
-import { createCanvas, loop } from '../../../lib/canvas.js';
-import { slider, button, row } from '../../../lib/controls.js';
+import { W, H, mantle } from './model.js';
+import { sectionView } from '../../../lib/section-view.js';
+import { slider, select } from '../../../lib/controls.js';
+import { tr, num } from '../../../i18n/index.js';
 
-const W = 80, H = 40;
+const T = (en,id) => tr({en,id});
 
-export function mount(rootEl) {
-  const canvasWrap = document.createElement('div');
-  rootEl.appendChild(canvasWrap);
-  const ctrlPanel = document.createElement('div');
-  ctrlPanel.className = 'sim-controls';
-  rootEl.appendChild(ctrlPanel);
+const colors = ['#132958','#216bb4','#47ceea','#a18da7','#d74839','#ff922d','#fff399'];
+const rgb = colors.map(c => c.slice(1).match(/../g).map(hex => parseInt(hex,16)));
 
-  const cv = createCanvas(canvasWrap, { aspect: W / H });
-
-  const params = {
-    Ra: 5000,
-    diffusion: 0.1,
-  };
-
-  let T = new Float32Array(W * H);
-  let psi = new Float32Array(W * H);
-  let mouse = null;
-  let mouseHot = true;
-
+export function mount(root) {
+  const view = sectionView(root,w => w/(w/2+115));
+  const { cv,ctx,canvas,controls,rect,gradient,line,poly,label,arrow,readout,refresh } = view;
+  const params = { Ra:5000, diffusion:.1 };
+  const field = mantle(params);
+  const buffer = document.createElement('canvas');
+  buffer.width = W;
+  buffer.height = H;
+  const raster = buffer.getContext('2d'), pixels = raster.createImageData(W,H);
+  const top = 57;
+  let x = 40, y = 20, hot = true, pointer = null, right = false, elapsed = 0;
   function reset() {
-    const shift = Math.random() * Math.PI * 2;
-    for (let y = 0; y < H; y++) {
-      for (let x = 0; x < W; x++) {
-        const f = y / (H - 1); // y = 0 is the cold surface, the last row lies on the hot core
-        // A gentle swell starts the first plumes within seconds, the noise makes every run different.
-        const swell = 0.06 * Math.cos((x / W) * Math.PI * 4 + shift) * Math.sin((y / H) * Math.PI);
-        T[y * W + x] = f + swell + (Math.random() - 0.5) * 0.05;
-      }
-    }
-    psi.fill(0);
+    elapsed = 0;
+    field.reset();
+    const saved = {...params};
+    params.Ra = 5000;
+    params.diffusion = .1;
+    for (let i = 0; i < 180; i++) field.step();
+    Object.assign(params,saved);
+    x = 40; y = 20;
   }
   reset();
 
-  function step(dt) {
-    // boundary conditions
-    for (let x = 0; x < W; x++) {
-      T[x] = 0;
-      T[(H - 1) * W + x] = 1;
-    }
-    if (mouse) {
-      const cxg = Math.floor(mouse.x * W);
-      const cyg = Math.floor(mouse.y * H);
-      const radius = 4;
-      for (let dy = -radius; dy <= radius; dy++) {
-        for (let dx = -radius; dx <= radius; dx++) {
-          if (dx * dx + dy * dy > radius * radius) continue;
-          const xx = ((cxg + dx) + W) % W;
-          const yy = Math.max(0, Math.min(H - 1, cyg + dy));
-          T[yy * W + xx] = mouseHot ? 1 : 0;
-        }
-      }
-    }
-
-    // relax stream function
-    const newPsi = new Float32Array(psi.length);
-    for (let iter = 0; iter < 8; iter++) {
-      for (let y = 1; y < H - 1; y++) {
-        for (let x = 1; x < W - 1; x++) {
-          const dTdx = (T[y * W + (x + 1)] - T[y * W + (x - 1)]) * 0.5;
-          const right = psi[y * W + (x + 1)];
-          const left = psi[y * W + (x - 1)];
-          const up = psi[(y - 1) * W + x];
-          const down = psi[(y + 1) * W + x];
-          newPsi[y * W + x] = (right + left + up + down - params.Ra * 0.0001 * dTdx) * 0.25; // minus: hot rock rises
-        }
-      }
-      for (let x = 0; x < W; x++) { newPsi[x] = 0; newPsi[(H - 1) * W + x] = 0; }
-      for (let y = 0; y < H; y++) { newPsi[y * W] = 0; newPsi[y * W + (W - 1)] = 0; }
-      psi.set(newPsi);
-    }
-
-    // semi-Lagrangian advection
-    const newT = new Float32Array(T.length);
-    for (let y = 1; y < H - 1; y++) {
-      for (let x = 1; x < W - 1; x++) {
-        const u = (psi[(y + 1) * W + x] - psi[(y - 1) * W + x]) * 0.5;
-        const v = -(psi[y * W + (x + 1)] - psi[y * W + (x - 1)]) * 0.5;
-        const px = x - u * dt * 60;
-        const py = y - v * dt * 60;
-        const xi = Math.max(0, Math.min(W - 1, px));
-        const yi = Math.max(0, Math.min(H - 1, py));
-        const x0 = Math.floor(xi), x1 = Math.min(W - 1, x0 + 1);
-        const y0 = Math.floor(yi), y1 = Math.min(H - 1, y0 + 1);
-        const fx = xi - x0, fy = yi - y0;
-        const tA = T[y0 * W + x0] * (1 - fx) + T[y0 * W + x1] * fx;
-        const tB = T[y1 * W + x0] * (1 - fx) + T[y1 * W + x1] * fx;
-        newT[y * W + x] = tA * (1 - fy) + tB * fy;
-      }
-    }
-    for (let x = 0; x < W; x++) { newT[x] = 0; newT[(H - 1) * W + x] = 1; }
-    for (let y = 0; y < H; y++) { newT[y * W] = T[y * W]; newT[y * W + (W - 1)] = T[y * W + (W - 1)]; }
-
-    for (let y = 1; y < H - 1; y++) {
-      for (let x = 1; x < W - 1; x++) {
-        const lap = T[y * W + (x + 1)] + T[y * W + (x - 1)] + T[(y - 1) * W + x] + T[(y + 1) * W + x] - 4 * T[y * W + x];
-        newT[y * W + x] += params.diffusion * dt * lap;
-      }
-    }
-    T = newT;
-  }
-
-  function colorFor(t) {
-    const r = Math.min(255, Math.max(0, t * 255 + 30));
-    const g = Math.min(255, Math.max(0, 80 + (1 - Math.abs(t - 0.5) * 2) * 100));
-    const b = Math.min(255, Math.max(0, (1 - t) * 220 + 30));
-    return `rgb(${r|0},${g|0},${b|0})`;
-  }
-
   function draw() {
-    const ctx = cv.ctx;
-    const cw = cv.width / W, ch = cv.height / H;
-    for (let y = 0; y < H; y++) {
-      for (let x = 0; x < W; x++) {
-        ctx.fillStyle = colorFor(T[y * W + x]);
-        ctx.fillRect(x * cw, y * ch, cw + 1, ch + 1);
+    const w = cv.width, h = w/2, base = top+h;
+    rect(0,0,w,cv.height,'#0a1425');
+    rect(0,0,w,top,gradient(0,top,'#112139','#5a849a'));
+    for (let i = 0; i < w; i += 20) {
+      const a = 36+6*Math.sin(i*.05), b = 36+6*Math.sin((i+20)*.05);
+      poly('#374959',[i,a],[i+20,b],[i+20,top],[i,top]);
+      poly('#526478',[i,a],[i+20,b],[i+13,top]);
+      line('#a0bbcb',1,[i,a],[i+20,b]);
+    }
+    label(T('Cool upper boundary','Batas atas dingin'),w/2,15);
+    for (let i = 0; i < W*H; i++) {
+      const v = field.temperature[i]*(colors.length-1), j = Math.min(colors.length-2,Math.floor(v));
+      for (let k = 0; k < 3; k++) pixels.data[i*4+k] = rgb[j][k]+(v-j)*(rgb[j+1][k]-rgb[j][k]);
+      pixels.data[i*4+3] = 255;
+    }
+    raster.putImageData(pixels,0,0);
+    ctx.drawImage(buffer,0,top,w,h);
+    // Equal lengths show direction only. Use the stream function for every arrow.
+    const dx = w/W, stride = w < 500 ? 9 : 6;
+    for (let j = 3; j < H-1; j += stride) {
+      for (let i = 4; i < W-1; i += stride) {
+        const [u,v] = field.velocity(j*W+i), speed = Math.hypot(u,v);
+        if (speed < .0001) continue;
+        const cx = (i+.5)*dx, cy = top+(j+.5)*dx;
+        const scale = Math.min(14,dx*2.25)/speed;
+        arrow(cx-u*scale,cy-v*scale,cx+u*scale,cy+v*scale);
       }
     }
-    // crust strip on top
-    ctx.fillStyle = 'rgba(0,0,0,0.4)';
-    ctx.fillRect(0, 0, cv.width, ch * 1.5);
-    // surface velocity arrows
-    for (let x = 1; x < W - 1; x += 4) {
-      const u = (psi[(2) * W + x] - psi[(1) * W + x]) * 6;
-      ctx.strokeStyle = '#fff';
-      ctx.lineWidth = 1.5;
-      ctx.beginPath();
-      ctx.moveTo(x * cw + cw / 2, ch);
-      ctx.lineTo(x * cw + cw / 2 + u * 30, ch);
-      ctx.stroke();
+    if (canvas.matches(':focus-visible') || pointer !== null) {
+      view.dot((x+.5)*dx,top+(y+.5)*dx,4*dx,'#09112244','#fff');
     }
-    cv.readout(8, ch * 2, 280, 22);
-    ctx.fillStyle = '#fff';
-    ctx.font = 'bold 12px system-ui, -apple-system, Roboto, sans-serif';
-    ctx.fillText('Left-click: heat   ·   Right-click: cool', 16, ch * 2 + 16);
+    rect(0,base,w,26,gradient(base,26,'#be5626','#55212a'));
+    label(T('Hot lower boundary','Batas bawah panas'),w/2,base+13);
+    const key = ctx.createLinearGradient(73,0,w-73,0);
+    colors.forEach((c,i) => key.addColorStop(i/(colors.length-1),c));
+    rect(73,base+39,w-146,8,key);
+    label(T('Cool','Dingin'),12,base+43,'#aeeaff','left');
+    label(T('Hot','Panas'),w-12,base+43,'#ffe694','right');
+    const t = num(field.temperature[y*W+x],2);
+    const flow = T('Arrows show flow direction','Panah menunjukkan arah aliran');
+    const value = T('Relative temperature','Suhu relatif')+' ('+x+', '+y+') = '+t;
+    view.describe(T('Solid rock flows slowly. Arrow keys move the brush. Space applies it.',
+      'Batuan padat mengalir perlahan. Geser kuas dengan tombol panah. Tekan spasi untuk menyapu.')+' '+value);
+    readout(flow,value);
   }
 
-  function pos(e) {
-    const rect = cv.canvas.getBoundingClientRect();
-    return { x: (e.clientX - rect.left) / rect.width, y: (e.clientY - rect.top) / rect.height };
+  function paint() { field.paint(x,y,right ? false : hot); refresh(); }
+  function move(e) {
+    if (pointer !== e.pointerId) return;
+    const box = canvas.getBoundingClientRect();
+    x = Math.max(1,Math.min(W-2,Math.floor((e.clientX-box.left)*W/box.width)));
+    y = Math.max(1,Math.min(H-2,Math.floor(((e.clientY-box.top)*cv.height/box.height-top)*W/cv.width)));
+    paint();
   }
-  cv.canvas.addEventListener('contextmenu', (e) => e.preventDefault());
-  cv.canvas.style.touchAction = 'none'; // let touch drags reach the canvas instead of scrolling
-  cv.canvas.addEventListener('pointerdown', (e) => {
-    mouse = pos(e);
-    mouseHot = e.button !== 2;
-  });
-  cv.canvas.addEventListener('pointermove', (e) => {
-    if (mouse) mouse = pos(e);
-  });
-  window.addEventListener('pointerup', () => { mouse = null; });
-
-  const RaS = slider({ label: 'Rayleigh-like number', min: 500, max: 50000, step: 250, value: params.Ra,
-    onInput: (v) => { params.Ra = v; } });
-  const dS = slider({ label: 'Thermal diffusion', min: 0, max: 0.5, step: 0.01, value: params.diffusion, format: (v) => v.toFixed(2),
-    onInput: (v) => { params.diffusion = v; } });
-  const resetB = button({ label: 'Reset', primary: true, onClick: reset });
-  ctrlPanel.append(RaS.el, dS.el, row(resetB));
-
-  const animator = loop((dt) => { step(Math.min(0.05, dt)); draw(); });
-  animator.start();
-  return () => { animator.stop(); cv.destroy(); };
+  canvas.tabIndex = 0;
+  canvas.style.touchAction = 'none';
+  canvas.oncontextmenu = e => e.preventDefault();
+  canvas.onpointerdown = e => {
+    if (pointer !== null || e.offsetY < top || e.offsetY >= top+cv.width/2) return;
+    pointer = e.pointerId;
+    right = e.button === 2;
+    canvas.setPointerCapture(pointer);
+    move(e);
+  };
+  canvas.onpointermove = move;
+  canvas.onlostpointercapture = e => {
+    if (e.pointerId === pointer) { pointer = null; right = false; refresh(); }
+  };
+  canvas.onfocus = canvas.onblur = refresh;
+  canvas.onkeydown = e => {
+    switch (e.key) {
+      case 'ArrowLeft': x = Math.max(1,x-1); break;
+      case 'ArrowRight': x = Math.min(W-2,x+1); break;
+      case 'ArrowUp': y = Math.max(1,y-1); break;
+      case 'ArrowDown': y = Math.min(H-2,y+1); break;
+      case ' ': case 'Enter': paint(); break;
+      default: return;
+    }
+    e.preventDefault();
+    refresh();
+  };
+  const brush = select({label:{en:'Brush',id:'Kuas'},value:'heat',options:[
+    {value:'heat',label:{en:'Heat',id:'Panaskan'}}, {value:'cool',label:{en:'Cool',id:'Dinginkan'}}
+  ],onChange:v => { hot = v === 'heat'; }});
+  const ra = slider({ label:{en:'Rayleigh-like number',id:'Bilangan mirip Rayleigh'},min:500,max:50000,step:250,value:params.Ra,onInput:v => { params.Ra = v; } });
+  const diffusion = slider({ label:{en:'Thermal diffusion',id:'Difusi termal'},min:0,max:.5,step:.01,value:params.diffusion,format:v => num(v,2),onInput:v => { params.diffusion = v; } });
+  const hint = document.createElement('p');
+  hint.textContent = T('Drag to paint, or move with the arrow keys and press Space. The colours show relative temperature in slowly flowing solid rock.',
+    'Usap untuk menyapu, atau geser dengan tombol panah lalu tekan spasi. Warna menunjukkan suhu relatif batuan padat yang mengalir perlahan.');
+  controls.append(ra.el,diffusion.el,brush.el,hint);
+  function advance(dt) {
+    elapsed += dt*60;
+    while (elapsed >= 1) {
+      if (pointer !== null) paint();
+      field.step();
+      elapsed--;
+    }
+  }
+  return view.playback({draw,advance,reset,step:() => advance(1/6)});
 }

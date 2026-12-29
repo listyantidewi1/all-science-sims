@@ -1,276 +1,159 @@
-import { createCanvas, loop } from '../../../lib/canvas.js';
-import { slider, button, row, toggle } from '../../../lib/controls.js';
-import { hoverProbe, drawCrosshair } from '../../../lib/chart.js';
+import { engine, gamma, rodRatio, efficiency } from './model.js';
 import { labPanel } from '../../../lib/lab.js';
+import { linear } from '../../../lib/apparatus.js';
+import { hoverProbe, drawCrosshair } from '../../../lib/chart.js';
+import { sectionView } from '../../../lib/section-view.js';
+import { slider, toggle } from '../../../lib/controls.js';
+import { tr, num } from '../../../i18n/index.js';
 
-// Idealized Otto cycle, four corners:
-//   1: BDC, V_max, P1                  (after intake)
-//   2: TDC, V_min, P2 = P1 r^γ          (adiabatic compression)
-//   3: TDC, V_min, P3 = P2 (T3/T2)      (constant-V heat addition)
-//   4: BDC, V_max, P4 = P3 / r^γ        (adiabatic expansion)
-// Strokes: 0→0.25 intake (BDC), 0.25→0.5 compression, 0.5→0.75 power, 0.75→1.0 exhaust.
+const T = (en,id) => tr({en,id});
 
-const gamma = 1.4;
+export function mount(root) {
+  const view = sectionView(root,w => w < 600 ? w/542 : w/Math.max(378,w*.54));
+  const { cv,ctx,controls,rect,gradient,line,poly,label,arrow,dot,readout } = view;
+  const names = [T('Intake','Isap'),T('Compression','Kompresi'),T('Power','Kerja'),T('Exhaust','Buang')];
+  const colors = ['#73daf8','#76e9cf','#ffaf61','#b8bdcd'];
+  let r = 8, rpm = 1500, heat = 1.5, angle = 90, probe;
+  function reset() { angle = 90; }
+  function advance(dt) { angle = (angle+rpm*6*dt/60)%720; }
 
-export function mount(rootEl) {
-  const canvasWrap = document.createElement('div');
-  rootEl.appendChild(canvasWrap);
-  const ctrlPanel = document.createElement('div');
-  ctrlPanel.className = 'sim-controls';
-  rootEl.appendChild(ctrlPanel);
-
-  const cv = createCanvas(canvasWrap, { aspect: 16 / 9 });
-
-  const params = {
-    r: 8,
-    rpm: 1500,
-    heat: 1.5,    // T3/T2 ratio (heat-addition strength)
-    running: true,
-  };
-
-  let phase = 0;          // 0..1 over a complete 4-stroke (= 2 crank revolutions)
-  let pvChart = null;
-
-  function vAt(phi) {
-    // 0..0.25 intake: V_max constant
-    // 0.25..0.5 compression: V max → min
-    // 0.5..0.75 power: V min → max
-    // 0.75..1.0 exhaust: V_max constant
-    if (phi < 0.25) return 1;
-    if (phi < 0.50) return 1 - ((phi - 0.25) / 0.25) * (1 - 1 / params.r);
-    if (phi < 0.75) return (1 / params.r) + ((phi - 0.50) / 0.25) * (1 - 1 / params.r);
-    return 1;
-  }
-  function pAt(phi) {
-    const r = params.r;
-    if (phi < 0.25) return 1;          // intake at P0
-    if (phi < 0.50) {
-      const f = (phi - 0.25) / 0.25;
-      const v = 1 - f * (1 - 1 / r);
-      return Math.pow(1 / v, gamma);
+  function mechanism(cx,top,height,s) {
+    const metal = (x,w) => linear(ctx,x,w,['#33435b','#dae5ed','#879bb1','#f4faff','#526982']);
+    const radius = height/(rodRatio+3.6+2/(r-1));
+    const half = 1.57*radius, left = cx-half, right = cx+half;
+    const clearance = 2*radius/(r-1);
+    const crown = top+clearance+2*radius*s.displacement, pin = crown+.46*radius;
+    const axis = top+clearance+(.46+rodRatio+1)*radius;
+    const px = cx+radius*s.x, py = axis+radius*s.y;
+    const gas = colors[s.stroke];
+    // An open port is shown by lifting its external gate. Arrows give the gas direction.
+    for (const side of [-1,1]) {
+      const open = s.stroke === (side < 0 ? 0 : 3);
+      const x = cx+side*half*.67, outlet = cx+side*half*2.12;
+      const pipe = [[outlet,top-23],[x,top-23],[x,top]];
+      line('#8da1b8',21,...pipe);
+      line(open ? gas : '#1b293a',13,...pipe);
+      const gate = top-(open ? 13 : 2);
+      line('#c9d2d9',4,[x,gate],[x,top-35]);
+      line('#f6faff',5,[x-10,gate],[x+10,gate]);
+      if (open) {
+        const a = outlet-side*5, b = x+side*14;
+        arrow(side < 0 ? a : b,top-23,side < 0 ? b : a,top-23,gas,2.3);
+      }
     }
-    // After ignition: P3 = (r^γ) * heat-ratio at TDC
-    if (phi < 0.75) {
-      const f = (phi - 0.50) / 0.25;
-      const v = 1 / r + f * (1 - 1 / r);
-      const P3 = Math.pow(r, gamma) * params.heat;
-      return P3 * Math.pow((1 / r) / v, gamma);
+    rect(left-10,top-4,2*half+20,5,'#91a7ba');
+    rect(left,top,half*2,crown-top,gradient(top,crown-top,gas,gas+'44'));
+    for (const x of [left-10,right]) rect(x,top,10,clearance+3*radius,metal(x,10));
+    rect(cx-5,top-29,10,25,'#e6ecf1');
+    for (let i = 0; i < 3; i++) rect(cx-7,top-22+i*5,14,3,'#95a3ad');
+    if (angle >= 360 && angle < 383) {
+      poly('#fff7ac',[cx,top-7],[cx+12,top+3],[cx+3,top+3],[cx+6,top+10],[cx-12,top],[cx-3,top]);
     }
-    // exhaust at low pressure
-    return 1;
+    dot(cx,axis,radius*1.35,metal(cx-radius*1.35,radius*2.7),'#9cb1cc');
+    dot(cx,axis,radius*1.1,'#233549');
+    line('#b08249',radius*.63,[cx-radius*s.x*.8,axis-radius*s.y*.8],[px,py]);
+    dot(cx,axis,radius*.27,'#061224','#ffeab3');
+    for (const [ink,width] of [['#3d4e62',.46],['#b8c6d0',.31],['#718296',.12]]) {
+      line(ink,width*radius,[cx,pin],[px,py]);
+    }
+    dot(px,py,radius*.31,'#e5b36f','#fff0c7');
+    dot(px,py,radius*.16,'#182335');
+    rect(left,crown,half*2,radius*.86,metal(left,half*2));
+    for (let j = 1; j <= 2; j++) rect(left,crown+j*radius*.1,half*2,2,'#34455a');
+    dot(cx,pin,radius*.2,'#233247','#ecfafb');
+    const mid = top+clearance+radius, dir = s.stroke%2 ? -1 : 1;
+    arrow(right+23,mid-dir*15,right+23,mid+dir*15,gas,2.6);
+    for (const y of [top+clearance,top+clearance+2*radius]) line('#ffc579',2,[left-22,y],[left-10,y]);
   }
-  function efficiency() { return 1 - 1 / Math.pow(params.r, gamma - 1); }
 
-  function step(dt) {
-    if (!params.running) return;
-    // 1 cycle = 2 revolutions, so cycles/sec = rpm / 60 / 2.
-    phase = (phase + dt * (params.rpm / 60) / 2) % 1;
+  function diagram(x,y,w,h,s) {
+    // Log spacing keeps the two low-pressure states distinct over the full range of r.
+    const peak = heat*r**gamma;
+    const log = logScale.value;
+    const X = v => x+v*w, Y = p => y+h-h*(log ? Math.log(p)/Math.log(peak) : (p-1)/(peak-1));
+    const bounds = {x,y,w,h};
+    rect(x,y,w,h,'#0d1e31');
+    label(log ? T('P/P₁ · log scale','P/P₁ · skala log') : T('P/P₁ · linear','P/P₁ · linear'),x,y-22,'#d9ebff','left');
+    label('V/Vₘₐₓ',x+w,y+h+32,'#d9ebff','right');
+    let last = Infinity;
+    for (const p of [1,2,5,10,20,50,100,200]) {
+      if (p > peak || last-Y(p) < 18) continue;
+      last = Y(p);
+      line('#304258',1,[x,Y(p)],[x+w,Y(p)]);
+      label(String(p),x-9,Y(p),'#b9cde0','right',12);
+    }
+    for (const v of [0,.5,1]) {
+      line('#304258',1,[X(v),y],[X(v),y+h]);
+      label(num(v,v === .5 ? 1 : 0),X(v),y+h+14,'#b9cde0','center',12);
+    }
+    const vs = Array.from({length:121},(_,i) => 1/r+(1-1/r)*i/120);
+    const curve = k => vs.map(v => [X(v),Y(k*v**(-gamma))]);
+    const a = curve(1), b = curve(heat);
+    line('#93a3b6',2,[x,Y(1)],[x+w,Y(1)]);
+    line(colors[1],2.5,...a);
+    line(colors[2],2.5,...b);
+    line('#ffd996',2,a[0],b[0]);
+    line('#b1cfe8',2,a.at(-1),b.at(-1));
+    for (const [n,[px,py],offX,offY] of [[1,a.at(-1),12,1],[2,a[0],-10,11],[3,b[0],11,-3],[4,b.at(-1),12,-14]]) {
+      dot(px,py,3,'#ffde91');
+      label(String(n),px+offX,py+offY);
+    }
+    dot(X(s.volume),Y(s.pressure),6,'#ec4561','#fff');
+    probe = (px,py) => {
+      if (px < X(1/r) || px > x+w || py < y || py > y+h) return null;
+      const v = (px-x)/w, p = v**(-gamma);
+      const pressure = Math.abs(Y(p)-py) <= Math.abs(Y(heat*p)-py) ? p : heat*p;
+      return {x:px,y:Y(pressure),label:['V/Vₘₐₓ = '+num(v,3),'P/P₁ = '+num(pressure,2)]};
+    };
+    drawCrosshair(ctx,hover.get(),{bounds});
   }
-
+  const hover = hoverProbe(cv.canvas,(x,y) => probe?.(x,y));
+  for (const e of ['pointermove','pointerdown','pointerleave']) cv.canvas.addEventListener(e,view.refresh);
   function draw() {
-    const ctx = cv.ctx;
-    const W = cv.width, H = cv.height;
-    ctx.fillStyle = '#0b1220';
-    ctx.fillRect(0, 0, W, H);
-
-    // Engine schematic on the left, P-V on the right
-    drawEngine(ctx, 30, 30, W * 0.4 - 30, H - 60);
-    pvChart = { x: W * 0.42, y: 30, w: W - W * 0.42 - 30, h: H - 80 };
-    drawPV(ctx, pvChart.x, pvChart.y, pvChart.w, pvChart.h);
-
-    const probe = hover.get();
-    if (probe) drawCrosshair(ctx, probe, { bounds: pvChart, color: '#fbbf24', label: probe.label });
-
-    // Header
-    cv.readout(8, 8, 320, 56);
-    const stroke = phase < 0.25 ? 'Intake' : phase < 0.50 ? 'Compression' : phase < 0.75 ? 'Power' : 'Exhaust';
-    const eta = efficiency();
-    ctx.fillStyle = '#fff';
-    ctx.font = 'bold 14px ui-monospace, Menlo, Consolas, monospace';
-    ctx.fillText(`Stroke: ${stroke}    r = ${params.r.toFixed(1)}`, 16, 28);
-    ctx.fillStyle = '#10b981';
-    ctx.font = '12px ui-monospace, Menlo, Consolas, monospace';
-    ctx.fillText(`η_Otto = 1 − 1/r^(γ−1) = ${(eta * 100).toFixed(1)}%`, 16, 48);
-    if (params.r > 12) {
-      ctx.fillStyle = '#ef4444';
-      ctx.fillText('⚠ knock-prone for gasoline', 16, 64);
-    }
+    const w = cv.width, h = cv.height, phone = w < 600;
+    const s = engine(angle,r,heat), cx = phone ? w/2 : w*.217;
+    rect(0,0,w,h,gradient(0,h,'#16293e','#071122'));
+    const title = names[s.stroke]+' · '+Math.floor(angle)+'°';
+    label(title,cx,19,colors[s.stroke],'center',16);
+    mechanism(cx,71,phone ? 184 : Math.min(h-125,w*.45),s);
+    label(T('Slow motion','Gerak lambat')+' · 1/60×',cx,phone ? 271 : h-25,'#c5daf3');
+    const left = phone ? 40 : w*.49, top = phone ? 322 : 62;
+    diagram(left,top,w-left-29,h-top-48,s);
+    const state = 'V/Vₘₐₓ = '+num(s.volume,3)+' · P/P₁ = '+num(s.pressure,2);
+    const eta = 'r = '+num(r,1)+' · η = '+num(efficiency(r)*100,1)+'%';
+    view.describe(title+' · '+state+' · '+eta);
+    readout(title,state,eta);
   }
 
-  function drawEngine(ctx, x, y, w, h) {
-    const cylX = x + w / 2;
-    const cylY = y + 50;
-    const cylW = 100;
-    const cylH = h - 100;
-
-    // Cylinder walls
-    ctx.strokeStyle = '#cbd5e1';
-    ctx.lineWidth = 3;
-    ctx.beginPath();
-    ctx.moveTo(cylX - cylW / 2, cylY);
-    ctx.lineTo(cylX - cylW / 2, cylY + cylH);
-    ctx.moveTo(cylX + cylW / 2, cylY);
-    ctx.lineTo(cylX + cylW / 2, cylY + cylH);
-    ctx.stroke();
-
-    // Piston position based on phase
-    const v = vAt(phase);
-    const stroke = (1 - 1 / params.r);
-    const fracDown = (1 - v) / stroke;
-    const pistonY = cylY + 40 + fracDown * (cylH - 80);
-
-    // Charge color (intake = blue, compressed/hot = orange/red)
-    let chargeColor;
-    if (phase < 0.25) chargeColor = 'rgba(59,130,246,0.5)';        // intake
-    else if (phase < 0.50) chargeColor = 'rgba(251,191,36,0.5)';    // compression heating
-    else if (phase < 0.75) chargeColor = 'rgba(239,68,68,0.65)';    // power (combustion)
-    else chargeColor = 'rgba(120,130,150,0.4)';                     // exhaust
-
-    ctx.fillStyle = chargeColor;
-    ctx.fillRect(cylX - cylW / 2 + 4, cylY + 4, cylW - 8, pistonY - cylY - 4);
-
-    // Piston
-    ctx.fillStyle = '#94a3b8';
-    ctx.fillRect(cylX - cylW / 2 + 4, pistonY, cylW - 8, 30);
-    ctx.strokeStyle = '#0b1220';
-    ctx.lineWidth = 1;
-    ctx.strokeRect(cylX - cylW / 2 + 4, pistonY, cylW - 8, 30);
-
-    // Connecting rod + crank
-    const crankY = cylY + cylH + 60;
-    const crankR = 28;
-    const crankAng = -Math.PI / 2 + phase * 2 * Math.PI * 2; // 2 crank rev per cycle
-    const crankPx = cylX + Math.cos(crankAng) * crankR;
-    const crankPy = crankY + Math.sin(crankAng) * crankR;
-    ctx.strokeStyle = '#fbbf24';
-    ctx.lineWidth = 3;
-    ctx.beginPath();
-    ctx.moveTo(cylX, pistonY + 30); ctx.lineTo(crankPx, crankPy);
-    ctx.stroke();
-    ctx.fillStyle = '#475569';
-    ctx.beginPath();
-    ctx.arc(cylX, crankY, crankR + 6, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.strokeStyle = '#0b1220';
-    ctx.lineWidth = 1;
-    ctx.stroke();
-    ctx.fillStyle = '#fbbf24';
-    ctx.beginPath();
-    ctx.arc(crankPx, crankPy, 4, 0, Math.PI * 2);
-    ctx.fill();
-
-    // Spark / valve indicators
-    if (phase >= 0.50 && phase < 0.51) {
-      ctx.fillStyle = '#fef9c3';
-      ctx.beginPath();
-      ctx.arc(cylX, cylY + 8, 14, 0, Math.PI * 2);
-      ctx.fill();
-    }
-
-    ctx.fillStyle = '#fff';
-    ctx.font = 'bold 11px ui-monospace, Menlo, Consolas, monospace';
-    ctx.textAlign = 'center';
-    ctx.fillText('TDC', cylX + cylW / 2 + 14, cylY + 8);
-    ctx.fillText('BDC', cylX + cylW / 2 + 14, cylY + cylH - 4);
-    ctx.textAlign = 'left';
-  }
-
-  function drawPV(ctx, x, y, w, h) {
-    ctx.strokeStyle = 'rgba(120,130,150,0.3)';
-    ctx.strokeRect(x, y, w, h);
-    ctx.fillStyle = 'rgba(120,130,150,0.85)';
-    ctx.font = 'bold 11px system-ui, -apple-system, Roboto, sans-serif';
-    ctx.fillText('P–V diagram', x + 6, y - 6);
-    ctx.fillText('V →', x + w - 30, y + h + 16);
-    ctx.save(); ctx.translate(x - 24, y + h / 2 + 30); ctx.rotate(-Math.PI / 2);
-    ctx.fillText('P ↑', 0, 0); ctx.restore();
-
-    const Vmin = 1 / params.r;
-    const Vmax = 1.05;
-    const Pmax = Math.pow(params.r, gamma) * params.heat * 1.05;
-    const x2 = (V) => x + ((V - 0) / (Vmax - 0)) * w;
-    const y2 = (P) => y + h - ((P - 0) / Pmax) * (h - 16) - 8;
-
-    // Cycle path
-    ctx.strokeStyle = '#10b981';
-    ctx.lineWidth = 2;
-    ctx.beginPath();
-    const N = 200;
-    for (let i = 0; i <= N; i++) {
-      const phi = (i / N);
-      // skip the constant-V vertical segments by sampling more points
-      const sx = x2(vAt(phi));
-      const sy = y2(pAt(phi));
-      if (i === 0) ctx.moveTo(sx, sy); else ctx.lineTo(sx, sy);
-    }
-    ctx.stroke();
-
-    // Current point
-    ctx.fillStyle = '#ef4444';
-    ctx.beginPath();
-    ctx.arc(x2(vAt(phase)), y2(pAt(phase)), 6, 0, Math.PI * 2);
-    ctx.fill();
-
-    // 4 corner labels
-    function corner(label, V, P) {
-      ctx.fillStyle = '#fff';
-      ctx.font = 'bold 11px ui-monospace, Menlo, Consolas, monospace';
-      ctx.fillText(label, x2(V) + 4, y2(P) - 4);
-      ctx.fillStyle = '#fbbf24';
-      ctx.beginPath();
-      ctx.arc(x2(V), y2(P), 4, 0, Math.PI * 2);
-      ctx.fill();
-    }
-    corner('1', 1, 1);
-    corner('2', 1 / params.r, Math.pow(params.r, gamma));
-    corner('3', 1 / params.r, Math.pow(params.r, gamma) * params.heat);
-    corner('4', 1, params.heat);
-  }
-
-  const hover = hoverProbe(cv.canvas, (sx, sy) => {
-    if (!pvChart) return null;
-    if (sx < pvChart.x || sx > pvChart.x + pvChart.w || sy < pvChart.y || sy > pvChart.y + pvChart.h) return null;
-    const Vmax = 1.05;
-    const V = ((sx - pvChart.x) / pvChart.w) * Vmax;
-    return { x: sx, y: sy, label: [`V = ${V.toFixed(3)}`, `(normalized: V_max = 1)`] };
-  });
-
-  // controls
-  const rS = slider({ label: 'Compression ratio r', min: 4, max: 18, step: 0.1, value: params.r, format: (v) => v.toFixed(1),
-    onInput: (v) => { params.r = v; } });
-  const rpmS = slider({ label: 'Engine speed (rpm)', min: 100, max: 5000, step: 50, value: params.rpm,
-    onInput: (v) => { params.rpm = v; } });
-  const hS = slider({ label: 'Heat input ratio T₃/T₂', min: 1.05, max: 4, step: 0.05, value: params.heat, format: (v) => v.toFixed(2),
-    onInput: (v) => { params.heat = v; } });
-  const runT = toggle({ label: 'Running', value: params.running, onChange: (v) => { params.running = v; } });
-  ctrlPanel.append(rS.el, rpmS.el, hS.el, runT.el);
-
-  // Lab — verify η_Otto = 1 − 1/r^(γ−1) for various compression ratios.
+  const ratio = slider({label:{en:'Compression ratio r',id:'Rasio kompresi r'},min:4,max:18,step:.1,value:r,format:v => num(v,1),onInput:v => { r = v; }});
+  const speed = slider({label:{en:'Engine speed (rpm)',id:'Putaran mesin (rpm)'},min:100,max:5000,step:50,value:rpm,onInput:v => { rpm = v; }});
+  const heating = slider({label:{en:'Heat input ratio T₃/T₂',id:'Rasio suhu T₃/T₂'},min:1.05,max:4,step:.05,value:heat,format:v => num(v,2),onInput:v => { heat = v; }});
+  const logScale = toggle({label:{en:'Log pressure scale',id:'Skala tekanan logaritmik'},value:true});
+  controls.append(ratio.el,speed.el,heating.el,logScale.el);
+  const hint = document.createElement('p');
+  hint.textContent = T('Follow the red dot. Intake and exhaust share the bottom line. Turn off the log scale to interpret the loop area as work.',
+    'Ikuti titik merah. Isap dan buang melalui garis bawah yang sama. Matikan skala log untuk menafsirkan luas lintasan sebagai usaha.');
+  controls.append(hint);
+  const stop = view.playback({draw,advance,reset,step:() => { angle = (angle+45)%720; },
+    stepLabel:{en:'Next 45°',id:'Maju 45°'}});
   const lab = labPanel({
-    title: 'Otto cycle lab — efficiency vs compression ratio',
-    filename: 'otto-cycle-lab.csv',
-    columns: [
-      { key: 'r',   label: 'compression r', format: (v) => v.toFixed(1) },
-      { key: 'eta', label: 'η (%)',         format: (v) => (v * 100).toFixed(2) },
-      { key: 'note', label: 'note' },
+    title:{en:'Otto cycle lab — efficiency and compression',id:'Lab siklus Otto — efisiensi dan kompresi'},
+    filename:'otto-cycle-lab.csv',
+    columns:[
+      {key:'r',label:{en:'Compression r',id:'Kompresi r'},format:v => num(v,1)},
+      {key:'eta',label:'η (%)',format:v => num(v*100,2)},
+      {key:'note',label:{en:'Note',id:'Catatan'},format:v => v ? T('Check fuel and knock risk','Periksa bahan bakar dan risiko ketukan') : ''}
     ],
-    procedure: [
-      'Sweep r = 4, 6, 8, 10, 12, 14, 18. Record η at each. Verify η = 1 − r^(−0.4).',
-      'r = 4: η ≈ 43% (old engines)',
-      'r = 8: η ≈ 56% (typical gasoline)',
-      'r = 14: η ≈ 65% (diesel-grade)',
-      'But r > 12 in gasoline → autoignition (knock). That\'s why diesel uses high r safely.',
+    procedure:[
+      {en:'Try r = 4, 6, 8, 10, 12, 14 and 18. Record η at each setting.',id:'Coba r = 4, 6, 8, 10, 12, 14 dan 18. Catat η untuk setiap nilai.'},
+      {en:'At r = 4, compare your result with 43%.',id:'Pada r = 4, bandingkan hasil kamu dengan 43%.'},
+      {en:'At r = 8, check for about 56%.',id:'Pada r = 8, periksa apakah hasilnya sekitar 56%.'},
+      {en:'At r = 14, check for about 65%.',id:'Pada r = 14, periksa apakah hasilnya sekitar 65%.'},
+      {en:'Above r = 12 the table prompts a fuel check. Knock risk depends on fuel and operating conditions.',id:'Di atas r = 12, tabel mengingatkan kamu untuk memeriksa bahan bakar. Risiko ketukan bergantung pada bahan bakar dan kondisi mesin.'}
     ],
-    predict: 'For r = 10, what is η_Otto? Real engines achieve maybe 70% of this — why so much loss?',
-    source: () => ({
-      r: params.r,
-      eta: 1 - 1 / Math.pow(params.r, gamma - 1),
-      note: params.r > 12 ? 'knock-prone for gasoline' : '',
-    }),
+    predict:{en:'What is the ideal efficiency at r = 10? Why is a real engine less efficient?',id:'Berapa efisiensi ideal pada r = 10? Mengapa efisiensi mesin nyata lebih rendah?'},
+    source:() => ({r,eta:efficiency(r),note:r > 12 ? T('Check fuel and knock risk','Periksa bahan bakar dan risiko ketukan') : ''})
   });
-  ctrlPanel.appendChild(lab.el);
-
-  const animator = loop((dt) => { step(Math.min(0.05, dt)); draw(); });
-  animator.start();
-  return () => { animator.stop(); hover.destroy(); cv.destroy(); };
+  controls.append(lab.el);
+  return () => { stop(); hover.destroy(); };
 }

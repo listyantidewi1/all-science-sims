@@ -106,6 +106,19 @@ The pairs show the default controls in Indonesian at 360 px. Sea Level Rise uses
 | Coriolis Effect | Throw at 200 cm/s with the disk turning at +0.6 rad/s. Switch views at the rim. Try −0.6 and zero. | The ball crosses the 2 m radius in 1 s. The disk turns 0.6 rad (34.4°). From the room the ball goes straight. From the disk the path bends right for positive rotation, left for negative, and stays straight at zero. The display stops at the rim for comparison. |
 | Hurricane Formation | Set 28 °C, 5 m/s shear and 15° north. Change to 15° south, then the equator. | The teaching model gives about 46.1 m/s in either hemisphere. Near the surface, the arrows spiral inward anticlockwise in the north and clockwise in the south. At the equator the model suppresses organised rotation. The eye and cloud speed are illustrative. |
 
+## Ninth set of comparisons
+
+![Four phone pairs showing mantle flow, subduction, a cooler and a four-stroke engine](visual-batch-9.jpg)
+
+Both sides show the Indonesian lesson at 360 px with default settings and reduced motion requested. The old animations kept running. The new ones wait for a step or playback. On narrow screens the two engineering diagrams sit above their graphs.
+
+| Lesson | Try this | What to check |
+| --- | --- | --- |
+| Mantle Convection | Reset. Cool the centre of the rising column with the brush or use arrow keys and Space. Step forward. | The colour changes immediately and the arrows respond as the flow evolves. The colours represent relative temperature in solid rock. Equal-length arrows give direction. Each reset uses the same initial cells. |
+| Plate Tectonics | Compare the trench and the ridge. Switch to Transform and follow a road across the fault. | Magma rises above the descending slab. At the ridge, new crust moves away on both sides. In the overhead view the two road segments move in opposite directions along the fault. Ring timing is illustrative. |
+| Heat Sink Design | Start at 25 °C, 65 W, 0.5 K/W and 30 J/K. Advance 15 s and select Stock cooler. | The chip reaches about 45.5 °C. The target jumps from 57.5 to 122.5 °C while the current temperature stays continuous. Dots forecast the rest of the first minute. A solid line traces the sampled history. |
+| Otto Cycle | Step by 45° through two turns. Compare the piston, valve openings and red marker. Turn off log pressure. | The piston descends on intake and power. It rises on compression and exhaust. The ideal heat transfers are instantaneous. The linear plot gives normalized net work from its enclosed area. Check the axes before comparing runs since the pressure range changes. |
+
 ## Choose the representation
 
 - **Environments.** Give the learner stable landmarks. Keep terrain and weather subordinate to the process being measured. Water Cycle is a reference for layered scenery.
@@ -144,6 +157,10 @@ For the third set use `double-circulation ecg enzyme-activity fermentation` with
 For the fourth set use `flower-pollination food-tests photosynthesis plant-tropisms` with both scripts. Run `npx playwright test tests/visual-batch-4.spec.js tests/biology-measured-labs-4.spec.js`. Run `node scripts/readme-screenshots.mjs` after the production build to recapture all twelve README images.
 
 ## Model references
+
+- Mantle and plates — USGS on [solid mantle rock](https://www.usgs.gov/faqs/are-tectonic-plates-floating-magma) and [plate motions](https://pubs.usgs.gov/gip/dynamic/understanding.html). The mantle box uses a simplified stream function. The plates are a separate kinematic illustration.
+- Heat Sink Design — [lumped capacitance](https://etrl.mechanical.illinois.edu/pdf/ME320/Lecture%2012%20-%20Lumped%20Capacitance.pdf) and [thermal system models](https://www.ecs.csun.edu/~nhuttho/me584/Chapter%206%20Thermal%20Systems.pdf). The drawing illustrates cooling methods. The single thermal resistance sets heat loss.
+- Otto Cycle — NASA Glenn on [the four strokes](https://www1.grc.nasa.gov/beginners-guide-to-aeronautics/internal-combustion-engine-otto-cycle/) and [ideal thermodynamics](https://www.grc.nasa.gov/www/K-12/airplane/ottoa.html), and SAE on [end-gas autoignition](https://saemobilus.sae.org/papers/end-gas-autoignition-knock-a-spark-ignition-engine-902135). The crank geometry is illustrative and the ideal model does not calculate knock.
 
 - OpenStax [Solubility](https://openstax.org/books/chemistry-2e/pages/11-3-solubility) covers saturation and the effect of temperature. The exercise uses the existing lesson table and assumes complete recovery of dry residue.
 - NOAA’s [Sea Level Rise Viewer](https://coast.noaa.gov/slr/) provides context on terrain and inundation. This simulation uses synthetic elevations, a simple height threshold and no local protection or water connectivity data.
