@@ -80,6 +80,19 @@ These pairs show the opening views at 360 CSS pixels. Test the other modes with 
 | Electrolysis of Water | Pause halfway through the default run. Compare the tube readings at the end, then try the virtual splint test and switch to plating. | Read the identical mL scales downwards from zero. The negative side collects twice as much gas, about 34.8 mL versus 17.4 mL at the end. Use the levels rather than counting illustrative bubbles. The coating grows on the negative plate and its thickness is exaggerated. |
 | Electrolytes and Conductivity | Compare table salt, acetic acid and sugar at 0.100 mol/L. Look inside and dilute. Try tap water, pure water and X. | Charges reverse direction under alternating voltage. The inset uses 80 dissolved units for the solutes, rounded to whole particles. A small fraction may round to zero visible ions. Use the meter for tiny currents. In the tap-water example, two bicarbonate ions balance each calcium ion. |
 
+## Seventh set of comparisons
+
+![Indonesian phone views of the four chemistry labs before and after the seventh update](visual-batch-7.jpg)
+
+Each pair shows the same starting controls at 360 px. For the separation scenes, pause and move the progress slider to compare stages.
+
+| Lesson | Try this | What to check |
+| --- | --- | --- |
+| Molarity and Dilution | Transfer 10 mL from X and fill to the 100 mL line. Move the meter. | The stock exceeds the range. The diluted sample reads 0.0850 mol/L. The line marks final solution volume. Dots and colour intensity are qualitative. The two flasks show separate preparation stages. |
+| Natural Indicators in the Kitchen | Use five drops of turmeric with lime juice and water. Repeat with red cabbage. | Yellow alone does not reliably distinguish the first pair. The three reference liquids are lime juice, water and soapy water. The colour names describe approximate hues. Real extracts vary. |
+| pH Indicator Lab | Choose phenolphthalein. Compare pH 0, 7 and 14. | The two markers coincide at 10⁻⁷ mol/L at pH 7 and exchange heights at the extremes. The lowest grid value is 10⁻¹⁴ mol/L. The classroom model assumes a dilute ideal solution at 25 °C. |
+| Separating Mixtures | Filter 20 g sand and 100 g water. Then start again with black ink and the paper strip. | In the model, 25 g remains on the paper, including 5 g liquid. The beaker collects 95 g. On the strip, measure from the pencil line. The spots travel 3.5, 6 and 8.5 cm when the water travels 10 cm. |
+
 ## Choose the representation
 
 - **Environments.** Give the learner stable landmarks. Keep terrain and weather subordinate to the process being measured. Water Cycle is a reference for layered scenery.
@@ -118,6 +131,10 @@ For the third set use `double-circulation ecg enzyme-activity fermentation` with
 For the fourth set use `flower-pollination food-tests photosynthesis plant-tropisms` with both scripts. Run `npx playwright test tests/visual-batch-4.spec.js tests/biology-measured-labs-4.spec.js`. Run `node scripts/readme-screenshots.mjs` after the production build to recapture all twelve README images.
 
 ## Model references
+
+- OpenStax [Molarity](https://openstax.org/books/chemistry-2e/pages/3-3-molarity) covers conservation of solute during dilution. The concentration meter and mystery stock are teaching devices.
+- The American Chemical Society [red cabbage activity](https://www.acs.org/education/activities/red-cabbage-indicator.html) and Purdue [indicator demonstration](https://chemed.chem.purdue.edu/genchem/demosheets/17.3.html) support comparisons using different indicators. The displayed RGB values are illustrative.
+- Truman State [paper chromatography](https://chemlab.truman.edu/files/2015/07/2014_PAPER_CHROMATOGRAPHY_ORIGINAL.pdf) and UW–Madison [distillation](https://www2.chem.wisc.edu/deptfiles/OrgLab/distillation/CHEM%20344%20Distillation%20handout.pdf) inform the apparatus. The chosen dye distances, liquid retention and recovery fractions are model examples. Heating scenes are schematic and do not provide a laboratory procedure.
 
 - American Chemical Society, Middle School Chemistry, [finding volume by water displacement](https://www.acs.org/middleschoolchemistry/lessonplans/chapter3/lesson2.html). The layered liquids and egg use buoyancy at equilibrium. The egg shape is an illustration.
 - OpenStax covers [ionic, metallic and molecular solids](https://openstax.org/books/chemistry-2e/pages/10-5-the-solid-state-of-matter), [electrolytes](https://openstax.org/books/chemistry/pages/11-2-electrolytes) and [electrolysis](https://openstax.org/books/chemistry-2e/pages/17-7-electrolysis). The LED response, particle counts and animation timing belong to the simulations.
