@@ -19,3 +19,15 @@ export function density({ block, size, salt }) {
   const [rho, whole] = BLOCKS[block], V = whole / Number(size), water = brine(salt);
   return { rho, V, mass: rho * V, level: START + V, rest: settle(rho, LIQUIDS), water, egg: settle(EGG, [['water', water]]) };
 }
+
+// For an ellipsoid, the fraction of volume below a cut at relative height h
+// is h²(3−2h). Shifting each horizontal section sideways preserves its area.
+export function eggDepth(fraction) {
+  let lo=0, hi=1;
+  for(let i=0;i<32;i++) {
+    const t=(lo+hi)/2;
+    if(t*t*(3-2*t)<fraction) lo=t;
+    else hi=t;
+  }
+  return (lo+hi)/2;
+}

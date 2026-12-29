@@ -1,3 +1,4 @@
+import { bead, tester } from '../bench.js';
 import { test, SOLUTIONS, STRENGTHS, VOLTS } from './model.js';
 import { experiment, L, T, fmt, choice, column, blue, gold, mint, rose, ink, faint } from '../../../lib/experiment.js';
 
@@ -9,39 +10,68 @@ const UNITS = 80, water = (s) => s.solution === 'pure' || s.solution === 'tap';
 const reading = (v) => fmt(v, v >= 100 ? 0 : v >= 10 ? 1 : v >= 0.1 ? 2 : 5);
 const lamp = (r) => r.light === 0 ? T('dark', 'gelap') : r.light < 0.55 ? T('dim', 'redup') : T('bright', 'terang');
 
-function draw({ ctx, w, h, line, dot, box, label }, s, r) {
-  const l = w * 0.05, W = w * 0.56, t = h * 0.36, b = h * 0.86, a = l + W * 0.1, c = l + W * 0.9, bx = w * 0.82, top = h * 0.1;
-  line([[a, h * 0.7], [a, top], [bx, top], [bx, h * 0.42]], '#c3cfdc', 2); line([[bx, h * 0.62], [bx, h * 0.92], [w * 0.66, h * 0.92], [w * 0.66, h * 0.24], [c, h * 0.24], [c, h * 0.7]], '#c3cfdc', 2);
-  box(l, t + 14, W, b - t - 14, 'rgba(120,180,240,.2)', 0); line([[l, t], [l, b], [l + W, b], [l + W, t]], '#dbe6f2', 3);
-  box(a - 4, h * 0.3, 8, h * 0.48, '#a9b6c5', 2); box(c - 4, h * 0.3, 8, h * 0.48, '#a9b6c5', 2); label('−', a - 14, h * 0.31, blue, 'center', 20); label('+', c + 14, h * 0.27, rose, 'center', 20);
-  box(w * 0.36, top - 14, 52, 28, '#22344a', 5); label(VOLTS + ' V', w * 0.36 + 26, top, ink, 'center', 15);
-  if (r.light > 0) { const g = ctx.createRadialGradient(bx, h * 0.25, 4, bx, h * 0.25, h * (0.07 + 0.16 * r.light)); g.addColorStop(0, `rgba(255,225,90,${(0.35 + 0.6 * r.light).toFixed(2)})`); g.addColorStop(1, 'rgba(255,225,90,0)'); ctx.fillStyle = g; ctx.fillRect(bx - h * 0.24, 0, h * 0.48, h * 0.5); }
-  dot(bx, h * 0.25, 12, r.light > 0 ? `rgba(255,232,120,${(0.4 + 0.6 * r.light).toFixed(2)})` : '#22344a', '#dbe6f2', 2);
-  box(bx - 46, h * 0.42, 92, h * 0.2, '#062617', 8); label(reading(r.mA), bx, h * 0.49, mint, 'center', 17); label('mA', bx, h * 0.57, mint, 'center', 14);
-  if (s.view !== 'inside') return;
-  const X = (i) => a + 14 + (c - a - 28) * ((i * 0.754878 + 0.3) % 1), Y = (i) => t + 26 + (b - t - 40) * ((i * 0.56984 + 0.1) % 1);
-  if (s.solution === 'x') { label('?', (a + c) / 2, (t + b) / 2 + 8, gold, 'center', 54); return; }
-  const ion = (x, y, sign) => { dot(x, y, 6, sign === '+' ? rose : mint); label(sign, x, y, '#0b1a2c', 'center', 13); };
-  if (water(s)) { for (let i = 0; i < (s.solution === 'tap' ? 5 : 0); i++) { ion(X(3 * i), Y(3 * i), '+'); ion(X(3 * i + 1), Y(3 * i + 1), '−'); } return; }
-  const split = Math.round(r.split * UNITS); let place = 0;
-  for (let i = 0; i < UNITS; i++) if (i < split) { ion(X(place), Y(place), '+'); place++; ion(X(place), Y(place), '−'); place++; } else { dot(X(place), Y(place), 5, gold); place++; }
+function insetLabel(s,r) {
+  if(s.solution==='x') return T('Unknown acid','Asam tak dikenal');
+  if(s.solution==='pure') return T('Trace ions below this scale','Ion terlalu sedikit untuk terlihat');
+  if(s.solution==='tap') return T('Example ions','Contoh ion')+' · Ca²⁺, HCO₃⁻';
+  const q=SOLUTIONS[s.solution];
+  if(!q.ions) return q.whole+' · '+T('neutral','netral');
+  return q.ions.join('  /  ')+'   ·   '+fmt(r.split*100,2)+'% '+T('as ions','berupa ion');
+}
+
+function particles(g,p,s,r,t) {
+  const {x,y,w,h}=p, {label,dot}=g;
+  const cx=x+w/2;
+  label(insetLabel(s,r),cx,y+17,ink,'center',14);
+  if(s.solution==='x'||s.solution==='pure') {
+    label(s.solution==='x'?'?':'H₂O',cx,y+h*.57,blue,'center',30);
+    return;
+  }
+  const tap=s.solution==='tap';
+  const split=Math.round(r.split*UNITS);
+  // One neutral unit gives two ions. An illustrative tap-water group is
+  // Ca²⁺ with TWO bicarbonates. Counts are normalized, not particles per mL.
+  const count=tap?12:UNITS+split;
+  const cols=tap?4:Math.ceil(Math.sqrt(count*w/(h-38)));
+  const rows=Math.ceil(count/cols), dx=(w-14)/cols, dy=(h-36)/rows;
+  const radius=tap?11:Math.min(9,dx*.37,dy*.37);
+  for(let i=0;i<count;i++) {
+    const sign=tap?(i%3===0?2:-1):i>=2*split?0:i%2?-1:1;
+    // Scatter the ion pairs among the neutral particles without overlap.
+    const slot=(i*197)%count;
+    const drift=Math.sin(t*3)*Math.sign(sign)*dx*.075;
+    const u=x+7+(slot%cols+.5)*dx+drift+Math.sin(t+i*11)*dx*.05;
+    const v=y+30+(Math.floor(slot/cols)+.5)*dy+Math.sin(t*1.5+i*7)*dy*.105;
+    if(sign) {
+      dot(u,v,radius,sign>0?rose:mint);
+      label(sign===2?'2+':sign>0?'+':'−',u,v,'#0c1d35','center',tap?12:11);
+    } else bead(g,u,v,radius*.88,gold);
+  }
+}
+
+function draw(g,s,r,t) {
+  tester(g,s.view==='inside',{
+    reading:reading(r.mA)+' mA', light:r.light, state:'liquid', colour:'#3478b0',
+    status:VOLTS+' V ∿  ·  '+lamp(r),
+  },p=>particles(g,p,s,r,t));
 }
 
 export function mount(root) {
   const name = (s) => T(NAME[s.solution].en, NAME[s.solution].id);
   return experiment(root, {
     id: 'electrolyte-conductivity', model: test, draw,
+    live:s=>s.view==='inside' && !['x','pure'].includes(s.solution),
     fields: [
       choice('solution', L('In the beaker', 'Di dalam gelas'), NAME),
       { key: 'c', label: L('Concentration', 'Konsentrasi'), value: '0.1', options: STRENGTHS.map((value) => ({ value, label: L(value + ' mol/L', value.replace('.', ',') + ' mol/L') })), visible: (s) => !water(s) },
       choice('view', L('Picture', 'Gambar'), { meter: L('Only the test', 'Alat ujinya saja'), inside: L('Show the dissolved particles', 'Tampilkan partikel terlarut') }),
     ],
-    describe: (s, r) => [[name(s) + (water(s) ? '' : ', ' + fmt(Number(s.c), 3) + ' mol/L'), ink], [T('Current: ', 'Arus: ') + reading(r.mA) + ' mA', mint], [T('Lamp: ', 'Lampu: ') + lamp(r), gold]],
+    describe: (s, r) => [[name(s) + (water(s) ? '' : ', ' + fmt(Number(s.c), 3) + ' mol/L'), ink], [T('Current: ', 'Arus: ') + reading(r.mA) + ' mA', mint], [T('Lamp: ', 'Lampu: ') + lamp(r), gold], ...(s.view==='inside'?[[insetLabel(s,r),blue]]:[])],
     note: (s) => s.view !== 'inside' ? L('Two plates of 1 cm² stand 1 cm apart. The tester uses 3 V alternating voltage, so nothing is deposited on the plates. The lamp is an LED and lights from about 0.1 mA. 25 °C.', 'Dua pelat 1 cm² berjarak 1 cm. Alat uji memakai tegangan bolak-balik 3 V, jadi tidak ada endapan di pelat. Lampunya LED dan menyala mulai sekitar 0,1 mA. 25 °C.')
       : s.solution === 'x' ? L('You cannot see inside X. Compare its currents with those of hydrochloric acid.', 'Kamu tidak bisa melihat isi X. Bandingkan arusnya dengan arus asam klorida.')
-      : s.solution === 'pure' ? L('Only water molecules. About one in 550 million is split into ions at any moment.', 'Hanya molekul air. Pada suatu saat, sekitar satu dari 550 juta terurai menjadi ion.')
+      : s.solution === 'pure' ? L('Pure water has very few ions. They carry a tiny current even when the lamp stays dark.', 'Air murni mengandung sangat sedikit ion. Ion tetap menghantarkan arus yang sangat kecil meski lampu gelap.')
       : s.solution === 'tap' ? L('Tap water contains small amounts of dissolved minerals, such as Ca²⁺ and HCO₃⁻.', 'Air keran mengandung sedikit mineral terlarut, misalnya Ca²⁺ dan HCO₃⁻.')
-      : { en: `The picture always shows ${UNITS} dissolved units, whatever the concentration. Yellow: whole ${SOLUTIONS[s.solution].whole} molecules.${SOLUTIONS[s.solution].ions ? ` Red: ${SOLUTIONS[s.solution].ions[0]}, green: ${SOLUTIONS[s.solution].ions[1]}.` : ''} Water is not drawn.`, id: `Gambar selalu menunjukkan ${UNITS} satuan terlarut, berapa pun konsentrasinya. Kuning: molekul ${SOLUTIONS[s.solution].whole} utuh.${SOLUTIONS[s.solution].ions ? ` Merah: ${SOLUTIONS[s.solution].ions[0]}, hijau: ${SOLUTIONS[s.solution].ions[1]}.` : ''} Air tidak digambar.` },
+      : { en: `The picture always shows ${UNITS} dissolved units, whatever the concentration. Yellow dots represent neutral molecules. Counts are rounded.${SOLUTIONS[s.solution].ions ? ` Pink: ${SOLUTIONS[s.solution].ions[0]}, green: ${SOLUTIONS[s.solution].ions[1]}.` : ''} Water is not drawn.`, id: `Gambar selalu menunjukkan ${UNITS} satuan terlarut, berapa pun konsentrasinya. Titik kuning menunjukkan molekul netral. Jumlahnya dibulatkan.${SOLUTIONS[s.solution].ions ? ` Merah muda: ${SOLUTIONS[s.solution].ions[0]}, hijau: ${SOLUTIONS[s.solution].ions[1]}.` : ''} Air tidak digambar.` },
     lab: {
       title: L('Which solutions carry a current?', 'Larutan mana yang menghantarkan arus?'),
       predict: L('Salt, sugar, alcohol, vinegar acid and hydrochloric acid all dissolve in water. With which of them will the lamp light, and with which most brightly?', 'Garam, gula, alkohol, asam cuka, dan asam klorida semuanya larut dalam air. Dengan yang mana lampunya menyala, dan dengan yang mana paling terang?'),

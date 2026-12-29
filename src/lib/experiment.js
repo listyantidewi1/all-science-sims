@@ -69,12 +69,19 @@ export function experiment(root, { id, fields, model, draw, describe, note, lab,
   let scrub, play, film, beat=2;
   const pause=()=>{ playing=false; if (play) play.label=L('Play','Putar'); };
   const seek=v=>{ time=v; if (scrub) scrub.value=v; dirty=true; };
+  let motionRow, animate=!!live;
+  function syncMotion() {
+    if (typeof live!=='function') return;
+    animate=live(state);
+    motionRow.style.display=animate?'':'none';
+  }
   const inputs=fields.map(field=>{
     const update=value=>{
       state[field.key]=value;
       if (timeline && !timeline.keep?.includes(field.key)) { pause(); seek(timeline.initial ?? 0); }
       const changes=limit?.(state,field.key) ?? {};
       fields.forEach((f,i)=>{ if (f.key in changes) { state[f.key]=changes[f.key]; inputs[i].value=changes[f.key]; } });
+      syncMotion();
       dirty=true;
     };
     return field.options ? select({...field,key:field.paramKey ?? field.key,onChange:update}) : slider({...field,key:field.paramKey ?? field.key,onInput:update});
@@ -90,11 +97,14 @@ export function experiment(root, { id, fields, model, draw, describe, note, lab,
     film=[row(play,button({label:L('Rewind','Kembali ke awal'),onClick:()=>{pause();seek(0);}})),scrub.el];
     controls.append(...film);
   }
+  // A particle inset can be hidden. Leave its motion control and clock idle then.
   if (live) {
     playing=!window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const text=()=>playing?L('Pause','Jeda'):L('Play','Putar');
     play=button({label:text(),onClick:()=>{ playing=!playing; play.label=text(); }});
-    controls.append(row(play));
+    motionRow=row(play);
+    controls.append(motionRow);
+    syncMotion();
   }
   for (const input of inputs) controls.append(input.el);
   const hint=document.createElement('p');
@@ -138,7 +148,9 @@ export function experiment(root, { id, fields, model, draw, describe, note, lab,
     dirty=false; lastSize=cv.resizes;
   }
   const clock=loop(dt=>{
-    if (playing && live) { beat+=dt; dirty=true; }
+    if (playing && live) {
+      if (animate) { beat+=dt; dirty=true; }
+    }
     else if (playing) {
       const seconds=typeof timeline.seconds==='function'?timeline.seconds(state):timeline.seconds;
       seek(Math.min(100,time+100*dt/seconds));

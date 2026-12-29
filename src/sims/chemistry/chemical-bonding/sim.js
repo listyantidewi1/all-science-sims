@@ -1,3 +1,4 @@
+import { bead, tester } from '../bench.js';
 import { probe, EN, SAMPLES } from './model.js';
 import { experiment, L, T, fmt, range, choice, column, blue, gold, mint, rose, ink, faint } from '../../../lib/experiment.js';
 
@@ -8,57 +9,110 @@ const NAMES = {
 };
 const STATE = { solid: L('solid', 'padat'), liquid: L('liquid', 'cair'), gas: L('gas', 'gas') };
 const say = (v) => T(v.en, v.id), known = (s) => !!SAMPLES[s.sample].a;
-const shake = (i, k) => ((i * 0.754878 + k * 0.56984) % 1) * 2 - 1;
+const showInside = s => s.view==='particles' && known(s);
+const mixed = r => r.kind==='between'||(r.kind==='network' && r.state==='gas');
 
-function bench({ line, dot, box, label, ctx }, r, x, y, w, h) {
-  const m = x + w / 2, lamp = y + h * 0.16, top = y + h * 0.42, bottom = y + h * 0.88, half = Math.min(w * 0.3, 90), left = m - half * 0.5, right = m + half * 0.5;
-  line([[left, bottom - 14], [left, lamp], [m - 15, lamp]], faint, 2.5); line([[m + 15, lamp], [right, lamp], [right, bottom - 14]], faint, 2.5);
-  if (r.conducts) dot(m, lamp, 26, 'rgba(255,212,121,0.25)'); dot(m, lamp, 14, r.conducts ? gold : '#1d3048', ink); line([[m - 7, lamp + 7], [m + 7, lamp - 7]], r.conducts ? '#7a5a10' : faint, 1.5); line([[m - 7, lamp - 7], [m + 7, lamp + 7]], r.conducts ? '#7a5a10' : faint, 1.5);
-  if (r.state === 'gas') for (let i = 0; i < 26; i++) dot(m + shake(i, 1) * (half - 8), (top + bottom) / 2 - 4 + shake(1, i) * (bottom - top - 24) / 2, 3, r.color);
-  else { ctx.globalAlpha = 0.85; if (r.state === 'solid') { box(m - half * 0.78, top + (bottom - top) * 0.35, half * 1.56, (bottom - top) * 0.65 - 5, r.color, 4); } else box(m - half + 3, top + (bottom - top) * 0.45, half * 2 - 6, (bottom - top) * 0.55 - 3, r.color, 8); ctx.globalAlpha = 1; }
-  for (const e of [left, right]) line([[e, top - 6], [e, bottom - 12]], '#39485c', 7);
-  line([[m - half, top], [m - half, bottom], [m + half, bottom], [m + half, top]], ink, 3); label(say(STATE[r.state]), m, bottom + h * 0.07, ink, 'center', 15);
+function caption(r) {
+  if(mixed(r)) return T('Complex structure','Struktur kompleks');
+  if(r.state==='gas') return T('Gas particles','Partikel gas');
+  if(r.kind==='network') return T('Network section','Bagian jaringan');
+  if(r.kind==='metal') return T('Mobile electrons','Elektron bergerak');
+  if(r.kind==='ions') return r.state==='solid'?T('Fixed ions','Ion terikat'):T('Mobile ions','Ion bergerak');
+  return T('Molecules','Molekul');
 }
 
-function particles({ line, dot, label, ctx }, r, x, y, w, h) {
-  ctx.save(); ctx.beginPath(); ctx.rect(x, y, w, h); ctx.clip();
-  const m = x + w / 2, loose = r.state === 'solid' ? 0 : r.state === 'liquid' ? 0.3 : 0;
-  if (r.kind === 'between') { label(T('Between ions and molecules:', 'Di antara ion dan molekul:'), m, y + h * 0.42, ink, 'center', 14); label(T('no simple picture fits', 'tidak ada gambar sederhana yang cocok'), m, y + h * 0.42 + 22, ink, 'center', 14); ctx.restore(); return; }
-  const cell = r.kind === 'molecules' || r.state === 'gas' ? 62 : 38, cols = Math.floor(w / cell), rows = Math.floor(h / cell), ox = x + (w - cols * cell) / 2, oy = y + (h - rows * cell) / 2, each = [];
-  for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) if (r.state !== 'gas' || (i + j) % 2 === 0) each.push([ox + (i + 0.5 + loose * shake(i + 7 * j, 1)) * cell, oy + (j + 0.5 + loose * shake(1, i + 5 * j)) * cell, i, j]);
-  const electron = (u, v) => dot(u, v, 2.6, gold);
-  if (r.kind === 'ions' && r.state !== 'gas') for (const [u, v, i, j] of each) { const plus = (i + j) % 2 === 0, charge = r.a === 'Mg' ? '2' : ''; dot(u, v, plus ? 13 : 17, plus ? rose : blue); label((plus ? r.a : r.b) + (charge === '2' ? '²' : '') + (plus ? '⁺' : '⁻'), u, v + 1, '#0b1624', 'center', 12); }
-  else if (r.kind === 'ions') for (const [u, v] of each) { dot(u - 11, v, 12, rose); dot(u + 11, v, 15, blue); label('+', u - 11, v, '#0b1624', 'center', 13); label('−', u + 12, v, '#0b1624', 'center', 13); }
-  else if (r.kind === 'metal') { for (const [u, v] of each) { dot(u, v, 13, r.state === 'gas' ? '#c3cad2' : rose); label(r.a + (r.state === 'gas' ? '' : r.a === 'Na' ? '⁺' : r.a === 'Al' ? '³⁺' : '⁺'), u, v + 1, '#0b1624', 'center', 11); } if (r.state !== 'gas') for (const [u, v, i, j] of each) for (let k = 0; k < (r.a === 'Al' ? 3 : 1); k++) electron(u + cell * (0.5 + 0.18 * shake(i + 3 * j, k + 2)), v + cell * (0.25 * k - 0.1 + 0.3 * shake(k + 2, i + 3 * j))); }
-  else if (r.kind === 'network' && r.state !== 'gas') { for (const [u, v, i, j] of each) for (const q of each) if ((q[2] === i + 1 && q[3] === j) || (q[3] === j + 1 && q[2] === i)) if ((i % 2 === 0 || q[3] === j) && (j % 2 === 0 || q[2] === i)) line([[u, v], [q[0], q[1]]], gold, 2.5); for (const [u, v, i, j] of each) if (i % 2 === 0 || j % 2 === 0) { const si = i % 2 === 0 && j % 2 === 0; dot(u, v, si ? 12 : 9, si ? mint : rose); label(si ? 'Si' : 'O', u, v + 1, '#0b1624', 'center', 11); } }
-  else for (const [u, v, i, j] of each) {
-    const turn = shake(i + 4 * j, 3) * Math.PI, end = (a, d) => [u + Math.cos(a) * d, v + Math.sin(a) * d], pull = r.dEN * 3, hydrogen = r.a === 'H';
-    if (r.formula === 'H₂O' || r.kind === 'network') { dot(u, v, 14, rose); for (const a of [turn - 0.91, turn + 0.91]) { dot(...end(a, 17), 8, r.kind === 'network' ? mint : '#e8edf2'); electron(...end(a - 0.2, 11.5)); electron(...end(a + 0.2, 11.5)); } label('O', u, v, '#0b1624', 'center', 11); continue; }
-    const [p, q] = [end(turn, -11), end(turn, 11)], mid = end(turn, pull); dot(...p, hydrogen ? 9 : 14, hydrogen ? '#e8edf2' : mint); dot(...q, 14, r.b === 'F' ? blue : mint); label(r.a, ...p, '#0b1624', 'center', 10); label(r.b, ...q, '#0b1624', 'center', 10);
-    electron(mid[0] - Math.sin(turn) * 4, mid[1] + Math.cos(turn) * 4); electron(mid[0] + Math.sin(turn) * 4, mid[1] - Math.cos(turn) * 4);
+function particles(g,r,p,t) {
+  const {x,y,w,h}=p, {label,line,dot}=g;
+  const cx=x+w/2, cy=y+h/2+12;
+  label(r.formula+' · '+caption(r),cx,y+19,ink,'center',14);
+  if(mixed(r)) {
+    label(T('No simple diagram','Diagram sederhana'),cx,cy-10,faint,'center',14);
+    label(T('fits this state.','kurang tepat di sini.'),cx,cy+11,faint,'center',14);
+    return;
   }
-  ctx.restore();
+  const gas=r.state==='gas', solid=r.state==='solid';
+  if(r.kind==='network') {
+    // A cut through a silica network. Four oxygen neighbours per shown Si.
+    const d=Math.min(w/9,(h-55)/3.2);
+    for(let i=-1;i<=1;i++) {
+      const u=cx+2*i*d;
+      for(const [a,b] of [[0,1],[0,-1],[1,0],[-1,0]]) {
+        const v=cy+b*d;
+        line([[u,cy],[u+a*d,v]],gold,2.5);
+        bead(g,u+a*d,v,10,rose,'O');
+      }
+      bead(g,u,cy,13,mint,'Si');
+    }
+    return;
+  }
+  const molecular=r.kind==='molecules'||gas;
+  const cols=molecular?(gas||r.formula==='H₂O'?3:4):6, rows=molecular?(h>260?3:1):(h>260?5:3);
+  const dx=(w-12)/cols, dy=(h-39)/rows;
+  for(let j=0;j<rows;j++) for(let i=0;i<cols;i++) {
+    const k=i+j*cols, wave=Math.sin(t*3);
+    const plus=(i+j+(solid?0:(i>>1)+Math.floor(j/2)))%2===0;
+    const drift=solid?0:Math.cos(k*2.41+t*1.7);
+    const offset=solid||molecular?0:Math.sin(k*1.67)*dx*.07;
+    const u=x+6+dx*(i+.5)+drift*(gas?6:3)+offset;
+    const v=y+34+dy*(j+.5)+(solid?0:Math.sin(k*3.73+t)*Math.min(10,dy*.09));
+    if(r.kind==='ions'&&!gas) {
+      const sign=(r.a==='Mg'?'²':'')+(plus?'⁺':'⁻');
+      const shift=solid?0:(plus?1:-1)*wave*3;
+      bead(g,u+shift,v,Math.min(plus?15:17,dy*.355,dx*.36),plus?rose:blue,(plus?r.a:r.b)+sign,11);
+    } else if(r.kind==='metal') {
+      const n=r.a==='Al'?3:1;
+      bead(g,u,v,14,gas?ink:rose,r.a+(gas?'':n===3?'³⁺':'⁺'),11);
+      if(!gas) for(let a=0;a<n;a++) {
+        // Delocalized electrons oscillate between rows, independently of the cores.
+        const fx=(i+(a+.5)/n+.8*wave+cols)%cols;
+        dot(x+6+fx*dx,y+34+(j+.96)*dy,2.5,gold);
+      }
+    } else {
+      // Each bond shows the shared pair. Water has a bent geometry.
+      const water=r.formula==='H₂O', ionic=r.kind==='ions';
+      const angle=(solid?0:k*2.1+drift*.28);
+      const atom=(a,b,name)=>bead(g,a,b,name==='H'?10:13,
+        ({H:ink,O:rose,Cl:mint,F:blue})[name]||blue,name,12);
+      const gap=32;
+      const ax=water?u:u-gap/2*Math.cos(angle), ay=water?v:v-gap/2*Math.sin(angle);
+      for(const turn of water?[angle-.912,angle+.912]:[angle]) {
+        const bx=ax+gap*Math.cos(turn), by=ay+gap*Math.sin(turn);
+        line([[ax,ay],[bx,by]],faint,3);
+        atom(bx,by,water?r.a:r.b);
+        if(!ionic)for(const side of [-1,1])dot((ax+bx)/2+side*3*Math.sin(turn),(ay+by)/2-side*3*Math.cos(turn),2.2,gold);
+      }
+      atom(ax,ay,water?r.b:r.a);
+    }
+  }
 }
 
-function draw(g, s, r) {
-  const { w, h } = g, inside = s.view === 'particles' && known(s);
-  if (!inside) return bench(g, r, w * 0.15, h * 0.02, w * 0.7, h * 0.92);
-  if (w < 480) { bench(g, r, 0, h * 0.02, w * 0.42, h * 0.9); particles(g, r, w * 0.44, h * 0.05, w * 0.55, h * 0.9); } else { bench(g, r, 0, h * 0.02, w * 0.45, h * 0.9); particles(g, r, w * 0.47, h * 0.04, w * 0.5, h * 0.92); }
+function draw(g,s,r,t) {
+  const light=r.conducts?1:0;
+  tester(g,showInside(s),{
+    reading:r.formula+'   '+fmt(s.temp,0)+' °C',state:r.state,colour:r.color,light,
+    status:say(STATE[r.state])+' · '+(light?T('lamp on','lampu menyala'):T('lamp off','lampu mati')),
+  },p=>particles(g,r,p,t));
 }
 
 export function mount(root) {
   return experiment(root, {
     id: 'chemical-bonding', model: probe, draw,
+    live:s=>{
+      if(!showInside(s)) return false;
+      const r=probe(s);
+      return !mixed(r) && r.kind!=='network' && (r.state!=='solid'||r.kind==='metal');
+    },
     fields: [
       choice('sample', L('Substance', 'Zat'), NAMES),
       { ...range('temp', L('Temperature (°C)', 'Suhu (°C)'), -200, 3000, 10, 20), format: (v) => fmt(v, 0) },
       { ...choice('view', L('Show', 'Tampilkan'), { bench: L('the test only', 'hanya pengujian'), particles: L('also the particles', 'juga partikelnya') }), visible: known },
     ],
     describe: (s, r) => [
+      ...(showInside(s)?[[caption(r),blue]]:[]),
       [r.a ? T('Electronegativity: ', 'Keelektronegatifan: ') + (r.a === r.b ? r.a + ' ' + fmt(EN[r.a]) : r.a + ' ' + fmt(EN[r.a]) + ', ' + r.b + ' ' + fmt(EN[r.b])) : T('Elements: unknown', 'Unsurnya: belum diketahui'), ink],
       [say(STATE[r.state]) + ', ' + (r.conducts ? T('the lamp is on', 'lampu menyala') : T('the lamp is off', 'lampu mati')), r.conducts ? gold : faint],
     ],
-    note: L('Two electrodes dip into the sample. The lamp lights up when a current flows. Electronegativity (Pauling) tells how strongly an atom pulls shared electrons. Yellow dots: electrons that are shared or free. Pressure 1 atm.', 'Dua elektrode dicelupkan ke dalam sampel. Lampu menyala jika arus mengalir. Keelektronegatifan (Pauling) menyatakan seberapa kuat atom menarik elektron yang dipakai bersama. Titik kuning: elektron yang dipakai bersama atau bebas. Tekanan 1 atm.'),
+    note: L('The powered tester touches the sample. Its lamp indicates conduction in this simplified model. Electronegativity (Pauling) tells how strongly an atom pulls shared electrons. Yellow dots: electrons that are shared or free. Pressure 1 atm.', 'Alat uji bertegangan menyentuh sampel. Lampu menandakan hantaran listrik dalam model sederhana ini. Keelektronegatifan (Pauling) menyatakan seberapa kuat atom menarik elektron yang dipakai bersama. Titik kuning: elektron yang dipakai bersama atau bebas. Tekanan 1 atm.'),
     lab: {
       title: L('What holds a substance together?', 'Apa yang mengikat suatu zat?'),
       predict: L('Table salt and copper are both hard solids at room temperature. Which of them conducts as a solid? And which when molten?', 'Garam dapur dan tembaga sama-sama padatan keras pada suhu kamar. Mana yang menghantar saat padat? Dan mana saat meleleh?'),
