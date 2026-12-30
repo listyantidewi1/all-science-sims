@@ -59,19 +59,18 @@ turtle.done()
     key: 'polygon',
     name: { en: 'Regular polygon (n sides)', id: 'Segi-n beraturan' },
     tip: {
-      en: 'Change n to 3, 5, 8 or 12 and run again. The turtle turns by the exterior angle 360 / n at every corner, so the total turning is always 360°. The interior angle is 180° minus the turn.',
-      id: 'Ganti n menjadi 3, 5, 8, atau 12 lalu jalankan lagi. Kura-kura berbelok sebesar sudut luar 360 / n di setiap pojok, sehingga total belokan selalu 360°. Sudut dalam = 180° dikurangi sudut belok.',
+      en: 'With n = 6 and a turn of 60° the shape closes. Change n to 3, 4, 5 or 8, then look for the turn that closes the new shape: the turtle must end where it began. Watch the total turning.',
+      id: 'Dengan n = 6 dan belokan 60° bentuknya menutup. Ganti n menjadi 3, 4, 5, atau 8, lalu cari belokan yang menutup bentuk baru itu: kura-kura harus berakhir di tempat ia mulai. Perhatikan total belokannya.',
     },
     code: {
       en: P`import turtle
 
-n = 6  # sides: try 3, 5, 8, 12
+n = 6  # sides: try 3, 4, 5, 8
 length = 100
-angle = 360 / n  # exterior angle = the turn
+angle = 60  # the turn at each corner
 
 print("Sides         :", n)
 print("Turning angle :", angle)
-print("Interior angle:", 180 - angle)
 
 t = turtle.Turtle()
 t.color("blue")
@@ -84,13 +83,12 @@ turtle.done()
 `,
       id: P`import turtle
 
-n = 6  # banyak sisi: coba 3, 5, 8, 12
+n = 6  # banyak sisi: coba 3, 4, 5, 8
 panjang = 100
-sudut = 360 / n  # sudut luar = sudut belok
+sudut = 60  # belokan di setiap pojok
 
 print("Banyak sisi  :", n)
 print("Sudut belok  :", sudut)
-print("Sudut dalam  :", 180 - sudut)
 
 t = turtle.Turtle()
 t.color("blue")
@@ -107,8 +105,8 @@ turtle.done()
     key: 'bug',
     name: { en: 'Find the bug: triangle', id: 'Cari bug: segitiga' },
     tip: {
-      en: 'A logic error: no error message, but the drawing is wrong. The comment thinks of the angle inside the triangle, but the turtle turns by the angle outside it. Fix one number (angle = 60) so that the triangle closes and the total turning becomes 360°.',
-      id: 'Kesalahan logika: tidak ada pesan error, tetapi gambarnya salah. Komentarnya memikirkan sudut di dalam segitiga, padahal kura-kura berbelok sebesar sudut di luarnya. Perbaiki satu angka (sudut = 60) agar segitiganya tertutup dan total belokan menjadi 360°.',
+      en: 'A logic error: no error message, but the drawing is wrong. Walk the path yourself: how far do you turn at a corner of the triangle? Change one number so that the triangle closes.',
+      id: 'Kesalahan logika: tidak ada pesan error, tetapi gambarnya salah. Coba berjalan sendiri di lintasannya: seberapa jauh kamu berbelok di pojok segitiga? Ubah satu angka agar segitiganya tertutup.',
     },
     code: {
       en: P`import turtle
@@ -515,7 +513,59 @@ turtle.done()
 `,
     },
   },
+  {
+    key: 'mystery',
+    name: { en: 'Mystery star', id: 'Bintang misteri' },
+    tip: {
+      en: 'The faint grey star is the target. Count its points and find the turn, so that the red lines cover it. All sides are 200 long and the turtle starts in the right place.',
+      id: 'Bintang abu-abu yang samar adalah sasarannya. Hitung ujungnya dan cari belokannya, sehingga garis merah menutupinya. Semua sisi panjangnya 200 dan kura-kura mulai di tempat yang benar.',
+    },
+    code: {
+      en: P`import turtle
+
+points = 5  # how many points?
+turn = 100  # degrees at each point
+
+t = turtle.Turtle()
+t.speed(0)
+t.color("red")
+t.penup()
+t.goto(-100, -18)
+t.pendown()
+
+for i in range(points):
+    t.forward(200)
+    t.left(turn)
+
+turtle.done()
+`,
+      id: P`import turtle
+
+ujung = 5  # berapa banyak ujungnya?
+belok = 100  # derajat di setiap ujung
+
+t = turtle.Turtle()
+t.speed(0)
+t.color("red")
+t.penup()
+t.goto(-100, -18)
+t.pendown()
+
+for i in range(ujung):
+    t.forward(200)
+    t.left(belok)
+
+turtle.done()
+`,
+    },
+  },
 ];
+// The star behind the drawing of the preset "mystery": nine sides of 200, turning 160 degrees at each point.
+const GHOST = [[-100, -18]];
+for (let i = 0; i < 9; i++) {
+  const [x, y] = GHOST[i], a = (i * 160 * Math.PI) / 180;
+  GHOST.push([x + 200 * Math.cos(a), y + 200 * Math.sin(a)]);
+}
 // PRESETS-END
 
 // TURTLE-CORE-START
@@ -1731,27 +1781,29 @@ export function mount(rootEl) {
   const angTg = toggle({ label: T('Show turn angles', 'Tampilkan sudut belok'), key: 'angles', value: true, onChange: (on) => { showAngles = on; requestDraw(); } });
   const fitTg = toggle({ label: T('Zoom out to show the whole drawing', 'Perkecil agar seluruh gambar terlihat'), key: 'fit', value: true, onChange: (on) => { fitAll = on; updateView(true); } });
   const lab = labPanel({
-    title: 'Turtle geometry lab',
-    filename: 'turtle-graphics-data.csv',
-    columns: [
-      { key: 'program', label: 'Program' },
-      { key: 'lines', label: 'Straight lines' },
-      { key: 'circles', label: 'Circles / arcs' },
-      { key: 'turns', label: 'Turn commands' },
-      { key: 'angle', label: 'Typical turn (deg)' },
-      { key: 'total', label: 'Total turning (deg)' },
-      { key: 'full', label: 'Full turns' },
-    ],
+    title: T('Which turn closes the shape?', 'Belokan mana yang menutup bentuk?'),
+    filename: 'turtle-graphics.csv',
+    predict: T('The turtle draws a shape with 8 equal sides and ends where it began, looking the same way. How many degrees does it turn at each corner? Write down how you know.',
+      'Kura-kura menggambar bentuk dengan 8 sisi sama panjang dan berakhir di tempat ia mulai, menghadap arah yang sama. Berapa derajat ia berbelok di setiap pojok? Tulis bagaimana kamu tahu.'),
     procedure: [
-      'Program 1 (square): run it to the end and record. Note the turn angle and the total turning.',
-      'Program 2 (regular polygon): set n = 3, 5, 6, 8 and 12 in the code; run and record each. What is the rule between n and the turn angle?',
-      'Program 3 (find the bug): record the wrong drawing, fix the angle, run and record again. Compare the total turning.',
-      'Program 4 (star): record. Why is the total turning -720 degrees (two full turns to the right) and not 360?',
-      'Program 6 (turning squares): record, then change it to 18 squares turning 20 degrees and record again.',
-      'Make your own: draw a 7-pointed star (turn 3 x 360 / 7 each time) and record it.',
+      T('Program 2: record n = 6. Then find the turn that closes the shape for n = 3, 4, 5 and 8, and record each one that closes.', 'Program 2: catat n = 6. Lalu cari belokan yang menutup bentuk untuk n = 3, 4, 5 dan 8, dan catat setiap bentuk yang menutup.'),
+      T('Program 3: record the wrong drawing, repair it and record again.', 'Program 3: catat gambar yang salah, perbaiki, lalu catat lagi.'),
+      T('Program 4: record the star. Compare its total turning with the shapes of program 2.', 'Program 4: catat bintangnya. Bandingkan total belokannya dengan bentuk dari program 2.'),
+      T('Program 11: change the two numbers until your lines cover the mystery star. Record it.', 'Program 11: ubah kedua angkanya sampai garismu menutupi bintang misteri. Catat.'),
     ],
-    predict: 'Before running program 2 with n = 8: how many degrees must the turtle turn at each corner, and what will the total turning be?',
+    columns: [
+      { key: 'program', label: T('Program', 'Program') },
+      { key: 'lines', label: T('Straight lines', 'Garis lurus') },
+      { key: 'circles', label: T('Circles', 'Lingkaran') },
+      { key: 'turns', label: T('Turns', 'Belokan') },
+      { key: 'angle', label: T('Each turn (°)', 'Setiap belokan (°)') },
+      { key: 'total', label: T('Total turning (°)', 'Total belokan (°)') },
+      { key: 'full', label: T('Full turns', 'Putaran penuh') },
+    ],
+    graph: { x: 'lines', y: 'angle' },
     source: () => labRow(),
+    conclude: T('Write a rule for the turn that closes a shape with n equal sides. How must you change it for a star? Give the points and the turn of the mystery star, and show with your rule that it closes.',
+      'Tulis aturan untuk belokan yang menutup bentuk dengan n sisi sama panjang. Bagaimana aturan itu berubah untuk bintang? Sebutkan banyak ujung dan belokan bintang misteri, dan tunjukkan dengan aturanmu bahwa bintang itu menutup.'),
   });
   ctrlPanel.append(progSel.el, tip, speedSl.el, gridTg.el, angTg.el, fitTg.el, lab.el);
 
@@ -2369,6 +2421,12 @@ export function mount(rootEl) {
       ctx.strokeRect(Math.round(wx0) + 0.5, Math.round(wy0) + 0.5, Math.round(wx1 - wx0), Math.round(wy1 - wy0));
       ctx.setLineDash([]);
     }
+    if (preset.key === 'mystery') {
+      ctx.beginPath();
+      GHOST.forEach(([x, y], k) => (k ? ctx.lineTo(sxOf(X, x), syOf(X, y)) : ctx.moveTo(sxOf(X, x), syOf(X, y))));
+      ctx.strokeStyle = dark ? 'rgba(255,255,255,.4)' : 'rgba(71,85,105,.45)'; ctx.lineWidth = 4; ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+      ctx.stroke();
+    }
     if (PB && host) {
       ensureCache(X);
       ctx.setTransform(1, 0, 0, 1, 0, 0);
@@ -2534,7 +2592,7 @@ export function mount(rootEl) {
     if (!PB.ended && S.lines + S.circles + S.turns === 0) return null;   // nothing drawn or turned yet
     const turn = typicalTurn();
     return {
-      program: `${PRESETS.indexOf(preset) + 1} ${preset.key}${edited ? ' (edited)' : ''}`,
+      program: `${PRESETS.indexOf(preset) + 1}. ${preset.name[lang]}${edited ? T(' (changed)', ' (diubah)') : ''}`,
       lines: S.lines,
       circles: S.circles,
       turns: S.turns,

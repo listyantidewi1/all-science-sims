@@ -14,16 +14,14 @@ export default {
   },
   tryThis: {
     en: [
-      'Keep the scenario "Find Putri among 16 names". Before pressing Play, predict how many comparisons each search needs. Then press Step again and again: which names does binary search look at, and why exactly those?',
-      'Choose "Numbers 1–99", then for n = 8, 16, 32 and 64 press "Last card" and "End" and record each row in the lab. What happens to the binary column every time n doubles? Do your dots sit on the chart lines?',
-      'Choose the scenario "Trap: binary search, unsorted names" and step until binary search gives up. Which card did it miss, and in which comparison was that card thrown away? Press "Sort the cards" and search again.',
-      'Press "First card": which search wins now, and by how much? Switch "Show as" to Pseudocode and find the line that stops linear search as soon as the target is found.',
+      'Keep “Find Putri among 16 names”. Before you press Play, write down which card binary search looks at first, second and third. Then step through it.',
+      'Press “First card”, then “End”. Which search wins now, and why?',
+      'Choose the scenario “Trap: binary search, unsorted names” and press Step until binary search gives up. At which comparison was the card thrown away?',
     ],
     id: [
-      'Biarkan skenario "Cari Putri di antara 16 nama". Sebelum menekan Putar, tebak berapa perbandingan yang dibutuhkan setiap pencarian. Lalu tekan Langkah berulang kali: nama mana saja yang dilihat pencarian biner, dan mengapa tepat nama-nama itu?',
-      'Pilih "Angka 1–99", lalu untuk n = 8, 16, 32, dan 64 tekan "Kartu terakhir" dan "Akhir", kemudian catat setiap baris di lab. Apa yang terjadi pada kolom biner setiap kali n menjadi dua kali lipat? Apakah titik-titikmu jatuh di garis grafik?',
-      'Pilih skenario "Jebakan: biner pada nama tidak urut" lalu jalankan langkah demi langkah sampai pencarian biner menyerah. Kartu mana yang terlewat, dan pada perbandingan ke berapa kartu itu dibuang? Tekan "Urutkan kartu" lalu cari lagi.',
-      'Tekan "Kartu pertama": pencarian mana yang menang sekarang, dan selisih berapa? Ubah "Tampilkan" ke Pseudocode lalu temukan baris yang menghentikan pencarian linear begitu target ditemukan.',
+      'Tetap di “Cari Putri di antara 16 nama”. Sebelum menekan Putar, tulis kartu mana yang dilihat pencarian biner pertama, kedua dan ketiga. Lalu jalankan langkah demi langkah.',
+      'Tekan “Kartu pertama”, lalu “Akhir”. Pencarian mana yang menang sekarang, dan mengapa?',
+      'Pilih skenario “Jebakan: biner pada nama tidak urut” dan tekan Langkah sampai pencarian biner menyerah. Pada perbandingan ke berapa kartunya dibuang?',
     ],
   },
 
@@ -161,6 +159,94 @@ ${body}
         { q: 'Mengapa pencarian biner bisa menyatakan "tidak ada di daftar" untuk nama yang ada di daftar yang tidak urut?', a: 'Ketika kartu tengah lebih kecil daripada target, pencarian biner menganggap semua kartu di kirinya juga lebih kecil lalu membuangnya. Pada daftar yang tidak urut hal itu tidak benar, sehingga target bisa berada di bagian yang dibuang; sekali dibuang, bagian itu tidak pernah dilihat lagi.' },
         { q: 'Daftar 1.000 siswa hanya dicari satu kali. Apakah perlu diurutkan dulu agar bisa memakai pencarian biner?', a: 'Tidak. Satu pencarian linear butuh paling banyak 1.000 perbandingan, sedangkan cara mengurutkan yang baik pun butuh sekitar n log₂ n ≈ 10.000. Mengurutkan baru menguntungkan bila daftar yang sama dicari berkali-kali.' },
       ],
+    },
+    quiz: {
+      en: [
+        { q: 'For the last card your table shows 5 comparisons with 16 cards and 6 with 32 cards for binary search. How many does it need for the last of 128 sorted cards?', options: [
+          { text: '24', why: 'That grows in step with the number of cards, as in linear search. Binary search throws half of them away each time.' },
+          { text: '8', why: 'Right. Each doubling costs one more: 64 cards need 7 and 128 cards need 8.', right: true },
+          { text: '7', why: 'That is the number for 64 cards. 128 is one doubling more.' },
+        ] },
+        { q: 'You have a pile of 200 exam papers in no order and need the one of Sari, once. What is the best way?', options: [
+          { text: 'Open the pile in the middle and throw one half away.', why: 'In a pile without order the middle paper tells you nothing about the halves. Sari\'s paper could be in the half you throw away.' },
+          { text: 'Sort all 200 papers first, then use binary search.', why: 'Sorting takes far more comparisons than looking through the pile once. It pays off if you search many times.' },
+          { text: 'Go through the pile paper by paper.', why: 'Right. Linear search needs at most 200 looks and no order.', right: true },
+        ] },
+        { q: 'For the middle card of 64 sorted cards, binary search needs 1 comparison and linear search 32. What may you conclude?', options: [
+          { text: 'This was the best case for binary search. Other cards need more, up to 7.', why: 'Right. To compare two methods you must look at several targets, also the worst ones.', right: true },
+          { text: 'Binary search is always 32 times faster.', why: 'For the first card linear search needs 1 comparison and binary search 6. One target says little.' },
+          { text: 'Binary search knew where the card was.', why: 'It always begins in the middle. This time the target was there by chance.' },
+        ] },
+      ],
+      id: [
+        { q: 'Untuk kartu terakhir, tabelmu menunjukkan 5 perbandingan dengan 16 kartu dan 6 dengan 32 kartu pada pencarian biner. Berapa yang diperlukan untuk kartu terakhir dari 128 kartu urut?', options: [
+          { text: '24', why: 'Itu bertambah sebanding dengan jumlah kartu, seperti pencarian linear. Pencarian biner membuang separuhnya setiap kali.' },
+          { text: '8', why: 'Benar. Setiap kali jumlahnya berlipat dua, perbandingannya bertambah satu: 64 kartu perlu 7 dan 128 kartu perlu 8.', right: true },
+          { text: '7', why: 'Itu jumlah untuk 64 kartu. 128 adalah satu kali lipat lagi.' },
+        ] },
+        { q: 'Kamu punya tumpukan 200 kertas ujian yang tidak urut dan perlu milik Sari, sekali saja. Cara mana yang terbaik?', options: [
+          { text: 'Buka tumpukan di tengah dan buang separuhnya.', why: 'Pada tumpukan yang tidak urut, kertas tengah tidak memberi tahu apa pun tentang kedua paruhnya. Kertas Sari bisa ada di paruh yang kamu buang.' },
+          { text: 'Urutkan dulu 200 kertas itu, lalu pakai pencarian biner.', why: 'Mengurutkan memerlukan jauh lebih banyak perbandingan daripada melihat tumpukan itu sekali. Ini menguntungkan jika kamu mencari berkali-kali.' },
+          { text: 'Periksa tumpukan itu kertas demi kertas.', why: 'Benar. Pencarian linear memerlukan paling banyak 200 kali melihat dan tidak perlu urutan.', right: true },
+        ] },
+        { q: 'Untuk kartu tengah dari 64 kartu urut, pencarian biner perlu 1 perbandingan dan pencarian linear 32. Apa yang boleh kamu simpulkan?', options: [
+          { text: 'Ini kasus terbaik untuk pencarian biner. Kartu lain perlu lebih banyak, sampai 7.', why: 'Benar. Untuk membandingkan dua cara, kamu harus melihat beberapa target, juga yang terburuk.', right: true },
+          { text: 'Pencarian biner selalu 32 kali lebih cepat.', why: 'Untuk kartu pertama, pencarian linear perlu 1 perbandingan dan pencarian biner 6. Satu target belum banyak berarti.' },
+          { text: 'Pencarian biner tahu letak kartunya.', why: 'Pencarian ini selalu mulai dari tengah. Kali ini targetnya kebetulan ada di sana.' },
+        ] },
+      ],
+    },
+    teacher: {
+      en: {
+        goal: 'Pupils compare two algorithms with counts of their own and find out how a third one works from its counts alone.',
+        time: 'Two lessons of 40 minutes, or one lesson without Search X.',
+        before: [
+          'Play “guess my number from 1 to 100” and write down the number of guesses.',
+          'Hide 8 sorted cards face down on the table. Let pupils find a number with as few looks as possible.',
+        ],
+        during: [
+          'Keep “After the lab” closed until the pupils have written down what doubling n does.',
+          'For the unsorted cards, ask in which comparison the card was thrown away and why.',
+          'For Search X, let pupils write the number of comparisons under a row of 8 boxes.',
+        ],
+        after: [
+          'Open the chart and compare it with the points from the lab.',
+          'Discuss when sorting first pays off: a phone book is searched many times, a pile of papers once.',
+        ],
+        answers: [
+          'Last card: linear 8, 16, 32, 64; binary 4, 5, 6, 7. Doubling n doubles linear search and adds one to binary search.',
+          'n = 64: first card 1 and 6, middle card 32 and 1, a missing number 64 and at most 7.',
+          'Search X with 8 cards needs 1, 3, 5, 7, 8, 6, 4, 2 comparisons for index 0 to 7. It looks at the first card, the last, the second, the last but one, and so on.',
+          'Search X needs n comparisons in the worst case, as linear search does, and it needs no order.',
+        ],
+        listen: 'Pupils who say that binary search is always better. Ask for the first card, and for unsorted cards.',
+        oneDevice: 'Let one half of the class predict the count for linear search and the other half for binary search before you press “End”.',
+      },
+      id: {
+        goal: 'Siswa membandingkan dua algoritma dengan hitungan mereka sendiri dan mencari tahu cara kerja algoritma ketiga hanya dari hitungannya.',
+        time: 'Dua jam pelajaran masing-masing 40 menit, atau satu jam pelajaran tanpa Pencarian X.',
+        before: [
+          'Mainkan “tebak angkaku dari 1 sampai 100” dan catat banyak tebakannya.',
+          'Letakkan 8 kartu urut tertutup di meja. Biarkan siswa menemukan sebuah angka dengan melihat sesedikit mungkin.',
+        ],
+        during: [
+          'Biarkan “Setelah lab” tertutup sampai siswa menulis apa akibat n berlipat dua.',
+          'Untuk kartu tidak urut, tanyakan pada perbandingan ke berapa kartunya dibuang dan mengapa.',
+          'Untuk Pencarian X, minta siswa menulis banyak perbandingan di bawah deretan 8 kotak.',
+        ],
+        after: [
+          'Buka grafiknya dan bandingkan dengan titik dari lab.',
+          'Bahas kapan mengurutkan dahulu menguntungkan: daftar kontak dicari berkali-kali, tumpukan kertas hanya sekali.',
+        ],
+        answers: [
+          'Kartu terakhir: linear 8, 16, 32, 64; biner 4, 5, 6, 7. Jika n berlipat dua, pencarian linear juga berlipat dua dan pencarian biner bertambah satu.',
+          'n = 64: kartu pertama 1 dan 6, kartu tengah 32 dan 1, angka yang tidak ada 64 dan paling banyak 7.',
+          'Pencarian X dengan 8 kartu perlu 1, 3, 5, 7, 8, 6, 4, 2 perbandingan untuk indeks 0 sampai 7. Ia melihat kartu pertama, terakhir, kedua, kedua dari belakang, dan seterusnya.',
+          'Pencarian X perlu n perbandingan pada kasus terburuk, seperti pencarian linear, dan tidak memerlukan urutan.',
+        ],
+        listen: 'Siswa yang mengatakan pencarian biner selalu lebih baik. Tanyakan tentang kartu pertama, dan tentang kartu yang tidak urut.',
+        oneDevice: 'Biarkan separuh kelas menebak hitungan pencarian linear dan separuh lainnya pencarian biner sebelum kamu menekan “Akhir”.',
+      },
     },
   },
 };

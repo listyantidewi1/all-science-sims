@@ -344,6 +344,8 @@ const CSS = `
 .lbs-count { font: 600 12px/1.2 var(--font-mono, ui-monospace, monospace); color: #e2e8f0; padding: 2px 8px; border-radius: 999px; border: 1px solid #334155; white-space: nowrap; }
 
 .lbs-chartbox { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; min-width: 0; }
+.lbs-after summary { cursor: pointer; min-height: 32px; font-size: 14px; font-weight: 600; color: var(--color-fg); }
+.lbs-info p.unk { --lbs-c: #a78bfa; }
 .lbs-chart-h { margin: 0; font-size: 14px; font-weight: 700; color: var(--color-fg); }
 .lbs-chartw { position: relative; height: 230px; border: 1px solid #1e2a44; border-radius: 10px; overflow: hidden; background: #0b1220; }
 .lbs-chartw canvas { display: block; }
@@ -505,7 +507,10 @@ export function mount(rootEl) {
   chartBox.appendChild(chartCap);
   const bigT = el('table', 'lbs-big');
   chartBox.appendChild(bigT);
-  main.appendChild(chartBox);
+  // The chart answers the question of the lab, so it stays closed until the pupil opens it.
+  const after = el('details', 'lbs-after');
+  after.append(el('summary', '', T('After the lab: the worst case as a chart', 'Setelah lab: kasus terburuk dalam grafik')), chartBox);
+  main.appendChild(after);
   {
     const rowsBig = [[10, ''], [100, ''], [1000, ''], [1e6, ''], [2.8e8, T('≈ people in Indonesia', '≈ penduduk Indonesia')]];
     bigT.innerHTML = `<caption>${esc(T('Worst case for bigger lists (same formulas):', 'Kasus terburuk untuk daftar yang lebih besar (rumus yang sama):'))}</caption>`
@@ -624,28 +629,32 @@ export function mount(rootEl) {
     value: '64',
     onChange: (v) => { state.chartMax = v === '1024' ? 1024 : 64; chartDirty = true; updateChartCap(); },
   });
-  ctrlPanel.appendChild(chartSel.el);
+  after.insertBefore(chartSel.el, chartBox);
 
   const lab = labPanel({
-    title: 'Search comparison lab',
-    filename: 'linear-binary-search-data.csv',
+    title: T('Count the comparisons', 'Menghitung perbandingan'),
+    filename: 'linear-binary-search.csv',
+    predict: T('64 sorted numbers, and you look for the last one. How many comparisons does each search need? And how many with 128 numbers?',
+      '64 angka yang urut, dan kamu mencari angka terakhir. Berapa perbandingan yang dibutuhkan setiap pencarian? Dan berapa untuk 128 angka?'),
+    procedure: [
+      T('Choose Numbers 1–99, sorted, n = 8. Press “Last card”, then “End”, and record. Do the same with n = 16, 32 and 64.', 'Pilih Angka 1–99, urut, n = 8. Tekan “Kartu terakhir”, lalu “Akhir”, dan catat. Lakukan juga dengan n = 16, 32 dan 64.'),
+      T('Keep n = 64. Record the first card, the middle card and a number that is not in the list.', 'Tetap n = 64. Catat kartu pertama, kartu tengah, dan angka yang tidak ada di daftar.'),
+      T('Choose “Not sorted” and search for different cards. Record a row in which binary search misses a card that is there.', 'Pilih “Tidak urut” dan cari beberapa kartu. Catat baris ketika pencarian biner melewatkan kartu yang ada.'),
+      T('Search X shows only its number of comparisons. With n = 8, click a card, press “End” and record. Do this for every card. In which order does it look?', 'Pencarian X hanya menunjukkan banyak perbandingannya. Dengan n = 8, klik sebuah kartu, tekan “Akhir” dan catat. Lakukan untuk setiap kartu. Dalam urutan apa ia melihat kartu?'),
+    ],
     columns: [
       { key: 'n', label: 'n' },
-      { key: 'order', label: 'Order' },
-      { key: 'target', label: 'Target' },
-      { key: 'lin', label: 'Linear comparisons' },
-      { key: 'bin', label: 'Binary comparisons' },
-      { key: 'result', label: 'Binary result' },
+      { key: 'order', label: T('Order', 'Urutan') },
+      { key: 'at', label: T('Index of the target', 'Indeks target') },
+      { key: 'lin', label: T('Linear', 'Linear') },
+      { key: 'bin', label: T('Binary', 'Biner') },
+      { key: 'result', label: T('Binary search says', 'Kata pencarian biner') },
+      { key: 'x', label: T('Search X', 'Pencarian X') },
     ],
-    procedure: [
-      'Choose "Numbers 1-99", keep the cards sorted and set n = 8. Press "Last card", then "End". Record the row.',
-      'Repeat with n = 16, 32 and 64 (always the last card). Record each row.',
-      'At n = 64 press "Not in the list" and record. Is it more or less work than the last card?',
-      'Look at the Binary column: what happens to it each time n doubles? Compare your rows with the chart (floor(log2 n) + 1).',
-      'Choose "Not sorted", search for a few cards and record a row where binary search misses a card that is there.',
-    ],
-    predict: 'A sorted list of 64 numbers: how many comparisons does linear search need for the last number? Binary search? Guess the answers for 128 numbers too.',
+    graph: { x: 'n', y: 'bin' },
     source: () => labRecord(),
+    conclude: T('What happens to each search when n doubles? When may you not use binary search? Describe the order in which Search X looks at the cards, with the rows that show it.',
+      'Apa yang terjadi pada setiap pencarian jika n menjadi dua kali lipat? Kapan pencarian biner tidak boleh dipakai? Jelaskan urutan Pencarian X melihat kartu, dengan baris yang menunjukkannya.'),
   });
   ctrlPanel.appendChild(lab.el);
 
@@ -847,8 +856,8 @@ export function mount(rootEl) {
       return {
         cls: lin ? 'lin' : 'bin',
         html: lin
-          ? `${head}: ${esc(T('starts at the front with', 'mulai dari depan dengan'))} ${c('i = 0')}. ${esc(T(`At most ${state.data.length} comparisons.`, `Paling banyak ${state.data.length} perbandingan.`))}`
-          : `${head}: ${esc(T('the whole list is still possible:', 'seluruh daftar masih mungkin:'))} ${c(`${nm.lo} = 0`)}, ${c(`${nm.hi} = ${state.data.length - 1}`)}. ${esc(T(`At most ${worstBinary(state.data.length)} comparisons, but the answer is only right if the cards are sorted.`, `Paling banyak ${worstBinary(state.data.length)} perbandingan, tetapi jawabannya hanya benar jika kartu sudah urut.`))}${isSorted(state.data) ? '' : ` <b>${esc(T('⚠ These cards are NOT sorted!', '⚠ Kartu-kartu ini TIDAK urut!'))}</b>`}`,
+          ? `${head}: ${esc(T('starts at the front with', 'mulai dari depan dengan'))} ${c('i = 0')}. ${esc(T('One card after another.', 'Satu kartu demi satu.'))}`
+          : `${head}: ${esc(T('the whole list is still possible:', 'seluruh daftar masih mungkin:'))} ${c(`${nm.lo} = 0`)}, ${c(`${nm.hi} = ${state.data.length - 1}`)}. ${esc(T('The answer is only right if the cards are sorted.', 'Jawabannya hanya benar jika kartu sudah urut.'))}${isSorted(state.data) ? '' : ` <b>${esc(T('⚠ These cards are NOT sorted!', '⚠ Kartu-kartu ini TIDAK urut!'))}</b>`}`,
       };
     }
     if (tick.kind === 'iter') {
@@ -899,7 +908,8 @@ export function mount(rootEl) {
       else if (x > y) s = T(`Binary search needed ${x - y} fewer comparison${x - y === 1 ? '' : 's'} (${y} instead of ${x}).`, `Pencarian biner butuh ${x - y} perbandingan lebih sedikit (${y}, bukan ${x}).`);
       else if (x < y) s = T(`This time linear search won (${x} vs ${y}): the target is near the front.`, `Kali ini pencarian linear menang (${x} lawan ${y}): targetnya dekat di depan.`);
       else s = T(`A tie: ${x} comparisons each.`, `Seri: masing-masing ${x} perbandingan.`);
-      html += `<p class="sum">${esc(s)}</p>`;
+      html += `<p class="sum">${esc(s)}</p>`
+        + `<p class="unk"><b>${esc(T('Search X', 'Pencarian X'))}</b>: ${esc(T(`also searched these cards, out of sight. Comparisons: ${unknownSearch()}.`, `juga mencari pada kartu ini, tanpa terlihat. Perbandingan: ${unknownSearch()}.`))}</p>`;
     }
     info.innerHTML = html;
     const err = lanes.linear.tr.error;
@@ -935,15 +945,21 @@ export function mount(rootEl) {
   function stopPlay() { playing = false; }
   function announce(msg) { live.textContent = ''; setTimeout(() => { live.textContent = msg; }, 30); }
 
+  /** Search X looks at the first card, the last, the second, the last but one, and so on. The pupils see only its count. */
+  function unknownSearch() {
+    const n = state.data.length;
+    const at = targetIndex();
+    if (at < 0) return n;
+    return at < n / 2 ? 2 * at + 1 : 2 * (n - 1 - at) + 2;
+  }
   function labRecord() {
     const a = lanes.linear.tr;
     const b = lanes.binary.tr;
-    if (!a || !b || a.error || b.error) return null;
+    if (!a || !b || a.error || b.error || t < T_ - 1) return null;
     const sorted = isSorted(state.data);
     const there = targetIndex() >= 0;
-    let result = b.found ? 'found' : (there ? 'MISSED (not sorted)' : 'not in list');
-    if (b.found && !sorted) result = 'found (lucky)';
-    return { n: state.data.length, order: sorted ? 'sorted' : 'not sorted', target: state.target, lin: a.comparisons, bin: b.comparisons, result };
+    let result = b.found ? T('found', 'ketemu') : (there ? T('missed it', 'terlewat') : T('not in the list', 'tidak ada di daftar'));
+    return { n: state.data.length, order: sorted ? T('sorted', 'urut') : T('not sorted', 'tidak urut'), at: there ? targetIndex() : '–', lin: a.comparisons, bin: b.comparisons, result, x: unknownSearch() };
   }
 
   // ------------------------------------------------------------------------------------------------------------
@@ -1097,21 +1113,12 @@ export function mount(rootEl) {
     ctx.fillStyle = acc;
     const title = lin ? T('Linear search', 'Pencarian linear') : T('Binary search', 'Pencarian biner');
     ctx.fillText(title, x, lane.top + 17);
-    const titleW = ctx.measureText(title).width;
     const k = tick.vars[nm.cnt] ?? 0;
-    const worst = lin ? worstLinear(n) : worstBinary(n);
     ctx.textAlign = 'right';
     ctx.font = '700 12.5px system-ui, -apple-system, "Segoe UI", sans-serif';
     ctx.fillStyle = '#f8fafc';
     const cntTxt = `${nm.cnt}: ${k}`;
-    const maxTxt = ` ${T('(worst', '(maks.')} ${worst}${T(')', ')')}`;
-    ctx.font = '600 11.5px system-ui, -apple-system, "Segoe UI", sans-serif';
-    const maxW = ctx.measureText(maxTxt).width;
-    const showMax = W - 2 * L.pad - titleW - 24 > maxW + 120;
-    if (showMax) { ctx.fillStyle = COL.muted; ctx.fillText(maxTxt, W - L.pad - 6, lane.top + 17); }
-    ctx.font = '700 12.5px system-ui, -apple-system, "Segoe UI", sans-serif';
-    ctx.fillStyle = '#f8fafc';
-    ctx.fillText(cntTxt, W - L.pad - 6 - (showMax ? maxW : 0), lane.top + 17);
+    ctx.fillText(cntTxt, W - L.pad - 6, lane.top + 17);
     // status line
     let s;
     let sc = COL.muted;

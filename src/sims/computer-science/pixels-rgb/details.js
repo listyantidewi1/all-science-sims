@@ -2,28 +2,28 @@
 export default {
   objectives: {
     en: [
-      'Explain that a digital image is a grid of pixels and that each pixel is stored as numbers.',
-      'Convert a colour between its red-green-blue values (0–255), its hex code (#RRGGBB) and its 24-bit binary code.',
-      'Calculate the raw size of an image in bits and bytes from width × height × bits per pixel, and explain how resolution and bit depth change it.',
+      'Mix colours from red, green and blue light and write them as numbers.',
+      'Find from your own measurements how width, height and bits per pixel set the file size.',
+      'Explain what is lost when each pixel gets fewer bits.',
+      'Explain why a picture file must store its width.',
     ],
     id: [
-      'Menjelaskan bahwa gambar digital adalah kisi piksel dan setiap piksel disimpan sebagai angka.',
-      'Mengonversi warna antara nilai merah-hijau-biru (0–255), kode heksadesimal (#RRGGBB) dan kode biner 24-bitnya.',
-      'Menghitung ukuran mentah gambar dalam bit dan byte dari lebar × tinggi × bit per piksel, dan menjelaskan bagaimana resolusi dan kedalaman bit mengubahnya.',
+      'Mencampur warna dari cahaya merah, hijau dan biru serta menuliskannya sebagai angka.',
+      'Menemukan dari pengukuranmu sendiri bagaimana lebar, tinggi dan bit per piksel menentukan ukuran berkas.',
+      'Menjelaskan apa yang hilang ketika setiap piksel mendapat lebih sedikit bit.',
+      'Menjelaskan mengapa berkas gambar harus menyimpan lebarnya.',
     ],
   },
   tryThis: {
     en: [
-      'Set R = 255, G = 255, B = 0. What colour appears? Read its hex code, then set all three to 128 and compare.',
-      'Paint a face on the 8×8 grid. Switch bit depth to 1-bit and then 8-bit grey: what information is lost each time?',
-      'Keep the same picture and change the size from 8×8 to 32×32. By what factor does the number of bytes grow?',
-      'Turn on "Pick colour" and tap a pixel you painted earlier. Do the sliders jump to the numbers you expected?',
+      'Part A: set red and green to 255 and blue to 0. Then turn blue up slowly. What happens to yellow?',
+      'Part B: choose Blend and 24 bits, then 8 bits, then 1 bit. Which parts of the picture can you no longer tell apart?',
+      'Part B: go from 32 × 32 to 8 × 8 and back to 32 × 32. Does the old picture return? Why?',
     ],
     id: [
-      'Atur R = 255, G = 255, B = 0. Warna apa yang muncul? Baca kode heksadesimalnya, lalu atur ketiganya ke 128 dan bandingkan.',
-      'Lukis sebuah wajah di kisi 8×8. Ganti kedalaman bit ke 1-bit lalu abu-abu 8-bit: informasi apa yang hilang setiap kali?',
-      'Pertahankan gambar yang sama dan ubah ukuran dari 8×8 ke 32×32. Berapa kali lipat jumlah byte bertambah?',
-      'Nyalakan "Ambil warna" dan sentuh piksel yang tadi kamu lukis. Apakah slidernya melompat ke angka yang kamu duga?',
+      'Bagian A: atur merah dan hijau ke 255 dan biru ke 0. Lalu naikkan biru perlahan. Apa yang terjadi pada kuning?',
+      'Bagian B: pilih Gradasi dan 24 bit, lalu 8 bit, lalu 1 bit. Bagian mana dari gambar yang tidak bisa kamu bedakan lagi?',
+      'Bagian B: ubah dari 32 × 32 ke 8 × 8 lalu kembali ke 32 × 32. Apakah gambar lamanya kembali? Mengapa?',
     ],
   },
 
@@ -161,6 +161,96 @@ export default {
         { q: 'Berapa byte yang dibutuhkan gambar 16×16 pada 1-bit, abu-abu 8-bit dan warna 24-bit?', a: '16 × 16 = 256 piksel. 1-bit: 256 bit = 32 byte. 8-bit: 256 byte. 24-bit: 256 × 3 = 768 byte.' },
         { q: 'Satu bingkai Full HD berukuran 1920 × 1080 piksel pada 24-bit. Berapa byte satu bingkai tanpa kompresi, dan mengapa video perlu kompresi?', a: '1920 × 1080 × 3 = 6.220.800 byte, sekitar 6,2 MB per bingkai. Pada 30 bingkai per detik itu sekitar 187 MB setiap detik, terlalu besar untuk streaming, sehingga codec video memampatkannya dengan kuat.' },
       ],
+    },
+    quiz: {
+      en: [
+        { q: 'In the lab, 16 × 16 pixels with 24 bits take 768 bytes. How many bytes do 32 × 32 pixels with 24 bits take?', options: [
+          { text: '1536 bytes', why: 'That doubles the size. But the picture becomes twice as wide and also twice as high.' },
+          { text: '768 bytes', why: 'The size would stay the same only if the number of pixels stayed the same.' },
+          { text: '3072 bytes', why: 'Right. There are four times as many pixels, and each still takes 3 bytes: 32 × 32 × 3 = 3072.', right: true },
+        ] },
+        { q: 'A school prints a black and white sign of 40 × 30 pixels, one bit for each pixel. How large is the file without its header?', options: [
+          { text: '150 bytes', why: 'Right. 40 × 30 = 1200 pixels, so 1200 bits. Eight bits make a byte: 1200 ÷ 8 = 150.', right: true },
+          { text: '1200 bytes', why: '1200 is the number of bits. Divide by 8 to get bytes.' },
+          { text: '3600 bytes', why: 'That is the size with 24 bits (3 bytes) for each pixel.' },
+        ] },
+        { q: 'A lamp on the stage shines red and another shines green on the same white wall. What colour does the wall have there?', options: [
+          { text: 'brown, as with paint', why: 'Paint takes light away. Lamps add light, so the result is brighter than each lamp alone.' },
+          { text: 'yellow', why: 'Right. It is the same as red 255, green 255, blue 0 in part A.', right: true },
+          { text: 'white', why: 'For white you need blue light too.' },
+        ] },
+      ],
+      id: [
+        { q: 'Di lab, 16 × 16 piksel dengan 24 bit memakai 768 byte. Berapa byte untuk 32 × 32 piksel dengan 24 bit?', options: [
+          { text: '1536 byte', why: 'Itu menggandakan ukurannya. Tetapi gambarnya menjadi dua kali lebih lebar dan juga dua kali lebih tinggi.' },
+          { text: '768 byte', why: 'Ukurannya tetap hanya jika jumlah pikselnya tetap.' },
+          { text: '3072 byte', why: 'Benar. Pikselnya empat kali lebih banyak, dan masing-masing tetap memakai 3 byte: 32 × 32 × 3 = 3072.', right: true },
+        ] },
+        { q: 'Sebuah sekolah mencetak tanda hitam putih berukuran 40 × 30 piksel, satu bit untuk setiap piksel. Berapa ukuran berkasnya tanpa kepala berkas?', options: [
+          { text: '150 byte', why: 'Benar. 40 × 30 = 1200 piksel, jadi 1200 bit. Delapan bit adalah satu byte: 1200 ÷ 8 = 150.', right: true },
+          { text: '1200 byte', why: '1200 adalah jumlah bit. Bagi 8 untuk mendapatkan byte.' },
+          { text: '3600 byte', why: 'Itu ukuran dengan 24 bit (3 byte) untuk setiap piksel.' },
+        ] },
+        { q: 'Sebuah lampu panggung bersinar merah dan lampu lain bersinar hijau pada dinding putih yang sama. Warna apa yang terlihat di sana?', options: [
+          { text: 'cokelat, seperti cat', why: 'Cat menyerap cahaya. Lampu menambah cahaya, sehingga hasilnya lebih terang daripada setiap lampu sendiri.' },
+          { text: 'kuning', why: 'Benar. Sama dengan merah 255, hijau 255, biru 0 di bagian A.', right: true },
+          { text: 'putih', why: 'Untuk putih kamu juga memerlukan cahaya biru.' },
+        ] },
+      ],
+    },
+    teacher: {
+      en: {
+        goal: 'Pupils see that a picture is a row of numbers with rules for reading it, and find the rule for its size themselves.',
+        time: '60 to 80 minutes. Each part takes about 20 minutes and can stand on its own.',
+        before: [
+          'Look at a phone screen through a drop of water: the three lamps of a pixel become visible.',
+          'Repeat that 8 bits make a byte and that one bit is 0 or 1.',
+          'Turn the screens to the same brightness and switch off night mode, or colours will look too yellow.',
+        ],
+        during: [
+          'Colour X: with the red filter only the red slider matters. Pupils then do green and blue.',
+          'Pupils who cannot see small colour differences can work with a partner or compare the brightness through the filters.',
+          'File X: let pupils move the slider one step at a time. Near the right width slanted lines appear.',
+        ],
+        after: [
+          'Collect the values for Colour X from the class and compare the spread. This is the uncertainty of the eye.',
+          'Ask what a program would show if the width in the header of a file were wrong.',
+        ],
+        answers: [
+          'Colour X is red 200, green 100, blue 50 (#C86432). A match within about 15 on each slider is good.',
+          'Bytes with 24 bits: 192, 768 and 3072. For 32 × 32: 1024 with 8 bits and 128 with 1 bit.',
+          'Rule: width × height × bits per pixel ÷ 8.',
+          'File X is 12 pixels wide and 16 high and shows a fir tree. Every width gives 24 bytes, so the size does not tell the width.',
+        ],
+        listen: 'Pupils who say that a picture twice as large needs twice as many bytes. Let them count the pixels of 8 × 8 and 16 × 16.',
+        oneDevice: 'Do part C with the projector. Pupils call out “wider” or “narrower” until the picture appears. For part B they work out the bytes on paper before you record them.',
+      },
+      id: {
+        goal: 'Siswa melihat bahwa gambar adalah deretan angka dengan aturan untuk membacanya, dan menemukan sendiri aturan ukurannya.',
+        time: '60 sampai 80 menit. Setiap bagian memakan waktu sekitar 20 menit dan bisa berdiri sendiri.',
+        before: [
+          'Lihat layar ponsel melalui setetes air: ketiga lampu sebuah piksel menjadi terlihat.',
+          'Ulangi bahwa 8 bit adalah satu byte dan satu bit bernilai 0 atau 1.',
+          'Samakan kecerahan layar dan matikan mode malam, karena warnanya akan terlihat terlalu kuning.',
+        ],
+        during: [
+          'Warna X: dengan filter merah hanya slider merah yang berpengaruh. Setelah itu siswa mengerjakan hijau dan biru.',
+          'Siswa yang sulit melihat perbedaan warna kecil bisa bekerja berpasangan atau membandingkan kecerahan melalui filter.',
+          'Berkas X: biarkan siswa menggeser slider satu langkah setiap kali. Di dekat lebar yang benar muncul garis miring.',
+        ],
+        after: [
+          'Kumpulkan nilai Warna X dari seluruh kelas dan bandingkan sebarannya. Inilah ketidakpastian mata.',
+          'Tanyakan apa yang ditampilkan program jika lebar di kepala berkas salah.',
+        ],
+        answers: [
+          'Warna X adalah merah 200, hijau 100, biru 50 (#C86432). Kecocokan dalam selisih sekitar 15 pada setiap slider sudah baik.',
+          'Byte dengan 24 bit: 192, 768 dan 3072. Untuk 32 × 32: 1024 dengan 8 bit dan 128 dengan 1 bit.',
+          'Aturan: lebar × tinggi × bit per piksel ÷ 8.',
+          'Berkas X lebarnya 12 piksel dan tingginya 16, dan menunjukkan pohon cemara. Setiap lebar menghasilkan 24 byte, jadi ukuran tidak memberi tahu lebarnya.',
+        ],
+        listen: 'Siswa yang mengatakan bahwa gambar dua kali lebih besar memerlukan dua kali lebih banyak byte. Minta mereka menghitung piksel 8 × 8 dan 16 × 16.',
+        oneDevice: 'Kerjakan bagian C dengan proyektor. Siswa menyebut “lebih lebar” atau “lebih sempit” sampai gambarnya muncul. Untuk bagian B, mereka menghitung byte di kertas sebelum kamu mencatatnya.',
+      },
     },
   },
 };
