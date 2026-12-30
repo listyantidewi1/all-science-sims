@@ -1,153 +1,166 @@
-import { createCanvas, loop } from '../../../lib/canvas.js';
-import { slider, button, row, toggle } from '../../../lib/controls.js';
+import { C, LIMIT, OFFSET, source, received } from './model.js';
+import { toggle } from '../../../lib/controls.js';
+import { sectionView } from '../../../lib/section-view.js';
+import { slider, button, row } from '../../../lib/controls.js';
+import { tr, num } from '../../../i18n/index.js';
 
-const c = 343; // speed of sound, m/s
+const L = (en,id) => ({en,id});
+const T = (en,id) => tr(L(en,id));
 
-export function mount(rootEl) {
-  const canvasWrap = document.createElement('div');
-  rootEl.appendChild(canvasWrap);
-  const ctrlPanel = document.createElement('div');
-  ctrlPanel.className = 'sim-controls';
-  rootEl.appendChild(ctrlPanel);
-
-  const cv = createCanvas(canvasWrap, { aspect: 16 / 9 });
-
-  const params = {
-    fSrc: 440,
-    speed: 60,    // m/s
-    running: true,
-  };
-
-  // Source moves left-right between -200 m and +200 m past a fixed observer at (0, 8 m).
-  let state = { x: -200, vx: 60, t: 0 };
-
-  let audioCtx = null;
-  let osc = null, gain = null;
-  let playing = false;
-
-  function startAudio() {
-    if (playing) return;
-    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-    if (audioCtx.state === 'suspended') audioCtx.resume();
-    osc = audioCtx.createOscillator();
-    osc.type = 'sawtooth';
-    osc.frequency.value = params.fSrc;
-    gain = audioCtx.createGain();
-    gain.gain.value = 0.10;
-    osc.connect(gain); gain.connect(audioCtx.destination);
-    osc.start();
-    playing = true;
-    playB.label = '⏸ Stop';
-  }
-  function stopAudio() {
-    if (!playing) return;
-    try { osc.stop(); } catch {}
-    osc = gain = null;
-    playing = false;
-    playB.label = '▶ Play';
+export function mount(root) {
+  const view = sectionView(root,w => w/Math.max(375,w*.6));
+  const { cv,ctx,controls,rect,gradient,poly,label,line,arrow,dot,readout } = view;
+  let frequency = 440, speed = 60, moving = true;
+  let distance = 130, time = 0;
+  const velocity = () => moving ? speed : 0;
+  function reset() { distance = 130; time = 0; }
+  function advance(dt) {
+    distance = (distance+velocity()*dt)%(4*LIMIT);
+    time += dt;
   }
 
-  function step(dt) {
-    if (!params.running) return;
-    state.vx = params.speed * Math.sign(state.vx || 1);
-    state.x += state.vx * dt;
-    if (state.x > 200) state.vx = -Math.abs(state.vx);
-    if (state.x < -200) state.vx = Math.abs(state.vx);
-    state.t += dt;
-
-    // Doppler: observer at (0, 8)
-    const dx = 0 - state.x, dy = 8 - 0;
-    const dist = Math.hypot(dx, dy);
-    // Velocity component toward observer:
-    const vRadial = -(state.vx * dx) / dist;  // positive if moving toward observer
-    const fObs = params.fSrc * c / (c - vRadial);
-
-    if (playing) {
-      osc.frequency.setTargetAtTime(fObs, audioCtx.currentTime, 0.02);
-      // Volume drops with distance
-      gain.gain.setTargetAtTime(0.10 / Math.max(1, dist / 30), audioCtx.currentTime, 0.05);
+  // An opt-in oscillator follows the same received frequency as the display.
+  let audio, oscillator, volume;
+  function tune(r) {
+    if (!oscillator) return;
+    oscillator.frequency.setTargetAtTime(r.heard,audio.currentTime,.012);
+    volume.gain.setTargetAtTime(.065/Math.max(1,C*r.delay/30),audio.currentTime,.025);
+  }
+  function silence() {
+    if (oscillator) {
+      volume.gain.cancelScheduledValues(audio.currentTime);
+      volume.gain.setTargetAtTime(0,audio.currentTime,.008);
+      oscillator.stop(audio.currentTime+.06);
+      oscillator = null;
     }
+    play.label = L('Play sound','Putar bunyi');
+  }
+  async function sound() {
+    if (oscillator) return silence();
+    try {
+      audio ??= new (window.AudioContext || window.webkitAudioContext)();
+      if (audio.state==='suspended') await audio.resume();
+      if (oscillator || audio.state==='closed') return;
+      oscillator = audio.createOscillator();
+      oscillator.type = 'sawtooth';
+      volume = audio.createGain();
+      volume.gain.value = 0;
+      const r = received(distance,velocity(),frequency);
+      oscillator.frequency.value = r.heard;
+      oscillator.connect(volume);
+      volume.connect(audio.destination);
+      oscillator.start();
+      tune(r);
+      play.label = L('Stop sound','Matikan bunyi');
+    } catch {
+      if (oscillator) oscillator.disconnect();
+      oscillator = null;
+      play.label = L('Retry sound','Coba bunyi lagi');
+    }
+  }
+
+  function ambulance(x,y,sign,size) {
+    ctx.save();
+    ctx.translate(x,y);
+    ctx.scale(size*sign,size);
+    for (const a of [-17,10]) for (const b of [-12,8]) rect(a,b,8,4,'#0b1523');
+    rect(-24,-10,39,20,'#9ab3c4');
+    rect(-23,-9,35,18,gradient(-9,18,'#c0ced6','#ffffff','#e3eef4'));
+    rect(12,-8,10,16,'#dfeaf0');
+    poly('#234258',[8,-8],[14,-6],[14,6],[8,8]);
+    for (const s of [-1,1]) {
+      rect(-22,s*8-1,25,2,'#dc4341');
+      rect(19,s*5-1,3,3,'#ffdf73');
+    }
+    rect(-17,-2,11,4,'#c33139');
+    rect(-13.5,-5.5,4,11,'#c33139');
+    rect(-3,-7,6,14,'#243447');
+    rect(-2,-6,4,6,'#fb454b');
+    rect(-2,0,4,6,'#4498ff');
+    ctx.restore();
   }
 
   function draw() {
-    const ctx = cv.ctx;
-    const W = cv.width, H = cv.height;
-    ctx.fillStyle = '#0b1220';
-    ctx.fillRect(0, 0, W, H);
-
-    // World coords: 1 m = pxPerM
-    const pxPerM = (W - 100) / 400;
-    const cxScreen = W / 2;
-    const cy = H * 0.6;
-    const w2sX = (m) => cxScreen + m * pxPerM;
-
-    // Ground
-    ctx.fillStyle = '#475569';
-    ctx.fillRect(0, cy + 16, W, H - cy - 16);
-
-    // Observer (ear icon)
-    ctx.fillStyle = '#fbbf24';
+    const w = cv.width, h = cv.height, mapH = h-118;
+    const cx = w/2, road = mapH*.49, scale = Math.max(.28,(w-68)/(2*LIMIT));
+    const X = x => cx+x*scale;
+    const v = velocity(), now = source(distance), r = received(distance,v,frequency);
+    tune(r);
+    const state = Math.abs(r.heard-frequency)<.05 ? T('No shift','Tanpa pergeseran') :
+      r.radial>0 ? T('Higher pitch','Nada lebih tinggi') : T('Lower pitch','Nada lebih rendah');
+    const color = Math.abs(r.heard-frequency)<.05 ? '#e8f2fb' : r.radial>0 ? '#77f6c3' : '#ffae86';
+    rect(0,0,w,h,'#0b1829');
+    ctx.save();
     ctx.beginPath();
-    ctx.arc(cxScreen, cy + 16, 16, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.fillStyle = '#0b1220';
-    ctx.font = 'bold 16px system-ui, -apple-system, Roboto, sans-serif';
-    ctx.textAlign = 'center';
-    ctx.fillText('👂', cxScreen, cy + 22);
-    ctx.textAlign = 'left';
-
-    // Source (siren)
-    const sx = w2sX(state.x);
-    ctx.fillStyle = state.vx > 0 ? '#10b981' : '#ef4444';
-    ctx.beginPath();
-    ctx.arc(sx, cy - 30, 18, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.fillStyle = '#fff';
-    ctx.font = 'bold 16px system-ui, -apple-system, Roboto, sans-serif';
-    ctx.textAlign = 'center';
-    ctx.fillText('🚨', sx, cy - 25);
-    ctx.textAlign = 'left';
-
-    // Wavefronts (concentric circles emanating from past positions)
-    const tmax = 400 / Math.max(20, params.speed); // wave-life seconds
-    ctx.strokeStyle = 'rgba(120,130,150,0.4)';
-    ctx.lineWidth = 1;
-    const nWaves = 16;
-    for (let i = 0; i < nWaves; i++) {
-      const tEmit = state.t - i / params.fSrc * 12;   // sample old emission times
-      const xEmit = state.x - state.vx * (state.t - tEmit);
-      const r = (state.t - tEmit) * c;
+    ctx.rect(0,33,w,mapH-33);
+    ctx.clip();
+    rect(0,33,w,mapH,gradient(33,mapH,'#214942','#122f32'));
+    for (let i=0; i<w; i+=53) {
+      for (const y of [49+(i%17),mapH-17-(i%19)]) {
+        dot(i+5,y+4,15,'#102c29');
+        dot(i,y,14,'#316047');
+        dot(i-5,y-4,8,'#477955');
+      }
+    }
+    // Keep the verge between the measured source path and the listener.
+    const verge = Math.min(21,scale*4.5);
+    rect(0,road-verge-28,w,verge*2+30,'#869498');
+    rect(0,road-verge-26,w,verge*2+26,'#2c3947');
+    for (const y of [road-verge-24,road+verge-2]) rect(0,y,w,1.5,'#e5cb85');
+    for (let x=0; x<w; x+=33) rect(x,road-13,16,1.4,'#b5b9bd');
+    // A sample of crests. Each centre stays at its own emission point, even across a turn.
+    const every = Math.max(1,Math.round(frequency*.115)), period = every/frequency;
+    const maxAge = Math.hypot(w,mapH)/(scale*C);
+    ctx.lineWidth = 1.45;
+    for (let age=time%period; age<=maxAge; age+=period) {
+      const emitted = source(distance-v*age);
       ctx.beginPath();
-      ctx.arc(w2sX(xEmit), cy - 30, r * pxPerM, 0, Math.PI * 2);
+      ctx.arc(X(emitted.x),road,age*C*scale,0,Math.PI*2);
+      ctx.strokeStyle = 'rgba(141,229,255,'+(.68-.5*age/maxAge)+')';
       ctx.stroke();
     }
-
-    // Doppler-shifted frequency readout
-    const dx = 0 - state.x, dy = 8 - 0;
-    const dist = Math.hypot(dx, dy);
-    const vRadial = -(state.vx * dx) / dist;
-    const fObs = params.fSrc * c / (c - vRadial);
-    cv.readout(8, 8, 320, 70);
-    ctx.fillStyle = '#fff';
-    ctx.font = 'bold 14px ui-monospace, Menlo, Consolas, monospace';
-    ctx.fillText(`f_source = ${params.fSrc.toFixed(0)} Hz`, 16, 28);
-    ctx.fillStyle = fObs > params.fSrc ? '#10b981' : fObs < params.fSrc ? '#ef4444' : '#fbbf24';
-    ctx.fillText(`f_observed = ${fObs.toFixed(1)} Hz`, 16, 48);
-    ctx.fillStyle = 'rgba(120,130,150,0.85)';
-    ctx.font = '11px ui-monospace, Menlo, Consolas, monospace';
-    ctx.fillText(`v_radial toward listener = ${vRadial.toFixed(1)} m/s`, 16, 66);
+    const sx = X(now.x), ear = road+OFFSET*scale;
+    ambulance(sx,road,now.sign,Math.min(1.35,w/355));
+    if (v) arrow(sx-now.sign*18,road-20,sx+now.sign*18,road-20,'#fff',2);
+    // The vehicle is enlarged. Only the two marker centres determine the distance.
+    line('#ffc759',1.6,[cx,ear],[cx,road+51]);
+    dot(sx,road,3.3,'#ff464f','#fff');
+    dot(cx,ear,4.6,'#ffd479','#142232');
+    const tag = T('Listener','Pendengar')+' · 8 m';
+    rect(cx-70,road+49,140,24,'#09192def');
+    label(tag,cx,road+61,'#ffdf8b');
+    ctx.restore();
+    label(T('At listener','Di pendengar'),12,16,'#d1e8ff','left');
+    label(state,w-12,16,color,'right');
+    const x = 15, width = w-30;
+    for (const [i,name,hz,ink] of [[0,T('Source','Sumber'),frequency,'#82ceff'],[1,T('Heard','Terdengar'),r.heard,color]]) {
+      const y = mapH+15+i*39;
+      label(name,x,y,ink,'left');
+      label(num(hz,i)+' Hz',w-x,y,ink,'right');
+      rect(x,y+12,width,6,'#2b4055');
+      rect(x,y+12,width*hz/(frequency*C/(C-200)),6,ink);
+    }
+    const sample = T('Showing 1 crest in ','Tampak 1 puncak dari ')+every;
+    label(sample,cx,h-14,'#bed7e9');
+    const pitch = T('Heard','Terdengar')+' '+num(r.heard,1)+' Hz';
+    const radial = T('Toward listener','Ke arah pendengar')+' '+num(Math.abs(r.radial)<.05?0:r.radial,1)+' m/s';
+    const delay = T('Travel time','Waktu tempuh')+' '+num(r.delay*1000,1)+' ms';
+    view.describe([state,pitch,radial,delay].join('. '));
+    readout(T('Source','Sumber')+' '+frequency+' Hz · '+pitch,radial,delay);
   }
 
-  // controls
-  const fS = slider({ label: 'Source frequency (Hz)', min: 100, max: 880, step: 1, value: params.fSrc,
-    onInput: (v) => { params.fSrc = v; } });
-  const speedS = slider({ label: 'Source speed (m/s)', min: 0, max: 200, step: 1, value: params.speed,
-    onInput: (v) => { params.speed = v; } });
-  const playB = button({ label: '▶ Play', primary: true, onClick: () => { playing ? stopAudio() : startAudio(); } });
-  const runT = toggle({ label: 'Source moving', value: params.running, onChange: (v) => { params.running = v; } });
-  ctrlPanel.append(fS.el, speedS.el, runT.el, row(playB));
-
-  const animator = loop((dt) => { step(Math.min(0.05, dt)); draw(); });
-  animator.start();
-  return () => { stopAudio(); if (audioCtx) try { audioCtx.close(); } catch {} animator.stop(); cv.destroy(); };
+  const freq = slider({label:L('Source frequency (Hz)','Frekuensi sumber (Hz)'),min:100,max:880,value:frequency,onInput:value => {frequency=value;time=0;}});
+  const pace = slider({label:L('Source speed (m/s)','Kelajuan sumber (m/s)'),min:0,max:200,value:speed,onInput:value => {speed=value;time=0;}});
+  const move = toggle({label:L('Source moving','Sumber bergerak'),value:true,onChange:v => {moving=v;time=0;}});
+  const play = button({label:L('Play sound','Putar bunyi'),primary:true,onClick:sound});
+  function place(en,id,position) {
+    return button({label:L(en,id),onClick() {distance=position;time=0;}});
+  }
+  controls.append(freq.el,pace.el,row(move,play),row(place('Approach','Mendekat',130),place('Level','Sejajar',200),place('Recede','Menjauh',320)));
+  const hint = document.createElement('p');
+  hint.textContent = T('Top view. The ambulance is enlarged. The bars compare pitch relative to the source. Red marks the siren and gold marks the listener. Pause to sample the sound. Switch off source motion to compare a stationary siren.',
+    'Tampak atas. Gambar ambulans diperbesar. Batang membandingkan frekuensi dengan frekuensi sumber. Titik merah menandai sirene dan titik kuning menandai pendengar. Jeda untuk mendengar nada saat itu. Matikan gerak sumber untuk membandingkan sirene diam.');
+  controls.append(hint);
+  const stop = view.playback({draw,advance,reset,step:() => advance(.05),stepLabel:L('Step 50 ms','Maju 50 ms')});
+  return () => {silence(); if (audio) audio.close().catch(()=>{});stop();};
 }
