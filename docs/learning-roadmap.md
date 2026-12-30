@@ -39,7 +39,7 @@ Counts updated after biology batch 6 and Earth and space batch 2 on 28 December 
 | Chemistry | 38 | 0 | 7 |
 | Biology | 40 | 0 | 11 |
 | Earth and space | 21 | 0 | 8 |
-| Computer science | 7 | 18 | 15 |
+| Computer science | 11 | 14 | 15 |
 | Data science | 3 | 12 | 9 |
 | Social science | 1 | 6 | 13 |
 | Mathematics | 22 | 13 | 16 |
@@ -49,7 +49,7 @@ Counts updated after biology batch 6 and Earth and space batch 2 on 28 December 
 | Climate | 3 | 6 | 5 |
 | Psychology | 0 | 6 | 4 |
 | Cognitive science | 1 | 5 | 4 |
-| **Total** | **214** | **84** | **109** |
+| **Total** | **218** | **80** | **109** |
 
 Rebuild the work list from the current checkout. Each row carries the path, grades, next structural task, coverage flags and question counts. The two languages currently have 1,249 Challenge questions each. Count parity does not establish translation quality.
 
@@ -93,5 +93,5 @@ The four previously held labs now have bilingual measurement tasks, an unknown t
 ### Next evidence to collect
 
 1. Check the active branches and run `node scripts/learning-queue.mjs computer-science`. The first two grade 7 labs in this queue are Flowchart Runner and Pixels and Colour. Start with the lowest grades. Keep each batch small. Verify actual measurements and model limits before writing questions.
-2. After the remaining 84 labs, add investigations for the 109 lessons without one. Mathematics, computer science and social science have the largest gaps. Biology still needs 11 investigations.
+2. After the remaining 80 labs, add investigations for the 109 lessons without one. Mathematics, computer science and social science have the largest gaps. Biology still needs 11 investigations.
 3. Ask an independent teacher to try an unfamiliar transfer question in each language. Follow the [human review protocol](review-2026-12-26/README.md) for real phones, pupils, specialist review and consent. Keep the blood lesson's clinical sign-off, sound listening, tuning and school textbook checks open.

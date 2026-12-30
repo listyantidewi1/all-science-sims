@@ -14,16 +14,14 @@ export default {
   },
   tryThis: {
     en: [
-      'Program 2 (regular polygon): before each run, predict the turning angle for n = 5, 8 and 12, then change n and check the console and the "total turning" readout. Which number never changes?',
-      'Program 3 (find the bug): run it and look at the turn arcs. Change one number so that the turtle draws a closed triangle and the total turning becomes 360°.',
-      'Program 5 (the flower of 36 circles): it is slow at real Python speed. Add t.speed(0) after line 3 and run again, then try range(18) with t.right(20). What stays the same?',
-      'Make an error on purpose: change t.forward(120) to t.forwad(120), or t.color("green") to t.color("hijau"), press Run and read the last line of the message in the console.',
+      'Program 1 (square): change 90 to 100 and run. How far does the turtle miss its starting point? Then try 80.',
+      'Program 5 (flower of 36 circles): add t.speed(0) after line 3. Then try range(18) with t.right(20). What stays the same?',
+      'Make a mistake on purpose: change t.forward(120) in program 1 to t.forwad(120), press Run and read the last line of the message.',
     ],
     id: [
-      'Program 2 (segi-n beraturan): sebelum setiap kali menjalankan, tebak sudut belok untuk n = 5, 8, dan 12, lalu ubah n dan periksa konsol serta penghitung "total belokan". Bilangan mana yang tidak pernah berubah?',
-      'Program 3 (cari bug): jalankan dan perhatikan busur belokannya. Ubah satu angka agar kura-kura menggambar segitiga tertutup dan total belokannya menjadi 360°.',
-      'Program 5 (bunga 36 lingkaran): pada kecepatan Python asli gambarnya lambat. Tambahkan t.speed(0) setelah baris 3 lalu jalankan lagi, kemudian coba range(18) dengan t.right(20). Apa yang tetap sama?',
-      'Buat kesalahan dengan sengaja: ubah t.forward(120) menjadi t.forwad(120), atau t.color("green") menjadi t.color("hijau"), tekan Jalankan, lalu baca baris terakhir pesan di konsol.',
+      'Program 1 (persegi): ubah 90 menjadi 100 dan jalankan. Seberapa jauh kura-kura meleset dari titik awalnya? Lalu coba 80.',
+      'Program 5 (bunga 36 lingkaran): tambahkan t.speed(0) setelah baris 3. Lalu coba range(18) dengan t.right(20). Apa yang tetap sama?',
+      'Buat kesalahan dengan sengaja: ubah t.forward(120) di program 1 menjadi t.forwad(120), tekan Jalankan, dan baca baris terakhir pesannya.',
     ],
   },
 
@@ -148,14 +146,102 @@ export default {
         { q: 'A turtle draws a regular octagon (8 sides). How many degrees must it turn at each corner, and what is the interior angle?', a: 'Turn 360° / 8 = 45° at each corner; the interior angle is 180° − 45° = 135°. The total turning is 8 × 45° = 360°.' },
         { q: 'A seven-pointed star is drawn with t.right(3 * 360 / 7) seven times. What is the total turning, and how many full turns is that?', a: 'Each turn is about 154.29°; 7 × 154.29° = 3 × 360° = 1080°, three full turns.' },
         { q: 'sisi = input("Sisi: ") followed by t.forward(sisi) stops with TypeError: can\'t multiply sequence by non-int of type \'float\'. Why, and how do you fix it?', a: 'input() always returns text (str), and the turtle multiplies its direction (floats) by the distance. Convert first: sisi = int(input("Sisi: ")).' },
-        { q: 'How many straight sides does circle(60) draw, and why does the square-plus-flower program (program 5) end where it started?', a: '1 + int(min(11 + 60/6, 59)) = 22 sides. After each circle the turtle is back at its start, and the 36 turns of 10° add up to 360°, so it ends at the start with its starting heading.' },
+        { q: 'How many straight sides does circle(60) draw, and why does the flower of circles (program 5) end where it started?', a: '1 + int(min(11 + 60/6, 59)) = 22 sides. After each circle the turtle is back at its start, and the 36 turns of 10° add up to 360°, so it ends at the start with its starting heading.' },
       ],
       id: [
         { q: 'Kura-kura menggambar segi delapan beraturan. Berapa derajat ia harus berbelok di setiap pojok, dan berapa sudut dalamnya?', a: 'Berbelok 360° / 8 = 45° di setiap pojok; sudut dalamnya 180° − 45° = 135°. Total belokannya 8 × 45° = 360°.' },
         { q: 'Bintang tujuh digambar dengan t.right(3 * 360 / 7) sebanyak tujuh kali. Berapa total belokannya, dan berapa putaran penuh?', a: 'Setiap belokan sekitar 154,29°; 7 × 154,29° = 3 × 360° = 1080°, tiga putaran penuh.' },
         { q: 'sisi = input("Sisi: ") lalu t.forward(sisi) berhenti dengan TypeError: can\'t multiply sequence by non-int of type \'float\'. Mengapa, dan bagaimana memperbaikinya?', a: 'input() selalu menghasilkan teks (str), sedangkan kura-kura mengalikan arahnya (bilangan pecahan) dengan jarak. Ubah dulu: sisi = int(input("Sisi: ")).' },
-        { q: 'Berapa sisi lurus yang digambar circle(60), dan mengapa program persegi-dan-bunga (program 5) berakhir di titik awalnya?', a: '1 + int(min(11 + 60/6, 59)) = 22 sisi. Setelah setiap lingkaran kura-kura kembali ke titik awalnya, dan 36 belokan 10° berjumlah 360°, sehingga ia berakhir di titik awal dengan arah semula.' },
+        { q: 'Berapa sisi lurus yang digambar circle(60), dan mengapa program bunga lingkaran (program 5) berakhir di titik awalnya?', a: '1 + int(min(11 + 60/6, 59)) = 22 sisi. Setelah setiap lingkaran kura-kura kembali ke titik awalnya, dan 36 belokan 10° berjumlah 360°, sehingga ia berakhir di titik awal dengan arah semula.' },
       ],
+    },
+    quiz: {
+      en: [
+        { q: 'You record a closed shape with 5 equal sides. Which turn stands in your table?', options: [
+          { text: '72°', why: 'Right. The turtle turns round once in five equal turns: 360° ÷ 5 = 72°.', right: true },
+          { text: '108°', why: 'That is the angle inside the shape. The turtle looks straight ahead and turns by the angle outside: 180° − 108°.' },
+          { text: '60°', why: 'With 60° the shape closes after six sides, not after five.' },
+        ] },
+        { q: 'A cleaning robot drives a path of 10 equal sides and ends where it began, looking the same way. It turned round once. How far did it turn at each corner?', options: [
+          { text: '10°', why: 'Ten turns of 10° make only 100°. The robot would look another way at the end.' },
+          { text: '144°', why: 'That is the angle inside the shape. Ten turns of 144° would be four full turns.' },
+          { text: '36°', why: 'Right. The turns add up to one full turn: 360° ÷ 10 = 36°.', right: true },
+        ] },
+        { q: 'The star of program 4 shows a total turning of −720°. What does this mean?', options: [
+          { text: 'The program has a mistake, because a closed shape always turns 360°.', why: 'Only shapes whose lines do not cross turn 360°. A star turns round more than once.' },
+          { text: 'The turtle turned round twice, to the right.', why: 'Right. 5 × 144° = 720° is two full turns, and the minus sign stands for turns to the right.', right: true },
+          { text: 'The turtle walked backwards.', why: 'The turtle walked forward 200 each time. The sign tells only which way it turned.' },
+        ] },
+      ],
+      id: [
+        { q: 'Kamu mencatat bentuk tertutup dengan 5 sisi sama panjang. Belokan berapa yang ada di tabelmu?', options: [
+          { text: '72°', why: 'Benar. Kura-kura berputar satu kali dalam lima belokan yang sama: 360° ÷ 5 = 72°.', right: true },
+          { text: '108°', why: 'Itu sudut di dalam bentuknya. Kura-kura menghadap lurus ke depan dan berbelok sebesar sudut luar: 180° − 108°.' },
+          { text: '60°', why: 'Dengan 60° bentuknya menutup setelah enam sisi, bukan lima.' },
+        ] },
+        { q: 'Sebuah robot pembersih menempuh lintasan dengan 10 sisi sama panjang dan berakhir di tempat ia mulai, menghadap arah yang sama. Ia berputar satu kali. Berapa ia berbelok di setiap pojok?', options: [
+          { text: '10°', why: 'Sepuluh belokan 10° hanya 100°. Robot akan menghadap arah lain pada akhirnya.' },
+          { text: '144°', why: 'Itu sudut di dalam bentuknya. Sepuluh belokan 144° adalah empat putaran penuh.' },
+          { text: '36°', why: 'Benar. Semua belokan berjumlah satu putaran penuh: 360° ÷ 10 = 36°.', right: true },
+        ] },
+        { q: 'Bintang di program 4 menunjukkan total belokan −720°. Apa artinya?', options: [
+          { text: 'Programnya salah, karena bentuk tertutup selalu berbelok 360°.', why: 'Hanya bentuk yang garisnya tidak berpotongan yang berbelok 360°. Bintang berputar lebih dari satu kali.' },
+          { text: 'Kura-kura berputar dua kali, ke kanan.', why: 'Benar. 5 × 144° = 720° adalah dua putaran penuh, dan tanda minus berarti belok kanan.', right: true },
+          { text: 'Kura-kura berjalan mundur.', why: 'Kura-kura maju 200 setiap kali. Tandanya hanya menunjukkan arah belokannya.' },
+        ] },
+      ],
+    },
+    teacher: {
+      en: {
+        goal: 'Pupils find the rule for the turning angle by trying, and use a loop to draw what they planned.',
+        time: 'Two lessons of 40 minutes. The second for the star, the mystery star and the pupils\' own drawing.',
+        before: [
+          'Let a pupil walk a square on the floor and say each turn aloud. Then a triangle.',
+          'Show how to run a program, step through it and change a number.',
+        ],
+        during: [
+          'Pupils who type 60 for the triangle should walk it. The total turning on the screen shows only 180°.',
+          'Ask pupils to compute the last angle from the pattern of the others before they try it.',
+          'For the mystery star, let them first count the points and then try 40, 80, 120 and 160 degrees.',
+        ],
+        after: [
+          'Collect the rule: turn = full turns × 360° ÷ number of sides.',
+          'Let pupils design their own star or pattern and swap the program with a neighbour, who predicts the drawing.',
+        ],
+        answers: [
+          'Turns that close the shape: 120°, 90°, 72°, 60° and 45° for n = 3, 4, 5, 6 and 8.',
+          'Program 3: the turn must be 120° instead of 60°.',
+          'Program 4: 5 × 144° = 720°, two full turns to the right.',
+          'The mystery star has 9 points and a turn of 160°: 9 × 160° = 1440°, four full turns.',
+        ],
+        listen: 'Pupils who mix up the angle in the shape and the turn. Ask: which way do you look when you arrive at the corner, and which way when you leave it?',
+        oneDevice: 'Let pupils write their turn for n = 5 on paper. Run three different answers on the projector and discuss why two of them do not close.',
+      },
+      id: {
+        goal: 'Siswa menemukan aturan sudut belok dengan mencoba, dan memakai perulangan untuk menggambar yang mereka rencanakan.',
+        time: 'Dua jam pelajaran masing-masing 40 menit. Yang kedua untuk bintang, bintang misteri, dan gambar siswa sendiri.',
+        before: [
+          'Mintalah seorang siswa berjalan membentuk persegi di lantai dan menyebutkan setiap belokan. Lalu segitiga.',
+          'Tunjukkan cara menjalankan program, melangkah baris demi baris, dan mengubah angka.',
+        ],
+        during: [
+          'Siswa yang mengetik 60 untuk segitiga sebaiknya berjalan sendiri. Total belokan di layar hanya menunjukkan 180°.',
+          'Minta siswa menghitung sudut terakhir dari pola sudut lainnya sebelum mencobanya.',
+          'Untuk bintang misteri, minta mereka menghitung ujungnya dahulu lalu mencoba 40, 80, 120 dan 160 derajat.',
+        ],
+        after: [
+          'Kumpulkan aturannya: belokan = putaran penuh × 360° ÷ banyak sisi.',
+          'Biarkan siswa merancang bintang atau pola sendiri dan menukar programnya dengan teman, yang menebak gambarnya.',
+        ],
+        answers: [
+          'Belokan yang menutup bentuk: 120°, 90°, 72°, 60° dan 45° untuk n = 3, 4, 5, 6 dan 8.',
+          'Program 3: belokannya harus 120°, bukan 60°.',
+          'Program 4: 5 × 144° = 720°, dua putaran penuh ke kanan.',
+          'Bintang misteri punya 9 ujung dan belokan 160°: 9 × 160° = 1440°, empat putaran penuh.',
+        ],
+        listen: 'Siswa yang mencampuradukkan sudut di dalam bentuk dan belokan. Tanyakan: ke mana kamu menghadap saat tiba di pojok, dan ke mana saat meninggalkannya?',
+        oneDevice: 'Mintalah siswa menulis belokan mereka untuk n = 5 di kertas. Jalankan tiga jawaban berbeda dengan proyektor dan bahas mengapa dua di antaranya tidak menutup.',
+      },
     },
   },
 };

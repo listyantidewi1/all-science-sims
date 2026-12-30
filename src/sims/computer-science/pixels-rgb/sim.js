@@ -1,350 +1,216 @@
 import { createCanvas, loop } from '../../../lib/canvas.js';
 import { slider, toggle, button, select, row } from '../../../lib/controls.js';
 import { labPanel } from '../../../lib/lab.js';
-import { getLocale, num } from '../../../i18n/index.js';
+import { drawing, L, T, fmt, gold, ink, faint } from '../../../lib/experiment.js';
+import { DEPTHS, hex, bin, bytes, stored, COLOUR_X, FILE_X, rowsOf, blank, resample, smiley, blend } from './model.js';
 
-const DEPTHS = {
-  '1': { bits: 1, name: { en: '1-bit (black & white)', id: '1-bit (hitam & putih)' }, colours: 2 },
-  '8': { bits: 8, name: { en: '8-bit greyscale', id: 'Abu-abu 8-bit' }, colours: 256 },
-  '24': { bits: 24, name: { en: '24-bit colour', id: 'Warna 24-bit' }, colours: 16777216 },
-};
-const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
-const hex2 = (v) => v.toString(16).toUpperCase().padStart(2, '0');
-const bin8 = (v) => v.toString(2).padStart(8, '0');
-const lum = (r, g, b) => Math.round(0.299 * r + 0.587 * g + 0.114 * b);
+const CSS = `
+.pxl { padding: 0 12px 12px; display: grid; gap: 8px; }
+.pxl [hidden], .pxl-tools[hidden], .ctrl[hidden] { display: none !important; }
+.pxl p { margin: 0; line-height: 1.5; }
+.pxl table { justify-self: start; border-collapse: collapse; font: 15px/1.6 var(--font-mono, monospace); }
+.pxl th, .pxl td { padding: 1px 12px 1px 0; text-align: right; font-weight: 400; white-space: nowrap; }
+.pxl th { color: var(--color-muted); font-size: 13px; }
+.pxl th:first-child { text-align: left; }
+.pxl-size { font-size: 18px; font-weight: 700; }
+.pxl code { font: 15px/1.5 var(--font-mono, monospace); overflow-wrap: anywhere; }
+.pxl-tools { display: grid; gap: 10px; }
+`;
+const css = (rgb) => `rgb(${rgb.join(',')})`;
 
-export function mount(rootEl) {
-  const T = (en, id) => (getLocale() === 'id' ? id : en);
-  const canvasWrap = document.createElement('div');
-  rootEl.appendChild(canvasWrap);
-  const ctrlPanel = document.createElement('div');
-  ctrlPanel.className = 'sim-controls';
-  rootEl.appendChild(ctrlPanel);
-  const cv = createCanvas(canvasWrap, { aspect: 16 / 9 });
-  cv.canvas.style.touchAction = 'none';
+export function mount(root) {
+  const make = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+  root.append(make('style', '', CSS));
+  const pic = make('div'), under = make('div', 'pxl'), controls = make('div', 'sim-controls');
+  root.append(pic, under, controls);
+  const cv = createCanvas(pic, { aspect: (w) => (w < 560 ? 0.84 : 1.7) }), canvas = cv.canvas;
 
-  const state = {
-    n: 16,
-    img: null,          // Uint8Array n*n*3, always stored as RGB
-    depth: '24',
-    r: 255, g: 215, b: 0,
-    pick: false,
-    hover: null,        // {x, y} pixel under pointer / last painted
-    painting: false,
-    bg: [20, 28, 46],
-  };
+  const state = { part: 'mix', rgb: [255, 0, 0], filter: 'none', n: 16, depth: 24, pick: false, at: 0, width: 5 };
+  let img = smiley(state.n), painting = false, dirty = true, seen = -1;
+  const names = [L('Red', 'Merah'), L('Green', 'Hijau'), L('Blue', 'Biru')];
 
-  function newImage(n, fill = state.bg) {
-    const a = new Uint8Array(n * n * 3);
-    for (let i = 0; i < n * n; i++) { a[i * 3] = fill[0]; a[i * 3 + 1] = fill[1]; a[i * 3 + 2] = fill[2]; }
-    return a;
-  }
-  function resample(src, from, to) {
-    const out = new Uint8Array(to * to * 3);
-    for (let y = 0; y < to; y++) for (let x = 0; x < to; x++) {
-      const sx = Math.floor(x * from / to), sy = Math.floor(y * from / to);
-      const si = (sy * from + sx) * 3, di = (y * to + x) * 3;
-      out[di] = src[si]; out[di + 1] = src[si + 1]; out[di + 2] = src[si + 2];
-    }
-    return out;
-  }
-  function setPixel(x, y, r, g, b) {
-    if (x < 0 || y < 0 || x >= state.n || y >= state.n) return;
-    const i = (y * state.n + x) * 3;
-    state.img[i] = r; state.img[i + 1] = g; state.img[i + 2] = b;
-  }
-  function getPixel(img, n, x, y) {
-    const i = (y * n + x) * 3;
-    return [img[i], img[i + 1], img[i + 2]];
-  }
-  // How a stored RGB pixel is shown at the chosen bit depth.
-  function shown(r, g, b, depth = state.depth) {
-    if (depth === '24') return [r, g, b];
-    const L = lum(r, g, b);
-    if (depth === '8') return [L, L, L];
-    const v = L > 127 ? 255 : 0;
-    return [v, v, v];
-  }
-  const css = ([r, g, b]) => `rgb(${r},${g},${b})`;
-
-  function presetSmiley() {
-    const n = state.n;
-    state.img = newImage(n, state.bg);
-    const c = (n - 1) / 2, R = n * 0.42;
-    for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
-      const d = Math.hypot(x - c, y - c);
-      if (d <= R) setPixel(x, y, 255, 215, 0);
-      // eyes
-      const ex = n * 0.18, ey = n * 0.12, er = Math.max(0.6, n * 0.06);
-      if (Math.hypot(x - (c - ex), y - (c - ey)) <= er || Math.hypot(x - (c + ex), y - (c - ey)) <= er) setPixel(x, y, 20, 24, 40);
-      // mouth: lower arc
-      const ang = Math.atan2(y - c, x - c);
-      if (Math.abs(d - R * 0.6) <= Math.max(0.5, n * 0.04) && ang > 0.45 && ang < Math.PI - 0.45) setPixel(x, y, 200, 40, 40);
-    }
-  }
-  function presetGradient() {
-    const n = state.n;
-    state.img = newImage(n);
-    for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
-      setPixel(x, y, Math.round(255 * x / (n - 1)), Math.round(255 * y / (n - 1)), Math.round(255 * (1 - x / (n - 1)) * (1 - y / (n - 1))));
-    }
-  }
-
-  // ---------- layout ----------
-  function layout() {
-    const W = cv.width, H = cv.height;
-    const pad = W * 0.02;
-    const gs = Math.min(H * 0.84, W * 0.5);
-    const gx = pad, gy = H * 0.09;
-    const px = gx + gs + pad * 1.5, pw = W - px - pad;
-    return { W, H, pad, gs, gx, gy, px, pw, cell: gs / state.n };
-  }
-
-  // ---------- drawing ----------
-  function draw() {
-    const ctx = cv.ctx;
-    const g = layout();
-    const { W, H } = g;
-    if (W < 10 || H < 10) return;
-    ctx.fillStyle = '#0b1220';
-    ctx.fillRect(0, 0, W, H);
-    const fs = clamp(W * 0.0155, 8, 15);
-    const mono = `${fs}px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace`;
-    ctx.textBaseline = 'middle';
-    // Draw text left-aligned at (x, y), shrinking the font so it never runs past maxW.
-    // mk(size) builds the font string for a given pixel size.
-    const fit = (text, x, y, maxW, mk) => {
-      ctx.font = mk(fs);
-      const w = ctx.measureText(text).width;
-      if (w > maxW) ctx.font = mk(Math.max(7, fs * maxW / w));
-      ctx.fillText(text, x, y);
-    };
-    const sansMk = (s) => `${s}px system-ui, -apple-system, Roboto, sans-serif`;
-    const monoMk = (s) => `${s}px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace`;
-    const headMk = (s) => `600 ${s}px system-ui, sans-serif`;
-
-    // title over grid
-    ctx.textAlign = 'left';
-    ctx.fillStyle = '#94a3b8';
-    const n = state.n;
-    fit(`${T('Canvas', 'Kanvas')} ${n}×${n} = ${n * n} ${T('pixels', 'piksel')}  ·  ${T(DEPTHS[state.depth].name.en, DEPTHS[state.depth].name.id)}`, g.gx, g.gy * 0.5, g.gs, headMk);
-
-    // grid
-    const c = g.cell;
-    for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
-      const [r, gg, b] = getPixel(state.img, n, x, y);
-      ctx.fillStyle = css(shown(r, gg, b));
-      ctx.fillRect(g.gx + x * c, g.gy + y * c, c, c);
-    }
-    if (c >= 10) {
-      ctx.strokeStyle = 'rgba(148,163,184,0.25)'; ctx.lineWidth = 1;
-      ctx.beginPath();
-      for (let i = 0; i <= n; i++) {
-        ctx.moveTo(g.gx + i * c, g.gy); ctx.lineTo(g.gx + i * c, g.gy + g.gs);
-        ctx.moveTo(g.gx, g.gy + i * c); ctx.lineTo(g.gx + g.gs, g.gy + i * c);
-      }
-      ctx.stroke();
-    }
-    ctx.strokeStyle = '#64748b'; ctx.lineWidth = 2;
-    ctx.strokeRect(g.gx, g.gy, g.gs, g.gs);
-    if (state.hover) {
-      ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 2;
-      ctx.strokeRect(g.gx + state.hover.x * c, g.gy + state.hover.y * c, c, c);
-    }
-    ctx.fillStyle = '#64748b'; ctx.font = `${fs * 0.85}px system-ui, sans-serif`;
-    ctx.fillText(state.pick ? T('Tap a pixel to read its colour', 'Sentuh piksel untuk membaca warnanya') : T('Drag to paint with the mixed colour', 'Seret untuk melukis dengan warna campuran'), g.gx, g.gy + g.gs + fs * 1.1);
-
-    // ---------- right panel ----------
-    const px = g.px, pw = g.pw;
-    let y = g.gy * 0.5;
-    const lh = fs * 1.5;
-    const section = (label) => { ctx.fillStyle = '#94a3b8'; ctx.textAlign = 'left'; fit(label, px, y, pw, headMk); y += lh; };
-
-    // Colour mixer
-    section(T('Colour mixer: one pixel = three numbers', 'Pencampur warna: satu piksel = tiga angka'));
-    const sw = fs * 3.4;
-    ctx.fillStyle = css([state.r, state.g, state.b]);
-    ctx.fillRect(px, y - lh * 0.1, sw, lh * 3.1);
-    ctx.strokeStyle = '#f1f5f9'; ctx.lineWidth = 1.5; ctx.strokeRect(px, y - lh * 0.1, sw, lh * 3.1);
-    const bx = px + sw + fs * 0.8, barW = Math.max(20, pw - sw - fs * 0.8 - fs * 15.5);
-    const chans = [['R', state.r, '#ef4444'], ['G', state.g, '#22c55e'], ['B', state.b, '#3b82f6']];
-    chans.forEach(([k, v, col], i) => {
-      const yy = y + i * lh;
-      ctx.fillStyle = 'rgba(148,163,184,0.15)'; ctx.fillRect(bx, yy - lh * 0.3, barW, lh * 0.6);
-      ctx.fillStyle = col; ctx.fillRect(bx, yy - lh * 0.3, barW * v / 255, lh * 0.6);
-      ctx.fillStyle = '#e2e8f0'; ctx.textAlign = 'left';
-      fit(`${k} ${String(v).padStart(3, ' ')}  ${hex2(v)}  ${bin8(v)}`, bx + barW + fs * 0.6, yy, px + pw - (bx + barW + fs * 0.6), monoMk);
-    });
-    y += lh * 3.3;
-    ctx.fillStyle = '#fde68a'; ctx.font = `700 ${fs * 1.05}px ui-monospace, monospace`;
-    ctx.fillText(`#${hex2(state.r)}${hex2(state.g)}${hex2(state.b)}`, px, y);
-    ctx.fillStyle = '#cbd5e1';
-    fit(`= rgb(${state.r}, ${state.g}, ${state.b})  ·  24 bit`, px + fs * 5.2, y, pw - fs * 5.2, monoMk);
-    y += lh * 1.3;
-
-    // Zoom: selected pixel as stored at this bit depth
-    const hv = state.hover || { x: Math.floor(n / 2), y: Math.floor(n / 2) };
-    const [pr, pg, pb] = getPixel(state.img, n, hv.x, hv.y);
-    section(`${T('Zoom: pixel', 'Perbesar: piksel')} (${hv.x}, ${hv.y}) ${T('as stored at', 'seperti disimpan pada')} ${DEPTHS[state.depth].bits} bit`);
-    const zs = lh * 2.3;
-    ctx.fillStyle = css(shown(pr, pg, pb));
-    ctx.fillRect(px, y - lh * 0.1, zs, zs);
-    ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 2; ctx.strokeRect(px, y - lh * 0.1, zs, zs);
-    ctx.font = mono; ctx.textAlign = 'left';
-    const zx = px + zs + fs * 0.8;
-    if (state.depth === '24') {
-      ctx.fillStyle = '#fca5a5'; ctx.fillText(`R ${String(pr).padStart(3, ' ')} = ${bin8(pr)}`, zx, y + lh * 0.2);
-      ctx.fillStyle = '#86efac'; ctx.fillText(`G ${String(pg).padStart(3, ' ')} = ${bin8(pg)}`, zx, y + lh * 1.0);
-      ctx.fillStyle = '#93c5fd'; ctx.fillText(`B ${String(pb).padStart(3, ' ')} = ${bin8(pb)}`, zx, y + lh * 1.8);
-    } else if (state.depth === '8') {
-      const L = lum(pr, pg, pb);
-      ctx.fillStyle = '#e2e8f0'; ctx.fillText(`${T('grey', 'abu-abu')} ${L} = ${bin8(L)}`, zx, y + lh * 0.5);
-      ctx.fillStyle = '#94a3b8'; ctx.fillText(T('1 byte: 256 shades', '1 byte: 256 tingkat'), zx, y + lh * 1.4);
+  // ---- text under the picture ----
+  const table = make('table'), info = make('p'), size = make('p', 'pxl-size'), file = make('code');
+  info.setAttribute('role', 'status');
+  under.append(table, info, size, file);
+  function words() {
+    const mix = state.part === 'mix', paint = state.part === 'paint';
+    table.hidden = !mix; size.hidden = mix; file.hidden = mix || paint; info.hidden = mix;
+    if (mix) {
+      const line = (tag, cells) => { const tr = make('tr'); tr.append(...cells.map((c) => make(tag, '', c))); return tr; };
+      table.replaceChildren(line('th', [T('Your colour', 'Warnamu'), T('number', 'angka'), T('binary', 'biner'), T('hex', 'heksa')]),
+        ...state.rgb.map((v, i) => { const tr = line('td', [T(names[i].en, names[i].id), v, bin(v), hex(v)]); tr.firstChild.style.textAlign = 'left'; return tr; }));
+    } else if (paint) {
+      const x = state.at % state.n, y = Math.floor(state.at / state.n), s = stored(img[state.at], state.depth);
+      info.textContent = T(`Marked pixel: column ${x + 1}, row ${y + 1}. In the file: ${s.bits}`, `Piksel yang ditandai: kolom ${x + 1}, baris ${y + 1}. Di dalam berkas: ${s.bits}`);
+      size.textContent = T(`File size: ${fmt(bytes(state.n, state.n, state.depth), 0)} bytes`, `Ukuran berkas: ${fmt(bytes(state.n, state.n, state.depth), 0)} byte`);
     } else {
-      const bit = lum(pr, pg, pb) > 127 ? 1 : 0;
-      ctx.fillStyle = '#e2e8f0'; ctx.fillText(`${T('bit', 'bit')} = ${bit}  (${bit ? T('white', 'putih') : T('black', 'hitam')})`, zx, y + lh * 0.5);
-      ctx.fillStyle = '#94a3b8'; ctx.fillText(T('1 bit: only 2 values', '1 bit: hanya 2 nilai'), zx, y + lh * 1.4);
+      size.textContent = T('File X: 24 bytes, one bit for each pixel', 'Berkas X: 24 byte, satu bit untuk setiap piksel');
+      info.textContent = T('1 = light pixel, 0 = dark pixel. The bits are laid out from left to right, a new row after each full width.', '1 = piksel terang, 0 = piksel gelap. Bit disusun dari kiri ke kanan, baris baru setiap kali lebarnya penuh.');
+      file.textContent = FILE_X.join('').replace(/(.{8})/g, '$1 ').trim();
     }
-    y += zs + lh * 0.6;
+    if (paint) canvas.tabIndex = 0; else canvas.removeAttribute('tabindex');
+    canvas.setAttribute('role', paint ? 'application' : 'img');
+    canvas.setAttribute('aria-label', mix
+      ? T(`Three lamps and two colour patches. Your colour: red ${state.rgb[0]}, green ${state.rgb[1]}, blue ${state.rgb[2]}`, `Tiga lampu dan dua petak warna. Warnamu: merah ${state.rgb[0]}, hijau ${state.rgb[1]}, biru ${state.rgb[2]}`)
+      : paint ? T('Picture of pixels. Arrow keys move the mark, Enter paints.', 'Gambar dari piksel. Tombol panah memindahkan tanda, Enter melukis.')
+        : T(`The bits of File X in rows of ${state.width}`, `Bit Berkas X dalam baris berisi ${state.width}`));
+    canvas.style.touchAction = paint ? 'none' : '';
+    canvas.style.cursor = paint ? 'crosshair' : '';
+    dirty = true;
+  }
 
-    // File size
-    const bits = n * n * DEPTHS[state.depth].bits, bytes = bits / 8;
-    section(T('Raw file size', 'Ukuran berkas mentah'));
-    ctx.fillStyle = '#e2e8f0';
-    fit(`${n} × ${n} × ${DEPTHS[state.depth].bits} bit = ${num(bits)} bit = ${num(bytes)} ${T('bytes', 'byte')}${bytes >= 1024 ? ` = ${(bytes / 1024).toFixed(1)} KB` : ''}`, px, y, pw, monoMk);
-    y += lh;
-    ctx.fillStyle = '#94a3b8';
-    fit(`${T('Possible colours', 'Warna yang mungkin')}: ${num(DEPTHS[state.depth].colours)}  ·  Full HD 1920×1080 @ ${DEPTHS[state.depth].bits} bit = ${(1920 * 1080 * DEPTHS[state.depth].bits / 8 / 1e6).toFixed(1)} MB`, px, y, pw, sansMk);
-    y += lh * 1.3;
-
-    // Resolution comparison: the same picture at 8 / 16 / 32
-    section(T('Same picture, three resolutions', 'Gambar sama, tiga resolusi'));
-    const sizes = [8, 16, 32];
-    const thumb = Math.min((pw - fs * 2) / 3, H - y - lh * 2.2, lh * 4.5);
-    if (thumb > 12) {
-      sizes.forEach((s, i) => {
-        const tx = px + i * (thumb + fs);
-        const im = s === n ? state.img : resample(state.img, n, s);
-        const tc = thumb / s;
-        for (let yy = 0; yy < s; yy++) for (let xx = 0; xx < s; xx++) {
-          const [r, gg, b] = getPixel(im, s, xx, yy);
-          ctx.fillStyle = css(shown(r, gg, b));
-          ctx.fillRect(tx + xx * tc, y + yy * tc, tc + 0.5, tc + 0.5);
-        }
-        ctx.strokeStyle = s === n ? '#fbbf24' : '#475569'; ctx.lineWidth = s === n ? 2 : 1;
-        ctx.strokeRect(tx, y, thumb, thumb);
-        ctx.fillStyle = '#cbd5e1'; ctx.font = `${fs * 0.85}px ui-monospace, monospace`; ctx.textAlign = 'center';
-        ctx.fillText(`${s}×${s} · ${num(s * s * DEPTHS[state.depth].bits / 8)} B`, tx + thumb / 2, y + thumb + fs * 0.8);
+  // ---- the picture ----
+  const phone = () => cv.width < 560;
+  function gridBox() {
+    const g = phone() ? Math.min(cv.width - 24, cv.height - 104) : cv.height - 32;
+    return { x: phone() ? (cv.width - g) / 2 : 20, y: phone() ? 10 : 16, g, cell: g / state.n };
+  }
+  function draw() {
+    const { ctx, width: w, height: h } = cv, d = drawing(ctx, w, h), small = phone();
+    ctx.fillStyle = '#0b1220'; ctx.fillRect(0, 0, w, h);
+    if (state.part === 'mix') {
+      const x = small ? w / 2 : w * 0.27, y = small ? h * 0.27 : h * 0.5, r = small ? w * 0.19 : h * 0.25;
+      ctx.globalCompositeOperation = 'lighter';
+      state.rgb.forEach((v, i) => {
+        const a = -Math.PI / 2 + (i * 2 * Math.PI) / 3;
+        d.dot(x + r * 0.62 * Math.cos(a), y + r * 0.62 * Math.sin(a), r, css([0, 1, 2].map((k) => (k === i ? v : 0))));
       });
+      ctx.globalCompositeOperation = 'source-over';
+      state.rgb.forEach((v, i) => {
+        const a = -Math.PI / 2 + (i * 2 * Math.PI) / 3;
+        d.dot(x + r * 0.62 * Math.cos(a), y + r * 0.62 * Math.sin(a), r, null, ['#ff8a8a', '#7be3a0', '#8fb8ff'][i], 1.2);
+      });
+      const pw = small ? w - 40 : w * 0.42, px = small ? 20 : w * 0.53, ph = small ? h * 0.3 : h * 0.6, py = small ? h * 0.61 : h * 0.22;
+      const keep = ['red', 'green', 'blue'].indexOf(state.filter), seenAs = (rgb) => css(keep < 0 ? rgb : rgb.map((v, i) => (i === keep ? v : 0)));
+      ctx.fillStyle = seenAs(state.rgb); ctx.fillRect(px, py, pw / 2, ph);
+      ctx.fillStyle = seenAs(COLOUR_X); ctx.fillRect(px + pw / 2, py, pw / 2, ph);
+      d.line([[px, py], [px + pw, py], [px + pw, py + ph], [px, py + ph], [px, py]], faint, 1.5);
+      d.label(T('Your colour', 'Warnamu'), px + pw / 4, py - 14, ink, 'center', 14);
+      d.label(T('Colour X', 'Warna X'), px + (pw * 3) / 4, py - 14, gold, 'center', 14);
+    } else if (state.part === 'paint') {
+      const { x, y, g, cell } = gridBox(), n = state.n;
+      img.forEach((rgb, i) => {
+        ctx.fillStyle = css(stored(rgb, state.depth).rgb);
+        ctx.fillRect(x + (i % n) * cell, y + Math.floor(i / n) * cell, cell + 0.4, cell + 0.4);
+      });
+      for (let i = 0; i <= n; i++) {
+        d.line([[x + i * cell, y], [x + i * cell, y + g]], 'rgba(148,163,184,.35)', 1);
+        d.line([[x, y + i * cell], [x + g, y + i * cell]], 'rgba(148,163,184,.35)', 1);
+      }
+      const mx = x + (state.at % n) * cell, my = y + Math.floor(state.at / n) * cell;
+      ctx.strokeStyle = '#000'; ctx.lineWidth = 5; ctx.strokeRect(mx, my, cell, cell);
+      ctx.strokeStyle = gold; ctx.lineWidth = 2.5; ctx.strokeRect(mx, my, cell, cell);
+      // the marked pixel, enlarged: its red, green and blue lamps
+      const rgb = stored(img[state.at], state.depth).rgb, s = small ? 62 : Math.min(150, (w - g - 70) * 0.5), zx = small ? x : x + g + 26, zy = small ? y + g + 24 : h * 0.3;
+      ctx.fillStyle = css(rgb); ctx.fillRect(zx, zy, s, s);
+      ctx.strokeStyle = gold; ctx.lineWidth = 2; ctx.strokeRect(zx, zy, s, s);
+      const lx = zx + s + (small ? 48 : 12), lw = s / 3;
+      rgb.forEach((v, i) => { ctx.fillStyle = css([0, 1, 2].map((k) => (k === i ? v : 0))); ctx.fillRect(lx + i * lw, zy, lw - 4, s); ctx.strokeStyle = faint; ctx.lineWidth = 1; ctx.strokeRect(lx + i * lw, zy, lw - 4, s); });
+      d.label(T('marked pixel', 'piksel bertanda'), zx, zy - 11, gold, 'left', small ? 11.5 : 13);
+      d.label(T('its three lamps', 'tiga lampunya'), lx, small ? zy - 11 : zy + s + 16, ink, 'left', small ? 11.5 : 13);
+    } else {
+      const c = state.width, r = rowsOf(c), cell = Math.min((w - 24) / c, (h - 24) / r), x = (w - cell * c) / 2, y = (h - cell * r) / 2;
+      FILE_X.forEach((bit, i) => { ctx.fillStyle = bit ? '#f1f5f9' : '#1c2a40'; ctx.fillRect(x + (i % c) * cell, y + Math.floor(i / c) * cell, cell - 0.6, cell - 0.6); });
     }
-    ctx.textAlign = 'left';
   }
 
-  // ---------- pointer painting ----------
-  function pixelAt(e) {
-    const r = cv.canvas.getBoundingClientRect();
-    const x = (e.clientX - r.left) * (cv.width / r.width), y = (e.clientY - r.top) * (cv.height / r.height);
-    const g = layout();
-    const px = Math.floor((x - g.gx) / g.cell), py = Math.floor((y - g.gy) / g.cell);
-    if (px < 0 || py < 0 || px >= state.n || py >= state.n) return null;
-    return { x: px, y: py };
+  // ---- painting by touch, mouse and keys ----
+  function touch(i) {
+    state.at = i;
+    if (state.pick) img[i].forEach((v, k) => rgbS[k].apply(v)); else img[i] = [...state.rgb];
+    words();
   }
-  function apply(p) {
-    if (!p) return;
-    state.hover = p;
-    if (state.pick) {
-      const [r, g, b] = getPixel(state.img, state.n, p.x, p.y);
-      rS.value = r; gS.value = g; bS.value = b;
-      state.r = r; state.g = g; state.b = b;
-    } else setPixel(p.x, p.y, state.r, state.g, state.b);
+  function pixel(e) {
+    const p = cv.at(e), { x, y, cell } = gridBox(), c = Math.floor((p.x - x) / cell), r = Math.floor((p.y - y) / cell);
+    return c >= 0 && r >= 0 && c < state.n && r < state.n ? r * state.n + c : -1;
   }
-  const onDown = (e) => { const p = pixelAt(e); if (!p) return; e.preventDefault(); state.painting = true; try { cv.canvas.setPointerCapture(e.pointerId); } catch {} apply(p); };
-  const onMove = (e) => { const p = pixelAt(e); if (state.painting) { if (p && !state.pick) apply(p); } else if (p) state.hover = p; };
-  const onUp = () => { state.painting = false; };
-  cv.canvas.addEventListener('pointerdown', onDown);
-  cv.canvas.addEventListener('pointermove', onMove);
-  window.addEventListener('pointerup', onUp);
-  window.addEventListener('pointercancel', onUp);
-  cv.canvas.style.cursor = 'crosshair';
-
-  // Keyboard access: arrow keys move the highlighted pixel, Enter/Space paints or picks.
-  cv.canvas.tabIndex = 0;
-  cv.canvas.setAttribute('role', 'application');
-  cv.canvas.setAttribute('aria-label', 'Pixel canvas: arrow keys move, Enter paints');
-  const onKey = (e) => {
-    const h = state.hover || { x: 0, y: 0 };
-    let dx = 0, dy = 0;
-    if (e.key === 'ArrowLeft') dx = -1; else if (e.key === 'ArrowRight') dx = 1;
-    else if (e.key === 'ArrowUp') dy = -1; else if (e.key === 'ArrowDown') dy = 1;
-    else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); apply(h); return; }
-    else return;
-    e.preventDefault();
-    state.hover = { x: clamp(h.x + dx, 0, state.n - 1), y: clamp(h.y + dy, 0, state.n - 1) };
+  const down = (e) => {
+    const i = state.part === 'paint' ? pixel(e) : -1;
+    if (i < 0) return;
+    painting = !state.pick;
+    try { canvas.setPointerCapture(e.pointerId); } catch { /* a pointer that is already gone */ }
+    touch(i);
   };
-  cv.canvas.addEventListener('keydown', onKey);
+  const move = (e) => { const i = painting ? pixel(e) : -1; if (i >= 0 && i !== state.at) touch(i); };
+  const up = () => { painting = false; };
+  const key = (e) => {
+    if (state.part !== 'paint') return;
+    const n = state.n, x = state.at % n, y = Math.floor(state.at / n), [dx, dy] = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key] ?? [0, 0];
+    if (e.key === 'Enter' || e.key === ' ') touch(state.at);
+    else if (dx || dy) { state.at = Math.max(0, Math.min(n - 1, y + dy)) * n + Math.max(0, Math.min(n - 1, x + dx)); words(); } else return;
+    e.preventDefault();
+  };
+  canvas.addEventListener('pointerdown', down); canvas.addEventListener('pointermove', move);
+  canvas.addEventListener('pointerup', up); canvas.addEventListener('pointercancel', up); canvas.addEventListener('keydown', key);
 
-  // ---------- controls ----------
-  const sizeSel = select({
-    label: 'Canvas size', key: 'size',
-    options: [{ value: '8', label: '8 × 8' }, { value: '16', label: '16 × 16' }, { value: '32', label: '32 × 32' }],
-    value: String(state.n),
-    onChange: (v) => { const n = Number(v); state.img = resample(state.img, state.n, n); state.n = n; state.hover = null; },
+  // ---- controls ----
+  const partS = select({
+    label: L('Part', 'Bagian'), key: 'part', value: state.part,
+    options: [{ value: 'mix', label: L('A. Mix light', 'A. Mencampur cahaya') }, { value: 'paint', label: L('B. Paint a picture', 'B. Melukis gambar') }, { value: 'file', label: L('C. Read File X', 'C. Membaca Berkas X') }],
+    onChange: (v) => { state.part = v; parts(); },
   });
-  const depthSel = select({
-    label: 'Bit depth', key: 'depth',
-    options: Object.entries(DEPTHS).map(([k, d]) => ({ value: k, label: T(d.name.en, d.name.id) })),
-    value: state.depth,
-    onChange: (v) => { state.depth = v; },
+  const rgbS = names.map((label, i) => slider({ label, key: 'rgb'[i], min: 0, max: 255, step: 1, value: state.rgb[i], onInput: (v) => { state.rgb = state.rgb.map((o, k) => (k === i ? v : o)); words(); } }));
+  const filterS = select({
+    label: L('Look at both patches through', 'Lihat kedua petak melalui'), key: 'filter', value: 'none',
+    options: [{ value: 'none', label: L('no filter', 'tanpa filter') }, { value: 'red', label: L('a red filter', 'filter merah') }, { value: 'green', label: L('a green filter', 'filter hijau') }, { value: 'blue', label: L('a blue filter', 'filter biru') }],
+    onChange: (v) => { state.filter = v; words(); },
   });
-  const fmt = (v) => `${v}  (${hex2(v)} · ${bin8(v)})`;
-  const rS = slider({ label: 'Red', key: 'r', min: 0, max: 255, step: 1, value: state.r, format: fmt, onInput: (v) => { state.r = v; } });
-  const gS = slider({ label: 'Green', key: 'g', min: 0, max: 255, step: 1, value: state.g, format: fmt, onInput: (v) => { state.g = v; } });
-  const bS = slider({ label: 'Blue', key: 'b', min: 0, max: 255, step: 1, value: state.b, format: fmt, onInput: (v) => { state.b = v; } });
-  const pickT = toggle({ label: T('Pick colour from pixel', 'Ambil warna dari piksel'), key: 'pick', value: false, onChange: (v) => { state.pick = v; cv.canvas.style.cursor = v ? 'copy' : 'crosshair'; } });
-  const fillB = button({ label: 'Fill all', onClick: () => { for (let i = 0; i < state.n * state.n; i++) setPixel(i % state.n, Math.floor(i / state.n), state.r, state.g, state.b); } });
-  const clearB = button({ label: 'Clear', onClick: () => { state.img = newImage(state.n); } });
-  const smileB = button({ label: 'Smiley', onClick: presetSmiley });
-  const gradB = button({ label: 'Gradient', onClick: presetGradient });
-  ctrlPanel.append(sizeSel.el, depthSel.el, rS.el, gS.el, bS.el, row(pickT, fillB, clearB), row(smileB, gradB));
+  const sizeS = select({
+    label: L('Pixels', 'Piksel'), key: 'size', value: '16', options: [8, 16, 32].map((n) => ({ value: String(n), label: `${n} × ${n}` })),
+    onChange: (v) => { const n = Number(v); img = resample(img, state.n, n); state.n = n; state.at = 0; words(); },
+  });
+  const depthS = select({
+    label: L('Bits for each pixel', 'Bit untuk setiap piksel'), key: 'depth', value: '24',
+    options: DEPTHS.map((v, i) => ({ value: String(v), label: [L('1 bit: black or white', '1 bit: hitam atau putih'), L('8 bits: grey', '8 bit: abu-abu'), L('24 bits: colour', '24 bit: warna')][i] })),
+    onChange: (v) => { state.depth = Number(v); words(); },
+  });
+  const put = (make2) => () => { img = make2(state.n); words(); };
+  const pickT = toggle({ label: L('Pick up a colour from the picture', 'Ambil warna dari gambar'), key: 'pick', onChange: (v) => { state.pick = v; } });
+  const tools = make('div', 'pxl-tools');
+  tools.append(sizeS.el, depthS.el, row(
+    button({ label: L('Smiley', 'Wajah'), onClick: put(smiley) }), button({ label: L('Blend', 'Gradasi'), onClick: put(blend) }),
+    button({ label: L('Fill all', 'Isi semua'), onClick: put((n) => blank(n, state.rgb)) }), button({ label: L('Clear', 'Hapus'), onClick: put((n) => blank(n)) })), pickT.el);
+  const widthS = slider({ label: L('Pixels in one row', 'Piksel dalam satu baris'), key: 'width', min: 4, max: 32, step: 1, value: state.width, onInput: (v) => { state.width = v; words(); } });
+  controls.append(partS.el, filterS.el, tools, ...rgbS.map((s) => s.el), widthS.el);
+  function parts() {
+    filterS.el.hidden = state.part !== 'mix';
+    tools.hidden = state.part !== 'paint';
+    widthS.el.hidden = state.part !== 'file';
+    rgbS.forEach((s) => { s.el.hidden = state.part === 'file'; });
+    words();
+  }
 
   const lab = labPanel({
-    title: 'Image size lab',
-    filename: 'pixels-rgb-data.csv',
-    columns: [
-      { key: 'size', label: 'Size' },
-      { key: 'pixels', label: 'Pixels' },
-      { key: 'depth', label: 'Bit depth' },
-      { key: 'bits', label: 'Bits' },
-      { key: 'bytes', label: 'Bytes' },
-      { key: 'colours', label: 'Colours possible' },
-    ],
+    title: L('Pictures as numbers', 'Gambar sebagai angka'),
+    filename: 'pixels-rgb.csv',
+    predict: L('A picture of 8 × 8 pixels becomes 16 × 16, with the same number of bits for each pixel. What happens to the file size? And which lamps do you need for yellow?',
+      'Gambar 8 × 8 piksel menjadi 16 × 16, dengan jumlah bit yang sama untuk setiap piksel. Apa yang terjadi pada ukuran berkasnya? Dan lampu mana yang kamu perlukan untuk kuning?'),
     procedure: [
-      'Set 8 × 8 and 24-bit. Record. Then 16 × 16 and 32 × 32 at 24-bit. Record each.',
-      'Keep 32 × 32 and record at 8-bit grey and at 1-bit.',
-      'Compare rows: what happens to bytes when the side doubles? When bit depth drops from 24 to 8?',
-      'Paint a picture, switch to 1-bit and describe what was lost.',
+      L('Part A: make yellow, white and grey. Record each.', 'Bagian A: buat kuning, putih dan abu-abu. Catat masing-masing.'),
+      L('Part A: match Colour X. Work with one filter at a time, until the border between the patches disappears. Record it.', 'Bagian A: samakan dengan Warna X. Pakai satu filter setiap kali, sampai batas antara kedua petak hilang. Catat.'),
+      L('Part B: record 8 × 8, 16 × 16 and 32 × 32 with 24 bits. Then record 32 × 32 with 8 bits and with 1 bit.', 'Bagian B: catat 8 × 8, 16 × 16 dan 32 × 32 dengan 24 bit. Lalu catat 32 × 32 dengan 8 bit dan 1 bit.'),
+      L('Part C: change the pixels in one row until File X shows a picture. Record that width, and one wrong width.', 'Bagian C: ubah jumlah piksel dalam satu baris sampai Berkas X menunjukkan gambar. Catat lebar itu, dan satu lebar yang salah.'),
     ],
-    predict: 'If 8 × 8 at 24-bit is 192 bytes, how many bytes will 32 × 32 at 24-bit be?',
+    columns: [
+      { key: 'part', label: L('Part', 'Bagian') }, { key: 'r', label: L('Red', 'Merah') }, { key: 'g', label: L('Green', 'Hijau') }, { key: 'b', label: L('Blue', 'Biru') },
+      { key: 'width', label: L('Pixels in a row', 'Piksel sebaris') }, { key: 'rows', label: L('Rows', 'Baris') },
+      { key: 'depth', label: L('Bits per pixel', 'Bit per piksel') }, { key: 'bytes', label: L('Bytes', 'Byte') },
+    ],
+    graph: { x: 'width', y: 'bytes' },
     source: () => {
-      const d = DEPTHS[state.depth];
-      const pixels = state.n * state.n;
-      return { size: `${state.n}×${state.n}`, pixels, depth: `${d.bits}-bit`, bits: pixels * d.bits, bytes: pixels * d.bits / 8, colours: d.colours };
+      const none = { r: '–', g: '–', b: '–', width: '–', rows: '–', depth: '–', bytes: '–' };
+      if (state.part === 'mix') return { ...none, part: 'A', r: state.rgb[0], g: state.rgb[1], b: state.rgb[2] };
+      if (state.part === 'paint') return { ...none, part: 'B', width: state.n, rows: state.n, depth: state.depth, bytes: bytes(state.n, state.n, state.depth) };
+      return { ...none, part: 'C', width: state.width, rows: rowsOf(state.width), depth: 1, bytes: FILE_X.length / 8 };
     },
+    conclude: L('Write the rule for the file size and test it on one of your rows. Give the three numbers of Colour X and how sure you are of them. How did you find the width of File X, and what must a real picture file store besides the pixels?',
+      'Tulis aturan untuk ukuran berkas dan uji pada salah satu barismu. Sebutkan ketiga angka Warna X dan seberapa yakin kamu. Bagaimana kamu menemukan lebar Berkas X, dan apa yang harus disimpan berkas gambar sungguhan selain pikselnya?'),
   });
-  ctrlPanel.appendChild(lab.el);
+  controls.append(lab.el);
+  parts();
 
-  state.img = newImage(state.n);
-  presetSmiley();
-
-  const animator = loop(() => draw());
-  animator.start();
-  return () => {
-    animator.stop();
-    cv.canvas.removeEventListener('pointerdown', onDown);
-    cv.canvas.removeEventListener('pointermove', onMove);
-    cv.canvas.removeEventListener('keydown', onKey);
-    window.removeEventListener('pointerup', onUp);
-    window.removeEventListener('pointercancel', onUp);
-    cv.destroy();
-  };
+  const clock = loop(() => { if (dirty || seen !== cv.resizes) { draw(); dirty = false; seen = cv.resizes; } });
+  clock.start();
+  return () => { clock.stop(); cv.destroy(); };
 }

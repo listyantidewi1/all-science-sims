@@ -3,8 +3,8 @@ export default {
   subject: 'computer-science',
   title: { en: 'Flowchart Runner', id: 'Penjalan Diagram Alir' },
   description: {
-    en: 'Pick a classic algorithm (largest of three numbers, sum 1..n, even or odd, FizzBuzz, GCD by subtraction), type in your own inputs and run the flowchart one block at a time. The block being executed lights up, the matching pseudocode line is highlighted beside it, and a variables table and trace table update at every step so you can see exactly how the computer thinks.',
-    id: 'Pilih algoritma klasik (terbesar dari tiga bilangan, jumlah 1..n, genap atau ganjil, FizzBuzz, FPB dengan pengurangan), masukkan nilai sendiri, lalu jalankan diagram alirnya satu blok demi satu blok. Blok yang sedang dijalankan menyala, baris pseudokode yang sesuai disorot di sampingnya, dan tabel variabel serta tabel penelusuran diperbarui setiap langkah sehingga kamu melihat persis cara komputer berpikir.',
+    en: 'Choose a flowchart, type your own inputs and let the computer carry it out block by block, or be the computer yourself and give every answer and new value. Count the blocks, find the input that makes a faulty chart go wrong, and discover what a chart without a name calculates.',
+    id: 'Pilih diagram alir, ketik masukanmu sendiri dan biarkan komputer menjalankannya blok demi blok, atau jadilah komputernya dan berikan setiap jawaban serta nilai baru. Hitung bloknya, cari masukan yang membuat diagram yang salah keliru, dan temukan apa yang dihitung diagram tanpa nama.',
   },
   topics: ['algorithms', 'flowcharts', 'pseudocode', 'computational thinking'],
   grade: [7, 8, 9, 10],

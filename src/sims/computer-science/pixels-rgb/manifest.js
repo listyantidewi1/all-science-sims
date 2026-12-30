@@ -3,8 +3,8 @@ export default {
   subject: 'computer-science',
   title: { en: 'Pixels and Colour', id: 'Piksel dan Warna' },
   description: {
-    en: 'Paint on a tiny 8×8, 16×16 or 32×32 canvas and discover that every picture is just numbers. Mix a colour with red, green and blue sliders (0–255) and read its hex and binary codes, zoom in to see that one pixel is three numbers, switch the bit depth between 1-bit, 8-bit greyscale and 24-bit colour, and watch the file size change.',
-    id: 'Melukis di kanvas kecil 8×8, 16×16 atau 32×32 dan temukan bahwa setiap gambar hanyalah angka. Campur warna dengan slider merah, hijau dan biru (0–255) lalu baca kode heksadesimal dan binernya, perbesar untuk melihat bahwa satu piksel adalah tiga angka, ganti kedalaman bit antara 1-bit, skala abu-abu 8-bit dan warna 24-bit, lalu lihat ukuran berkasnya berubah.',
+    en: 'Mix red, green and blue light until your colour matches an unknown one. Paint a small picture and find the rule for its file size as you change the number of pixels and the bits for each pixel. Then turn a row of 192 bits back into a picture by finding its width.',
+    id: 'Campur cahaya merah, hijau dan biru sampai warnamu sama dengan warna yang tidak diketahui. Lukis gambar kecil dan temukan aturan ukuran berkasnya saat kamu mengubah jumlah piksel dan bit setiap piksel. Lalu ubah deretan 192 bit kembali menjadi gambar dengan menemukan lebarnya.',
   },
   topics: ['data representation', 'binary', 'images', 'colour'],
   grade: [7, 8, 9],

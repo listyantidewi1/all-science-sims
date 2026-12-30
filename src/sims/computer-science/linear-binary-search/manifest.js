@@ -3,8 +3,8 @@ export default {
   subject: 'computer-science',
   title: { en: 'Linear vs Binary Search', id: 'Pencarian Linear vs Biner' },
   description: {
-    en: 'Two real Python programs race to find a name or a number in the same row of cards. Linear search checks the cards one by one from the front; binary search checks the middle card and throws away the half that cannot hold the target. Step through both side by side with the matching Python and pseudocode lines lit up, count the comparisons, watch binary search fail on unsorted cards, and compare the worst cases n and ⌊log₂ n⌋ + 1 on a chart as the list grows.',
-    id: 'Dua program Python sungguhan berlomba mencari sebuah nama atau angka pada deretan kartu yang sama. Pencarian linear memeriksa kartu satu per satu dari depan; pencarian biner memeriksa kartu tengah lalu membuang separuh yang tidak mungkin berisi target. Jalankan keduanya berdampingan langkah demi langkah dengan baris Python dan pseudocode yang menyala, hitung perbandingannya, saksikan pencarian biner gagal pada kartu yang tidak urut, dan bandingkan kasus terburuk n dan ⌊log₂ n⌋ + 1 pada grafik ketika daftar bertambah panjang.',
+    en: 'Two real Python programs look for the same card in a row. Linear search goes card by card, binary search looks in the middle and throws half away. Step through both, count the comparisons as the row grows, see binary search fail on unsorted cards, and find out how the hidden Search X works.',
+    id: 'Dua program Python sungguhan mencari kartu yang sama dalam satu deretan. Pencarian linear memeriksa kartu demi kartu, pencarian biner melihat bagian tengah dan membuang separuhnya. Jalankan keduanya langkah demi langkah, hitung perbandingannya saat deretannya bertambah panjang, lihat pencarian biner gagal pada kartu tidak urut, dan cari tahu cara kerja Pencarian X yang tersembunyi.',
   },
   topics: ['algorithms', 'searching', 'efficiency', 'python', 'pseudocode'],
   grade: [9, 10, 11, 12],
