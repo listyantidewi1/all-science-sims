@@ -41,7 +41,7 @@ export function skater({ start, gate, mass, mu, planet, shape }, part = 0) {
   if (key !== last) { kept = ride({ start, gate, mu, planet, shape }); last = key; }
   const t = part * SECONDS, [x, v, lost] = kept.out[Math.round(t / DT)], [height, slope] = ramp(x, shape), g = GRAVITY[planet];
   return {
-    t, x, height, slope, speed: Math.abs(v), kinetic: mass * v * v / 2, potential: mass * g * height, thermal: mass * lost, total: mass * g * start,
+    t, x, height, slope, direction: v < 0 ? -1 : 1, speed: Math.abs(v), kinetic: mass * v * v / 2, potential: mass * g * height, thermal: mass * lost, total: mass * g * start,
     gate: kept.gateTime !== null && kept.gateTime <= t ? kept.gateSpeed : null, turn: kept.turnTime !== null && kept.turnTime <= t ? kept.turn : null,
   };
 }

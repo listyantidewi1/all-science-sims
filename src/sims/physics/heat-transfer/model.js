@@ -29,3 +29,10 @@ export const stepCan = (T, can, lamp, dt) => {
   const steady = ROOM + CANS[can] * lamp * 0.75;
   return steady + (T - steady) * Math.exp(-0.04 * dt);
 };
+
+// Qualitative two-roll circulation. The components have zero divergence and
+// no flow across a wall. The heater sets the strength, not a measured speed.
+export function current(x,y,strength) {
+  const a=2*Math.PI*x,b=Math.PI*y;
+  return [-strength*Math.sin(a)*Math.cos(b),2*strength*Math.cos(a)*Math.sin(b)];
+}

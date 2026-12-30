@@ -147,6 +147,21 @@ Each pair uses the same controls at a 360 px viewport. The first two show wood i
 
 For this set use `buoyancy capacitor doppler electromagnet` with both audit scripts below. Run `npx playwright test tests/visual-batch-11.spec.js` after building. Check the clips again with animation off and use the keyboard to reposition the listener.
 
+## Twelfth set of comparisons
+
+![Four Indonesian phone views comparing induction, energy on a ramp, heat transfer and spring extension](visual-batch-12.jpg)
+
+Both versions use the same settings at 360 px. The magnet and skater are 28% through their runs. The copper rod has been heated for 10 seconds and the soft spring holds 2 kg.
+
+| Lesson | Try this | What to check |
+| --- | --- | --- |
+| Moving Magnet, Flowing Current | Use 100 turns, 0.2 T and 0.5 m/s, north pole first. Show flux and compare a pass with holding the magnet at the centre. | Peak voltages are about −281 and +281 mV, 0.12 s apart. A centred magnet gives zero voltage despite the large flux. The dashed trace uses the right scale, relative to the maximum magnitude. The drawn loops represent many turns. |
+| Energy Roller Coaster | Start at 10 m on Earth. Use the bottom gate and compare zero friction with 0.10. Show the bar after predicting the energy changes. | Without friction the gate reads 14.0 m/s and the rider returns to 10 m. With friction it reads about 12.2 m/s and the first turn reaches 5.8 m. The rider is enlarged. Track distances use the same scale in both directions. |
+| Heat Transfer | Compare copper and wood after 10 s. In convection add dye and watch the marked upper quarter. In radiation compare both cans at 30 s with full power and with the lamp off from the start. | The copper probe reads about 124.9 °C. Full power gives about 69.8 °C and 25.2 °C. With no lamp both stay at 20 °C. The rod rates and circulating water paths are illustrative. Students can pause and advance one second at a time. |
+| Hooke’s Law | Use 1 kg with 20, 80 and 200 N/m springs. Try 2 kg on the soft spring. Compare the pointer in cm with the graph in m. | The first three extensions are 49, 12.25 and 4.9 cm. The model changes slope at 60 cm. The 2 kg example reaches about 1.87 m. The axes rescale to contain the load. The softened branch illustrates loss of proportionality and does not predict breakage or permanent stretching. |
+
+Use `electromagnetic-induction energy-skate-park heat-transfer hookes-law` with both audit scripts below. After building, run `npx playwright test tests/visual-batch-12.spec.js tests/physics-measured-labs-{4,5}.spec.js`. Under reduced motion press Play or Putar to start the heat clock.
+
 ## Choose the representation
 
 - **Environments.** Give the learner stable landmarks. Keep terrain and weather subordinate to the process being measured. Water Cycle is a reference for layered scenery.
@@ -185,6 +200,8 @@ For the third set use `double-circulation ecg enzyme-activity fermentation` with
 For the fourth set use `flower-pollination food-tests photosynthesis plant-tropisms` with both scripts. Run `npx playwright test tests/visual-batch-4.spec.js tests/biology-measured-labs-4.spec.js`. Run `node scripts/readme-screenshots.mjs` after the production build to recapture all twelve README images.
 
 ## Model references
+
+- OpenStax on [Faraday’s and Lenz’s laws](https://openstax.org/books/college-physics-2e/pages/23-2-faradays-law-of-induction-lenzs-law), [friction and energy](https://openstax.org/books/college-physics-2e/pages/7-5-nonconservative-forces), [heat transfer](https://openstax.org/books/university-physics-volume-2/pages/1-6-mechanisms-of-heat-transfer) and [elasticity and plasticity](https://openstax.org/books/university-physics-volume-1/pages/12-4-elasticity-and-plasticity). The spring threshold, heat rates and flux profile are teaching assumptions.
 
 - OpenStax University Physics covers [displacement and buoyancy](https://openstax.org/books/university-physics-volume-1/pages/14-4-archimedes-principle-and-buoyancy), [parallel plates](https://openstax.org/books/university-physics-volume-2/pages/8-1-capacitors-and-capacitance), [RC circuits](https://openstax.org/books/university-physics-volume-2/pages/10-5-rc-circuits), [moving sound sources](https://openstax.org/books/university-physics-volume-1/pages/17-7-the-doppler-effect) and [solenoids](https://openstax.org/books/university-physics-volume-2/pages/12-6-solenoids-and-toroids).
 

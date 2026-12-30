@@ -130,6 +130,8 @@ for (const locale of ['en', 'id']) {
   test(`the heat clock stops, so that trials can be compared (${locale})`, async ({ page }) => {
     await page.clock.install();
     const lab = await open(page, locale, 'heat-transfer', '&stop=10');
+    // This suite requests reduced motion, so the clock starts paused.
+    await page.locator('.sim-controls').getByRole('button', { name: locale === 'id' ? 'Putar' : 'Play', exact: true }).click();
     await page.clock.runFor(12000);
     await lab.record();
     await page.clock.runFor(3000);
