@@ -3,6 +3,9 @@ import { slider, select, button, row } from '../../../lib/controls.js';
 import { labPanel } from '../../../lib/lab.js';
 import { getLocale, num } from '../../../i18n/index.js';
 
+import { drawing } from '../../../lib/experiment.js';
+import { tank } from './tank.js';
+
 const FLUIDS = {
   water:     { name: { en: 'Water', id: 'Air tawar' },           density: 1.00, color: '#3b82f6' },
   oil:       { name: { en: 'Vegetable oil', id: 'Minyak goreng' }, density: 0.92, color: '#fbbf24' },
@@ -20,9 +23,6 @@ const PRESETS = [
   { label: { en: 'Gold (19.3)', id: 'Emas (19,3)' }, d: 19.3 },
 ];
 
-const G = 900;   // px/s²
-const DRAG = 3;  // 1/s
-
 export function mount(rootEl) {
   const T = (en, id) => (getLocale() === 'id' ? id : en);
   const canvasWrap = document.createElement('div');
@@ -31,7 +31,7 @@ export function mount(rootEl) {
   ctrlPanel.className = 'sim-controls';
   rootEl.appendChild(ctrlPanel);
 
-  const cv = createCanvas(canvasWrap, { aspect: 4 / 3 });
+  const cv = createCanvas(canvasWrap, { aspect: w => Math.min(1.55,w/400) });
   cv.canvas.setAttribute('role', 'img');
 
   const params = {
@@ -39,112 +39,64 @@ export function mount(rootEl) {
     density: 0.6,         // g/cm³
     size: 50,             // px
   };
-  let block = null;
-
-  function spawn() {
-    block = {
-      x: cv.width / 2,
-      y: 60,
-      vy: 0,
-      density: params.density,
-      size: params.size,
-    };
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const ratio = () => params.density / FLUIDS[params.fluid].density;
+  const floor = () => cv.height * .62 - 65;
+  let depth, speed, playing = false, dirty = true, lastSize;
+  const pause = button({ label: {en:'Play',id:'Putar'}, onClick: () => {
+    if (playing) run(false);
+    else if (!speed && (depth === target() || (ratio()===1 && depth>=params.size))) drop();
+    else run(true);
+  }});
+  function run(on) {
+    playing = on;
+    pause.label = on ? {en:'Pause',id:'Jeda'} : {en:'Play',id:'Putar'};
+    dirty = true;
   }
-  spawn();
+  function target() {
+    if (ratio() > 1) return floor();
+    if (ratio() === 1) return (floor()+params.size)/2;
+    return ratio()*params.size;
+  }
+  function settle() { depth=target(); speed=0; run(false); }
+  function drop() { depth=params.size+44-cv.height*.38; speed=0; run(true); }
+  function reset() { if (reduced) settle(); else drop(); }
+  reset();
 
   function step(dt) {
-    if (!block) return;
-    const fluidDen = FLUIDS[params.fluid].density;
-    const surface = cv.height * 0.32;
-    const n = 8;
-    for (let i = 0; i < n; i++) {
-      // Per unit of area: weight down, weight of the pushed-aside fluid up, and the drag of the fluid.
-      const depth = Math.max(0, Math.min(block.size, block.y + block.size / 2 - surface));
-      const mass = block.density * block.size;
-      const displaced = fluidDen * depth;
-      const force = G * (mass - displaced) - DRAG * displaced * block.vy;
-      block.vy += force / (mass + displaced / 2) * dt / n; // the fluid around the block moves with it
-      block.y += block.vy * dt / n;
+    const mass = params.density * params.size;
+    // Depth measures the block's bottom relative to the surface. The fluid
+    // contributes added mass and drag. Motion is illustrative, in screen units.
+    for (let i=0;i<10;i++) {
+      const displaced=FLUIDS[params.fluid].density*Math.max(0,Math.min(params.size,depth));
+      const force=900*(mass-displaced)-6*displaced*speed;
+      speed+=force/(mass+displaced/2)*dt/10;
+      depth+=speed*dt/10;
+      if(depth>=floor()) {
+        depth=floor(); speed=0;
+        if (ratio()>=1) { run(false); return; }
+      }
     }
-
-    // The bottom of the tank, and the top of the picture
-    const floor = cv.height - 32 - block.size / 2;
-    if (block.y > floor) {
-      block.y = floor;
-      block.vy = 0;
-    }
-    if (block.y < block.size / 2) {
-      block.y = block.size / 2;
-      block.vy = 0;
+    if (Math.abs(speed)<.1) {
+      if (ratio()===1 && depth>=params.size) { speed=0; run(false); }
+      else if (Math.abs(depth-target())<.05) settle();
     }
   }
 
   function draw() {
-    const ctx = cv.ctx;
-    const W = cv.width, H = cv.height;
-    ctx.clearRect(0, 0, W, H);
-
-    // air
-    ctx.fillStyle = '#0b1220';
-    ctx.fillRect(0, 0, W, H);
-
-    // tank
-    const tankX = 30, tankY = 30, tankW = W - 60, tankH = H - 60;
-    ctx.strokeStyle = 'rgba(120,130,150,0.6)';
-    ctx.lineWidth = 3;
-    ctx.beginPath();
-    ctx.moveTo(tankX, tankY);
-    ctx.lineTo(tankX, tankY + tankH);
-    ctx.lineTo(tankX + tankW, tankY + tankH);
-    ctx.lineTo(tankX + tankW, tankY);
-    ctx.stroke();
-
-    // fluid
-    const fluid = FLUIDS[params.fluid];
-    const fluidTopY = cv.height * 0.32;
-    ctx.fillStyle = fluid.color + 'aa';
-    ctx.fillRect(tankX + 1, fluidTopY, tankW - 2, tankY + tankH - fluidTopY);
-    // surface ripple
-    ctx.fillStyle = 'rgba(255,255,255,0.18)';
-    ctx.fillRect(tankX + 1, fluidTopY - 2, tankW - 2, 4);
-
-    // block
-    if (block) {
-      const x = block.x - block.size / 2;
-      const y = block.y - block.size / 2;
-      ctx.fillStyle = '#92400e';
-      ctx.fillRect(x, y, block.size, block.size);
-      ctx.strokeStyle = '#451a03';
-      ctx.lineWidth = 2;
-      ctx.strokeRect(x, y, block.size, block.size);
-      ctx.fillStyle = '#fff';
-      ctx.font = 'bold 11px ui-monospace, Menlo, Consolas, monospace';
-      ctx.textAlign = 'center';
-      ctx.fillText(`ρ=${num(block.density, 2)}`, block.x, block.y + 4);
-      ctx.textAlign = 'left';
-    }
-
-    // info
-    const fluidDen = fluid.density;
-    const ratio = params.density / fluidDen;
-    let verdict;
-    if (ratio < 1) {
-      const above = Math.round((1 - ratio) * 100);
-      verdict = T(`Floats — ${above}% above surface`, `Mengapung — ${above}% di atas permukaan`);
-    } else if (ratio > 1) {
-      verdict = T('Sinks (block density > fluid)', 'Tenggelam (ρ benda > ρ fluida)');
-    } else {
-      verdict = T('Neutral buoyancy (suspended)', 'Melayang (ρ benda = ρ fluida)');
-    }
-
-    const fName = T(fluid.name.en, fluid.name.id);
-    cv.readout(8, 8, Math.min(340, W - 16), 50);
-    ctx.fillStyle = '#fff';
-    ctx.font = 'bold 13px system-ui, -apple-system, Roboto, sans-serif';
-    ctx.fillText(`${fName} (ρ=${num(fluidDen, 2)} g/cm³)`, 16, 26);
-    ctx.font = '12px system-ui, -apple-system, Roboto, sans-serif';
-    ctx.fillText(verdict, 16, 46);
-    cv.canvas.setAttribute('aria-label', `${fName}, ${verdict}`);
+    const f=FLUIDS[params.fluid], r=ratio();
+    const fraction=Math.min(1,Math.max(0,depth/params.size));
+    tank(drawing(cv.ctx,cv.width,cv.height),f,params,cv.height*.38+depth,fraction);
+    const current=T('Submerged now','Tercelup sekarang')+' '+num(100*fraction,1)+'%';
+    const outcome=r>1 ? T('Sinks to the bottom','Tenggelam ke dasar')
+      : r===1 ? T('Neutral buoyancy when fully submerged','Melayang saat tercelup seluruhnya')
+      : T('Floats at rest','Mengapung saat diam')+' · '+num(100*r,1)+'% '+T('under','tercelup')+' · '+num(100*(1-r),1)+'% '+T('above','di atas');
+    cv.canvas.setAttribute('aria-label',[T(f.name.en,f.name.id),num(f.density,2)+' g/cm³',
+      T('Block','Balok')+' '+num(params.density,2)+' g/cm³',current,outcome].join('. '));
+    cv.readout(0,0,1000,52);
+    cv.ctx.textAlign='left'; cv.ctx.fillStyle='#d9efff';
+    cv.ctx.fillText(current,5,14); cv.ctx.fillText(outcome,5,39);
+    dirty=false; lastSize=cv.resizes;
   }
 
   // controls (exact English label strings preserve existing deep-link keys)
@@ -155,25 +107,25 @@ export function mount(rootEl) {
       label: { en: `${v.name.en} (${v.density})`, id: `${v.name.id} (${num(v.density, 2)})` },
     })),
     value: params.fluid,
-    onChange: (v) => { params.fluid = v; spawn(); },
+    onChange: (v) => { params.fluid = v; reset(); },
   });
   const dS = slider({
-    label: { en: 'Object density (g/cm³)', id: 'Massa jenis benda (g/cm³)' }, min: 0.1, max: 22, step: 0.05, value: params.density, format: (v) => v.toFixed(2),
-    onInput: (v) => { params.density = v; if (block) block.density = v; },
+    label: { en: 'Object density (g/cm³)', id: 'Massa jenis benda (g/cm³)' }, min: 0.1, max: 22, step: 0.01, value: params.density, format: (v) => v.toFixed(2),
+    onInput: (v) => { params.density = v; settle(); },
   });
   const sizeS = slider({
     label: { en: 'Object size (px)', id: 'Ukuran benda (px)' }, min: 20, max: 100, step: 1, value: params.size,
-    onInput: (v) => { params.size = v; if (block) block.size = v; },
+    onInput: (v) => { params.size = v; settle(); },
   });
   const presetRow = document.createElement('div');
   presetRow.className = 'ctrl-row';
   for (const p of PRESETS) {
-    const b = button({ label: p.label, onClick: () => { params.density = p.d; dS.value = p.d; spawn(); } });
+    const b = button({ label: p.label, onClick: () => { params.density = p.d; dS.value = p.d; reset(); } });
     presetRow.appendChild(b.el);
   }
-  const dropB = button({ label: { en: 'Drop new block', id: 'Jatuhkan balok lagi' }, primary: true, onClick: spawn });
+  const dropB = button({ label: { en: 'Drop new block', id: 'Jatuhkan balok lagi' }, primary: true, onClick: drop });
 
-  ctrlPanel.append(fluidSel.el, dS.el, sizeS.el, presetRow, row(dropB));
+  ctrlPanel.append(fluidSel.el, dS.el, sizeS.el, presetRow, row(dropB, pause, button({ label: {en:'At rest',id:'Saat diam'}, onClick: settle })));
 
   // Lab — verify Archimedes: ρ_object / ρ_fluid = submerged fraction.
   const lab = labPanel({
@@ -184,7 +136,7 @@ export function mount(rootEl) {
       { key: 'rho_fluid', label: { en: 'ρ fluid (g/cm³)', id: 'ρ fluida (g/cm³)' }, format: (v) => num(v, 2) },
       { key: 'rho_obj',   label: { en: 'ρ object (g/cm³)', id: 'ρ benda (g/cm³)' }, format: (v) => num(v, 2) },
       { key: 'predict',   label: { en: 'Submerged %', id: 'Tercelup %' }, format: (v) => (v == null ? T('sinks', 'tenggelam') : `${num(v * 100, 1)}%`) },
-      { key: 'state',     label: { en: 'Observed', id: 'Teramati' } },
+      { key: 'state',     label: { en: 'Prediction', id: 'Prediksi' } },
     ],
     procedure: [
       { en: 'Water (ρ = 1.00). Drop ice (ρ = 0.92): predict 92% submerged. Record.', id: 'Air tawar (ρ = 1,00). Jatuhkan es (ρ = 0,92): prediksi 92% tercelup lalu Catat.' },
@@ -217,14 +169,18 @@ export function mount(rootEl) {
         fluid: T(f.name.en, f.name.id),
         rho_fluid: rhoF,
         rho_obj: rhoO,
-        predict: ratio >= 1 ? null : ratio,
+        predict: ratio > 1 ? null : ratio,
         state,
       };
     },
   });
   ctrlPanel.appendChild(lab.el);
 
-  const animator = loop((dt) => { step(Math.min(0.05, dt)); draw(); });
+  const animator = loop(dt => {
+    if (lastSize!==undefined && cv.resizes!==lastSize) settle();
+    if (playing) step(dt);
+    if (dirty || playing) draw();
+  });
   animator.start();
   return () => { animator.stop(); cv.destroy(); };
 }

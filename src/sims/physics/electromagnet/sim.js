@@ -1,3 +1,5 @@
+import { bench } from './bench.js';
+import { drawing } from '../../../lib/experiment.js';
 import { createCanvas, loop } from '../../../lib/canvas.js';
 import { slider, toggle, select, row } from '../../../lib/controls.js';
 import { labPanel } from '../../../lib/lab.js';
@@ -18,13 +20,13 @@ export function mount(rootEl) {
   ctrlPanel.className = 'sim-controls';
   rootEl.appendChild(ctrlPanel);
 
-  const cv = createCanvas(canvasWrap, { aspect: 16 / 9 });
+  const cv = createCanvas(canvasWrap, { aspect: w => Math.min(1.55,w/420) });
 
   const params = { turns: 20, cells: 2, core: 'iron', on: false };
-  // Clips: each has a current drawn position (lerped) and a slot in the pile.
-  const clips = Array.from({ length: MAX_CLIPS }, (_, i) => ({ i, x: 0, y: 0, lifted: false, init: false }));
-  let needle = -Math.PI / 2;  // compass needle angle, up = north
-  let flow = 0;               // current animation phase
+  cv.canvas.setAttribute('role','img');
+  const clips=Array.from({length:MAX_CLIPS},(_,i)=>({i}));
+  let needle=-Math.PI/2, phase=0, moving=false, dirty=true, lastSize;
+  let motion=!matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function strength() {
     return params.on ? params.turns * params.cells * CORES[params.core].factor : 0;
@@ -33,212 +35,46 @@ export function mount(rootEl) {
     return Math.min(MAX_CLIPS, Math.floor(strength() / 100));
   }
 
-  function step(dt) {
-    const W = cv.width, H = cv.height;
-    if (W === 0 || H === 0) return;
-    const S = strength();
-    if (params.on) flow += dt * (0.3 + params.cells * 0.3);
-
-    // Compass: swings from north toward the coil as the field grows.
-    const pull = Math.min(1, S / 400);
-    const target = -Math.PI / 2 + pull * (-Math.PI / 2); // up -> left
-    needle += (target - needle) * Math.min(1, dt * 4);
-
-    // Clips: pile slots at the bottom, lifted ones hang under the core.
-    const n = clipsLifted();
-    const coreX = W * 0.5, coreBottom = H * 0.36 + H * 0.045;
-    const pileY = H * 0.88;
-    for (const c of clips) {
-      c.lifted = c.i < n;
-      let tx, ty;
-      if (c.lifted) {
-        const rowI = Math.floor(c.i / 5), col = c.i % 5;
-        tx = coreX + (col - 2) * W * 0.035;
-        ty = coreBottom + 14 + rowI * 18;
-      } else {
-        const rowI = Math.floor(c.i / 10), col = c.i % 10;
-        tx = coreX + (col - 4.5) * W * 0.03;
-        ty = pileY - rowI * 10;
-      }
-      if (!c.init) { c.x = tx; c.y = ty; c.init = true; }
-      const k = c.lifted ? 6 : 10; // lifting is slower than falling
-      c.x += (tx - c.x) * Math.min(1, dt * k);
-      c.y += (ty - c.y) * Math.min(1, dt * k);
+  function draw(dt) {
+    const resize=cv.resizes!==lastSize;
+    if(!resize && !dirty && !moving && !(motion && params.on)) return;
+    const S=strength(),n=clipsLifted(),core=CORES[params.core];
+    const target=-Math.PI/2*(1+Math.min(1,S/400));
+    const animate=motion && !resize;
+    if(animate && params.on) phase=(phase+dt*(26+params.cells*12))%24;
+    needle+=animate?(target-needle)*Math.min(1,dt*6):target-needle;
+    if(Math.abs(target-needle)<.002) needle=target;
+    moving=bench(drawing(cv.ctx,cv.width,cv.height),params,core,S,n,phase,needle,clips,animate?dt:1) || needle!==target;
+    if(dirty || resize) {
+      const state=params.on?L('Switch closed','Sakelar tertutup'):L('Switch open','Sakelar terbuka');
+      const result=L('Clips lifted','Klip terangkat')+' '+n+'/20';
+      const direction=params.on?L('The red tip turns towards the south pole of the coil.','Ujung merah berbelok ke arah kutub selatan kumparan.'):L('The red tip points north.','Ujung merah menunjuk utara.');
+      cv.canvas.setAttribute('aria-label',[state,params.turns+' '+L('turns','lilitan'),L(core.label.en,core.label.id),result,direction].join('. '));
+      cv.readout(0,0,1000,55);
+      cv.ctx.textAlign='left';cv.ctx.fillStyle='#e1f5ff';
+      cv.ctx.fillText(state+' · '+result,4,14);
+      cv.ctx.fillText(direction,4,39);
     }
-  }
-
-  function draw() {
-    const ctx = cv.ctx;
-    const W = cv.width, H = cv.height;
-    if (W === 0 || H === 0) return;
-    ctx.fillStyle = '#0b1220';
-    ctx.fillRect(0, 0, W, H);
-    const S = strength();
-    const font = (px, bold) => `${bold ? 'bold ' : ''}${px}px system-ui, -apple-system, Roboto, sans-serif`;
-
-    // Geometry
-    const coreX = W * 0.5, coreY = H * 0.36, coreLen = W * 0.28, coreH = H * 0.09;
-    const batX = W * 0.06, batY = H * 0.12, cellW = W * 0.03, cellH = H * 0.1;
-    const swX = W * 0.3, swY = batY + cellH / 2;
-    const wireY = H * 0.6;
-
-    // Wire loop: battery(+) -> switch -> coil left -> (coil) -> coil right -> down -> back to battery(-)
-    const path = [
-      [batX + params.cells * cellW, swY], [swX - 22, swY], [swX + 22, swY], [coreX - coreLen / 2, swY],
-      [coreX - coreLen / 2, coreY - coreH / 2 - 6], [coreX + coreLen / 2, coreY + coreH / 2 + 6],
-      [coreX + coreLen / 2, wireY], [batX, wireY], [batX, swY],
-    ];
-    ctx.strokeStyle = '#b45309';
-    ctx.lineWidth = 3;
-    ctx.beginPath();
-    path.forEach(([x, y], i) => (i === 0 || i === 2 ? ctx.moveTo(x, y) : ctx.lineTo(x, y))); // the switch bridges points 1 and 2
-    ctx.stroke();
-    // Switch blade: closed when on, lifted when off
-    ctx.strokeStyle = '#e2e8f0';
-    ctx.lineWidth = 3;
-    ctx.beginPath();
-    ctx.moveTo(swX - 22, swY);
-    ctx.lineTo(swX + 22, params.on ? swY : swY - 20);
-    ctx.stroke();
-    ctx.fillStyle = '#e2e8f0';
-    for (const dx of [-22, 22]) { ctx.beginPath(); ctx.arc(swX + dx, swY, 4, 0, Math.PI * 2); ctx.fill(); }
-    ctx.font = font(11);
-    ctx.textAlign = 'center';
-    ctx.fillStyle = '#cbd5e1';
-    ctx.fillText(params.on ? L('switch ON', 'sakelar NYALA') : L('switch OFF', 'sakelar MATI'), swX, swY - 28);
-
-    // Moving charge dots when current flows
-    if (params.on) {
-      const segs = [];
-      let total = 0;
-      for (let i = 0; i < path.length - 1; i++) {
-        const d = Math.hypot(path[i + 1][0] - path[i][0], path[i + 1][1] - path[i][1]);
-        segs.push(d); total += d;
-      }
-      const nDots = 12 + params.cells * 6;
-      ctx.fillStyle = '#fbbf24';
-      for (let k = 0; k < nDots; k++) {
-        let dist = ((k / nDots + flow) % 1) * total;
-        for (let i = 0; i < segs.length; i++) {
-          if (dist <= segs[i]) {
-            const u = dist / segs[i];
-            const x = path[i][0] + (path[i + 1][0] - path[i][0]) * u;
-            const y = path[i][1] + (path[i + 1][1] - path[i][1]) * u;
-            ctx.beginPath(); ctx.arc(x, y, 3, 0, Math.PI * 2); ctx.fill();
-            break;
-          }
-          dist -= segs[i];
-        }
-      }
-    }
-
-    // Battery pack
-    for (let i = 0; i < params.cells; i++) {
-      const x = batX + i * cellW;
-      ctx.fillStyle = '#1e293b';
-      ctx.fillRect(x, batY, cellW - 3, cellH);
-      ctx.fillStyle = '#ef4444';
-      ctx.fillRect(x, batY, cellW - 3, cellH * 0.3);
-      ctx.fillStyle = '#e2e8f0';
-      ctx.fillRect(x + (cellW - 3) / 2 - 4, batY - 4, 8, 4);
-    }
-    ctx.fillStyle = '#cbd5e1';
-    ctx.fillText(`${params.cells} ${L(params.cells === 1 ? 'cell' : 'cells', 'sel')}`, batX + params.cells * cellW / 2, batY + cellH + 16);
-
-    // Field lines around the coil (more, brighter lines as strength grows)
-    if (S > 0) {
-      const nLines = Math.min(6, 1 + Math.floor(S / 300));
-      for (let i = 1; i <= nLines; i++) {
-        ctx.strokeStyle = `rgba(56,189,248,${0.15 + 0.5 * Math.min(1, S / 1500)})`;
-        ctx.lineWidth = 1.5;
-        ctx.beginPath();
-        ctx.ellipse(coreX, coreY, coreLen * 0.55 + i * W * 0.03, coreH * 0.8 + i * H * 0.055, 0, 0, Math.PI * 2);
-        ctx.stroke();
-      }
-      ctx.fillStyle = '#38bdf8';
-      ctx.font = font(13, true);
-      ctx.fillText('N', coreX - coreLen / 2 - 18, coreY + 5);
-      ctx.fillText('S', coreX + coreLen / 2 + 18, coreY + 5);
-    }
-
-    // Core
-    const core = CORES[params.core];
-    if (core.color) {
-      ctx.fillStyle = core.color;
-      ctx.fillRect(coreX - coreLen / 2, coreY - coreH / 2, coreLen, coreH);
-    } else {
-      ctx.setLineDash([5, 5]);
-      ctx.strokeStyle = 'rgba(148,163,184,0.5)';
-      ctx.lineWidth = 1.5;
-      ctx.strokeRect(coreX - coreLen / 2, coreY - coreH / 2, coreLen, coreH);
-      ctx.setLineDash([]);
-    }
-    // Coil turns
-    ctx.strokeStyle = '#f59e0b';
-    ctx.lineWidth = 2.2;
-    for (let i = 0; i < params.turns; i++) {
-      const x = coreX - coreLen / 2 + 10 + (i + 0.5) * ((coreLen - 20) / params.turns);
-      ctx.beginPath();
-      ctx.ellipse(x, coreY, 5, coreH / 2 + 6, 0, 0, Math.PI * 2);
-      ctx.stroke();
-    }
-    ctx.fillStyle = '#cbd5e1';
-    ctx.font = font(12);
-    ctx.fillText(`${params.turns} ${L('turns', 'lilitan')} · ${L('core', 'inti')}: ${L(core.label.en, core.label.id)}`, coreX, coreY - coreH / 2 - 14);
-
-    // Compass
-    const cpx = W * 0.86, cpy = H * 0.36, cpr = Math.min(W, H) * 0.08;
-    ctx.fillStyle = '#f8fafc';
-    ctx.beginPath(); ctx.arc(cpx, cpy, cpr, 0, Math.PI * 2); ctx.fill();
-    ctx.strokeStyle = '#64748b'; ctx.lineWidth = 2; ctx.stroke();
-    ctx.fillStyle = '#334155';
-    ctx.font = font(11, true);
-    ctx.fillText('N', cpx, cpy - cpr + 14);
-    ctx.save();
-    ctx.translate(cpx, cpy);
-    ctx.rotate(needle + Math.PI / 2);
-    ctx.fillStyle = '#ef4444';
-    ctx.beginPath(); ctx.moveTo(0, -cpr * 0.8); ctx.lineTo(-5, 0); ctx.lineTo(5, 0); ctx.fill();
-    ctx.fillStyle = '#1e293b';
-    ctx.beginPath(); ctx.moveTo(0, cpr * 0.8); ctx.lineTo(-5, 0); ctx.lineTo(5, 0); ctx.fill();
-    ctx.restore();
-    ctx.fillStyle = '#cbd5e1';
-    ctx.font = font(12);
-    ctx.fillText(L('compass', 'kompas'), cpx, cpy + cpr + 16);
-
-    // Paper clips (tray + clips)
-    ctx.fillStyle = '#1e293b';
-    ctx.fillRect(coreX - W * 0.17, H * 0.9, W * 0.34, 8);
-    for (const c of clips) {
-      ctx.strokeStyle = c.lifted ? '#e2e8f0' : '#94a3b8';
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.roundRect(c.x - 5, c.y - 8, 10, 16, 5);
-      ctx.stroke();
-    }
-    ctx.fillStyle = '#cbd5e1';
-    ctx.font = font(12);
-    ctx.fillText(L('paper clips', 'klip kertas'), coreX, H * 0.9 + 22);
-
-    // Readout
-    ctx.textAlign = 'left';
-    ctx.fillStyle = 'rgba(0,0,0,0.55)';
-    ctx.fillRect(W * 0.68, H * 0.82, W * 0.3, H * 0.12);
-    ctx.fillStyle = '#fbbf24';
-    ctx.font = font(14, true);
-    ctx.fillText(`${clipsLifted()} ${L('clips lifted', 'klip terangkat')}`, W * 0.7, H * 0.895);
+    lastSize=cv.resizes;dirty=false;
   }
 
   // Controls
   const turnsS = slider({ label: L('Turns of wire', 'Jumlah lilitan'), key: 'turns', min: 5, max: 50, step: 5, value: params.turns,
-    onInput: (v) => { params.turns = v; } });
+    onInput: (v) => { params.turns = v; dirty=true; } });
   const cellsS = slider({ label: L('Battery cells (current)', 'Sel baterai (arus)'), key: 'cells', min: 1, max: 4, step: 1, value: params.cells,
-    onInput: (v) => { params.cells = v; } });
+    onInput: (v) => { params.cells = v; dirty=true; } });
   const coreSel = select({ label: L('Core material', 'Bahan inti'), key: 'core', value: params.core,
     options: Object.keys(CORES).map((k) => ({ value: k, label: L(CORES[k].label.en, CORES[k].label.id) })),
-    onChange: (v) => { params.core = v; } });
-  const sw = toggle({ label: L('Switch on', 'Nyalakan sakelar'), key: 'on', value: params.on, onChange: (v) => { params.on = v; } });
-  ctrlPanel.append(turnsS.el, cellsS.el, coreSel.el, row(sw));
+    onChange: (v) => { params.core = v; dirty=true; } });
+  const sw = toggle({ label: L('Switch on', 'Nyalakan sakelar'), key: 'on', value: params.on, onChange: (v) => { params.on = v; dirty=true; } });
+  const animate=toggle({label:{en:'Animate changes',id:'Animasikan perubahan'},key:'motion',value:motion,
+    onChange:v=>{motion=v;dirty=true;}});
+  // Indonesian labels wrap onto separate rows on a narrow phone.
+  for (const control of [sw,animate]) control.el.style.minHeight='44px';
+  const hint=document.createElement('p');
+  hint.textContent=L('Yellow dots show conventional current. Blue arrows show the field outside the coil. Clip counts and compass deflection are illustrative.',
+    'Titik kuning menunjukkan arus konvensional. Panah biru menunjukkan medan di luar kumparan. Jumlah klip dan simpangan kompas hanya ilustrasi.');
+  ctrlPanel.append(turnsS.el, cellsS.el, coreSel.el, row(sw,animate),hint);
 
   const lab = labPanel({
     title: L('Electromagnet lab', 'Lab elektromagnet'),
@@ -263,7 +99,7 @@ export function mount(rootEl) {
   });
   ctrlPanel.appendChild(lab.el);
 
-  const animator = loop((dt) => { step(dt); draw(); });
+  const animator = loop(draw);
   animator.start();
   return () => { animator.stop(); cv.destroy(); };
 }

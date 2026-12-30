@@ -19,7 +19,7 @@ export const column = (key, label, digits = 2) => ({
 export const blue = '#6ddaff', gold = '#ffd479', mint = '#65e7b1', rose = '#ff93a5';
 export const ink = '#e4efff', faint = '#8ea8c6', grid = '#29415e';
 
-function drawing(ctx, w, h) {
+export function drawing(ctx, w, h) {
   const line = (points, color = faint, width = 2, dash = []) => {
     ctx.strokeStyle = color; ctx.lineWidth = width; ctx.setLineDash(dash);
     ctx.beginPath();

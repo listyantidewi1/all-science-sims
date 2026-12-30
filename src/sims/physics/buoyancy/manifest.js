@@ -3,8 +3,8 @@ export default {
   subject: 'physics',
   title: { en: 'Buoyancy & Archimedes', id: 'Gaya Apung & Archimedes' },
   description: {
-    en: 'Drop blocks of different densities into a tank and watch how deep they float. The submerged volume always equals weight ÷ fluid density — Archimedes\' principle, animated.',
-    id: 'Jatuhkan balok dengan kerapatan berbeda ke dalam tangki dan amati seberapa dalam mereka mengapung. Volume tercelup selalu sama dengan berat ÷ kerapatan fluida — asas Archimedes yang teranimasi.',
+    en: 'Drop blocks of different densities into a tank and watch how deep they float. When a block floats at rest, the displaced fluid weighs as much as the block.',
+    id: 'Jatuhkan balok dengan kerapatan berbeda ke dalam tangki dan amati seberapa dalam mereka mengapung. Saat balok mengapung diam, berat fluida yang dipindahkan sama dengan berat balok.',
   },
   details: () => import('./details.js'),
   topics: ['fluids', 'forces'],
