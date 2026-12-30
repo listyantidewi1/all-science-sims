@@ -132,6 +132,21 @@ Both sides show the default Indonesian views at 360 px with reduced motion reque
 | AC Generator | At the default values compare 90° and 270° with each contact type, then show relative flux. | The slip rings give roughly +31.4 V and −31.4 V. The split ring gives positive voltage at both angles. The lamp shows relative power. The dashed flux curve uses the right-hand scale. |
 | Atwood’s Machine | Release 5 and 3 kg. Compare the film halfway through and at the end. Exchange the masses and repeat. | The pointers show 0.375 m after half the time, then 1.5 m after about 1.11 s. They move in opposite directions and the pulley marker follows the rope. Equal masses stay at zero for the three-second observation. |
 
+## Eleventh set of comparisons
+
+![Indonesian phone views of the original and updated tank, capacitor, sound waves and coil](visual-batch-11.jpg)
+
+Each pair uses the same controls at a 360 px viewport. The first two show wood in fresh water at 100 px and glass between 300 cm² plates at 100 V. The moving source is 39% through its run. The coil has 30 turns, three cells and an iron core.
+
+| Lesson | Try this | What to check |
+| --- | --- | --- |
+| Buoyancy & Archimedes | Drop the wood block, pause it, then choose **At rest**. Change the size. Try ice in water and then in vegetable oil. | The gauge shows the fraction below the surface now. Wood settles at 65% in water at either size. Ice settles at 92% in water. In the model, ice and oil have equal density so a fully immersed block can rest at any depth. The tank level stays fixed. |
+| Parallel-Plate Capacitor | Start with air at 100 V, 100 cm² and 1 mm. Disconnect and double the gap. Reconnect and try the resistor experiment. | Removing the battery preserves about 8.86 nC as the meter rises to 200 V. At 1 mm with 1 MΩ the charging voltage reaches about 63.2 V after 88.6 μs. The gold line marks the changeover. The gap is exaggerated and signs indicate polarity only. The ideal RC trace omits breakdown. |
+| Doppler Effect | At 340 m/s sound speed, 170 m/s source speed, 2 Hz and zero offset, pause before and after passage. Compare the two rows of ticks. | Spacing along the road is 85 m ahead and 255 m behind. Arrivals change from 4 Hz to about 1.33 Hz. Circles stay centred on their emission points. The symbols are enlarged. Several arrivals can coincide at the speed of sound. |
+| Build an Electromagnet | Close the switch at 50 turns and four cells. Compare iron, steel and air. Switch off and look at the compass. | The model lifts 20, 10 and 2 clips, then releases them. The red tip returns north. Yellow dots represent conventional current. External field arrows run from north to south. Clip counts and needle angles are illustrative. |
+
+For this set use `buoyancy capacitor doppler electromagnet` with both audit scripts below. Run `npx playwright test tests/visual-batch-11.spec.js` after building. Check the clips again with animation off and use the keyboard to reposition the listener.
+
 ## Choose the representation
 
 - **Environments.** Give the learner stable landmarks. Keep terrain and weather subordinate to the process being measured. Water Cycle is a reference for layered scenery.
@@ -170,6 +185,8 @@ For the third set use `double-circulation ecg enzyme-activity fermentation` with
 For the fourth set use `flower-pollination food-tests photosynthesis plant-tropisms` with both scripts. Run `npx playwright test tests/visual-batch-4.spec.js tests/biology-measured-labs-4.spec.js`. Run `node scripts/readme-screenshots.mjs` after the production build to recapture all twelve README images.
 
 ## Model references
+
+- OpenStax University Physics covers [displacement and buoyancy](https://openstax.org/books/university-physics-volume-1/pages/14-4-archimedes-principle-and-buoyancy), [parallel plates](https://openstax.org/books/university-physics-volume-2/pages/8-1-capacitors-and-capacitance), [RC circuits](https://openstax.org/books/university-physics-volume-2/pages/10-5-rc-circuits), [moving sound sources](https://openstax.org/books/university-physics-volume-1/pages/17-7-the-doppler-effect) and [solenoids](https://openstax.org/books/university-physics-volume-2/pages/12-6-solenoids-and-toroids).
 
 - OpenStax on [transformers](https://openstax.org/books/college-physics-2e/pages/23-7-transformers) and [electric generators](https://openstax.org/books/college-physics/pages/23-5-electric-generators). The transformer has a resistive load and sinusoidal excitation. The generator displays total RMS with either contact arrangement.
 - [Doppler lecture](https://schwartz.scholars.harvard.edu/sites/g/files/omnuum7046/files/schwartz/files/lecture21-doppler.pdf). For the 8 m offset this lesson solves for the earlier emission point, then projects the source velocity toward the listener. Settings apply to the entire replayed path, including earlier emissions.
