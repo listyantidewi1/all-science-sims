@@ -3,8 +3,8 @@ export default {
   subject: 'music',
   title: { en: 'Doppler Effect (Audio)', id: 'Efek Doppler (Audio)' },
   description: {
-    en: 'A siren moves past a stationary listener. As it approaches, frequencies are pulled higher; as it recedes, lower. Click Play to hear the actual pitch shift in real time as the source races back and forth across the canvas — the classic ambulance-pass-by demonstration.',
-    id: 'Sirene bergerak melewati pendengar diam. Saat mendekat, frekuensi tertarik lebih tinggi; saat menjauh, lebih rendah. Klik Play untuk mendengar pergeseran nada nyata saat sumber meluncur bolak-balik di kanvas — peragaan ambulans-melintas klasik.',
+    en: 'Compare the pitch of an approaching and receding siren. Follow the wavefronts or turn on sound to hear when the change reaches a listener beside the road.',
+    id: 'Bandingkan nada sirene yang mendekat dan menjauh. Ikuti muka gelombang atau nyalakan bunyi untuk mendengar kapan perubahan nada sampai ke pendengar di tepi jalan.',
   },
   details: () => import('./details.js'),
   topics: ['acoustics', 'waves'],

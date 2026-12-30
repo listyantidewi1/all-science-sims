@@ -10,17 +10,17 @@ export default {
     id: [
       'Menerapkan V₂/V₁ = N₂/N₁ untuk transformator ideal.',
       'Menerapkan I₁ V₁ = I₂ V₂ (kekekalan daya).',
-      'Memahami mengapa transmisi tegangan tinggi dan distribusi step-down ada.',
+      'Memahami mengapa transmisi tegangan tinggi dan penurunan tegangan diperlukan dalam distribusi.',
     ],
   },  tryThis: {
     en: [
-      'N₁ = 100, N₂ = 1000 — step up 10×.',
+      'N₁ = 100, N₂ = 1000 — tegangan naik 10 kali.',
       'N₁ = 1000, N₂ = 50 — step down 20× (typical pole transformer).',
       'Equal — 1:1 isolation transformer.',
     ],
     id: [
       'N₁ = 100, N₂ = 1000 — step up 10×.',
-      'N₁ = 1000, N₂ = 50 — step down 20× (transformator tiang tipikal).',
+      'N₁ = 1000, N₂ = 50 — tegangan turun menjadi seperdua puluh.',
       'Sama — transformator isolasi 1:1.',
     ],
   },
@@ -31,13 +31,13 @@ export default {
       en: [
         'A transformer is two coils of insulated wire wound on the same iron core, with no electrical connection between them. An alternating current in the primary coil produces a magnetic flux that changes direction fifty or sixty times a second, and the iron core guides almost all of that flux through the secondary coil. By Faraday\'s law of induction, a changing flux induces a voltage in every turn of wire it passes through. Since the same flux threads every turn of both coils, each turn receives the same induced voltage, so the voltage of a coil is simply proportional to its number of turns: V₂/V₁ = N₂/N₁.',
         'If the secondary has more turns than the primary the voltage is stepped up; fewer turns step it down. An ideal transformer has no losses, so the power delivered to the load must equal the power drawn from the source: V₁I₁ = V₂I₂. Whatever factor the voltage goes up by, the current goes down by the same factor, I₁/I₂ = N₂/N₁. A transformer trades voltage for current the way a lever trades force for distance; it never creates power.',
-        'The simulation applies exactly these two rules. The N₁ and N₂ sliders set the turns ratio, the V₁ slider sets the peak primary voltage and the load R sets how much current the secondary delivers. From these it computes V₂ = V₁·N₂/N₁, then I₂ = V₂/R by Ohm\'s law, then the primary current I₁ = I₂·N₂/N₁ needed to supply that power. Notice that changing R changes both currents but leaves V₂ untouched, because in the ideal model the secondary voltage is fixed by the turns ratio alone. The lab panel reports average power as V·I/2 because the sliders give peak values of a sine wave.',
+        'The simulation applies exactly these two rules. The N₁ and N₂ sliders set the turns ratio, the V₁ slider sets the peak primary voltage and the load R sets how much current the secondary delivers. From these it computes V₂ = V₁·N₂/N₁, then I₂ = V₂/R by Ohm\'s law, then the primary current I₁ = I₂·N₂/N₁ needed to supply that power. Notice that changing R changes both currents but leaves V₂ untouched, because in the ideal model the secondary voltage is fixed by the turns ratio alone. The copper and green traces share one scale. They overlap at equal turns. The lab panel reports average power as V·I/2 because the sliders give peak values of a sine wave.',
         'Real transformers are very efficient, often above 95%, but not ideal. Resistance in the windings wastes power as heat, some flux leaks out of the core instead of linking both coils, and the core itself loses energy to eddy currents and to being magnetised back and forth each cycle (hysteresis). A real primary also draws a small magnetising current even when no load is connected, whereas the sim shows I₁ = 0 for an infinite load. Most importantly, a transformer needs a changing flux: connected to a steady DC supply, the sim\'s formulas would not apply and a real transformer would simply overheat.',
       ],
       id: [
         'Transformator adalah dua kumparan kawat berisolasi yang dililitkan pada inti besi yang sama, tanpa sambungan listrik di antara keduanya. Arus bolak-balik pada kumparan primer menghasilkan fluks magnet yang berbalik arah lima puluh atau enam puluh kali tiap sekon, dan inti besi mengarahkan hampir seluruh fluks itu melewati kumparan sekunder. Menurut hukum induksi Faraday, fluks yang berubah menginduksi tegangan pada setiap lilitan kawat yang dilewatinya. Karena fluks yang sama menembus setiap lilitan di kedua kumparan, tiap lilitan mendapat tegangan induksi yang sama, sehingga tegangan sebuah kumparan sebanding dengan jumlah lilitannya: V₂/V₁ = N₂/N₁.',
         'Jika sekunder punya lebih banyak lilitan daripada primer, tegangan dinaikkan (step-up); lebih sedikit lilitan menurunkannya (step-down). Transformator ideal tidak punya rugi-rugi, sehingga daya yang diberikan ke beban harus sama dengan daya yang ditarik dari sumber: V₁I₁ = V₂I₂. Berapa pun kelipatan kenaikan tegangannya, arus turun dengan kelipatan yang sama, I₁/I₂ = N₂/N₁. Transformator menukar tegangan dengan arus seperti tuas menukar gaya dengan jarak; ia tidak pernah menciptakan daya.',
-        'Simulasi menerapkan tepat kedua aturan itu. Slider N₁ dan N₂ mengatur rasio lilitan, slider V₁ mengatur tegangan puncak primer, dan beban R menentukan seberapa besar arus yang dialirkan sekunder. Dari sini dihitung V₂ = V₁·N₂/N₁, lalu I₂ = V₂/R menurut hukum Ohm, lalu arus primer I₁ = I₂·N₂/N₁ yang diperlukan untuk memasok daya itu. Perhatikan bahwa mengubah R mengubah kedua arus tetapi tidak mengubah V₂, karena dalam model ideal tegangan sekunder hanya ditentukan oleh rasio lilitan. Panel lab melaporkan daya rata-rata sebagai V·I/2 karena slider memberikan nilai puncak gelombang sinus.',
+        'Simulasi menerapkan tepat kedua aturan itu. Slider N₁ dan N₂ mengatur rasio lilitan, slider V₁ mengatur tegangan puncak primer, dan beban R menentukan seberapa besar arus yang dialirkan sekunder. Dari sini dihitung V₂ = V₁·N₂/N₁, lalu I₂ = V₂/R menurut hukum Ohm, lalu arus primer I₁ = I₂·N₂/N₁ yang diperlukan untuk memasok daya itu. Perhatikan bahwa mengubah R mengubah kedua arus tetapi tidak mengubah V₂, karena dalam model ideal tegangan sekunder hanya ditentukan oleh rasio lilitan. Kurva berwarna tembaga dan hijau memakai skala yang sama. Keduanya berimpit jika jumlah lilitan sama. Panel lab melaporkan daya rata-rata sebagai V·I/2 karena slider memberikan nilai puncak gelombang sinus.',
         'Transformator nyata sangat efisien, sering di atas 95%, tetapi tidak ideal. Hambatan kawat lilitan membuang daya sebagai panas, sebagian fluks bocor keluar inti dan tidak menembus kedua kumparan, dan inti sendiri kehilangan energi karena arus eddy dan karena dimagnetkan bolak-balik tiap siklus (histeresis). Primer nyata juga menarik arus magnetisasi kecil walau tidak ada beban terpasang, sedangkan simulasi menunjukkan I₁ = 0 untuk beban tak hingga. Yang terpenting, transformator memerlukan fluks yang berubah: jika dihubungkan ke sumber DC yang tetap, rumus di simulasi tidak berlaku dan transformator nyata hanya akan menjadi panas.',
       ],
     },
@@ -119,7 +119,7 @@ export default {
         ['Rasio lilitan', 'N₂/N₁, jumlah lilitan sekunder dibagi lilitan primer; sama dengan rasio tegangan transformator ideal.'],
         ['Fluks magnet (Φ)', 'Ukuran banyaknya medan magnet yang menembus sebuah loop; laju perubahannya menentukan tegangan induksi.'],
         ['Induksi elektromagnetik', 'Hukum Faraday: tegangan yang terinduksi pada kumparan sama dengan jumlah lilitan dikali laju perubahan fluks yang menembusnya.'],
-        ['Step-up / step-down', 'Transformator dengan tegangan sekunder lebih tinggi / lebih rendah daripada tegangan primernya.'],
+        ['Penaik / penurun tegangan', 'Transformator dengan tegangan sekunder lebih tinggi / lebih rendah daripada tegangan primernya.'],
         ['Transformator ideal', 'Model tanpa hambatan lilitan, tanpa fluks bocor, tanpa rugi inti, dan tanpa arus magnetisasi, sehingga daya masuk sama dengan daya keluar.'],
         ['Rugi inti', 'Energi yang terbuang di besi tiap siklus melalui arus eddy dan histeresis; dikurangi dengan membuat inti berlapis-lapis.'],
       ],
@@ -132,7 +132,7 @@ export default {
         ['Electricity flows from the primary through the iron core to the secondary.', 'The two coils are electrically insulated from each other. Only magnetic flux links them, which is why a 1:1 transformer is used for isolation.'],
       ],
       id: [
-        ['Transformator step-up memberi daya lebih besar.', 'Ia memberi tegangan lebih besar tetapi arus yang lebih kecil secara sebanding. Daya keluar tidak pernah melebihi daya masuk; pada transformator nyata justru beberapa persen lebih kecil.'],
+        ['Transformator penaik tegangan memberi daya lebih besar.', 'Ia memberi tegangan lebih besar tetapi arus yang lebih kecil secara sebanding. Daya keluar tidak pernah melebihi daya masuk; pada transformator nyata justru beberapa persen lebih kecil.'],
         ['Arus ikut dinaikkan bersama tegangan.', 'Arus berubah ke arah sebaliknya. Menaikkan tegangan sepuluh kali menurunkan arus sepuluh kali, sehingga V·I tetap sama.'],
         ['Transformator juga bisa mengubah tegangan DC.', 'Arus tetap menghasilkan fluks tetap, dan fluks tetap tidak menginduksi apa-apa. Transformator memerlukan AC (atau setidaknya arus yang berubah); konverter DC-ke-DC lebih dulu mencacah DC menjadi pulsa sebelum memakai transformator.'],
         ['Listrik mengalir dari primer melalui inti besi ke sekunder.', 'Kedua kumparan terisolasi secara listrik satu sama lain. Hanya fluks magnet yang menghubungkan keduanya, itulah sebabnya transformator 1:1 dipakai untuk isolasi.'],
@@ -148,7 +148,7 @@ export default {
       id: [
         'Pembangkit listrik menaikkan tegangan hingga ratusan kilovolt untuk transmisi jarak jauh, lalu gardu induk dan trafo tiang menurunkannya bertahap sampai 220 V yang dipakai di rumah.',
         'Pengisi daya ponsel berisi transformator mungil; ia lebih dulu mengubah AC jala-jala menjadi pulsa frekuensi tinggi supaya transformatornya bisa kecil dan ringan.',
-        'Oven microwave memakai transformator step-up untuk menghasilkan sekitar 2 kV bagi magnetron, sedangkan mesin las busur memakai transformator step-down untuk mengalirkan ratusan amper pada tegangan rendah yang lebih aman.',
+        'Oven microwave memakai transformator penaik tegangan untuk menghasilkan sekitar 2 kV bagi magnetron, sedangkan mesin las busur memakai transformator penurun tegangan untuk mengalirkan ratusan amper pada tegangan rendah yang lebih aman.',
         'Rumah sakit dan laboratorium elektronika memakai transformator isolasi 1:1 agar peralatan tidak tersambung langsung ke jala-jala, sehingga risiko sengatan berkurang.',
       ],
     },

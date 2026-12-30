@@ -119,6 +119,19 @@ Both sides show the Indonesian lesson at 360 px with default settings and reduce
 | Heat Sink Design | Start at 25 °C, 65 W, 0.5 K/W and 30 J/K. Advance 15 s and select Stock cooler. | The chip reaches about 45.5 °C. The target jumps from 57.5 to 122.5 °C while the current temperature stays continuous. Dots forecast the rest of the first minute. A solid line traces the sampled history. |
 | Otto Cycle | Step by 45° through two turns. Compare the piston, valve openings and red marker. Turn off log pressure. | The piston descends on intake and power. It rises on compression and exhaust. The ideal heat transfers are instantaneous. The linear plot gives normalized net work from its enclosed area. Check the axes before comparing runs since the pressure range changes. |
 
+## Tenth set of comparisons
+
+![Indonesian phone views before and after changes to the transformer, siren, generator and pulley](visual-batch-10.jpg)
+
+Both sides show the default Indonesian views at 360 px with reduced motion requested. The old transformer and siren kept moving. The new ones wait until the student starts playback. Sound remains opt-in.
+
+| Lesson | Try this | What to check |
+| --- | --- | --- |
+| Transformer | Use 100 and 200 turns, 120 V peak and 100 Ω. Step through one cycle and then switch to 1:1. | The output peak is 240 V and both mean powers are 288 W. Arrows reverse on each half-cycle. At 1:1 the traces coincide. Both traces use the same voltage scale, which adjusts to the larger peak. |
+| Doppler Effect (Audio) | Pause and select Approach, Level, then advance 50 ms. Compare Recede with source motion turned off. | At 440 Hz and 60 m/s, expect 532.8, 453.9, 425.6 and 374.7 Hz at the four moving-source samples. The stationary comparison gives 440 Hz. The closest sound travels 8 m and arrives about 23 ms after the pass. The dots mark positions, the ambulance is enlarged and the circles sample crests. |
+| AC Generator | At the default values compare 90° and 270° with each contact type, then show relative flux. | The slip rings give roughly +31.4 V and −31.4 V. The split ring gives positive voltage at both angles. The lamp shows relative power. The dashed flux curve uses the right-hand scale. |
+| Atwood’s Machine | Release 5 and 3 kg. Compare the film halfway through and at the end. Exchange the masses and repeat. | The pointers show 0.375 m after half the time, then 1.5 m after about 1.11 s. They move in opposite directions and the pulley marker follows the rope. Equal masses stay at zero for the three-second observation. |
+
 ## Choose the representation
 
 - **Environments.** Give the learner stable landmarks. Keep terrain and weather subordinate to the process being measured. Water Cycle is a reference for layered scenery.
@@ -157,6 +170,10 @@ For the third set use `double-circulation ecg enzyme-activity fermentation` with
 For the fourth set use `flower-pollination food-tests photosynthesis plant-tropisms` with both scripts. Run `npx playwright test tests/visual-batch-4.spec.js tests/biology-measured-labs-4.spec.js`. Run `node scripts/readme-screenshots.mjs` after the production build to recapture all twelve README images.
 
 ## Model references
+
+- OpenStax on [transformers](https://openstax.org/books/college-physics-2e/pages/23-7-transformers) and [electric generators](https://openstax.org/books/college-physics/pages/23-5-electric-generators). The transformer has a resistive load and sinusoidal excitation. The generator displays total RMS with either contact arrangement.
+- [Doppler lecture](https://schwartz.scholars.harvard.edu/sites/g/files/omnuum7046/files/schwartz/files/lecture21-doppler.pdf). For the 8 m offset this lesson solves for the earlier emission point, then projects the source velocity toward the listener. Settings apply to the entire replayed path, including earlier emissions.
+- Iowa State [Atwood’s Machine](https://learning.physics.iastate.edu/atwoods-machine). The illustration assumes negligible pulley inertia and an inextensible string with no slip.
 
 - Mantle and plates — USGS on [solid mantle rock](https://www.usgs.gov/faqs/are-tectonic-plates-floating-magma) and [plate motions](https://pubs.usgs.gov/gip/dynamic/understanding.html). The mantle box uses a simplified stream function. The plates are a separate kinematic illustration.
 - Heat Sink Design — [lumped capacitance](https://etrl.mechanical.illinois.edu/pdf/ME320/Lecture%2012%20-%20Lumped%20Capacitance.pdf) and [thermal system models](https://www.ecs.csun.edu/~nhuttho/me584/Chapter%206%20Thermal%20Systems.pdf). The drawing illustrates cooling methods. The single thermal resistance sets heat loss.

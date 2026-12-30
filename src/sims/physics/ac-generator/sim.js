@@ -1,41 +1,111 @@
+import { linear, oval } from '../../../lib/apparatus.js';
 import { generator, output, flux, TURNS } from './model.js';
-import { experiment, L, T, fmt, range, choice, column, blue, gold, mint, rose, ink, faint, grid } from '../../../lib/experiment.js';
+import { experiment, L, T, fmt, range, choice, column, blue, gold, mint, ink, faint, grid } from '../../../lib/experiment.js';
 
 const digits = (v) => Math.abs(v) >= 100 ? 0 : Math.abs(v) >= 10 ? 1 : Math.abs(v) >= 1 ? 2 : 3;
-const volts = (v) => { const text = fmt(Math.abs(v), digits(v)); return (v < 0 && /[1-9]/.test(text) ? '−' : '') + text + ' V'; };
-const round = (max) => { const p = 10 ** Math.floor(Math.log10(max)); return [1, 2, 5, 10].find((k) => k * p >= max * 0.999) * p; };
+function volts(v) {
+  if (Math.abs(v)<1e-10) return '0 V';
+  return Math.abs(v)<.1 ? fmt(v*1000,3)+' mV' : fmt(v,digits(v))+' V';
+}
+const round = (max) => { const p = 10 ** Math.floor(Math.log10(max)); return [1, 2, 5, 10].find((k) => k * p >= max) * p; };
 
-function draw({ ctx, w, h, line, arrow, dot, box, label }, s, r) {
-  const cx = Math.max(w * 0.3, 96), cy = h * 0.28, half = Math.min(h * 0.14, 62) * (0.55 + 0.45 * Math.sqrt(s.area / 500)), long = 40;
-  const P = (x, y, z) => [cx + x + z * 0.45, cy - y + z * 0.25], c = Math.cos(r.angle), n = Math.sin(r.angle);
-  box(cx - 66, 8, 132, 22, '#d0455a', 3); label('N', cx, 19, '#fff', 'center', 15); box(cx - 66, h * 0.56 - 30, 132, 22, '#3f7fd0', 3); label('S', cx, h * 0.56 - 19, '#fff', 'center', 15);
-  for (const x of [-54, -18, 18, 54]) arrow(cx + x, 33, cx + x, h * 0.56 - 33, 'rgba(142,168,198,.4)', 1.5);
-  line([[cx - 80, cy], [w * 0.62, cy]], '#7f93ab', 4);
-  const corner = (x, side) => P(x * long, side * half * n, side * half * c), sides = [-1, 1].sort((a, b) => a * c - b * c);
-  for (const x of [-1, 1]) line([corner(x, -1), corner(x, 1)], '#c8803a', 4);
-  sides.forEach((side, i) => line([corner(-1, side), corner(1, side)], side > 0 ? '#ffb45a' : i ? '#e08a4a' : '#9c5f32', 5)); // one side is bright, so that you can follow it
-  // Rings and brushes.
-  const rx = w * 0.56;
-  for (const x of s.rings === 'slip' ? [rx - 9, rx + 9] : [rx]) { ctx.beginPath(); ctx.ellipse(x, cy, 6, 18, 0, 0, Math.PI * 2); ctx.fillStyle = '#304760'; ctx.fill(); ctx.strokeStyle = ink; ctx.lineWidth = 2; ctx.stroke(); }
-  if (s.rings === 'split') for (const a of [r.angle + Math.PI / 2, r.angle - Math.PI / 2]) line([[rx + 6 * Math.cos(a) * 0.6, cy - 18 * Math.sin(a) * 0.7], [rx + 6 * Math.cos(a), cy - 18 * Math.sin(a)]], '#0b1728', 6);
-  const brush = s.rings === 'slip' ? [[rx - 9, cy + 24], [rx + 9, cy + 24]] : [[rx, cy - 24], [rx, cy + 24]];
-  brush.forEach(([x, y]) => box(x - 4, y - 5, 8, 10, '#aab8c8', 2));
-  label(s.rings === 'slip' ? T('slip rings', 'cincin geser') : T('split ring', 'cincin belah'), rx, cy - 42, faint, 'center', 13);
-  // Lamp.
-  const lx = w - 34, glow = Math.min(1, Math.abs(r.volts) / r.peak);
-  line([[brush[0][0], brush[0][1] + (s.rings === 'slip' ? 4 : -4)], [brush[0][0], s.rings === 'slip' ? cy + 52 : cy - 30], [lx, s.rings === 'slip' ? cy + 52 : cy - 30], [lx, cy + (s.rings === 'slip' ? 15 : -15)]], '#c8803a', 2);
-  line([[brush[1][0], brush[1][1] + 4], [brush[1][0], cy + 38], [lx - (s.rings === 'slip' ? 26 : 0), cy + 38], ...(s.rings === 'slip' ? [[lx - 26, cy], [lx - 15, cy]] : [[lx, cy + 15]])], '#c8803a', 2);
-  dot(lx, cy, 15 + 12 * glow, `rgba(255,225,110,${0.28 * glow})`); dot(lx, cy, 15, `rgba(255,225,110,${0.08 + 0.92 * glow})`, ink);
 
-  // Recorder.
-  const left = 50, right = w - 14, top = h * 0.64, base = h * 0.92, mid = (top + base) / 2, max = round(r.peak), X = (part) => left + part * (right - left), total = TURNS / s.f * 1000;
-  for (let q = 0; q <= 8; q++) line([[X(q / 8), top], [X(q / 8), base]], grid, 1);
-  for (let q = 0; q <= 4; q++) label(fmt(total * q / 4, total >= 100 ? 0 : 1), Math.min(X(q / 4), w - 20), base + 13, faint, 'center', 13);
-  for (const k of [-1, 0, 1]) { line([[left, mid - k * (mid - top)], [right, mid - k * (mid - top)]], k ? grid : faint, 1); label((k < 0 ? '−' : '') + (k ? fmt(max, max < 0.1 ? 3 : max < 1 ? 2 : max < 10 ? 1 : 0) : '0'), left - 6, mid - k * (mid - top), faint, 'right', 13); }
-  label('V', left - 14, top - 15, faint, 'center', 13); label(T('time (ms)', 'waktu (ms)'), right, top - 14, faint, 'right', 13);
-  const steps = 240, now = r.angle / (TURNS * 2 * Math.PI), count = Math.max(1, Math.round(steps * now)), at = Array.from({ length: count + 1 }, (_, i) => now * i / count);
-  if (s.fluxline === 'shown') { line(at.map((q) => [X(q), mid - flux(q * TURNS * 2 * Math.PI, s) / flux(0, s) * (mid - top) * 0.8]), blue, 2, [5, 4]); label(T('flux', 'fluks'), left + 30, top - 14, blue, 'center', 13); }
-  line(at.map((q) => [X(q), mid - output(q * TURNS * 2 * Math.PI, s) / max * (mid - top)]), gold, 2.5); dot(X(now), mid - r.volts / max * (mid - top), 4, gold);
+function draw({ ctx,w,h,line,arrow,dot,box,label }, s, r) {
+  const cx=w*.255, cy=h*.28, slip=s.rings==='slip';
+  const steel=(x,width) => linear(ctx,x,width,['#334964','#c7dbed','#74869e','#41556c']);
+  const half=w*.212, thickness=Math.min(35,h*.07);
+  for (const side of [-1,1]) {
+    const y=cy+side*(cy-12-thickness/2)-thickness/2;
+    const paint=linear(ctx,cx-half,2*half,side<0 ? ['#8c2539','#eb5964','#aa253d'] : ['#174882','#4b96ef','#234f97']);
+    box(cx-half,y,2*half,thickness,paint,5);
+    line([[cx-half+6,y+3],[cx+half-6,y+3]],'#ffffff62',2);
+    label(side<0?'N':'S',cx,y+thickness/2,'#fff','center',16);
+  }
+  const gap=cy-21-thickness;
+  for (let i=-2; i<=2; i++) {
+    const x=cx+i*half*.4;
+    arrow(x,cy-gap,x,cy+gap,'#79b3d57a',1.7);
+  }
+  const c=Math.cos(r.angle), n=Math.sin(r.angle), rx=w*.634;
+  const radius=Math.min(w*.101,gap*.91)*(.53+.47*Math.sqrt(s.area/500));
+  const length=w*.126, copper='#ed9351';
+  const corner=(end,side) => [cx+end*length+side*radius*c*.48,cy+side*radius*(c*.38-n)];
+  const back=c>0?-1:1, front=-back;
+  function strand(side) {
+    const a=corner(-1,side), b=corner(1,side);
+    line([a,b],'#642f1f',8);
+    line([a,b],side===1?'#ffc061':'#ca7441',5);
+    line([[a[0],a[1]-1],[b[0],b[1]-1]],'#ffe2a9',1);
+  }
+  strand(back);
+  box(cx-half,cy-4,rx-cx+half+24,8,steel(cx-half,w*.6),3);
+  // Leave the right side open where the two leads leave the winding.
+  line([corner(-1,-1),corner(-1,1)],'#733e24',6);
+  line([corner(-1,-1),corner(-1,1)],copper,3);
+  strand(front);
+  dot(...corner(-1,1),4,gold,'#684015');
+  // The two coil ends feed separate collector contacts. The split gaps cross the
+  // fixed brushes where the induced voltage is zero.
+  const ry=Math.min(30,h*.056), rw=ry*.38, pitch=rw+4;
+  const wire='#dc8e51', bx=w*.86, by=cy;
+  for (const side of [-1,1]) {
+    const a=corner(1,side), x=rx+(slip?side*pitch:0);
+    const y=cy+(slip ? side*7 : -side*ry*.8*n);
+    const lead=[a,[cx+half,cy+(a[1]-cy)*.65],[x,y]];
+    line(lead,'#0b1523',5);
+    line(lead,side===1?gold:wire,2);
+  }
+  for (const x of slip ? [rx-pitch,rx+pitch] : [rx]) {
+    oval(ctx,x,cy,rw+2,ry+2,'#23364d','#e78c45');
+    oval(ctx,x,cy,rw-2,ry-3,'#102238','#ffd397');
+    if (!slip) for (const side of [-1,1]) {
+      line([[x+side*rw*n*.56,cy+side*ry*c*.56],[x+side*rw*n*1.35,cy+side*ry*c*1.35]],'#0f2035',5);
+    }
+  }
+  for (const side of [-1,1]) {
+    const x=rx+(slip?side*pitch:0), y=cy+side*(ry+7), lead=cy+side*(ry+28);
+    box(x-5,y-6,10,12,steel(x-5,10),2);
+    line([[x,y+side*5],[x,lead],[bx,lead],[bx,by+side*16]],wire,2.6);
+    if (Math.abs(r.volts/r.peak)>.001) {
+      const mid=(x+bx)/2, d=-side*Math.sign(r.volts)*Math.min(13,(bx-x)*.25);
+      arrow(mid-d,lead,mid+d,lead,gold,2.5);
+    }
+  }
+  label(slip?T('Slip rings','Cincin geser'):T('Split ring','Cincin belah'),rx,cy-ry-48,ink,'center',13);
+  const power=(r.volts/r.peak)**2;
+  const glow=ctx.createRadialGradient(bx,by,5,bx,by,36);
+  glow.addColorStop(0,'rgba(255,205,70,'+power+')');
+  glow.addColorStop(1,'#ffbe5200');
+  dot(bx,by,36,glow);
+  dot(bx,by,17,'rgba(255,218,114,'+(.08+power*.8)+')',ink,1.6);
+  line([[bx,by-16],[bx,by-8],[bx-6,by-4],[bx+6,by],[bx-6,by+4],[bx,by+8],[bx,by+16]],power>.35?'#fffbea':'#e7b570',2.2);
+  label(volts(r.volts),w*.79,h*.52,gold,'center',14);
+
+  // Voltage uses the left scale. The optional flux linkage has its own normalized axis.
+  const show=s.fluxline==='shown', tiny=r.peak<.1, unit=tiny?1000:1;
+  const max=round(r.peak*unit), left=54, right=w-(show?33:22), top=h*.65, base=h-39;
+  const mid=(top+base)/2, height=mid-top, X=q => left+q*(right-left);
+  const total=TURNS/s.f*1000, now=r.angle/(TURNS*2*Math.PI);
+  for (let q=0;q<=8;q++) line([[X(q/8),top],[X(q/8),base]],grid,1);
+  for (let q=0;q<=4;q++) label(fmt(total*q/4,total>=100?0:1),X(q/4),base+14,faint,'center',12);
+  for (const k of [-1,0,1]) {
+    const y=mid-k*height;
+    line([[left,y],[right,y]],k?grid:faint,1);
+    label(k?fmt(k*max,max<.1?2:max<1?1:0):'0',left-6,y,ink,'right',12);
+    if (show) label(k<0?'−1':String(k),right+6,y,blue,'left',12);
+  }
+  label(tiny?'mV':'V',left-7,top-17,gold,'right',13);
+  label(T('Time (ms)','Waktu (ms)'),w/2,h-9,ink,'center',13);
+  if (show) label(T('Relative flux','Fluks relatif'),right,top-17,blue,'right',13);
+  const count=Math.max(1,Math.ceil(300*now));
+  const at=Array.from({length:count+1},(_,i) => now*i/count);
+  line([[X(now),top],[X(now),base]],'#acc8df99',1.5);
+  if (show) {
+    line(at.map(q => [X(q),mid-flux(q*TURNS*2*Math.PI,s)/flux(0,s)*height]),blue,2,[5,4]);
+    dot(X(now),mid-r.flux/flux(0,s)*height,4,blue);
+  }
+  line(at.map(q => [X(q),mid-output(q*TURNS*2*Math.PI,s)*unit/max*height]),gold,2.6);
+  dot(X(now),mid-r.volts*unit/max*height,4.5,gold,'#463524',1);
 }
 
 export function mount(root) {
@@ -55,8 +125,8 @@ export function mount(root) {
       [T('Voltage now', 'Tegangan sekarang') + ': ' + volts(r.volts), gold],
       [T('AC voltmeter', 'Voltmeter AC') + ': ' + volts(r.effective), mint],
     ],
-    note: L('At 0° the face of the coil looks at the north pole. The film is slowed down; the clock shows the real time. The lamp draws only a tiny current, so it does not slow the coil. The voltmeter shows the effective value, also with the split ring.',
-      'Pada 0° bidang kumparan menghadap kutub utara. Filmnya diperlambat; jam menunjukkan waktu sebenarnya. Lampu hanya menarik arus sangat kecil, jadi tidak memperlambat kumparan. Voltmeter menunjukkan nilai efektif, juga dengan cincin belah.'),
+    note: L('The gold mark follows one side of the coil. At 0° its face points north. Arrows show current direction. Lamp brightness compares instantaneous power to its peak for this setting. The clock shows real elapsed time in the slowed view. The meter reads total RMS for either contact.',
+      'Titik emas mengikuti satu sisi kumparan. Pada 0° bidangnya menghadap kutub utara. Panah menunjukkan arah arus. Terang lampu membandingkan daya sesaat dengan puncaknya pada pengaturan ini. Jam menunjukkan waktu sebenarnya pada tayangan lambat. Meter membaca nilai efektif total untuk kedua jenis kontak.'),
     lab: {
       title: L('One turn of a generator', 'Satu putaran generator'),
       predict: L('Is the voltage largest when the most field lines pass through the coil, or when none do? What will happen to the voltage if you turn the axle twice as fast?', 'Apakah tegangan terbesar ketika paling banyak garis medan menembus kumparan, atau ketika tidak ada? Apa yang terjadi pada tegangan jika poros diputar dua kali lebih cepat?'),
@@ -69,11 +139,15 @@ export function mount(root) {
       ],
       columns: [
         column('turns', L('Turns', 'Lilitan'), 0), column('B', L('Field (T)', 'Medan (T)'), 2), column('area', L('Area (cm²)', 'Luas (cm²)'), 0), column('f', L('Speed (Hz)', 'Putaran (Hz)'), 1), { ...column('rings', L('Rings', 'Cincin')), format: String },
-        column('degrees', L('Angle (°)', 'Sudut (°)'), 0), column('volts', L('Voltage (V)', 'Tegangan (V)'), 2), column('effective', L('AC voltmeter (V)', 'Voltmeter AC (V)'), 2),
+        column('degrees', L('Angle (°)', 'Sudut (°)'), 0), voltageColumn('volts', L('Voltage (V)', 'Tegangan (V)')), voltageColumn('effective', L('AC voltmeter (V)', 'Voltmeter AC (V)')),
       ],
       graph: { x: 'degrees', y: 'volts' },
       measure: (s, r) => ({ turns: s.turns, B: s.B, area: s.area, f: s.f, rings: s.rings === 'slip' ? T('slip', 'geser') : T('split', 'belah'), degrees: r.degrees, volts: Math.abs(r.volts) < 1e-9 ? 0 : r.volts, effective: r.effective }),
       conclude: L('Which four things decide the peak voltage? Why is the voltage zero when the flux is largest?', 'Empat hal apa yang menentukan tegangan puncak? Mengapa tegangannya nol ketika fluksnya terbesar?'),
     },
   });
+}
+
+function voltageColumn(key,label) {
+  return { key,label,format:v => Math.abs(v)<1e-10 ? (0).toFixed(2) : v.toFixed(Math.abs(v)<.1 ? 6 : 2) };
 }
