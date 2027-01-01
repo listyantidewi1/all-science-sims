@@ -1,3 +1,5 @@
+import { drawing, ink, faint, blue, gold } from '../../../lib/experiment.js';
+import { linear } from '../../../lib/apparatus.js';
 import { createCanvas, loop } from '../../../lib/canvas.js';
 import { slider, button, row } from '../../../lib/controls.js';
 import { dragHandle } from '../../../lib/handle.js';
@@ -13,7 +15,7 @@ export function mount(root) {
   const stage = document.createElement('div'), controls = document.createElement('div');
   controls.className = 'sim-controls';
   root.append(stage, controls);
-  const cv = createCanvas(stage, { aspect: (w) => (w < 500 ? 1.15 : 16 / 9) });
+  const cv = createCanvas(stage, { aspect: (w) => (w < 500 ? 1 : Math.min(1.65, w / 370)) });
   cv.canvas.setAttribute('role', 'img');
   const out = document.createElement('div');
   out.className = 'sim-readout';
@@ -22,8 +24,8 @@ export function mount(root) {
   const p = { count: 5, lifted: 1, angle: 40, drag: 0, side: 'left' };
   let trial, elapsed = 0, running = false, drawnSize = -1;
 
-  const scale = () => Math.min((cv.width / 2 - 12) / (p.count * RADIUS + LENGTH * Math.sin(60 * RAD)), (cv.height - 56) / (LENGTH + RADIUS));
-  const pivot = (i) => ({ x: cv.width / 2 + (i - (p.count - 1) / 2) * 2 * RADIUS * scale(), y: 36 });
+  const scale = () => Math.min((cv.width / 2 - 12) / (p.count * RADIUS + LENGTH * Math.sin(60 * RAD)), (cv.height - 134) / (LENGTH + RADIUS));
+  const pivot = (i) => ({ x: cv.width / 2 + (i - (p.count - 1) / 2) * 2 * RADIUS * scale(), y: 55 + Math.max(0,(cv.height-134-(LENGTH+RADIUS)*scale())*0.45) });
   const place = (i) => {
     const at = pivot(i), { theta } = trial.balls[i];
     return { x: at.x + LENGTH * scale() * Math.sin(theta), y: at.y + LENGTH * scale() * Math.cos(theta) };
@@ -32,34 +34,53 @@ export function mount(root) {
   function draw() {
     drawnSize = cv.resizes;
     const { ctx, width: W, height: H } = cv, r = RADIUS * scale();
-    ctx.fillStyle = '#0b1220';
-    ctx.fillRect(0, 0, W, H);
-    const first = pivot(0), last = pivot(p.count - 1);
-    ctx.fillStyle = '#64748b';
-    ctx.fillRect(first.x - r, first.y - 6, last.x - first.x + 2 * r, 6);
-    trial.balls.forEach((ball, i) => {
-      const top = pivot(i), at = place(i);
-      ctx.strokeStyle = '#94a3b8';
-      ctx.lineWidth = 1;
-      ctx.beginPath();
-      ctx.moveTo(top.x, top.y);
-      ctx.lineTo(at.x, at.y);
-      ctx.stroke();
-      const up = p.side === 'left' ? i < p.lifted : i >= p.count - p.lifted;
-      ctx.beginPath();
-      ctx.arc(at.x, at.y, r, 0, Math.PI * 2);
-      ctx.fillStyle = up ? '#38bdf8' : '#cbd5e1';
-      ctx.fill();
-      ctx.strokeStyle = '#0b1220';
-      ctx.stroke();
+    const { box, dot, line, label } = drawing(ctx,W,H);
+    const first = pivot(0), last = pivot(p.count-1);
+    const arm = LENGTH * scale(), bottom = first.y + arm;
+    box(0,0,W,H,'#0b1625',0);
+    const steel = linear(ctx,0,W,['#28435d','#b4d1e6','#4f7491','#d3e3f4','#304a62']);
+    box(12,first.y-13,W-24,12,steel,4);
+    box(9,bottom+r+12,W-18,7,steel,3);
+    const left = p.side === 'left';
+    const release = left ? first : last;
+    const level = first.y + arm*Math.cos(p.angle*RAD);
+    line([[9,level],[W-9,level]],'#8aacc5',1,[4,5]);
+    line([[release.x,release.y],[release.x,bottom]],faint,1,[3,4]);
+    const arc = (top,sign,angle,color) => {
+      const pts = Array.from({length:41},(_,i) => {
+        const a = i*angle/40;
+        return [top.x+sign*arm*Math.sin(a),top.y+arm*Math.cos(a)];
+      });
+      line(pts,color,1.5,[3,4]);
+    };
+    arc(release,left?-1:1,p.angle*RAD,blue);
+    if (trial.after) arc(left?last:first,left?1:-1,trial.after.angle ?? Math.abs(trial.balls[left?p.count-1:0].theta),gold);
+    label(T('Release','Awal')+'  '+p.angle+'°',15,21,blue,'left',14);
+    const peak = trial.after?.angle;
+    label(T('First peak','Puncak pertama')+'  '+(peak ? num(peak/RAD,1)+'°' : '–'),W-15,21,gold,'right',14);
+    trial.balls.forEach((ball,i) => {
+      const top = pivot(i), { x,y } = place(i);
+      dot(top.x,top.y,3,'#172c3d',ink,1);
+      line([[top.x,top.y],[x,y]],'#b8d0e6',1.4);
+      const metal = ctx.createRadialGradient(x-0.35*r,y-0.43*r,0,x,y,r);
+      const raised = left ? i<p.lifted : i>=p.count-p.lifted;
+      const shade = raised ? '#35bcfa' : '#b9cddd';
+      for (const [stop,c] of [[0,'#ffffff'],[0.28,shade],[0.65,'#335570'],[0.83,'#15263b'],[1,shade]]) metal.addColorStop(stop,c);
+      dot(x,y,r,metal,'#021123',1);
+      if (speed(ball)>0.01) dot(x,y,r*0.32,gold,'#422e12',1);
     });
 
     const { before, after } = trial;
-    const state = after ? (trial.done ? T('The far side has reached its highest point.', 'Sisi seberang sudah mencapai titik tertinggi.') : T('After the impact.', 'Sesudah tumbukan.'))
+    const atPeak = trial.done && !running && Math.abs(Math.abs(trial.balls[left?p.count-1:0].theta)-peak)<1e-4;
+    const state = after ? (atPeak ? T('The far side has reached its highest point.', 'Sisi seberang sudah mencapai titik tertinggi.') : T('After the impact.', 'Sesudah tumbukan.'))
       : trial.time ? T('Swinging in.', 'Berayun masuk.') : T('Ready to drop.', 'Siap dilepas.');
     const describe = (name, m) => `${name}: ${m ? `${m.moving} × ${num(m.speed, 2)} m/s` : '–'}`;
+    const firstHit = [describe(T('In','Masuk'),before),describe(T('Out','Keluar'),after)];
+    box(10,H-53,W-20,44,'#132a40',8);
+    firstHit.forEach((text,i) => label(text,W*(0.25+0.5*i),H-31,ink,'center',W<500?12:16));
     const lines = [
       `t = ${num(trial.time, 2)} s · ${state}`,
+      T('First peak','Puncak pertama') + ' · ' + (peak ? num(peak/RAD,1)+'°' : '–'),
       describe(T('Moving in', 'Bergerak masuk'), before),
       describe(T('Moving out', 'Bergerak keluar'), after),
     ];
@@ -79,6 +100,13 @@ export function mount(root) {
   }
 
   const play = button({ label: { en: 'Let go', id: 'Lepaskan' }, primary: true, onClick: () => { running = !running; sync(); } });
+  const impact = button({ label: { en: 'Stop at first impact', id: 'Berhenti saat tumbukan pertama' }, onClick: () => {
+    if (trial.after) reset();
+    trial.toImpact();
+    elapsed = trial.time;
+    running = false;
+    sync();
+  } });
   const finish = button({ label: { en: 'Go to the highest point', id: 'Ke titik tertinggi' }, onClick: () => {
     if (trial.done) reset();
     trial.finish();
@@ -120,8 +148,8 @@ export function mount(root) {
 
   const note = document.createElement('p');
   note.textContent = T(
-    'Pull a ball sideways, or use the sliders. Each ball has a mass of 1 kg and hangs on a 0.50 m string. Playback is at half speed. The collisions in this model lose no energy.',
-    'Tarik bola ke samping atau gunakan penggeser. Tiap bola bermassa 1 kg dan tergantung pada tali 0,50 m. Gerak ditampilkan setengah kecepatan. Tumbukan dalam model ini tidak menghilangkan energi.',
+    'Pull a ball sideways, or use the sliders. Each ball has a mass of 1 kg. Its centre is 0.50 m from the pivot. The dashed line marks release height. Blue steel marks the balls you lifted. Gold dots mark moving balls. The speed readings show the first impact. Playback is at half speed. The collisions in this model lose no energy.',
+    'Tarik bola ke samping atau gunakan penggeser. Tiap bola bermassa 1 kg. Jarak pusat bola dari titik gantung 0,50 m. Garis putus-putus menandai tinggi awal. Bola biru menandai bola yang kamu angkat. Titik emas menandai bola yang bergerak. Angka laju menunjukkan tumbukan pertama. Gerak ditampilkan setengah kecepatan. Tumbukan dalam model ini tidak menghilangkan energi.',
   );
 
   const lab = labPanel({
@@ -159,7 +187,7 @@ export function mount(root) {
     },
   });
 
-  controls.append(count.el, lifted.el, angle.el, drag.el, row(play, finish, button({ label: { en: 'Reset', id: 'Ulangi' }, onClick: reset })), note, lab.el);
+  controls.append(count.el, lifted.el, angle.el, drag.el, row(play, impact, finish, button({ label: { en: 'Reset', id: 'Ulangi' }, onClick: reset })), note, lab.el);
   reset();
   const animation = loop((dt) => {
     if (running) {

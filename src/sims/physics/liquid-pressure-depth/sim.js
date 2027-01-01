@@ -1,3 +1,5 @@
+import { drawing, ink, blue, gold, rose, faint } from '../../../lib/experiment.js';
+import { linear, oval } from '../../../lib/apparatus.js';
 import { createCanvas, loop } from '../../../lib/canvas.js';
 import { slider, button, select, row } from '../../../lib/controls.js';
 import { dragHandle } from '../../../lib/handle.js';
@@ -22,7 +24,7 @@ export function mount(rootEl) {
   ctrlPanel.className = 'sim-controls';
   rootEl.appendChild(ctrlPanel);
 
-  const cv = createCanvas(canvasWrap, { aspect: w => w < 500 ? 1.12 : 1.7 });
+  const cv = createCanvas(canvasWrap, { aspect: w => w < 500 ? 1 : 1.7 });
   const T = (en, id) => (getLocale() === 'id' ? id : en);
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 
@@ -36,8 +38,8 @@ export function mount(rootEl) {
 
   function geomBottle() {
     const W = cv.width, H = cv.height;
-    const groundY = H * 0.9;
-    const pxPerM = Math.min(H * 0.78 / BOTTLE_H, W * 0.58);
+    const groundY = H - 55;
+    const pxPerM = Math.min((groundY - 60) / BOTTLE_H, W * 0.58);
     const bx0 = Math.max(61, W * 0.11), bw = clamp(W * 0.16, 44, 190);
     const bx1 = bx0 + bw;
     const topY = groundY - BOTTLE_H * pxPerM;
@@ -46,7 +48,7 @@ export function mount(rootEl) {
   }
   function geomSea() {
     const W = cv.width, H = cv.height;
-    const surfY = H * 0.14;
+    const surfY = 68;
     const bedY = H * 0.87;
     const pxPerM = (bedY - surfY) / SEA_DEPTH;
     return { W, H, surfY, bedY, pxPerM, x0: 0, x1: W };
@@ -64,7 +66,6 @@ export function mount(rootEl) {
   readout.className = 'sim-readout';
   canvasWrap.append(readout);
   cv.canvas.setAttribute('role', 'img');
-  const font = s => Math.max(12, Math.round(s)) + 'px system-ui, sans-serif';
   function updateReadout() {
     const bottle = params.scene === 'bottle';
     const h = probeDepth();
@@ -93,141 +94,116 @@ export function mount(rootEl) {
       : T('A diver and a depth scale down to 40 m. Arrows show gauge pressure.', 'Penyelam dan skala kedalaman hingga 40 m. Panah menunjukkan tekanan hidrostatis.'));
   }
 
-  function drawProbe(ctx, p) {
+  function drawProbe({ dot, arrow }, p) {
     const r = clamp(cv.width * 0.014, 7, 12);
-    ctx.strokeStyle = '#f8fafc'; ctx.lineWidth = 2;
-    ctx.beginPath(); ctx.moveTo(p.x, p.y - r - 12); ctx.lineTo(p.x, p.y - r); ctx.stroke();
-    ctx.fillStyle = '#fbbf24'; ctx.strokeStyle = '#fff'; ctx.lineWidth = 3;
-    ctx.beginPath(); ctx.arc(p.x, p.y, r, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-    // pressure arrows all around the probe (pressure acts in every direction)
+    dot(p.x,p.y,r,gold,ink,2);
+    dot(p.x,p.y,r*0.46,'#3d2c16');
     if (probeDepth() === 0) return;
-    const L = Math.max(6, Math.min(cv.height - p.y - r - 5, cv.width - p.x - r - 5, (params.scene === 'bottle' ? 15 : 34) * Math.sqrt(pressure(probeDepth()) /
-      pressure(params.scene === 'bottle' ? BOTTLE_H : SEA_DEPTH, 1030))));
-    ctx.strokeStyle = '#f87171'; ctx.lineWidth = 2;
-    for (let k = 0; k < 8; k++) {
-      const a = k * Math.PI / 4;
-      const x0 = p.x + Math.cos(a) * (r + L + 3), y0 = p.y + Math.sin(a) * (r + L + 3);
-      const x1 = p.x + Math.cos(a) * (r + 3), y1 = p.y + Math.sin(a) * (r + 3);
-      ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke();
-      ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x1 + Math.cos(a + 0.5) * 6, y1 + Math.sin(a + 0.5) * 6); ctx.lineTo(x1 + Math.cos(a - 0.5) * 6, y1 + Math.sin(a - 0.5) * 6); ctx.closePath(); ctx.fillStyle = '#f87171'; ctx.fill();
+    const len = params.scene === 'bottle' ? 10 : 16;
+    for (let k=0;k<8;k++) {
+      const a = k*Math.PI/4, dx = Math.cos(a), dy = Math.sin(a);
+      const x = p.x+dx*(r+3), y = p.y+dy*(r+3);
+      arrow(x+dx*len,y+dy*len,x,y,rose,2);
     }
   }
 
-  function drawBottle(ctx, fs) {
-    const g = geomBottle();
-    const { W, H, groundY, pxPerM, bx0, bx1, bw, topY, surfY } = g;
-    const liq = liquid();
-    // ground
-    ctx.fillStyle = '#1f2937'; ctx.fillRect(0, groundY, W, H - groundY);
-    // liquid
-    ctx.fillStyle = liq.color; ctx.globalAlpha = 0.85;
-    ctx.fillRect(bx0, surfY, bw, groundY - surfY);
-    ctx.globalAlpha = 1;
-    // bottle walls
-    ctx.strokeStyle = '#cbd5e1'; ctx.lineWidth = 3;
-    ctx.beginPath(); ctx.moveTo(bx0, topY - 6); ctx.lineTo(bx0, groundY); ctx.lineTo(bx1, groundY); ctx.lineTo(bx1, topY - 6); ctx.stroke();
-    // depth ruler (left of bottle) in metres below the surface
-    ctx.strokeStyle = '#94a3b8'; ctx.fillStyle = '#94a3b8'; ctx.lineWidth = 1; ctx.font = font(fs * 0.8); ctx.textAlign = 'right';
-    for (let d = 0; d <= params.level + 1e-9; d += 0.25) {
-      const y = surfY + d * pxPerM;
-      ctx.beginPath(); ctx.moveTo(bx0 - 10, y); ctx.lineTo(bx0 - 4, y); ctx.stroke();
-      ctx.fillText(`${num(d, 2)} m`, bx0 - 13, y + fs * 0.33);
+  function drawBottle({ ctx, dot, box, label, line }) {
+    const { W,H,groundY,pxPerM,bx0,bx1,bw,topY,surfY } = geomBottle();
+    const fluid = liquid().color, oil = params.liquid === 'oil';
+    const edge = oil ? '#ffda87' : '#a1e5ff';
+    box(0,groundY,W,H-groundY,'#193044',0);
+    box(bx0,topY,bw,groundY-topY,'#24415c55',0);
+    box(bx0,surfY,bw,groundY-surfY,linear(ctx,bx0,bw,[fluid,edge,fluid,fluid,'#183349']),0);
+    box(bx0,surfY,bw,groundY-surfY,'#06213c50',0);
+    line([[bx0,surfY],[bx1,surfY]],edge,3);
+    line([[bx0,topY-6],[bx0,groundY],[bx1,groundY],[bx1,topY-6]],ink,3);
+    for (const X of [bx0,bx1]) box(X-5,topY-9,10,6,ink,2);
+    // Depth increases down from the current surface. Range starts at the wall.
+    for (let i=0;i<=20;i++) {
+      const d = i/20, x = bx1+d*pxPerM, major = i%5===0;
+      line([[x,groundY+4],[x,groundY+(major?13:8)]],ink,1.5);
+      if (major) label(num(d,2),x,groundY+37,ink,'center',12);
+      if (d>params.level+1e-9) continue;
+      const y = surfY+d*pxPerM;
+      line([[bx0-(major?10:6),y],[bx0-3,y]],ink,1);
+      if (major) label(num(d,2)+' m',bx0-12,y,ink,'right',12);
     }
-    // holes and jets
-    HOLE_HEIGHTS.forEach((yh, i) => {
-      const hy = groundY - yh * pxPerM;
-      const stream = jet(params.level, yh);
-      ctx.fillStyle = '#e2e8f0';
-      ctx.font = font(fs);
-      ctx.textAlign = 'left';
-      ctx.fillText('ABC'[i], bx1 + 7, hy - 7);
-      ctx.fillStyle = '#0b1220';
-      ctx.beginPath(); ctx.arc(bx1, hy, 4, 0, Math.PI * 2); ctx.fill();
-      if (stream) {
-        const { speed: v, flight: tf, range } = stream;
-        ctx.strokeStyle = liq.color === '#ca8a04' ? '#fbbf24' : '#93c5fd'; ctx.lineWidth = 3; ctx.lineCap = 'round';
-        ctx.beginPath();
-        for (let k = 0; k <= 24; k++) {
-          const t = tf * k / 24;
-          const x = bx1 + v * t * pxPerM, y = hy + 0.5 * G * t * t * pxPerM;
-          if (k === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-        }
-        ctx.stroke(); ctx.lineCap = 'butt';
-        // moving droplets so the jet reads as flowing
-        ctx.fillStyle = '#e0f2fe';
-        for (let k = 0; k < 3; k++) {
-          const t = ((state.t / tf + k / 3 + i * 0.17) % 1) * tf;
-          ctx.beginPath(); ctx.arc(bx1 + v * t * pxPerM, hy + 0.5 * G * t * t * pxPerM, 2.5, 0, Math.PI * 2); ctx.fill();
-        }
-        // splash mark and range
-        const rx = bx1 + range * pxPerM;
-        ctx.strokeStyle = '#93c5fd'; ctx.lineWidth = 2;
-        ctx.beginPath(); ctx.moveTo(rx, groundY - 6); ctx.lineTo(rx, groundY + 2); ctx.stroke();
+    label(T('Range (m)','Jarak (m)'),bx1-23,groundY+37,blue,'right',12);
+    HOLE_HEIGHTS.forEach((height,i) => {
+      const hy = groundY-height*pxPerM, stream = jet(params.level,height);
+      dot(bx1,hy,4,'#041324',ink,1.5);
+      label('ABC'[i],bx1+11,hy-12,stream?edge:faint,'center',14);
+      if (!stream) return;
+      const point = t => [bx1+stream.speed*t*pxPerM,hy+0.5*G*t*t*pxPerM];
+      const path = Array.from({length:41},(_,k) => point(k*stream.flight/40));
+      line(path,fluid,5);
+      line(path,edge,2);
+      for (let k=0;k<4;k++) {
+        const t = (state.t + stream.flight*(k/4+i*0.17)) % stream.flight;
+        dot(...point(t),2.6,'#fff');
       }
+      const x = bx1+stream.range*pxPerM;
+      oval(ctx,x,groundY,8,2,edge);
+      line([[x,groundY],[x,groundY+14]],gold,2);
     });
-    drawProbe(ctx, probePos());
   }
 
-  function drawSea(ctx, fs) {
-    const g = geomSea();
-    const { W, H, surfY, bedY, pxPerM, x0, x1 } = g;
-    const liq = liquid();
-    // sky, sea gradient, seabed
-    ctx.fillStyle = '#1e3a8a'; ctx.fillRect(0, 0, W, surfY);
-    const grad = ctx.createLinearGradient(0, surfY, 0, bedY);
-    grad.addColorStop(0, liq.color); grad.addColorStop(1, '#020617');
-    ctx.fillStyle = grad; ctx.fillRect(0, surfY, W, bedY - surfY);
-    ctx.fillStyle = '#44403c'; ctx.fillRect(0, bedY, W, H - bedY);
-    // waves
-    ctx.strokeStyle = '#bfdbfe'; ctx.lineWidth = 2; ctx.beginPath();
-    for (let x = 0; x <= W; x += 4) ctx.lineTo(x, surfY + Math.sin(x / 18 + state.t * 2) * 2);
-    ctx.stroke();
-    // boat
-    const bx = W * 0.3;
-    ctx.fillStyle = '#f59e0b'; ctx.beginPath(); ctx.moveTo(bx - 30, surfY - 4); ctx.lineTo(bx + 30, surfY - 4); ctx.lineTo(bx + 20, surfY + 8); ctx.lineTo(bx - 20, surfY + 8); ctx.closePath(); ctx.fill();
-    ctx.fillStyle = '#fef3c7'; ctx.fillRect(bx - 8, surfY - 24, 16, 20);
-    // depth ruler every 10 m with pressure lines
-    ctx.font = font(fs * 0.85); ctx.textAlign = 'left';
-    for (let d = 0; d <= SEA_DEPTH; d += 10) {
-      const y = surfY + d * pxPerM;
-      ctx.strokeStyle = 'rgba(226,232,240,0.35)'; ctx.setLineDash([6, 6]); ctx.lineWidth = 1;
-      ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(x1, y); ctx.stroke(); ctx.setLineDash([]);
-      ctx.fillStyle = '#e2e8f0';
-      ctx.fillText(d + ' m', 8, y - 4);
+  function drawSea({ ctx, box, dot, line, label }, p) {
+    const { W,H,surfY,bedY,pxPerM } = geomSea();
+    const grad = ctx.createLinearGradient(0,surfY,0,bedY);
+    grad.addColorStop(0,liquid().color); grad.addColorStop(1,'#052035');
+    box(0,0,W,surfY,'#29547a',0);
+    box(0,surfY,W,bedY-surfY,grad,0);
+    box(0,bedY,W,H-bedY,'#574c43',0);
+    for (let i=0;i<22;i++) oval(ctx,W*(i+0.3)/22,bedY+10+i%5*6,6+i%4,3+i%3,'#766756');
+    line([[0,surfY],[W,surfY]],ink,2);
+    for (let d=0;d<=40;d+=5) {
+      const y = surfY+d*pxPerM;
+      line([[39,y],[W,y]],'#daedff70',1,[5,6]);
+      if (d%10===0) {
+        box(3,y-10,36,20,'#0b2138',4);
+        label(d+' m',21,y,ink,'center',12);
+      }
     }
-    // diver (the probe)
-    const p = probePos();
-    const r = clamp(W * 0.014, 7, 12);
-    // body
-    ctx.strokeStyle = '#111827'; ctx.lineWidth = r * 0.9; ctx.lineCap = 'round';
-    ctx.beginPath(); ctx.moveTo(p.x - r * 2.2, p.y + r * 0.6); ctx.lineTo(p.x + r * 2.4, p.y + r * 0.2); ctx.stroke();
-    ctx.strokeStyle = '#facc15'; ctx.lineWidth = r * 0.5;
-    ctx.beginPath(); ctx.moveTo(p.x - r * 2.2, p.y + r * 0.6); ctx.lineTo(p.x - r * 3.4, p.y + r * 1.4); ctx.stroke();
-    ctx.lineCap = 'butt';
-    ctx.fillStyle = '#9ca3af'; ctx.fillRect(p.x - r * 0.3, p.y - r * 0.9, r * 2.0, r * 0.7);
-    // bubbles
-    ctx.fillStyle = 'rgba(255,255,255,0.6)';
-    for (let k = 0; k < 4; k++) {
-      const ph = (state.t * 0.5 + k * 0.25) % 1;
-      const by = p.y - r - ph * Math.max(10, p.y - surfY - 10);
-      if (by > surfY) { ctx.beginPath(); ctx.arc(p.x + r * 2.8 + Math.sin(ph * 12 + k) * 4, by, 2 + k * 0.6, 0, Math.PI * 2); ctx.fill(); }
+    // Keep the sensor at the draggable point. Turn the diver away from the edge.
+    ctx.save();
+    ctx.translate(p.x,p.y);
+    const k = clamp(W/410,0.74,1.35);
+    ctx.scale(p.x<W/2 ? -k : k,k);
+    line([[-38,0],[0,0]],gold,2);
+    line([[-68,4],[-45,8],[-36,-2]],'#12283a',6);
+    line([[-70,0],[-98,6],[-112,1]],'#041322',9);
+    line([[-110,1],[-128,6]],gold,7);
+    line([[-74,2],[-98,12],[-110,13]],'#12324a',8);
+    line([[-110,13],[-126,19]],gold,6);
+    oval(ctx,-74,0,21,9,'#08192b');
+    box(-94,-14,35,10,'#c7dfed',5);
+    box(-76,-14,5,10,'#455e73',0);
+    dot(-50,-5,10,'#0b172c');
+    box(-51,-10,13,8,blue,3);
+    for (let i=0;i<5;i++) {
+      const phase = (state.t*0.45+i/5)%1, y = -14-phase*(p.y-surfY);
+      if (p.y+k*y>surfY+4) dot(-43+4*Math.sin(12*phase),y,2+i%3,null,ink,1);
     }
-    drawProbe(ctx, { x: p.x + r * 2.6, y: p.y });
+    ctx.restore();
   }
 
   function draw() {
-    const ctx = cv.ctx;
-    const W = cv.width, H = cv.height;
-    if (W < 10 || H < 10) return;
-    const fs = clamp(W * 0.021, 10, 16);
-    ctx.fillStyle = '#0b1220'; ctx.fillRect(0, 0, W, H);
-    if (params.scene === 'bottle') drawBottle(ctx, fs); else drawSea(ctx, fs);
+    const { ctx, width:w, height:h } = cv;
+    if (w<10 || h<10) return;
+    const g = drawing(ctx,w,h), p = probePos();
+    g.box(0,0,w,h,'#0b1726',0);
+    if (params.scene==='bottle') drawBottle(g); else drawSea(g,p);
+    drawProbe(g,p);
+    g.box(9,8,w-18,32,'#061322',8);
+    g.label('h = '+num(probeDepth(),2)+' m',21,24,gold,'left',14);
+    g.label(T('Gauge','Hidrostatis')+'  '+num(pressure(probeDepth())/1000,2)+' kPa',w-21,24,ink,'right',14);
   }
 
   const drag = dragHandle(cv.canvas, {
     hitTest(x, y) {
       const p = probePos();
-      const r = Math.max(20, cv.width * 0.035);
+      const r = Math.max(22, cv.width * 0.035);
       if (params.scene === 'sea') return Math.abs(x - p.x) < r * 2 && Math.abs(y - p.y) < r ? 'probe' : null;
       return Math.hypot(x - p.x, y - p.y) < r ? 'probe' : null;
     },
@@ -303,8 +279,8 @@ export function mount(rootEl) {
   } });
   const note = document.createElement('p');
   note.textContent = T(
-    'Depth starts at the surface. Absolute pressure includes 101.325 kPa of air pressure. The bottle stays filled to the chosen level. Holes A, B and C are 75, 50 and 25 cm above ground. The model ignores friction and air drag. Arrows show direction, not scale.',
-    'Kedalaman diukur dari permukaan. Tekanan mutlak mencakup tekanan udara 101,325 kPa. Tinggi cairan dijaga tetap. Lubang A, B dan C berada 75, 50 dan 25 cm di atas tanah. Model mengabaikan gesekan dan hambatan udara. Panah hanya menunjukkan arah.'
+    'Depth starts at the surface. Absolute pressure includes 101.325 kPa of air pressure. The bottle stays filled to the chosen level. Holes A, B and C are 75, 50 and 25 cm above ground. The model ignores friction and air drag. Arrows show direction only. The diver and probe are symbols. Changing liquid in the diver view is a thought experiment.',
+    'Kedalaman diukur dari permukaan. Tekanan mutlak mencakup tekanan udara 101,325 kPa. Tinggi cairan dijaga tetap. Lubang A, B dan C berada 75, 50 dan 25 cm di atas tanah. Model mengabaikan gesekan dan hambatan udara. Panah hanya menunjukkan arah. Penyelam dan sensor hanya simbol. Mengganti zat cair di tampilan penyelam hanyalah percobaan dalam imajinasi.'
   );
   ctrlPanel.append(sceneSel.el, liqSel.el, levelS.el, bottleDepth.el, seaDepth.el, row(bottleB, diverB, motion), note);
 
