@@ -69,6 +69,7 @@ export function cradleTrial({ count, lifted, angle, drag, side = 'left' }) {
     }
   }
   trial.advanceTo = (t) => { while ((steps + 1) * STEP <= t + 1e-9) step(); };
+  trial.toImpact = () => { for (let i = 0; i < 20000 && !trial.after; i++) step(); };
   trial.finish = () => { for (let i = 0; i < 20000 && !trial.done; i++) step(); };
   return trial;
 }

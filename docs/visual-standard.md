@@ -162,6 +162,21 @@ Both versions use the same settings at 360 px. The magnet and skater are 28% thr
 
 Use `electromagnetic-induction energy-skate-park heat-transfer hookes-law` with both audit scripts below. After building, run `npx playwright test tests/visual-batch-12.spec.js tests/physics-measured-labs-{4,5}.spec.js`. Under reduced motion press Play or Putar to start the heat clock.
 
+## Thirteenth set of comparisons
+
+![Indonesian phone views of piston travel, turning effects, water jets and the first swing after impact](visual-batch-13.jpg)
+
+Each pair uses the same controls at 360 px. Ask students to point to the two measurements that support their claim. Keep an eye on units, especially when comparing the piston movements.
+
+| Lesson | Try this | What to check |
+| --- | --- | --- |
+| Hydraulic Lift | Select the car, 10 cm², ×20 and a 20 cm push. Change 590 N to 600 N. | At 590 N both pistons stay still. At the ideal lifting threshold the car rises 10 mm. The displaced volume on each side is 200 cm³. Widths represent square sections. Each tick is 5 cm vertically. The model neglects pressure differences due to height. |
+| Levers: Tools and the Body | Use the wheelbarrow with 200 N at 40 cm. Put the effort at 100 cm and compare 75 N with 80 N. | The effort moment changes from 75 to 80 N·m. The load moment stays at 80 N·m. The strips compare magnitudes in the horizontal starting position and rescale together. The 8° tilt illustrates reaching the threshold. |
+| Pressure and Depth | Fill the bottle with water. Compare holes A and C, then lower the level to 0.75 m. Move the probe to the surface. | A and C land about 0.87 m from the wall at full level despite different speeds. At 0.75 m A stops and B and C both reach 0.71 m. Gauge pressure is zero at the surface. The liquid level is held constant as jets flow. |
+| Newton’s Cradle | Use five balls, lift two through 40° and stop at first impact. Go to the first peak. Repeat with air drag 0.60 per second. | Without drag, two balls enter and two leave at 1.51 m/s. The peak returns to 40°. With drag, the first peak falls to about 32°. The dots mark moving balls. Blue identifies the original pair. Collisions are elastic in both trials. |
+
+Run both audit scripts below with `hydraulic-lift lever-classes liquid-pressure-depth newtons-cradle`. After building, run `npx playwright test tests/visual-batch-13.spec.js tests/physics-measured-labs-3.spec.js tests/physics-investigations.spec.js tests/pressure-depth.spec.js`. Check that the first-impact stop leaves the peak blank until the outgoing balls finish rising.
+
 ## Choose the representation
 
 - **Environments.** Give the learner stable landmarks. Keep terrain and weather subordinate to the process being measured. Water Cycle is a reference for layered scenery.

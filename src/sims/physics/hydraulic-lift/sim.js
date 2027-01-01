@@ -1,3 +1,4 @@
+import { linear } from '../../../lib/apparatus.js';
 import { lift } from './model.js';
 import { experiment, L, T, fmt, range, choice, column, blue, gold, mint, ink, faint, rose } from '../../../lib/experiment.js';
 
@@ -11,40 +12,92 @@ function layout(w, h, s, r) {
   return { w1, w2, x1: left + w1 / 2, x2: left + w1 + gap + w2 / 2, floor, cm, y1: floor - (REST - r.down) * cm, y2: floor - (REST + r.up) * cm, rest: floor - REST * cm, top: floor - TALL * cm, rod: h * 0.17 };
 }
 
-function draw({ ctx, w, h, line, arrow, dot, box, label }, s, r) {
-  const g = layout(w, h, s, r), pipe = 14, plate = 9, water = '#2368b5';
-  ctx.fillStyle = water;
-  ctx.fillRect(g.x1 - g.w1 / 2, g.y1, g.w1, g.floor - g.y1);
-  ctx.fillRect(g.x2 - g.w2 / 2, g.y2, g.w2, g.floor - g.y2);
-  ctx.fillRect(g.x1, g.floor - pipe, g.x2 - g.x1, pipe);
-  for (const [x, wide] of [[g.x1, g.w1], [g.x2, g.w2]]) for (const side of [-1, 1]) {
-    const X = x + (side * wide) / 2, open = (side === 1) === (x === g.x1);
-    line([[X, g.top], [X, g.floor - (open ? pipe : 0)]], faint, 3);
+function payload({ ctx, box, line, dot }, x, base, size, load) {
+  ctx.save();
+  ctx.translate(x, base);
+  ctx.scale(size / 100, size / 100);
+  if (load === 'box') {
+    box(-39, -65, 78, 65, '#ffcc81', 3);
+    for (let y = -60; y < -5; y += 14) box(-34, y, 68, 13, '#995531', 1);
+    line([[-33,-6],[33,-59]], '#efad60', 7);
+    for (const a of [-34,34]) for (const b of [-60,-5]) dot(a,b,2,'#573624');
+  } else {
+    const car = load === 'car', r = car ? 10 : 15;
+    if (car) {
+      box(-30, -42, 54, 28, '#eb6950', 12);
+      box(-24, -38, 42, 18, '#9ad6f1', 6);
+      box(-6,-39,4,15,'#173243',0);
+      box(-49,-26,98,19,'#ea6044',7);
+      box(-47,-24,94,3,'#ffaf79',1);
+      box(37,-22,11,6,'#fff7b8',3);
+    } else {
+      line([[-34,-15],[0,-16],[16,-39],[34,-15]], '#9bb6cc', 6);
+      line([[-34,-15],[-18,-35],[14,-35],[5,-17],[-18,-35]], '#ec754e', 7);
+      line([[34,-15],[12,-52],[4,-52]], ink, 4);
+      box(-33,-42,30,9,'#365471',4);
+      box(-7,-46,22,14,'#ffa371',6);
+    }
+    for (const a of [-34,34]) {
+      dot(a,-r,r,'#081322','#536c81',1.5);
+      dot(a,-r,r*0.55,faint);
+      dot(a,-r,r*0.25,'#182e44');
+    }
   }
-  line([[g.x1 - g.w1 / 2, g.floor], [g.x2 + g.w2 / 2, g.floor]], faint, 3);
-  line([[g.x1 + g.w1 / 2, g.floor - pipe], [g.x2 - g.w2 / 2, g.floor - pipe]], faint, 3);
-  line([[g.x1 - g.w1 / 2 - 14, g.rest], [g.x2 + g.w2 / 2 + 14, g.rest]], ink, 1, [4, 5]);
-  box(g.x1 - g.w1 / 2, g.y1 - plate, g.w1, plate, gold, 2);
-  box(g.x2 - g.w2 / 2, g.y2 - plate, g.w2, plate, gold, 2);
+  ctx.restore();
+}
 
-  // The load stands on the large piston.
-  const color = r.lifts ? mint : rose, size = Math.min(g.w2 * 0.9, h * (s.load === 'car' ? 0.3 : 0.17)), base = g.y2 - plate;
-  if (s.load === 'box') box(g.x2 - size * 0.4, base - size * 0.7, size * 0.8, size * 0.7, color, 3);
-  else {
-    const car = s.load === 'car', R = size * (car ? 0.1 : 0.2);
-    if (car) { box(g.x2 - size / 2, base - size * 0.3, size, size * 0.22, color, 5); box(g.x2 - size * 0.27, base - size * 0.46, size * 0.52, size * 0.2, color, 5); }
-    else line([[g.x2 - size * 0.32, base - R], [g.x2 - size * 0.1, base - size * 0.5], [g.x2 + size * 0.2, base - size * 0.5], [g.x2 + size * 0.32, base - R]], color, 4);
-    for (const side of [-1, 1]) dot(g.x2 + side * size * 0.32, base - R, R, '#0b1626', color, 3);
-  }
-  const under = g.floor + 14;
-  label(fmt(s.A1, 0) + ' cm²', g.x1, under, gold, 'center', 14);
-  label(fmt(r.A2, 0) + ' cm²', g.x2, under, gold, 'center', 14);
-
+function draw(view, s, r) {
+  const { ctx, w, h, line, arrow, dot, box, label } = view;
+  const g = layout(w, h, s, r), pipe = 15, plate = 9;
+  const metal = (x, width) => linear(ctx, x, width, ['#577899','#e1f6ff','#7896b2','#354e6a']);
+  const left = g.x1 - g.w1/2, right = g.x2 + g.w2/2;
+  const a = left + g.w1, b = right - g.w2;
   const knob = g.y1 - plate - g.rod;
-  line([[g.x1, g.y1 - plate], [g.x1, knob]], gold, 6);
-  arrow(g.x1, knob - 46, g.x1, knob - 12, rose, 4);
-  label(s.F1 + ' N', g.x1, knob - 58, rose, 'center', 16);
-  dot(g.x1, knob, 9, ink, rose, 3);
+  const base = g.y2 - plate;
+  const accent = r.lifts ? mint : rose;
+  const output = fmt(r.up * 10, 2) + ' mm';
+  for (const [x, name, value, color] of [
+    [w*0.25, T('Push ↓','Dorong ↓'), fmt(r.down,1)+' cm', gold],
+    [w*0.75, T('Rise ↑','Kenaikan ↑'), output, accent],
+  ]) {
+    box(x-w*0.23,9,w*0.46,51,'#081728',9);
+    label(name,x,23,color,'center',13);
+    label(value,x,44,ink,'center',18);
+  }
+
+  box(a-1,g.floor-pipe,b-a+2,pipe,'#107fc1',0);
+  line([[a,g.floor-pipe],[b,g.floor-pipe]],faint,3);
+  line([[left,g.floor],[right,g.floor]],ink,3);
+  for (const [x,width,y,area] of [[left,g.w1,g.y1,s.A1],[b,g.w2,g.y2,r.A2]]) {
+    box(x,g.top,width,g.floor-g.top,'#9fdaff10',0);
+    box(x,y,width,g.floor-y,linear(ctx,x,width,['#0c5596','#24a9e3','#1783c8','#0c5294']),0);
+    for (const X of [x,x+width]) {
+      const outer = Math.abs(X-left)<1 || Math.abs(X-right)<1;
+      box(X-2,g.top,4,g.floor-g.top-(outer?0:pipe),metal(X-2,4),1);
+      box(X-4,g.top-3,8,6,ink,2);
+    }
+    box(x,y-plate,width,plate,metal(x,width),2);
+    box(x,y-3,width,3,gold,1);
+    label(fmt(area,0)+' cm²',x+width/2,g.floor+14,gold,'center',14);
+  }
+  const size = Math.min(g.w2*0.9,h*(s.load==='car'?0.24:0.17));
+  payload(view,g.x2,base,size,s.load);
+  box(g.x1-4,knob,8,g.rod,metal(g.x1-4,8),1);
+  dot(g.x1,knob,10,ink,gold,3);
+  arrow(g.x1,knob-43,g.x1,knob-15,gold,3);
+  box(g.x1-30,knob-66,60,20,'#102034',5);
+  label(s.F1+' N',g.x1,knob-56,gold,'center',14);
+  label(fmt(r.weight,0)+' N',g.x2,base-size*(s.load==='car'?0.42:0.65)-13,accent,'center',14);
+  line([[left-14,g.rest],[right+14,g.rest]],ink,1,[4,5]);
+  // Both tick strips use the same vertical scale, even at a 100:1 area ratio.
+  for (const [x,dir,y] of [[left-10,1,g.y1],[right+10,-1,g.y2]]) {
+    for (let d=0;d<=30;d+=5) {
+      const Y = g.rest+dir*d*g.cm;
+      line([[x,Y],[x-dir*(d%10?4:7),Y]],faint,1.5);
+    }
+    if (Math.abs(y-g.rest)>8) arrow(x-dir*11,g.rest,x-dir*11,y,dir===1?gold:accent,2);
+    dot(x,y,3,dir===1?gold:accent);
+  }
 }
 
 export function mount(root) {
@@ -63,12 +116,12 @@ export function mount(root) {
     },
     describe: (s, r) => [
       [T('Small piston', 'Piston kecil') + ': ' + s.A1 + ' cm², ' + T('down', 'turun') + ' ' + fmt(r.down, 1) + ' cm', rose],
-      [T('Large piston', 'Piston besar') + ': ' + fmt(r.A2, 0) + ' cm², ' + T('up', 'naik') + ' ' + fmt(r.up * 10, 1) + ' mm', mint],
+      [T('Large piston', 'Piston besar') + ': ' + fmt(r.A2, 0) + ' cm², ' + T('up', 'naik') + ' ' + fmt(r.up * 10, 2) + ' mm', mint],
       r.lifts ? [r.down ? T('The load rises.', 'Beban naik.') : T('This force is enough. Push the small piston down.', 'Gaya ini cukup. Dorong piston kecil ke bawah.'), ink]
         : [T('The load does not move, and neither does the small piston.', 'Beban tidak bergerak, begitu juga piston kecil.'), gold],
     ],
-    note: L('Drag the small piston or use the slider. The widths of both pistons are drawn to one scale. The dashed line is the level at the start. Friction and the weight of the pistons are left out.',
-      'Seret piston kecil atau gunakan penggeser. Lebar kedua piston digambar dengan satu skala. Garis putus-putus adalah ketinggian awal. Gesekan dan berat piston diabaikan.'),
+    note: L('Drag the small piston or use the slider. Compare the widths of the square pistons. Each tick marks 5 cm from the dashed starting level. Loads and arrows are symbols. The model ignores friction, piston weight and pressure differences due to height.',
+      'Seret piston kecil atau gunakan penggeser. Bandingkan lebar kedua piston persegi. Jarak antartanda 5 cm dari garis putus-putus awal. Gambar beban dan panah hanya simbol. Model mengabaikan gesekan, berat piston, dan beda tekanan akibat ketinggian.'),
     lab: {
       title: L('Lift a car with one hand?', 'Mengangkat mobil dengan satu tangan?'),
       predict: L('The large piston has 20 times the area of the small one. What force do you need to lift a car of 12 000 N? If you push the small piston down 20 cm, how far does the car rise?',
@@ -81,7 +134,7 @@ export function mount(root) {
       ],
       columns: [
         column('load', L('Load (N)', 'Beban (N)'), 0), column('A1', L('Small area (cm²)', 'Luas kecil (cm²)'), 0), column('A2', L('Large area (cm²)', 'Luas besar (cm²)'), 0),
-        column('F1', L('Force (N)', 'Gaya (N)'), 0), column('down', L('Small piston down (cm)', 'Piston kecil turun (cm)'), 1), column('up', L('Load up (mm)', 'Beban naik (mm)'), 1),
+        column('F1', L('Force (N)', 'Gaya (N)'), 0), column('down', L('Small piston down (cm)', 'Piston kecil turun (cm)'), 1), { ...column('up', L('Load up (mm)', 'Beban naik (mm)')), format: v => fmt(v, Number(v.toFixed(1)) !== Number(v.toFixed(2)) ? 2 : 1) },
       ],
       graph: { x: 'A2', y: 'F1' },
       measure: (s, r) => ({ load: r.weight, A1: s.A1, A2: r.A2, F1: s.F1, down: r.down, up: r.up * 10 }),

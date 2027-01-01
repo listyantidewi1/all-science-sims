@@ -1,3 +1,4 @@
+import { oval } from '../../../lib/apparatus.js';
 import { lever, LEVERS, TILT } from './model.js';
 import { experiment, L, T, fmt, range, choice, column, blue, gold, mint, ink, faint, rose } from '../../../lib/experiment.js';
 
@@ -10,35 +11,91 @@ function layout(w, h, s, r) {
   return { v, cm, x, y, left, right, at: (d) => [x + d * cm * Math.cos(turn), y - d * cm * Math.sin(turn)] };
 }
 
+function moments(s, r) {
+  const value = n => fmt(n / 100, n % 100 ? 2 : 0) + ' N·m';
+  return [
+    [T('Load','Beban'), s.load, r.loadArm, rose],
+    [T('Effort','Kuasa'), s.effort, s.arm, gold],
+  ].map(([name, force, arm, color]) => ({
+    text: name + ' ' + force + ' N', moment: force * arm, reading: value(force * arm), color,
+  }));
+}
+
 function draw({ ctx, w, h, line, arrow, dot, box, label }, s, r) {
-  const g = layout(w, h, s, r), load = g.at(g.v.side * r.loadArm), effort = g.at(s.arm), color = r.lifts ? mint : gold;
-  const ends = [g.at(-g.left), g.at(g.right)], bar = { class1: '#a9b8c9', class2: '#c78345', class3: '#7fae5a', forearm: '#f0c49a' }[s.lever];
-  if (s.lever === 'forearm') {
-    line([[g.x, g.y], [g.x, g.y - h * 0.3]], bar, 26);
-    line([[g.x + 5, g.y - h * 0.27], effort], '#d9546a', 9);
+  const g = layout(w,h,s,r), { x, y, at, v } = g;
+  const [lx,ly] = at(v.side*r.loadArm), [ex,ey] = at(s.arm);
+  const down = s.lever === 'class1', arm = s.lever === 'forearm', rod = s.lever === 'class3';
+  const rows = moments(s,r), max = Math.max(...rows.map(m => m.moment));
+  box(10,9,w-20,77,'#081728',9);
+  rows.forEach(({ text, moment, reading, color },i) => {
+    const Y = 25+i*36;
+    label(text,23,Y,color,'left',14);
+    label(reading,w-23,Y,ink,'right',14);
+    box(23,Y+11,w-46,5,'#23394e',2);
+    if (moment) box(23,Y+11,(w-46)*moment/max,5,color,2);
+  });
+
+  // The dimensions below refer to the horizontal starting position.
+  line([[x-g.left*g.cm,y],[x+g.right*g.cm,y]],faint,1.5,[4,5]);
+  const ends = [at(-g.left), at(g.right)];
+  if (down) {
+    line([[x-19,y+31],[x,y+4],[x+19,y+31]],blue,6);
+    box(x-25,y+31,50,7,'#5290b2',2);
+    line(ends,'#648399',12);
+    line(ends,'#c3d8e7',6);
+    line([at(g.right*0.82),ends[1]],'#ed824b',14);
+  } else if (arm) {
+    line([[x,y-87],[x,y]],'#bf845a',26);
+    line([[x,y-87],[x,y],ends[1]],'#f1b984',19);
+    line(ends,'#ffe1bc',6);
+    oval(ctx,lx,ly,17,12,'#f1b984');
+    line([[x+4,y-76],[ex,ey]],'#f9bdb4',4);
+    oval(ctx,(x+4+ex)/2,(y-76+ey)/2,10,30,'#ca485d','#ff9399',-Math.atan2(ex-x-4,ey-y+76));
+  } else if (rod) {
+    line(ends,'#cedea6',5);
+    line([[x,y],at(0.18*r.loadArm)],'#be8142',11);
+    dot(x+18,y+10,9,'#567089',ink);
+    for (let i=1;i<=4;i++) dot(...at(r.loadArm*i/4),3,'#10273d',faint,1);
+  } else {
+    dot(x,y,27,'#08121e',faint,4);
+    for (let i=0;i<8;i++) line([[x,y],[x+22*Math.cos(i*Math.PI/4),y+22*Math.sin(i*Math.PI/4)]],faint,2);
+    line(ends,'#d59e68',9);
+    line([at(110),ends[1]],'#c37c48',13);
+    ctx.save();
+    ctx.translate(lx,ly); ctx.rotate(r.lifts ? -TILT : 0);
+    const span = Math.min(54,34*g.cm);
+    line([[-span,-33],[-span*0.63,-6],[span*0.65,-6],[span,-33]],'#609eb4',8);
+    for (let i=-1;i<=1;i++) dot(i*span*0.45,-20,10,'#ce8852');
+    dot(0,-33,10,'#ffba72');
+    line([[-span-3,-34],[span+3,-34]],'#a3d7ef',4);
+    ctx.restore();
   }
-  line(ends, bar, s.lever === 'forearm' ? 18 : 9);
-  if (s.lever === 'class2') dot(g.x, g.y, h * 0.07, '#0d1d31', faint, 5);
-  if (s.lever === 'class1') { ctx.beginPath(); ctx.moveTo(g.x, g.y + 4); ctx.lineTo(g.x - 18, g.y + 32); ctx.lineTo(g.x + 18, g.y + 32); ctx.closePath(); ctx.fillStyle = blue; ctx.fill(); }
-  dot(g.x, g.y, 6, blue, '#0b1626', 2);
-  label(T('fulcrum', 'titik tumpu'), Math.max(44, g.x), g.y + h * 0.13, blue, 'center', 15);
-
-  // A fish hangs below the rod; the other loads stand on the bar.
-  const hangs = s.lever === 'class3', size = 14 + Math.sqrt(s.load) * 1.3, top = hangs ? load[1] + h * 0.1 : load[1] - 5 - size;
-  if (hangs) { line([load, [load[0], top]], faint, 1.5); ctx.beginPath(); ctx.ellipse(load[0], top + size, size * 0.45, size, 0, 0, Math.PI * 2); ctx.fillStyle = rose; ctx.fill(); }
-  else box(load[0] - size / 2, top, size, size, rose, 4);
-  label(T('load', 'beban') + ' ' + s.load + ' N', Math.max(52, Math.min(w - 52, load[0])), hangs ? top + size * 2 + 14 : top - 13, rose, 'center', 15);
-
-  const down = s.lever === 'class1', long = 30 + Math.min(60, s.effort / 8), from = effort[1] + (down ? -1 : 1) * (14 + long);
-  arrow(effort[0], from, effort[0], effort[1] + (down ? -14 : 14), color, 4);
-  label(T('effort', 'kuasa') + ' ' + s.effort + ' N', Math.max(60, Math.min(w - 60, effort[0])), from + (down ? -13 : 13), color, 'center', 15);
-  dot(...effort, 8, ink, color, 3);
-
-  const arms = [[g.v.side * r.loadArm, rose, h * 0.86], [s.arm, color, h * 0.95]];
-  for (const [d, c, y] of arms) {
-    const X = g.x + d * g.cm, text = fmt(Math.abs(d), 0) + ' cm', middle = Math.max(30, (g.x + X) / 2);
-    line([[g.x, y], [X, y]], c, 2.5); for (const e of [g.x, X]) line([[e, y - 5], [e, y + 5]], c, 2.5);
-    label(text, middle, y - 13, c, 'center', 14);
+  if (rod) {
+    line([[lx,ly],[lx,ly+40]],ink,1.5);
+    oval(ctx,lx,ly+55,10,18,'#ff9879',rose);
+    dot(lx-3,ly+45,2,'#233244');
+    line([[lx-8,ly+79],[lx,ly+71],[lx+8,ly+79]],rose,4);
+  } else if (arm || down) {
+    const top = ly-(arm?12:6);
+    box(lx-19,top-31,38,31,'#b54760',4);
+    box(lx-17,top-29,34,6,rose,2);
+    box(lx-7,top-36,14,6,'#f8cdd5',2);
+  }
+  // Vertical force directions. The effort handle stays on the rotating bar.
+  dot(x,y,7,blue,'#07182c',2);
+  line([[x,y+(s.lever==='class2'||down?40:10)],[x,y+48]],blue,2);
+  label(T('Fulcrum','Titik tumpu'),Math.max(48,x),y+61,blue,'center',13);
+  if (s.effort) {
+    if (down) arrow(ex,ey-62,ex,ey-13,gold,3);
+    else arrow(ex,ey+43,ex,ey+13,gold,3);
+  }
+  dot(ex,ey,8,ink,gold,3);
+  dot(lx,ly,5,rose,'#3b1220',1.5);
+  for (const [d,c,Y] of [[v.side*r.loadArm,rose,h-54],[s.arm,gold,h-17]]) {
+    const X = x+d*g.cm;
+    line([[x,Y],[X,Y]],c,2);
+    for (const end of [x,X]) line([[end,Y-5],[end,Y+5]],c,2);
+    label(Math.abs(d)+' cm',(x+X)/2,Y-13,c,'center',14);
   }
 }
 
@@ -57,13 +114,14 @@ export function mount(root) {
       move: (x, y, s, w, h) => { const g = layout(w, h, s, lever(s)); return { arm: Math.round((x - g.x) / g.cm) }; },
     },
     describe: (s, r) => [
+      [T('Starting moments','Momen gaya awal') + ' · ' + moments(s,r).map(m => m.reading).join(' / '), ink],
       [T('Load', 'Beban') + ': ' + s.load + ' N, ' + fmt(r.loadArm, 0) + ' cm ' + T('from the fulcrum', 'dari titik tumpu'), rose],
       [T('Effort', 'Kuasa') + ': ' + s.effort + ' N, ' + s.arm + ' cm ' + T('from the fulcrum', 'dari titik tumpu'), r.lifts ? mint : gold],
       r.lifts ? [T('It lifts. The load moves', 'Terangkat. Beban bergerak') + ' ' + fmt(r.rise, 1) + ' cm, ' + T('the effort', 'kuasa') + ' ' + fmt(r.move, 1) + ' cm.', ink]
         : [T('Not enough: the load does not move.', 'Belum cukup: beban tidak bergerak.'), gold],
     ],
-    note: L('Drag the white point to move the effort along the bar. Each lever has its own scale. The weight of the bar itself is left out.',
-      'Seret titik putih untuk memindahkan kuasa di sepanjang batang. Setiap tuas punya skala sendiri. Berat batang itu sendiri diabaikan.'),
+    note: L('Drag the white point to move the effort along the bar. The strips compare starting moments on the same scale for each trial. Distances refer to the horizontal bar. The arrows show effort direction. We ignore bar weight and draw the muscle pull as vertical.',
+      'Seret titik putih untuk memindahkan kuasa di sepanjang batang. Kedua pita membandingkan momen gaya awal dengan skala yang sama untuk tiap percobaan. Jarak diukur saat tuas mendatar. Panah menunjukkan arah kuasa. Berat batang diabaikan dan tarikan otot dianggap vertikal.'),
     lab: {
       title: L('Which lever helps your muscles?', 'Tuas mana yang membantu ototmu?'),
       predict: L('Put the four levers in order: which one needs the smallest effort compared with its load, and which one the largest?',
